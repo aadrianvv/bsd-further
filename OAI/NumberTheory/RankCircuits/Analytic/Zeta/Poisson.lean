@@ -29,7 +29,7 @@ lemma integral_gau (a : ℝ) :
   simp_rw [gau, qf, neg_mul π, Finset.mul_sum, Real.exp_sum]
   rw [integral_fintype_prod_volume_eq_prod (f := fun (_ : ι) (x : ℝ) ↦
     exp (-(π * a) * x^2))]
-  simp_rw [integral_gaussian, show π / (π*a) = 1/a by cash [Real.pi_pos]]
+  simp_rw [integral_gaussian, show π / (π*a) = 1/a by rw [← div_div, div_self Real.pi_ne_zero]]
   rw [Finset.prod_const, Finset.card_univ]
 
 lemma int_gau {a : ℝ} (ha : 0 < a) : Integrable (gau (ι := ι) a) := by
@@ -51,7 +51,8 @@ lemma integral_corr (y : ι → ℝ) :
     (∫ x, gau 2 (x+y) * gau 2 x) = (1/2 : ℝ)^Fintype.card ι * gau 1 y := by
   simp_rw [gau_corr]
   rw [integral_mul_const, integral_add_right_eq_self, integral_gau,
-    show √(1/4) = 1/2 by cash]
+    show √(1/4) = 1/2 by
+      exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)]
 
 /-- Plane wave. -/
 def wave (y x : ι → ℝ) :=
@@ -131,9 +132,14 @@ lemma bounded {a : ℝ} (ha : 0 < a) :
       ← Finset.sum_add_distrib, Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ ↦ ?_
     rw [Pi.add_apply]
-    cash [(norm_le_pi_norm y i).trans (T.norm_le_rad _ hy), y i - x i]
+    have hy' : |y i| ≤ T.rad := (norm_le_pi_norm y i).trans (T.norm_le_rad _ hy)
+    have hsq := pow_le_pow_left₀ (abs_nonneg _) hy' 2
+    rw [sq_abs] at hsq
+    nlinarith [sq_nonneg (y i - x i)]
   rw [gau, gau, ← exp_add, exp_le_exp]
-  cash [Real.pi_pos]
+  have h' := mul_le_mul_of_nonneg_left h (show 0 ≤ π * a / 2 by positivity)
+  dsimp [B]
+  nlinarith only [h']
 
 include T in
 lemma summable_theta : Summable (fun g ↦ gau 1 (e g)) := by

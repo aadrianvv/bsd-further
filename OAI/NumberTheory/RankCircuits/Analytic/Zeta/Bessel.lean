@@ -2,8 +2,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.Analysis.InnerProductSpace.Orthonormal
-public import OAI.NumberTheory.RankCircuits.Cash
 
 /-! Bessel’s inequality and its equality case from the same projection identity. -/
 
