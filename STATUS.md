@@ -105,7 +105,7 @@ These are cumulative physical source counts, including blank lines and comments.
 
 ## Verification boundary
 
-No end-to-end build of the weak BSD solution or Comparator run has been completed. The unproved declaration in the separate comparator challenge is the original specification. It is never imported by the solution.
+No end-to-end local replay of current main or independent Comparator run is recorded here. [PR #33](https://github.com/1337isnot1337/bsd-further/pull/33) reports an incremental WeakBSD build and a permitted-axiom endpoint check on an earlier revision; that is not a replay of current main. The unproved declaration in the separate comparator challenge is the original specification. It is never imported by the solution.
 
 The local checks used the pinned Lean compiler directly with cached Mathlib artifacts. Lake resolved the target and sample imports with local package overrides. The clean Lake build commands below describe reproduction, and were not run end to end.
 
@@ -224,11 +224,59 @@ lake env lean -DautoImplicit=false checks/Identities.lean
 lake env tools/check_join.sh "$UPSTREAM_LEAN" --wiring
 ```
 
-The full replay requires the complete graph. The comparator also needs the upstream comparator tools installed.
+The full **local** replay requires the complete graph. This is not an independent comparison
+against the separate challenge.
 
 ```sh
 lake build OAI.NumberTheory.BSD.WeakBSD
 lake env lean checks/Proof.lean
 lake env tools/check_join.sh "$UPSTREAM_LEAN"
-lake env comparator ComparatorChallenges/BSD.json
 ```
+
+### Independent Comparator
+
+Use a **separate, fresh checkout** at the commit being checked, under an unprivileged
+user. Do not first build the solution or run the local replay in that checkout.
+Review and trust the challenge files, their imports, Lake configuration and this
+runner before use. If you trust the official Mathlib cache, you can obtain it with
+`lake exe cache get Mathlib` in the fresh checkout; do not copy this project's
+compiled artifacts from the local replay.
+
+Put the real binaries for the pinned Lean and Lake, the standalone
+[Comparator](https://github.com/leanprover/comparator), and compatible
+`lean4export` and `landrun` on `PATH`. Lean 4.35's built-in `lake comparator`
+is not the command for this Lean 4.34.1 project. BSD.json disables the optional
+Nanoda kernel. The runner also needs Python 3 for the guard self-test.
+
+For the standalone tools, build this release-era Comparator revision in a
+separate directory, with the **real Lean 4.34.1 binaries** already on `PATH`
+(a version-manager shim would instead select Comparator's 4.34.0 toolchain):
+
+```sh
+git clone https://github.com/leanprover/comparator.git
+cd comparator
+git checkout --detach d03acab154d269c06e60e4de7e4cc85deebff94b
+lake build comparator lean4export
+export PATH="$PWD/.lake/build/bin:$PWD/.lake/packages/lean4export/.lake/build/bin:$PATH"
+```
+
+This revision's Lake manifest pins `lean4export` at
+`076e8e57707e813375e8f9da8bf989799ace9680`. Install Landrun separately from its
+[upstream project](https://github.com/Zouuup/landrun); record the revision used.
+Then return to the fresh BSD checkout.
+
+```sh
+# Bash. Keep the log outside the checkout.
+set -o pipefail
+scripts/check-comparator.sh 2>&1 | tee /path/to/bsd-comparator.log
+```
+
+The runner uses the protection recommended upstream
+(`systemd-run --user` with `RestrictAddressFamilies=~AF_UNIX`, in addition to
+Comparator's Landrun sandbox), checks that the guard actually denies AF_UNIX
+socket creation, and records the commit, toolchain and hashes before
+running Comparator. If the protected user unit or guard fails, that is an
+environment blocker, not evidence for or against the theorem. Do not replace
+Landrun with a stub or retry without the protection. Report the first failing
+command and log; report a Comparator pass only if the protected run itself
+completed successfully.
