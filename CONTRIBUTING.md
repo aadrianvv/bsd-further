@@ -52,9 +52,10 @@ qualified single-backtick name literals, such as a name passed to `mkConst`
 or to a tactic helper. A raw name literal can survive elaboration even when
 the declaration it refers to has been removed.
 
-Review each warning: the check uses source text, so a moved declaration,
-documentation, or a name used for a different purpose can produce a warning.
-It misses names assembled at runtime (for example by appending a suffix) and
+Review each warning: the check masks comments and string literals, but uses
+source text rather than Lean's resolver. A moved declaration or a raw name used
+for a different purpose can still produce a warning. It misses names inside
+string interpolations or assembled at runtime (for example by appending a suffix), and
 does not check whether a name is visible in the tactic consumer. No warnings
 does not establish that pruning was safe. Build the relevant consumer when
 possible. To run the synthetic tests, use

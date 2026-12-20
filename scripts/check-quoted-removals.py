@@ -42,19 +42,62 @@ def removed_decls(base, head):
     return names
 
 
+NON_CODE = re.compile(r"""/-|--|(?<![\w'])r\#*"|"|'(?:\\.|[^\\'\n])'|«""")
+COMMENT_EDGE = re.compile(r"/-|-/")
+
+
+def mask_non_code(source):
+    """Blank comments and literals without moving line numbers."""
+    chunks = []
+    pos = 0
+    while match := NON_CODE.search(source, pos):
+        start, stop = match.span()
+        token = match[0]
+        if token == "/-":
+            depth = 1
+            while depth and (edge := COMMENT_EDGE.search(source, stop)):
+                stop = edge.end()
+                depth += 1 if edge[0] == "/-" else -1
+            if depth:
+                stop = len(source)
+        elif token == "--":
+            end = source.find("\n", stop)
+            stop = len(source) if end < 0 else end
+        elif token == '"':
+            while stop < len(source):
+                char = source[stop]
+                stop += 1
+                if char == "\\":
+                    stop = min(stop + 1, len(source))
+                elif char == '"':
+                    break
+        elif token.startswith("r"):
+            end_token = '"' + token[1:-1]
+            end = source.find(end_token, stop)
+            stop = len(source) if end < 0 else end + len(end_token)
+        elif token == "«":
+            end = source.find("»", stop)
+            stop = len(source) if end < 0 else end + 1
+        chunks.extend((source[pos:start], re.sub(r"[^\n]", " ", source[start:stop])))
+        pos = stop
+    return "".join(chunks) + source[pos:]
+
+
 def references(head):
-    # NUL-delimited git grep avoids ambiguity with punctuation in paths.
+    # Preselect candidate files with Git, then mask full sources so multi-line
+    # comments and raw strings retain their lexical context.
     p = subprocess.run(
-        ("git", "grep", "-z", "-n", "-F", "`OAI.", head, "--", SOURCE),
+        ("git", "grep", "-z", "-l", "-F", "\x60OAI.", head, "--", SOURCE),
         check=False, capture_output=True, text=True,
     )
     if p.returncode == 1:  # no matches
         return
     p.check_returncode()
-    for row in p.stdout.rstrip("\n").split("\n"):
-        path, line, source = row.split("\0", 2)
-        for ref in RAW.findall(source):
-            yield path.removeprefix(head + ":"), line, ref
+    for path in p.stdout.rstrip("\0").split("\0"):
+        source = mask_non_code(git("show", path))
+        for line, text in enumerate(source.split("\n"), 1):
+            for ref in RAW.findall(text):
+                yield path.removeprefix(head + ":"), line, ref
 
 
 @lru_cache(maxsize=None)

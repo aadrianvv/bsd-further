@@ -52,6 +52,27 @@ class QuotedRemovalsTest(unittest.TestCase):
             "declaration header removed in OAI/Provider.lean" for n in (1, 2)
         ])
 
+    def test_only_code_quotes_are_reported_with_original_line_numbers(self):
+        quote = chr(96) + "OAI.Provider.needed"
+        code = "\n".join([
+            f"-- {quote}",
+            f"/-! outer /- nested {quote} -/",
+            f"still in the outer comment {quote} -/",
+            f'def ordinary := "escaped quote \\" and {quote}"',
+            f'def raw := r#"raw string {quote}',
+            f'more raw string {quote}"#',
+            f'def real := mkConst {quote} -- {quote}',
+            f'def commentFollowedByCode := /- {quote} -/ useName {quote}',
+        ])
+        result = self.prune(
+            "namespace OAI.Provider\ntheorem needed : True := trivial\nend OAI.Provider\n",
+            {"OAI/Tactic.lean": code},
+        )
+        self.assertEqual(result, [
+            f"OAI/Tactic.lean:{n}: retained quote OAI.Provider.needed; "
+            "declaration header removed in OAI/Provider.lean" for n in (7, 8)
+        ])
+
     def test_namespace_collision_does_not_warn(self):
         result = self.prune(
             "namespace OAI.Other\ntheorem needed : True := trivial\nend OAI.Other\n",
