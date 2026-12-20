@@ -1,0 +1,12 @@
+name = "liveness"
+defaultTargets = ["dump", "twins"]
+
+[[lean_exe]]
+name = "dump"
+root = "Dump"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "twins"
+root = "Twins"
+supportInterpreter = true
