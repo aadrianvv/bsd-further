@@ -1,6 +1,7 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Single.DB
-import OAI.NumberTheory.BSD.RADCOM.Rank.On.Compact
+import OAI.NumberTheory.BSD.RADCOM.Rank.On.Window
 import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Rank
 
 /-!
@@ -15,7 +16,7 @@ necessary.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Cones.Single.Frame
-open Set DiagBound
+open Set DiagBound Filter Topology
 
 variable {Λ L M : Type*} [Lattice L] [Lattice M]
 
@@ -122,16 +123,37 @@ theorem Regular.dbAt [OrderBot L] (h : F.Regular B r m a c)
   rw [h.grid.root,lo,zero,sub_zero] at eq
   rw [← eq]
   let ok := Allowed B (fun _ => True) u t s d
-  let f (T : Finset (Test Λ)) := T.filter ok
-  choose x xm xu xt xc using (fun T => diag v (tests := f T)
-    (fun _ h => (Finset.mem_filter.mp h).2))
-  obtain ⟨y,_,lim,ge⟩ := h.isRank.exists_upper_limit (f := x)
-    (fun T => ⟨by rw [lo]; exact bot_le,xm T⟩)
-  refine ⟨y,bot_le,lim _ (.of_forall xu), ?_, ?_⟩
-  · intro R hv
-    exact lim _ ((Filter.eventually_ge_atTop ({R} : Finset (Test Λ))).mono fun T hT =>
-      xt T R (Finset.mem_filter.mpr ⟨hT (by simp), hv⟩))
-  · rw [sub_le_comm]
-    exact ge _ (.of_forall fun T => sub_le_comm.mp (xc T))
+  let W := RankWindow h.isRank
+  let cap : W := ⟨_, h.grid.bound (Box.box_le.mpr ⟨le_rfl, v.u_le⟩)⟩
+  let rect (R : {R : Test Λ // ok R}) : W :=
+    ⟨F.rect R.val.g R.val.y R.val.z (B.box R.val.h),
+      h.nested_rect.mem h.grid (Box.box_le.mpr ⟨le_rfl, R.property.h_le⟩)⟩
+  let y (T : Finset {R : Test Λ // ok R}) : W := cap ⊓ T.inf rect
+  have anti : Antitone y := fun _ _ hT => inf_le_inf le_rfl (Finset.antitone_inf rect hT)
+  let Y := ⨅ T, y T
+  have Yle T : Y ≤ y T := iInf_le y T
+  refine ⟨Y.val, bot_le, (Yle ∅).trans inf_le_left, ?_, ?_⟩
+  · intro R hR
+    let i : {R : Test Λ // ok R} := ⟨R,hR⟩
+    exact (Yle {i}).trans (inf_le_right.trans (Finset.inf_le (Finset.mem_singleton_self i)))
+  · have hlo : r F.lo = 0 := by rw [lo, zero]
+    have hlim := (OAI.NumberTheory.HeckeWeil.AR.continuous_len.tendsto Y).comp
+      (tendsto_atTop_iInf anti)
+    have hcost : r F.hi - r F.hi * frac B a c u t s d ≤
+        OAI.NumberTheory.HeckeWeil.AR.len Y := by
+      apply ge_of_tendsto hlim
+      exact Filter.Eventually.of_forall fun T => by
+        obtain ⟨x, xm, xu, xt, xc⟩ :=
+          diag v (tests := T.image Subtype.val) (by
+            intro R hR
+            obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hR
+            exact i.property)
+        let X : W := ⟨x, ⟨by rw [lo]; exact bot_le, xm⟩⟩
+        have hxy : X ≤ y T := le_inf xu
+          (Finset.le_inf fun i hi => xt _ (Finset.mem_image_of_mem _ hi))
+        rw [Function.comp_apply, RankWindow.len_eq, hlo, sub_zero]
+        exact (sub_le_comm.mp xc).trans (h.isRank.mono X.mem (y T).mem hxy)
+    rw [RankWindow.len_eq, hlo, sub_zero] at hcost
+    exact sub_le_comm.mpr hcost
 
 end OAI.NumberTheory.BSD.RADCOM.Cones.Single.Frame
