@@ -2,7 +2,7 @@
 module
 
 import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Laplace
-import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Formula
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 public import OAI.NumberTheory.RankCircuits.Analytic.DirSeries
 public import OAI.NumberTheory.RankCircuits.Window.Kernel
@@ -145,7 +145,7 @@ lemma tent_lap (hs : 0 < s.re) {y : ℝ} (hy : width < y) :
       (moment_regular h).2).differentiableWithinAt
   refine (left.analyticOnNhd (DirSeries.half_open _)).eqOn_of_preconnected_of_frequently_eq
     (right.analyticOnNhd (DirSeries.half_open _)) (DirSeries.half_conn _)
-    (z₀ := ((1 : ℝ) : ℂ)) (by simp) (Zeta.axis_freq _ 1 ?_) hs
+    (z₀ := ((1 : ℝ) : ℂ)) (by simp) (DirSeries.axis_freq _ 1 ?_) hs
   intro a ha
   have hp := zero_lt_one.trans ha
   have h0 := width_pos.trans hy

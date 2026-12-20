@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -141,6 +142,16 @@ lemma half_open (x : ℝ) : IsOpen {s : ℂ | x < s.re} :=
 
 lemma half_conn (x : ℝ) : IsPreconnected {s : ℂ | x < s.re} :=
   (convex_halfSpace_gt Complex.reLm.isLinear x).isPreconnected
+
+lemma axis_freq (P : ℂ → Prop) (x : ℝ) (h : ∀ y : ℝ, x < y → P y) :
+    ∃ᶠ s in 𝓝[≠] (x : ℂ), P s := by
+  have ht : Tendsto Complex.ofReal (𝓝[>] x) (𝓝[≠] (x : ℂ)) :=
+    tendsto_nhdsWithin_iff.mpr
+      ⟨(Complex.continuous_ofReal.tendsto x).mono_left nhdsWithin_le_nhds,
+        (eventually_mem_nhdsWithin).mono (fun _ hy ↦ Complex.ofReal_injective.ne (ne_of_gt hy))⟩
+  intro hn
+  obtain ⟨y, hy, hny⟩ := ((eventually_mem_nhdsWithin).and (ht.eventually hn)).exists
+  exact hny (h y hy)
 
 lemma Abs.hasDerivAt (h : Abs c σ) (hs : σ < s.re) :
     HasDerivAt (total c) (-total (DirSeries.diff c) s) s := by

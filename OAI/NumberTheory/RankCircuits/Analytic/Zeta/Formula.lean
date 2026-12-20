@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Euler
@@ -109,14 +110,7 @@ lemma form_jet (hs : 1 < s.re) :
     ((hasDerivAt_id' s).sub_const 1) (sub_ne_zero.mpr hne))).mul (Jet.of_exp (deriv_logits K hs))
 
 lemma axis_freq (P : ℂ → Prop) (x : ℝ) (h : ∀ y : ℝ, x < y → P y) :
-    ∃ᶠ s in 𝓝[≠] (x : ℂ), P s := by
-  have ht : Tendsto ofReal (𝓝[>] x) (𝓝[≠] (x : ℂ)) :=
-    tendsto_nhdsWithin_iff.mpr
-      ⟨(continuous_ofReal.tendsto x).mono_left nhdsWithin_le_nhds,
-        (eventually_mem_nhdsWithin).mono (fun _ hy ↦ ofReal_injective.ne (ne_of_gt hy))⟩
-  intro hn
-  obtain ⟨y, hy, hny⟩ := ((eventually_mem_nhdsWithin).and (ht.eventually hn)).exists
-  exact hny (h y hy)
+    ∃ᶠ s in 𝓝[≠] (x : ℂ), P s := DirSeries.axis_freq P x h
 
 lemma formula (hs : 1 < s.re) : xi K s = form K s := by
   have hd : DifferentiableOn ℂ (form K) {z | 1 < z.re} :=
