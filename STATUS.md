@@ -202,6 +202,23 @@ Put the real binaries for the pinned Lean and Lake, the standalone
 is not the command for this Lean 4.34.1 project. BSD.json disables the optional
 Nanoda kernel. The runner also needs Python 3 for the guard self-test.
 
+For the standalone tools, build this release-era Comparator revision in a
+separate directory, with the **real Lean 4.34.1 binaries** already on `PATH`
+(a version-manager shim would instead select Comparator's 4.34.0 toolchain):
+
+```sh
+git clone https://github.com/leanprover/comparator.git
+cd comparator
+git checkout --detach d03acab154d269c06e60e4de7e4cc85deebff94b
+lake build comparator lean4export
+export PATH="$PWD/.lake/build/bin:$PWD/.lake/packages/lean4export/.lake/build/bin:$PATH"
+```
+
+This revision's Lake manifest pins `lean4export` at
+`076e8e57707e813375e8f9da8bf989799ace9680`. Install Landrun separately from its
+[upstream project](https://github.com/Zouuup/landrun); record the revision used.
+Then return to the fresh BSD checkout.
+
 ```sh
 # Bash. Keep the log outside the checkout.
 set -o pipefail
