@@ -2,7 +2,9 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.Scene
-public import OAI.NumberTheory.RankCircuits.QPrice
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Movement
+public import OAI.NumberTheory.RankCircuits.QPrice.Operations
+public import OAI.NumberTheory.RankCircuits.QPrice.Nonarch
 public import OAI.NumberTheory.RankCircuits.Place
 
 @[expose] public section

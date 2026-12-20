@@ -4,6 +4,15 @@ public import OAI.NumberTheory.EllipticRank.Inv.Palette
 public import OAI.NumberTheory.EllipticRank.Gems.Token
 public import OAI.NumberTheory.EllipticRank.Gems.Laws
 public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Init
+
+public section
+
+/-- Rules for computing slot list size/total, slots and similar
+(bookkeeping, not prices). -/
+register_simp_attr slot_simp
+
+end
 
 @[expose] public section
 noncomputable section

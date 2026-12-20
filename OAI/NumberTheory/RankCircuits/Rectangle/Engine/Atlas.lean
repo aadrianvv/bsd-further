@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Standard
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Depth
-public meta import OAI.Internal.ProofLocalInstance
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,7 @@
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Page
-public import OAI.NumberTheory.HeckeWeil.Flats.Wire
+public import OAI.NumberTheory.HeckeWeil.Flats.Wire.Int
+public import OAI.NumberTheory.HeckeWeil.Flats.Wire.Derive
 
 /-! Regrouping pointwise products summing local variables. -/
 

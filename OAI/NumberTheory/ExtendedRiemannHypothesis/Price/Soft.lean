@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
@@ -322,5 +323,19 @@ lemma continuous_soft (hw : 0 ≤ w) : Continuous (soft (I := I) w) := by
   simp only [ite_eq_right hp.ne']
   exact (continuous_scaleBot hp).comp (continuous_logBot.comp (continuous_finsetSum _ fun i _ =>
     continuous_expBot.comp ((continuous_scaleBot (inv_pos.mpr hp)).comp (continuous_apply i))))
+
+end OAI.NumberTheory.ExtendedRiemannHypothesis
+
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis
+
+/-- Homogeneity of the soft maximum under positive scaling. -/
+lemma scaleBot_soft {I : Type*} [Fintype I] {a : ℝ} (ha : 0 < a)
+    (w : ℝ) (c : I → WithBot ℝ) :
+    scaleBot a (soft w c) = soft (a * w) (fun i => scaleBot a (c i)) := by
+  by_cases hw : w = 0
+  · rw [hw, mul_zero, soft_zero, soft_zero]
+    exact Finset.apply_sup_eq_sup_comp _ (scaleBot_mono ha.le).map_sup (scaleBot_bot a)
+  rw [soft, soft, ite_eq_right hw, ite_eq_right (mul_ne_zero ha.ne' hw), scaleBot_scaleBot]
+  simp only [scaleBot_scaleBot, mul_inv_rev, inv_mul_cancel_right₀ ha.ne']
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis

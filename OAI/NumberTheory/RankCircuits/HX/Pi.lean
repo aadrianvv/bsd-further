@@ -2,7 +2,7 @@
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
-public import OAI.NumberTheory.RankCircuits.NSA.Licit
+public import OAI.NumberTheory.RankCircuits.NSA.Legal
 public import OAI.NumberTheory.RankCircuits.HX.Hom
 
 /-!
@@ -14,6 +14,16 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.inferInstanceAs.wrap.reuseSubInstances false
+
+namespace OAI.NumberTheory.RankCircuits.NSA
+open NSA
+
+/-- Variant of `legal` for use as a simp discharger. Also tries to unfold
+`autoParam`. Example: `simp (disch := licit)`. -/
+scoped macro &"licit" : tactic =>
+  `(tactic| ((try unfold autoParam); with_unfolding_all legal))
+
+end OAI.NumberTheory.RankCircuits.NSA
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA

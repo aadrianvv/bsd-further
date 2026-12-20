@@ -1,5 +1,6 @@
 module
-public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Base
+public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Families
+public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Signs
 
 @[expose] public section
 noncomputable section

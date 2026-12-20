@@ -2,7 +2,11 @@
 module
 public import OAI.NumberTheory.RankCircuits.Square.Yard.Graded
 public import OAI.NumberTheory.RankCircuits.Square.Yard.Pi
-public import OAI.NumberTheory.RankCircuits.Square.WC
+public import OAI.NumberTheory.RankCircuits.Square.WC.PolePi
+public import OAI.NumberTheory.RankCircuits.Square.WC.Damage
+public import OAI.NumberTheory.RankCircuits.Square.WC.Tilt
+public import OAI.NumberTheory.RankCircuits.Square.WC.Reclip
+public import OAI.NumberTheory.RankCircuits.Square.WC.Free
 public import OAI.NumberTheory.RankCircuits.Square.Modify.Pi
 public import OAI.NumberTheory.RankCircuits.Square.Modify.Grade
 

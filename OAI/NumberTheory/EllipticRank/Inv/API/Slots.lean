@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Contract
-public import OAI.NumberTheory.EllipticRank.Inv.API.Attr
 
 @[expose] public section
 noncomputable section

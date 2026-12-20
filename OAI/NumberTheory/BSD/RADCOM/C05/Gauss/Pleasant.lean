@@ -1,10 +1,20 @@
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Defs
+public import Mathlib.Init
 
 /-!
 # Pleasant functions
 -/
+
+public section
+
+/-- Linearity of averages: move sums, linear maps, constant factors,
+etc. through averages, and simplify averages of constants
+(for probability measures). -/
+register_simp_attr avg_pull
+
+end
 
 noncomputable section
 open MeasureTheory ProbabilityTheory

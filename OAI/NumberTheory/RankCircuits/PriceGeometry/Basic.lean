@@ -3,7 +3,7 @@ module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Movement
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Scale
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 public import OAI.NumberTheory.RankCircuits.QPrice.Nonarch
 public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs
 
