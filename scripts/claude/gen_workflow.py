@@ -38,14 +38,20 @@ PLAN_STEPS = '''      - uses: %(checkout)s
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -c 'import numpy' 2>/dev/null || python3 -m pip install --quiet --user numpy
-          bases="$(grep -E '^[0-9]+$' scripts/claude/base-run 2>/dev/null | paste -sd' ' || true)"
+          # base-run lines: RUN (objects in obj-*, manifests in man-*) or RUN:ARTIFACT (all objects in the one
+          # artifact with that id; its records are in scripts/claude/base-manifest.json.zst, no API call needed)
+          bases="$(grep -E '^[0-9]+(:[0-9]+)?$' scripts/claude/base-run 2>/dev/null | paste -sd' ' || true)"
           echo "bases=$bases" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/man/a000"
+          if [ -f scripts/claude/base-manifest.json.zst ] && grep -qE '^[0-9]+:[0-9]+$' scripts/claude/base-run; then
+            zstd -dc scripts/claude/base-manifest.json.zst > "$RUNNER_TEMP/man/a000/base.json"
+          fi
           i=0
           for r in $bases; do
             i=$((i+1))
-            gh run download "$r" --repo "$GITHUB_REPOSITORY" --pattern 'man-*' --dir "$RUNNER_TEMP/man/$(printf 'b%%03d' "$i")" || echo "no manifests in run $r"
+            case "$r" in *:*) continue ;; esac
+            bash scripts/claude/fetch.sh run "$r" 'man-*' "$RUNNER_TEMP/man/$(printf 'b%%03d' "$i")"
           done
-          mkdir -p "$RUNNER_TEMP/man"
           python3 scripts/claude/plan.py . --manifests "$RUNNER_TEMP/man" --out "$RUNNER_TEMP/plan" --roots-file scripts/claude/roots --minutes 8%(extra)s'''
 for k in range(1, W + 1):
     cond = '' if k == 1 else f"\n    if: ${{{{ !cancelled() && needs.plan{k-1}.result == 'success' && needs.plan{k-1}.outputs.finished != 'true' }}}}"
@@ -103,10 +109,13 @@ out.append(f'''
     timeout-minutes: 200
     steps:
 ''' + PLAN_STEPS % dict(checkout=CHECKOUT, down=DOWN, extra='''
-          full=false
-          if [ ! -s scripts/claude/roots ] && grep -q '^complete=true' "$GITHUB_OUTPUT"; then full=true; fi
-          echo "full=$full" >> "$GITHUB_OUTPUT"''') + f'''
-      - if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+          # pack: a build of the whole cone, complete or not, leaves its objects in one file for later runs
+          full=false; pack=false
+          if [ ! -s scripts/claude/roots ]; then pack=true; fi
+          if [ $pack = true ] && grep -q '^complete=true' "$GITHUB_OUTPUT"; then full=true; fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "pack=$pack" >> "$GITHUB_OUTPUT"''') + f'''
+      - if: ${{{{ steps.plan.outputs.pack == 'true' }}}}
         uses: ./.github/actions/claude-build
         with:
           minutes: '5'
@@ -118,9 +127,9 @@ out.append(f'''
           lean -DautoImplicit=false checks/Proof.lean | tee "$RUNNER_TEMP/proof.txt"
           {{ echo '### checks/Proof.lean'; echo '```'; cat "$RUNNER_TEMP/proof.txt"; echo '```'; }} >> "$GITHUB_STEP_SUMMARY"
       - name: All objects in one file
-        if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+        if: ${{{{ steps.plan.outputs.pack == 'true' }}}}
         run: tar -I 'zstd -T0 -6' -cf "$RUNNER_TEMP/out.tar.zst" out && ls -la "$RUNNER_TEMP/out.tar.zst"
-      - if: ${{{{ steps.plan.outputs.full == 'true' }}}}
+      - if: ${{{{ steps.plan.outputs.pack == 'true' }}}}
         uses: {UP}
         with:
           name: out

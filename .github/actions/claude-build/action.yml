@@ -48,8 +48,11 @@ runs:
       run: |
         i=0
         for r in $BASES; do
-          i=$((i+1))
-          gh run download "$r" --repo "$GITHUB_REPOSITORY" --pattern 'obj-*' --dir "$RUNNER_TEMP/prev/$(printf 'b%03d' "$i")" || echo "no objects in run $r"
+          i=$((i+1)); d="$RUNNER_TEMP/prev/$(printf 'b%03d' "$i")"
+          case "$r" in
+            *:*) bash scripts/claude/fetch.sh artifact "${r##*:}" "$d" ;;
+            *)   bash scripts/claude/fetch.sh run "$r" 'obj-*' "$d" ;;
+          esac
         done
     - name: Build
       shell: bash
@@ -61,7 +64,11 @@ runs:
         mkdir -p out
         if [ -d "$RUNNER_TEMP/prev" ]; then
           find "$RUNNER_TEMP/prev" -name '*.tar.zst' | sort > "$RUNNER_TEMP/prev.txt"
-          while read -r f; do tar --zstd -xf "$f" -C out; rm -f "$f"; done < "$RUNNER_TEMP/prev.txt"
+          while read -r f; do
+            # out.tar.zst is the single file of a whole build and carries the leading folder
+            if [ "$(basename "$f")" = out.tar.zst ]; then tar --zstd -xf "$f" -C out --strip-components=1; else tar --zstd -xf "$f" -C out; fi
+            rm -f "$f"
+          done < "$RUNNER_TEMP/prev.txt"
         fi
         echo "restored $(find out -name '*.stamp' | wc -l) modules"
         export BSD_LEAN="$(command -v lean)"
