@@ -200,48 +200,5 @@ theorem iso_diag (ia : a.Iso) (id : d.Iso) : (s.diag t a d).Iso :=
 
 end
 
-theorem mat_eta (hf : f :ₒ s.total ⟶ t.total) :
-    s.mat t (t.p0 ⊚ f ⊚ s.i0) (t.p0 ⊚ f ⊚ s.i1)
-      (t.p1 ⊚ f ⊚ s.i0) (t.p1 ⊚ f ⊚ s.i1) = f := by
-  refine Arr.ext (by wt) (by wt) fun z => ?_
-  simp only [mat_apply, comp_apply]
-  rwₒ [← map_add, ← map_add t.p1.run, ← map_add, ← zip, zip_p, zip_p, apply_id, id_apply]
-
-theorem entry00 (h : s.Fits t a b c d) :
-    t.p0 ⊚ s.mat t a b c d ⊚ s.i0 = a := by
-  refine Arr.ext (by wt) (by wt) fun x => ?_
-  rwₒ [comp_apply, comp_apply, ← zip_zero_right, mat_zip h, p0_zip,
-    map_zero, add_zero, id_apply]
-
-theorem entry01 (h : s.Fits t a b c d) :
-    t.p0 ⊚ s.mat t a b c d ⊚ s.i1 = b := by
-  refine Arr.ext (by wt) (by wt) fun x => ?_
-  rwₒ [comp_apply, comp_apply, ← zip_zero_left, mat_zip h, p0_zip,
-    map_zero, zero_add, id_apply]
-
-theorem entry10 (h : s.Fits t a b c d) :
-    t.p1 ⊚ s.mat t a b c d ⊚ s.i0 = c := by
-  refine Arr.ext (by wt) (by wt) fun x => ?_
-  rwₒ [comp_apply, comp_apply, ← zip_zero_right, mat_zip h, p1_zip,
-    map_zero, add_zero, id_apply]
-
-theorem entry11 (h : s.Fits t a b c d) :
-    t.p1 ⊚ s.mat t a b c d ⊚ s.i1 = d := by
-  refine Arr.ext (by wt) (by wt) fun x => ?_
-  rwₒ [comp_apply, comp_apply, ← zip_zero_left, mat_zip h, p1_zip,
-    map_zero, zero_add, id_apply]
-
-theorem eq_mat_iff (hf : f :ₒ s.total ⟶ t.total) (h : s.Fits t a b c d) :
-    f = s.mat t a b c d ↔
-      t.p0 ⊚ f ⊚ s.i0 = a ∧ t.p0 ⊚ f ⊚ s.i1 = b ∧
-      t.p1 ⊚ f ⊚ s.i0 = c ∧ t.p1 ⊚ f ⊚ s.i1 = d := by
-  constructor
-  · rintro rfl; exact ⟨entry00 h, entry01 h, entry10 h, entry11 h⟩
-  · rintro ⟨rfl, rfl, rfl, rfl⟩; exact (mat_eta hf).symm
-
-theorem mat_inj (h : s.Fits t a b c d) (h' : s.Fits t a' b' c' d') :
-    s.mat t a b c d = s.mat t a' b' c' d' ↔ a = a' ∧ b = b' ∧ c = c' ∧ d = d' := by
-  rwₒ [eq_mat_iff _ h', entry00 h, entry01 h, entry10 h, entry11 h]
-
 end Fork
 end OAI.NumberTheory.BSD.RADCOM.Sheet

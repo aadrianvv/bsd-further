@@ -71,17 +71,15 @@ theorem box_mul [C.Rectangle]
     s.box U V * W = (s.mulRight X).box (U * W) (V * W) := by
   rwₒ [box_eq, sup_mul_cut, box_eq, mulRight_i0, mulRight_i1, map_mul_id, map_mul_id]
 
+/-- Distribute the tensor product over the four summands of the block matrix. -/
 theorem mat_mul (h : s.Fits t a b c d) (hf : f :ₒ X ⟶ Y) :
     s.mat t a b c d * f =
       (s.mulRight X).mat (t.mulRight Y) (a*f) (b*f) (c*f) (d*f) := by
-  refine (eq_mat_iff (by wt) (by wt)).mpr ⟨?_, ?_, ?_, ?_⟩
-  all_goals
-    simp only [mulRight_i0, mulRight_i1, mulRight_p0, mulRight_p1]
+  unfold mat
+  simp only [mulRight_i0, mulRight_i1, mulRight_p0, mulRight_p1]
+  rwₒ [add_mul_arr, add_mul_arr, add_mul_arr]
+  congr 1 <;> congr 1 <;>
     rwₒ [← comp_mul_comp, ← comp_mul_comp, comp_id, id_comp]
-  · rw [entry00 h]
-  · rw [entry01 h]
-  · rw [entry10 h]
-  · rw [entry11 h]
 
 theorem diag_mul (ha : a :ₒ s.left ⟶ t.left) (hd : d :ₒ s.right ⟶ t.right) (hf : f :ₒ X ⟶ Y) :
     s.diag t a d * f =
@@ -119,14 +117,11 @@ theorem mul_box [C.Rectangle]
 theorem mul_mat (h : s.Fits t a b c d) (hf : f :ₒ X ⟶ Y) :
     f * s.mat t a b c d =
       (s.mulLeft X).mat (t.mulLeft Y) (f*a) (f*b) (f*c) (f*d) := by
-  refine (eq_mat_iff (by wt) (by wt)).mpr ⟨?_, ?_, ?_, ?_⟩
-  all_goals
-    simp only [mulLeft_i0, mulLeft_i1, mulLeft_p0, mulLeft_p1]
+  unfold mat
+  simp only [mulLeft_i0, mulLeft_i1, mulLeft_p0, mulLeft_p1]
+  rwₒ [mul_add_arr, mul_add_arr, mul_add_arr]
+  congr 1 <;> congr 1 <;>
     rwₒ [← comp_mul_comp, ← comp_mul_comp, comp_id, id_comp]
-  · rw [entry00 h]
-  · rw [entry01 h]
-  · rw [entry10 h]
-  · rw [entry11 h]
 
 theorem mul_diag (ha : a :ₒ s.left ⟶ t.left) (hd : d :ₒ s.right ⟶ t.right) (hf : f :ₒ X ⟶ Y) :
     f * s.diag t a d =
