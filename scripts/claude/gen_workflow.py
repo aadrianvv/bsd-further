@@ -112,6 +112,7 @@ out.append(f'''
           minutes: '5'
           base-runs: ${{{{ steps.plan.outputs.bases }}}}
       - name: Check the theorem and its axioms
+        shell: bash
         if: ${{{{ steps.plan.outputs.full == 'true' }}}}
         run: |
           export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
