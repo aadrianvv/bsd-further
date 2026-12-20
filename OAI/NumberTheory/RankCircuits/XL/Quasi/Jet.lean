@@ -1,8 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.RingTheory.Smooth.Field
 import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.TrivSqZeroExt.Ideal
 
 /-!
 # Extending a partial derivation in characteristic zero
@@ -74,17 +76,7 @@ theorem extend_jet {B : Type} [CommRing B]
           rw [DualNumber.snd_mul,hu,iu,hv,iv,map_add,map_mul,map_mul]⟩ }
   let p := (fstHom K K K).toRingHom
   have hp : Function.Surjective p := fun x => ⟨⟨x,0⟩, rfl⟩
-  have hn : IsNilpotent (RingHom.ker p) := by
-    refine ⟨2, ?_⟩
-    refine (pow_two (RingHom.ker p)).trans ?_
-    apply bot_unique
-    apply Ideal.mul_le.mpr
-    intro x hx y hy
-    change fst x = 0 at hx
-    change fst y = 0 at hy
-    change x*y = 0
-    exact TrivSqZeroExt.ext (by rw [fst_mul,hx,zero_mul,fst_zero]) (by
-      rw [DualNumber.snd_mul,hx,hy,zero_mul,mul_zero,add_zero,snd_zero])
+  have hn : IsNilpotent (RingHom.ker p) := ⟨2, kerIdeal_sq K K⟩
   have hi : Function.Injective ((p.comp R.subtype) : R → K) := by
     rw [injective_iff_map_eq_zero]
     rintro ⟨u,x,a,h,hu,hv⟩ he
@@ -94,10 +86,7 @@ theorem extend_jet {B : Type} [CommRing B]
     exact Subtype.ext (TrivSqZeroExt.ext he (hv.trans (map_zero j)))
   obtain ⟨s,sp,sr⟩ := section_over p hp hn R hi
   change ∀ x, fst (s x) = x at sp
-  let d : K →+ K :=
-    { toFun := fun x => snd (s x)
-      map_zero' := by rw [map_zero,snd_zero]
-      map_add' := fun x y => by rw [map_add,snd_add] }
+  let d := (sndHom K K).toAddMonoidHom.comp s.toAddMonoidHom
   let δ : Derivation ℤ K K :=
     { toLinearMap := d.toIntLinearMap
       map_one_eq_zero' := by
