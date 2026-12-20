@@ -102,15 +102,10 @@ private lemma lift_score (s : Finset Plane) (g : ∀ i, Gen K (D i)) (i)
 
 theorem sumView_score (s : Finset Plane) (g : ∀ i, Gen K (D i)) :
     (sumView s g).Score (fun x => (g x.1).s x.2) := by
-  have h (u : Finset I) :
-      (sumView s g).Score (fun x => ∑ i ∈ u, lift g i (g i).s x) := by
-    induction u using Finset.induction_on with
-    | empty => simp only [Finset.sum_empty]; exact .const _
-    | insert i u hi ih =>
-        simp only [Finset.sum_insert hi]
-        exact .add (lift_score s g i (g i).hs) ih
   let := Fintype.ofFinite I
-  simpa [lift] using h Finset.univ
+  simpa [lift] using
+    View.Score.sum (V := sumView s g) (u := fun i => lift g i (g i).s) Finset.univ
+      (fun i _ => lift_score s g i (g i).hs)
 
 variable [Field K]
 

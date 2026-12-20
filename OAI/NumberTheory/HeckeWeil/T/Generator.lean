@@ -1,8 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Defs
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Expansion
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Algebra.BigOperators.Pi
 
 /-!
 # Scored prices and generators
@@ -35,6 +37,17 @@ lemma Score.comap {Y : Type} {W : View S Y} (hs : V.Score s)
   | const => exact .const _
   | site a hs => exact .site a fun _ _ he => hs (h he)
   | add _ _ i j => exact .add i j
+
+lemma Score.sum {I : Type*} (s : Finset I) {u : I → X → ℝ}
+    (h : ∀ i ∈ s, V.Score (u i)) : V.Score (fun x => ∑ i ∈ s, u i x) := by
+  rw [← Finset.sum_fn]
+  exact s.sum_induction u V.Score (fun _ _ h₁ h₂ => h₁.add h₂) (.const 0) h
+
+lemma Score.pi {I : Type} [Fintype I] {A : I → Type} {V : ∀ i, View S (A i)}
+    {f : ∀ i, A i → ℝ} (hf : ∀ i, (V i).Score (f i)) :
+    (View.pi V).Score (fun x => ∑ i, f i (x i)) :=
+  Score.sum (V := View.pi V) (u := fun i x => f i (x i)) _ fun i _ =>
+    (hf i).comap (W := View.pi V) (· i) (fun _ _ _ e => e i)
 
 lemma Score.map {B : Type} (hs : V.Score s) (f : S → B) : (V.map f).Score s := by
   induction hs with

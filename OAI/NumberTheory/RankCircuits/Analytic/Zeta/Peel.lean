@@ -1,9 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Growth
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.Complex.AbsMax
+
+import OAI.NumberTheory.HeckeWeil.E1.Zeros
 
 /-! Peeling zeros on dyadic disks. -/
 
@@ -13,9 +16,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Zeta
 
-
 open Complex Metric Filter Set
-open scoped Topology
+open scoped Topology Classical
 
 variable (K : Type*) [Field K] [NumberField K] [IsGalois ℚ K]
 
@@ -31,15 +33,19 @@ lemma normxi_entire : Differentiable ℂ (normxi K) :=
 lemma normxi_zero : normxi K 0 = 1 := by
   rw [normxi, ← xi_symm, sub_zero, xi_one, div_self (pole_ne K)]
 
+private def rootEquiv (K : Type*) [Field K] [NumberField K] :
+    Spectrum K ≃ HeckeWeil.E1.Root (normxi K) where
+  toFun w := ⟨w.1,w.2⟩
+  invFun r := ⟨r.val,r.idx⟩
+  left_inv := fun ⟨_,_⟩ => rfl
+  right_inv := fun ⟨_,_⟩ => rfl
+
+private lemma normxiEntire : HeckeWeil.E1.Entire (normxi K) :=
+  ⟨normxi_entire K, ⟨0, by simp [normxi_zero]⟩⟩
+
 lemma order_cast (z : ℂ) :
-    (analyticOrderNatAt (normxi K) z : ℕ∞) = analyticOrderAt (normxi K) z := by
-  apply ENat.natCast_toNat
-  intro h
-  have h0 := (AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero z
-    (normxi_entire K).analyticAt).mp h
-  have h1 := normxi_zero K
-  rw [h0] at h1
-  simp at h1
+    (analyticOrderNatAt (normxi K) z : ℕ∞) = analyticOrderAt (normxi K) z :=
+  Nat.cast_analyticOrderNatAt ((normxiEntire K).finite_ord z)
 
 variable {K}
 
@@ -47,12 +53,8 @@ namespace Spectrum
 variable (w : Spectrum K)
 abbrev z := w.1
 
-lemma root : xi K w.z = 0 := by
-  have h : analyticOrderAt (normxi K) w.z ≠ 0 := by
-    rw [← order_cast]
-    exact_mod_cast (lt_of_le_of_lt (Nat.zero_le _) w.2.isLt).ne'
-  have hz := (analyticOrderAt_ne_zero.mp h).2
-  exact (div_eq_zero_iff.mp hz).resolve_right (pole_ne K)
+lemma root : xi K w.z = 0 :=
+  (div_eq_zero_iff.mp (HeckeWeil.E1.Root.zero ((rootEquiv K) w))).resolve_right (pole_ne K)
 
 lemma strip : w.z.re ∈ Ioo (0 : ℝ) 1 := zeros_strip K w.root
 
@@ -102,29 +104,36 @@ structure Residual (S : Finset (Spectrum K)) (g : ℂ → ℂ) : Prop where
   factor (s) : normxi K s = (∏ w ∈ S, w.sheet s) * g s
   ord (s) : analyticOrderAt g s = missing S s
 
+omit [IsGalois ℚ K] in
+private lemma missing_eq_card (S : Finset (Spectrum K)) (s : ℂ) :
+    missing S s = ((HeckeWeil.E1.Root.atVal (normxi K) s) \
+      S.map (rootEquiv K).toEmbedding).card := by
+  let e : Fin (analyticOrderNatAt (normxi K) s) ↪ Spectrum K :=
+    ⟨fun n => ⟨s,n⟩, fun i j h => by cases h; rfl⟩
+  have he : HeckeWeil.E1.Root.atVal (normxi K) s = (Finset.univ.map e).map
+      (rootEquiv K).toEmbedding := by rw [Finset.map_map]; rfl
+  rw [he, ← Finset.map_sdiff, Finset.sdiff_eq_filter, Finset.filter_map,
+    Finset.card_map, Finset.card_map, Finset.natCast_card_filter, missing]
+  apply Finset.sum_congr rfl
+  intro i _
+  change (if e i ∈ S then 0 else 1) = if e i ∉ S then 1 else 0
+  split <;> simp_all
+
 lemma peel (S : Finset (Spectrum K)) : ∃ g, Residual S g := by
-  induction S using Finset.induction_on with
-  | empty =>
-    exact ⟨normxi K, normxi_entire K, by simp, by simp [missing, order_cast]⟩
-  | @insert w S hw ih =>
-    obtain ⟨g,hg⟩ := ih
-    have hz : g w.z = 0 := by
-      apply apply_eq_zero_of_analyticOrderAt_ne_zero
-      rw [hg.ord, missing_step hw]; simp
-    let f (s) := -w.z * dslope g w.z s
-    have hd : Differentiable ℂ f :=
-      (differentiableOn_univ.mp ((differentiableOn_dslope univ_mem).mpr
-        hg.hd.differentiableOn)).const_mul _
-    have he : g = w.sheet * f := by
-      funext s
-      unfold f
-      rw [Pi.mul_apply, Spectrum.sheet, ← mul_assoc, div_mul_cancel₀ _ (neg_ne_zero.mpr w.ne)]
-      exact (show _ from (sub_smul_dslope g w.z s).trans (by rw [hz, sub_zero])).symm
-    refine ⟨f, hd, fun s ↦ ?_, fun s ↦ ?_⟩
-    · rw [hg.factor, Finset.prod_insert hw, he, Pi.mul_apply]; ac_rfl
-    · have h := (hg.ord s).trans (missing_step hw s)
-      rw [he, analyticOrderAt_mul (w.sheet_entire.analyticAt s) (hd.analyticAt s), w.sheet_order] at h
-      split at h <;> simpa using h
+  obtain ⟨g, hg, fac, ord⟩ := (normxiEntire K).factor (S.map (rootEquiv K).toEmbedding)
+  let c := ∏ w ∈ S, -w.z
+  have hc : c ≠ 0 := Finset.prod_ne_zero_iff.mpr fun w _ => neg_ne_zero.mpr w.ne
+  refine ⟨fun s => c * g s, hg.diff.const_mul c, fun s => ?_, fun s => ?_⟩
+  · rw [fac, Finset.prod_map]
+    simp only [Spectrum.sheet, Finset.prod_div_distrib]
+    change (∏ w ∈ S, (s - w.z)) * g s =
+      ((∏ w ∈ S, (s - w.z)) / c) * (c * g s)
+    rw [← mul_assoc, div_mul_cancel₀ _ hc]
+  · have h₀ : analyticOrderAt (fun _ : ℂ => c) s = 0 :=
+      analyticOrderAt_eq_zero.mpr (Or.inr hc)
+    change analyticOrderAt ((fun _ : ℂ => c) * g) s = _
+    rw [analyticOrderAt_mul analyticAt_const (hg.diff.analyticAt s), h₀, zero_add,
+      ← Nat.cast_analyticOrderNatAt (hg.finite_ord s), ord, missing_eq_card]
 
 variable {S : Finset (Spectrum K)} {g : ℂ → ℂ}
 
@@ -176,12 +185,8 @@ lemma peel_bound : ∃ C : ℝ, 0 < C ∧ ∀ (j : ℕ) (S : Finset (Spectrum K)
     exact (hb s hs).trans (Real.exp_le_exp.mpr (by cash))
 
 lemma spectrum_finite (j : ℕ) : {w : Spectrum K | ‖w.z‖ ≤ 2^j}.Finite := by
-  by_contra hinf
-  obtain ⟨C,_,h⟩ := peel_bound K
-  obtain ⟨n,hn⟩ := exists_nat_gt (C * bill j)
-  obtain ⟨S,hS,rfl⟩ := Set.Infinite.exists_subset_card_eq hinf n
-  obtain ⟨g,hg⟩ := peel S
-  exact hn.not_ge (h j S g (fun _ hw ↦ hS hw) hg).1
+  simpa [rootEquiv, Spectrum.z, Set.preimage_ofPred_eq, Metric.mem_closedBall, dist_zero_right] using
+    ((normxiEntire K).finite (isCompact_closedBall (0 : ℂ) (2^j))).preimage_embedding (rootEquiv K).toEmbedding
 
 def packet (j : ℕ) := (spectrum_finite K j).toFinset
 
@@ -215,11 +220,7 @@ lemma packet_card : ∃ C : ℝ, 0 < C ∧ ∀ j, ((packet K j).card : ℝ) ≤ 
   exact (h _ _ _ (fun _ hw ↦ mem_packet.mp hw) hg).1
 
 lemma countable_spectrum : Countable (Spectrum K) := by
-  have : (Set.univ : Set (Spectrum K)).Countable := by
-    refine (Set.countable_iUnion (fun j ↦ (spectrum_finite K j).countable)).mono ?_
-    intro w _
-    obtain ⟨j,h⟩ := pow_unbounded_of_one_lt ‖w.z‖ (show (1 : ℝ) < 2 by norm_num)
-    exact mem_iUnion.mpr ⟨j,h.le⟩
-  exact Set.countable_univ_iff.mp this
+  let : Countable (HeckeWeil.E1.Root (normxi K)) := (normxiEntire K).countable
+  exact (rootEquiv K).injective.countable
 
 end OAI.NumberTheory.RankCircuits.Zeta

@@ -1,6 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Algebra.BigOperators.Finprod
+public import OAI.NumberTheory.RankCircuits.XL.Auto.Euler
 public import Mathlib.Algebra.Polynomial.Basic
 public import OAI.NumberTheory.RankCircuits.XL.Large
 
@@ -40,7 +42,7 @@ def pp (q : Nat.Primes) : ℕ → ℤ
   | k+2 => A.trace q * pp q (k+1) - A.det q * pp q k
 
 def coeff (n : ℕ) : ℤ :=
-  if n = 0 then 0 else ∏ᶠ q : Nat.Primes, A.pp q (n.factorization q)
+  Auto.Euler.term A.trace A.det n
 
 def cut (B n : ℕ) : ℤ := if Rough B n then A.coeff n else 0
 

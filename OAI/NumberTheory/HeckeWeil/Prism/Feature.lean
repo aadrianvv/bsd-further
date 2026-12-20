@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.T.Generator
@@ -25,14 +26,8 @@ structure Feature (S A : Type) where
 variable {S S' A B C K : Type} [Field K]
 
 lemma scoreWeightSum {X I : Type} {v : View S X} (f : I → X → ℝ) (t : Finset I)
-    (h : ∀ i ∈ t, v.Score (f i)) : v.Score (fun x => ∑ i ∈ t, f i x) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact .const _
-  | insert i t hi ih =>
-    rw [Finset.forall_mem_insert] at h
-    simp only [Finset.sum_insert hi]
-    exact h.1.add (ih h.2)
+    (h : ∀ i ∈ t, v.Score (f i)) : v.Score (fun x => ∑ i ∈ t, f i x) :=
+  View.Score.sum t h
 
 namespace Feature
 
@@ -106,10 +101,7 @@ instance [One A] : One (Feature S A) := ⟨.pure 1⟩
   v := .pi fun i => (F i).v
   sep := fun _ _ p => funext fun i => (F i).sep fun a => p a i
   s x := ∑ i, (F i).s (x i)
-  hs := by
-    refine scoreWeightSum (fun (i : I) (x : ∀ j, (F j).X) => (F i).s (x i)) _ fun i _ => ?_
-    refine (F i).hs.comap (fun (x : ∀ j, (F j).X) => x i) ?_
-    exact fun _ _ _ p => p i
+  hs := View.Score.pi fun i => (F i).hs
   val x i := (F i).val (x i)
 
 /-- Family product. -/

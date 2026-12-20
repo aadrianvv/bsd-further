@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Compare
 
@@ -34,25 +35,11 @@ lemma neg (hf : V.Score f) : V.Score (-f) := by simpa using hf.smul (-1)
 lemma sub (hf : V.Score f) (hg : V.Score g) : V.Score (f - g) := by
   rw [sub_eq_add_neg]; exact hf.plus hg.neg
 
-lemma sum {I : Type*} (s : Finset I) {u : I → X → ℝ} (h : ∀ i ∈ s, V.Score (u i)) :
-    V.Score (fun x => ∑ i ∈ s, u i x) := by
-  induction s using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact .const _
-  | insert i s hi ih =>
-      simp only [Finset.sum_insert hi]
-      exact .add (h i (by simp)) (ih fun j hj => h _ (by simp [hj]))
-
 lemma mono (hf : V.Score f) {W : View S X} (h : V ≤ W) : W.Score f := hf.comap id h
 
 lemma prod (hf : V.Score f) {W : View S Y} {w : Y → ℝ} (hw : W.Score w) :
     (V.prod W).Score (fun x => f x.1 + w x.2) :=
   .add (hf.comap Prod.fst (fun _ _ _ e => e.1)) (hw.comap Prod.snd (fun _ _ _ e => e.2))
-
-lemma pi {I : Type} [Fintype I] {A : I → Type} {V : ∀ i, View S (A i)}
-    {f : ∀ i, A i → ℝ} (hf : ∀ i, (V i).Score (f i)) :
-    (View.pi V).Score (fun x => ∑ i, f i (x i)) :=
-  sum (V := View.pi V) (u := fun i x => f i (x i)) _ fun i _ =>
-    (hf i).comap (W := View.pi V) (· i) (fun _ _ _ e => e i)
 
 lemma pow (hf : V.Score f) (n : ℕ) :
     (V.pow n).Score (fun x => ∑ i, f (x i)) := pi (fun _ => hf)
