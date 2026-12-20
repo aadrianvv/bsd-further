@@ -33,47 +33,35 @@ private lemma euler_pp (p : Nat.Primes) (k : ℕ) :
   let c := fun q => PowerSeries.mk (A.pp q)
   let f := fun q : Nat.Primes => ofPowerSeries q (c q)
   have cc (q) : (c q).constantCoeff = 1 := by simp [c]
-  have peel {q : Nat.Primes} (hne : q ≠ p) (g : ArithmeticFunction ℤ) :
-      (f q * g) (p.val ^ k) = g (p.val ^ k) := by
+  -- Factors away from p preserve this coefficient even after any convolution.
+  let Keeps (g : ArithmeticFunction ℤ) := ∀ h : ArithmeticFunction ℤ,
+    (g * h) (p.val ^ k) = h (p.val ^ k)
+  have of_ne {q : Nat.Primes} (hne : q ≠ p) : Keeps (f q) := by
+    intro g
     conv_rhs => rw [← one_mul g]
     rw [mul_apply, mul_apply]
-    refine Finset.sum_congr rfl ?_
-    rintro ⟨m, n⟩ h
-    have dv : m ∣ p.val^k := ⟨n, (Nat.mem_divisorsAntidiagonal.mp h).1.symm⟩
+    refine Finset.sum_congr rfl fun ⟨m, n⟩ h => ?_
     dsimp
     congr 1
-    by_cases hm : m = 1
-    · simp [f, hm, cc]
-    unfold f
+    rcases eq_or_ne m 1 with rfl | hm
+    · simp [f, cc]
     rw [one_apply_ne hm, ofPowerSeries_apply q.prop.one_lt, Function.extend_apply']
     · rfl
     · rintro ⟨j, rfl⟩
-      have dq := q.prop.dvd_of_dvd_pow
-        ((dvd_pow_self q.val (show j ≠ 0 by rintro rfl; simp at hm)).trans dv)
+      have dv : q.val ^ j ∣ p.val ^ k := ⟨n, (Nat.mem_divisorsAntidiagonal.mp h).1.symm⟩
+      have dq := q.prop.dvd_of_dvd_pow ((dvd_pow_self q.val (by rintro rfl; simp at hm)).trans dv)
       exact hne (Subtype.ext ((Nat.prime_dvd_prime_iff_eq q.prop p.prop).mp dq))
   have : Northcott (fun q : Nat.Primes => q.val) :=
     ⟨fun b => (Set.finite_Iic b).preimage (Subtype.val_injective.injOn)⟩
   have H := tendsTo_eulerProduct_ofPowerSeries (fun q : Nat.Primes => q.val) c cc (p.val ^ k)
   obtain ⟨s, hs, hp⟩ := (H.and (eventually_finset_mem_atTop p)).exists
+  have hkeep : Keeps (∏ q ∈ s.erase p, f q) :=
+    Finset.prod_induction f Keeps (fun g h hg hh j => by rw [mul_assoc, hg, hh])
+      (fun h => by rw [one_mul]) (fun q hq => of_ne (Finset.ne_of_mem_erase hq))
   refine hs.symm.trans ?_
   change (∏ q ∈ s, f q) _ = _
-  clear hs H
-  rw [← Finset.prod_erase_mul _ _ hp]
-  suffices ∀ u : Finset Nat.Primes, p ∉ u →
-      ((∏ q ∈ u, f q) * f p) (p.val ^ k) = A.pp p k from
-    this _ (by simp)
-  intro u
-  induction u using Finset.induction with
-  | empty =>
-    rw [Finset.prod_empty, one_mul]
-    intro _
-    exact (ofPowerSeries_apply_pow p.prop.one_lt ..).trans (coeff_mk ..)
-  | @insert q u h ih =>
-    intro hp
-    rw [Finset.mem_insert, not_or] at hp
-    obtain ⟨hne, hpu⟩ := hp
-    rw [Finset.prod_insert h, mul_assoc, peel (Ne.symm hne)]
-    exact ih hpu
+  rw [← Finset.prod_erase_mul _ _ hp, hkeep]
+  exact (ofPowerSeries_apply_pow p.prop.one_lt ..).trans (coeff_mk ..)
 
 public theorem coeff_euler {ι : Type*} (e : ι ≃ Nat.Primes) :
     (⟨A.coeff, A.coeff_zero⟩ : ArithmeticFunction ℤ) =
