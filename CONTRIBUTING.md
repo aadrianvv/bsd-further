@@ -42,6 +42,24 @@ Two small changes by [aggie7375](https://github.com/aggie7375) show what that lo
 
 Keep the theorem, the comparator challenge and the pinned dependencies intact. Preserve upstream notices and mark changes to upstream files. You can copy the first comment from [the induction example](OAI/NumberTheory/HeckeWeil/Flats/Induction.lean). Avoid proof holes, new axioms and new unproved hypotheses. The [endpoint check](checks/Proof.lean) allows only `propext`, `Classical.choice` and `Quot.sound`.
 
+## Optional check before pruning declarations
+
+After committing a pruning change, run
+`python3 scripts/check-quoted-removals.py BASE [HEAD]` from the repository root.
+This advisory check looks only at tracked Lean sources under `OAI/` in the
+two commits. It compares removed declaration headers with retained fully
+qualified single-backtick name literals, such as a name passed to `mkConst`
+or to a tactic helper. A raw name literal can survive elaboration even when
+the declaration it refers to has been removed.
+
+Review each warning: the check uses source text, so a moved declaration,
+documentation, or a name used for a different purpose can produce a warning.
+It misses names assembled at runtime (for example by appending a suffix) and
+does not check whether a name is visible in the tactic consumer. No warnings
+does not establish that pruning was safe. Build the relevant consumer when
+possible. To run the synthetic tests, use
+`python3 scripts/test-check-quoted-removals.py`.
+
 ## Open the PR
 
 Describe the old and new arguments and link any related issue. Keep unrelated formatting changes separate. You can leave the shared README counts and history to the maintainer.
