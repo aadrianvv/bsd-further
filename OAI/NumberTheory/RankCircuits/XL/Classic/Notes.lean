@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Atlas
 public import Mathlib.Tactic.Ring
@@ -45,18 +46,14 @@ theorem rough_rec {P : ℕ → Prop} (base : P 1)
     (step : ∀ (q : Nat.Primes), B < q.val → ∀ m : ℕ, 0 < m → Rough B m → P m →
       (q.val ∣ m → P (m / q.val)) → P (q.val * m))
     (hn : 0 < n) (hr : Rough B n) : P n := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    by_cases he : n = 1
-    · exact he ▸ base
-    obtain ⟨l, hl, hd⟩ := Nat.exists_prime_and_dvd he
-    have hp := Nat.div_pos (Nat.le_of_dvd hn hd) hl.pos
-    have ht := Nat.div_lt_self hn hl.one_lt
-    have hm := hr.div hd
-    rw [← Nat.mul_div_cancel' hd]
-    exact step ⟨l, hl⟩ (hr ⟨l, hl⟩ hd) _ hp hm (ih _ ht hp hm)
-      fun hd' => ih _ ((Nat.div_le_self ..).trans_lt ht)
-        (Nat.div_pos (Nat.le_of_dvd hp hd') hl.pos) (hm.div hd')
+  induction n using Auto.Euler.induction with
+  | zero => omega
+  | one => exact base
+  | step q m hm ih ih' =>
+    obtain ⟨hq, hrm⟩ := rough_mul.mp hr
+    have hm' : 0 < m := Nat.pos_of_ne_zero hm
+    exact step q ((rough_prime q).mp hq) m hm' hrm (ih hm' hrm) fun hd =>
+      ih' hd (Nat.div_pos (Nat.le_of_dvd hm' hd) q.prop.pos) (hrm.div hd)
 
 namespace Atlas
 variable (A : Atlas)
@@ -64,57 +61,34 @@ open Filter
 
 @[simp] theorem pp_zero (q) : A.pp q 0 = 1 := by rw [pp]
 @[simp] theorem pp_one (q) : A.pp q 1 = A.trace q := by rw [pp]
-@[simp] theorem coeff_zero : A.coeff 0 = 0 := by rw [coeff, ite_eq_left rfl]
-@[simp] theorem coeff_one : A.coeff 1 = 1 := by simp [coeff]
+@[simp] theorem coeff_zero : A.coeff 0 = 0 := Auto.Euler.term_zero ..
+@[simp] theorem coeff_one : A.coeff 1 = 1 := Auto.Euler.term_one ..
 
 theorem pp_fin (n : ℕ) :
     Function.HasFiniteMulSupport (fun q => A.pp q (n.factorization q.val)) := by
   change ∀ᶠ q in cofinite, _ = 1
   exact (large_val n).mono fun q h => by rw [Nat.factorization_eq_zero_of_lt h, pp_zero]
 
+private theorem pp_eq_factor (q : Nat.Primes) : A.pp q = Auto.Euler.factor A.trace A.det q := by
+  funext k
+  induction k using Nat.twoStepInduction with
+  | zero => rfl
+  | one => rfl
+  | more k hk hk' => rw [pp, Auto.Euler.factor, hk, hk']
+
 theorem coeff_pp (q : Nat.Primes) (k : ℕ) : A.coeff (q.val ^ k) = A.pp q k := by
-  rw [coeff, ite_eq_right (pow_ne_zero _ q.2.ne_zero), finprod_eq_single _ q]
-  · rw [q.2.factorization_pow, Finsupp.single_eq_same]
-  intro r hr
-  rw [q.2.factorization_pow, Finsupp.single_eq_of_ne, pp_zero]
-  exact fun h => hr (Subtype.ext h)
+  rw [coeff, Auto.Euler.term_prime_pow, A.pp_eq_factor]
 
-theorem coeff_prime (q) : A.coeff q.val = A.trace q := by
-  simpa only [pow_one, pp_one] using A.coeff_pp q 1
+theorem coeff_prime (q) : A.coeff q.val = A.trace q :=
+  Auto.Euler.term_prime ..
 
-theorem coeff_mul (h : m.Coprime n) : A.coeff (m*n) = A.coeff m * A.coeff n := by
-  rcases eq_or_ne m 0 with rfl | hm
-  · simp
-  rcases eq_or_ne n 0 with rfl | hn
-  · simp
-  rw [coeff, coeff, coeff, ite_eq_right hm, ite_eq_right hn, ite_eq_right (mul_ne_zero hm hn),
-    ← finprod_mul_distrib (A.pp_fin m) (A.pp_fin n)]
-  refine finprod_congr fun q => ?_
-  rw [Nat.factorization_mul_apply_of_coprime h]
-  by_cases hd : q.val ∣ m
-  · have hd' : ¬ q.val ∣ n := by
-      intro h'
-      exact q.2.not_dvd_one (h.gcd_eq_one ▸ Nat.dvd_gcd hd h')
-    rw [Nat.factorization_eq_zero_of_not_dvd hd', add_zero, pp_zero, mul_one]
-  · rw [Nat.factorization_eq_zero_of_not_dvd hd, zero_add, pp_zero, one_mul]
+theorem coeff_mul (h : m.Coprime n) : A.coeff (m*n) = A.coeff m * A.coeff n :=
+  Auto.Euler.term_mul _ _ h
 
 theorem coeff_rec (q : Nat.Primes) (n : ℕ) :
     A.coeff (q.val * n) =
-      A.trace q * A.coeff n - if q.val ∣ n then A.det q * A.coeff (n/q.val) else 0 := by
-  rcases eq_or_ne n 0 with rfl | hn
-  · simp
-  obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn q.val q.2.ne_one
-  have h := q.2.coprime_iff_not_dvd.mpr hm
-  have he k : A.coeff (q.val ^ k * m) = A.pp q k * A.coeff m := by
-    rw [A.coeff_mul (h.pow_left k), coeff_pp]
-  rw [← mul_assoc, ← pow_succ', he, he]
-  cases k with
-  | zero =>
-    rw [pp_one, pp_zero, pow_zero, one_mul, one_mul, ite_eq_right hm, sub_zero]
-  | succ k =>
-    rw [pow_succ', mul_assoc, ite_eq_left (dvd_mul_right ..),
-      Nat.mul_div_cancel_left _ q.2.pos, he, pp]
-    ring
+      A.trace q * A.coeff n - if q.val ∣ n then A.det q * A.coeff (n/q.val) else 0 :=
+  Auto.Euler.term_prime_mul ..
 
 @[simp] theorem cut_zero (B) : A.cut B 0 = 0 := by simp [cut]
 @[simp] theorem cut_one (B) : A.cut B 1 = 1 := by simp [cut, rough_one]

@@ -1,8 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.QPrice.Width
 public import OAI.NumberTheory.RankCircuits.QPrice.Push
-import OAI.Logic.Equiv.ApplyEq
+import Mathlib.Logic.Equiv.Defs
 
 /-!
 # Summing equivalent copies
@@ -39,7 +40,7 @@ lemma val_copies (hs : s.Nonempty) (hL : L.supp ⊆ s) [Nonempty I] (R : X → K
     funext x
     rw [Finset.sum_apply, View.push_apply, Fintype.sum_prod_type, Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [r, tmul_apply, mul_one, Equiv.apply_eq_iff_eq_symm,
+    simp only [r, tmul_apply, mul_one, ← Equiv.eq_symm_apply,
       Fintype.sum_ite_eq']
     rw [← eq i, Equiv.apply_symm_apply]
   have h' : tmul R (shared s I K) =
