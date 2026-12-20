@@ -14,8 +14,12 @@ variable [AddCommMonoid F] [Preorder F] [CanonicallyOrderedAdd F] [IsOrderedAddM
 
 theorem Hull.pack_pull {M} {f : X → ℂ} (hf : Hull p M f) (k : Y → X)
     {S : Series p Y D} {d b} (h₀ : S.Pack d b 1)
-    (step : ∀ {a}, M a → S.Pack d b (a ∘ k)) : S.Pack d b (f ∘ k) :=
-  (hf.pull k (U := S.Pack d b) fun h => .basic (step h)).pack h₀ id
+    (step : ∀ {a}, M a → S.Pack d b (a ∘ k)) : S.Pack d b (f ∘ k) := by
+  induction hf with
+  | zero => change S.Pack _ _ 0; simpa using h₀.smul (p.b0 _)
+  | basic h => exact step h
+  | add _ _ j k => exact j.add k
+  | smul _ h j => exact j.smul h
 
 namespace Series
 
