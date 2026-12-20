@@ -72,7 +72,6 @@ lemma sqrtz : √x = 0 ↔ x ≤ 0 :=
 
 lemma sqrt_sq : 0 ≤ x → (√x)^2 - x = 0 := fun h => by rw [Real.sq_sqrt h,sub_self]
 
-lemma log_neg : log (-x) = log x := Real.log_neg_eq_log _
 
 lemma neg_sign : sign m (-x) ↔ sign (!m) x := by cases m <;> simp [sign]
 
