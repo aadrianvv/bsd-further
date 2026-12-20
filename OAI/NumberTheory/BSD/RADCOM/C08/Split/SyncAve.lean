@@ -56,18 +56,15 @@ theorem blockAvg_sub (f g : ℕ → E) (n : ℕ) :
 
 def avg (f : ℕ → E) : E := limUnder (hyperfilter ℕ) (blockAvg f)
 
-theorem hyper_le : (hyperfilter ℕ : Filter ℕ) ≤ atTop :=
-  Nat.cofinite_eq_atTop ▸ hyperfilter_le_cofinite
-
 theorem avg_congr {f g : ℕ → E} (h : f =ᶠ[atTop] g) : avg f = avg g := by
   have he : blockAvg f =ᶠ[(hyperfilter ℕ : Filter ℕ)] blockAvg g :=
-    ((eventually_block h).mono (fun _ h' => blockAvg_congr h')).filter_mono hyper_le
+    ((eventually_block h).mono (fun _ h' => blockAvg_congr h')).filter_mono Nat.hyperfilter_le_atTop
   unfold avg limUnder
   rw [map_congr he]
 
 theorem avg_eq {f : ℕ → E} {x : E} (h : Tendsto (blockAvg f) atTop (𝓝 x)) :
     avg f = x :=
-  (h.mono_left hyper_le).limUnder_eq
+  (h.mono_left Nat.hyperfilter_le_atTop).limUnder_eq
 
 theorem avg_const (x : E) : avg (fun _ => x) = x :=
   avg_eq (by simp [funext (blockAvg_const x)])

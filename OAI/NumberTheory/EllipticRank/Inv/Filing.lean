@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Book
@@ -51,11 +52,6 @@ theorem Closed.insertFork {s : Finset P.C.Tok} (hs : Closed s)
       exact ⟨fun j => Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)),
         fun j => Finset.mem_union_left _ (a j)⟩
 
-theorem bi_size {ι α : Type*} [DecidableEq α] (s : Finset ι) (c : ι → Finset α)
-    {n} (h : ∀ i ∈ s, (c i).card ≤ n) :
-    (s.biUnion c).card ≤ s.card * n :=
-  Finset.card_biUnion_le.trans ((Finset.sum_le_sum h).trans_eq (by simp))
-
 /-- Close up from one token: closed-set size bounded in terms of depth and M. -/
 theorem one (t : P.C.Tok) (ht : P.Good t) :
     ∀ d, t.depth ≤ d → ∃ s, Closed s ∧ t ∈ s ∧ s.card ≤ (P.s.M ^ 2)^d := by
@@ -84,7 +80,7 @@ theorem one (t : P.C.Tok) (ht : P.Good t) :
       refine ⟨_,cs.insertFork f g arg,
         Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ b)),
         (Finset.card_union_le ..).trans ((Nat.add_le_add
-          (bi_size _ s (fun i _ => bound i)) Finset.card_image_le).trans ?_)⟩
+          (Finset.card_biUnion_le_card_mul _ s _ (fun i _ => bound i)) Finset.card_image_le).trans ?_)⟩
       rw [Finset.card_univ,Finset.card_univ,Fintype.card_fin,Fintype.card_bool,pow_succ]
       pay [g.n,one_le_pow₀ (n := d) m]
 
@@ -98,7 +94,7 @@ theorem cabinet (u : Finset P.C.Tok)
   have cs := Closed.biUnion u.attach s fun t _ => c t
   refine ⟨⟨_,?_,fun h => cs.good _ h,fun h => cs.down _ _ h⟩,?_⟩
 
-  · refine (bi_size _ s (fun t _ => bound t)).trans ?_
+  · refine (Finset.card_biUnion_le_card_mul _ s _ (fun t _ => bound t)).trans ?_
     rw [Finset.card_attach,pow_right_comm]
     change u.card * P.s.T^2 ≤ _
     pay [small]

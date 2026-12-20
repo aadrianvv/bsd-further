@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Mist.Rule
 public import OAI.NumberTheory.RankCircuits.Trop.Operations
@@ -161,7 +162,7 @@ def neg (x : Var) : M Var := cached ``Op.neg x.idx 0 do
   let z ← fresh (mkApp (← fn ``Op.neg) x.e)
   for m in [false,true] do
     link (z.weak m) (x.weak (!m)) (mkApp2 (mkConst ``Rule.neg_sign) x.e (atomBool m))
-  linear (.eq (← log z) (← log x) (mkApp (mkConst ``Rule.log_neg) x.e))
+  linear (.eq (← log z) (← log x) (mkApp (mkConst ``Real.log_neg_eq_log) x.e))
   opt (.add z x (← zero) (mkApp (← fn ``Op.negRow) x.e))
   return z
 

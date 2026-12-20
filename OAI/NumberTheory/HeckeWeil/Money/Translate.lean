@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Arena
 
@@ -14,8 +15,6 @@ theorem rmin (a b : ℝ) : min a b = -max (-a) (-b) := by
   · rw [min_eq_left h, max_eq_left (neg_le_neg h), neg_neg]
   · rw [min_eq_right h, max_eq_right (neg_le_neg h), neg_neg]
 
-theorem rnorm (a : ℝ) : ‖a‖ = |a| := Real.norm_eq_abs _
-theorem rdist (a b : ℝ) : dist a b = |a - b| := Real.dist_eq _ _
 theorem rsmul (a b : ℝ) : a • b = a * b := rfl
 theorem nsmul (a : ℕ) (b : ℝ) : a • b = a * b := nsmul_eq_mul _ _
 theorem zsmul (a : ℤ) (b : ℝ) : a • b = a * b := zsmul_eq_mul _ _

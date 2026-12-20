@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Filing
@@ -27,7 +28,7 @@ private theorem footprint (x : SlotList P.C.tokens.Slot)
     | .key t => {t}
     | .aux _ => ∅
   refine ⟨Finset.univ.biUnion (fun i => k (x.slot i)),?_,?_,?_⟩
-  · refine (bi_size _ _ (n := 1) (fun i _ => ?_)).trans ?_
+  · refine (Finset.card_biUnion_le_card_mul _ _ 1 (fun i _ => ?_)).trans ?_
     · cases x.slot i <;> simp [k]
     · rw [mul_one,Finset.card_univ]; exact le_rfl
   · intro t ht
@@ -83,7 +84,7 @@ theorem of_books {E : P.Extra} (hs : ∀ B : P.Book, B.Solved E) : Contract E :=
   intro s card
   choose u bd g lic using distill (P := P)
   obtain ⟨C,h⟩ := cabinet (s.biUnion u) (by
-    refine (bi_size _ _ (fun q _ => bd q)).trans ?_
+    refine (Finset.card_biUnion_le_card_mul _ _ _ (fun q _ => bd q)).trans ?_
     pay [card]) (by
       intro t m
       obtain ⟨q,_,m⟩ := Finset.mem_biUnion.mp m
@@ -107,12 +108,12 @@ theorem of_books {E : P.Extra} (hs : ∀ B : P.Book, B.Solved E) : Contract E :=
   let B : P.Book := {
     toCabinet := C
     joints := J
-    nj := (bi_size s adds (n := 1) (by intro q _; cases q <;> simp [adds])).trans (by rwa [mul_one])
+    nj := (Finset.card_biUnion_le_card_mul s adds 1 (by intro q _; cases q <;> simp [adds])).trans (by rwa [mul_one])
     joint := jint _
     trades := T
 
     nt := by
-      have st := bi_size s txs (n := 1) (by intro q _; cases q <;> simp [txs])
+      have st := Finset.card_biUnion_le_card_mul s txs 1 (by intro q _; cases q <;> simp [txs])
       exact (Finset.card_insert_le ..).trans (by pay [st,card])
     ne := Finset.insert_nonempty ..
     input m := (tr _ m).1

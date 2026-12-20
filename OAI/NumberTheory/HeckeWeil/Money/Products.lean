@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Linear
 
@@ -115,7 +116,6 @@ theorem rpM (x : ℝ) (a b : ℕ) (h : 0 ≤ x) :
     scale b.succ (Real.log (x ^ (-qp a b))) = scale a.succ (-Real.log x) := by
   rw [log_rp x _ h, neg_mul, ← mul_neg, mulScale]
 
-theorem sqrtP (x : ℝ) : 0 < x → 0 < √x := Real.sqrt_pos.mpr
 
 theorem sqrtB (x : ℝ) (h : x ≤ 0) : √x ≤ 0 := by rw [Real.sqrt_eq_zero_of_nonpos h]
 
@@ -222,7 +222,7 @@ def sqrtRules (k i : Nat) : M Unit := do
   let z := ofId k
   let h := (head · #[w.arena.v i])
   tell (h ``Real.sqrt_nonneg) (.le 0 z)
-  clause (h ``sqrtP) #[.lt 0 x] (.lt 0 z)
+  clause (h ``Real.sqrt_pos_of_pos) #[.lt 0 x] (.lt 0 z)
   clause (h ``sqrtB) #[.le x 0] (.le z 0) false (some 0)
   if w.logs then
     imp (h ``sqrtLog) #[.le 0 x] (.eq (.mul 2 (ofId (w.l k))) (ofId (w.l i))) true

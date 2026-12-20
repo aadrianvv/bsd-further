@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Saturation
 
@@ -49,8 +50,6 @@ theorem floorB (x : ℝ) : x < (⌊x⌋ : ℝ) + 1 := Int.lt_floor_add_one x
 theorem floorNN (x : ℝ) : 0 ≤ x → 0 ≤ (⌊x⌋ : ℝ) := by
   intro h; exact_mod_cast Int.floor_nonneg.mpr h
 
-theorem logPosLe (x y : ℝ) : 0 < x → x ≤ y → Real.log x ≤ Real.log y := Real.log_le_log
-theorem logPosLt (x y : ℝ) : 0 < x → x < y → Real.log x < Real.log y := Real.log_lt_log
 
 meta section
 open Lean
@@ -151,9 +150,9 @@ def compareRules (i j : Nat) (lt : Bool) : M Unit := do
   if let (some a, some b) := (w.l? i, w.l? j) then
     let e := #[w.arena.v i, w.arena.v j]
     if lt then
-      imp (head ``logPosLt e) #[.lt 0 x, .lt x y] (.lt (ofId a) (ofId b)) true
+      imp (head ``Real.log_lt_log e) #[.lt 0 x, .lt x y] (.lt (ofId a) (ofId b)) true
     else
-      imp (head ``logPosLe e) #[.lt 0 x, .le x y] (.le (ofId a) (ofId b)) true
+      imp (head ``Real.log_le_log e) #[.lt 0 x, .le x y] (.le (ofId a) (ofId b)) true
 
 /-- Process one comparison input. Equations/inequalities directly give
 an unconditional rule; for a disequality, split on the direction.

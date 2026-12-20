@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Translate
 
@@ -307,10 +308,10 @@ def action (d : Domain) (e : Expr) : P Action := do
   | ``Min.min => return tri d (rw ``rmin) (rw ``nmin) (rw ``zmin)
   | ``abs => return tri d (.unary y absE .abs) .atom (un ``zabs)
   | ``Norm.norm =>
-    if (← domain? xs[0]!) == some .real then return un ``rnorm
+    if (← domain? xs[0]!) == some .real then return un ``Real.norm_eq_abs
     return .atom
   | ``Dist.dist =>
-    if (← domain? xs[0]!) == some .real then return rw ``rdist
+    if (← domain? xs[0]!) == some .real then return rw ``Real.dist_eq
     return .atom
   | ``Nat.zero => return .num 0
   | ``Nat.succ => return un ``nsucc
