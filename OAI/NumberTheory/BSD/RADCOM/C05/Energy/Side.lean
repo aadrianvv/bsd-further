@@ -41,12 +41,6 @@ lemma test_add : d.test (X+Y) = d.test X + d.test Y :=
 lemma test_smul : d.test (r • X) = r • d.test X :=
   Deg.ext (by simp) (by simp [deg_test])
 
-lemma add_test : (d+e).test X = d.test X + e.test X :=
-  Deg.ext (by simp) (by simp [deg_test])
-
-lemma smul_test : (r • d).test X = r • d.test X :=
-  Deg.ext (by simp) (by simp [deg_test])
-
 @[simp] lemma zero_test : (0 : Deg L (Form v)).test X = 0 :=
   Deg.ext (by simp) (by simp [deg_test])
 
@@ -75,15 +69,10 @@ lemma side_smul (r : ℝ) : d.side f (r • a) = r • d.side f a :=
 
 @[simp] lemma side_test : d.side f (X,0) = d.test X := charges_zero ..
 
-lemma side_zero : d.side f 0 = d.test 0 := side_test ..
-
 @[simp] lemma side_zero_left : d.side (fun _ => 0) a = d.test a.1 :=
   charges_zero_left ..
 
 lemma side_empty [IsEmpty ι] : d.side f a = d.test a.1 := charges_empty ..
-
-lemma Same.side {d e : Deg L (Form v)} (h : d.Same e) :
-    (d.side f a).Same (e.side f a) := (h.test _).charges ..
 
 @[simp] lemma finReg_test (x : F L) : (d.test X).FinReg x ↔ d.FinReg x := .rfl
 
@@ -135,9 +124,6 @@ variable {X : Form v} {m : ι → Form v} {a b : Side v ι}
 lemma Law.test (h : d.Law) (hX : 0 ≤ X) : (d.test X).Law :=
   h.map X.dot (map_zero _) (map_add _) (Form.monotone_dot hX)
 
-lemma Law.side (h : d.Law) (f : ι → F L) (ha : 0 ≤ a) : (d.side f a).Law :=
-  (h.test ha.1).charges _ ha.2
-
 namespace EBase
 
 variable (h : d.EBase)
@@ -187,8 +173,6 @@ lemma EBase.eBound_iff (h : d.EBase) (hc : 0 ≤ c) :
 
 namespace EGrowth
 
-lemma zero : (0 : Deg L (Form v)).EGrowth := EBound.zero.eGrowth
-
 variable (h : d.EGrowth)
 include h
 
@@ -197,15 +181,6 @@ lemma bound : ∃ c, d.EBound c := h.bound_of_growth h.growth
 lemma upper : ∃ M, ∀ ⦃U⦄, d.Reg U → d.deg U ≤ M := by
   obtain ⟨c,hc⟩ := h.bound
   exact ⟨_, fun _ hr => hc.deg_le_uniform hr⟩
-
-lemma add (he : e.EGrowth) : (d + e).EGrowth := by
-  obtain ⟨_,hb⟩ := h.bound
-  obtain ⟨_,hb'⟩ := he.bound
-  exact (hb.add hb').eGrowth
-
-lemma smul (hc : 0 ≤ c) : (c • d).EGrowth := by
-  obtain ⟨_,hb⟩ := h.bound
-  exact (hb.smul hc).eGrowth
 
 lemma charges (f : ι → F L) (hm : ∀ i, 0 ≤ m i) : (d.charges f m).EGrowth := by
   obtain ⟨_,hb⟩ := h.bound
@@ -277,9 +252,6 @@ lemma EClosed.test (h : d.EClosed) (hb : ∃ M, ∀ ⦃U⦄, d.Reg U → d.deg U
 
 namespace ESystem
 
-lemma zero : (0 : Deg L (Form v)).ESystem :=
-  ⟨.zero, eClosed_of_tests (fun X _ => by rw [zero_test]; exact EGood.zero.closed)⟩
-
 variable (h : d.ESystem)
 include h
 
@@ -289,19 +261,6 @@ lemma testPD (hX : X.PD) : (d.test X).EGood :=
 lemma sidePD (f : ι → F L) (ha : a.1.PD) (ha' : 0 ≤ a.2) :
     (d.side f a).EGood :=
   (h.testPD ha).charges f ha'
-
-lemma add (he : e.ESystem) : (d + e).ESystem := by
-  refine ⟨h.toEGrowth.add he.toEGrowth, eClosed_of_tests (fun X hX => ?_)⟩
-  rw [add_test]
-  exact ((h.testPD hX).add (he.testPD hX)).closed
-
-lemma smul (hc : 0 < c) : (c • d).ESystem := by
-  refine ⟨h.toEGrowth.smul hc.le, eClosed_of_tests (fun X hX => ?_)⟩
-  rw [smul_test]
-  exact ((h.testPD hX).smul hc).closed
-
-lemma charges (f : ι → F L) (hm : ∀ i, 0 ≤ m i) : (d.charges f m).ESystem :=
-  ⟨h.toEGrowth.charges f hm, h.closed.charges ..⟩
 
 lemma charge (x : F L) (hX : 0 ≤ X) : (d.charge x X).ESystem :=
   ⟨h.toEGrowth.charge x hX, h.closed.charge ..⟩

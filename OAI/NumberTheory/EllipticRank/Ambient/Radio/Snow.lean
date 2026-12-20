@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Basin.Basin
@@ -18,8 +19,6 @@ namespace Same
 variable {X Y : z.Land p I} {x y x' y' : z.vec c I}
 
 lemma diff (h : Same X x y) : x - y ∈ₗ X := h
-
-lemma refl : Same X x x := by simp [Same]
 
 lemma symm (h : Same X x y) : Same X y x := by
   simpa [Same] using Land.holds_zero.sub h.diff

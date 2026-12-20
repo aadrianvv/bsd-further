@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.LinearDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Comp
@@ -33,11 +34,6 @@ def linearOfUnit (s : K →+* W.C.UnitEnd) : W.Linear K :=
   let := W.C.linearOfUnit s
   let := W.C.compatible_linearOfUnit s
   W.linearOfC K
-
-theorem sca_linearOfUnit_one (s : K →+* W.C.UnitEnd) (a : K) :
-    letI := W.linearOfUnit s
-    (1 : W.C.Ob).sca a = (s a).arr :=
-  W.C.sca_linearOfUnit_one s a
 
 variable [W.Strict]
 
@@ -79,10 +75,6 @@ def linearOfG [W.G.Linear K] [W.G.Compatible K]
       rw [ha]
       exact (W.exists_integral_scalar h).choose_spec a }
 
-theorem integral_sca_one [W.Linear K] (a : K) :
-    W.Integral 1 1 ((1 : W.G.Ob).sca a) :=
-  W.integral W.bundle_one W.bundle_one (by wt) (W.η.arr_sca_one a)
-
 variable {W}
 
 omit [W.Strict] in
@@ -96,19 +88,9 @@ theorem Integral.smul [W.Linear K] {A B f} (h : W.Integral A B f)
   refine W.integral h.left h.right (i := a • W.lift A B f) (by wt) ?_
   rw [W.η.arr_smulT, h.eta_lift]
 
-omit [W.Strict] in
-theorem Integral.lift_smul [W.Linear K] {A B f} (h : W.Integral A B f)
-    (a : K) : W.lift A B (a • f) = a • W.lift A B f :=
-  W.lift_eq h.left h.right (by wt) (by rw [W.η.arr_smulT, h.eta_lift])
-
 namespace Tower
 
 variable [Algebra K L] [W.Linear K] [W.Linear L]
-
-theorem of_c (h : W.C.Tower K L) : W.Tower K L where
-  c := h
-  g := .of_unit fun a => by
-    rw [← W.η.arr_sca_one, h.sca, W.η.arr_sca_one]
 
 theorem of_g (h : W.G.Tower K L) : W.Tower K L where
   c := .of_unit fun a => by
@@ -150,12 +132,6 @@ theorem linear_comp_iff_left (P : U.Map W) [P.Linear K] :
   ⟨fun h => F.linear_of_c ((F.c.linear_comp_iff_left P.c).mp h.c), fun _ => inferInstance⟩
 
 end
-
-theorem integral_sca_target [V.G.Linear K] [F.g.Linear K] (a : K) :
-    V.Integral 1 1 ((1 : V.G.Ob).sca a) := by
-  refine V.integral V.bundle_one V.bundle_one
-    (i := F.c.arr ((1 : W.C.Ob).sca a)) (by wt) ?_
-  rw [F.eta_arr, W.η.arr_sca_one, F.g.arr_sca_one]
 
 variable (K)
 

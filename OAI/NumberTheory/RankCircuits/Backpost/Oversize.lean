@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Eval
@@ -99,7 +100,6 @@ def postage : Postage (z.stageView s) (z.stageView t) h.countI where
 
 def mail := (h.postage z).mail
 
-theorem legal_mail : Legal (h.mail z) := (h.postage z).legal_mail
 theorem embeds : Arena.Embeds (h.mail z) := (h.postage z).embeds
 
 end Wrap

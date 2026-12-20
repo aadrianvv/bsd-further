@@ -85,11 +85,6 @@ theorem sum_add (X Y : C.Ob) (hp : ∀ i ∈ s, (f i).Par (g i)) :
     rw [Arr.add_apply (by simp), sum_apply', sum_apply', sum_apply', ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i hi => by rw [Arr.add_apply (hp i hi), map_add]
 
-theorem sum_sub (X Y : C.Ob) (hp : ∀ i ∈ s, (f i).Par (g i)) :
-    X.sum Y s (fun i => f i - g i) = X.sum Y s f - X.sum Y s g := by
-  change X.sum Y s (fun i => f i + -g i) = _
-  rw [sum_add (g := fun i => -g i) X Y hp, sum_neg]; rfl
-
 theorem comp_sum (X : C.Ob) {a : C.Arr} (ha : a :ₒ Y ⟶ Z)
     (s : Finset ι) (f : ι → C.Arr) :
     a ⊚ X.sum Y s f = X.sum Z s fun i => a ⊚ f i :=
@@ -107,15 +102,6 @@ theorem sum_map_le (X Y : C.Ob) (h : ∀ i ∈ s, (f i).map U ≤ V) :
   rw [sum_apply']
   exact V.sum_mem fun i hi =>
     Y.id_mem_of_mem (h i hi ((f i).mem_map_of_mem (X.id_mem_of_mem hx)))
-
-theorem sum_comm (X Y : C.Ob) (s : Finset ι) (t : Finset κ) (a : ι → κ → C.Arr) :
-    X.sum Y s (fun i => X.sum Y t fun j => a i j) =
-      X.sum Y t (fun j => X.sum Y s fun i => a i j) :=
-  Arr.ext rfl rfl fun x => by
-    rw [sum_apply (s := s), sum_apply (s := t) (f := fun j => X.sum Y s fun i => a i j)]
-      <;> try exact fun _ _ => ⟨rfl,rfl⟩
-    simp only [sum_apply']
-    exact Finset.sum_comm
 
 variable [Finite ι]
 
@@ -138,10 +124,6 @@ theorem sumAll_neg (X Y : C.Ob) (f : ι → C.Arr) :
 theorem sumAll_add (X Y : C.Ob) (hp : ∀ i, (f i).Par (g i)) :
     X.sumAll Y (fun i => f i + g i) = X.sumAll Y f + X.sumAll Y g :=
   sum_add X Y fun i _ => hp i
-
-theorem sumAll_sub (X Y : C.Ob) (hp : ∀ i, (f i).Par (g i)) :
-    X.sumAll Y (fun i => f i - g i) = X.sumAll Y f - X.sumAll Y g :=
-  sum_sub X Y fun i _ => hp i
 
 theorem comp_sumAll (X : C.Ob) {a : C.Arr} (ha : a :ₒ Y ⟶ Z)
     (f : ι → C.Arr) :

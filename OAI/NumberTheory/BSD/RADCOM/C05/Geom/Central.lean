@@ -43,11 +43,6 @@ theorem get_anchor (a : ℝ) (i) :
     get (anchor a : F (WProd L w)) i = anchor a :=
   (push_eval (w := w) (L := L) i).pushF_anchor _
 
-theorem inCap_get_iff (a b) : InCap a b x ↔ ∀ i, InCap a b (get x i) := by
-  unfold InCap
-  rw [le_get_iff, le_get_iff x]
-  simp only [get_anchor, forall_and]
-
 end
 
 variable (s t : ι → ℝ)
@@ -70,22 +65,8 @@ theorem central_const (a : ℝ) : central (fun _ => a) = (anchor a : F (WProd L 
 theorem central_zero : central 0 = (0 : F (WProd L w)) :=
   (central_const 0).trans (by simp)
 
-theorem central_add : central (s + t) =
-    cadd (central s : F (WProd L w)) (central t) :=
-  get_ext fun i => by rw [get_central, get_cadd, get_central, get_central, cadd_anchor,
-    shift_anchor, Pi.add_apply]
-
-theorem central_smul {r : ℝ} (h : 0 ≤ r) :
-    central (r • s) = dil r (central s : F (WProd L w)) :=
-  get_ext fun i => by rw [get_central, get_dil, get_central, dil_anchor h]; rfl
-
 theorem continuous_central : Continuous (central : _ → F (WProd L w)) :=
   continuous_join.comp (continuous_pi fun i => continuous_anchor.comp (continuous_apply i))
-
-theorem len_central : len (central s : F (WProd L w)) =
-    ∑ i, (w i).1 * (total (L i) * s i) := by
-  rw [len_get]
-  simp only [get_central, len_anchor, rate_F]
 
 theorem size_central_sq : size (central s : F (WProd L w)) ^ 2 =
     ∑ i, (w i).1 * (total (L i) * s i ^ 2) := by
@@ -149,10 +130,6 @@ open OAI.NumberTheory.ShaFiniteness.WProd (get central translate)
 
 variable {L : Type*} [RankLat L] (c : FChain L) (s : c.ι → ℝ)
 
-theorem len_center : len (c.center s) = ∑ i, c.mass i * s i := by
-  rw [center, WProd.len_central]
-  simp only [one_mul, total_layer]
-
 theorem size_center_sq : size (c.center s) ^ 2 = ∑ i, c.mass i * s i ^ 2 := by
   rw [center, WProd.size_central_sq]
   simp only [one_mul, total_layer]
@@ -203,11 +180,5 @@ theorem CanCatF.simpleOn_catF (h : c.CanCatF x) (hx : SimpleOn (c.grOn D) x) (bo
 
 variable (b : IsBasisLattice D) (lo : ∀ i, c.lo i ∈ D) (hi : ∀ i, c.hi i ∈ D)
 include b lo hi
-
-theorem basis_grOn : IsBasisLattice (c.grOn D) where
-  bot_mem i := lo i
-  top_mem i := hi i
-  infClosed _ hu _ hv i := b.inf_mem (hu i) (hv i)
-  supClosed _ hu _ hv i := b.sup_mem (hu i) (hv i)
 
 end OAI.NumberTheory.BSD.RADCOM.FChain

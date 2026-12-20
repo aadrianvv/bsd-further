@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Stage.Tariff
@@ -175,9 +176,6 @@ theorem Lite.inv {a} (a₀ : S.Lite a) : S.Lite a⁻¹ := by
 theorem Lite.principal {a} (a₀ : S.Lite a) : S.Modest (prin a) := by
   have h : (prin a).posD.deg = logHt a := by standardize; exact (Divisor.ht_eq a).symm
   exact ⟨by simp [amount]; trop, by unfold amount; rw [h]; exact a₀⟩
-
-theorem Lite.mul {a b} (a₀ : S.Lite a) (b₀ : S.Lite b) : S.Lite (a*b) :=
-  (a₀.principal.add b₀.principal).lite ((cost_prin a).mul (cost_prin b))
 
 theorem lite_one (S : Stage z) : S.Lite 1 := by unfold Lite; rw [logHt_one]; trop
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Mill.Bid
@@ -127,8 +128,6 @@ theorem cheap_run {D} (d : z.s.Cheap D) (P α) : z.s.Cheap (z.run D P α) :=
 
 theorem cheap_focus {U} (u : z.a.Cheap U) : z.s.Cheap (z.focus U) :=
   z.source.meet z.J_mod fun j => z.source.preimage z.base (Good.core j) u
-
-theorem Q_bot : z.Q ⊥ = 0 := by simp [Q, Good.separate]
 
 theorem F_bot : z.F ⊥ =ₐ[B.r] 0 := by
   simp only [F, Good.separate, R_bot]

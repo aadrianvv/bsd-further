@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oracle.Realize
 
@@ -30,8 +31,6 @@ variable {S : Site} {G : Scale}
         pow_le_pow_left₀ (by linarith) (Real.add_one_le_exp _) _
       _ = _ := by rw [sq,← Real.exp_add, add_halves]
   exact e _ (by trop)
-
-theorem Low.thin {x : ℝˢ} (h : Low G) (m : G.Mod x) : Thin x := by trop
 
 theorem Wins.res {x y : ℝˢ} (w : Wins x y) (h : Low G) (m : G.Mod y) :
     y ≤ₐ[G.v] x := by

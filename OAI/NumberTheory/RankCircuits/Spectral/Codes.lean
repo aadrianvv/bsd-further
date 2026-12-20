@@ -28,11 +28,6 @@ theorem pull_mono (p : Y → X) (h : U ≤ V) : pull p U ≤ pull p V := by
   rintro _ ⟨f,hf,rfl⟩
   exact pull_mem p (h hf)
 
-theorem pull_pull {Z : Type*} (q : Z → Y) (p : Y → X) (U : Submodule ℂ (X → ℂ)) :
-    pull q (pull p U) = pull (p ∘ q) U := by
-  ext
-  simp [mem_pull]
-
 private def pullFn (p : Y → X) : (X → ℂ) →ₗ[ℂ] (Y → ℂ) where
   toFun f := f ∘ p
   map_add' _ _ := rfl
@@ -60,12 +55,6 @@ theorem trans (h : Below U V) (h' : Below V W) : Below U W := by
   obtain ⟨k',n',e'⟩ := h'
   exact ⟨k'*k, fun x => mul_ne_zero (n' x) (n x), fun u hu =>
     by rw [mul_assoc]; exact e' _ (e u hu)⟩
-
-theorem pullback (h : Below U V) (p : Y → X) : Below (pull p U) (pull p V) := by
-  obtain ⟨k,n,e⟩ := h
-  refine ⟨k ∘ p, fun y => n _, fun u hu => ?_⟩
-  obtain ⟨f,hf,rfl⟩ := mem_pull.mp hu
-  exact pull_mem p (e _ hf)
 
 theorem mul {U' V' : Submodule ℂ (X → ℂ)} (h : Below U V) (h' : Below U' V') :
     Below (U * U') (V * V') := by

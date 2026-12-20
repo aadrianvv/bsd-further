@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -64,9 +65,6 @@ theorem smul (h : Hears g X i Y) {u : V.Aut} {v : W.Aut}
 
 theorem order (h : X ≤ Z) : Hears g X (Hom.id V) Z := by
   unfold Hears; rw [Flag.leak_id, Flag.over_of_le h]; rtrop only
-
-theorem const (i : V ⟶ₕ W) (a ma) : Hears g (V.const a ma) i (W.const a ma) :=
-  via (fun t => by simp; split <;> simp)
 
 end Hears
 

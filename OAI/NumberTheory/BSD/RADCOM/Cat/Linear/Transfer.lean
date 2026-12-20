@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Inverse
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Map
@@ -52,11 +53,6 @@ end
 
 namespace LiftData
 variable {F : C.Map E} {J : D.Map E} [J.Full] [J.Faithful] (s : F.LiftData J)
-
-theorem semiLinear [C.Linear K] [D.Linear L] [E.Linear R]
-    {σ : K →+* L} {τ : L →+* R}
-    (j : J.SemiLinear τ) (h : F.SemiLinear (τ.comp σ)) : s.lift.SemiLinear σ :=
-  s.lift.semiLinear_of_comp J (by intros; wt) j (s.isIso_compare.semiLinear h)
 
 instance [C.Linear K] [D.Linear K] [E.Linear K] [J.Linear K] [F.Linear K] :
     s.lift.Linear K :=

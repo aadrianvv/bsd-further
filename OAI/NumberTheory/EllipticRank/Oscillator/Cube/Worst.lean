@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Cut
 
@@ -60,33 +61,11 @@ theorem bake_congr (lf : Legal f) (lg : Legal g)
     exact (d_eq_zero ..).mp (le_antisymm w (d_nonneg ..))
   rw [bake_long a,bake_long a]
 
-theorem worse_tail (a : d ≤ full) (lf : Legal f) (lg : Legal g) (z) :
-    ∃ j < 2^d, (bake d f).tail (bake d g) z ≤ (f j).tail (g j) z :=
-  worse_bake a lf lg (fun x y => x.tail y z) (by legal) (fun _ _ _ _ =>
-    le_trans (tail_seg _ _ _ _ _ (by cash) (by cash)) (by cash))
-
 theorem worse_pair (a : d ≤ full) (lf : Legal f) (z) :
     ∃ j < 2^d, (f j).pair z ≤ (bake d f).pair z := by
   simpa only [neg_le_neg_iff] using worse_bake a lf lf (fun x _ => -x.pair z)
     (by legal) (fun x y _ _ =>
       by cash [pair_seg x y z (t:=1/2) (by cash) (by cash)])
-
-theorem bake_mono (lf : Legal f) (lg : Legal g)
-    (h : ∀ j < 2^d, f j ≤ g j) : bake d f ≤ bake d g := by
-  by_cases a : d ≤ full
-  · obtain ⟨j,hj,w⟩ := worse_tail a lf lg 0
-    have : (f j).tail (g j) 0 = 0 := by rw [tail_eq_zero,shift_zero]; exact h j hj
-    rw [this] at w
-    simpa [tail_eq_zero] using le_antisymm w (tail_nonneg ..)
-  rw [bake_long a,bake_long a]
-
-theorem bake_box (a : d ≤ full) (lf : Legal f)
-    {b} (h : ∀ j < 2^d, (f j).box b) : (bake d f).box b := by
-  constructor
-  · rw [← bake_const a (V.const (-b))]
-    exact bake_mono (by legal) lf (fun j hj => (h j hj).1)
-  · rw [← bake_const a (V.const b)]
-    exact bake_mono lf (by legal) (fun j hj => (h j hj).2)
 
 theorem map_bake (a : d ≤ full) (lf : Legal f)
     (p : V.Pt → V.Pt) (lp : Legal p)

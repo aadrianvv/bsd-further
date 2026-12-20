@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.HSlice
@@ -33,7 +34,6 @@ def gain (P : RadialView X) (U : X.Sub) (x y : ℝˢ) : X.Sub :=
 
 @[legal] theorem legal_lenUp : Legal (@lenUp G _ C) := by unfold lenUp; legal
 @[legal] theorem legal_hlUp : Legal (@hlUp G _ C) := by unfold hlUp; legal
-@[legal] theorem legal_gain : Legal (@gain G _ C) := by unfold gain; legal
 
 theorem gain_le (P : RadialView X) (U : X.Sub) (x y : ℝˢ) : P.gain U x y ≤ (P.slice x y).image U := by
   intro i z h

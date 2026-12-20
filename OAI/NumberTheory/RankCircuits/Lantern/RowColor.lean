@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Lantern.Still
@@ -63,12 +64,6 @@ namespace Harp
 
 @[internal] def rowColor (E : EC.Env) (P : IPred Row) : ToneSpace E ⟶ᵢ ToneSpace E :=
   ★(Rack.rowColor P)
-
-theorem rowColor_eq_iff (P : IPred Row) (x y : ToneSpace E) :
-    rowColor E P x = rowColor E P y ↔
-      ifst x = ifst y ∧ (∀ i : Axis, ifst i ∈ P → isnd x i = isnd y i) := by
-  standardize
-  exact Rack.rowColor_eq_iff ..
 
 theorem Dyed.supports {P} {u : Line E} (d : Dyed (rowColor E P) u)
     {a b} (h : play u a b ≠ 0) :

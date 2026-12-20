@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -43,25 +44,5 @@ variable [IsProbabilityMeasure μ]
 lemma abs_int_le (h : ∀ x, |f x| ≤ c) :
     |∫ x, f x ∂μ| ≤ c :=
   abs_int_bound (fun _ => c) (integrable_const c) h (by simp)
-
-lemma abs_int_sub_le (hf : Integrable f μ) (hg : Integrable g μ)
-    (h : ∀ x, |f x - g x| ≤ c) :
-    |(∫ x, f x ∂μ) - ∫ x, g x ∂μ| ≤ c := by
-  rw [← integral_sub hf hg]
-  exact abs_int_le h
-
-lemma abs_int_sub_const_bound {a : ℝ} (g : α → ℝ) (hg : Integrable g μ)
-    (hf : AEStronglyMeasurable f μ) (h : ∀ x, |f x - a| ≤ g x)
-    (h' : ∫ x, g x ∂μ ≤ c) : |(∫ x, f x ∂μ) - a| ≤ c := by
-  have hi := intable_of_bound g hg (hf.sub (aestronglyMeasurable_const (b := a))) h
-  have hi' : Integrable f μ := by simpa using hi.add (integrable_const a)
-  have hb := abs_int_bound (f := fun x => f x - a) g hg h h'
-  simpa only [integral_sub hi' (integrable_const a), integral_const,
-    probReal_univ, one_smul] using hb
-
-lemma abs_int_sub_const {a : ℝ}
-    (hf : AEStronglyMeasurable f μ) (h : ∀ x, |f x - a| ≤ c) :
-    |(∫ x, f x ∂μ) - a| ≤ c :=
-  abs_int_sub_const_bound (fun _ => c) (integrable_const c) hf h (by simp)
 
 end OAI.NumberTheory.RankCircuits.Window

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.RankLaw
 public import OAI.NumberTheory.BSD.RADCOM.HMat.DetBlock
@@ -52,7 +53,6 @@ def step (j : J) : prior j ⊕ Unit ↪ J where
     · exact (incl_ne j k h.symm).elim
     · rfl
 
-lemma step_inl (j : J) (i) : step j (.inl i) = incl j i := rfl
 lemma step_inr (j : J) : step j (.inr ()) = j := rfl
 
 lemma mem_range_step (i j : J) :

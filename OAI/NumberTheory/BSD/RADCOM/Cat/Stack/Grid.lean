@@ -133,15 +133,6 @@ theorem pr_inc_transp (i : ι) (j : κ) :
   · subst k; rwₒ [pr_inc, id_comp, pr_inc, comp_id]
   · rw [pr_inc_ne _ e, pr_inc_ne _ e, zero_comp, comp_zero, src_inc, tgt_inc, hr i, h k j]
 
-theorem transp_pr_inc (i : ι) (j : κ) :
-    (s.transp r c hr h).pr j ⊚ s.inc i = (c j).inc i ⊚ (r i).pr j := by
-  refine (r i).inc_ext (X := (c j).total) (by wt) (by wt) fun k => ?_
-  rw [comp_assoc, ← transp_inc_inc s r c hr h, ← comp_assoc, comp_assoc ((c j).inc i)]
-  by_cases e : j = k
-  · subst k; rwₒ [pr_inc, id_comp, pr_inc, comp_id]
-  · rw [pr_inc_ne _ e, pr_inc_ne _ e, zero_comp, comp_zero, src_inc, tgt_inc,
-      transp_part, h i k]
-
 theorem transp_box (U : ι → κ → C.Cut) :
     ((s.transp r c hr h).box fun j => (c j).box fun i => U i j) =
       s.box fun i => (r i).box fun j => U i j := by

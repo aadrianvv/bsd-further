@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Place.Basic
@@ -85,8 +86,5 @@ lemma psum_log (x : K) : psum (fun v => log (v.abs x)) = 0 := by
   -- Retain the two absolute-value rewrites so the kernel need not reduce p-adic norms.
   simp -implicitDefEqProofs only [Place.arch_abs, Place.fin_abs, sum_log_norm_embeddings]
   rw [Complex.norm_ratCast, rat_product_formula, zero_div]
-
-lemma finsum_log (x : K) : ∑ᶠ v : Place K, log (v.abs x) = 0 := by
-  simpa [psum, Module.finrank_pos.ne'] using psum_log x
 
 end OAI.NumberTheory.RankCircuits

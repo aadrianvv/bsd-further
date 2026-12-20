@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Tens
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Knit
@@ -59,10 +60,6 @@ theorem map_right (h : H.Joint F G) (hf : F.Act)
     H.map (u+v) (u+v') t = (F.obj u).id * G.map v v' t := by
   simpa [hf.map_one hu] using h.map hu hu hv hv' (T.one_at u) ht
 
-theorem slices (h : H.Joint F G) (hf : F.Act) (hg : G.Act) :
-    H.Slices F.dom G.dom (fun v => F.tensR (G.obj v)) (fun u => G.tensL (F.obj u)) :=
-  ⟨h.mem, h.obj, h.obj, h.map_left hg, h.map_right hf⟩
-
 theorem eqOn (h : H.Joint F G) (k : K.Joint F G)
     (hh : H.Act) (hk : K.Act) (hf : Widths F.supp F.dom) (hg : Widths G.supp G.dom) :
     H.EqOn K (boxDom F.dom G.dom) :=
@@ -108,14 +105,6 @@ theorem nonempty_iff (h : H.Product F G) :
 theorem domain (h : H.Product F G)
     (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom) : Domain H.supp H.dom := by
   rw [h.supp, h.dom]; exact hf.hull_boxDom hg h.disjoint
-
-theorem dom_eq (h : H.Product F G) : H.dom = (F.prod G).dom := h.dom
-
-theorem add_mem (h : H.Product F G)
-    (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom)
-    (hu : u.On F.supp) (hv : v.On G.supp) :
-    u+v ∈ H.dom ↔ u ∈ F.dom ∧ v ∈ G.dom := by
-  rw [h.dom]; exact add_mem_hull_boxDom hf hg h.disjoint hu hv
 
 end Product
 
@@ -201,9 +190,6 @@ include h
 
 theorem crosses : F.Crosses G :=
   h.left.crosses h.right.toAct h.linear_left h.linear_right h.disjoint
-
-theorem box_joint [T.BasicLaws] : (F.box G).Joint F G :=
-  h.crosses.box_joint
 
 theorem box_linear [T.BasicLaws] : (F.box G).Linear :=
   h.crosses.box_linear h.linear_left
@@ -322,18 +308,6 @@ theorem right_lex (h : H.Joint F G) (hh : H.Lex)
   (h.slice_right hf hu).symm.lex (hh.slice h.supp_right _) Finset.Subset.rfl
     (h.subset_slice_right hg.toWidths hu) hg
 
-theorem left_ex (h : H.Joint F G) (hh : H.Ex)
-    (hf : Domain F.supp F.dom) (hg : G.Act) (hv : v ∈ G.dom) :
-    (F.tensR (G.obj v)).Ex :=
-  (h.slice_left hg hv).symm.ex (hh.slice h.supp_left _) Finset.Subset.rfl
-    (h.subset_slice_left hf.toWidths hv) hf
-
-theorem right_ex (h : H.Joint F G) (hh : H.Ex)
-    (hf : F.Act) (hg : Domain G.supp G.dom) (hu : u ∈ F.dom) :
-    (G.tensL (F.obj u)).Ex :=
-  (h.slice_right hf hu).symm.ex (hh.slice h.supp_right _) Finset.Subset.rfl
-    (h.subset_slice_right hg.toWidths hu) hg
-
 end Joint
 
 section RightExact
@@ -357,39 +331,10 @@ theorem Joint.ready [C.Linear KB] [T.BasicLaws] (h : H.Joint F G) (hh : H.Lex)
 
 variable [T.Laws] [Laws] [C.Reg]
 
-theorem Product.ex (p : H.Product F G) (hh : H.Lex) (hf : F.Ex) (hg : G.Ex) : H.Ex := by
-  apply hh.ex_of_grid _ (by rw [p.supp]; exact p.dom.symm)
-  have j : (H.over (boxDom F.dom G.dom)).Joint F G :=
-    p.of_eqOn rfl Set.Subset.rfl (H.eqOn_over _)
-  apply (j.slices hf.toAct hg.toAct).rawEx (match_box p.disjoint)
-    (hh.toAct.over p.subset) p.supp rfl
-  · exact fun _ hv => (hf.tensR_of_lex (p.left_lex hh hf.toDomain hg.toAct hv)).rawEx
-  · intro u hu
-    apply Ex.rawEx
-    apply tens_ex.mpr
-    apply hg.tensR_of_lex
-    exact tens_lex.mp (p.right_lex hh hf.toAct hg.toDomain hu)
-
 end RightExact
 
 section
 variable [T.Laws] [Steps] [C.Linear KB] [C.Compatible KB]
-
-theorem Joint.linear (h : H.Joint F G) (hh : H.Lex)
-    (hf : Cofinal F.supp F.dom) (hg : Cofinal G.supp G.dom)
-    (lf : F.Linear) (ag : G.Act) : H.Linear := by
-  apply hh.linear_of_cofinal (h.cofinal hf hg)
-  constructor
-  rintro _ ⟨u,hu,v,hv,rfl⟩ a
-  rw [over_map, over_obj, h.obj hu hv, h.map_left ag hu hu hv (T.scalar_at u a)]
-  exact (lf.tensR (G.obj v)).map_sca hu a
-
-theorem Product.linear (p : H.Product F G) (hh : H.Lex)
-    (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom)
-    (lf : F.Linear) (ag : G.Act) : H.Linear where
-  map_sca hw := by
-    obtain ⟨nf,ng⟩ := p.nonempty_iff.mp ⟨_,hw⟩
-    exact (p.toJoint.linear hh (hf.cofinal nf) (hg.cofinal ng) lf ag).map_sca hw
 
 end
 

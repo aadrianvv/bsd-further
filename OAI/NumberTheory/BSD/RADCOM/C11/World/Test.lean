@@ -44,6 +44,4 @@ theorem deg_test (A x) : (c.test X).deg A x = X.dot (c.deg A x) := rfl
 
 theorem d_test (A) : (c.test X).d A = X.dot (c.d A) := rfl
 
-theorem d_probe (A) : (c.probe p).d A = (c.d A).ev p.idx p.vec p.vec := rfl
-
 end OAI.NumberTheory.BSD.RADCOM.Chart

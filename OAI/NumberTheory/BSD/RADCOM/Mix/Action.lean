@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Basic
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Defs
@@ -66,11 +67,6 @@ lemma mult_mul {b Q d e m n} :
     Frame.Fits b Q d → b.Fits (Q-d) e → Adm d m → Adm e n →
     M.mult b Q (d+e) (m*n) = M.mult b Q d m ⊚ M.mult b (Q-d) e n :=
   Action.mult_mul (M := M)
-
-lemma mult_zero {b Q d} :
-    Frame.Fits b Q d →
-    M.mult b Q d 0 = (W.η.ob (M.obj b (Q-d))).zero (W.η.ob (M.obj b Q)) :=
-  Action.mult_zero (M := M)
 
 lemma mult_add {b Q d m n} :
     Frame.Fits b Q d → Adm d m → Adm d n →

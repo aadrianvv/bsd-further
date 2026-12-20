@@ -26,11 +26,6 @@ variable {E Y Z : s.N.Ob} {f g : s.N.Arr}
 theorem Ctx.read_le_src (c : Ctx P) (f : s.N.Arr) (T : Term s P Y) :
     c.read f T ≤ (f.src * Y).full := by unfold read; wt
 
-theorem Ctx.read_lift {I' : Type} [Fintype I'] {P' : Pins I'} (c' : Ctx P')
-    (f : s.N.Arr) (T : Term s P Y) (e : PinEmb P P') :
-    c'.read f (T.lift e) = (c'.restrict e).read f T := rfl
-
-
 theorem Ctx.read_inf (c : Ctx P) (f : s.N.Arr) (T U : Term s P Y) :
     c.read f (T ⊓ U) = c.read f T ⊓ c.read f U :=
   comap_inf ..

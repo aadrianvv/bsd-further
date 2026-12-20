@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -156,16 +157,6 @@ theorem below_flaw (L : I → ℕ) (v : C → I → ℤ)
   rw [e]
   exact below_defect _ _ (P.basis b) _ L (small b)
     fun x => ⟨by rw [P.pr_pair]; exact clear _, fun i => by rw [coords,pr_up]; exact clear _⟩
-
-theorem pays_flaw (L : I → ℕ) (v : C → I → ℤ)
-    (small : ∀ b i, |v b i|+1 ≤ (L i : ℤ)) :
-    Pays J.incl P.color (fun _ : Unit => P.flaw v) (P.lines (P.pairs (copies L))) := by
-  apply Pays.by_color
-  intro b p
-  rw [Fintype.prod_unique]
-  change Below _ (∏ p, cell (P.read b (P.pairs (copies L) p)))
-  rw [P.cells_pairs]
-  exact P.below_flaw L v small b
 
 end Pool
 end OAI.NumberTheory.RankCircuits.Spectral

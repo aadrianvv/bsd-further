@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -31,18 +32,6 @@ def BassMod (v : Slant I) := ∀ b i, bass.Mod (v b i)
 @[internal] def syllable (E : EC.Env) (v : Slant I) (i : I) : Line E :=
   ★(fun p => (v p.1 i : _))
 
-theorem dyed_syllable (v : Slant I) (i) : Dyed (tileColor E) (syllable E v i) := by
-  standardize; exact fun p q e => by simp only [e]
-
-theorem BassMod.soft_syllable (E : EC.Env) {v : Slant I} (h : BassMod v) (i) :
-    Soft (syllable E v i) := by
-  intro p
-  have b : NF.weil (syllable E v i p) ≤ |(v (ifst p) i : ℝˢ)| := by
-    standardize
-    rw [ht_intCast, ← Real.log_abs]
-    exact Real.log_le_self (abs_nonneg _)
-  trop [h (ifst p) i]
-
 theorem BassMod.counts {v : Slant I} (h : BassMod v) :
     ∃ L : Counts I, (∀ i, bass.Mod (L i)) ∧
       ∀ b i, |(v b i : ℝˢ)| + 1 ≤ L i := by
@@ -65,10 +54,6 @@ variable (P : Pool E I)
   opack fun i => syllable E v i * tiltLine (P.root i)
 
 @[simp] theorem accent_apply (v i) : P.accent v i = syllable E v i * tiltLine (P.root i) := by
-  standardize; rfl
-
-theorem flaw_eq (v) :
-    P.flaw v = tiltLine (P.rod v) - chant (P.accent v) := by
   standardize; rfl
 
 end Pool

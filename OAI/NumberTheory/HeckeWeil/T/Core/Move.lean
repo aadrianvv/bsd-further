@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Core.Project
 
@@ -118,18 +119,6 @@ def logLeg (V : View S X) (a : S) : ℝ :=
 /-- Distance-times-log-alphabet movement charge. -/
 def freight (V : View S X) (f g : S → E) : ℝ :=
   ∑ a ∈ V.finite_supp.toFinset, dist (f a) (g a) * logLeg V a
-
-omit [Finite X] in
-lemma freight_continuous (V : View S X) :
-    Continuous (fun fg : (S → E) × (S → E) => freight V fg.1 fg.2) := by
-  unfold freight; fun_prop
-
-omit [Finite X] in
-lemma freight_comm (V : View S X) (f g : S → E) : freight V f g = freight V g f := by
-  unfold freight; exact Finset.sum_congr rfl fun _ _ => by rw [dist_comm]
-
-omit [Finite X] in
-lemma freight_self (V : View S X) (f : S → E) : freight V f f = 0 := by simp [freight]
 
 omit [NormedAddCommGroup E] [Finite X] in
 lemma map_signals (V : View S X) (f : S → E) :

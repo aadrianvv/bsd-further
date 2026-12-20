@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: using the station's grid.
 public import OAI.NumberTheory.RankCircuits.Glaze.Scope
@@ -32,8 +33,6 @@ lemma rung_track (d : ℕˢ) : z.rung d = z.track (z.natMat d) := z.grid.slide_t
 
 lemma strut_smul (d : ℕˢ) (M : z.intGrid) : z.strut (d • M) = (z.rung d).comp (z.strut M) :=
   z.grid.strut_smul ..
-
-lemma rung_eq (d : ℕˢ) : z.rung d = z.strut (d • 1) := rfl
 
 lemma rung_comm (d : ℕˢ) (M : z.intGrid) :
     (z.rung d).comp (z.strut M) = (z.strut M).comp (z.rung d) :=

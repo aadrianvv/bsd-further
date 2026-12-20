@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.UL
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Join
@@ -163,20 +164,6 @@ theorem iso (d : D.Closed) (h : ∀ᶠ i in (U : Filter ι), (W i).Iso D (V i) (
   }
 
 end
-
-theorem stable (d : D.Closed) {K : ∀ i, Face → HMat ℕ → (C i).Cut}
-    (h : ∀ᶠ i in (U : Filter ι), (W i).Stable D (K i)) :
-    w.Stable D (fun F A => UP.cut U (fun i => K i F A)) := by
-  have k {F A} (n : D.Node F) (a : D.Valid A) :=
-    (p.fits_X n a).cut (h.mono fun _ hi => hi.le n a)
-  exact {
-    le := fun n a => by
-      rw [p.X n a, ← UP.cut_full (p.fits_X n a)]
-      exact UP.cut_mono (p.fits_X n a).full (h.mono fun _ hi => hi.le n a)
-    map := fun e => by
-      rw [p.arrow e, ← UP.cut_map (p.fits_arrow e) (k e.srcF e.srcA)]
-      exact UP.cut_mono (k e.tgtF (e.tgtA d)) (h.mono fun _ hi => hi.map e)
-  }
 
 theorem cuts (d : D.Closed) (h : ∀ᶠ i in (U : Filter ι), (W i).Cuts D) : w.Cuts D := by
   intro F A x n m a s nx

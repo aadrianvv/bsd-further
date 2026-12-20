@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -69,8 +70,6 @@ structure Below (x : State W) (d : ℝ) (y : State W) : Prop where
 variable {x y z : State W} {d e : ℝ}
 
 theorem below_refl (x : State W) : x.Below 0 x := ⟨x.w.gap_refl, by simp⟩
-
-theorem Below.nn (h : x.Below d y) : 0 ≤ d := h.gap.nn
 
 theorem Below.trans (h : x.Below d y) (g : y.Below e z) :
     x.Below (d+e) z :=

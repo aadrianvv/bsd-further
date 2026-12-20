@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.Ink
@@ -30,9 +31,6 @@ end
 
 namespace Params
 variable [PrismAPI] (z : Params) {p : HPrime}
-
-lemma exists_cell (p) : ∃ _ : z.Cell p, True := by
-  astd; exact ⟨Classical.ofNonempty,trivial⟩
 
 variable {d : z.Pulse p} {t : z.G.R}
 

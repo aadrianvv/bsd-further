@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Worst
 public import OAI.NumberTheory.RankCircuits.Lens.LocalNat
@@ -69,24 +70,3 @@ theorem coat_of (s : Sheet E) (t : ℕˢ → V.Pt) (lt : Legal t)
   have d := fall_total (breaths_mod le_rfl) (fun i => (v i).d (t i)) (by legal) e
   rw [o,z,c,d_self] at d
   exact (d_eq_zero ..).mp (le_antisymm d (d_nonneg ..))
-
-theorem act_coat (p) (s : Sheet E) :
-    h.action p (h.coat s) = h.coat (hpush p s) := by
-  obtain ⟨t,lt,o,c,ht⟩ := h.cook s
-  rw [← c]
-  symm
-  refine h.coat_of _ (fun i => h.action p (t i)) (by legal) ?_ ?_
-  · rw [o,(h.action p).map_zero]
-  · intro i hi
-    have : t (i+1) = update full (fun j => h.chip (stripe s i j)) (t i) :=
-      ((ht i hi).bake le_rfl).symm
-    rw [this,update_map _ (by legal)]
-    refine update_congr (by legal) (by legal) (fun j hj => ?_) _
-    rw [h.act_chip]; congr 1
-    standardize with hi hj
-    funext ω; simp [hi]
-
-theorem act_voice (p) (s : OnEar E (Ink E)) :
-    h.action p (h.voice s) = h.voice (hpush p s) := by
-  rw [voice,(h.action p).map_add,h.act_coat,h.act_chip,voice]
-  congr 2 <;> standardize <;> rfl

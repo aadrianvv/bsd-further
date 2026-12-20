@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Z
 
@@ -19,9 +20,6 @@ lemma isCompact_t {S : Set ℝ} (h : IsCompact S) :
     IsCompact ({z | z.t ∈ S} : Set (Z G)) :=
   isProperMap_t.isCompact_preimage h
 
-lemma isOpenMap_t : IsOpenMap (t : Z G → ℝ) :=
-  isOpenMap_fst.comp equivProd.toHomeomorph.isOpenMap
-
 lemma isometry_tau : Isometry (tau : ℝ → Z G) :=
   Isometry.of_dist_eq fun x y => by simp [dist_eq]
 
@@ -36,9 +34,6 @@ lemma tau_comm (r : ℝ) (z : Z G) : tau r * z = z * tau r := by
 @[simp] lemma tau_neg (r : ℝ) : (tau (-r) : Z G) = (tau r)⁻¹ := by
   ext <;> simp
 
-lemma tau_sub (r s : ℝ) : (tau (r - s) : Z G) = tau r / tau s := by
-  rw [sub_eq_add_neg, tau_add, tau_neg, div_eq_mul_inv]
-
 lemma R_pos (z : Z G) : 0 < z.R := Real.exp_pos _
 
 lemma R_ne_zero (z : Z G) : z.R ≠ 0 := z.R_pos.ne'
@@ -51,8 +46,6 @@ lemma R_ne_zero (z : Z G) : z.R ≠ 0 := z.R_pos.ne'
 
 @[simp] lemma R_inv (z : Z G) : z⁻¹.R = z.R⁻¹ := Real.exp_neg ..
 
-@[simp] lemma R_div (z w : Z G) : (z/w).R = z.R / w.R := Real.exp_sub ..
-
 lemma R_tau (r : ℝ) : (tau r : Z G).R = Real.exp r := rfl
 
 @[simp] lemma s_one : (1 : Z G).s = 1 := by simp [s]
@@ -63,9 +56,6 @@ lemma R_tau (r : ℝ) : (tau r : Z G).R = Real.exp r := rfl
 
 @[simp] lemma s_inv (z : Z G) : z⁻¹.s = z.s⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← s_mul, inv_mul_cancel, s_one])
-
-@[simp] lemma s_div (z w : Z G) : (z/w).s = z.s / w.s := by
-  rw [div_eq_mul_inv, s_mul, s_inv, div_eq_mul_inv]
 
 lemma s_tau (r : ℝ) : (tau r : Z G).s = Real.exp (r/2) := by
   simp [s, Algebra.smul_def]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Guard
 import OAI.NumberTheory.BSD.RADCOM.C05.Geom.Layer
@@ -21,11 +22,6 @@ variable (e : J ⊕ Unit ≃ I)
 lemma mass_append [C.PureRects] [C.ProductLength] (i j) :
     (a.wordAppend b e).mass ⟨i,j⟩ = a.mass i * (b i).mass j :=
   a.mass_append b _ (W.wordSplit_iso e).inv ⟨i,j⟩
-
-omit [C.Length] [C.Complete] in
-lemma sum_append {M : Type*} [AddCommMonoid M] (f : (a.wordAppend b e).ι → M) :
-    ∑ k, f k = ∑ i, ∑ j, f ⟨i,j⟩ :=
-  a.append_sum b _ _ f
 
 variable [C.PureRects] [C.ProductLength]
 

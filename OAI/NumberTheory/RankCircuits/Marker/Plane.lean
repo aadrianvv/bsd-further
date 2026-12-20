@@ -160,18 +160,6 @@ theorem slider_k (x : I ⟶ᵢ ℝˢ) {k : I} (ki : k ≠ i) :
   · rw [kj,Window2.bot _ _ _ _ _ ne,zero_mul,one_mul,zero_add]
   · exact Window2.away _ _ _ _ x ki kj
 
-theorem slider_row_i :
-    hrow (hm (slider i j t)) i = hsingle i 1 + hsingle j t := by
-  rw [hm_slider ne]
-  standardize; funext; simp
-
-theorem slider_row_k {k : I} (ki : k ≠ i) :
-    hrow (hm (slider i j t)) k = hsingle k 1 := by
-  rw [hm_slider ne]
-  standardize with ki; funext; by_cases kj : k = j
-  · subst k; simp [ki]
-  · simp [ki,kj]
-
 end
 
 end OAI.NumberTheory.RankCircuits.NSA

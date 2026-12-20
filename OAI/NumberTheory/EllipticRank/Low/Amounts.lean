@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Tune
 
@@ -15,8 +16,6 @@ namespace Tune
 
 variable {t : Tune G L} {A B : G.R} {x y : L.R}
 
-theorem Fix.eq (h : t.Fix A x) (k : t.Fix B y) (e : A = B) : x = y := by
-  subst B; unfold Fix at *; rtrop
 theorem Span.eq (h : t.Span A x) (k : t.Span B y) (e : A = B) : x = y := by
   subst B; unfold Span at *; rtrop
 

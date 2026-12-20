@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Basic
@@ -76,10 +77,6 @@ def Simple.cutFunc (hx : Simple x) : SimpleFunc ℝ (Obj X) :=
 
 @[simp] theorem Simple.cutFunc_apply (hx : Simple x) (t : ℝ) :
     hx.cutFunc t = cut x t := rfl
-
-theorem Simple.integrableOn (hx : Simple x) (f : Obj X → ℝ) {a b : ℝ} :
-    IntegrableOn (fun t => f (cut x t)) (Ioc a b) volume :=
-  (hx.cutFunc.map f).integrable_of_isFiniteMeasure
 
 theorem Simple.integrable₂ (hx : Simple x) (hy : Simple y)
     {f : Obj X → Obj X → ℝ} (hb : f ⊥ ⊥ = 0) (ht : f ⊤ ⊤ = 0) :

@@ -86,18 +86,6 @@ theorem point (h : s.Same t) : s.Point F ↔ t.Point F :=
   ⟨fun hf => ⟨h.face.mp hf.face, by rw [← h.dim]; exact hf.card⟩,
    fun hf => ⟨h.face.mpr hf.face, by rw [h.dim]; exact hf.card⟩⟩
 
-theorem curve (h : s.Same t) : s.Curve F ↔ t.Curve F :=
-  ⟨fun hf => ⟨h.face.mp hf.face, by rw [← h.dim]; exact hf.card⟩,
-   fun hf => ⟨h.face.mpr hf.face, by rw [h.dim]; exact hf.card⟩⟩
-
-theorem large (h : s.Same t) : s.Large F P A ↔ t.Large F P A :=
-  ⟨fun hc => ⟨h.point.mp hc.point, hc.subset, hc.tle⟩,
-   fun hc => ⟨h.point.mpr hc.point, hc.subset, hc.tle⟩⟩
-
-theorem critical (h : s.Same t) : s.Critical F P A ↔ t.Critical F P A :=
-  ⟨fun hc => ⟨h.point.mp hc.point, hc.subset, hc.teq⟩,
-   fun hc => ⟨h.point.mpr hc.point, hc.subset, hc.teq⟩⟩
-
 
 theorem apart (h : s.Same t) (g : u.Same v) : s.Apart u ↔ t.Apart v := by
   unfold Apart
@@ -183,9 +171,6 @@ namespace Mono
 theorem onSet_I (h : s.Mono c) : s.I.onSet (k ⁻¹' {c}) = s.I :=
   congrArg I h
 
-theorem of_fits (h : s.Mono c) (g : t.Fits s) : t.Mono c :=
-  I_injective (HMat.onSet_eq_of_rowLE h.onSet_I g)
-
 theorem apart (h : s.Mono c) (g : t.Mono d) (hne : c ≠ d) : s.Apart t := by
   rw [← h.part_eq, ← g.part_eq]
   exact HMat.disjoint_rowSpace_onSet _ _ (.preimage k (Set.disjoint_singleton.mpr hne))
@@ -196,9 +181,6 @@ theorem onSet (h : s.Mono c) (ha : s.Valid rw A) : A.onSet (k ⁻¹' {c}) = A :=
 theorem onSet_not (h : s.Mono c) (ha : s.Valid rw A) : A.onSet (k ⁻¹' {!c}) = 0 := by
   have := ha.add_onSet c
   rwa [h.onSet ha, add_eq_left] at this
-
-theorem pairing_zero (h : s.Mono c) (ha : s.Pairing A) : A = 0 :=
-  (HMat.onSet_eq_of_rowLE h.onSet_I ha.rowLE).symm.trans (ha.onSet_eq_zero _)
 
 theorem rayKind (h : s.Mono c) (hx : s.Ray x) : k.rayKind x = c :=
   Kinds.rayKind_eq hx.ne (HMat.colsOn_eq_of_rowLE h.onSet_I hx.rowLE)
@@ -220,9 +202,6 @@ theorem dim_parts (s : Shape k) (c) :
     (s.part c).dim + (s.part (!c)).dim = s.dim := by
   rw [← (s.apart_parts c).dim_add, part_add_part_not]
 
-theorem Same.mono (h : s.Same t) : s.Mono c ↔ t.Mono c :=
-  ⟨fun hm => hm.of_fits h.2, fun hm => hm.of_fits h.1⟩
-
 end Shape
 
 namespace Kinds
@@ -239,22 +218,9 @@ theorem part_coord (k : Kinds) (p) (c) :
   · by_cases h : k i = c <;> simp [mem_part,h]
   · simp [hne]
 
-theorem Mono.coord {p} (h : k.Mono c p) : (k.coord p).Mono c := by
-  rw [Shape.Mono, part_coord, h.part_eq_self]
-
-theorem Mark.onSet (h : k.Mark A) : A.onSet (k ⁻¹' {true}) = A :=
-  (HMat.onSet_eq_self_iff_colsOn ..).mpr
-    ((QMat.colsOn_eq_self ..).mpr (fun _ _ nz => h.kind nz))
-
 end Kinds
 
 namespace Shape
-
-theorem Allows.part (h : s.Allows A) : (s.part true).Allows A :=
-  ⟨by simpa only [h.mark.onSet, I_part] using s.width.rowLE_onSet h.rowLE {true}, h.mark⟩
-
-theorem Mono.allows_zero (hm : s.Mono false) (h : s.Allows A) : A = 0 :=
-  h.mark.onSet.symm.trans (hm.onSet_not (h.valid false))
 
 /-! ## Parts of faces -/
 
@@ -337,12 +303,6 @@ theorem IsFace.teq_part (h : s.IsFace F) (g : F.cost.TEq A B) (c) :
     (k.facePart c F).cost.TEq (A.onSet (k ⁻¹' {c})) (B.onSet (k ⁻¹' {c})) :=
   (h.tle_part g.tle c).antisymm (h.tle_part g.symm.tle c)
 
-theorem Large.part (h : s.Large F P A) (c) :
-    (s.part c).Large (k.facePart c F) (k.facePart c P) (A.onSet (k ⁻¹' {c})) :=
-  ⟨h.point.part _, k.facePart_mono _ h.subset, by
-    rw [h.point.face.cost_part]
-    exact h.face.tle_part h.tle c⟩
-
 theorem Critical.part (h : s.Critical F P A) (c) :
     (s.part c).Critical (k.facePart c F) (k.facePart c P) (A.onSet (k ⁻¹' {c})) :=
   ⟨h.point.part _, k.facePart_mono _ h.subset, by
@@ -352,10 +312,6 @@ theorem Critical.part (h : s.Critical F P A) (c) :
 
 section
 variable [DecidableEq (Wall ℤ)]
-
-theorem IsFace.parts (h : (s.part c).IsFace F) (g : (s.part (!c)).IsFace G) :
-    s.IsFace (F ∪ G) :=
-  part_add_part_not s c ▸ (s.apart_parts c).face h g
 
 theorem Point.parts (h : (s.part c).Point F) (g : (s.part (!c)).Point G) :
     s.Point (F ∪ G) :=

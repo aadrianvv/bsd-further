@@ -41,16 +41,6 @@ theorem isRect : IsRect (X.rectCut Y) where
   inf u v x y := Subtype.ext (Cut.mul_inf_mul_cut u.2 v.2 x.2 y.2).symm
   len u v := Cut.len_mul u.2 v.2
 
-theorem rotates_left (x x' : X.Flag) (y : Y.Flag) :
-    Rotates (X.lFlag Y x) (X.lFlag Y x') (X.rFlag Y y) := by
-  simp only [lFlag_eq_push, rFlag_eq_push]
-  exact (X.isRect Y).rotates_left ..
-
-theorem rotates_right (y y' : Y.Flag) (x : X.Flag) :
-    Rotates (X.rFlag Y y) (X.rFlag Y y') (X.lFlag Y x) := by
-  simp only [lFlag_eq_push, rFlag_eq_push]
-  exact (X.isRect Y).rotates_right ..
-
 theorem len_tensorFlag (x : X.Flag) (y : Y.Flag) :
     len (X.tensorFlag Y x y) = Y.rk * len x + X.rk * len y := by
   simp only [tensorFlag_eq]

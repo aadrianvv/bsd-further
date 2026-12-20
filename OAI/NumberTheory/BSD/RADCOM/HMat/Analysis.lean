@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Defs
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Analysis
@@ -38,9 +39,6 @@ instance [Finite ι] : ProperSpace (HMat ι) :=
 
 theorem inner_eq_tr (A B : HMat ι) : ⟪A, B⟫ = (A.mat * B.mat).tr := by
   rw [← inner_mat, QMat.inner_def, adj_mat]
-
-theorem norm_entry_le (A : HMat ι) (i j) : ‖A i j‖ ≤ ‖A‖ :=
-  A.mat.norm_entry_le i j
 
 theorem mat_isometry : Isometry (mat : HMat ι → QMat ι ι) := fun _ _ => rfl
 

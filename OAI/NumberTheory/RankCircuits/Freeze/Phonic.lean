@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Ashore
@@ -75,10 +76,6 @@ theorem phonic (n : x ≠ 0) :
 end Presto
 
 def track (p : Dome z.E) := R.phon (inset p)
-
-theorem track_swap (p : Dome z.E) : R.track p.swap = R.showboat (inset p) := by
-  rw [track,phon,inset_swap,show pan true (inset p).swap = inset p by
-    simp only [pan,↓reduceIte]; standardize; rw [Panel.swap_swap]]
 
 namespace Presto
 variable {R} (h : R.Presto)

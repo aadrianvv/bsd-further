@@ -31,12 +31,6 @@ lemma dens_deriv : HasDerivAt dens (-t * dens t) t := by
   simp
   ring
 
-lemma dens_anti : AntitoneOn dens (Ici 0) := by
-  intro x hx y hy h
-  rw [dens_eq, dens_eq]
-  have := pow_le_pow_left₀ hx h 2
-  gcongr
-
 lemma moment_int : Integrable (fun x => (x - t) ^ n) (gaussianReal 0 1) := by
   have h : MemLp (fun x => x - t) n (gaussianReal 0 1) :=
     (memLp_id_gaussianReal' _ (by simp)).sub (memLp_const _)
@@ -105,9 +99,6 @@ lemma excess_rec0 : excess t 1 + t * tail t = dens t := by
 lemma excess_rec1 : excess t 2 + t * excess t 1 = tail t := by
   simpa [excess_zero] using excess_rec t 1
 
-lemma excess_rec2 : excess t 3 + t * excess t 2 = 2 * excess t 1 := by
-  simpa using excess_rec t 2
-
 variable {t}
 
 lemma tail_upper (ht : 0 < t) : tail t ≤ dens t / t := by
@@ -118,21 +109,5 @@ lemma tail_lower (t : ℝ) : dens t * t / (t ^ 2 + 1) ≤ tail t := by
   rw [div_le_iff₀ (by positivity)]
   -- slack equals excess t 2
   linear_combination excess_nonneg t 2 - t * excess_rec0 t + excess_rec1 t
-
-lemma excess_lower (t : ℝ) : dens t / (t ^ 2 + 3) ≤ excess t 1 := by
-  rw [div_le_iff₀ (by positivity)]
-  -- slack equals excess t 3
-  linear_combination excess_nonneg t 3 - excess_rec0 t - t * excess_rec1 t + excess_rec2 t
-
-lemma prob_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
-    (gaussianReal 0 1).real (Icc a b) ≤ (b - a) * dens a := by
-  rw [Measure.real, gaussianReal_apply_eq_integral _ one_ne_zero,
-    ENNReal.toReal_ofReal (integral_nonneg (gaussianPDFReal_nonneg 0 1))]
-  calc
-    _ ≤ ∫ _x in Icc a b, dens a := setIntegral_mono_on
-      (integrable_gaussianPDFReal ..).integrableOn (integrableOn_const (by simp))
-      measurableSet_Icc (fun _ hx => dens_anti ha (ha.trans hx.1) hx.1)
-    _ = _ := by
-      rw [setIntegral_const, volume_real_Icc, max_eq_left (sub_nonneg.mpr hab), smul_eq_mul]
 
 end OAI.NumberTheory.HeckeWeil.M.Gauss

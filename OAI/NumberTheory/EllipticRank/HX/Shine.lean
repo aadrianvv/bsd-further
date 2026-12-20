@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RTrop
 @[expose] public section
@@ -19,11 +20,7 @@ theorem of_mod (hx : G.Mod x) : Shine x (G.res x) := Scale.res_approx hx
 
 theorem val (a : G.R) : Shine a.val a := by trop
 
-theorem zero : Shine 0 (0 : G.R) := by rtrop
-theorem one : Shine 1 (1 : G.R) := by rtrop
 theorem two : Shine 2 (2 : G.R) := by rtrop
-
-theorem neg (hx : Shine x a) : Shine (-x) (-a) := by rtrop
 
 theorem add (hx : Shine x a) (hy : Shine y b) : Shine (x+y) (a+b) := by rtrop
 

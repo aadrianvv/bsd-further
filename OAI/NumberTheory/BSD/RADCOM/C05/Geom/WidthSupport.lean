@@ -76,12 +76,4 @@ theorem exists_width_support (c : ι → ℝ) :
 
 open scoped BigOperators NNRat
 
-theorem width_expect (x : s.total.Flag) {κ : Type*} (A : Finset κ) (c : κ → ι → ℝ) :
-    s.width x (𝔼 k ∈ A, c k) ≤ 𝔼 k ∈ A, s.width x (c k) := by
-  obtain ⟨L,e,l,_⟩ := s.exists_width_support (𝔼 k ∈ A, c k)
-  rw [← e]
-  exact le_trans (map_expect ((L x).restrictScalars ℚ≥0) c A).le
-    (Finset.expect_le_expect fun k _ => l x (c k))
-
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Stack

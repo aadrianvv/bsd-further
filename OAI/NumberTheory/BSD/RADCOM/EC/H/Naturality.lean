@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Exact
 import OAI.NumberTheory.BSD.RADCOM.EC.H.Witness
@@ -207,25 +208,6 @@ lemma Hbase_boundaryFamily
     (chartSESFamily (extend_mem_sub φ hs) h₂) rfl (fun _ => (Mat.map_one _).symm) x).symm
 
 end Family
-
-lemma boundary_natural {Z' : Space A} [Y.Admissible]
-    (hs : s ∈ (M-L).sects) {u : Z ⟶ X} (h : Divisor s u)
-    (hs' : s' ∈ (M'-L').sects) {u' : Z' ⟶ Y} (h' : Divisor s' u')
-    (v : Y ⟶ X) (ha : a ∈ (L' - L.pull v).sects) (hb : b ∈ (M' - M.pull v).sects)
-    (left : s' * a = b * v.comap s)
-    (r : Z' ⟶ Z) (sq : r ≫ u = u' ≫ v)
-    (x : (M.pull u).H n) :
-    boundary hs' u' n (Hmap (comap_mem_sq hb sq) n ((M.pull u).Hpull r n x)) =
-      Hmap ha _ (L.Hpull v _ (boundary hs u n x)) :=
-  boundaryFamily_natural hs h.family hs' h'.family v ha hb left
-    (x := fun _ => x) (x' := fun _ => Hmap (comap_mem_sq hb sq) n ((M.pull u).Hpull r n x))
-    (fun _ => .inr ⟨(),r,sq,rfl⟩)
-
-lemma Hbase_boundary (hs : s ∈ (M-L).sects) {u : Z ⟶ X} (h : Divisor s u)
-    (φ : A →+* B) (h₂ : Divisor (X.extend φ s) (u.base φ)) (x : (M.pull u).H n) :
-    L.Hbase φ _ (boundary hs u n x) =
-      boundary (extend_mem_sub φ hs) (u.base φ) n ((M.pull u).Hbase φ n x) :=
-  Hbase_boundaryFamily hs h.family φ h₂.family (fun _ => x)
 
 end Line
 end OAI.NumberTheory.BSD.RADCOM.AG

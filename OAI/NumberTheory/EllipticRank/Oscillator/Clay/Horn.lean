@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Knob
 public import OAI.NumberTheory.RankCircuits.Flags.Iso
@@ -89,5 +90,3 @@ variable {E V}
 /-- Read a full Ink recipe: a coat (beat history) plus one more chip. -/
 def Horn.voice (h : Horn E V) (f : OnEar E (Ink E)) : V.Pt :=
   h.coat (opack fun ω => ifst (f ω)) + h.chip (opack fun ω => isnd (f ω))
-
-@[legal] theorem Horn.legal_voice (h : Horn E V) : Legal h.voice := by unfold voice; legal

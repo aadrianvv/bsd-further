@@ -44,8 +44,6 @@ abbrev Annex := r.Marks u × r.Soundings u
 /-- Packet probability space. -/
 abbrev Packet := r.Marks u × r.Bits E × r.Letters u × r.Dummy u × r.Annex u
 
-example : Finite (r.Packet u) := by infer_instance
-
 abbrev Registry := r.Axis → Grid u.d
 namespace Radio
 
@@ -223,17 +221,11 @@ instance : Nonempty (Pod E) := by standardize; infer_instance
 abbrev Registry := Axis ⟶ᵢ GridM E
 abbrev Cell := Registry E ×ᵢ Pod E
 
-example : HFinite (Cell E) := inferInstance
-example : HFinite (Marks E) := inferInstance
-example : HFinite (Bits E) := inferInstance
-example : HFinite (Dummy E) := inferInstance
-
 variable {E}
 
 @[internal] def marks (x : Packet E) : Marks E := ★(x.1)
 @[internal] def bits (x : Packet E) : Bits E := ★(x.2.1)
 @[internal] def letters (x : Packet E) : Letters E := ★(x.2.2.1)
-@[internal] def dummy (x : Packet E) : Dummy E := ★(x.2.2.2.1)
 @[internal] def spare (x : Packet E) : Marks E := ★(x.2.2.2.2.1)
 
 @[internal] def chop (i : Level) (z : GridM E) : Letter E i :=
@@ -249,10 +241,6 @@ variable {E}
 
 @[internal] def packCell (ρ : Registry E) (ω : Pod E) : Cell E :=
   ★(Rack.packCell ρ ω)
-
-theorem observe_cellShift (ρ : Registry E) (a : Cell E) :
-    observe (cellShift ρ a) = hearPod (advance ρ) (observe a) := by
-  standardize; exact Rack.observe_cellShift ..
 
 @[simp] theorem fst_packCell (ρ : Registry E) (ω : Pod E) :
     ifst (packCell ρ ω) = ρ := by standardize; rfl
@@ -270,7 +258,5 @@ scoped instance {A : Obj.{u}} {B : Obj.{v}} [a : Nonempty A] [b : Nonempty B] :
     Nonempty (A ×ᵢ B) := by standardize with a b; infer_instance
 scoped instance {A : Obj.{u}} {B : Obj.{v}} [b : Nonempty B] :
     Nonempty (A ⟶ᵢ B) := by standardize with b; infer_instance
-
-example : Nonempty (Cell E) := inferInstance
 
 end OAI.NumberTheory.RankCircuits.Igneous

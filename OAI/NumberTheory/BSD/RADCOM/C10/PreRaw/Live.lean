@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Whole
 public import OAI.NumberTheory.BSD.RADCOM.Pressure.SlicedDefs
@@ -151,9 +152,6 @@ end
 
 theorem nl : (E.pack p 0 0).NL :=
   (h.pack_ok (E.atBlank a) (fun _ => trivial) 0).nl (E.packs_nl ..)
-
-theorem out {u} (hu : E.Vis p u) : (E.pack p 0 0).Wit u :=
-  ((h.pack (E.atBlank a) (fun _ => trivial) 0).pull_iff hu.1).mp (E.packs_out hu.2 0)
 
 theorem regular {u} (hv : E.Vis p u)
     (hr : ∀ x, (E.D.D (E.obj p (allH (pad a x)) 0)).Reg u) : E.Regular p a u :=

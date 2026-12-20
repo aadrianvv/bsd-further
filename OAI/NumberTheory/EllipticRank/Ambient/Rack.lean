@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Gauge
@@ -64,10 +65,6 @@ variable (z : Playhouse) (v : View)
 abbrev rawWire := (z.showing v).rawWire
 
 @[internal] def beam (M : (z.raw v).intGrid) : (z.showing v).Beam := ★(M)
-
-theorem beam_onto : Function.Surjective (z.beam v) := by
-  intro M
-  pstd; exact ⟨_,rfl⟩
 
 abbrev strut (M : (z.raw v).intGrid) :
     (z.input v).knobs.Arr (z.rawWire v) (z.rawWire v) :=
@@ -157,11 +154,6 @@ abbrev gridMotor : GridMotor (z.chassis v r) where
   strut_track h := by
     obtain ⟨-,rfl⟩ := Params.represents_iff _ |>.mp h
     rfl
-
-example : Legal (z.chassis v r).track := by legal
-example : Legal (z.gridMotor v r).strut := by legal
-example : Legal (z.gridMotor .mid .solo).strut := by legal
-example : Legal (z.gridMotor .high .big).strut := by legal
 
 end Playhouse
 end OAI.NumberTheory.EllipticRank.Casting

@@ -321,16 +321,4 @@ lemma IsChord.scale {p x y x' y' x'' y'' m a : ℂ}
 
 variable {S : PeriodPair}
 
-lemma exists_chord (hx : x ∉ S.lattice) (hy : y ∉ S.lattice) (hs : x+y ∉ S.lattice) :
-    ∃ m, IsChord S.g₂ (℘[S] x) (℘'[S] x) (℘[S] y) (℘'[S] y) (℘[S] (x+y)) (℘'[S] (x+y)) m := by
-  obtain ⟨τ,a,h⟩ := exists_scale_std S
-  obtain ⟨x,rfl⟩ : ∃ t, x = a*t := ⟨_,(mul_div_cancel₀ x h.ne).symm⟩
-  obtain ⟨y,rfl⟩ : ∃ t, y = a*t := ⟨_,(mul_div_cancel₀ y h.ne).symm⟩
-  rw [← mul_add] at hs ⊢
-  rw [h.mem] at hx hy hs
-  simp_rw [h.X,h.Y,h.g₂]
-  refine ⟨_, IsChord.scale ⟨Chord.slope hx hy hs, fun e => ?_,
-    Chord.X_add hx hy hs, Chord.Y_add hx hy hs⟩ h.ne⟩
-  rw [Chord.tangent hx hy hs, e, sub_self, mul_zero, zero_add]
-
 end OAI.NumberTheory.Transcendence.MixedTate.Elliptic

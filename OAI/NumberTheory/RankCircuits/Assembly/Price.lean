@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 open Filter Real
 open scoped Topology
 
-
 open MeasureTheory
 
 lemma Recipe.fee_pos (d : Recipe) : 0 < d.fee := by
@@ -36,7 +35,6 @@ def store := q.b / √q.s
 /-- SK-compatible loss allowance factors. -/
 def premium := d.N * q.amp / q.s * q.taxLog d
 def loss := q.store * (q.premium d + (q.b/d.N + q.tail + √d.η) / √q.s)
-
 
 lemma invWidth_bounds : 0 < q.invWidth ∧ q.invWidth ≤ q.ℓ / q.s := by
   rw [invWidth,exp_add, ← s,mul_inv,←exp_neg q.ℓ,div_eq_mul_inv]
@@ -64,7 +62,6 @@ lemma α_pos : 0 < q.α := by cash [q.s_pos,q.bank_one] unfold [α]
 lemma store_pos : 0 < q.store := by cash [q.s_pos,q.bank_one] unfold [store]
 lemma loss_pos : 0 < q.loss d := by
   cash [d.casts,q.premium_pos d,q.store_pos,q.bank_one,q.s_pos,q.tail_pos] unfold [loss]
-
 
 lemma scale : q.store = d.N * q.D d := by
   cash [q.s_pos,d.casts] unfold [store,D,δ]
@@ -131,7 +128,6 @@ lemma blemish_budget : q.blemish ≤ 64 * q.cost d := by
     _ ≤ 8 * (q.buy * q.loss d) := by gcongr; exact q.buy_pos.le
     _ ≤ _ := by linarith [q.loss_budget d,d.fee_pos]
 
-
 lemma sticky_budget :
     d.N * (1+q.C) * (q.δ d*q.premium d + q.δ d^2*(1+q.C+d.N*q.tail)) ≤ q.loss d := by
   have h : 1 + q.C ≤ q.b := by cash [q.bank,q.clip]
@@ -163,7 +159,6 @@ lemma mass_pos : 0 < q.mass := by
 lemma hor_buy : q.buy * (q.hor / q.vol) = q.mass := by
   rw [← vol_α, mul_assoc, mul_div_cancel₀ _ q.vol_pos.ne', hor, ← mul_assoc, amp_α, mass_eq]
 
-
 private lemma moment_eq (a : ℝ) :
     q.moment a = q.amp/8 * ∫ x in q.band, exp (-x/2+a*x) := by
   rw [moment,← integral_const_mul]
@@ -185,7 +180,6 @@ lemma moment_minus : q.moment (-1/2) = q.hor / 8 := by
   simp_rw [show ∀ x : ℝ, -x/2+ -1/2*x= -x by intro; ring, exp_integral]
   unfold hor; ring
 
-
 end Strip
 
 namespace Return
@@ -199,12 +193,6 @@ lemma Pair.amp_eq (h : e.Pair q q') :
     simp only [← exp_add]; congr 1; ring
   linear_combination 8 * q.b * q.m * v
 
-lemma Pair.hor_eq (h : e.Pair q q') :
-    q'.hor = q.hor := by
-  simp only [Strip.hor,h.amp_eq,Strip.invWidth,Strip.s,h.x,h.ℓ]
-  rw [show q.x-e.gap+q.ℓ=q.x+q.ℓ-e.gap by ring, exp_sub, exp_sub, exp_neg]
-  field_simp
-
 lemma error_nn (e : Return) (θ) : 0 ≤ e.error θ := Real.sqrt_nonneg _
 
 end Return
@@ -215,7 +203,6 @@ variable {I E : Type} [Fintype I] (L : Layout I E)
 lemma cover_eq : L.cover =
     (∑ i, (L.slot i).hor/8) * (∑ i, (L.slot i).vol/8) := by
   simp only [cover,moment,Strip.moment_minus,Strip.moment_plus]
-
 
 lemma cover_nn : 0 ≤ L.cover := by
   rw [L.cover_eq]

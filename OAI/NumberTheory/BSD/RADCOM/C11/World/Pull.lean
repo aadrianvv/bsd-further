@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Sim
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Ready
@@ -111,12 +112,6 @@ theorem Agrees.pull (h : r.Agrees w t) : (r.pull f).Agrees (w.pull f) t' where
     apply h.wit _ (WaveCfg.map id f ∘ m) (fun i => (WaveCfg.isH_map ..).mpr (hm i))
     rw [WaveCfg.probes_map_probe f hz ht]
     exact hx
-
-theorem Final.pull (h : r.Final w t) : (r.pull f).Final (w.pull f) t' where
-  valid := h.valid.pull f
-  agrees := h.agrees.pull f hz ht
-  neutral m := r.pull_obj f m ▸ h.neutral _
-  prefixCall p := h.prefixCall (f ∘ p)
 
 variable [D.G.Complete] {β : ℝ} {c : Corr P}
 

@@ -21,21 +21,9 @@ variable {f : ∀ i, (W i).C.Arr} {g : V.C.Arr} {h k s t l m u : ℝ}
 section
 variable [L.FractionLaws]
 
-theorem TLink.Cut.shift [L.CutLaws] (t : ℝ) {A B} (c : x.Cut A B) :
-    (p.shiftT t x).Cut (fun i => (v i).shiftCut t (A i)) (w.shiftCut t B) :=
-  c.mulLeft _
-
-theorem TLink.Arr.shift [L.ArrowLaws] (t : ℝ) (c : x.Arr y f g) :
-    (p.shiftT t x).Arr (p.shiftT t y) (fun i => (v i).shiftArr t (f i)) (w.shiftArr t g) :=
-  c.mulLeft (BLink.Arr.id _)
-
 end
 
 variable [∀ i, (W i).Strict] [V.Strict]
-
-theorem BLink.Arr.shift (t : ℝ) (c : a.Arr b f g) :
-    (p.shift t a).Arr (p.shift t b) (fun i => (v i).shiftArr t (f i)) (w.shiftArr t g) :=
-  (BLink.Arr.id _).mul c
 
 section
 variable [L.BundleLaws]
@@ -63,11 +51,6 @@ theorem BLink.Arr.red [L.CutLaws] (hh : 0 ≤ h) (c : a.Arr b f g) :
     (c.host.mono fun i hi => ⟨(v i).redArr_on h hi, (v i).redArr_reduce h hi⟩)
     (w.redArr_on h c.on) (w.redArr_reduce h c.on)
 
-theorem BLink.Arr.win [L.CutLaws] [L.ArrowLaws] (e : l ≤ u) (c : a.Arr b f g) :
-    (p.win e a).Arr (p.win e b)
-      (fun i => (v i).winArr l u (f i)) (w.winArr l u g) :=
-  (c.red p (sub_nonneg.mpr e)).shift p u
-
 namespace Lines
 section
 variable [L.CutLaws]
@@ -80,15 +63,6 @@ theorem arr_down (hh : 0 ≤ h) (e : h ≤ k) (a : L.BLink) :
   · rw [p_red,p_red,(v i).down_reduce hh e, Sheet.Arr.comp_id ((v i).src_reduce ..)]
   · rw [q_red,q_red,w.down_reduce hh e, Sheet.Arr.comp_id (w.src_reduce ..)]
 
-theorem arr_up [L.BundleLaws] (hh : 0 ≤ h) (e : h ≤ k) (a : L.BLink) :
-    (p.shiftT (h-k) (p.red hh a)).Arr (p.red (hh.trans e) a)
-      (fun i => (v i).up h k (a.src i)) (w.up h k a.tgt) := by
-  have c := p.arr_incoming (sub_nonneg.mpr e) a
-  rw [neg_sub] at c
-  exact TLink.Arr.square c
-    (.of_forall fun i => ⟨(v i).up_on .., (v i).up_reduce ..⟩)
-    (w.up_on ..) (w.up_reduce ..)
-
 end
 
 theorem red_mul (hh : 0 ≤ h) (a b : L.BLink) :
@@ -96,20 +70,10 @@ theorem red_mul (hh : 0 ≤ h) (a b : L.BLink) :
   TLink.ext (funext fun i => (v i).red_mul h _ _) (w.red_mul h _ _) rfl
     (funext fun i => (v i).reduce_mul h _ _) (w.reduce_mul h _ _)
 
-theorem mul_red (hh : 0 ≤ h) (a b : L.BLink) :
-    p.red hh (a * b) = (p.red hh b).mulLeft a :=
-  TLink.ext (funext fun i => (v i).mul_red h _ _) (w.mul_red h _ _) rfl
-    (funext fun i => (v i).mul_reduce h _ _) (w.mul_reduce h _ _)
-
 theorem red_mul_red (hh : 0 ≤ h) (a b : L.BLink) :
     p.red hh a * p.red hh b = p.red hh (a * b) :=
   TLink.ext (funext fun i => (v i).red_mul_red h _ _) (w.red_mul_red h _ _) rfl
     (funext fun i => (v i).reduce_mul_reduce h _ _) (w.reduce_mul_reduce h _ _)
-
-theorem red_mul_red_min (hh : 0 ≤ h) (hk : 0 ≤ k) (a b : L.BLink) :
-    p.red hh a * p.red hk b = p.red (le_min hh hk) (a * b) :=
-  TLink.ext (funext fun i => (v i).red_mul_red_min hh hk _ _) (w.red_mul_red_min hh hk _ _) rfl
-    (funext fun i => (v i).reduce_mul_reduce_min hh hk _ _) (w.reduce_mul_reduce_min hh hk _ _)
 
 theorem red_plus [L.CutLaws] (hh : 0 ≤ h) (a b : L.BLink) :
     (p.red hh (a.plus b)).Same ((p.red hh a).plus (p.red hh b)) :=
@@ -122,15 +86,5 @@ end Lines
 
 omit [∀ i, (W i).Strict] [V.Strict]
 variable [L.CutLaws]
-
-theorem BLink.Same.red (hh : 0 ≤ h) (s : a.Same b) : (p.red hh a).Same (p.red hh b) :=
-  TLink.Same.of_pres s (s.src.mono fun i hi => congrArg ((v i).reduce h) hi)
-    (congrArg (w.reduce h) s.tgt)
-
-theorem Specializes.winSpec (q : L.Specializes v w) (e : l ≤ u)
-    (a : L.BLink) {X Y} (c : a.g.Cut X Y) :
-    (q.toLines.win e a).Cut
-      (fun i => (v i).winSpec l u (a.src i) (X i)) (w.winSpec l u a.tgt Y) :=
-  (q.spec (sub_nonneg.mpr e) a c).shift q.toLines u
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

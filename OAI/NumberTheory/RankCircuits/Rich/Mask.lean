@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic
 
@@ -56,13 +57,6 @@ theorem reduce (hd : Petit D) (hm : Petit μ) {P}
   obtain ⟨g,h,e⟩ := reduce hd hm hf (fun _ => Reward.difRule) (by rich)
   rw [e]
   exact RichRules.reval_reward (by rich) (by rich) h
-
-@[rich 1100] theorem reval_global (hd : Petit D) (hm : Petit μ)
-    (hf : OverPetit f (fun _ => Global)) :
-    Global (fun i => reval (μ i) (f i)) := by
-  obtain ⟨g,h,e⟩ := reduce hd hm hf (fun _ => Global.difRule) (by rich)
-  rw [e]
-  exact RichRules.reval_global (by rich) (by rich) h
 
 @[rich 1100] theorem reval_penalty (hd : Petit D) (hm : Petit μ)
     (hf : OverPetit f (fun _ => Penalty)) :

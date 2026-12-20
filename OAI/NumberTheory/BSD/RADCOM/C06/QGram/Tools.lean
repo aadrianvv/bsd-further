@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.QGram.API
 import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Decompose
@@ -47,10 +48,6 @@ lemma gram_entry (hw : W.On s) (hi : i ∈ s) (hj' : j ∈ s)
     ((br i e.a * br j e.b) • P {e}) W = -2 * (e.q * gram s P W i j).re := by
   simpa using h.gram_single hj hw he (.unit' hi ha) (.unit' hj' hb)
 
-lemma gram_br (hw : W.On s) (hi : i ∈ s) (hj' : j ∈ s) (hc : color i = color j) :
-    (br i j • P ∅) W = -2 * (gram s P W i j).re := by
-  simpa using h.gram_bra hj hw (.unit' hi hc) (.unit hj')
-
 lemma gram_ux (hw : W.On s) (hx : x.RealRay a s) :
     (ux x • P ∅) W = (gram s P W).quad x.adj := by
   have hh := h.gram_bra hj hw hx hx
@@ -76,15 +73,6 @@ lemma gram_endpoint_entry (hw : W.On s) (hi : i ∈ s) (hj' : j ∈ s) (r : ℝ)
     gram s P (W + r • HMat.diagId {i}) i j = gram s P W i j := by
   simpa only [HMat.rowPair_unitRow, QMat.sq_unitRow] using
     h.gram_endpoint hj hw (.unit hi) (.unit hj') r
-
-lemma gram_mono (hw : PositiveAt s P W) (hu : U.On s) (hle : W ≤ U) :
-    gram s P W ≤ gram s P U := by
-  rw [← sub_nonneg]
-  have hp := ((h.shift (hu.sub hw.on)).sub h).gram_nonneg hj
-    (hw.shift_sub h (sub_nonneg.mpr hle))
-  rw [← gramLinear_apply, map_sub, gramLinear_apply, gram_shift, add_sub_cancel,
-    gramLinear_apply] at hp
-  exact hp
 
 /-- Real directions read as derivatives. -/
 lemma gram_deriv (hw : W.On s) (hu : U.On s) (hc : U.Tint) (hr : U.EntriesIn qReal) :

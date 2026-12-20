@@ -143,13 +143,6 @@ section Stable
 variable {ι κ : Type*} [Finite ι] [Finite κ]
   {s : G.Stack ι} {t : G.Stack κ} {a : ι → S.F} {b : κ → T.F}
 
-theorem stable (ha : c.Stable s a A) (ht : d.Stable t b B) :
-    e.Stable (s.tensor t) (fun p => P.box (a p.1) (b p.2)) (P.box A B) where
-  ok := P.ok ha.ok ht.ok
-  total := by simp [ha.total, ht.total]
-  inc p := hb.integral hc hd he (ha.inc p.1) (ht.inc p.2)
-  pr p := hb.integral hc hd he (ha.pr p.1) (ht.pr p.2)
-
 theorem stable_tensorRight (ha : c.Stable s a A) (ob : T.Ok B) :
     e.Stable (s.tensorRight (T.η B)) (fun i => P.box (a i) B) (P.box A B) where
   ok := P.ok ha.ok ob

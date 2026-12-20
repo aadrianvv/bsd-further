@@ -69,10 +69,6 @@ abbrev sparse (s : Score E) (h : Sparse b) := s.atBand h.audible
 @[legal] theorem legal_atBand : Legal (fun (b : ℝˢ) (s : Score E) (a : Audible G b) => s.atBand a) := by
   unfold atBand; legal
 
-@[legal] theorem legal_dense : Legal (@dense E) := by legal
-
-@[legal] theorem legal_sparse : Legal (fun (b : ℝˢ) (s : Score E) (h : Sparse b) => s.sparse h) := by legal
-
 instance : Zero (Score E) :=
   ⟨⟨fun _ => 0, by legal, fun {G _} _ => ⟨(0 : Mix G (Note E)).modest⟩, fun _ => inferInstance⟩⟩
 
@@ -101,9 +97,6 @@ def atom (i : Note E) : Score E :=
 
 @[simp] theorem atBand_zero (a : Audible G b) : atBand (0 : Score E) a = 0 := rfl
 
-theorem atBand_add (a : Audible G b) (s t : Score E) :
-    (s+t).atBand a = s.atBand a + t.atBand a := rfl
-
 variable {I : Obj.{0}} [gS.Small I]
 
 def sum (s : I → Score E) (h : Legal s := by legal) : Score E :=
@@ -114,9 +107,6 @@ def sum (s : I → Score E) (h : Legal s := by legal) : Score E :=
 
 @[legal] theorem legal_sum : Legal (fun (s : I → Score E) h => sum s h) := by
   unfold sum; legal
-
-theorem atBand_sum [G.Small I] (a : Audible G b) (s : I → Score E) (h) :
-    (sum s h).atBand a = Mix.sum (fun i => (s i).atBand a) (by legal) := rfl
 
 end Score
 

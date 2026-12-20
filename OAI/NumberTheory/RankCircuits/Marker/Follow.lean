@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Marker.Realizes
 
@@ -61,13 +62,6 @@ end
 theorem bitShear_mild {d : HMatrix Marker Bit ℝ} (h : gS.Mod (hfrob d)) :
     Mild gS (bitShear d) :=
   blockGL_mild (by trop) (mild_one (by trop)) h (mild_one (by trop))
-
-theorem bitShear_inv (d : HMatrix Marker Bit ℝ) :
-    (bitShear d)⁻¹ = bitShear (-d) := by
-  rw [bitShear,blockGL_inv,bitShear]
-  simp only [inv_one,hm_one]
-  congr 2
-  standardize; simp
 
 variable (d : HMatrix Marker Bit ℝ)
 

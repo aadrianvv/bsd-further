@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -26,7 +27,6 @@ def hop (a : V.Edge) (d : ℕˢ) : (V.rack (HFin n)).Edge :=
   V.blocks (fun i j => if hval i + d = hval j then a else 0)
 
 @[legal] theorem legal_toe : Legal (@toe G g κ C) := by unfold toe; legal
-@[legal] theorem legal_hop : Legal (@hop G g κ C) := by unfold hop; legal
 
 variable (f : ℕˢ → V.Edge) (a : V.Edge) (d : ℕˢ)
 variable {n}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Algebra.Pi
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Cols
@@ -86,11 +87,6 @@ theorem isModel_of_exists (h : ∃ s : SectCode V T, s.IsModel B ρ D) :
   exact h.choose_spec
 
 variable {s B ρ D}
-theorem IsModel.generate_arr (h : s.IsModel B ρ D)
-    (u : W → T → K) (hu : ∀ w, u w ∈ D w) :
-    ∃ f, (f :ₒ V ⟶ s.obj) ∧ ∀ t, s.ev t ⊚ f = (ρ t * B (fun w ↦ u w t)).arr := by
-  obtain ⟨f, hf⟩ := h.generate u hu
-  exact ⟨_, f.on, fun t ↦ congrArg Ob.Hom.arr (hf t)⟩
 
 end Scalar
 end SectCode

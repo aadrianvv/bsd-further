@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Tape
 
@@ -98,7 +99,5 @@ lemma before : (p.tape o).Before (p.start + strip c) :=
 
 lemma after : (p.tape o).After p.start :=
   fun i => (mem_Ico.mp (p.assign i.1.1)).1
-
-lemma get (u) (b y) : (p.tape o).get u (b, y) = o.see (u (p.loc b)) y := rfl
 
 end OAI.NumberTheory.HeckeWeil.Flats.Press.Placement

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ramp.HChannel
 public import OAI.NumberTheory.RankCircuits.Leaf.Pairing
@@ -21,10 +22,6 @@ variable {P B C : Obj.{0}}
 
 /-- Channel law determined by reading X. -/
 @[internal] def Keyed (X : P ⟶ᵢ B) (K : HChannel P) := ★(Factors K.k X)
-
-theorem keyed_iff (X : P ⟶ᵢ B) (K : HChannel P) :
-    Keyed X K ↔ ∀ x y, X x = X y → HChannel.k K x = HChannel.k K y := by
-  standardize; rfl
 
 theorem Keyed.of {X : P ⟶ᵢ B} {K} (h : Keyed X K)
     {Y : P ⟶ᵢ C} (e : hFactors X Y) : Keyed Y K := by

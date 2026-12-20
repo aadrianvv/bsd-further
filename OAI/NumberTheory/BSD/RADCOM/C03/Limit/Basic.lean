@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkCut
@@ -99,12 +100,6 @@ theorem tgt_eq (hs : ∀ᶠ i in U, a.src i = b.src i) (hg : a.g = b.g) :
     a.tgt = b.tgt :=
   a.pass.eq_of (hg.symm ▸ b.pass) hs
 
-theorem ext_g (hs : a.src = b.src) (hg : a.g = b.g) : a = b :=
-  ext hs (tgt_eq (.of_forall fun i => congrFun hs i) hg) hg
-
-def changeSrc (a : L.BLink) (e : ∀ᶠ i in U, a.src i = A i) : L.BLink :=
-  ⟨_,_,_,a.pass.congr e⟩
-
 theorem recover_of_adm (cut : a.g.Cut X Y) (reg : ∀ᶠ i in U, (W i).Reg (a.src i) (X i))
     (pre : Adm U W (fun i => (W i).pre (a.src i) (X i)))
     (post : Adm U W (fun i => (W i).post (a.src i) (X i))) : a.Recover X Y :=
@@ -171,10 +166,6 @@ theorem mul (h : x.Cut A B) (k : y.Cut A' B') :
     (x * y).Cut (fun i => A i * A' i) (B * B') :=
   CutLaws.mul h k
 
-theorem mulLeft (h : x.Cut A B) (a : L.BLink) :
-    (x.mulLeft a).Cut (fun i => (a.src i).full * A i) (a.tgt.full * B) :=
-  CutLaws.mul_left a h
-
 theorem mulRight (h : x.Cut A B) (a : L.BLink) :
     (x.mulRight a).Cut (fun i => A i * (a.src i).full) (B * a.tgt.full) :=
   CutLaws.mul_right a h
@@ -189,33 +180,15 @@ theorem cut_restrict (A : ∀ i, (W i).C.Cut) :
     x.Cut (fun i => A i ⊓ (x.src i).full) (x.cut A) :=
   Classical.epsilon_spec (CutLaws.total x (.of_forall fun _ => inf_le_right))
 
-theorem cut_le_full (A : ∀ i, (W i).C.Cut) : x.cut A ≤ x.tgt.full := (x.cut_restrict A).le
-
 theorem cut_self (h : ∀ᶠ i in U, A i ≤ (x.src i).full) : x.Cut A (x.cut A) :=
   (x.cut_restrict A).congr (h.mono fun _ hi => inf_eq_left.mpr hi)
 
 variable {x} in
 theorem Cut.eq (h : x.Cut A B) : x.cut A = B := (x.cut_self h.host).unique h
 
-theorem cut_mono (h : ∀ᶠ i in U, A i ≤ A' i) : x.cut A ≤ x.cut A' :=
-  (x.cut_restrict A).mono (x.cut_restrict A') (h.mono fun _ hi => inf_le_inf hi le_rfl)
-
-theorem cut_congr (h : ∀ᶠ i in U, A i = A' i) : x.cut A = x.cut A' :=
-  (x.cut_restrict A).eq_of (x.cut_restrict A') (h.mono fun _ hi => by rw [hi])
-
 @[simp] theorem cut_bot : x.cut (fun _ => ⊥) = ⊥ := (Cut.bot x).eq
 
 @[simp] theorem cut_full : x.cut (fun i => (x.src i).full) = x.tgt.full := (Cut.full x).eq
-
-theorem cut_inf (A A' : ∀ i, (W i).C.Cut) :
-    x.cut (fun i => A i ⊓ A' i) = x.cut A ⊓ x.cut A' :=
-  (x.cut_restrict _).eq_of ((x.cut_restrict A).inf (x.cut_restrict A'))
-    (.of_forall fun _ => by rw [inf_inf_inf_comm, inf_idem])
-
-theorem cut_sup (A A' : ∀ i, (W i).C.Cut) :
-    x.cut (fun i => A i ⊔ A' i) = x.cut A ⊔ x.cut A' :=
-  (x.cut_restrict _).eq_of ((x.cut_restrict A).sup (x.cut_restrict A'))
-    (.of_forall fun _ => Sheet.Cut.sup_inf_full_distrib ..)
 
 end TLink
 
@@ -223,14 +196,6 @@ namespace Lines
 variable [L.FractionLaws] [L.PlaceLaws]
 variable {v v' : ∀ i, (W i).Place} {w w' : V.Place} (p : L.Lines v w)
 include p
-
-theorem coprime (p' : L.Lines v' w') (h : ∀ᶠ i in U, (v i).Coprime (v' i)) :
-    w.Coprime w' :=
-  PlaceLaws.coprime p p' h
-
-theorem red_surj {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {B}
-    (le : B ≤ (w.red h a.tgt).full) : ∃ A, (p.red hh a).Cut A B :=
-  PlaceLaws.red_surj p hh a le
 
 theorem spec_reg {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {X Y} (hX : a.g.Cut X Y)
     (dom : ∀ᶠ i in U, (v i).Dom (a.src i) (X i)) (reg : V.Reg a.tgt Y) :
@@ -240,13 +205,5 @@ theorem spec_reg {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {X Y} (hX : a.g.Cut X Y)
 end Lines
 
 variable (L) [L.FractionLaws] [L.PlaceLaws]
-
-theorem exists_lines (v : ∀ i, (W i).Place) (r : ℝ) (h : ∀ᶠ i in U, (v i).weight = r) :
-    ∃ w, L.Lines v w :=
-  PlaceLaws.exists_lines v r h
-
-theorem exists_specializes (v : ∀ i, (W i).Place) (r : ℝ) (h : ∀ᶠ i in U, (v i).weight = r)
-    (ext : ∀ᶠ i in U, (v i).Extended) : ∃ w, L.Specializes v w :=
-  PlaceLaws.exists_specializes v r h ext
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

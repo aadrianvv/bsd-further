@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Join.Trial
@@ -91,14 +92,6 @@ lemma bounds.mono (hf : T.bounds f a b) (ha : c ≤ a) (hb : b ≤ d) : T.bounds
 lemma bounds.sum (hf : T.bounds f a b) (hg : T.bounds g c d) :
     T.bounds (fun n => cadd (f n) (g n)) (a+c) (b+d) :=
   (Eventually.and hf hg).mono fun _ h => inCap_cadd h.1 h.2
-
-lemma bounds.sup (hf : T.bounds f a b) (hg : T.bounds g a b) :
-    T.bounds (fun n => f n ⊔ g n) a b :=
-  (Eventually.and hf hg).mono fun _ h => h.1.sup h.2
-
-lemma bounds.translate (hf : T.bounds f a b) (t : ℝ) :
-    T.bounds (fun n => shift (f n) t) (a+t) (b+t) :=
-  Eventually.mono hf fun _ h => h.shift t
 
 lemma bounds.rescale (hf : T.bounds f a b) (ht : 0 ≤ t) :
     T.bounds (fun n => dil t (f n)) (t*a) (t*b) :=

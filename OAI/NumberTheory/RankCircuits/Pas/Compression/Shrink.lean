@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Compression.Screen
@@ -48,8 +49,6 @@ def fite (x : HP z.Spect (HFin m)) (t : Steps z) : X.Aut :=
   (K.gun T (fleckStep p (hpNode x + t)))⁻¹ *
     K.helm.shift x t * K.gun T (fleckStep p (hpNode x))
 
-
-@[legal] theorem legal_fite : Legal (@fite z T) := by unfold fite; legal
 
 open Obj.Iso in
 lemma spin_flaw (x : HP z.Spect (HFin m)) {t} (ht : hpFree x t) :

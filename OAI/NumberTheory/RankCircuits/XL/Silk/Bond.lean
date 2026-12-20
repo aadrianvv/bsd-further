@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Silk.Adj
 
@@ -23,10 +24,6 @@ structure Sealed (R : Span F) : Prop where
 structure Bond (R P : Span F) : Prop where
   prime : PrimeAt R P
   pulse : ¬ R / P ≤ R
-
-lemma PowerBound.mem_frac (r : Box R) (h : PowerBound R x) : x ∈ frac R := by
-  obtain ⟨d,nd,f⟩ := h
-  exact r.mem_frac.mpr ⟨d,by simpa using f 0,nd,by simpa using f 1⟩
 
 lemma PowerBound.of_mem (r : Box R) (hx : x ∈ R) : PowerBound R x :=
   ⟨1,one_ne_zero,fun _ => by silk⟩

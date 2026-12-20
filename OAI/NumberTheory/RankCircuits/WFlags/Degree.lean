@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -56,12 +57,6 @@ theorem dg_lip (k : t.Speed := t.fast) :
   F.lift_lip B _ _ (a.liftSpec k).lip (a.liftSpec k).legal_f
 
 variable {F B}
-
-theorem mod_dg (hf : F.Fits t.h) (k : t.Speed := t.fast) : t.h.Mod (a.dg F k) := by
-  obtain ⟨b,_,m,hb⟩ := hf.bound
-  have e := a.dg_lip F 0 k
-  rw [a.dg_zero k,sub_zero] at e
-  rtrop [hf,hb.d₁_zero,a.mod_dim,F.d₁_nonneg 0]
 
 theorem dg_sort (hf : F.Fits t.h) (hb : B.Fits t.h) (k : t.Speed := t.fast) :
     a.dg F k + a.dg B k ≤ₐ[G.res t.h.v] a.dg (F ⊓ B) k + a.dg (F ⊔ B) k :=

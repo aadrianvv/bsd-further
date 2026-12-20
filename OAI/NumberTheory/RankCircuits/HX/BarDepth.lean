@@ -28,13 +28,7 @@ theorem depth_mono (e : U ≤ V) (t : G.R) : U.depth t ≤ V.depth t := by
   rw [depth_ker,depth_ker]
   exact dim_mono (inf_le_inf_right _ e)
 
-theorem depth_mono_time (U : X.Sub) (e : s ≤ t) : U.depth s ≤ U.depth t :=
-  sub_le_sub le_rfl (dim_mono (U.roll_anti e))
-
 theorem depth_nonneg (U : X.Sub) (t : G.R) : 0 ≤ U.depth t := by rw [depth_ker]; exact dim_nonneg _
-
-theorem depth_le (U : X.Sub) (t : G.R) : U.depth t ≤ U.dim :=
-  sub_le_self _ (dim_nonneg _)
 
 theorem depth_zero (U : X.Sub) : U.depth 0 = 0 := by simp [depth]
 
@@ -149,20 +143,6 @@ end Obj.Sub
 namespace Obj
 
 variable {s t : G.R}
-
-theorem depth_mono (X : C.Obj) (e : s ≤ t) : X.depth s ≤ X.depth t :=
-  Sub.depth_mono_time ⊤ e
-
-theorem depth_nonneg (X : C.Obj) (t : G.R) : 0 ≤ X.depth t := Sub.depth_nonneg ⊤ _
-
-theorem depth_le (X : C.Obj) (t : G.R) : X.depth t ≤ X.dim := Sub.depth_le ⊤ _
-
-theorem depth_zero (X : C.Obj) : X.depth 0 = 0 := Sub.depth_zero ⊤
-
-theorem depth_concave (X : C.Obj) {a b x : G.R}
-    (a0 : 0 ≤ a) (ax : a ≤ x) (xb : x ≤ b) :
-    (b-x)*X.depth a + (x-a)*X.depth b ≤ (b-a)*X.depth x :=
-  Sub.depth_concave ⊤ a0 ax xb
 
 theorem depth_ratio (X : C.Obj) (s0 : 0 ≤ s) (st : s ≤ t) :
     s * X.depth t ≤ t * X.depth s := Sub.depth_ratio ⊤ s0 st

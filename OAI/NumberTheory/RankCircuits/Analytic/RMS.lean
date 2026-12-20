@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
@@ -44,9 +45,6 @@ lemma add (hx : RMS x r) (hy : RMS y s) : RMS (fun i ↦ x i + y i) (r+s) := by
   change RMS (x+y) _
   rw [iff_norm (add_nonneg hx.nonneg hy.nonneg), toLp_add, mul_add]
   exact (norm_add_le ..).trans (add_le_add ((iff_norm hx.nonneg).mp hx) ((iff_norm hy.nonneg).mp hy))
-
-lemma neg (h : RMS x r) : RMS (fun i ↦ -x i) r :=
-  ⟨h.nonneg, by simpa using h.bound⟩
 
 lemma of_sub (hx : RMS x r) (hy : RMS (fun i ↦ y i - x i) s) :
     RMS y (r+s) := by simpa using hx.add hy

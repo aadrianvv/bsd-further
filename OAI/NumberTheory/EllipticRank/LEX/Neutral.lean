@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Join
@@ -54,10 +55,6 @@ lemma up (h : c.Gift v u B X) (l : B ≤ Y) : c.Gift v u Y X :=
 
 lemma down (h : c.Gift v u B X) (l : Y ≤ X) : c.Gift v u B Y :=
   fun _ t => (c.mono _ _ (add_le_add le_rfl l)).trans (h _ t)
-
-lemma bind (h : c.Gift v u B X) (j : c.Gift v u (B+X) Y) : c.Gift v u B Y :=
-  fun _ t => (c.mono _ _ (add_le_add Test.fst_le le_rfl)).trans
-    ((j _ (add_le_add t le_rfl)).trans (h _ t))
 
 lemma add (h : c.Gift v u B X) (j : c.Gift v u B Y) : c.Gift v u B (X+Y) := by
   intro T t

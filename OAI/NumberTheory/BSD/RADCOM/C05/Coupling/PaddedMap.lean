@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.PaddedBasic
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Map
@@ -40,8 +41,6 @@ variable (W : TensorWalls C)
     (W.map F).wall s = (W.wall s).map F := rfl
 
 theorem map_X (s A) : (W.map F).X s A = F.ob (W.X s A) := rfl
-
-theorem map_d (s p A) : (W.map F).d s p A = F.arr (W.d s p A) := rfl
 
 @[simp] theorem map_mul (s t A B) : (W.map F).mul s t A B = F.arr (W.mul s t A B) := rfl
 
@@ -146,14 +145,6 @@ theorem map_toTensorWalls : (W.map F).toTensorWalls = W.toTensorWalls.map F := r
 
 @[simp]
 theorem map_mark (s) : (W.map F).mark s = (W.mark s).map F := rfl
-
-theorem map_map {C'' : Sheet} (G : C'.Map C'') :
-    (W.map F).map G = W.map (G.comp F) := rfl
-
-theorem map_congr {F G : C.Map C'}
-    (ho : ∀ X, F.ob X = G.ob X) (ha : ∀ f, F.arr f = G.arr f) :
-    W.map F = W.map G := by
-  simp [map, W.toTensorWalls.map_congr ho ha, ha]
 
 variable {W} {pool : Set ℕ} {D E : Finset ℕ → WallDom}
 variable {P : Finset ℕ → HMat ℕ → Prop} {Y : TensorWalls C}

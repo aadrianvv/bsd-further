@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.EIOpt
@@ -27,12 +28,6 @@ variable {B : Blocks} {v : Dims B} {L : Type*} [RankLat L]
 namespace EIGood
 variable (h : d.EIGood e)
 include h
-
-lemma fd_lower_matrix (hf : ∀ i, d.Adm (f i)) (ha : 0 ≤ a) :
-    Form.dotEquiv.symm (e a.1) + ∑ i, a.2 i • d.fd (f i) ≤ d.fd (d.side f a).opt := by
-  refine le_of_pd_tests fun Y hY => ?_
-  rw [map_add, map_sum, Form.dot_comm Y (Form.dotEquiv.symm _), Form.dot_dotEquiv_symm]
-  simpa using h.fd_lower hf ha hY.nonneg
 
 omit h in
 private lemma norm_aux {c t : ℝ} {i M E : Form v} (ht : 0 ≤ t)
@@ -71,36 +66,6 @@ lemma norm_fd_opt_test : ∃ C : ℝ, 0 ≤ C ∧ ∀ X : Form v, 0 ≤ X →
     _ = e X 1 := by rw [Form.dot_comm, Form.dot_dotEquiv_symm, h.symm]; rfl
     _ ≤ _ := by rw [Form.dot_comm M]; exact h.fd_lower_test hX zero_le_one
   exact norm_aux ht hm hl
-
-lemma tendsto_s_quot (hf : ∀ i, d.Adm (f i)) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    Tendsto (fun t : ℝ => ((d.side f (a+t•b)).s - (d.side f a).s) / t)
-      (𝓝[>] 0) (𝓝 ((d.side f b).fd (d.side f a).opt)) := by
-  have hc (t : ℝ) (ht : 0 < t) : 0 ≤ a + t • b :=
-    add_nonneg ha (smul_nonneg ht.le hb)
-  have ht : Tendsto (fun t : ℝ => (d.side f (a+t•b)).opt)
-      (𝓝[>] 0) (𝓝 (d.side f a).opt) := by
-    refine h.tendsto_opt_side hf ha (eventually_mem_nhdsWithin.mono hc)
-      tendsto_const_nhds ?_
-    simpa using (tendsto_const_nhds (x := a)).add
-      ((tendsto_id'.mpr (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)) (a := 0))).smul
-        (tendsto_const_nhds (x := b)))
-  apply tendsto_order.mpr
-  constructor
-  · intro r hr
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    exact hr.trans_le ((le_div_iff₀' ht).mpr
-      (le_sub_iff_add_le'.mpr (h.direction hf ha hb (le_of_lt ht))))
-  · intro r hr
-    filter_upwards [self_mem_nhdsWithin, ht.eventually
-      (h.eventually_fd_side_lt hf hb (h.adm_opt hf ha) hr)] with t ht hu
-    have hx := h.adm_opt hf (hc t ht)
-    refine lt_of_le_of_lt ?_ (hu (hx.side ..))
-    apply (div_le_iff₀' ht).mpr
-    have hle := (h.side f ha).obj_le (hx.side ..)
-    have he := h.fd_opt hf (hc t ht)
-    rw [hx.fd_side_add, fd_side_smul] at he
-    rw [obj, (h.side f (hc t ht)).size_sq_opt] at hle
-    linarith
 
 lemma stronglyMeasurable_fd_opt_test [MeasurableSpace (Form v)] [OpensMeasurableSpace (Form v)]
     {J : Type*} [MeasurableSpace J] {g : J → Form v}

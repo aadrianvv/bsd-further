@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Inspection
@@ -21,9 +22,6 @@ abbrev Output.reel (o : Output z) (p : HPrime) (x u : ℝˢ) :=
 
 abbrev Output.photo (o : Output z) (p : HPrime) (s : Slot) (u : ℝˢ) :=
   z.main.paint s p .canon ((o.Y s).cut u)
-
-@[legal] theorem legal_reel : Legal (@Output.reel z) := by unfold Output.reel; legal
-@[legal] theorem legal_photo : Legal (@Output.photo z) := by unfold Output.photo; legal
 
 namespace Dawn
 variable [PlaceAPI] {o : Output z} (d : Dawn o) (i : Inspection z p h)

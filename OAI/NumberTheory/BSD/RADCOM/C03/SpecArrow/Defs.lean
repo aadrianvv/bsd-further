@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
 
@@ -26,10 +27,6 @@ open Classical in
 def shadow (h : ℝ) (A B : W.C.Ob) (f : W.G.Arr) : W.C.Arr :=
   if s : ∃ g, v.Specializes h A B f g then s.choose
   else (v.red h A).zero (v.red h B)
-
-/-- Arrow on window. -/
-def winShadow (l u : ℝ) (A B : W.C.Ob) (f : W.G.Arr) : W.C.Arr :=
-  v.shiftArr u (v.shadow (u-l) A B f)
 
 theorem shadow_on (h : ℝ) (A B : W.C.Ob) (f : W.G.Arr) :
     v.shadow h A B f :ₒ v.red h A ⟶ v.red h B := by

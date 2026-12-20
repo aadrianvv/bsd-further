@@ -58,12 +58,6 @@ lemma via_interval (h : W.Bundle A) (b : W.Bundle B)
   obtain ⟨y,hy,r⟩ := W.via_suffix hx.bundle_pre b (p := p ⊚ f) (by wt) (by wt)
   exact ⟨x,y,hx,hy,r⟩
 
-lemma interval_of_iso (h : W.Bundle A)
-    (hp : p :ₒ A ⟶ B) (ep : p.Iso) :
-    W.IsInterval A B :=
-  W.via_interval h (h.of_iso hp ep) (i := A.id) (by wt) (by wt)
-    (by rw [Ob.im_id]; exact W.saturated_full A) hp ep.epi
-
 open Cardinal hiding mk
 
 @[expose] def cutSize (A : W.C.Ob) : Cardinal.{1} := #(Set.Iic (W.η.ob A).full)
@@ -218,27 +212,6 @@ lemma Spans.weight (h : R.Spans) {k} (hk : ℵ₀ ≤ k)
     (cover : ∀ a, ∃ l : R.Link a, ∃ j f, (f :ₒ R.bun l ⟶ g j) ∧ f.Iso) :
     W.Weight k :=
   W.weight_of_intervals hk g size cut (fun _ b => h.interval_of_cover g cover b)
-
-lemma cutSize_bun (R : P.Realization W) {a} (l : R.Link a) :
-    W.cutSize (R.bun l) = #(P.Cut a) := by
-  rw [Coh.cutSize, R.eta, ← R.cut_top]
-  let f : P.Cut a → Set.Iic (R.cut l ⊤) :=
-    fun x => ⟨R.cut l x,(R.cut_le_cut l x ⊤).mpr le_top⟩
-  symm
-  refine Cardinal.mk_congr (Equiv.ofBijective f ⟨?_,?_⟩)
-  · intro x y e
-    have e' : R.cut l x = R.cut l y := congrArg Subtype.val e
-    exact le_antisymm ((R.cut_le_cut ..).mp e'.le) ((R.cut_le_cut ..).mp e'.ge)
-  · rintro ⟨x,hx⟩
-    replace hx : x ≤ (R.ob l).full := by rw [← R.cut_top]; exact hx
-    obtain ⟨y,hy⟩ := R.cut_surj l hx
-    exact ⟨y,Subtype.ext hy⟩
-
-lemma Spans.weight_all (h : R.Spans) {k} (hk : ℵ₀ ≤ k)
-    (size : #S.Obj ≤ k) (cut : ∀ a, #(P.Cut a) ≤ k) : W.Weight k :=
-  W.weight_of_intervals hk _ size
-    (fun a => by rw [R.cutSize_bun]; apply cut)
-    (fun _ b => h.interval R.pick b)
 
 end Carpet.Realization
 end OAI.NumberTheory.BSD.RADCOM

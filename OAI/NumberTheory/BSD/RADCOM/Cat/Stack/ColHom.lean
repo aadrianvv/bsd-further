@@ -86,11 +86,6 @@ theorem Hom.cdesc_comp (g : j → Y.Hom Z) (f : X.Hom (Y.cols j)) :
   rw [comp_via_cols]
   simp only [cdesc_cinc]
 
-theorem Hom.comp_clift (g : (Y.cols j).Hom Z) (f : j → X.Hom Y) :
-    g ⊚ₜ clift f = ∑ i, g ⊚ₜ Y.cinc i ⊚ₜ f i := by
-  rw [comp_via_cols]
-  simp only [cproj_clift, comp_assoc]
-
 theorem Hom.cdesc_clift (g : j → Y.Hom Z) (f : j → X.Hom Y) :
     cdesc g ⊚ₜ clift f = ∑ i, g i ⊚ₜ f i := by
   rw [cdesc_comp]

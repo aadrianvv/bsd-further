@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RTrop
 public import OAI.NumberTheory.RankCircuits.Tally
@@ -174,14 +175,9 @@ theorem E_two (t : ℝˢ) (ht) (f : Pin → g.R) :
     (two t ht).E f = (1-g.res t)*f .a + g.res t * f .b := by
   simp [E,two,Scale.res_sub g.mod_one (show g.Mod t from by trop)]
 
-theorem avg_two (t : ℝˢ) (ht) (f : Pin → ℝˢ) :
-    (two t ht).avg f = (1-t)*f .a + t * f .b := by
-  simp [avg,avg3,two]
-
 @[internal] def unary := two 0 (by trop)
 
 theorem E_unary (f : Pin → g.R) : unary.E f = f .a := by simp [unary,E_two]
-theorem avg_unary (f : Pin → ℝˢ) : unary.avg f = f .a := by simp [unary,avg_two]
 
 end Weights
 end OAI.NumberTheory.RankCircuits.Dynamo

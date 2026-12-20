@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Tap
@@ -59,12 +60,6 @@ lemma ink_tick (u : ℤ_[p]) :
     T.Tick (fun _ => Gal.ink p u) (PadicInt.toZMod u) 0 :=
   ⟨sample_ink R u, fun _ => ink_reduces _, T.ink u⟩
 
-variable (T) in
-lemma zero_tick : T.Tick (fun _ => 0) 0 0 := by simpa using T.ink_tick 0
-
-variable (T) in
-lemma one_tick : T.Tick (fun _ => 1) 1 0 := by simpa using T.ink_tick 1
-
 def MTick (T : Tap R) (X : ι → Mat (QL p)) (A D : Mat (ZMod p)) : Prop :=
   ∀ i j, T.Tick (fun k => X k i j) (A i j) (D i j)
 
@@ -78,17 +73,11 @@ variable {X Y : ι → Mat (QL p)} {A B D E : Mat (ZMod p)}
 lemma match_d (h : T.MTick X A D) (k : T.MTick Y B E) (w : ∀ i, X i = Y i) : D = E :=
   Matrix.ext fun i j => (h i j).match_d (k i j) (fun _ => by rw [w])
 
-lemma mem (h : T.MTick X A D) : MatIn R X := fun _ _ => (h ..).mem
-
 lemma zero_iff (h : T.MTick X A D) : D = 0 ↔ MatIn T.ker X := by
   constructor
   · rintro rfl i j
     exact ⟨(h i j).mem, (h i j).eq⟩
   · exact fun k => Matrix.ext fun i j => (h i j).zero_d (k ..)
-
-protected lemma add (h : T.MTick X A D) (k : T.MTick Y B E) :
-    T.MTick (fun i => X i + Y i) (A+B) (D+E) :=
-  fun i j => (h i j).add (k i j)
 
 protected lemma sub (h : T.MTick X A D) (k : T.MTick Y B E) :
     T.MTick (fun i => X i - Y i) (A-B) (D-E) :=

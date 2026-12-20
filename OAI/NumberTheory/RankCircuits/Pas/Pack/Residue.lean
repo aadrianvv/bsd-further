@@ -34,9 +34,6 @@ lemma hsplice_apply (p : A ⟶ᵢ fixed Bool) (f g : A ⟶ᵢ I) (a : A) :
   standardize
   cases hp : p a <;> simp [splice, hp]
 
-lemma hrotate_apply (σ : HPerm A) (f : A ⟶ᵢ I) (a : A) :
-    hrotate σ f a = f (σ a) := by standardize; rfl
-
 private lemma pack_hyper [ha : HFinite A] [hne : Nonempty A] (f : A ⟶ᵢ I) :
     ∃ S : HFinset (A ⟶ᵢ I),
       (HFinset.card S : ℝˢ) ≤ 2*((hcard A : ℝˢ)+1)*hcard A+1 ∧

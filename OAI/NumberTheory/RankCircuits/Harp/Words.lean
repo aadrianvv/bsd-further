@@ -20,23 +20,6 @@ variable {E : Env} {I J : Obj.{0}}
 @[internal] def word (a : Book E I) : Book E (IPred I) :=
   ★(Spectral.word a)
 
-@[simp] theorem word_empty (a : Book E I) : word a emptyP = 1 := by
-  standardize; exact Spectral.word_none a
-
-theorem word_plus [f : HFinite I] (a : Book E I) (s : IPred I) (i : I) (hi : i ∉ s) :
-    word a (plus i s) = a i * word a s := by standardize with f hi; exact Spectral.word_insert a s i hi
-
-theorem ringing_word [f : HFinite I] (a : Book E I) (h : ∀ i, Ringing (a i)) (s : IPred I) :
-    Ringing (word a s) := by
-  standardize with f h
-  let := Fintype.ofFinite I
-  intro x
-  rw [Spectral.word,finprod_eq_prod_of_fintype,Finset.prod_apply]
-  refine Finset.prod_ne_zero_iff.mpr fun i _ => ?_
-  split
-  · exact h i x
-  · exact one_ne_zero
-
 private theorem prod_bound {K : Type} [Field K] [NumberField K] {A : Type}
     (u : A → K) (s : Finset A) : ht (∏ i ∈ s, u i) ≤ ∑ i ∈ s, ht (u i) := by
   classical

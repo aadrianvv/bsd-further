@@ -120,12 +120,6 @@ theorem board [s.PlugLaw] :
     s.board d.shade A = d.board s * s.panel B := by
   rw [Kit.board, j.panel s, board_eq, mul_assoc]
 
-theorem apart [s.PlugLaw] :
-    (d.board s).Apart (s.panel B) := by
-  have hr := s.board_apart_rest d.shade j.desk_colors
-  rw [s.boardRest_panel _ Function.surjective_id j.auxSplit j.atom_colors] at hr
-  exact hr
-
 theorem atom_le [s.AtomLaw] :
     s.atom d.shade A ≤ d.core s * (s.panel B).full := by
   rw [d.core_eq s]
@@ -319,25 +313,6 @@ namespace Term
 
 variable [s.PPLaw] {P : Pins I} {Q : Pins J}
 
-theorem eval_atom_eq (hb : B.Clean) (c : Ctx P) :
-    (atom s P B).eval c = c.sectionCut s c.incl.anc B :=
-  eval_atom s hb (c.joint _ _ (hb.sep _))
-
-theorem lift_atom [s.AtomLaw] (hb : B.Clean) (e : PinEmb P Q) :
-    (atom s P B).lift e = (atom s Q (B.map e.anc)).cast (s.panel_map B e.anc) := by
-  apply Term.ext; intro c
-  rw [eval_lift, eval_cast, eval_atom_eq s hb, eval_atom_eq s (hb.map _),
-    c.sectionCut_map s _ _ (hb.sep _)]
-  rfl
-
-theorem rk_atom [s.PPRank] [s.RankLaw] (hb : B.Clean)
-    {X : HMat I} (h : P.Legal X) :
-    (atom s P B).rk X = s.vol B.bg (B.res s.a X) := by
-  obtain ⟨c,w⟩ := h.exists_ctx s
-  let j := c.joint c.incl.anc B (hb.sep _)
-  apply mul_left_cancel₀ (w.pos_core s).ne'
-  rw [← w.len_eval h, eval_atom s hb j, s.len_joint j w.pos, w.seen]
-
 end Term
 
 /-! ## Restricting the atom -/
@@ -429,18 +404,5 @@ theorem sectionCut_emb [s.AtomLaw] (d : Desk) (f : J ↪ d.I)
   exact s.atom_emb _ (j.preserving_extendAtom j' hb)
 
 end Desk
-
-theorem Term.atom_emb [s.PPLaw] [s.AtomLaw] {P : Pins I} {Q : Pins J}
-    (e : PinEmb P Q) {b : AtomEmb e.anc B B'} (hb : b.Preserving)
-    (hc : B'.Clean) :
-    atom s Q B' ≤
-      (((atom s P B).lift e).amp (s.panelRest b)).cast (by exact (s.panel_emb hb).symm) := by
-  have h : B.Clean := by
-    intro j n
-    rw [← hb.tint]
-    exact hc _ n
-  intro c
-  rw [eval_atom_eq s hc, eval_cast, eval_amp, eval_lift, eval_atom_eq s h]
-  exact c.sectionCut_emb s _ hb (hc.sep _)
 
 end OAI.NumberTheory.BSD.RADCOM.C10

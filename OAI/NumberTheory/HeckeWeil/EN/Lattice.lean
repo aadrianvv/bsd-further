@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Geometry
 
@@ -82,10 +83,6 @@ lemma isometry_val : Isometry (val : Em G A → G A) :=
 @[simp] lemma upper_iff (x : Em G A) (t : ℝ) :
     Upper x.val t ↔ x ≤ anchor t := by
   rw [← emit_iff, val_anchor]; rfl
-
-@[simp] lemma emitter_iff (x : Em G A) :
-    IsEmitter x.val ↔ Capped x := by
-  simp [IsEmitter, Capped]
 
 variable [Conical G]
 

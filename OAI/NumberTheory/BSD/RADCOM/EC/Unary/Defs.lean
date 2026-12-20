@@ -40,10 +40,6 @@ lemma translate_theta_neg (a : E.Point F) :
     ((E.theta F).pull (translate (-(E.points F a)))).HasDiv 1 a := by
   simp [HasDiv]
 
-lemma translate_theta (a : E.Point F) :
-    ((E.theta F).pull (translate (E.points F a))).HasDiv 1 (-a) := by
-  simpa using translate_theta_neg (-a)
-
 lemma theta : (E.theta F).HasDiv 1 0 :=
   zero_iff.mpr (one_smul ℤ _).symm
 

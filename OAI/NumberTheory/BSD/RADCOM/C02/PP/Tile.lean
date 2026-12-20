@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.Mat
 public import OAI.NumberTheory.BSD.RADCOM.C02.Layout
@@ -30,9 +31,6 @@ theorem mass_ne (A : Rows ι) : mass A ≠ 0 := (mass_pos A).ne'
 
 @[simp] theorem mass_prod (A B : Rows ι) : mass (A.prod B) = mass A * mass B := by
   simp [mass, Rows.prod]
-
-@[simp] theorem mass_unit : mass (Rows.unit ι) = 1 := by
-  simp [mass, Rows.unit, Rows.const]
 
 /-- Relative cardinality does not depend on the index. -/
 def Bal (A B : Rows ι) : Prop :=

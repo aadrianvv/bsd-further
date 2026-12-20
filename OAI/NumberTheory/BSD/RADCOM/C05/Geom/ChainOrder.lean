@@ -213,16 +213,6 @@ def ofSteps {I : Type} [Fintype I] [LinearOrder I] (lo hi : I → L) (le : ∀ i
   telesc f := telescSteps (fun h => congrArg f (step h)) (fun h => congrArg f (first h))
     (fun h => congrArg f (last h)) (fun h => congrArg f (empty h))
 
-/-- Chain from monotone endpoint list. -/
-def ofFin {n : ℕ} (f : Fin (n+1) → L) (mono : Monotone f)
-    (bot : f 0 = ⊥) (top : f (.last _) = ⊤) : FChain L where
-  ι := Fin n
-  lo i := f i.castSucc
-  hi i := f i.succ
-  le _ := mono Fin.castSucc_lt_succ.le
-  disjoint h := mono h
-  telesc g := (sum_rises (fun i => g (f i))).trans (by rw [bot, top])
-
 /-- Chain consisting of the full interval alone. -/
 def single (L : Type*) [PartialOrder L] [BoundedOrder L] : FChain L where
   ι := Unit
@@ -286,10 +276,6 @@ theorem telesc_children (lo : ∀ i, c.lo (p i) ≤ d.lo i)
 def Refine.of (p : d.ι → c.ι) (hp : Monotone p)
     (lo : ∀ i, c.lo (p i) ≤ d.lo i) (hi : ∀ i, d.hi i ≤ c.hi (p i)) : Refine c d :=
   ⟨p, hp, lo, hi, telesc_children lo hi⟩
-
-theorem Refine.telesc' (r : Refine c d) (j) (f : L → A) :
-    ∑ i with r.parent i = j, (f (d.hi i) - f (d.lo i)) = f (c.hi j) - f (c.lo j) :=
-  telesc_children r.lo_le r.le_hi j f
 
 def Refine.refl (c : FChain L) : Refine c c :=
   .of id monotone_id (fun _ => le_rfl) fun _ => le_rfl

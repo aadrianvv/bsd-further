@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.SectHecke
@@ -40,11 +41,6 @@ def backK (i : Option (Fin q.val)) : KA :=
   ext <;> simp
 
 variable (i : Option (Fin q.val))
-
-@[simp] lemma det_back : (back q i).m.det = primeRat q := by
-  cases i <;> simp
-
-@[simp] lemma backK_self : backK q i q = 1 := by simp [backK]
 
 lemma kin_backK {l : Primes} (h : l ≠ q) :
     kin l (backK q i l) = qrat l (back q i) := by

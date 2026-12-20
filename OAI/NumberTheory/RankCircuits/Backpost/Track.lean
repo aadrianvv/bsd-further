@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Envelope
 public import OAI.NumberTheory.RankCircuits.Flags.MeanValue
@@ -48,7 +49,6 @@ def symm : Track W V where
   owe_zero h k := (t.owe_zero h k).symm
 
 @[simp] theorem symm_symm : t.symm.symm = t := rfl
-theorem ticket_symm {x y c} : t.symm.Ticket y x c ↔ t.Ticket x y c := Iff.rfl
 
 variable {t} {x x' : V.Pt} {y y' : W.Pt} {c c' : g.R}
 
@@ -82,9 +82,6 @@ theorem d : x.d x' = y.d y' := by
   apply le_antisymm <;> apply Pt.d_le_of_owe_le <;> intro a _
   all_goals simp only [h.owe k,k.owe h,le_rfl]
 
-theorem d₁ : x.d₁ x' = y.d₁ y' := by
-  unfold Pt.d₁; rw [h.owe k,k.owe h]
-
 theorem le_iff : x ≤ x' ↔ y ≤ y' := by
   simpa using (show x.owe x' 0 = 0 ↔ y.owe y' 0 = 0 by rw [h.owe k])
 
@@ -114,8 +111,6 @@ variable (h : t.Link x y) (k : t.Link x' y')
 include h
 
 theorem symm : t.symm.Link y x := h
-theorem shift (a) : t.Link (x.shift a) (y.shift a) := t.shift h a
-
 theorem smul (a : g.R) : t.Link (a • x) (a • y) := by
   rcases lt_or_ge 0 a with p|p
   · simpa using t.scale h p

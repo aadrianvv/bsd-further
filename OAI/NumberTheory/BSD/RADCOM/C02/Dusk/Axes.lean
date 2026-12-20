@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.DigitAPI
 public import OAI.NumberTheory.HeckeWeil.Tile.Box
@@ -118,10 +119,3 @@ lemma axes_add (x : F.M) (f g : α → 𝓞 K) (k : ℕ) {h} (i : Licit h) :
   refine Finset.sum_le_sum fun j _ => ?_
   rw [show entry p j (f+g) = entry p j f + entry p j g by funext; simp [entry]]
   exact (digitLaw F).add _ _ _ _ i
-
-lemma axes_neg (x : F.M) (f : α → 𝓞 K) (k : ℕ) {h} (i : Licit h) :
-    axes F p x (-f) k h = axes F p x f k h := by
-  rw [axes,axes]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [show entry p j (-f) = -entry p j f by funext; simp [entry]]
-  exact (digitLaw F).neg _ _ _ i

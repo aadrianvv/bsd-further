@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Wired
@@ -98,13 +99,6 @@ variable [Weighted]
 
 lemma inside (hx : Bright x) {w} (hw : XPlace w) (hc : ¬ Cusp w) : w x = 1 :=
   hx.light.inside_unit hx.back hx.ne hw hc
-
-lemma smul (hx : Bright x) (a : CX) : Bright (a • x) where
-  light := hx.light.ride a
-  ne := by rw [← companion_apply]; exact (map_ne_zero _).mpr hx.ne
-  back := by
-    rw [← companion_apply, ← map_inv₀, companion_apply]
-    exact hx.back.ride a
 
 lemma gauss (hx : Bright x) (hv : IsNonarchimedean v) :
     gaussV v x = v (wickLead x) := by

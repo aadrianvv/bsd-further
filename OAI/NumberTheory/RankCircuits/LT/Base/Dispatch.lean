@@ -18,16 +18,6 @@ lemma compact_late {s : Set (Ade K)} (h : IsCompact s) :
   obtain ⟨u,hu,t,ht,hut⟩ := mem_prod_iff.mp hp
   exact mem_of_superset ht fun r hr x hx => hut (a:=(x,r)) ⟨subset_of_mem_nhdsSet hu hx,hr⟩
 
-lemma precompact {s : Set (Ade K)}
-    (h : ∀ r, IsCompact (closure (get r '' s)))
-    (he : ∀ᶠ r in cofinite, ∀ x ∈ s, x r ∈ B.int K r) :
-    IsCompact (closure s) := by
-  have hp := compact_box _ h (by
-    rw [cofinite_row] at he ⊢
-    exact he.mono fun p hp => closure_minimal (Set.image_subset_iff.mpr hp)
-      B.int_compact.isClosed)
-  exact hp.of_isClosed_subset isClosed_closure
-    (closure_minimal (fun x hx _ => subset_closure ⟨x,hx,rfl⟩) hp.isClosed)
 def send (r : Row) : B K r →ₙ+* Ade K where
   toFun x := mk (Pi.single r x)
     ((eventually_cofinite_ne r).mono fun _ h => by rw [Pi.single_eq_of_ne h]; exact zero_mem _)

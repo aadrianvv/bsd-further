@@ -150,18 +150,3 @@ lemma verse_balance [Finite G] [Finite B] [Finite C]
   rw [Real.exp_add,logSize,logSize,logSize,
     Real.exp_log (pos _ pair.pale.1),Real.exp_log (pos _ pa),Real.exp_log (pos _ pe)] at c
   exact_mod_cast c
-
-lemma Winged.prod [Finite G] (h : Winged p r) (k : Winged p s) :
-    Winged p (r.prod s) :=
-  fun Q gen ↦ (h Q gen).prod (k Q gen)
-
-lemma Verse.prod [Finite G] {S : Spy p G} (h : S.Verse r) (k : S.Verse s) :
-    S.Verse (r.prod s) := by
-  have i : (r.prod s).Sync r (AddMonoidHom.fst A B) := fun _ _ ↦ rfl
-  have j : (r.prod s).Sync s (AddMonoidHom.snd A B) := fun _ _ ↦ rfl
-  intro Q g gen ord e a x hx
-  obtain ⟨u,hu⟩ := h Q g gen ord e a _ (i.map_fixed hx)
-  obtain ⟨v,hv⟩ := k Q g gen ord e a _ (j.map_fixed hx)
-  refine ⟨(u,v),?_⟩
-  rw [product_sweep]
-  exact Prod.ext (hu.trans (e.blot_map i _).symm) (hv.trans (e.blot_map j _).symm)

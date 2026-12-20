@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Assembly.Mesh
@@ -34,12 +35,3 @@ lemma span_le_r (F : P.I → ℝ) (hb : HSpan.Bdd F) (f : P.I → G.R) (hf : Leg
   obtain ⟨g,hg⟩ := hf.approxRes
   have k i : std (F i) ≤ₐ[2] g i := by rtrop only [hg i,h i]
   rtrop only [P.extends_span _ hb _ (by legal) k, reval_approx P.measure (by legal) hg]
-
-
-lemma riemann_r (f : ℝ → ℝ) (hf : Continuous f) (g : P.I → G.R) (hg : Legal g)
-    (h : ∀ i, HasSt (g i) (f (P.place i))) :
-    HasSt (reval P.measure g) (∫ t in 0..P.d, f t) := by
-  obtain ⟨u,hu⟩ := hg.approxRes
-  have k i : HasSt (u i) (f (P.place i)) := ((HasSt.val).mpr (h i)).of_approx (by trop only [hu i])
-  exact HasSt.val.mp ((P.riemann _ hf _ (by legal) k).of_approx
-    (by trop only [reval_approx P.measure (by legal) hu]))

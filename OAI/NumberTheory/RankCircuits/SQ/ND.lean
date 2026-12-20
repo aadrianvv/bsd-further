@@ -57,12 +57,8 @@ theorem abs_nd_sub : |X.nd Z - Y.nd Z| ≤ X.nd Y :=
   Pt.abs_d_sub X.unitPt Y.unitPt Z.unitPt
 theorem abs_nd_sub_pair : |X.nd Z - Y.nd W| ≤ X.nd Y + Z.nd W :=
   Pt.abs_d_sub_pair X.unitPt Y.unitPt Z.unitPt W.unitPt
-theorem abs_nnorm_sub : |X.nnorm - Y.nnorm| ≤ X.nd Y :=
-  Pt.abs_norm_sub X.unitPt Y.unitPt
 theorem abs_ntr_sub_le_nd₁ : |X.ntr - Y.ntr| ≤ X.nd₁ Y :=
   Pt.abs_tr_sub_le_d₁ X.unitPt Y.unitPt
-theorem abs_npair : |X.npair Y| ≤ X.nnorm * Y.nnorm :=
-  Pt.abs_pair X.unitPt Y.unitPt
 theorem abs_npair_sub : |X.npair Z - Y.npair Z| ≤ X.nd Y * Z.nnorm :=
   Pt.abs_pair_sub X.unitPt Y.unitPt Z.unitPt
 theorem abs_npair_diff : |X.npair Z + Y.npair W - X.npair W - Y.npair Z| ≤ X.nd Y * Z.nd W :=
@@ -73,12 +69,6 @@ theorem abs_ntail_sub : |X.ntail Y a - Z.ntail W a| ≤ X.nd Z + Y.nd W :=
   Pt.abs_tail_sub X.unitPt Y.unitPt Z.unitPt W.unitPt a
 theorem nowe_lipschitz_one_side : X.nowe Y a ≤ Z.nowe W a + (X.nowe Z 0 + W.nowe Y 0) :=
   Pt.owe_lipschitz_one_side X.unitPt Y.unitPt Z.unitPt W.unitPt a
-theorem ntail_lipschitz_one_side : X.ntail Y a ≤ Z.ntail W a + (X.ntail Z 0 + W.ntail Y 0) :=
-  Pt.tail_lipschitz_one_side X.unitPt Y.unitPt Z.unitPt W.unitPt a
-theorem nowe_triangle : X.nowe Z (a + b) ≤ X.nowe Y a + Y.nowe Z b :=
-  Pt.owe_triangle X.unitPt Y.unitPt Z.unitPt a b
-theorem ntail_triangle : X.ntail Z (a + b) ≤ X.ntail Y a + Y.ntail Z b :=
-  Pt.tail_triangle X.unitPt Y.unitPt Z.unitPt a b
 theorem nowe_le_nd₁ : X.nowe Y 0 ≤ X.nd₁ Y :=
   Pt.owe_le_d₁ X.unitPt Y.unitPt
 theorem ntail_le_nd : X.ntail Y 0 ≤ X.nd Y :=
@@ -135,9 +125,6 @@ theorem ntr (hx : X.Fits g) : g.Mod X.ntr.val := by
 theorem nd (hx : X.Fits g) (hy : Y.Fits g) : g.Mod (X.nd Y).val := by
   rtrop only [X.nd_nonneg Y, X.nd_le Y, hx.nnorm, hy.nnorm]
 
-theorem npair (hx : X.Fits g) (hy : Y.Fits g) : g.Mod (X.npair Y).val := by
-  rtrop only [X.abs_npair Y, hx.nnorm, hy.nnorm]
-
 theorem nd₁ (hx : X.Fits g) (hy : Y.Fits g) : g.Mod (X.nd₁ Y).val := by
   rtrop only [X.nd₁_nonneg Y, X.nd₁_le_nd Y, hx.nd hy]
 
@@ -151,14 +138,6 @@ theorem nowe (hx : X.Fits g) (hy : Y.Fits g) (ma : g.Mod a.val) : g.Mod (X.nowe 
   rw [←e]
   change g.Mod (Z.nowe Y 0).val
   rtrop only [Z.nowe_nonneg Y 0, Z.nowe_le_nd₁ Y, h.nd₁ hy]
-
-theorem ntail (hx : X.Fits g) (hy : Y.Fits g) (ma : g.Mod a.val) : g.Mod (X.ntail Y a).val := by
-  let Z := X.shift a.val a.mod
-  have h : Z.Fits g := hx.shift ma
-  have e := X.ntail_shift Y 0 a.mod
-  rw [zero_add, Scale.res_val] at e
-  rw [←e]; change g.Mod (Z.ntail Y 0).val
-  rtrop only [Z.ntail_nonneg Y 0, Z.ntail_le_nd Y, h.nd hy]
 
 theorem tiny_nd_iff (hx : X.Fits g) (hy : Y.Fits g) :
     g.Tiny (X.nd Y).val ↔ g.Tiny (X.nd₁ Y).val := by
@@ -197,15 +176,6 @@ theorem unsquare_ale {x y s : G.R} (h : x^2 ≤ₐ[s] y^2) (hy : 0 ≤ y) : x �
   · trop only [e]
   have f : (x-y)^2 ≤ x^2-y^2 := by cash only [hy, e]
   trop only [f, h]
-
-theorem ntail_le_approx (hg : g ≤ G) (hx : X.Fits g) (hy : Y.Fits g) (ma : g.Mod a.val)
-    (h : ∀ t : G.R, g.Mod t.val → t ≤ a →
-      X.nowe Y t ≤ₐ[G.res g.v] X'.nowe Y' t) :
-    X.ntail Y a ≤ₐ[G.res g.v] X'.ntail Y' a := by
-  have k := ntail_sq_le_approx (X' := X') (Y' := Y') hg hx hy ma zero_le_one zero_le_one
-    (by simpa only [one_mul])
-  simp only [one_mul] at k
-  exact unsquare_ale k (X'.ntail_nonneg Y' a)
 
 theorem nd_sq_le_approx (hg : g ≤ G) (hx : X.Fits g) (hy : Y.Fits g)
     (hc : 0 ≤ c) (hd : 0 ≤ d)

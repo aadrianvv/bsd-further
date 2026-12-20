@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Archive.Lane
@@ -126,7 +127,5 @@ abbrev squareAt (n : ℕ) (h : n < 90000000) (h' : 200 ≤ n) : SQ.Setup z.main 
 abbrev torque := z.squareAt 500000 (by decide) (by decide)
 abbrev vb := z.squareAt 900000 (by decide) (by decide)
 abbrev vf := z.squareAt 40000000 (by decide) (by decide)
-
-example : z.torque.Ω < z.vb.g := by trop
 
 end OAI.NumberTheory.RankCircuits.Archive

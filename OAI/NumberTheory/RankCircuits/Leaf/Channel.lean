@@ -38,10 +38,6 @@ def prod (K L : Channel P) : Channel P :=
 def map (K : Channel P) [Finite A] (f : K.Out → A) : Channel P :=
   ⟨A, fun p => (K.k p).map f⟩
 
-/-- Equivalence up to bijective output relabeling. -/
-def Equ (K L : Channel P) : Prop :=
-  ∃ e : K.Out ≃ L.Out, ∀ p, (K.k p).map e = L.k p
-
 end Channel
 
 /-- Input-averaged total variation. -/
@@ -151,9 +147,6 @@ end Prob
 section
 
 variable [Finite P] [Nonempty P] (K L : P → Prob A)
-
-@[simp] theorem TV_self : TV K K = 0 := by
-  simp [TV]
 
 variable [Finite A]
 

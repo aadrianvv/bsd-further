@@ -18,8 +18,6 @@ structure FitsZ (G : Scale) (n : ℤˢ) : Prop where
 namespace FitsZ
 variable {m n : ℤˢ}
 
-theorem zero : FitsZ G 0 := ⟨le_rfl, by push_cast; trop⟩
-
 theorem add (a : FitsZ G m) (b : FitsZ G n) : FitsZ G (m+n) :=
   ⟨add_nonneg a.nn b.nn,by push_cast; trop only [a.mod,b.mod]⟩
 

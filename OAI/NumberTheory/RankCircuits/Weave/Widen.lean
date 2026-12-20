@@ -28,8 +28,6 @@ def widen (s t : Slot) : z.X t ⟶ₕ z.X s :=
       (z.res_surj h.1 h.2.le) (z.ker_res h.1 h.2.le h.2.t).le
   else 0
 
-@[legal] theorem legal_widen : Legal z.widen := by unfold widen; legal
-
 variable {s t : Slot} (hs : z.Live s) (ht : t.RadSub s)
 include hs ht
 

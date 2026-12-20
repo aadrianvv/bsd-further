@@ -23,11 +23,9 @@ variable (v w : ι → ℤ) (t u : A)
 @[simp] theorem tens_zero_left : tens (0 : ι → ℤ) t = 0 := funext fun _ => zero_smul _ _
 @[simp] theorem tens_zero_right : tens v (0 : A) = 0 := funext fun _ => smul_zero _
 
-theorem tens_add_left : tens (v+w) t = tens v t + tens w t := funext fun _ => add_smul ..
 theorem tens_add_right : tens v (t+u) = tens v t + tens v u := funext fun _ => smul_add ..
 
 theorem tens_sub_left : tens (v-w) t = tens v t - tens w t := funext fun _ => sub_smul ..
-theorem tens_sub_right : tens v (t-u) = tens v t - tens v u := funext fun _ => smul_sub ..
 
 theorem tens_smul (a : ℤ) : tens (a • v) t = tens v (a • t) := by
   funext; rw [tens_apply, tens_apply, Pi.smul_apply, smul_eq_mul, mul_comm, mul_smul]

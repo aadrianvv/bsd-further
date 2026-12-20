@@ -110,9 +110,6 @@ lemma Clear.flake (c : x.Clear) {f} (hf : f ∈ A.F)
   · exact flake.horiz _ r.place (c r e)
   exact s.flake flake
 
-lemma Clear.unit (c : x.Clear) (p : BaseParam q t) : UnitAt x.R t :=
-  c.flake (p.field A) p.sound
-
 lemma cusp_m {r} (e : A.land r = x)
     (p : BaseParam q t) (h : r.w t < 1) : t ∈ x.m := by
   subst x

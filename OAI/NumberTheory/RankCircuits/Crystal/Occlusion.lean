@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Sole
 public import OAI.NumberTheory.RankCircuits.Crystal.Round
@@ -31,9 +32,6 @@ instance : SMul ℤˢ (Ore b) := ⟨fun k x => ★(k • x)⟩
 @[internal] def coin (x : Ore b) : ℂˢ := ★(b.cast x)
 @[internal] def bulk (x : Ore b) : ℕˢ := ★(b.size x)
 
-lemma bulk_eq (x : Ore b) : (bulk x : ℝˢ) = hnorm (coin x) ^ 2 := by
-  standardize; exact Burst.size_real ..
-
 lemma gen_norm (b) : hnorm (coin (gen b)) = normRoot b := by
   standardize; rw [Burst.cast_gen, Burst.root_norm]
 
@@ -63,9 +61,6 @@ lemma coin_one (b) : coin (1 : Ore b) = 1 := by standardize; simp
 /-- Shear, positive slant convention. Applied *negatively* for spatial push. -/
 @[internal] def slantOre (b : FlareUp) (u : ℝˢ) (r : Hy Bool) (z : ℝˢ) : Ore b :=
   shearAmount (freq u r) z • rayOre b r
-
-lemma slantOre_zero (b u r) : slantOre b u r 0 = 0 := by
-  standardize; simp
 
 @[internal] def strandRatio (b : FlareUp) (u : ℝˢ) (r : Hy Bool) : ℂˢ :=
   ((hsqrt (freq u r) / hsqrt anchorFreq : ℝˢ) : ℂˢ) * coin (rayOre b r)

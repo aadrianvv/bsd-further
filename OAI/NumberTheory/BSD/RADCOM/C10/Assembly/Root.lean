@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Geo.Word
@@ -62,10 +63,6 @@ def image (Z : s.N.Ob) (f : s.N.Arr) (t : r.Tpl C Y) : r.Tpl C Z :=
 /-- Amplification on the right. -/
 def amp (Z : s.N.Ob) (t : r.Tpl C Y) : r.Tpl C (Y * Z) :=
   (t.amp Z).cast (r.Cf.letter_mul C Y Z).symm
-
-/-- Amplification on the left (tensor Z). -/
-def ampL (Z : s.N.Ob) (t : r.Tpl C Y) : r.Tpl C (Z * Y) :=
-  r.image _ (Y.swap Z) (r.amp Z t)
 
 /-- Amplification from unit. -/
 def coeff (Z : s.N.Ob) (t : r.Tpl C 1) : r.Tpl C Z :=

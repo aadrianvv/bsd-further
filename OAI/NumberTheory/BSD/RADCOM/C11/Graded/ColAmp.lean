@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.Chart
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.ScopeLaw
@@ -43,8 +44,6 @@ variable {a a' : W.Col} {b b' : V.Col} (h : f.ColAmp g a b)
 include h
 
 theorem valid : g.Valid := h.choose_spec.total
-theorem src : f.Valid := h.choose_spec.src
-
 theorem chain [LinearOrder γ] (hc : f.Chain) : g.Chain := h.choose_spec.chain hc
 
 theorem base : g.base = a.total := h.choose_spec.base.symm
@@ -97,9 +96,6 @@ theorem row : c.row.Same (d.row.gradeFil f s) := h.same h.one
 theorem cols (ι : Type) [Finite ι] :
     (c.D (V.colsCol ι)).Same ((d.D (W.colsCol ι)).gradeFil (f.cols ι) s) :=
   h.same (h.filters.valid.colAmp_cols h.base h.gr ι)
-
-theorem gradeAt : c.Same (d.gradeAt V f s) :=
-  fun b => h.same (h.filters.valid.colAmp_toColAt h.base h.gr b)
 
 theorem map {R : Type*} [AddCommGroup R] [Module ℝ R]
     (l : A →ₗ[ℝ] R) : GradeLink f (d.map l) (fun i => l (s i)) (c.map l) where

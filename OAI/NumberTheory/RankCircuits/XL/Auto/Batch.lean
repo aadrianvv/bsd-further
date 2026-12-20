@@ -88,11 +88,6 @@ lemma Stable.batch (h : Stable p U x) (ne : p ≠ q) (b : Batch q) :
   rw [b.act_eq]
   exact Stable.sum fun _ _ => h.away ne _
 
-lemma Centered.batch (h : Centered x) (b : Batch q) :
-    Centered (b.act x) := by
-  rw [b.act_eq]
-  exact Centered.sum fun _ _ => h.shift _
-
 lemma New.map_local (h : New p n x) (f : F)
     (hf : ∀ (g : Gq p) (t : X), f (hereG p g • t) = hereG p g • f t) :
     New p n (f x) where
@@ -102,10 +97,6 @@ lemma New.map_local (h : New p n x) (f : F)
   right := by
     rw [Wq, ← hf, Lower, ← Batch.map_local (hf := fun _ => hf ..),
       ← Lower, ← Wq, h.right, map_zero]
-
-lemma New.batch (h : New p n x) (ne : p ≠ q) (b : Batch q) :
-    New p n (b.act x) :=
-  h.map_local (b.actL ℤ) (b.away ne.symm)
 
 end
 
@@ -119,8 +110,6 @@ variable (q : Primes)
 
 @[simp] lemma Hec_sub (x y : X) :
     Hec q (x-y) = Hec q x - Hec q y := (Hecke.batch q).act_sub x y
-
-@[simp] lemma Hec_neg (x : X) : Hec q (-x) = - Hec q x := (Hecke.batch q).act_neg x
 
 @[simp] lemma Hec_smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (r : R) (x : X) :
@@ -147,26 +136,10 @@ variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
 lemma Stable.Hec_away (h : Stable p U x) (ne : p ≠ q) :
     Stable p U (Hec q x) := h.batch ne (Hecke.batch q)
 
-lemma New.Hec_away (h : New p m x) (ne : p ≠ q) :
-    New p m (Hec q x) := h.batch ne (Hecke.batch q)
-
-lemma Centered.Hec (h : Centered x) :
-    Centered (Hec q x) := h.batch (Hecke.batch q)
-
 end
 
 section
 variable (q : Primes)
-
-@[simp] lemma Up_zero : Up q (0 : X) = 0 := (Hecke.upBatch q).act_zero
-
-@[simp] lemma Up_add (x y : X) :
-    Up q (x+y) = Up q x + Up q y := (Hecke.upBatch q).act_add x y
-
-@[simp] lemma Up_sub (x y : X) :
-    Up q (x-y) = Up q x - Up q y := (Hecke.upBatch q).act_sub x y
-
-@[simp] lemma Up_neg (x : X) : Up q (-x) = - Up q x := (Hecke.upBatch q).act_neg x
 
 @[simp] lemma Up_smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (r : R) (x : X) :
@@ -185,15 +158,6 @@ def UpL : Module.End R X := (Hecke.upBatch q).actL R
     UpL q R x = Up q x := rfl
 
 variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
-
-lemma Stable.Up_away (h : Stable p U x) (ne : p ≠ q) :
-    Stable p U (Up q x) := h.batch ne (Hecke.upBatch q)
-
-lemma New.Up_away (h : New p m x) (ne : p ≠ q) :
-    New p m (Up q x) := h.batch ne (Hecke.upBatch q)
-
-lemma Centered.Up (h : Centered x) :
-    Centered (Up q x) := h.batch (Hecke.upBatch q)
 
 end
 
@@ -235,12 +199,6 @@ variable {q} {p : Primes} {U : Subgroup (Kq p)} {L : Level} {x : X} {m : ℕ}
 lemma Stable.Lower_away (h : Stable p U x) (ne : p ≠ q) :
     Stable p U (Lower q n x) := h.batch ne (Hecke.lowerBatch q n)
 
-lemma New.Lower_away (h : New p m x) (ne : p ≠ q) :
-    New p m (Lower q n x) := h.batch ne (Hecke.lowerBatch q n)
-
-lemma Centered.Lower (h : Centered x) :
-    Centered (Lower q n x) := h.batch (Hecke.lowerBatch q n)
-
 end
 
 section
@@ -267,16 +225,6 @@ def newGroup (X : Type*) [AddCommGroup X] [DistribMulAction GA X]
   zero_mem' := New.zero
   add_mem' := New.add
   neg_mem' := New.neg
-
-lemma New.sum {ι : Type*} {s : Finset ι} {f : ι → X}
-    (h : ∀ i ∈ s, New q n (f i)) :
-    New q n (∑ i ∈ s, f i) :=
-  (newGroup X q n).sum_mem h
-
-lemma New.fintype_sum {ι : Type*} [Fintype ι] {f : ι → X}
-    (h : ∀ i, New q n (f i)) :
-    New q n (∑ i, f i) :=
-  New.sum (fun i _ => h i)
 
 lemma New.smul {R : Type*} [DistribSMul R X] [SMulCommClass GA R X]
     (h : New q n x) (r : R) : New q n (r • x) :=

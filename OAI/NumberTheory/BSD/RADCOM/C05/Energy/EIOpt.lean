@@ -110,27 +110,7 @@ lemma cross_le (ha : 0 ≤ a) (hb : 0 ≤ b) :
 
 omit hf
 
-lemma probeOpt : d.ProbeOpt e := by
-  intro _ _ f hf p q a b z hz
-  have hf' := fun i => h.adm (hf i)
-  have hc := Compatible.mixed p q hz
-  exact ⟨_, h.adm_opt hf' hc.left, h.isOpt hf' hc.left, h.adjust_le hf' hc⟩
-
 include hf
-
-lemma direction (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (ht : 0 ≤ t) :
-    (d.side f a).s + t * (d.side f b).fd (d.side f a).opt ≤
-      (d.side f (a+t•b)).s := by
-  have hx := h.adm_opt hf ha
-  have hle := (h.side f (add_nonneg ha (smul_nonneg ht hb))).obj_le (hx.side ..)
-  rw [obj, hx.fd_side_add, fd_side_smul, h.fd_opt hf ha, (h.side f ha).size_sq_opt] at hle
-  linarith
-
-lemma direction_iff (ha : 0 ≤ a) (hb : 0 ≤ b) {r : ℝ} :
-    (∀ t : ℝ, 0 < t → (d.side f a).s + t*r ≤ (d.side f (a+t•b)).s) ↔
-      r ≤ (d.side f b).fd (d.side f a).opt :=
-  ⟨h.le_of_direction hf ha hb, fun hr _ ht =>
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hr ht.le)).trans (h.direction hf ha hb ht.le)⟩
 
 lemma fd_lower (ha : 0 ≤ a) (hY : 0 ≤ Y) :
     e a.1 Y + ∑ i, a.2 i * Y.dot (d.fd (f i)) ≤ Y.dot (d.fd (d.side f a).opt) := by

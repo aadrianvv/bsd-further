@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Shield.Lane
@@ -27,10 +28,7 @@ abbrev wall := t.C.range
 
 abbrev late (s : Slot) := (t.sep s).rollIm (z.B / 2)
 
-@[legal] lemma legal_change : Legal t.change := by unfold change; legal
 @[legal] lemma legal_can : Legal t.can := by unfold can; legal
-@[legal] lemma legal_sep : Legal t.sep := by unfold sep; legal
-@[legal] lemma legal_R : Legal t.R := by unfold R; legal
 @[legal] lemma legal_walk : Legal t.walk := by unfold walk; legal
 
 lemma load_steps : z.d.Mod (z.load t.steps) :=

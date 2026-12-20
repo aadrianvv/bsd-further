@@ -50,9 +50,6 @@ include dx
 section
 variable (L : Label X.End α)
 
-lemma label_eq_post : F.label L = L.post (F.mapEnd dx) :=
-  F.label_eq_post_of_continuous dx (F.isometry_mapEnd dx).continuous L
-
 lemma proj_label (s) : (F.label L).proj s = F.arr (L.proj s) :=
   F.proj_label_of_continuous dx (F.isometry_mapEnd dx).continuous L s
 
@@ -61,38 +58,9 @@ lemma link_mapsLabel : (F.link X).MapsLabel L (F.label L) where
   tgt := F.tgt_link dx
   proj s := by rw [F.proj_label dx, F.link_arr (L.on_proj s) dx dx]
 
-lemma cut_label (s) : (F.label L).cut s = F.cut (L.cut s) := by
-  rw [← (F.link_mapsLabel dx L).cut, F.link_cut dx (L.cut_le_full s)]
-
 end
-
-lemma intertwines_label_iff (dx' : F.Dom X') {f : C.Arr} (hf : f :ₒ X ⟶ X') :
-    (F.label L).Intertwines (F.label L') (F.arr f) ↔ L.Intertwines L' f := by
-  rw [← F.link_arr hf dx dx']
-  let := F.reflects_of_length
-  exact (F.link_mapsLabel dx L).intertwines_iff (F.link_mapsLabel dx' L') hf
-
-lemma intertwines_label (dx' : F.Dom X') {f : C.Arr} (h : L.Intertwines L' f) :
-    (F.label L).Intertwines (F.label L') (F.arr f) :=
-  (F.intertwines_label_iff dx dx' h.on).mpr h
 
 omit dx
 variable {F}
-
-lemma Link.MapsLabel.iso {l : F.Link} (h : l.MapsLabel L M) :
-    (F.label L).Intertwines M l.iso := by
-  obtain rfl := h.src; obtain rfl := h.tgt
-  exact ⟨l.iso_on, fun s ↦ by
-    rw [F.proj_label l.dom, ← h.proj, l.arr_iso l (L.src_proj s)]⟩
-
-lemma Link.mapsLabel_of_iso (l : F.Link) (hx : l.src = X)
-    (h : (F.label L).Intertwines M l.iso) : l.MapsLabel L M := by
-  subst X
-  apply Link.MapsLabel.mk' rfl
-  intro s _
-  rw [Link.arr, ← F.proj_label l.dom]
-  have := h.on.tgt
-  have := M.on_proj s
-  rwₒ [← Arr.comp_assoc, h.comm, Arr.comp_assoc, l.isIso.comp_inv, Arr.comp_id]
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map

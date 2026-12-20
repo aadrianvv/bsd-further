@@ -55,10 +55,6 @@ lemma Valid.pdOpen_legal (hq : q.Valid B p.s) (hp : p.Valid s s) :
     exact scale_level (ha.pos (hp.left (hq.sub hi))) (ha.pos (hp.right _ (hq.sub hi))) hq.price
       (h i hi)
 
-lemma Legal.level (h : q.Legal B p A) {i} (hi : i ∈ q.s) {t} (ht : t ∈ B.cc) :
-    q.price.level t < cap (A.diagonal i) (A.diagonal (p.j i)) t :=
-  h i hi t ht
-
 end Test
 
 lemma Atom.Valid.pdOpen_legal {v : Atom} (hv : v.Valid B p.s) (hp : p.Valid s s) :
@@ -79,10 +75,6 @@ lemma Valid.domain (he : e.Valid B p.s) (hp : p.Valid Y Z) :
     Pen.Domain (Y ∪ Z) (e.tail (Y ∪ Z) B p) :=
   (he.pdOpen_legal hp.union).domain
 
-lemma Valid.legal (he : e.Valid B p.s) (hp : p.Valid Y Z)
-    (ha : A ∈ e.tail (Y ∪ Z) B p) : e.Legal B p A :=
-  (he.pdOpen_legal hp.union).holds ha
-
 lemma Legal.mem_tail (h : e.Legal B p A) (ha : A.DP s) : A ∈ e.tail s B p :=
   ha.mem_dpHull h
 
@@ -102,10 +94,6 @@ lemma tail_mono (h : e.vars ⊆ f.vars) : f.tail s B p ⊆ e.tail s B p :=
     (coneConst u t l).Legal B p A ↔ (Test.const u t l).Legal B p A :=
   legal_cone
 
-@[simp] lemma legal_sup :
-    Legal (.sup e f) B p A ↔ e.Legal B p A ∧ f.Legal B p A := by
-  simp [Legal, or_imp, forall_and]
-
 @[simp] lemma legal_inf :
     Legal (.inf e f) B p A ↔ e.Legal B p A ∧ f.Legal B p A := by
   simp [Legal, or_imp, forall_and]
@@ -113,19 +101,9 @@ lemma tail_mono (h : e.vars ⊆ f.vars) : f.tail s B p ⊆ e.tail s B p :=
 @[simp] lemma legal_top : Legal .top B p A := by simp [Legal]
 @[simp] lemma legal_bot : Legal .bot B p A := by simp [Legal]
 
-lemma legal_const {u : Finset ℕ} {t l : ℝ} (h1 : ∀ i ∈ u, 0 < A.diagonal i)
-    (h2 : ∀ i ∈ u, 0 < A.diagonal (p.j i))
-    (h : ∀ i ∈ u, t < cap (A.diagonal i) (A.diagonal (p.j i)) B.lo) :
-    (coneConst u t l).Legal B p A :=
-  legal_cone.mpr fun i hi _ hx =>
-    (h i hi).trans_le (cap_mono (h1 i hi) (h2 i hi) le_rfl le_rfl hx.1)
-
 lemma tail_inf_left : tail (.inf e f) s B p ⊆ e.tail s B p :=
   tail_mono Set.subset_union_left
 
 end Event
-
-lemma Rect.Legal.mem_tail {r : Rect Λ} (h : r.Legal A) (ha : A.DP s) : A ∈ r.tail s :=
-  ha.mem_dpHull h
 
 end OAI.NumberTheory.BSD.RADCOM.Cones

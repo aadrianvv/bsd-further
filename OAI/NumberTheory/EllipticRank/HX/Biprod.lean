@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.Matrix
 public import OAI.NumberTheory.RankCircuits.HX.Iso
@@ -73,8 +74,6 @@ def powSum (X : C.Obj) (I J : NSA.Obj.{0}) [G.Small I] [G.Small J] :
       intro x
       apply El.ext <;> ext <;> simp (disch := licit))
 
-@[legal] theorem legal_powSum : Legal (@powSum G kx C) := by unfold powSum; legal
-
 section
 variable [G.Small I] [G.Small J] {X : C.Obj}
 
@@ -85,14 +84,6 @@ variable [G.Small I] [G.Small J] {X : C.Obj}
 @[simp] theorem powSum_right (x : (X.pow (UnionObj I J)).El s) (j : J) :
     ((X.powSum I J) x).snd.eval j = x.eval (UnionObj.right j) := by
   simp (disch := licit) [powSum]
-
-@[simp] theorem powSum_symm_left (x : (X.pow I ×ₕ X.pow J).El s) (i : I) :
-    ((X.powSum I J).symm x).eval (UnionObj.left i) = x.fst.eval i := by
-  rw [← powSum_left, Iso.apply_symm_apply]
-
-@[simp] theorem powSum_symm_right (x : (X.pow I ×ₕ X.pow J).El s) (j : J) :
-    ((X.powSum I J).symm x).eval (UnionObj.right j) = x.snd.eval j := by
-  rw [← powSum_right, Iso.apply_symm_apply]
 
 end
 
@@ -116,40 +107,6 @@ variable [G.Small I] [G.Small J] {X : C.Obj}
     ((X.powProd I J).symm x).eval z = (x.eval (ifst z)).eval (isnd z) := by
   nth_rw 1 [← ipair_eta z]
   rw [← powProd_eval, Iso.apply_symm_apply]
-
-end
-
-def powSigma (X : C.Obj) {I : NSA.Obj.{0}} [G.Small I] (J : I ⟶ᵢ fixed (Type))
-    [∀ i, G.Small (J i)] :
-    X.pow (ISigma J) ≃ₕ (Πₕ i, X.pow (J i)) where
-  hom := Hom.pi fun i => Hom.pi fun j => Hom.eval _ (ISigma.mk i j)
-  bijective := Hom.bijective_of_inverse
-    (Hom.pi fun z : ISigma J => (Hom.eval (fun _ => X) (ISigma.snd z)).comp
-      (Hom.eval (fun i : I => X.pow (J i)) (ISigma.fst z)))
-    (by intro; ext; simp (disch := licit))
-    (by
-      intro x; ext i j
-      rw [Hom.eval_pi, Hom.eval_pi, Hom.eval_apply, Hom.eval_pi, Hom.comp_apply,
-        Hom.eval_apply, Hom.eval_apply]
-      exact ISigma.apply_mk (fun i j => (x.eval i).eval j) i j)
-
-@[legal] theorem legal_powSigma : Legal (@powSigma G kx C) := by unfold powSigma; legal
-
-section
-variable [G.Small I] {J : I ⟶ᵢ fixed (Type)} [∀ i, G.Small (J i)] {X : C.Obj}
-
-@[simp] theorem powSigma_eval (x : (X.pow (ISigma J)).El s) (i : I) (j : J i) :
-    (((X.powSigma J) x).eval i).eval j = x.eval (ISigma.mk i j) := by
-  simp (disch := licit) [powSigma]
-
-@[simp] theorem powSigma_symm_eval_mk (x : (Πₕ i, X.pow (J i)).El s) (i : I) (j : J i) :
-    ((X.powSigma J).symm x).eval (ISigma.mk i j) = (x.eval i).eval j := by
-  rw [← powSigma_eval, Iso.apply_symm_apply]
-
-theorem powSigma_symm_eval (x : (Πₕ i, X.pow (J i)).El s) (z : ISigma J) :
-    ((X.powSigma J).symm x).eval z = (x.eval (ISigma.fst z)).eval (ISigma.snd z) := by
-  nth_rw 1 [← ISigma.eta z]
-  rw [powSigma_symm_eval_mk]
 
 end
 
@@ -195,12 +152,6 @@ variable [G.Small I] [G.Small J] {X : C.Obj}
 @[simp] theorem repow_eval (x : (X.pow I).El s) (e : HEquiv I J) (j : J) :
     ((X.repow e) x).eval j = x.eval (hsymm e j) := by simp (disch := licit) [repow]
 
-@[simp] theorem repow_symm (e : HEquiv I J) : (X.repow e).symm = X.repow (hsymm e) := by
-  apply Iso.ext; intro x
-  apply (X.repow e).injective
-  rw [Iso.apply_symm_apply]
-  ext; simp
-
 @[simp] theorem repow_trans [G.Small K] (e : HEquiv I J) (f : HEquiv J K) :
     (X.repow e).trans (X.repow f) = X.repow (hetrans e f) := by
   ext x k
@@ -240,8 +191,6 @@ def powUnit (X : C.Obj) : X.pow (fixed Unit) ≃ₕ X where
     intro x; ext i
     have : i = std () := by standardize; rfl
     subst i; simp) (by intro; simp)
-
-@[legal] theorem legal_powUnit : Legal (@powUnit G kx C) := by unfold powUnit; legal
 
 @[simp] theorem powUnit_apply {X : C.Obj} (x : (X.pow (fixed Unit)).El s) :
     X.powUnit x = x.eval (std ()) := rfl

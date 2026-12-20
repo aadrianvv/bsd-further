@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Law
@@ -84,14 +85,6 @@ end Term
 namespace PinSplit.Pair
 
 variable [s.PPLaw] {t : PinSplit P R Q} {α : R.J ↪ ℕ} {c : Ctx P} {d : Ctx Q}
-
-theorem eval_exit (j : t.Pair α c d) (U : Term s Q Y)
-    (hf : f :ₒ s.plate R (pinTint α) ⟶ Z) :
-    (U.exit t α Z f).eval c = ((c.board s).id * f * Y.id).map (U.eval d) := by
-  rw [Term.exit, Term.eval_map _ _ ?_, j.eval_demote, mul_assoc]
-  constructor
-  · rw [Tensor.src_mul, hf.src]; rfl
-  · rw [Tensor.tgt_mul, hf.tgt]; rfl
 
 theorem eval_ker (j : t.Pair α c d) (U : Term s Q Y)
     (hf : f.src = s.plate R (pinTint α)) :

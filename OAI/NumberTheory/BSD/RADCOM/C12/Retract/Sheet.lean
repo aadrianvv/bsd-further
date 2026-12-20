@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
@@ -27,8 +28,6 @@ structure Retract (X Y : C.Ob) (i p : C.Arr) : Prop where
 namespace Retract
 variable (R : Retract X X' i p)
 
-theorem refl (X : C.Ob) : Retract X X X.id X.id := ⟨by wt, by wt, by rwₒ [comp_id]⟩
-
 section
 include R
 
@@ -45,8 +44,6 @@ theorem comp_right : p ⊚ i ⊚ p = p := by rw [← comp_assoc, R.comp, id_comp
 theorem idem : (i ⊚ p) ⊚ i ⊚ p = i ⊚ p := by rw [← comp_assoc, R.comp_left]
 
 theorem im : (i ⊚ p).im = i.im := R.epi.im_comp (R.right.tgt.trans R.left.src.symm)
-
-theorem ker : (i ⊚ p).ker = p.ker := R.mono.ker_comp (R.right.tgt.trans R.left.src.symm)
 
 theorem trans (S : Retract X' Y j q) : Retract X Y (j ⊚ i) (p ⊚ q) := by
   rcases R with ⟨a,b,c⟩

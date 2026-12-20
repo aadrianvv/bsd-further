@@ -33,8 +33,6 @@ def hl' (P : RadialView X) (s : Slot) (U : X.Sub) : G.R :=
 
 @[legal] theorem legal_hl : Legal (@hl G _ C) := by unfold hl; legal
 
-@[legal] theorem legal_hl' : Legal (@hl' G _ C) := by unfold hl'; legal
-
 namespace On
 variable {P : RadialView X} {U V : X.Sub}
 
@@ -78,28 +76,6 @@ theorem hl_nonneg (p : P.On s.a s.b) (U : X.Sub) : 0 ≤ P.hl s U := by
 
 theorem hl'_nonneg (p : P.On s.a s.b) (U : X.Sub) : 0 ≤ P.hl' s U := by
   rw [← p.hl'_bot]; exact p.hl'_mono bot_le
-
-theorem hl_submod (p : P.On s.a s.b) (U V : X.Sub) :
-    P.hl s (U ⊓ V) + P.hl s (U ⊔ V) ≤ P.hl s U + P.hl s V := by
-  have lp : Legal P := p.legal
-  unfold hl; focus_sum
-  intro
-  rw [← mul_add,← mul_add,← Obj.Sub.dim_inf_add_sup (Hom.image _ U), Hom.image_sup]
-  apply mul_le_mul_of_nonneg_left _ (s.hrate_nonneg G)
-  exact add_le_add (Obj.Sub.dim_mono (le_inf (Hom.image_mono _ inf_le_left)
-    (Hom.image_mono _ inf_le_right))) le_rfl
-
-theorem hl'_supermod (p : P.On s.a s.b) (U V : X.Sub) :
-    P.hl' s U + P.hl' s V ≤ P.hl' s (U ⊓ V) + P.hl' s (U ⊔ V) := by
-  have lp : Legal P := p.legal
-  unfold hl'; focus_sum
-  intro
-  rw [← mul_add,← mul_add,← Obj.Sub.dim_inf_add_sup]
-  apply mul_le_mul_of_nonneg_left _ (s.hrate_nonneg G)
-  apply add_le_add (Obj.Sub.dim_mono _) (Obj.Sub.dim_mono _)
-  · exact le_inf (le_inf (inf_le_left.trans inf_le_left) (inf_le_right.trans inf_le_left))
-      (inf_le_left.trans inf_le_right)
-  · exact sup_le (inf_le_inf_right _ le_sup_left) (inf_le_inf_right _ le_sup_right)
 
 theorem hl_leak (p : P.On s.a s.b) (hs : s.InRange G) (U V : X.Sub) :
     P.hl s U - P.hl s V ≤ G.res s.a⁻¹ * U.leak V := by

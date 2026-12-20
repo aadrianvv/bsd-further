@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Through
@@ -23,8 +24,6 @@ variable {C : D.Cut} {T : D.Stage} {a : D.Box}
 /-- Compatible expansion: with supply avoiding props. -/
 def Side (C : D.Cut) (T U : D.Stage) : Prop :=
   ∃ a, Supply (C.post T).τ.roots a ∧ U = T.plus a
-
-lemma Side.refl : C.Side T T := ⟨∅,.empty,T.plus_empty.symm⟩
 
 lemma supply (s : Supply (C.post T).τ.roots a) : Supply T.τ.roots a :=
   s.mono (C.roots T)
@@ -54,9 +53,6 @@ lemma apart_more : Disjoint C.take a := (g.dis (supply s)).mono_left h.take
 lemma hold_more : C.hold (T.plus a) = C.hold T + tray a := by
   rw [hold,hold,T.base_shift (g.dis (supply s)) (h.apart_more g s),add_right_comm]
 
-lemma tape_more : C.tape (T.plus a) = C.tape T + tray a := by
-  rw [tape,tape,h.hold_more g s,add_assoc]
-
 lemma keep_more : C.keep (T.plus a) = C.keep T ∪ a := by
   ext x
   simp [keep, box_plus]
@@ -85,12 +81,6 @@ lemma feasible (o : C.Side T U) (h : C.Feasible T) : C.Feasible U := by
 lemma post (o : C.Side T U) (R : D.Ready) (h : C.Feasible T) (g : T.Safe) :
     (C.post T).Opens (C.post U) := by
   obtain ⟨_,s,rfl⟩ := o; exact ⟨_, s, h.post_more g s R⟩
-
-lemma charge (o : C.Side T U) (R : D.Ready) (h : C.Feasible T) (g : T.Safe) :
-    C.charge U = C.charge T := by
-  obtain ⟨_,s,rfl⟩ := o
-  rw [Cut.charge,Cut.charge,foyer_plus,h.tape_more g s]
-  exact Supply.p (τ := C.foyer T) R s (h.good g) (C.y T)
 
 end Side
 end Cut

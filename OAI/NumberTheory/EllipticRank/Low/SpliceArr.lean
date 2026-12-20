@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.SpliceProd
 
@@ -99,9 +100,6 @@ theorem byBase {f g : Link a b} (e : baseMap f = baseMap g) :
     f = g := Subtype.ext e
 
 @[legal] theorem legal_base : Legal (@baseMap r) := by unfold baseMap; legal
-
-theorem plotLink {P : Probe} {a b : P → Cable r} {f : ∀ p, Link (a p) (b p)}
-    (h : Plot (fun p => baseMap (f p))) : Plot f := h
 
 def clasp (a b : Cable r) (f : r.K.Arr a.w b.w) (h : Takes a b f) : Link a b := ⟨f,h⟩
 

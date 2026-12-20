@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Desk.Carry
 public import OAI.NumberTheory.EllipticRank.Desk.Request
@@ -139,9 +140,6 @@ lemma columns_small : payScale.Small z.K :=
   Scale.small_hFin z.ports_mod
 
 lemma legal_src : Legal (fun j => z.H.Load (z.quote j)) := by legal
-
-lemma legal_duct :
-    Legal (z.duct) := by unfold duct; legal
 
 lemma legal_tube : Legal z.ask.tube :=
   (show Legal (fun j => z.duct (z.quote j) (z.order j)) from by

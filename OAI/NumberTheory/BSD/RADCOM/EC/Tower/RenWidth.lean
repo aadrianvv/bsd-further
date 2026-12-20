@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.WidthBasic
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Standard
@@ -86,15 +87,6 @@ section Standard
 
 variable {a : ι → Color} {b : κ → Color} {g : Prop}
 
-lemma Doubled.ren_on (h : A.Doubled g a)
-    (hs : A.On s) (hf : ∀ i ∈ s, b (f i) = a i) : (A.ren f).Doubled g b := by
-  rw [hs.ren_eq]
-  exact h.pull (.selectOn hf)
-
-lemma Doubled.ren (h : A.Doubled g a)
-    (hf : ∀ i, b (f i) = a i) : (A.ren f).Doubled g b :=
-  let ⟨_,hs⟩ := A.exists_on; h.ren_on hs (fun i _ => hf i)
-
 lemma Standard.ren_on (h : A.Standard g a)
     (hs : A.On s) (hf : ∀ i ∈ s, b (f i) = a i) : (A.ren f).Standard g b := by
   classical
@@ -103,10 +95,6 @@ lemma Standard.ren_on (h : A.Standard g a)
   intro i j k hij hik
   simp [QMat.selectOn_apply] at hij hik
   exact hij.2.symm.trans hik.2
-
-lemma Standard.ren (h : A.Standard g a)
-    (hf : ∀ i, b (f i) = a i) : (A.ren f).Standard g b :=
-  let ⟨_,hs⟩ := A.exists_on; h.ren_on hs (fun i _ => hf i)
 
 end Standard
 
@@ -121,15 +109,6 @@ lemma Width.ren_of_mapsTo (h : W.Width I)
     (hf : ∀ i ∈ I, color (σ i) = color i) (hm : Set.MapsTo σ I J) :
     (W.ren σ).Width J :=
   (h.ren hf).mono (Finset.image_subset_iff.mpr fun _ hi => hm hi)
-
-lemma Step.ren_on (h : W.Step) (hI : W.On I)
-    (hf : ∀ i ∈ I, color (σ i) = color i) : (W.ren σ).Step := by
-  rw [hI.ren_eq]
-  exact h.pull (.selectOn hf)
-
-lemma Step.ren (h : W.Step)
-    (hf : ∀ i, color (σ i) = color i) : (W.ren σ).Step :=
-  let ⟨_,hI⟩ := W.exists_on; h.ren_on hI (fun i _ => hf i)
 
 end HMat
 end OAI.NumberTheory.BSD.RADCOM

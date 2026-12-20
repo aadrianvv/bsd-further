@@ -105,12 +105,6 @@ theorem obj' (B w) :
   rw [h.obj, ← C.i.eta_ob]
   rwₒ [← D.η.ob_mul]; rfl
 
-theorem d (B w) :
-    D.d (Y.S B w) = W.d (F.fam.S B w) := by
-  have eq := tendsto_nhds_unique (a.pt (.slot B w)).d (h.test.degree B w)
-  rw [one_mul] at eq
-  exact eq.trans (C.i.d (F.fam.S B w))
-
 theorem rad (B p u v) :
     D.η.arr ((Y.slot B).rad p (u+l.t) (v+l.t)) =
     D.η.arr (((l.refRF F).slot B).rad p u v) := by

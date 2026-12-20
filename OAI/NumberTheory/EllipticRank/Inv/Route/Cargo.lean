@@ -21,9 +21,6 @@ theorem volume_bundle {α} (a : Bundle P.C.tokens α) :
     volume a.l.bag = α.vol :=
   (dot_bag ..).trans a.vol.symm
 
-theorem Trade.volume (t : P.Trade) : volume t.input.bag = t.vol :=
-  dot_bag ..
-
 namespace Book
 
 /-- Supported on cabinet tokens. -/

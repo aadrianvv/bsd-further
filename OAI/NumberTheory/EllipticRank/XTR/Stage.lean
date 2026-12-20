@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.SQ.RawPts
 public import OAI.NumberTheory.EllipticRank.XTR.Stage.Tactic
@@ -49,24 +50,6 @@ variable {A B : V.Flag} {f g : Fn} {a b : V.Sub} {p q : Pred}
   apply (((h.shift ..).sup k).d k).congr
   intro x y
   congr 1; trop
-
-example : X.d Y ^ 2 = X.pair X + Y.pair Y - 2 * X.pair Y := by
-  stage X Y
-  intro x y mx my
-  ring
-
-example (t) (m : G.Mod t) (hx : X.box t) (hy : Y.box t) :
-    |(X + Y).tr| ≤ 2 * (G.res' t m * V.dim) := by
-  stage X Y [hx,hy]
-  intros
-  trop
-
-example : (X.cut 1).leak (Y.cut 0) ≤ X.owe Y 0 := by
-  stage X Y
-  intros
-  split_ifs with h
-  · trop
-  · trop
 
 @[xderive] theorem Scalar.add {a b : G.R} {t u} (m : Scalar a t) (n : Scalar b u) :
     Scalar (a + b) (t + u) := by

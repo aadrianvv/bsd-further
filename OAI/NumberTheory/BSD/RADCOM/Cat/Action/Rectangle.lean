@@ -114,25 +114,12 @@ theorem full_star (X : R.Ob) (Y : N.Ob) :
   refine a.ext_cut _ le_rfl (a.star_le_full le_rfl le_rfl) ?_
   rwₒ [Map.cut_full, ob_star, full_mul, cut_star, Map.cut_full]
 
-@[simp] theorem unit_cut (U : R.Cut) : U ⋆[a] 1 = U := by
-  induction U using Cut.induction_sup with
-  | sup _ _ i j => rw [sup_star_cut, i, j]
-  | single X U hu =>
-    apply a.ext_cut _ _ hu
-    · rw [cut_star, mul_one]
-    · simpa only [unit_ob] using a.star_le_full hu (one_le_full (C := N))
-
 variable {f : R.Arr} {g : N.Arr}
 
 theorem map_star_cut (hu : U ≤ f.src.full) (hv : V ≤ g.src.full) :
     (f ⋆[a] g).map (U ⋆[a] V) = f.map U ⋆[a] g.map V := by
   refine a.ext_cut (f.tgt ⋆[a] g.tgt) (by wt) (by wt) ?_
   rwₒ [Map.cut_map, arr_star, cut_star, map_mul_cut, cut_star, Map.cut_map]
-
-theorem im_star (f : R.Arr) (g : N.Arr) :
-    (f ⋆[a] g).im = f.im ⋆[a] g.im := by
-  rw [im, src_star, full_star, map_star_cut a le_rfl le_rfl]
-  rfl
 
 variable [N.PureRects]
 

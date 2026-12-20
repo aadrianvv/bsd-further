@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.Algebra.Order.MultiplicationBounds
@@ -205,12 +206,6 @@ lemma mul {y : Seat F → KB} (hx : FinTail x) (hy : FinTail y) :
     FinTail (fun t => x t * y t) := by
   filter_upwards [hx,hy] with p hp hq v
   exact abs_mul_le_one v (hp v) (hq v)
-
-lemma sub {y : Seat F → KB} (hx : FinTail x) (hy : FinTail y) :
-    FinTail (fun t => x t - y t) := by
-  filter_upwards [hx,hy] with p hp hq v
-  rw [sub_eq_add_neg]
-  exact (v.nonarch ..).trans (max_le (hp v) (by simpa using hq v))
 
 lemma sum {ι : Type*} [Fintype ι] {f : ι → Seat F → KB}
     (hx : ∀ i, FinTail (f i)) : FinTail (fun t => ∑ i, f i t) := by

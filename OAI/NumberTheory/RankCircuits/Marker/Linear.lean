@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Marker.Magnitude
 
@@ -18,9 +19,6 @@ theorem hm_one_apply (i j : I) :
 omit [HIdx I] in
 @[simp] theorem htrans_htrans_sq (A : HMatrix I I ℝ) : htrans (htrans A) = A := by
   standardize; rfl
-
-theorem htrans_mul_sq (A B : HMatrix I I ℝ) :
-    htrans (A*B) = htrans B * htrans A := by standardize; exact transpose_mul ..
 
 /-- Identity rows and columns off a given support. -/
 @[internal] def FixedOff (p : IPred I) (g : HGL I ℝ) : Prop :=
@@ -45,12 +43,6 @@ theorem FixedOff.col (h : FixedOff p g) (k : HGL I ℝ) {j : I} (hj : j ∉ p) (
   rw [Units.val_mul,mul_apply]
   simp [fun i => h i j (Or.inr hj),Matrix.one_apply]
 
-theorem FixedOff.mul (h : FixedOff p g) (h' : FixedOff p k) :
-    FixedOff p (g*k) := by
-  rintro i j (hi | hj)
-  · exact (h.row _ hi _).trans (h' _ _ (.inl hi))
-  · exact (h'.col _ hj _).trans (h _ _ (.inr hj))
-
 theorem FixedOff.inv (h : FixedOff p g) : FixedOff p (g⁻¹) := by
   rintro i j (hi | hj)
   · rw [← h.row _ hi,mul_inv_cancel]
@@ -71,10 +63,6 @@ theorem turn_iff : Turn g ↔ htrans (hm g) * hm g = 1 := by
       _ = htrans (hm g) * hm g * hm g⁻¹ := by
         rw [mul_assoc,← hm_mul,mul_inv_cancel,hm_one,mul_one]
       _ = _ := by rw [h,one_mul]
-
-theorem Turn.mul (h : Turn g) (h' : Turn k) : Turn (g*k) := by
-  unfold Turn
-  rw [hm_mul,htrans_mul_sq,h,h',_root_.mul_inv_rev,hm_mul]
 
 theorem Turn.inv (h : Turn g) : Turn g⁻¹ := by
   unfold Turn; rw [inv_inv, ← h,htrans_htrans_sq]

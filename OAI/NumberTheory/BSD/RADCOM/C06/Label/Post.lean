@@ -156,10 +156,6 @@ lemma post_injective (hf : Continuous f) (hinj : Function.Injective f) :
 lemma law_post_ac (hf : Continuous f) : (L.post f).law ≪ L.law :=
   law_ac_of_event fun _ h ↦ by rw [event_post _ hf, h, map_zero]
 
-lemma law_post_ac' (hf : Continuous f) (hinj : Function.Injective f) :
-    L.law ≪ (L.post f).law :=
-  law_ac_of_event fun _ h ↦ hinj (by rw [map_zero, ← event_post _ hf]; exact h)
-
 lemma law_post (hf : Isometry f) : (L.post f).law = L.law :=
   law_eq_of_rr fun s ↦ by
     rw [event_post _ hf.continuous]

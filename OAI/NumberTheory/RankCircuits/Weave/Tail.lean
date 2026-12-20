@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSum
@@ -73,24 +74,5 @@ theorem d_sq_le_of_owe_le_mul {c : g.R} (hc : 0 ≤ c)
   rw [← l,← u,mul_add]
   exact add_le_add (tail_sq_le_of_owe_le_mul X Y Z W hc 0 h)
     (tail_sq_le_of_owe_le_mul Y X W Z hc 0 k)
-
-/-- Two witnesses for squared distance comparison. The box
-assumptions are only needed on the left. -/
-theorem exists_d_sq_le_weights {b c d : g.R} (hb : 0 ≤ b)
-    (hx : X.box b) (hy : Y.box b) (hc : 0 ≤ c) (hd : 0 ≤ d) :
-    ∃ t u, -(2*b) ≤ t ∧ t ≤ 0 ∧ -(2*b) ≤ u ∧ u ≤ 0 ∧
-      c * X.d Y ^ 2 ≤ d * Z.d W ^ 2 +
-        4*b * ((c * X.owe Y t - d * Z.owe W t) + (c * Y.owe X u - d * W.owe Z u)) := by
-  have ha : -(2*b) ≤ 0 := by cash
-  obtain ⟨t,t₁,t₂,h⟩ := exists_tail_sq_le_weights X Y Z W ha
-    (hx.tail_zero hy (by cash)) hc hd
-  obtain ⟨u,u₁,u₂,k⟩ := exists_tail_sq_le_weights Y X W Z ha
-    (hy.tail_zero hx (by cash)) hc hd
-  refine ⟨t,u,t₁,t₂,u₁,u₂,?_⟩
-  have l := X.tail_sum Y 0
-  have r := Z.tail_sum W 0
-  simp only [neg_zero,shift_zero] at l r
-  rw [← l,← r]
-  linear_combination h + k
 
 end OAI.NumberTheory.RankCircuits.Arena.Pt

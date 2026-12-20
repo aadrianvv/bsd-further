@@ -54,11 +54,6 @@ theorem delta_le_dim : U.delta V ≤ X.dim := by rw [delta_eq]; cash
 theorem delta_triangle : U.delta W ≤ U.delta V + V.delta W := by
   cash [U.leak_triangle V W, W.leak_triangle V U] unfold [delta]
 
-@[simp] theorem delta_eq_zero : U.delta V = 0 ↔ U = V := by
-  rw [delta, add_eq_zero_iff_of_nonneg (leak_nonneg ..) (leak_nonneg ..),
-    leak_eq_zero, leak_eq_zero]
-  exact le_antisymm_iff.symm
-
 end Obj.Sub
 
 namespace Sizes
@@ -77,7 +72,6 @@ def stop (U : X.Sub) (V : Y.Sub) : X.Sub := U ⊓ f.preimage V
 /-- Image-side cut. -/
 def pass (U : X.Sub) (V : Y.Sub) : Y.Sub := f.image U ⊔ V
 
-@[legal] theorem legal_stop : Legal (@stop G _ C) := by unfold stop; legal
 @[legal] theorem legal_pass : Legal (@pass G _ C) := by unfold pass; legal
 
 theorem dim_stop_pass : (f.stop U V).dim + (f.pass U V).dim = U.dim + V.dim := by
@@ -111,7 +105,6 @@ theorem delta_stop_pass :
 theorem stop_le : f.stop U V ≤ U := inf_le_left
 theorem le_pass : V ≤ f.pass U V := le_sup_right
 theorem image_stop : f.image (f.stop U V) ≤ V := image_le.mpr inf_le_right
-theorem image_le_pass : f.image U ≤ f.pass U V := le_sup_left
 
 @[simp] theorem mem_stop {U : X.Sub} {V : Y.Sub} {s : Obs G} {x : X.El s} :
     x ∈ₕ f.stop U V ↔ x ∈ₕ U ∧ f x ∈ₕ V := by simp [stop]

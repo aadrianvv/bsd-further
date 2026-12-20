@@ -68,10 +68,6 @@ theorem map_fst (h : W.Reg (A ⊞ B) X) :
     W.Reg A (((W.η.ob A).fst (W.η.ob B)).map X) := by
   rw [← W.η.arr_fstT]; exact h.map h.left (by wt)
 
-theorem comap_inl (h : W.Reg (A ⊞ B) X) :
-    W.Reg A (((W.η.ob A).inl (W.η.ob B)).comap X) := by
-  rw [← W.η.arr_inlT]; exact h.comap h.left (by wt)
-
 theorem deg_le_inr_fst (h : W.Reg (A ⊞ B) X) :
     W.deg (A ⊞ B) X ≤
       W.deg B (((W.η.ob A).inr (W.η.ob B)).comap X) +
@@ -87,13 +83,6 @@ theorem comap_inr (h : W.Reg (A ⊞ B) X) :
     W.Reg B (((W.η.ob A).inr (W.η.ob B)).comap X) := by
   rw [← W.η.arr_inrT]; exact h.comap h.right (by wt)
 
-theorem deg_le_inl_snd (h : W.Reg (A ⊞ B) X) :
-    W.deg (A ⊞ B) X ≤
-      W.deg A (((W.η.ob A).inl (W.η.ob B)).comap X) +
-        W.deg B (((W.η.ob A).snd (W.η.ob B)).map X) := by
-  rw [← W.η.arr_sndT, ← W.η.arr_inlT]
-  exact W.deg_exact (by wt) (by wt) (A.shortExact_inl_snd B).toExact (by wt) h
-
 theorem map_inl (h : W.Reg A X) (b : W.Bundle B) :
     W.Reg (A ⊞ B) (((W.η.ob A).inl (W.η.ob B)).map X) := by
   rw [← Ob.box_bot_right]; exact h.box b.reg_bot
@@ -102,10 +91,6 @@ theorem sat_map_inl (h : W.Reg A X) (b : W.Bundle B) :
     W.sat (A ⊞ B) (((W.η.ob A).inl (W.η.ob B)).map X) =
       (A.inl B).map (W.sat A X) := by
   rw [← Ob.box_bot_right, h.sat_box b.reg_bot, b.sat_bot, Ob.box_bot_right]
-
-theorem map_inr (h : W.Reg B X) (b : W.Bundle A) :
-    W.Reg (A ⊞ B) (((W.η.ob A).inr (W.η.ob B)).map X) := by
-  rw [← Ob.box_bot_left]; exact b.reg_bot.box h
 
 end Reg
 

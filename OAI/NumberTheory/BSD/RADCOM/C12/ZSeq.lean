@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.ST.Z
@@ -89,12 +90,6 @@ variable (U : Ultrafilter ι)
   tendsto_nhds_unique ((const z).tendsto U) tendsto_const_nhds
 
 @[simp] lemma lim_one : (1 : ZSeq G ι).lim U = 1 := lim_const U _
-
-@[simp] lemma lim_mul (x y : ZSeq G ι) : (x * y).lim U = x.lim U * y.lim U :=
-  tendsto_nhds_unique ((x * y).tendsto U) ((x.tendsto U).mul (y.tendsto U))
-
-@[simp] lemma lim_inv (x : ZSeq G ι) : (x⁻¹).lim U = (x.lim U)⁻¹ :=
-  tendsto_nhds_unique ((x⁻¹).tendsto U) (x.tendsto U).inv
 
 lemma tendsto_R (x : ZSeq G ι) :
     Tendsto (fun i => (x i).R) U (𝓝 (x.lim U).R) :=

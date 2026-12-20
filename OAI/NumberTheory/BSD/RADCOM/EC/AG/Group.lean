@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Around
 
@@ -62,26 +63,6 @@ def mapOneAddHom (f : S →ₐ[A] T) : X S →+ X T :=
 @[simp] theorem mapOne_add (u : S →ₐ[A] T) (f g : X S) :
     X.mapOne u (f + g) = X.mapOne u f + X.mapOne u g :=
   map_add (X.mapOneAddHom u) f g
-
-@[simp] theorem mapOne_neg (u : S →ₐ[A] T) (f : X S) :
-    X.mapOne u (-f) = -X.mapOne u f :=
-  map_neg (X.mapOneAddHom u) f
-
-@[simp] theorem mapOne_sub (u : S →ₐ[A] T) (f g : X S) :
-    X.mapOne u (f - g) = X.mapOne u f - X.mapOne u g :=
-  map_sub (X.mapOneAddHom u) f g
-
-@[simp] theorem mapOne_nsmul (u : S →ₐ[A] T) (n : ℕ) (f : X S) :
-    X.mapOne u (n • f) = n • X.mapOne u f :=
-  map_nsmul (X.mapOneAddHom u) n f
-
-@[simp] theorem mapOne_zsmul (u : S →ₐ[A] T) (n : ℤ) (f : X S) :
-    X.mapOne u (n • f) = n • X.mapOne u f :=
-  map_zsmul (X.mapOneAddHom u) n f
-
-@[simp] theorem mapOne_sum (u : S →ₐ[A] T) {κ : Type*} (s : Finset κ) (f : κ → (X S)) :
-    X.mapOne u (∑ i ∈ s, f i) = ∑ i ∈ s, X.mapOne u (f i) :=
-  map_sum (X.mapOneAddHom u) f s
 
 variable {X}
 
@@ -262,37 +243,13 @@ def valueEquiv (X : Space A) [Space.Group X] : (pt A ⟶ X) ≃+ X (LR.self A) w
 @[simp] theorem value_zsmul (n : ℤ) (f : pt A ⟶ X) :
     value (n • f) = n • value f := rfl
 
-@[simp] theorem value_sum {κ : Type*} (s : Finset κ) (f : κ → (pt A ⟶ X)) :
-    value (∑ i ∈ s, f i) = ∑ i ∈ s, value (f i) :=
-  _root_.map_sum (X.valueEquiv) f s
-
 @[simp] theorem ofValue_zero :
     ofValue (0 : X (LR.self A)) = 0 :=
   _root_.map_zero (X.valueEquiv.symm)
 
-@[simp] theorem ofValue_add (f g : X (LR.self A)) :
-    ofValue (f + g) = ofValue f + ofValue g :=
-  _root_.map_add (X.valueEquiv.symm) f g
-
-@[simp] theorem ofValue_neg (f : X (LR.self A)) :
-    ofValue (-f) = -ofValue f :=
-  _root_.map_neg (X.valueEquiv.symm) f
-
-@[simp] theorem ofValue_sub (f g : X (LR.self A)) :
-    ofValue (f - g) = ofValue f - ofValue g :=
-  _root_.map_sub (X.valueEquiv.symm) f g
-
 @[simp] theorem ofValue_nsmul (n : ℕ) (f : X (LR.self A)) :
     ofValue (n • f) = n • ofValue f :=
   _root_.map_nsmul (X.valueEquiv.symm) n f
-
-@[simp] theorem ofValue_zsmul (n : ℤ) (f : X (LR.self A)) :
-    ofValue (n • f) = n • ofValue f :=
-  _root_.map_zsmul (X.valueEquiv.symm) n f
-
-@[simp] theorem ofValue_sum {κ : Type*} (s : Finset κ) (f : κ → (X (LR.self A))) :
-    ofValue (∑ i ∈ s, f i) = ∑ i ∈ s, ofValue (f i) :=
-  _root_.map_sum (X.valueEquiv.symm) f s
 
 end Value
 
@@ -362,10 +319,6 @@ theorem map_add (f g : X R) :
     u (f + g) = u f + u g :=
   _root_.map_add (h.addHom R) f g
 
-theorem map_neg (f : X R) :
-    u (-f) = -u f :=
-  _root_.map_neg (h.addHom R) f
-
 theorem map_sub (f g : X R) :
     u (f - g) = u f - u g :=
   _root_.map_sub (h.addHom R) f g
@@ -373,14 +326,6 @@ theorem map_sub (f g : X R) :
 theorem map_nsmul (n : ℕ) (f : X R) :
     u (n • f) = n • u f :=
   _root_.map_nsmul (h.addHom R) n f
-
-theorem map_zsmul (n : ℤ) (f : X R) :
-    u (n • f) = n • u f :=
-  _root_.map_zsmul (h.addHom R) n f
-
-theorem map_sum {κ : Type*} (s : Finset κ) (f : κ → (X R)) :
-    u (∑ i ∈ s, f i) = ∑ i ∈ s, u (f i) :=
-  _root_.map_sum (h.addHom R) f s
 
 theorem zero_comp :
     (0 : W ⟶ X) ≫ u = 0 :=
@@ -469,15 +414,6 @@ theorem base {u : X ⟶ Y} (hu : u.Additive) (φ : A →+* B) :
     (u.base φ).Additive :=
   fun {R} => @hu (R.restrict φ)
 
-theorem inv {e : X ≅ Y} (he : e.hom.Additive) : e.inv.Additive := by
-  intro R x y
-  calc
-    e.inv (x + y) = e.inv (e.hom (e.inv x + e.inv y)) := by
-      rw [he, hom_inv_apply, hom_inv_apply]
-    _ = _ := inv_hom_apply ..
-
-theorem toPt : X.toPt.Additive := fun _ _ _ => rfl
-
 theorem fst : (Space.fst X Y).Additive := fun _ _ _ => rfl
 
 theorem snd : (Space.snd X Y).Additive := fun _ _ _ => rfl
@@ -523,10 +459,6 @@ variable {R : LR A} [Space.Group X] [Space.Group Y]
 @[simp] theorem prod_fst_zsmul (n : ℤ) (f : X.prod Y R) :
     (n • f).1 = n • f.1 := rfl
 
-@[simp] theorem prod_fst_sum {κ : Type*} (s : Finset κ) (f : κ → (X.prod Y R)) :
-    (∑ i ∈ s, f i).1 = ∑ i ∈ s, (f i).1 :=
-  (Hom.Additive.fst (X := X) (Y := Y)).map_sum s f
-
 @[simp] theorem prod_snd_zero :
     (0 : X.prod Y R).2 = 0 := rfl
 
@@ -544,10 +476,6 @@ variable {R : LR A} [Space.Group X] [Space.Group Y]
 
 @[simp] theorem prod_snd_zsmul (n : ℤ) (f : X.prod Y R) :
     (n • f).2 = n • f.2 := rfl
-
-@[simp] theorem prod_snd_sum {κ : Type*} (s : Finset κ) (f : κ → (X.prod Y R)) :
-    (∑ i ∈ s, f i).2 = ∑ i ∈ s, (f i).2 :=
-  (Hom.Additive.snd (X := X) (Y := Y)).map_sum s f
 
 variable {F : ι → Space A} [∀ i, Space.Group (F i)]
 
@@ -568,10 +496,6 @@ variable {F : ι → Space A} [∀ i, Space.Group (F i)]
 
 @[simp] theorem pi_zsmul_apply (n : ℤ) (f : pi F R) (j : ι) :
     (n • f) j = n • f j := rfl
-
-@[simp] theorem pi_sum_apply {κ : Type*} (s : Finset κ) (f : κ → (pi F R)) (j : ι) :
-    (∑ i ∈ s, f i) j = ∑ i ∈ s, (f i) j :=
-  (Hom.Additive.proj (i := j) (F := F)).map_sum s f
 
 end Projections
 

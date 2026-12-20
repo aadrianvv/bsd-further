@@ -26,27 +26,9 @@ def cols : F.Link := sum (fun _ : ι => l)
 @[simp, wt] theorem src_cols : (l.cols ι).src = l.src.cols ι := rfl
 @[simp, wt] theorem tgt_cols : (l.cols ι).tgt = l.tgt.cols ι := rfl
 
-theorem linkedStack_cols :
-    LinkedStack (l.src.colsStack ι) (l.tgt.colsStack ι) (fun _ => l) (l.cols ι) :=
-  linkedStack_sum _
-
-theorem arr_cols (hf : f :ₒ l.src ⟶ m.src) :
-    (l.cols ι).arr (m.cols ι) (f.cols ι) = (l.arr m f).cols ι := by
-  rw [Arr.cols_eq ι hf,Arr.cols_eq ι (l.arr_on m f)]
-  exact (l.linkedStack_cols ι).arr_diag (m.linkedStack_cols ι)
-    (f := fun _ => f) (fun _ => hf)
-
-theorem cut_cols_box [F.PP] (h : l.src = X) (U : ι → C.Cut) :
-    (l.cols ι).cut ((X.colsStack ι).box U) =
-      (l.tgt.colsStack ι).box (fun i => l.cut (U i)) := by
-  subst X; exact (l.linkedStack_cols ι).cut_box U
-
 end Link
 
 variable (F : C.Map D) (ι : Type*) [Finite ι]
-
-@[wt] theorem dom_cols (d : F.Dom X) : F.Dom (X.cols ι) :=
-  F.dom_total (X.colsStack ι) (fun _ => d)
 
 variable [F.StrictAdd]
 
@@ -60,23 +42,6 @@ theorem map_colsStack [F.Total] (X : C.Ob) :
 
 @[wt] theorem ob_cols (d : F.Dom X) : F.ob (X.cols ι) = (F.ob X).cols ι :=
   congrArg Stack.total (F.send_colsStack ι d)
-
-theorem arr_colsMap (d : F.Dom X) (e : F.Dom Y) (hf : f :ₒ X ⟶ Y) :
-    F.arr (X.colsMap Y ι f) = (F.ob X).colsMap (F.ob Y) ι (F.arr f) := by
-  unfold Ob.colsMap
-  rw [F.arr_diag _ _ (fun _ => d) (fun _ => e),
-      F.send_colsStack, F.send_colsStack]
-  exact fun _ => hf
-
-theorem arr_cols (d : F.Dom f.src) (e : F.Dom f.tgt) :
-    F.arr (f.cols ι) = (F.arr f).cols ι := by
-  rw [Arr.cols, F.arr_colsMap ι d e ⟨rfl,rfl⟩, Ob.colsMap_eq]
-  simp
-
-theorem cut_cols_box [F.PP] (d : F.Dom X) {U : ι → C.Cut} (h : ∀ i, U i ≤ X.full) :
-    F.cut ((X.colsStack ι).box U) = ((F.ob X).colsStack ι).box (fun i => F.cut (U i)) := by
-  rw [F.cut_stack_box _ (fun _ => d), F.send_colsStack]
-  exact h
 
 variable [F.Total]
 

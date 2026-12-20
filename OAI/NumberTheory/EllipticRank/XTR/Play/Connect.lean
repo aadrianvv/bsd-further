@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Play.Accent
 
@@ -37,9 +38,6 @@ def Shadow (d : Deck (room Ω pos)) (e : Deck (room Ω' pos'))
     (a : HPerm Ω) (b : HPerm Ω') :=
   ∀ r r' s, (d.base r s).pull a ≈ᵣ[peak G] d.base r' s →
     (e.base r s).pull b ≈ᵣ[peak H] e.base r' s
-
-theorem Mirror.shadow {a b} (h : d.Mirror e a b) : d.Shadow e a b :=
-  fun _ _ _ => h _ _
 
 theorem Shadow.spot {a b} (h : d.Shadow e a b) {u v}
     (x : d.Spot a u v) : e.Spot b u v :=

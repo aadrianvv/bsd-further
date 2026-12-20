@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RAvg
 
@@ -14,10 +15,6 @@ variable {n : ℕˢ}
 
 instance : HFinite (Dice n) := by standardize; infer_instance
 instance : Nonempty (Dice n) := by standardize; infer_instance
-
-theorem card (n : ℕˢ) : hcard (Dice n) = 2 ^ n := by
-  standardize
-  simp [Nat.card_eq_fintype_card]
 
 @[internal] def blank : Dice n := ★(fun _ => false)
 @[internal] def turn (x : Dice n) : Dice n ⟶ᵢ Dice n :=

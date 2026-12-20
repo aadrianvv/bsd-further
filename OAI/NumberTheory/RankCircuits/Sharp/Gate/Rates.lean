@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Stage
@@ -56,9 +57,6 @@ lemma gt_all : (R.Gt c).All := under_all Normal.horiz_neg
 lemma le_all : (R.Le c).All := cap_all Normal.horiz_pos
 lemma ge_all : (R.Ge c).All := cap_all Normal.horiz_neg
 
-lemma lt_scalar : (R.Lt c).Scalar := under_scalar
-lemma gt_scalar : (R.Gt c).Scalar := under_scalar
-lemma le_scalar : (R.Le c).Scalar := cap_scalar
 lemma ge_scalar : (R.Ge c).Scalar := cap_scalar
 
 lemma lt_prod (hc : c ≠ 0) (hd : d ≠ 0) : (R.Lt c).Product (R.Lt d) (R.Lt (c+d)) :=
@@ -84,10 +82,6 @@ lemma rate_one (R : Stage K) : R.Rate 0 1 := by
   unfold Ge
   rw [neg_zero]
   exact Ceiling.one
-
-lemma Tot.below {f} (h : R.Tot f x) (c) :
-    R.Tot (fun i => R.below c (f i)) (R.below c x) :=
-  h.cut _ _
 
 lemma Tot.above {f} (h : R.Tot f x) (c) :
     R.Tot (fun i => R.above c (f i)) (R.above c x) :=
@@ -136,9 +130,6 @@ lemma lt (h : R.Le c x) (e : c < d) : R.Lt d x :=
 
 lemma gt (h : R.Ge c x) (e : d < c) : R.Gt d x :=
   fun hd => (h (neg_lt_neg e) hd).eq
-
-lemma le_mono (h : R.Le c x) (e : c ≤ d) : R.Le d x := Ceiling.mono h e
-lemma ge_mono (h : R.Ge c x) (e : d ≤ c) : R.Ge d x := Ceiling.mono h (neg_le_neg e)
 
 lemma conflict (h : R.Ge c x) (g : R.Le d x) (e : d < c) : x = 0 :=
   Ceiling.zero g h (by cash)
@@ -309,8 +300,6 @@ def Mark (R : Stage K) (l : Line) (a : ℝ) :=
 
 lemma mark_safe (e : l.Compatible m) : (R.Mark l a).Safe m :=
   cap_safe (fun _ => e.symm.tilt _ _ _)
-
-lemma mark_scalar : (R.Mark l a).Scalar := cap_scalar
 
 lemma mark_prod :
     (R.Mark l a).Product (R.Mark l b) (R.Mark l (a+b)) := by

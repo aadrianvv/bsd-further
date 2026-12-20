@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
@@ -77,14 +78,6 @@ theorem col_apply_eq_zero (x : C.El) :
     (F.obj (u+d)).snd (F.obj (u+d)) ⊚ F.col u d s t = F.map u (u+d) t :=
   Arr.snd_comp_pair (by wt) (by wt) (by wt)
 
-@[simp] theorem row_inl :
-    F.row u d s t ⊚ (F.obj (u+d)).inl (F.obj (u+d)) = -F.map (u+d) (u+d+d) t :=
-  Arr.copair_inl (by wt) (by wt)
-
-@[simp] theorem row_inr :
-    F.row u d s t ⊚ (F.obj (u+d)).inr (F.obj (u+d)) = F.map (u+d) (u+d+d) s :=
-  Arr.copair_inr (by wt) (by wt) (by wt)
-
 @[simp] theorem row_zip (x y : C.El) :
     F.row u d s t ((F.obj (u+d)).zip (F.obj (u+d)) x y) =
     -F.map (u+d) (u+d+d) t x + F.map (u+d) (u+d+d) s y := by
@@ -118,11 +111,6 @@ theorem row_epi_iff :
     obtain ⟨x, _, y, _, rfl⟩ := h z hz
     exact ⟨_, Ob.zip_mem _ _ (-y) x, by rw [row_zip, map_neg, neg_neg, add_comm]⟩
 
-theorem ExAt.surj (h : F.ExAt u d s t) {z : C.El} (hz : z ∈ (F.obj (u+d+d)).full) :
-    ∃ x ∈ (F.obj (u+d)).full, ∃ y ∈ (F.obj (u+d)).full,
-      F.map (u+d) (u+d+d) s x + F.map (u+d) (u+d+d) t y = z :=
-  row_epi_iff.mp h.epi z hz
-
 theorem LexAt.inj (h : F.LexAt u d s t) {x x' : C.El}
     (hx : x ∈ (F.obj u).full) (hx' : x' ∈ (F.obj u).full)
     (hs : F.map u (u+d) s x = F.map u (u+d) s x')
@@ -151,27 +139,6 @@ theorem LexAt.lift (h : F.LexAt u d s t) {x y : C.El}
   rw [col_apply, Ob.zip_eq_iff (map_mem ..) (map_mem ..) hx hy] at eq
   exact ⟨z, hz, eq⟩
 
-theorem lexAt_iff :
-    F.LexAt u d s t ↔
-    (∀ x ∈ (F.obj u).full, F.map u (u+d) s x = 0 → F.map u (u+d) t x = 0 → x = 0) ∧
-    (∀ x ∈ (F.obj u).full, F.map (u+d) (u+d+d) t (F.map u (u+d) s x) =
-      F.map (u+d) (u+d+d) s (F.map u (u+d) t x)) ∧
-    (∀ x ∈ (F.obj (u+d)).full, ∀ y ∈ (F.obj (u+d)).full,
-      F.map (u+d) (u+d+d) t x = F.map (u+d) (u+d+d) s y →
-      ∃ z ∈ (F.obj u).full, F.map u (u+d) s z = x ∧ F.map u (u+d) t z = y) := by
-  refine ⟨fun h => ⟨fun _ => h.eq_zero, fun x _ => h.comm x,
-    fun _ hx _ hy => h.lift hx hy⟩, ?_⟩
-  rintro ⟨hi, hc, hl⟩
-  refine ⟨col_mono_iff.mpr hi, Exact.of_el (by wt) ?_ ?_⟩
-  · rw [src_col]
-    exact fun x hx => by rw [col_apply, row_zip_eq_zero]; exact hc x hx
-  · rw [src_row, src_col]
-    intro v hv e
-    obtain ⟨x, hx, y, hy, rfl⟩ := Ob.exists_zip hv
-    rw [row_zip_eq_zero] at e
-    obtain ⟨z, hz, rfl, rfl⟩ := hl x hx y hy e
-    exact ⟨z, hz, col_apply ..⟩
-
 theorem Act.map_comp_apply (h : F.Act) {u v w s t}
     (hu : u ∈ F.dom) (hv : v ∈ F.dom) (hw : w ∈ F.dom)
     (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (w-v)) (x : C.El) :
@@ -194,16 +161,6 @@ theorem Act.map_square_apply (h : F.Act) {u v v' w s t}
     (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (v'-u)) (par : w-v = v'-u) (x : C.El) :
     F.map v w t (F.map u v s x) = F.map v' w s (F.map u v' t x) :=
   Arr.congr_apply (h.map_square hu hv hv' hw hs ht par) x
-
-theorem Act.lexAt_of_el (h : F.Act) (hu : u ∈ F.dom) (hv : u+d ∈ F.dom)
-    (hw : u+d+d ∈ F.dom) (p : T.Pencil d s t)
-    (hi : ∀ x ∈ (F.obj u).full, F.map u (u+d) s x = 0 → F.map u (u+d) t x = 0 → x = 0)
-    (hl : ∀ x ∈ (F.obj (u+d)).full, ∀ y ∈ (F.obj (u+d)).full,
-      F.map (u+d) (u+d+d) t x = F.map (u+d) (u+d+d) s y →
-      ∃ z ∈ (F.obj u).full, F.map u (u+d) s z = x ∧ F.map u (u+d) t z = y) :
-    F.LexAt u d s t :=
-  lexAt_iff.mpr ⟨hi, fun x _ =>
-    h.map_square_apply hu hv hv hw (p.left_at u) (p.right_at u) (by simp) x, hl⟩
 
 theorem ExAt.lexAt (h : F.ExAt u d s t) : F.LexAt u d s t :=
   ⟨h.mono, h.toExact⟩

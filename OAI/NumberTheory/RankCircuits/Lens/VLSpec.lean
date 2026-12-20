@@ -74,10 +74,6 @@ variable {z} {a : W.Bundle X Y} {s : Slot} {p : HPrime} {θ : ℝˢ}
 variable {P : RadialView X} {v : z.mat → X ⟶ₕ X}
 variable {E : RadialView (Y p)} {f : ℕˢ → Y p ⟶ₕ Y p}
 
-theorem full (h : a.VLSpec z s p θ P v E f) :
-    a.VLSpec z s p (s.t * p.log) P v E f :=
-  { h with toVLShape := h.toVLShape.weaken h.error.2 le_rfl }
-
 variable [W.Sound]
 
 theorem vlModel [W.IsFree] (h : a.VLSpec z s p θ P v E f) :

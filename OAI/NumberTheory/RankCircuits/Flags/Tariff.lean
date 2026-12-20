@@ -227,8 +227,5 @@ theorem d₁ : (P X).d₁ (P Y) ≤ w.E (fun i => (X i).d₁ (Y i)) := by
   unfold Pt.d₁; atom_sum
   exact add_le_add (h.owe ..) (h.owe ..)
 
-theorem norm : (P X).norm ≤ w.E (fun i => (X i).norm) := by
-  simpa [h.zero] using h.d X (fun _ => 0)
-
 end Stable
 end OAI.NumberTheory.RankCircuits.Arena

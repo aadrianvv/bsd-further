@@ -42,9 +42,6 @@ theorem pull_embed (i : γ) : f.pull i (hf.embed W) = (W i).val.val := by
   rw [pull, hf.pr_embed]
   exact (hf.cell i).pull_push (hf.lo_le_val W i) (hf.val_le_hi W i)
 
-@[simp] theorem pullGr_embed : hf.pullGr (hf.embed W) = W :=
-  WProd.ext fun i => Subtype.ext (Subtype.ext (hf.pull_embed W i))
-
 theorem embed_pullGr (V : C.Cut) :
     (hf.embed (hf.pullGr V) : C.Cut) = f.stack.box (fun i => (f.stack.pr i).map V) :=
   congrArg f.stack.box (funext fun i => hf.push_pull i V)

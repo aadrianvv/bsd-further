@@ -52,7 +52,6 @@ end Bounds
 open scoped Bounds
 
 theorem N_pos : 0 < S.N := by trop
-theorem N_high : 1 ≺ₐ[z.G.v] S.N := by trop
 theorem live : z.Live S.s := by trop [S.good]
 theorem ok : S.s.Mod z.u := by trop [S.good]
 
@@ -119,8 +118,6 @@ theorem len : S.D.len (⊤ : S.V.Sub) = 1 := by
 
 /-- Width x. -/
 def arc (x : ℝˢ) : S.D.Label S.V := ⟨_, S.k.body S.s x, Iso.refl _⟩
-
-@[legal] theorem legal_arc : Legal S.arc := by unfold arc; legal
 
 abbrev base := S.arc 0
 

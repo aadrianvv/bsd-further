@@ -76,18 +76,6 @@ lemma realize (hU : U.toFilter ≤ atTop)
     change Tendsto (fun n ↦ B.β {i | ¬ i ∉ A n}) _ _
     simpa using hA
 
-public theorem Germ.tendsto_limUnder (g : R.Germ) {a b : ℝ}
-    (hz : g.z.t ∈ Ioo a b) {obs : ℝ → B.Site → ℝ} {C : ℝ}
-    (hb : ∀ᶠ n in g.U.toFilter, ∀ x ∈ B.band n a b, |obs n x| ≤ C) :
-    Tendsto (uncurry obs) g.u.toFilter (𝓝 (limUnder g.u.toFilter (uncurry obs))) := by
-  have bd : ∀ᶠ i in g.u.toFilter, uncurry obs i ∈ Icc (-C) C := by
-    filter_upwards [g.eventually_band hz, g.tendsto_U.eventually hb]
-      with i hi hn using abs_le.mp (hn _ hi)
-  obtain ⟨_,_,ht⟩ := isCompact_Icc.ultrafilter_le_nhds (g.u.map (uncurry obs))
-    (le_principal_iff.mpr bd)
-  rw [Tendsto.limUnder_eq (show Tendsto (uncurry obs) g.u.toFilter _ from ht)]
-  exact ht
-
 namespace Haar
 variable (H : R.Haar)
 include H
@@ -222,22 +210,6 @@ public theorem integral_lower
   filter_upwards [hb.filter_mono hU, hi.filter_mono hU] with n hn hi x hx
   have hx' := abs_le.mp ((hn x hx).trans (le_abs_self _))
   simp only [F, obs', ite_eq_left hi, Function.comp_apply, indicator_of_mem hx, projIcc_of_mem hC hx']
-
-/-- Upper-bound version. -/
-public theorem integral_upper
-    (hle : ∀ g : R.Germ, g.U.toFilter ≤ l → g.z.t ∈ Ioo a b →
-      limUnder g.u.toFilter (uncurry obs) ≤ f g.z) :
-    ∀ r > ∫ z in Z.t ⁻¹' Icc a b, f z ∂kappa G,
-      ∀ᶠ n in l, (∫ x in B.band n a b, obs n x ∂B.β) < r := by
-  intro r hr
-  have hle' (g : R.Germ) (hU : g.U.toFilter ≤ l) (hz : g.z.t ∈ Ioo a b) :
-      -f g.z ≤ limUnder g.u.toFilter (uncurry (fun n x ↦ -obs n x)) :=
-    (neg_le_neg (hle g hU hz)).trans_eq
-      (g.tendsto_limUnder hz (hb.filter_mono hU)).neg.limUnder_eq.symm
-  simpa only [integral_neg, neg_lt_neg_iff] using
-    H.integral_lower hl (obs := fun n x ↦ -obs n x) (f := fun z ↦ -f z)
-      (hi.mono fun _ hn ↦ hn.neg) (C := C) (by simpa) hf.neg hle' (-r)
-      (by rwa [integral_neg, neg_lt_neg_iff])
 
 end Haar
 

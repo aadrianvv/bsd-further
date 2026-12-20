@@ -51,10 +51,7 @@ abbrev rowAx (r : Row) (t : ℝˢ) (x : Vec) := z.harp.dense (axial z.E r t x)
 abbrev rowQuery (r : Row) (v : Cols) (T : Pick z.E) (q : ℝˢ) :=
   z.peep (oneRow z.E r v) T q
 
-@[legal] theorem legal_rowBank : Legal z.rowBank := by unfold rowBank Instrument.dense; legal
-@[legal] theorem legal_rowSum : Legal z.rowSum := by unfold rowSum Instrument.dense; legal
 @[legal] theorem legal_rowAx : Legal z.rowAx := by unfold rowAx Instrument.dense; legal
-@[legal] theorem legal_rowQuery : Legal z.rowQuery := by unfold rowQuery; legal
 
 theorem register_plunk (r t) (u : Query z.E Col) :
     z.plunk (register z.E r t) u = z.rowQuery r u.vec u.test u.rate := by

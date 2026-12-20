@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Paired.Chamber.Defs
 
@@ -48,8 +49,6 @@ def factor (x : ℝ) (n : ℕ) : ℝ := (z x n : ℝ) ^ 2
 
 lemma z_pos (x : ℝ) (n : ℕ) : 0 < (z x n : ℝ) :=
   (max_lt_iff.mp (approx x n).choose_spec.1).1
-
-lemma factor_pos (x : ℝ) (n : ℕ) : 0 < factor x n := pow_pos (z_pos x n) _
 
 lemma factor_le (x : ℝ) (n : ℕ) : factor x n ≤ Real.exp x := by
   rw [← target_sq]

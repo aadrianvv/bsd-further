@@ -36,9 +36,6 @@ lemma X_of_ne {u} (hu : pr u ≠ 0) : T.X u = T.sigma u ^ 2 * T.x (pr u) := ite_
 lemma X_period {u} (hu : pr u = 0) : T.X u = 1 := ite_eq_left hu
 
 @[simp] lemma X_zero : T.X 0 = 1 := T.X_period (map_zero _)
-@[simp] lemma X_neg (u) : T.X (-u) = T.X u := by
-  classical
-  simp [X]
 
 private lemma add_period_right {l} (hl : pr l = 0) (u) :
     T.sigma (u+l) * T.sigma (u-l) = T.sigma u ^ 2 := by
@@ -131,10 +128,6 @@ lemma Y_of_ne {u} (hu : pr u ≠ 0) : T.Y u = T.sigma u ^ 3 * T.y (pr u) := ite_
 
 @[simp] lemma Y_zero : T.Y 0 = -1 := by rw [T.Y_period (map_zero _),eps_zero]
 
-@[simp] lemma Y_neg (u) : T.Y (-u) = T.Y u := by
-  classical
-  simp [Y, (by decide : Odd (3:ℕ)).neg_pow]
-
 lemma sec_Y : T.Sec 3 0 T.Y := by
   have hp := T.sec_sigma.pull 2
   obtain ⟨v,hv,e⟩ := hp.divide_psi (a := 0) (by simp)
@@ -164,12 +157,6 @@ lemma sec_Y : T.Sec 3 0 T.Y := by
     linear_combination -eps u * eps_sq h
   · apply mul_left_cancel₀ (show T.sigma u ≠ 0 by simpa)
     rw [←mul_div_assoc,←e,two_smul,sigma_double,T.Y_of_ne h]; ring
-
-lemma homogeneous (u) :
-    T.Y u ^ 2 = T.X u ^ 3 + T.A * T.X u * T.sigma u ^ 4 + T.B * T.sigma u ^ 6 := by
-  rcases eq_or_ne (pr u) 0 with h|h
-  · simp [T.Y_period h,T.X_period h,(T.sigma_eq_zero _).mpr h,eps_sq h]
-  · rw [T.Y_of_ne h,T.X_of_ne h,mul_pow,T.y_sq h]; ring
 
 end Theta
 end OAI.NumberTheory.RankCircuits.EC

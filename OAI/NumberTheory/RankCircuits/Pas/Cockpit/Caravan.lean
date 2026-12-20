@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Taxi
@@ -93,9 +94,6 @@ lemma one (z : Archive) :
   refine ⟨.one _,by legal,fun _ => Across.one _, fun d => ?_⟩
   exact (z.main.home _ _).spec_id d.prime
 
-
-@[legal] theorem legal_vaultDeck :
-    Legal (@Landing.vaultDeck z) := by unfold Landing.vaultDeck; legal
 
 variable (T : Torch z) {k : Steps z}
 

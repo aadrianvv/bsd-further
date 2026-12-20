@@ -38,11 +38,6 @@ lemma ren_pull_on {P : QMat ℕ ℕ} (hp : P.Allowed) (hI : P.Cols I)
     hI.renR_congr (fun i hi => by simp [fixColor, hf i hi])
   rw [T.ren_pull_fix hp, he]
 
-lemma ren_pull {P : QMat ℕ ℕ} (hp : P.Allowed)
-    (hf : ∀ i, color (f i) = color i) (s : T.A) :
-    T.ren f (T.pull P s) = T.pull (P.renR f) s :=
-  let ⟨_,hI⟩ := P.exists_cols; T.ren_pull_on hp hI (fun i _ => hf i) s
-
 lemma ren_eq_fix (hs : s ∈ T.H W) (hI : W.On I) (f : ℕ → ℕ) :
     T.ren f s = T.pull (.selectOn I (fixColor f)) s := by
   have hren := T.ren_pull_fix (.diagId I) f s
@@ -107,46 +102,5 @@ lemma ren_mul (hs : s ∈ T.H W) (ht : t ∈ T.H V) (f : ℕ → ℕ) :
 
 @[simp] lemma ren_one (f : ℕ → ℕ) : T.ren f 1 = 1 := by
   rw [T.ren_eq_fix T.one_mem (HMat.on_zero ∅), map_one]
-
-lemma Pencil.ren_on (h : T.Pencil W s t) (hI : W.On I)
-    (hf : ∀ i ∈ I, color (f i) = color i) :
-    T.Pencil (W.ren f) (T.ren f s) (T.ren f t) := by
-  rw [hI.ren_eq, T.ren_eq h.left hI hf, T.ren_eq h.right hI hf]
-  exact h.pull (.selectOn hf)
-
-lemma Pencil.ren (h : T.Pencil W s t) (hf : ∀ i, color (f i) = color i) :
-    T.Pencil (W.ren f) (T.ren f s) (T.ren f t) :=
-  let ⟨_,hI⟩ := W.exists_on; h.ren_on hI (fun i _ => hf i)
-
-lemma ren_inv (hs : s ∈ T.H W) (hI : W.On I)
-    (hf : ∀ i ∈ I, color (f i) = color i) (hg : Set.LeftInvOn g f I) :
-    T.ren g (T.ren f s) = s := by
-  have hg' : ∀ i ∈ I, color (g (f i)) = color (f i) := by
-    intro i hi
-    rw [hg hi, hf i hi]
-  rw [T.ren_ren_on hs hI hf hg',
-    T.ren_congr (f := g ∘ f) (g := id) hs hI hg, T.ren_id hs]
-
-lemma ren_bijOn (hI : W.On I)
-    (hf : ∀ i ∈ I, color (f i) = color i) (hinj : Set.InjOn f I) :
-    Set.BijOn (T.ren f) (T.H W) (T.H (W.ren f)) := by
-  let g := Function.invFunOn f (I : Set ℕ)
-  have hg : Set.LeftInvOn g f I := hinj.leftInvOn_invFunOn
-  refine ⟨fun _ hs => T.ren_mem_on hs hI hf, ?_, ?_⟩
-  · intro s hs t ht e
-    rw [← T.ren_inv hs hI hf hg, ← T.ren_inv ht hI hf hg, e]
-  · intro t ht
-    have hfg : Set.LeftInvOn f g (I.image f) := by
-      intro j hj
-      obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hj
-      rw [hg hi]
-    have hg' : ∀ j ∈ I.image f, color (g j) = color j := by
-      intro j hj
-      obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hj
-      rw [hg hi, hf i hi]
-    refine ⟨T.ren g t, ?_, T.ren_inv ht (hI.ren f) hg' hfg⟩
-    have hs := T.ren_mem_on ht (hI.ren f) hg'
-    rw [HMat.ren_ren, hI.ren_congr (f := g ∘ f) (g := id) hg, HMat.ren_id] at hs
-    exact hs
 
 end OAI.NumberTheory.BSD.RADCOM.Tower

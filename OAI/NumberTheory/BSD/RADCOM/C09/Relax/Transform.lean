@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Relax.ValCone
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Transform
@@ -18,28 +19,6 @@ namespace ValCone
 theorem tendsto_len_one {l : Filter ι} (h : ValCone l us u R) (hx : R xs x) :
     Tendsto (fun i => len (xs i)) l (𝓝 (len x)) := by
   simpa only [one_mul] using h.tendsto_len hx
-
-/-- A real-valued function converging on the representation relation
-is a.e. uniformly bounded on source hosts. -/
-theorem bounded_obs [FreeUl U] {r : ι → ℝ} (h : ValCone U us u R r)
-    {f : ∀ i, L i → ℝ} {F : M → ℝ}
-    (cont : ∀ {xs x}, R xs x → Tendsto (fun i => f i (xs i)) U (𝓝 (F x))) :
-    ∃ c : ℝ, ∀ᶠ i in U, ∀ x, x ≤ us i → |f i x| ≤ c := by
-  by_contra! hc
-  obtain ⟨n, hn, large⟩ := FreeUl.diagonal (U := U)
-    (P := fun n i => ∃ x, x ≤ us i ∧ (n:ℝ) < |f i x|)
-    (by
-      intro n
-      have he : ¬∀ᶠ i in U, ∀ x, x ≤ us i → |f i x| ≤ n := by simpa using hc n
-      simpa using Ultrafilter.eventually_not.mpr he)
-  let xs i := Classical.epsilon fun x => x ≤ us i ∧ (n i:ℝ) < |f i x|
-  have large' : ∀ᶠ i in U, xs i ≤ us i ∧ (n i:ℝ) < |f i (xs i)| :=
-    large.mono fun _ hi => Classical.epsilon_spec hi
-  obtain ⟨x, hx⟩ := h.exists_rep (large'.mono fun _ hi => hi.1)
-  obtain ⟨k,hk⟩ := exists_nat_gt |F x|
-  obtain ⟨i, hi, hk', hn'⟩ := (large'.and (((cont hx).abs.eventually_lt_const hk).and
-    (hn.eventually (eventually_ge_atTop k)))).exists
-  exact (hi.2.trans hk').not_ge (Nat.cast_le.mpr hn')
 
 end ValCone
 
@@ -91,13 +70,6 @@ theorem plus
     (cont : ∀ {xs x}, R xs x → Tendsto (fun i => f i (xs i)) U (𝓝 (F x))) :
     Relaxed U us u R (fun i => (d i).plus (f i)) (D.plus F) :=
   ⟨h.relax.plus bdd cont, h.cone, h.host, h.nonempty⟩
-
-theorem plus' [FreeUl U]
-    (cont : ∀ {xs x}, R xs x → Tendsto (fun i => f i (xs i)) U (𝓝 (F x))) :
-    Relaxed U us u R (fun i => (d i).plus (f i)) (D.plus F) := by
-  obtain ⟨c, hc⟩ := h.cone.bounded_obs cont
-  exact h.plus ⟨c, (h.host.and hc).mono fun _ hi _ hx =>
-    le_of_abs_le (hi.2 _ (hi.1 hx))⟩ cont
 
 end Plus
 

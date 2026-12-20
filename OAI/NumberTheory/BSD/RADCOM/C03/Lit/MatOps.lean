@@ -28,8 +28,6 @@ scoped infix:50 " ≈ₘ " => Mat.Same
 
 lemma id_one : (1 : Mold).id = 1 := rfl
 lemma id_block : block.id = 1 := rfl
-lemma id_atom (k n e) : (atom k n e).id = e := rfl
-lemma id_plain (k n) : (plain k n).id = 1 := rfl
 
 namespace Mat
 
@@ -81,29 +79,7 @@ lemma comp_smul (B : Y.Mat Z) (x : ℕ → KB) (A : X.Mat Y) :
     B ⊚ₘ (x • A) = x • (B ⊚ₘ A) :=
   funext fun D => Matrix.mul_smul (B D) (x D) (A D)
 
-lemma sum_comp {ι : Type*} (s : Finset ι) (B : ι → Y.Mat Z) (A : X.Mat Y) :
-    (∑ i ∈ s, B i) ⊚ₘ A = ∑ i ∈ s, B i ⊚ₘ A :=
-  map_sum (AddMonoidHom.mk' (· ⊚ₘ A) (fun _ _ => add_comp ..)) B s
-
-lemma comp_sum {ι : Type*} (B : Y.Mat Z) (s : Finset ι) (A : ι → X.Mat Y) :
-    B ⊚ₘ (∑ i ∈ s, A i) = ∑ i ∈ s, B ⊚ₘ A i :=
-  map_sum (AddMonoidHom.mk' (B ⊚ₘ ·) (fun _ _ => comp_add ..)) A s
-
 lemma ten_apply (A : X.Mat Y) (B : Z.Mat T) (D : ℕ) : A.ten B D = A D ⊗ₖ B D := rfl
-
-@[simp] lemma zero_ten (B : Z.Mat T) : ten (0 : X.Mat Y) B = 0 :=
-  funext fun D => Matrix.zero_kronecker (B D)
-
-@[simp] lemma ten_zero (A : X.Mat Y) : A.ten (0 : Z.Mat T) = 0 :=
-  funext fun D => Matrix.kronecker_zero (A D)
-
-lemma add_ten (A A' : X.Mat Y) (B : Z.Mat T) :
-    (A + A').ten B = A.ten B + A'.ten B :=
-  funext fun D => Matrix.add_kronecker (A D) (A' D) (B D)
-
-lemma ten_add (A : X.Mat Y) (B B' : Z.Mat T) :
-    A.ten (B + B') = A.ten B + A.ten B' :=
-  funext fun D => Matrix.kronecker_add (A D) (B D) (B' D)
 
 lemma smul_ten (x : ℕ → KB) (A : X.Mat Y) (B : Z.Mat T) :
     (x • A).ten B = x • A.ten B :=
@@ -113,27 +89,9 @@ lemma ten_smul (A : X.Mat Y) (x : ℕ → KB) (B : Z.Mat T) :
     A.ten (x • B) = x • A.ten B :=
   funext fun D => Matrix.kronecker_smul (x D) (A D) (B D)
 
-@[simp] lemma neg_ten (A : X.Mat Y) (B : Z.Mat T) : (-A).ten B = - A.ten B :=
-  eq_neg_of_add_eq_zero_left (by rw [← add_ten, neg_add_cancel, zero_ten])
-
-@[simp] lemma ten_neg (A : X.Mat Y) (B : Z.Mat T) : A.ten (-B) = - A.ten B :=
-  eq_neg_of_add_eq_zero_left (by rw [← ten_add, neg_add_cancel, ten_zero])
-
-lemma sub_ten (A A' : X.Mat Y) (B : Z.Mat T) :
-    (A - A').ten B = A.ten B - A'.ten B := by simp [sub_eq_add_neg, add_ten]
-
-lemma ten_sub (A : X.Mat Y) (B B' : Z.Mat T) :
-    A.ten (B - B') = A.ten B - A.ten B' := by simp [sub_eq_add_neg, ten_add]
-
 lemma ten_comp_ten (A : X.Mat Y) (B : Z.Mat T) (C : U.Mat X) (D : V.Mat Z) :
     A.ten B ⊚ₘ C.ten D = (A ⊚ₘ C).ten (B ⊚ₘ D) :=
   funext fun i => (Matrix.mul_kronecker_mul (A i) (C i) (B i) (D i)).symm
-
-lemma pair_apply (A : X.Mat Y) (B : X.Mat Z) (D : ℕ) :
-    A.pair B D = Matrix.fromRows (A D) (B D) := rfl
-
-lemma copair_apply (A : X.Mat Z) (B : Y.Mat Z) (D : ℕ) :
-    A.copair B D = Matrix.fromCols (A D) (B D) := rfl
 
 lemma pair_comp (A : X.Mat Y) (B : X.Mat Z) (C : T.Mat X) :
     A.pair B ⊚ₘ C = (A ⊚ₘ C).pair (B ⊚ₘ C) :=
@@ -151,14 +109,6 @@ lemma copair_comp_pair (A : X.Mat Z) (B : Y.Mat Z) (C : T.Mat X) (D : T.Mat Y) :
   ext D (i|i) <;> rfl
 
 @[simp] lemma copair_zero_zero : copair (0 : X.Mat Z) (0 : Y.Mat Z) = 0 := by
-  ext D i (j|j) <;> rfl
-
-lemma pair_add (A A' : X.Mat Y) (B B' : X.Mat Z) :
-    (A+A').pair (B+B') = A.pair B + A'.pair B' := by
-  ext D (i|i) <;> rfl
-
-lemma copair_add (A A' : X.Mat Z) (B B' : Y.Mat Z) :
-    (A+A').copair (B+B') = A.copair B + A'.copair B' := by
   ext D i (j|j) <;> rfl
 
 /-- Block diagonal. -/
@@ -199,9 +149,6 @@ lemma id_mul : (X*Y).id = X.id.ten Y.id := rfl
 
 open Mat
 
-lemma pair_fst_snd (X Y : Mold) : (X.fst Y).pair (X.snd Y) = (X+Y).id :=
-  (both_pair ..).symm
-
 lemma fst_comp_pair (A : X.Mat Y) (B : X.Mat Z) :
     Y.fst Z ⊚ₘ A.pair B = Y.id ⊚ₘ A := by simp [fst, copair_comp_pair]
 
@@ -225,10 +172,6 @@ variable (x y : ℕ → KB)
 lemma num_smul : num x = x • (1 : Mold).id := by
   ext D ⟨⟩ ⟨⟩
   simp [id_one]
-
-lemma num_add : num (x+y) = num x + num y := rfl
-lemma num_neg : num (-x) = -num x := rfl
-lemma num_sub : num (x-y) = num x - num y := rfl
 
 lemma num_mul : num (x*y) = num x ⊚ₘ num y := by
   simp only [num_smul]

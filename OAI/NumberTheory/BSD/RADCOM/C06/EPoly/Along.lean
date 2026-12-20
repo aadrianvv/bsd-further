@@ -34,8 +34,6 @@ theorem zero : (0 : Poly E).Along v := smul_zero _
 theorem add (hp : p.Along v) (hq : q.Along v) : (p + q).Along v :=
   by rw [Along, smul_add, hp.sq, hq.sq, add_zero]
 
-theorem neg (hp : p.Along v) : (-p).Along v := by rw [Along, smul_neg, hp.sq, neg_zero]
-
 theorem sub (hp : p.Along v) (hq : q.Along v) : (p - q).Along v :=
   by rw [Along, smul_sub, hp.sq, hq.sq, sub_self]
 
@@ -44,11 +42,6 @@ theorem smul (hp : p.Along v) (r : ℝ) : (r • p).Along v :=
 
 theorem op (hp : p.Along v) (A : DiffOp E) : (A • p).Along v :=
   by rw [Along, smul_comm, hp.sq, smul_zero]
-
-theorem sum {ι : Type*} {s : Finset ι} {f : ι → Poly E}
-    (h : ∀ i ∈ s, (f i).Along v) : (∑ i ∈ s, f i).Along v := by
-  rw [Along, Finset.smul_sum]
-  exact Finset.sum_eq_zero h
 
 theorem smul_dir (hp : p.Along v) (r : ℝ) : p.Along (r • v) := by
   rw [Along, map_smul, smul_pow, smul_assoc, hp.sq, smul_zero]
@@ -64,8 +57,6 @@ theorem shift (hp : p.Along v) (x : E) : (shift x p).Along v := by
   rw [Along, smul_shift, hp.sq, map_zero]
 
 end Along
-
-@[simp] theorem along_zero_dir (p : Poly E) : p.Along 0 := by simp [Along]
 
 open Polynomial
 
@@ -106,10 +97,6 @@ theorem Along.eval_add (h : p.Along v) (x : E) :
 theorem Along.d_eval (h : p.Along v) (x : E) :
     (d v • p) x = p (x + v) - p x := by rw [h.eval_add, add_sub_cancel_left]
 
-theorem Along.shift_eq (h : p.Along v) : Poly.shift v p = (1 + d v) • p := by
-  ext x
-  rw [shift_apply, h.eval_add, add_smul, one_smul, add_apply]
-
 theorem d_eq_zero_iff :
     d v • p = 0 ↔ ∀ x, p (x + v) = p x := by
   refine ⟨eval_add_of_d_zero, fun h => ?_⟩
@@ -141,14 +128,6 @@ theorem isClosed_along (p : Poly E) : IsClosed {v | p.Along v} := by
 
 open Filter Topology
 
-theorem along_of_tendsto {ι : Type*} {f : ι → Poly E} {l : Filter ι} [l.NeBot]
-    (hf : ∀ x, Tendsto (fun i => f i x) l (𝓝 (p x)))
-    (h : ∀ᶠ i in l, (f i).Along v) : p.Along v := by
-  simp_rw [along_iff] at h ⊢
-  intro x
-  exact tendsto_nhds_unique_of_eventuallyEq ((hf _).sub (hf _)) ((hf _).sub (hf _))
-    (h.mono fun i hi => hi x)
-
 theorem Along.d_nonneg (h : p.Along v) {x : E}
     (hh : ∀ t : ℝ, 0 ≤ t → 0 ≤ p (x + t • v)) : 0 ≤ (d v • p) x := by
   by_contra! hd
@@ -170,20 +149,5 @@ theorem Along.d_zero_of_nonneg (h : p.Along v) {x : E}
   exact hh _
 
 variable {ι : Type*} {s : Finset ι} {v : ι → E}
-
-/-- Multi-affine expansion. -/
-theorem shift_sum (h : ∀ i ∈ s, p.Along (v i)) :
-    shift (∑ i ∈ s, v i) p = (∏ i ∈ s, (1 + d (v i))) • p := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.prod_insert hi, shift_add,
-      ih (fun j hj => h j (Finset.mem_insert_of_mem hj)), mul_smul]
-    exact ((h i (Finset.mem_insert_self ..)).op _).shift_eq
-
-theorem eval_add_sum (h : ∀ i ∈ s, p.Along (v i)) (x : E) :
-    p (x + ∑ i ∈ s, v i) = ((∏ i ∈ s, (1 + d (v i))) • p) x := by
-  rw [← shift_apply, shift_sum h]
 
 end OAI.NumberTheory.BSD.RADCOM.Eul.Poly

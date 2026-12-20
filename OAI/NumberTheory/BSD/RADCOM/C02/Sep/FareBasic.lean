@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Sep.Fare
@@ -38,9 +39,6 @@ lemma w_iso {x : QBox A E} {y : QBox B F} {e g} (h : x.Iso y e g) : f.w x = f.w 
 
 lemma w_perm (x : QBox A E) (e : A ≃ B) : f.w (x.perm e) = f.w x :=
   (f.w_iso (x.iso_perm e)).symm
-
-lemma w_relabel (x : QBox A E) (e : E ≃ F) : f.w (x.relabel e) = f.w x :=
-  (f.w_iso (x.iso_relabel e)).symm
 
 variable {x : QBox A E}
 

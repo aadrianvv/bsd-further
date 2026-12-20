@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Bose.Model
@@ -166,12 +167,6 @@ lemma universal (R : Reader S K A) (z : A) :
       bill P R (bundle (insert r F) z) + model P r (F∪G) := by
   have h := ((mask_low P r F G z).trans (mask_le_left ..)).test R
   rwa [(model_scalar ..).right,(model_scalar ..).right] at h
-
-/-- Cost of mask lower bound. -/
-lemma mask_bill_ge (R : Reader S K A) (z : A) :
-    bill P R (pure 1) + model P r (F∪G) ≤ bill P R (mask r F G z) := by
-  rw [← (model_scalar ..).bill]
-  exact (mask_high ..).test _
 
 /-- Free split relative to paid supplies. -/
 lemma mask_bill_free (R : Reader S K A) (x y : A) :

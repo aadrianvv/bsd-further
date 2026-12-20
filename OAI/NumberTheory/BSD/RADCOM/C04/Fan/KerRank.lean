@@ -66,21 +66,11 @@ variable (h : KernelPartFam lo hi s x) (hf : LatMapOn lo hi lo' hi' f)
   (he : ∀ i ∈ s, ∀ a, f (x i a) = y i a)
 include h hf he
 
-theorem map_cellKer (hI : ↑I ⊆ s) (g) :
-    f (cellKer lo x I g) = cellKer lo' y I g := by
-  rw [cellKer, hf.fjoin (left_mem_Icc.mpr h.le)
-    (fun (i : I) _ => (h.part (hI i.property)).mem (g i)), hf.lo]
-  exact fjoin_congr fun i _ => he _ (hI i.property) _
-
 theorem map : KernelPartFam lo' hi' s y where
   le := hf.le h.le
   part hi := (h.part hi).map hf (he _ hi)
   stable hi hj hne a := he _ hj a ▸
     (h.part hi).map_stable hf (he _ hi) (h.stable hi hj hne a)
-
-theorem map_stable (hu : FamKerStable lo hi s x u) :
-    FamKerStable lo' hi' s y (f u) :=
-  ⟨hf.mem hu.mem, fun hi => (h.part hi).map_stable hf (he _ hi) (hu.stable hi)⟩
 
 end KernelPartFam
 end Map
@@ -90,28 +80,6 @@ namespace KernelPart
 variable [Finite G] {r : L → ℝ} {x : G → L}
   (h : KernelPart lo hi x) (hr : IsValOn lo hi r)
 include h hr
-
-theorem rank (s : Set G) :
-    r hi - r (kerSet hi x s) =
-      ∑ i ∈ s.toFinite.toFinset, (r hi - r (x i)) := by
-  classical
-  induction s, s.toFinite using Finite.induction_on with
-  | empty => simp
-  | @insert i s hs _ ih =>
-    have he := hr.val (h.mem i) (h.mem_kerSet s)
-    have hh : x i ⊔ kerSet hi x s = hi :=
-      le_antisymm (sup_le (h.mem i).2 (h.mem_kerSet s).2)
-        ((h.sup i).ge.trans (sup_le_sup le_rfl (kerAtom_le _ _ hs)))
-    rw [hh] at he
-    rw [kerSet_insert, Finite.toFinset_insert, Finset.sum_insert (by simpa), ← ih]
-    rw [eq_sub_iff_add_eq.mpr he]
-    ring
-
-theorem gap (hu : KerStable lo hi x u) (s : Set G) :
-    rankGap r u (kerSet hi x s) =
-      ∑ i ∈ s.toFinite.toFinset, rankGap r u (x i) := by
-  rw [rankGap, ← hu.lower_kerSet]
-  exact (h.lower hu).rank (hr.below hu.mem) s
 
 end KernelPart
 
@@ -167,32 +135,7 @@ variable (h : IsFanFam lo hi s a P) (hd : ∀ i ∈ s, ∀ g, 0 ≤ d i g)
   (ht : ∀ i ∈ s, ∑ g, d i g = a i)
 include h hd ht
 
-theorem partFam :
-    KernelPartFam lo hi s (fun i g => P i g (d i g)) :=
-  ⟨h.le, fun hi => (h.fan hi).part (hd _ hi) (ht _ hi),
-    fun hi hj hne g =>
-      (h.fan hi).kerStable (hd _ hi) (ht _ hi) (h.stable hi hj hne g _)⟩
-
-theorem kerStable (hu : FamStable lo hi s a P u) :
-    FamKerStable lo hi s (fun i g => P i g (d i g)) u :=
-  ⟨hu.mem, fun hi => (h.fan hi).kerStable (hd _ hi) (ht _ hi) (hu.stable hi)⟩
-
 end Finite
 
-section Infinite
-
-variable [Infinite Λ] {P : ι → Λ → ℝ → L} {r : L → ℝ} {I : Finset ι}
-variable (h : IsFanFam lo hi s a P) (hr : IsValOn lo hi r)
-include h hr
-
-theorem rank_cell (hu : FamStable lo hi s a P u) (hI : ↑I ⊆ s)
-    (f : ι → G → Λ) (d : ι → G → ℝ) (g) :
-    r hi - r (cellKer u (fun i k => P i (f i k) (d i k)) I g) =
-      (r hi - r u) * ∏ i ∈ I.attach, (min (max (d i (g i)) 0) (a i) / (a i)) := by
-  have hm : MapsTo Subtype.val (I.attach : Set I) s := fun i _ => hI i.property
-  exact (h.reindex _ hm Subtype.val_injective.injOn).rank_packetRect hr
-    (hu.reindex _ hm) (Subset.refl _) (fun i => f i (g i)) (fun i => d i (g i))
-
-end Infinite
 end IsFanFam
 end OAI.NumberTheory.BSD.RADCOM

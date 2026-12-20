@@ -190,17 +190,8 @@ include h hn in
 
 variable {P d} {X : C.Ob} {U : C.Cut}
 
-lemma ofSES_local_iff :
-    (ofSES P d h hn).Local U ↔ ∀ X : C.Ob, P (X.sub U) := .rfl
-
-lemma ofSES_local (hu : U ≤ X.full) :
-    (ofSES P d h hn).Local U ↔ P (X.sub U) := h.on_single hu
-
 @[simp] lemma ofSES_local_full :
     (ofSES P d h hn).Local X.full ↔ P X := h.on_full
-
-lemma ofSES_eval (hu : U ≤ X.full) :
-    ofSES P d h hn U = d (X.sub U) := h.eval_single hu
 
 @[simp] lemma ofSES_obj (hx : P X) :
     (ofSES P d h hn).obj X = d X := h.eval_full hx
@@ -227,9 +218,6 @@ lemma globalAdditiveOn : AdditiveOn (fun _ => True) d where
   zero := AdditiveOn.eval_zero
   val _ _ := (globalAdditiveOn d h).eval_val (fun _ => trivial) (fun _ => trivial)
   map f _ := (globalAdditiveOn d h).eval_map f (fun _ => trivial)
-
-lemma ofSES_eval {U : C.Cut} {X : C.Ob} (hu : U ≤ X.full) :
-    ofSES d h U = d (X.sub U) := (globalAdditiveOn d h).eval_single hu
 
 @[simp] lemma ofSES_obj (X : C.Ob) : (ofSES d h).obj X = d X :=
   (globalAdditiveOn d h).eval_full trivial

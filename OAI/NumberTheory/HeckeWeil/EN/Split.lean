@@ -63,18 +63,8 @@ lemma split_eq {x : G (A ×ₑ B)} {a : G A} {b : G B}
     split (a ⊗ₑ b) = (a, b) :=
   split_eq (fun _ _ => by rw [dist_self]; exact dist_nonneg)
 
-@[simp] lemma projected_tensor (a : G A) (b : G B) :
-    projected (a ⊗ₑ b) = a ⊗ₑ b := by simp [projected]
-
-@[simp] lemma split_anchor (t : ℝ) :
-    split (anch G (A ×ₑ B) t) = (anchor t, anchor t) := by
-  rw [anch, ← tensor_anchor, split_tensor]
-
 @[simp] lemma split_zero : split (0 : G (A ×ₑ B)) = (0, 0) := by
   rw [← tensor_zero, split_tensor]
-
-@[simp] lemma split_projected (x : G (A ×ₑ B)) : split (projected x) = split x := by
-  simp [projected]
 
 lemma dist_projected (x y : G (A ×ₑ B)) :
     dist (projected x) (projected y) ≤ dist x y :=
@@ -84,26 +74,6 @@ lemma dist_sq_split (x y : G (A ×ₑ B)) :
     dist (split x).1 (split y).1 ^ 2 + dist (split x).2 (split y).2 ^ 2 ≤ dist x y ^ 2 := by
   rw [← dist_sq_tensor]
   exact pow_le_pow_left₀ dist_nonneg (dist_projected x y) _
-
-lemma dist_split_fst (x y : G (A ×ₑ B)) :
-    dist (split x).1 (split y).1 ≤ dist x y :=
-  (dist_left_le ..).trans (dist_projected x y)
-
-lemma dist_split_snd (x y : G (A ×ₑ B)) :
-    dist (split x).2 (split y).2 ≤ dist x y :=
-  (dist_right_le ..).trans (dist_projected x y)
-
-lemma dist_split (x y : G (A ×ₑ B)) : dist (split x) (split y) ≤ dist x y :=
-  max_le (dist_split_fst ..) (dist_split_snd ..)
-
-lemma lipschitz_split : LipschitzWith 1 (split : G (A ×ₑ B) → _) :=
-  LipschitzWith.of_dist_le_mul fun x y => by simpa using dist_split x y
-
-@[fun_prop] lemma continuous_split : Continuous (split : G (A ×ₑ B) → _) :=
-  lipschitz_split.continuous
-
-@[fun_prop] lemma continuous_projected : Continuous (projected : G (A ×ₑ B) → _) := by
-  unfold projected; fun_prop
 
 lemma split_shift (x : G (A ×ₑ B)) (t : ℝ) :
     split (shift x t) = (shift (split x).1 t, shift (split x).2 t) := by
@@ -191,10 +161,6 @@ lemma interSplit_right [ProjLaw G] (x : G (A ×ₑ B)) (y : G C) (z : G D) :
   rw [InterSplit, e, Gate.act_trans, Gate.act_trans, Gate.act_assoc_symm, Gate.act_prod,
     Gate.act_refl, spectator, split_last, split_tensor]
 
-lemma interSplit_anchor [ProjLaw G] (x : G (A ×ₑ B)) (t : ℝ) :
-    InterSplit x (anch G (C ×ₑ D) t) := by
-  rw [anch, ← tensor_anchor]; exact interSplit_right ..
-
 /-- Master bound on displacement: under pairwise spectator hypothesis
 `InterSplit`, a product test contracts through split projection. In
 particular under `ProjLaw` a test on either part (in either direction)
@@ -234,24 +200,6 @@ lemma disp_split_target_fst [ProjLaw G] (x : G C) (f : Value C A) (y : G (A ×�
     (Value.inl _ _ ∘ₑ f) ∘ₑ Value.fst _ _ from rfl, disp_fst] at h
   exact h
 
-lemma Emit.split_prod_fst {x : G (A ×ₑ B)} {f : Value A C} {g : Value B D} {y : G (C ×ₑ D)}
-    (h : Emit x (f.prod g) y) (sp : InterSplit x y) : Emit (split x).1 f (split y).1 :=
-  (disp_nonpos ..).mp ((disp_split_prod_fst x f g y sp).trans h.disp.le)
-
-lemma Lower.split_fst [ProjLaw G] {x : G (A ×ₑ B)} {t : ℝ} (h : Lower x t) :
-    Lower (split x).1 t := by
-  have hh := Emit.split_prod_fst (f := Value.id A) (g := Value.id B) (x := x)
-    h.arrow (interSplit_anchor ..)
-  rw [split_anchor] at hh
-  exact hh
-
-lemma Upper.split_fst [ProjLaw G] {x : G (A ×ₑ B)} {t : ℝ} (h : Upper x t) :
-    Upper (split x).1 t := by
-  have hh := Emit.split_prod_fst (f := Value.id A) (g := Value.id B) (y := x)
-    h.arrow (interSplit_anchor ..).symm
-  rw [split_anchor] at hh
-  exact hh
-
 lemma disp_split_prod_snd (x : G (A ×ₑ B)) (f : Value A C) (g : Value B D) (y : G (C ×ₑ D))
     (sp : InterSplit x y) :
     disp (split x).2 g (split y).2 ≤ disp x (f.prod g) y := by
@@ -273,23 +221,5 @@ lemma disp_split_target_snd [ProjLaw G] (x : G C) (f : Value C B) (y : G (A ×�
   rw [split_tensor, show g.prod f =
     (Value.inr _ _ ∘ₑ f) ∘ₑ Value.snd _ _ from rfl, disp_snd] at h
   exact h
-
-lemma Emit.split_prod_snd {x : G (A ×ₑ B)} {f : Value A C} {g : Value B D} {y : G (C ×ₑ D)}
-    (h : Emit x (f.prod g) y) (sp : InterSplit x y) : Emit (split x).2 g (split y).2 :=
-  (disp_nonpos ..).mp ((disp_split_prod_snd x f g y sp).trans h.disp.le)
-
-lemma Lower.split_snd [ProjLaw G] {x : G (A ×ₑ B)} {t : ℝ} (h : Lower x t) :
-    Lower (split x).2 t := by
-  have hh := Emit.split_prod_snd (f := Value.id A) (g := Value.id B) (x := x)
-    h.arrow (interSplit_anchor ..)
-  rw [split_anchor] at hh
-  exact hh
-
-lemma Upper.split_snd [ProjLaw G] {x : G (A ×ₑ B)} {t : ℝ} (h : Upper x t) :
-    Upper (split x).2 t := by
-  have hh := Emit.split_prod_snd (f := Value.id A) (g := Value.id B) (y := x)
-    h.arrow (interSplit_anchor ..).symm
-  rw [split_anchor] at hh
-  exact hh
 
 end OAI.NumberTheory.HeckeWeil.Ent

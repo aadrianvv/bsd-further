@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Letters
 
@@ -70,9 +71,6 @@ theorem render_agree (h : ∀ j ∈ x.support, p j = q j) :
   | h0 => simp
   | ha j b x _ _ ih =>
     rw [map_add,map_add,render_single,render_single,ih]; rfl
-
-@[simp] theorem render_zero :
-    (0 : Assign X).render x = 0 := by rw [render_sum _ _ _ le_rfl]; simp
 
 @[simp] theorem render_add :
     (p+q).render x = p.render x + q.render x := by

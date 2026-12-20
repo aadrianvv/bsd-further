@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Carrier
@@ -158,9 +159,6 @@ theorem LeAt.im (h : U ⊆[s] V) (f : X ⟶ₕ Y) : f.image U ⊆[s] f.image V :
 
 theorem LeAt.pre (h : U ⊆[s] V) (f : Y ⟶ₕ X) : f.preimage U ⊆[s] f.preimage V :=
   Hom.image_leAt.mp ((Hom.image_leAt.mpr (LeAt.refl _)).trans h)
-
-theorem EqAt.im (h : U ≡[s] V) (f : X ⟶ₕ Y) : f.image U ≡[s] f.image V :=
-  ⟨h.1.im f,h.2.im f⟩
 
 theorem EqAt.pre (h : U ≡[s] V) (f : Y ⟶ₕ X) : f.preimage U ≡[s] f.preimage V :=
   ⟨h.1.pre f,h.2.pre f⟩

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Climb
@@ -58,17 +59,10 @@ theorem billAt_formula (r : ℕˢ) (j : ℤˢ) :
 
 attribute [scoped trop_trigger billAt] billAt_formula
 
-theorem billAt_c (j) : T.billAt T.c j = T.stub j := rfl
-
 variable {r : ℕˢ} {j : ℤˢ}
 
 theorem badgeAt_watch (h : T.High r) (j : ℤˢ) :
     Watch (T.billAt r j) (T.badgeAt r j) := watch_mark_ticket _ h.2 j
-
-theorem badge_watch (j : ℤˢ) : Watch (T.stub j) (T.badge j) := T.badgeAt_watch T.high j
-
-theorem badgeWith_watch (j : ℤˢ) (t : KeysPad z.E) : Watch (T.stub j) (T.badgeWith j t) :=
-  watch_mark_pad _ T.c_dvd j t
 
 variable {T}
 
@@ -118,11 +112,6 @@ theorem select_limited {x : ℝˢ} (lo : T.eta ≤ x) (hi : x ≼ 1) :
   have nn : 0 ≤ (T.select x : ℝˢ) * primeBase z.E := by standardize; positivity
   exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ nn r 2) (by trop [T.heat_eq])).not_gt
     (lt_of_le_of_lt lo b)
-
-theorem select_spec {x : ℝˢ} (lo : T.eta ≤ x) (hi : x ≤ 1) :
-    T.High (T.select x) ∧ T.heat (T.select x) ≤ x ∧
-      x < T.heat (T.select x) * primeBase z.E ^ 2 :=
-  T.select_limited lo (by trop)
 
 end Torch
 end OAI.NumberTheory.RankCircuits.Igneous.Freeze

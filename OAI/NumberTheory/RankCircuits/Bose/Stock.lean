@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Bose.Device
@@ -62,10 +63,6 @@ lemma map_one_device (f : H) : Same P ((pure 1).map f) (pure 1) :=
 lemma map_prod_device (D E : Device S A) (f : H) :
     Same P ((D.prod E).map f) ((D.map f).prod (E.map f)) :=
   same_equiv (.refl _) (fun _ _ _ h => h) (fun _ => map_mul f ..) (fun _ => rfl)
-
-lemma map_pi_device {I : Type} [Fintype I] (D : I → Device S A) (f : H) :
-    Same P ((pi D).map f) (pi (fun i => (D i).map f)) :=
-  same_equiv (.refl _) (fun _ _ _ h => h) (fun _ => map_prod f ..) (fun _ => rfl)
 
 lemma Stock.map (h : Stock P D) (f : H) : Stock P (D.map f) :=
   ⟨(map_one_device f).ge.trans (h.base.map f),

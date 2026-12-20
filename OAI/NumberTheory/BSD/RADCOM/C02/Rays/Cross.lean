@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Vox
 
@@ -173,9 +174,6 @@ end Vox
 lemma tendsto_N : Tendsto (fun n => (N n : ℝ)) Tape.limFilter atTop := by
   simp_rw [N, Nat.cast_pow]
   exact (tendsto_pow_atTop (by norm_num : 10 ≠ 0)).comp Tape.tendsto_n_real
-
-lemma Fraction.nonneg {d : ℕ → ℕ} {θ : ℝ} (h : Fraction d θ) : 0 ≤ θ :=
-  ge_of_tendsto' h (fun _ => by positivity)
 
 lemma Fraction.split {d : ℕ → ℕ} {θ : ℝ} (h : Fraction d θ) :
     ∃ d₁ d₂, Fraction d₁ (θ/2) ∧ Fraction d₂ (θ/2) ∧ ∀ n, d n = d₁ n + d₂ n := by

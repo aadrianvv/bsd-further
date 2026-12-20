@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -22,7 +23,6 @@ lemma ppn_log (q : PP) : Real.log (ppn q) = q.y := by
 
 def wt (s : ℂ) (n : ℕ) := Complex.exp (-s * Real.log n)
 
-lemma wt_ne (s : ℂ) (n : ℕ) : wt s n ≠ 0 := Complex.exp_ne_zero _
 @[simp] lemma wt_one (s : ℂ) : wt s 1 = 1 := by simp [wt]
 
 lemma wt_mul (s : ℂ) {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
@@ -88,7 +88,6 @@ def bar : Echo := ⟨fun q ↦ conj (E q), by
   exact ⟨_,h,fun q ↦ by simpa using b q⟩⟩
 
 @[simp] lemma bar_apply (q : PP) : E.bar q = conj (E q) := rfl
-@[simp] lemma bar_bar : E.bar.bar = E := by ext; simp
 
 /-- Dirichlet-series coefficient of the logarithm. -/
 def logWt (q : PP) := E q / q.k

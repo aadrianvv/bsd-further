@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Paired.Anti.Leg
 public import OAI.NumberTheory.BSD.RADCOM.C06.Paired.Chamber.API
@@ -78,8 +79,6 @@ namespace OK
 
 variable {s} (h : s.OK)
 include h
-
-lemma vol_pos : 0 < s.vol := h.split.fit.volume_pos
 
 lemma fit (ha : 2 ≤ a) (hb : 2 ≤ b) : Fit p (s.Y a + s.Z b) :=
   s.join a b ▸ s.pin.fit_add (band_fit_two _ ha hb) h.split.fit

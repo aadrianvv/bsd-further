@@ -157,21 +157,6 @@ theorem len_eq_of_strictCut {x : X} {y : Y}
 open MeasureTheory
 variable [LawTheory X] [LawTheory Y]
 
-theorem displ_strictCut (x : X) (t : ℝ) :
-    (displ 0 x).real (Ioi t) = len (strictCut x t) := by
-  have e : (⋃ s : Ioi t, Ici (s : ℝ)) = Ioi t := by
-    ext z
-    simp only [mem_iUnion, mem_Ioi, mem_Ici]
-    exact ⟨fun ⟨s, hs⟩ => lt_of_lt_of_le (show t < (s : ℝ) from s.property) hs,
-      fun hz => ⟨⟨z, hz⟩, le_refl z⟩⟩
-  have he : Tendsto (fun s => (displ 0 x) (Ici s)) (𝓝[>] t) (𝓝 ((displ 0 x) (Ioi t))) := by
-    rw [← tendsto_comp_coe_Ioi_atBot, ← congrArg (displ 0 x) e]
-    exact tendsto_measure_iUnion_atBot (μ := displ 0 x) (s := fun z : Ioi t => Ici (z : ℝ))
-      (fun _ _ h => Ici_subset_Ici.mpr h)
-  have ht : Tendsto (fun s => (displ 0 x).real (Ici s)) (𝓝[>] t)
-      (𝓝 ((displ 0 x).real (Ioi t))) := (ENNReal.tendsto_toReal (by finiteness)).comp he
-  exact tendsto_nhds_unique (ht.congr (tail_displ x)) (tendsto_cut_right x t).len
-
 theorem len_strictCut_eq_iff_displ (x : X) (y : Y) :
     (∀ t, len (strictCut x t) = len (strictCut y t)) ↔
     displ 0 x = displ 0 y := by

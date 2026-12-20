@@ -173,10 +173,6 @@ theorem add (hf : InvAt k Γ f) (hg : InvAt k Γ g) : InvAt k Γ (f + g) :=
 theorem smul (hf : InvAt k Γ f) (a : ℂ) : InvAt k Γ (a • f) :=
   fun γ hγ => by rw [SL_smul_slash, hf γ hγ]
 
-theorem neg (hf : InvAt k Γ f) : InvAt k Γ (-f) := by simpa using hf.smul (-1)
-theorem sub (hf : InvAt k Γ f) (hg : InvAt k Γ g) : InvAt k Γ (f - g) :=
-  sub_eq_add_neg f g ▸ hf.add hg.neg
-
 theorem slash (hf : InvAt k Γ f)
     (h : ∀ γ ∈ Δ, ∃ δ ∈ Γ, A * qsl γ = qsl δ * A) :
     InvAt k Δ (f ∣[k] A) := by
@@ -368,9 +364,6 @@ theorem U_add (a b : ℚ) : Umat (a+b) = Umat a * Umat b := by
   apply Units.ext
   rw [Units.val_mul, val_U, val_U, val_U, mul_fin_two]
   simp [add_comm]
-
-theorem U_neg (a : ℚ) : Umat (-a) = (Umat a)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← U_add, neg_add_cancel, U_zero])
 
 theorem qsl_T_zpow (n : ℤ) : qsl (ModularGroup.T ^ n) = Umat n := by
   apply Units.ext

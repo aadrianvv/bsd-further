@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Bill
@@ -60,11 +61,6 @@ theorem Light.div (h : Light a) (g : Light b) : Light (a/b) := by trop [NF.weil_
 
 theorem Thin.zero : Thin (0 : Wave E) := foam_zero ▸ salt Light.zero
 theorem Thin.one : Thin (1 : Wave E) := foam_one ▸ salt Light.one
-
-theorem Thin.pow (h : Thin w) (n : ℕ) : Thin (w ^ n) := by
-  induction n with
-  | zero => rw [pow_zero]; exact one
-  | succ n ih => rw [pow_succ]; exact ih.mul h
 
 theorem Thin.sum {ι : Type*} {f : ι → Wave E} (h : ∀ i, Thin (f i)) (s : Finset ι) :
     Thin (∑ i ∈ s, f i) := by

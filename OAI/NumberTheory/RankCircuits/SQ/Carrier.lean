@@ -70,7 +70,6 @@ def command (s : Slot) (A : z.mat) : k.screen s ⟶ₕ k.screen s :=
 @[legal] theorem legal_skin : Legal k.skin := by unfold skin; legal
 @[legal] theorem legal_scope : Legal k.scope := by unfold scope; legal
 @[legal] theorem legal_scan : Legal k.scan := by unfold scan; legal
-@[legal] theorem legal_command : Legal k.command := by unfold command; legal
 
 /-- Main transmission data for one slot. -/
 structure Carrier (s : Slot) : Prop where

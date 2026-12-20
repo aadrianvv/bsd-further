@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: bounded-history NSA model. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Boot
@@ -44,9 +45,6 @@ namespace Transfer
 def Tr (j : Stage) (p : Prop) (q : Sample → Prop) := p ↔ ∀ᶠ i in base j, q i
 
 def Use (p : Prop) := p
-
-theorem Tr.use {p : Prop} : Tr j (Use p) (fun _ => p) :=
-  eventually_const.symm
 
 theorem finish (p : Prop) (q : Sample → Prop) (t : Tr j p q) (h : ∀ i, q i) : p :=
   t.mpr (Filter.Eventually.of_forall h)
@@ -270,10 +268,6 @@ theorem models_assumeProof (Γ : Type u) (P : Γ → Prop) (p : Prop)
   exact geq.mpr (Filter.Eventually.of_forall fun i => by
     simp [assertDyn, y i])
 
-
-theorem Models.reidx {Γ : Type u} {e : Env Γ} {s : Sample → Γ}
-    (t : Models j e s) (r : Reidx j) :
-    Models r.stage e (fun i => s (r i)) := t.trans (g_reidx _ _).symm
 
 /-- Evaluate type family at environment. -/
 def readTypeImpl (Γ : Type u) (F : Γ → Type v) (e : Env Γ) : Obj.{v} :=

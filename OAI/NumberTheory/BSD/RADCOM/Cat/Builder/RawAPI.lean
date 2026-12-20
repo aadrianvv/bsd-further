@@ -46,16 +46,12 @@ def eval (A) : r.sheet.El →+ E A := r.atObj A
 
 @[simp] theorem eval_single (A x) : r.eval A (r.single A x) = x := r.atObj_inj A x
 
-theorem eval_single_ne (h : A ≠ B) (x) : r.eval A (r.single B x) = 0 := r.atObj_inj_ne h x
-
 theorem single_injective (A) : Function.Injective (r.single A) := r.inj_injective A
 
 @[simp] theorem single_inj (A x y) : r.single A x = r.single A y ↔ x = y :=
   (r.single_injective A).eq_iff
 
 @[simp] theorem single_mem (A x) : r.single A x ∈ (r.obj A).full := r.inj_mem A x
-
-theorem single_eval (A x) : r.single A (r.eval A x) = (r.obj A).id x := rfl
 
 theorem single_eval_of_mem {x} (hx : x ∈ (r.obj A).full) :
     r.single A (r.eval A x) = x := Ob.id_apply hx
@@ -79,9 +75,6 @@ def piece (A) (U : r.sheet.Cut) : AddSubgroup (E A) := r.down A U.sg
 section Cuts
 variable (U V : AddSubgroup (E A))
 
-theorem mem_cut (h : r.good U) (x) :
-    x ∈ r.cut U h ↔ ∃ y ∈ U, r.single A y = x := .rfl
-
 @[simp] theorem single_mem_cut (h : r.good U) (x) :
     r.single A x ∈ r.cut U h ↔ x ∈ U := r.inj_mem_embed U x
 
@@ -96,10 +89,6 @@ theorem cut_le {U : AddSubgroup (E A)} (h : r.good U) :
 theorem cut_inf (hu : r.good U) (hv : r.good V) :
     r.cut _ (r.good_inf hu hv) = r.cut U hu ⊓ r.cut V hv :=
   Cut.sg_injective (AddSubgroup.map_inf U V _ (r.single_injective A))
-
-theorem cut_sup (hu : r.good U) (hv : r.good V) :
-    r.cut _ (r.good_sup hu hv) = r.cut U hu ⊔ r.cut V hv :=
-  Cut.sg_injective (AddSubgroup.map_sup U V (r.single A))
 
 theorem cut_congr {U V : AddSubgroup (E A)} {hu : r.good U} {hv : r.good V}
     (e : U = V) : r.cut U hu = r.cut V hv := by subst e; rfl
@@ -116,16 +105,7 @@ theorem piece_mono (A) : Monotone (r.piece A) := fun _ _ h => AddSubgroup.map_mo
 
 @[simp] theorem piece_bot (A) : r.piece A ⊥ = ⊥ := AddSubgroup.map_bot (r.eval A)
 
-theorem piece_inf (A S T) : r.piece A (S ⊓ T) = r.piece A S ⊓ r.piece A T :=
-  (show r.Adm S.sg from S.adm).down_inf T.adm A
-
-theorem piece_sup (A S T) : r.piece A (S ⊔ T) = r.piece A S ⊔ r.piece A T :=
-  AddSubgroup.map_sup S.sg T.sg (r.eval A)
-
 @[simp] theorem piece_cut (h : r.good U) : r.piece A (r.cut U h) = U := r.down_embed U
-
-theorem piece_cut_ne (e : B ≠ A) (h : r.good U) :
-    r.piece B (r.cut U h) = ⊥ := r.down_embed_ne e U
 
 @[simp] theorem piece_full (A) : r.piece A (r.obj A).full = ⊤ :=
   r.piece_cut _ (r.good_top A)
@@ -213,10 +193,6 @@ theorem arrow_comp (g : E C →+ E A) (hg : r.Admits g) :
 
 @[simp] theorem hom_arrow : r.hom A B (r.arrow f hf) = f := r.entry_block f
 
-@[simp] theorem arrow_inj (g : E A →+ E B) (hg : r.Admits g) :
-    r.arrow f hf = r.arrow g hg ↔ f = g :=
-  ⟨fun e => by simpa using congrArg (r.hom A B) e, fun e => r.arrow_congr e⟩
-
 theorem exists_arrow {a} (ha : a :ₒ r.obj A ⟶ r.obj B) :
     ∃ (f : E A →+ E B) (hf : r.Admits f), r.arrow f hf = a := by
   have h : a.run ∈ r.sheet.arrows (r.obj A) (r.obj B) := by
@@ -238,10 +214,6 @@ theorem arrow_hom_of_on {a} (ha : a :ₒ r.obj A ⟶ r.obj B) :
     r.arrow _ (r.admits_hom A B a) = a := by
   obtain ⟨f,hf,rfl⟩ := r.exists_arrow ha
   exact r.arrow_congr (r.hom_arrow f hf)
-
-theorem arrow_hom (A B a) :
-    r.arrow _ (r.admits_hom A B a) = (r.obj B).id ⊚ a ⊚ (r.obj A).id :=
-  Arr.ext rfl rfl fun _ => rfl
 
 theorem map_arrow (S) :
     (r.arrow f hf).map S = r.cut _ (hf.map (r.piece_good A S)) :=
@@ -271,14 +243,6 @@ theorem piece_comap {a} (ha : a :ₒ r.obj A ⟶ r.obj B) (T) :
   obtain ⟨f,hf,rfl⟩ := r.exists_arrow ha
   rw [comap_arrow, piece_cut, hom_arrow]
 
-theorem ker_arrow :
-    (r.arrow f hf).ker = r.cut _ (hf.comap (r.good_bot B)) := by
-  rw [r.cut_comap f hf _ (r.good_bot B), cut_bot]; rfl
-
-theorem im_arrow :
-    (r.arrow f hf).im = r.cut _ (hf.map (r.good_top A)) :=
-  (r.cut_map f hf _ (r.good_top A)).symm
-
 theorem Admits.both {r : Raw O E} {f : E A →+ E B} (hf : r.Admits f) {g : E A →+ E C} (hg : r.Admits g) :
     r.Admits (r.both f g) := by
   have e : r.both f g = (r.inl B C).comp f + (r.inr B C).comp g := by
@@ -286,22 +250,6 @@ theorem Admits.both {r : Raw O E} {f : E A →+ E B} (hf : r.Admits f) {g : E A 
     simp [both_apply, inl_add_inr]
   rw [e]
   exact ((r.admits_wire (r.inl_wire ..)).comp hf).add ((r.admits_wire (r.inr_wire ..)).comp hg)
-
-theorem arrow_both (g : E A →+ E C) (hg : r.Admits g) :
-    r.arrow _ (hf.both hg) = (r.arrow f hf).pair (r.arrow g hg) := by
-  refine Arr.ext rfl rfl fun x => ?_
-  rw [(r.arrow_on f hf).pair_apply (r.arrow_on g hg)]
-  simp [arrow_apply, both_apply, obj_zip]
-
-theorem cut_graph :
-    r.cut (r.graph f) hf = (r.arrow f hf).graph := by
-  rw [Arr.graph, src_arrow, ← arrow_id, ← arrow_both, im_arrow]
-  exact r.cut_congr (r.graph_eq_map f)
-
-theorem piece_graph {a} (ha : a :ₒ r.obj A ⟶ r.obj B) :
-    r.piece (r.plus A B) a.graph = r.graph (r.hom A B a) := by
-  obtain ⟨f,hf,rfl⟩ := r.exists_arrow ha
-  rw [← cut_graph, piece_cut, hom_arrow]
 
 end Arrows
 end Raw

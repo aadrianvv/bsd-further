@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.ArrMetric
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Arr
@@ -92,12 +93,6 @@ lemma gap_map_le_dist (p : f.Par g) (U) : gap (f.map U) (g.map U) ≤ dist f g :
   rw [e]
   exact g.mem_map_of_mem hx.1
 
-lemma gap_comap_le_dist (p : f.Par g) (U) : gap (f.comap U) (g.comap U) ≤ dist f g := by
-  refine gap_le_dist p (comap_le_full ..) ?_
-  intro x hx e
-  rw [mem_comap, ← e, ← p.src]
-  exact hx
-
 lemma dist_map_le_double (p : f.Par g) (U) :
     dist (f.map U) (g.map U) ≤ 2 * dist f g := by
   rw [two_mul]
@@ -106,15 +101,6 @@ lemma dist_map_le_double (p : f.Par g) (U) :
 lemma dist_map_le_add (p : f.Par g) (U V) :
     dist (f.map U) (g.map V) ≤ 2 * dist f g + dist U V :=
   (dist_triangle _ _ _).trans (add_le_add (dist_map_le_double p U) (g.dist_map_le U V))
-
-lemma dist_comap_le_double (p : f.Par g) (U) :
-    dist (f.comap U) (g.comap U) ≤ 2 * dist f g := by
-  rw [two_mul]
-  exact add_le_add (gap_comap_le_dist p U) ((gap_comap_le_dist p.symm U).trans_eq (dist_comm _ _))
-
-lemma dist_comap_le_add (p : f.Par g) (U V) :
-    dist (f.comap U) (g.comap V) ≤ 2 * dist f g + dist U V :=
-  (dist_triangle _ _ _).trans (add_le_add (dist_comap_le_double p U) (g.dist_comap_le U V))
 
 lemma continuous_of_dist_bound {α β : Type*} [TopologicalSpace α] [PseudoMetricSpace β]
     {u : α → β} (d : α → α → ℝ) (hc : ∀ x, Continuous (d x)) (hz : ∀ x, d x x = 0)
@@ -152,17 +138,10 @@ private lemma contcut {op : C.Arr → C.Cut → C.Cut}
 @[fun_prop] lemma continuous_map₂ :
     Continuous fun x : C.Arr × C.Cut ↦ x.1.map x.2 := contcut dist_map_le_add
 
-@[fun_prop] lemma continuous_comap₂ :
-    Continuous fun x : C.Arr × C.Cut ↦ x.1.comap x.2 := contcut dist_comap_le_add
-
 lemma continuous_of_par {α : Type*} [TopologicalSpace α] {u : C.Arr → α}
     (h : ∀ {f g : C.Arr}, f.Par g → u f = u g) : Continuous u :=
   continuous_iff_continuousAt.mpr fun f ↦ tendsto_const_nhds.congr'
     ((eventually_par f).mono fun _ p ↦ (h p).symm)
-
-@[fun_prop] lemma continuous_ker : Continuous (ker : C.Arr → _) := by
-  change Continuous (fun f : C.Arr ↦ f.comap ⊥)
-  fun_prop
 
 @[fun_prop] lemma continuous_im : Continuous (im : C.Arr → _) := by
   change Continuous (fun f : C.Arr ↦ f.map f.src.full)
@@ -170,43 +149,6 @@ lemma continuous_of_par {α : Type*} [TopologicalSpace α] {u : C.Arr → α}
     (continuous_of_par <| fun p ↦ congrArg Ob.full p.src))
 
 instance : ContinuousLen C.Arr := ⟨(continuous_len (L := C.Cut)).comp continuous_im⟩
-
-@[fun_prop] lemma continuous_src [TopologicalSpace C.Ob] : Continuous (src : C.Arr → _) :=
-  continuous_of_par fun p ↦ p.src
-
-@[fun_prop] lemma continuous_tgt [TopologicalSpace C.Ob] : Continuous (tgt : C.Arr → _) :=
-  continuous_of_par fun p ↦ p.tgt
-
-
-private lemma cont_pairAux {u : C.Arr × C.Arr → C.Arr}
-    (h : ∀ x y, x.1.Par y.1 → x.2.Par y.2 → u x = u y) : Continuous u := by
-  refine continuous_iff_continuousAt.mpr fun x ↦ tendsto_const_nhds.congr' ?_
-  filter_upwards [(continuous_fst.tendsto x).eventually (eventually_par _),
-    (continuous_snd.tendsto x).eventually (eventually_par _)] with y hf hg using
-    (h y x hf hg).symm
-
-@[fun_prop] lemma continuous_pair :
-    Continuous fun x : C.Arr × C.Arr ↦ x.1.pair x.2 :=
-  (continuous_comp.comp ((cont_pairAux fun _ _ hf hg ↦
-    congrArg₂ Ob.inl hf.tgt hg.tgt).prodMk continuous_fst)).add
-  (continuous_comp.comp ((cont_pairAux fun _ _ hf hg ↦
-    congrArg₂ Ob.inr hf.tgt hg.tgt).prodMk continuous_snd))
-
-private lemma cont_lr :
-    Continuous fun x : C.Arr × C.Arr ↦
-      (x.1 ⊚ x.1.src.fst x.2.src, x.2 ⊚ x.1.src.snd x.2.src) :=
-  (continuous_comp.comp (continuous_fst.prodMk (cont_pairAux fun _ _ hf hg ↦
-    congrArg₂ Ob.fst hf.src hg.src))).prodMk
-  (continuous_comp.comp (continuous_snd.prodMk (cont_pairAux fun _ _ hf hg ↦
-    congrArg₂ Ob.snd hf.src hg.src)))
-
-@[fun_prop] lemma continuous_copair :
-    Continuous fun x : C.Arr × C.Arr ↦ x.1.copair x.2 :=
-  continuous_add.comp cont_lr
-
-@[fun_prop] lemma continuous_plus :
-    Continuous fun x : C.Arr × C.Arr ↦ x.1 ⊞ x.2 :=
-  continuous_pair.comp cont_lr
 
 lemma tendsto_iff {ι : Type*} {u : ι → C.Arr} {l : Filter ι} {a : C.Arr} :
     Tendsto u l (𝓝 a) ↔

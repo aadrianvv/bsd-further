@@ -135,10 +135,6 @@ lemma exists_lim (l : F.UPLink) [CompleteSpace l.tgt.End] (hx : ∀ᶠ i in U, l
 variable (l : F.UPLink) [CompleteSpace l.tgt.End] (hx : ∀ᶠ i in U, l.src i = X i)
 include hx
 
-lemma lim_label_of_weakLimit [Nonempty α] {μ : Measure α}
-    (hw : WeakLimit (U : Filter ι) (fun i ↦ (L i).law) μ) : l.Lim L (l.label L) :=
-  Label.pick_spec (l.exists_lim hx hw)
-
 lemma exists_lim_isCompact [T2Space α] {K : Set α} (hK : IsCompact K)
     (ha : ∀ᶠ i in U, ∀ᵐ x ∂(L i).law, x ∈ K) :
     ∃ M : Label l.tgt.End α, l.Lim L M := by

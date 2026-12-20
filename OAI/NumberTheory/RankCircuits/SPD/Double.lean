@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SPD.Order
@@ -115,9 +116,6 @@ variable (p : SPD n) (q : SPD m)
 @[simp] theorem first_block : (p.block q).first = p := SPD.ext rfl
 @[simp] theorem second_block : (p.block q).second = q := SPD.ext rfl
 
-theorem scale_block (t : ℝ) : (p.block q).scale t = (p.scale t).block (q.scale t) := by
-  ext (_|_) (_|_) <;> simp [mat_scale, mat_block]
-
 theorem arrow_block (x : n → ℝ) (t : ℝ) :
     (p.block q).arrow (Sum.elim x 0) t = (p.arrow x t).block q := by
   ext (_|_) (_|_) <;>
@@ -130,20 +128,5 @@ theorem continuous_block {α : Type*} [TopologicalSpace α]
   rw [← continuous_mat_iff]
   simp only [mat_block]
   fun_prop
-
-@[fun_prop] theorem continuous_restrict (e : m ↪ n) :
-    Continuous fun p : SPD n => p.restrict e := by
-  rw [← continuous_mat_iff]
-  simp only [mat_restrict]
-  fun_prop
-
-@[fun_prop] theorem continuous_first : Continuous (first (n := n) (m := m)) :=
-  continuous_restrict _
-
-@[fun_prop] theorem continuous_second : Continuous (second (n := n) (m := m)) :=
-  continuous_restrict _
-
-@[fun_prop] theorem continuous_relabel (e : n ≃ m) :
-    Continuous fun p : SPD n => p.relabel e := continuous_restrict _
 
 end OAI.NumberTheory.RankCircuits.SPD

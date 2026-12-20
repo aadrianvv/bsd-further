@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: bounded-history NSA model. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
@@ -27,15 +28,6 @@ theorem nonempty (ha : Covered α) (i : I) : Nonempty (α i) :=
   let ⟨_,ne,e,_,_⟩ := ha
   ne.map (e i)
 
-theorem section_exists (ha : Covered α) : ∃ x : ∀ i, α i, Legal x :=
-  let ⟨_,ne,e,_,_⟩ := ha
-  ⟨fun i => e i ne.some, by legal⟩
-
-theorem legal_all (ha : Covered α) (i : I) (x : α i) : Legal x := by
-  obtain ⟨D,_,e,_,s⟩ := ha
-  obtain ⟨d,rfl⟩ := s i x
-  legal
-
 theorem reindex (ha : Covered α) (r : J → I) (lr : Legal r) :
     Covered (fun j => α (r j)) :=
   let ⟨D,ne,e,_,s⟩ := ha
@@ -45,22 +37,6 @@ theorem image (ha : Covered α) (f : ∀ i, α i → β i) (lf : Legal f)
     (sf : ∀ i, Surjective (f i)) : Covered β :=
   let ⟨D,ne,e,_,s⟩ := ha
   ⟨D,ne,fun i d => f i (e i d),by legal,fun i => (sf i).comp (s i)⟩
-
-theorem prod (ha : Covered α) (hb : Covered β) :
-    Covered (fun i => α i × β i) := by
-  obtain ⟨D,⟨d⟩,e,_,s⟩ := ha
-  obtain ⟨D',⟨d'⟩,e',_,s'⟩ := hb
-  refine ⟨⟨D ×ᵢ D',inferInstance⟩,⟨ipair d d'⟩,fun i x => (e i (ifst x), e' i (isnd x)),by legal, ?_⟩
-  rintro i ⟨a,b⟩
-  obtain ⟨x,rfl⟩ := s i a
-  obtain ⟨y,rfl⟩ := s' i b
-  exact ⟨ipair x y, by simp⟩
-
-theorem of_probe [Testable I] (h : ∀ (P : Probe) (r : P ⟶ᵢ I),
-    Covered (fun i => α (r i))) : Covered α := by
-  obtain ⟨P,r,s,e⟩ := Testable.exists_retract (A := I)
-  exact Eq.mp (congrArg (fun g : I → I => Covered (fun i => α (g i))) (funext e))
-    ((h P r).reindex (fun i => s i) (by legal))
 
 theorem internal (I J : Obj) [Testable J] (ne : Nonempty J) :
     Covered (fun _ : I => Obj.El J) := by

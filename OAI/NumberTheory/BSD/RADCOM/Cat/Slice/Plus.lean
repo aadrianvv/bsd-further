@@ -93,16 +93,6 @@ theorem Over.plus (l : Over s t f g) (r : Over s' t' f' g') :
   rw [Arr.plus_eq_pair, Arr.plus_eq_pair g, l.arr.src,r.arr.src,l.obj.src,r.obj.src]
   exact (l.comp (l.src.over_fst r.src)).pair (r.comp (l.src.over_snd r.src))
 
-theorem Span.plus (l : Span s t f) (r : Span s' t' f') :
-    Span (s ⊞ s') (t ⊞ t') (f ⊞ f') :=
-  (l.over.plus r.over).span
-
-theorem Same.plus (l : Same s t) (r : Same s' t') : Same (s ⊞ s') (t ⊞ t') := by
-  have h := l.over.plus r.over
-  rw [Arr.id_plus_id, Arr.id_plus_id] at h
-  apply h.same
-  rw [l.src.hi_plus r.src, l.tgt.hi_plus r.tgt,l.host,r.host,l.hi,r.hi]
-
 theorem SubFlat.plus (l : SubFlat s t u) (r : SubFlat s' t' u') :
     SubFlat (s ⊞ s') (t ⊞ t') (u ⊞ u') := by
   obtain ⟨g,g₁,g₂⟩ := l.witness

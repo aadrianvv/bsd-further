@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Scores
@@ -38,8 +39,6 @@ def F : Type u := (hasFlags_nonempty L).some.X
 
 attribute [local instance] HasFlags.cone in
 instance : Flags (F L) := (hasFlags_nonempty L).some.reads.toFlags
-
-lemma obj_F : Obj (F L) = L := rfl
 
 lemma rate_F : rate (F L) = total L := by
   let := FTh.theory L

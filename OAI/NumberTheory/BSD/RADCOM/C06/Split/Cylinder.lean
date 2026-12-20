@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Split.Retention
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Wt
@@ -102,11 +103,6 @@ theorem map_spec_cyl {Q' : C.Ob} {k : C.Arr} (hk : k :ₒ Q ⟶ Q')
     (P.id * k * B.id).map (cyl B P Q x) ≤ cyl B P Q' x := by
   rw [map_spec_cyl_eq hk hx, cyl]
   exact map_mono _ (mul_le_mul' (by wt) le_rfl)
-
-theorem map_epi_spec_cyl {Q' : C.Ob} {k : C.Arr} (hk : k :ₒ Q ⟶ Q') (he : k.Epi)
-    (hx : x ≤ (P * B).full) :
-    (P.id * k * B.id).map (cyl B P Q x) = cyl B P Q' x := by
-  rw [map_spec_cyl_eq hk hx, he.im, hk.tgt]; rfl
 
 variable [C.Length]
 

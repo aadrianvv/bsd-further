@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Column
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Grid
@@ -34,18 +35,6 @@ theorem collect_inc_inc (i : ι) (j : p.I) :
 theorem collect_pr_pr (i : ι) (j : p.I) :
     ((s.part i).colsStack p.I).pr j ⊚ (p.collect s h).pr i = s.pr i ⊚ p.pr j :=
   p.stack.transp_pr_pr (fun _ => s) (fun i => (s.part i).colsStack p.I)
-    (fun j => (p.part j).trans h.symm) (fun _ _ => rfl) j i
-
-theorem pr_inc_collect (i : ι) (j : p.I) :
-    p.pr j ⊚ (p.collect s h).inc i =
-      s.inc i ⊚ ((s.part i).colsStack p.I).pr j :=
-  p.stack.pr_inc_transp (fun _ => s) (fun i => (s.part i).colsStack p.I)
-    (fun j => (p.part j).trans h.symm) (fun _ _ => rfl) j i
-
-theorem collect_pr_inc (i : ι) (j : p.I) :
-    (p.collect s h).pr i ⊚ p.inc j =
-      ((s.part i).colsStack p.I).inc j ⊚ s.pr i :=
-  p.stack.transp_pr_inc (fun _ => s) (fun i => (s.part i).colsStack p.I)
     (fun j => (p.part j).trans h.symm) (fun _ _ => rfl) j i
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Ob.Col

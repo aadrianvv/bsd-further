@@ -37,8 +37,6 @@ open Desk
 def invoice (F : S.V.Flag) :=
   -(S.D.mult * F.lift (fun U => (S.k.body S.s 0).d U))
 
-@[legal] theorem legal_invoice : Legal S.invoice := by unfold invoice; legal
-
 theorem invoice_eq (F) : S.invoice F = S.base.cost F := by
   unfold invoice Label.cost
   layer x

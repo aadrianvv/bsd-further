@@ -84,28 +84,6 @@ variable {E : EC.Env} {a : Duet} {r : Row}
 lemma chase_parallel (e : duetRow a 0 ≠ r) (i : Iris E) : Parallel r (chase a i) :=
   steer_parallel E fun _ g => (spin_plain_flat _ _ _ (fun _ => g _ (by simpa using e))).eq
 
-lemma incline_parallel (e : duetRow a 0 ≠ r) (g : ToneEnd E) :
-    Parallel r (spiral a (inclineBy g)) := by
-  refine steer_parallel E fun ρ thin => ?_
-  have : twirl a (inclineBy g) ρ = ρ := by
-    apply arr_ext
-    intro x
-    rw [←ipair_eta x]
-    generalize ifst x = k
-    by_cases h : Away a k
-    · exact twirl_out _ _ _ k h _
-
-    unfold Away at h
-    push Not at h
-    obtain ⟨i,rfl⟩ := h
-    rw [twirl_at]
-    rcases legs_cases i with rfl|rfl
-    · rw [incline_h,block_apply]
-    · rw [incline_v,block_apply,block_apply,thin (ipair (duetRow a 0) _) (by simpa using e)]
-      rw [show g 0 = 0 by standardize; exact map_zero g]
-      standardize; exact sub_zero _
-  rw [spin_shift,this]
-
 end OAI.NumberTheory.RankCircuits.Crystal.Deck
 
 namespace OAI.NumberTheory.RankCircuits.Archive
@@ -117,10 +95,6 @@ variable [PlaceAPI]
 variable {s : Slot} (l : Low s)
 variable {a : Duet} {r : Row}
 include l
-
-lemma remote_fChase (e : duetRow a 0 ≠ r) :
-    z.Remote (z.fChase s a) r :=
-  (z.sticker_fChase l _).remote fun _ _ => chase_parallel e _
 
 open Tunnel Hearth
 variable [z.Ukulele] [Rails] [z.Printer] [z.Airtime] [z.Weld]

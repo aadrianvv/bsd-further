@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Basic
 
@@ -118,12 +119,6 @@ lemma pre_upper (hy : q.lo ≤ y) :
     (map_le_iff_le_comap (inf_le_left.trans m.src.high)).mpr inf_le_right
 
 end Map
-
-lemma miss_eq (m : p.Map a q) :
-    p.miss a q x y = p.c a q + (len p.hi - len x) - (len q.hi - len y) := by
-  rw [miss, m.euler]
-  dsimp [w, upto]
-  ring
 
 omit [C.Length] in
 lemma map_ker : a.map (p.ker a q) ≤ q.lo :=

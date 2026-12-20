@@ -83,10 +83,6 @@ public theorem mass_nonneg (E) : 0 ≤ g.mass E := by
   rw [ha.mass]
   exact Cut.len_nonneg _
 
-public theorem weight_nonneg (J) : 0 ≤ g.weight J := by
-  rw [ha.weight]
-  exact Cut.len_nonneg _
-
 variable [D.Core]
 
 private theorem mass_rect {J K} (hJ : MeasurableSet J) (hK : MeasurableSet K) :

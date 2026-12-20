@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Builder.SeedBasic
 
@@ -80,12 +81,6 @@ theorem copair_ext {f g : Hom (P.plus A B) C}
 def plusMap (f : Hom A C) (g : Hom B D) : Hom (P.plus A B) (P.plus C D) :=
   P.pair (P.comp f (P.fst A B)) (P.comp g (P.snd A B))
 
-@[simp] theorem fst_plusMap (f : Hom A C) (g : Hom B D) :
-    P.comp (P.fst C D) (P.plusMap f g) = P.comp f (P.fst A B) := P.fst_pair ..
-
-@[simp] theorem snd_plusMap (f : Hom A C) (g : Hom B D) :
-    P.comp (P.snd C D) (P.plusMap f g) = P.comp g (P.snd A B) := P.snd_pair ..
-
 @[simp] theorem plusMap_inl (f : Hom A C) (g : Hom B D) :
     P.comp (P.plusMap f g) (P.inl A B) = P.comp (P.inl C D) f := by
   simp [plusMap, pair, add_comp, comp_assoc]
@@ -93,15 +88,6 @@ def plusMap (f : Hom A C) (g : Hom B D) : Hom (P.plus A B) (P.plus C D) :=
 @[simp] theorem plusMap_inr (f : Hom A C) (g : Hom B D) :
     P.comp (P.plusMap f g) (P.inr A B) = P.comp (P.inr C D) g := by
   simp [plusMap, pair, add_comp, comp_assoc]
-
-@[simp] theorem plusMap_pair (f : Hom A C) (g : Hom B D)
-    {X} (i : Hom X A) (j : Hom X B) :
-    P.comp (P.plusMap f g) (P.pair i j) = P.pair (P.comp f i) (P.comp g j) := by
-  simp [plusMap, pair_comp, comp_assoc]
-
-@[simp] theorem copair_plusMap {X} (i : Hom C X) (j : Hom D X) (f : Hom A C) (g : Hom B D) :
-    P.comp (P.copair i j) (P.plusMap f g) = P.copair (P.comp i f) (P.comp j g) := by
-  simp [copair, add_comp, comp_assoc]
 
 @[simp] theorem plusMap_id (A B) :
     P.plusMap (P.id A) (P.id B) = P.id _ := by simp [plusMap]

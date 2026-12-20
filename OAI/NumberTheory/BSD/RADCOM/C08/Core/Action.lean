@@ -35,10 +35,6 @@ lemma continuous (h : Φ.Orbit A x) : Continuous x := Basic.continuous h
 lemma cheap (h : Φ.Orbit A x) : W.Cheap A Z.early x := Basic.cheap h
 lemma len_eq (h : Φ.Orbit A x) (z) : len (x z) = len (x 1) := Basic.length h z
 
-lemma early (h : Φ.Orbit A x) (h' : W.Visible A Y) :
-    Tendsto (fun z => len (x z ⊓ Y)) Z.early (𝓝 (⨅ z, len (x z ⊓ Y))) :=
-  Basic.early h h'
-
 lemma shift (h : Φ.Orbit A x) (z) : Φ.Orbit A (fun y => x (z * y)) :=
   Basic.shift h z
 
@@ -93,21 +89,7 @@ lemma uniformContinuous (h : Φ.Orbit A x) : UniformContinuous x := by
   rw [← e]
   exact he _ b
 
-lemma len_inf_inv (h : Φ.Orbit A x) (h' : Φ.Orbit A y) (z) :
-    len (x z ⊓ y 1) = len (y z⁻¹ ⊓ x 1) := by
-  rw [inf_comm _ (x 1)]
-  simpa using ((h.shift z).inf h').len_eq z⁻¹ |>.symm
-
-lemma late (h : Φ.Orbit A x) (h' : Φ.Orbit A y) :
-    Tendsto (fun z => len (x z ⊓ y 1)) Z.late (𝓝 (⨅ z, len (x z ⊓ y 1))) := by
-  simp only [h.len_inf_inv h']
-  rw [Function.Surjective.iInf_comp inv_surjective (fun z => len (y z ⊓ x 1))]
-  exact (h'.early (h.visible 1)).comp Z.tendsto_inv_late
-
 end Orbit
-
-lemma orbit_iff : Φ.Orbit A x ↔ Φ.Core A (x 1) ∧ Φ.tr A (x 1) = x :=
-  ⟨fun h => ⟨h.core _, funext (h.tr_eq rfl)⟩, fun ⟨h,e⟩ => e ▸ h.orbit⟩
 
 lemma isClosed_core (Φ : CoreAction W G) [Φ.Basic] (A : W.C.Ob) :
     IsClosed {X | Φ.Core A X} := Basic.closed _
@@ -198,22 +180,10 @@ lemma tr_tr_inv (h : Φ.Core A X) (z) : Φ.tr A (Φ.tr A X z) z⁻¹ = X := by
 lemma tr_inv_tr (h : Φ.Core A X) (z) : Φ.tr A (Φ.tr A X z⁻¹) z = X := by
   rw [h.tr_tr, inv_mul_cancel, h.tr_one]
 
-lemma early (h : Φ.Core A X) (h' : W.Visible A Y) :
-    Tendsto (fun z => len (Φ.tr A X z ⊓ Y)) Z.early (𝓝 (⨅ z, len (Φ.tr A X z ⊓ Y))) :=
-  h.orbit.early h'
-
-lemma late (h : Φ.Core A X) (h' : Φ.Core A Y) :
-    Tendsto (fun z => len (Φ.tr A X z ⊓ Y)) Z.late (𝓝 (⨅ z, len (Φ.tr A X z ⊓ Y))) := by
-  simpa only [h'.tr_one] using h.orbit.late h'.orbit
-
 end Core
 
 section InfSup
 variable [W.Metric] {ι : Sort*} [Nonempty ι] {F : ι → W.G.Cut}
-
-omit [W.Metric] [Nonempty ι] in
-lemma bddAbove_range (h : ∀ i, Φ.Core A (F i)) : BddAbove (Set.range F) :=
-  ⟨_, Set.forall_mem_range.mpr (fun i => (h i).le)⟩
 
 lemma core_iInf (h : ∀ i, Φ.Core A (F i)) : Φ.Core A (⨅ i, F i) :=
   closed_ciInf (Φ.isClosed_core A) (fun _ _ => Core.inf) ⟨⊥, fun _ _ => bot_le⟩ h
@@ -231,26 +201,10 @@ lemma tr_iInf (h : ∀ i, Φ.Core A (F i)) (z) :
 
 end InfSup
 
-section Continuity
-
-variable {ι : Type*} {l : Filter ι} {x : ι → W.G.Cut} {v : ι → Z G}
-
-lemma Core.tendsto_tr (h : Φ.Core A X) (hc : ∀ᶠ i in l, Φ.Core A (x i))
-    (hx : Tendsto x l (𝓝 X)) (hv : Tendsto v l (𝓝 z)) :
-    Tendsto (fun i => Φ.tr A (x i) (v i)) l (𝓝 (Φ.tr A X z)) := by
-  apply ((h.continuous.tendsto z).comp hv).congr_dist
-  refine (tendsto_iff_dist_tendsto_zero.mp hx).congr' ?_
-  filter_upwards [hc] with i hi
-  simp only [Function.comp_apply, h.dist_tr hi, dist_comm X]
-
-end Continuity
-
 namespace Code
 
 lemma neutral (h : Φ.Code A X) : W.Neutral A := h.core.neutral
 lemma bundle (h : Φ.Code A X) : W.Bundle A := h.core.bundle
-lemma visible (h : Φ.Code A X) : W.Visible A X := h.core.visible
-lemma host (h : Φ.Code A X) : W.Host A X := h.core.host
 lemma le (h : Φ.Code A X) : X ≤ (W.η.ob A).full := h.core.le
 
 variable [Φ.Scaling]

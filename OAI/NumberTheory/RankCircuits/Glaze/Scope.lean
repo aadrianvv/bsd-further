@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: grid definitions moved. radix chosen dyadic.
 public import OAI.NumberTheory.RankCircuits.Glaze.Trim
@@ -121,10 +122,6 @@ lemma radix_fine : z.logSize p.radix =ₐ[z.sharp.v] p.w := by
   have hi := div_le_div_of_nonneg_right p.log_bounds.2.2 (show (0:ℝˢ) ≤ z.n by trop)
   rw [add_div] at hi
   rw [pay,mul_div_cancel_left₀ _ (by trop)] at lo hi
-  trop
-
-lemma radix_width : z.logSize p.radix =ₐ[z.G.v] p.w := by
-  have := p.radix_fine
   trop
 
 @[internal] def snap (A : z.realGrid) : z.intGrid :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Strict
 
@@ -31,12 +32,5 @@ theorem StrictWidth.ready_nsmul (h : E.StrictWidth I c L W) {n : ℕ} (hn : 2 �
       ← mul_smul (2:ℕ), ← mul_smul (4:ℕ)] at r
   rw [mul_pow]
   exact r
-
-/-- Comparison when widths match. -/
-theorem StrictWidth.ready_of_eq {M : Line (E.powX A c)}
-    (h : E.StrictWidth I c L W) (k : E.StrictWidth I c M W) {n : ℕ} (hn : 2 ∣ n) :
-    ((M-L).pull (n • 𝟙 _)).Ready 0 := by
-  rw [Line.pull_sub]
-  exact (h.ready_nsmul hn).trans (k.ready_nsmul hn).symm
 
 end OAI.NumberTheory.BSD.RADCOM.Curve

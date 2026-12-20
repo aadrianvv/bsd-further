@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Config.Syntax
@@ -16,11 +17,6 @@ def region (I : Band) : Set ℝ := Set.Ioo I.a I.b
 instance : Membership ℝ Band := ⟨fun I x => x ∈ I.region⟩
 
 theorem mem {x : ℝ} : x ∈ I ↔ I.a < x ∧ x < I.b := Iff.rfl
-
-theorem mem_region {x : ℝ} : x ∈ I.region ↔ x ∈ I := Iff.rfl
-
-theorem positive {I : Band} {x : ℝ} (h : x ∈ I) : 0 < x :=
-  I.pos.trans ((I.mem).mp h).1
 
 /-- Strictly interior band. -/
 def Inside : Prop := J.a < I.a ∧ I.b < J.b
@@ -78,19 +74,9 @@ theorem mul_mem_scale (h : 0 < t) (x : ℝ) :
   · rw [a_scale _ zero_lt_one, one_mul]
   · rw [b_scale _ zero_lt_one, one_mul]
 
-open scoped Pointwise in
-theorem region_scale (h : 0 < t) : (I.scale t).region = t • I.region := by
-  ext x
-  obtain ⟨x,rfl⟩ : ∃ y, x = t • y :=
-    ⟨_,(smul_inv_smul₀ h.ne' x).symm⟩
-  rw [Set.smul_mem_smul_set_iff₀ h.ne']
-  exact I.mul_mem_scale h x
-
 instance : HasSubset Band := ⟨fun I J => ∀ ⦃x : ℝ⦄, x ∈ I → x ∈ J⟩
 
 variable {I J} {K : Band}
-
-theorem subset_region : I ⊆ J ↔ I.region ⊆ J.region := Iff.rfl
 
 theorem subset_iff : I ⊆ J ↔ J.a ≤ I.a ∧ I.b ≤ J.b :=
   Set.Ioo_subset_Ioo_iff I.lt
@@ -101,21 +87,12 @@ theorem Inside.subset (h : I.Inside J) : I ⊆ J :=
 theorem Inside.trans_superset (h : I.Inside J) (h' : J ⊆ K) : I.Inside K :=
   ⟨(subset_iff.mp h').1.trans_lt h.1,h.2.trans_le (subset_iff.mp h').2⟩
 
-theorem Inside.trans_subset (h : I.Inside J) (h' : K ⊆ I) : K.Inside J :=
-  ⟨h.1.trans_le (subset_iff.mp h').1,(subset_iff.mp h').2.trans_lt h.2⟩
-
 theorem Inside.trans (h : I.Inside J) (h' : J.Inside K) : I.Inside K :=
   h.trans_superset h'.subset
 
 theorem scale_inside_scale (h : 0 < t) :
     (I.scale t).Inside (J.scale t) ↔ I.Inside J := by
   simp [Inside, a_scale _ h, b_scale _ h, mul_lt_mul_iff_right₀ h]
-
-theorem Inside.exists_between (h : I.Inside J) :
-    ∃ K, I.Inside K ∧ K.Inside J := by
-  obtain ⟨c,hc,hci⟩ := _root_.exists_between h.1
-  obtain ⟨d,hid,hd⟩ := _root_.exists_between h.2
-  exact ⟨⟨c,d,J.pos.trans hc,hci.trans (I.lt.trans hid)⟩,⟨hci,hid⟩,⟨hc,hd⟩⟩
 
 theorem exists_inside {x : ℝ} (h : x ∈ I) :
     ∃ K : Band, K.Inside I ∧ x ∈ K := by

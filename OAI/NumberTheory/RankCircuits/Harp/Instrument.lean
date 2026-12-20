@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -117,21 +118,6 @@ variable {A : Arena topS} {V : A.Obj} (D : Instrument E V)
 
 /-- Scored charge (dense, at Top). -/
 abbrev dense := D.band (topAudible 0)
-
-theorem dense_chord (u q hq) (qp : Literal E q) :
-    D.dense (chord u q hq) =
-      topS.res ((4 * q)⁻¹) • D.dense (dual u) := by
-  rw [dense, band_chord, octaveTotal_dense E qp]
-  congr 1
-  convert Loss.rsum_spike (rungZero E) (D.dense (dual u)) using 1
-  congr 1
-  funext i
-  rw [band_partChord,qp.emit,
-    show hval i = 0 ↔ rungZero E = i by standardize; rw [Fin.ext_iff,eq_comm]]
-  split
-  · subst i
-    rw [val_rungZero,octave_zero,show (1:ℕˢ) • u = u by standardize; simp]
-  · rfl
 
 end Instrument
 end OAI.NumberTheory.RankCircuits.Harp

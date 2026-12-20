@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Core
@@ -61,8 +62,6 @@ lemma down (h : Cap c v s t x a) (le : y ≤ x) : Cap c v s t y a :=
 
 lemma via (h : Cap c v s t x a) (g : Cap c v s (t+x) y b) : Cap c v s t y (a+b) :=
   (h.chain g).down Test.snd_le
-
-lemma eval (h : Cap c v s 0 x a) : c.Q v s x ≤ a := by simpa using h 0
 
 lemma of_sep [Fintype ι] {d : ℝ} {β : ι → Type}
     (z : ∀ i, c.Ω → β i) (b : ι → ℝ)

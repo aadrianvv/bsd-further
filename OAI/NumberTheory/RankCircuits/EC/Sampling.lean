@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Weight
 public import OAI.NumberTheory.RankCircuits.EC.Parameter
@@ -122,16 +123,6 @@ lemma avoid_points {ι : Type*} [Fintype ι] (P : ι → Pt) :
   have : NeZero k := ⟨by rintro rfl; simp at l⟩
   obtain ⟨i,b⟩ := E.avoidance w _ (by mist only) h P (by rw [Grid.card]; exact l)
   exact ⟨_,b⟩
-
-lemma vanish_bound (hf : E.T.Sec d z f) {R} (h : ∀ x, w.v (f x) / E.weight w d z x ≤ R)
-    {y} (hy : f y = 0) (x) :
-    w.v (f x) / E.weight w d z x ≤
-      R * (E.slack w ^ 3 * w.loss (d.toNat + 1)) ^ d.toNat * E.rho w (pr x - pr y) := by
-  obtain ⟨k,l,s⟩ := E.packing w d.toNat
-  have : NeZero k := ⟨by rintro rfl; simp at l⟩
-  simp_rw [← Grid.pr_up] at s
-  exact (E.sample_bound w _ (by mist only) s hf (by rw [Grid.card]; exact l)
-    (fun _ ↦ h _) x).2 y hy
 
 /-! ## Unit fill at standard places -/
 

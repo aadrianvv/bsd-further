@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Rules
@@ -58,10 +59,6 @@ lemma packet_indep (hw : 0 ≤ w) {B : κ → Box} (hm : ∀ i, (B i).mass ≤ w
   apply iSupIndep_iff_len.mpr
   rw [p.len_join_packet hw B C hd, min_eq_right hs]
   simp_rw [p.packet_len (hm _)]
-
-omit [T.Slots] in
-lemma packet_univ (w : ℝ) (B : Box) :
-    p.packet w B univ = ⨆ g, T.slot p.dim w B g := by simp [packet]
 
 lemma complemented_inside [T.Act] (hw : B.mass ≤ w)
     (C : Set T.Color) {x : T.Color → p.L w}

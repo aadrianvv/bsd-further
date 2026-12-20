@@ -197,8 +197,6 @@ end Sized
 
 namespace Tight
 
-lemma le (h : Tight L U) : L ≤ U := h.sized.le
-
 lemma refl (L : Submodule (Ainf p) M) : Tight L L := ⟨_,.refl⟩
 
 lemma trans (h : Tight L U) (g : Tight U V) : Tight L V :=

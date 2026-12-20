@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.Obj
 
@@ -111,11 +112,6 @@ lemma germ (u : Filter ι)
       rw [← Iso.gate_sum, ← Iso.gate_sum, ih _ (Rows.Gate.sum _ h)]
       filter_upwards [k] with i hi
       simp [Rows.Gate.sum, hi]
-
-lemma sum_mono (b : Bal A B) {P P' : Obj E A L} {Q Q' : Obj E B L}
-    (hp : P ≤ P') (hq : Q ≤ Q') :
-    sum b P Q ≤ sum b P' Q' := by
-  rw [← sup_eq_right, ← sum_sup, sup_eq_right.mpr hp, sup_eq_right.mpr hq]
 
 lemma ten_sum (b : Bal A B) (P : Obj E A L) (Q : Obj E B L) (T : Obj E C M) :
     iso (.prodAdd C A B) (ten T (sum b P Q)) =

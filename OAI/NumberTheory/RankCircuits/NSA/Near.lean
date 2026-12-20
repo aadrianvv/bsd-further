@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.NSA.Scale
@@ -97,9 +98,6 @@ theorem Near.tendsto (h : Near x a) : Tendsto id (hyperFilter x) (𝓝 a) :=
 
 theorem Near.ns (h : Near x a) : NS x := ⟨a, h⟩
 
-theorem Near.unique [T2Space A] (h : Near x a) {b : A} (k : Near x b) : a = b :=
-  tendsto_nhds_unique h.tendsto k.tendsto
-
 theorem Near.mem_of_closed (h : Near x a) {S : Set A} (hc : IsClosed S) (hx : HoldsSet S x) :
     a ∈ S := hc.mem_of_tendsto h.tendsto hx
 
@@ -145,8 +143,6 @@ theorem near_of_compact {K : Set A} (hK : IsCompact K) (hx : HoldsSet K x) :
 theorem ns_of_compact {K : Set A} (hK : IsCompact K) (hx : HoldsSet K x) : NS x :=
   (near_of_compact hK hx).choose_spec.2.ns
 
-theorem ns_of_compactSpace [CompactSpace A] (x : Hy A) : NS x :=
-  ns_of_compact isCompact_univ (by standardize; trivial)
 end Topology
 
 section Metric
@@ -225,12 +221,6 @@ theorem hdist_comm (x y : Hy A) : hdist x y = hdist y x := by standardize; exact
 theorem hdist_triangle (x y z : Hy A) : hdist x z ≤ hdist x y + hdist y z := by
   standardize; exact dist_triangle ..
 
-theorem Near.congr {x y : Hy A} {a : A} (h : Near x a) (k : NSA.hdist x y ≺ 1) :
-    Near y a := by
-  rw [hdist_comm] at k
-  rw [near_iff_hdist] at h ⊢
-  have := hdist_triangle y x (std a)
-  trop
 end
 
 end OAI.NumberTheory.RankCircuits.NSA

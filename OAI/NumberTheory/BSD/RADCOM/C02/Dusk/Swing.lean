@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.DigitAPI
 import OAI.NumberTheory.RankCircuits.Momentum.Homogeneous
@@ -65,16 +66,3 @@ lemma swing_integral (h : E → ℝ) :
     map_Λ E (scale_pos ..), integral_smul_measure, smul_eq_mul,
     ENNReal.toReal_ofReal (scale_pos ..).le, scale_neg,
     mul_inv_cancel_left₀ (scale_ne _ _)]
-
-
-lemma mass_smul (U : Set E) {c : ℝ} (hc : 0 < c) :
-    (Λ E).real (c • U) = c⁻¹ * (Λ E).real U := by
-  have hi : 0 < c⁻¹ := inv_pos.mpr hc
-  have em : MeasurableEmbedding (c⁻¹ • · : E → E) :=
-    (Homeomorph.smulOfNeZero _ hi.ne').measurableEmbedding
-  have e : c • U = (c⁻¹ • ·) ⁻¹' U := by
-    ext q
-    simp [Set.mem_smul_set_iff_inv_smul_mem₀ hc.ne']
-  rw [e, Measure.real,← em.map_apply, map_Λ E hi,
-    Measure.smul_apply, smul_eq_mul, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal hi.le, Measure.real]

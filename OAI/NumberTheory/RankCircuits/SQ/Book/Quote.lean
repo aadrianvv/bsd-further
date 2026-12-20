@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -38,8 +39,6 @@ section
 omit [Soundness]
 
 variable (k)
-@[legal] theorem legal_bid : Legal k.bid := by unfold bid; legal
-@[legal] theorem legal_share : Legal k.share := by unfold share; legal
 @[legal] theorem legal_rebate : Legal k.rebate := by unfold rebate; legal
 
 theorem rebate_nonneg (s U X) : 0 ≤ k.rebate s U X := by

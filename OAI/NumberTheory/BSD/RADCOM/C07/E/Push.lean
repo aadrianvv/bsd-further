@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Ready
@@ -65,22 +66,6 @@ theorem Valid.pushLaw (h : F.Valid) (f : W.Strong V) [f.Here] : F.PushLaw f :=
 theorem Valid.rightLaw (h : F.Valid) {A} (ha : W.Neutral A) (hp : 0 < W.r A) :
     F.RightLaw A :=
   PushThm.right h ha hp
-
-theorem Seeded.push (h : F.Seeded R) (f : W.Strong V) [f.Here] :
-    (F.push f).Seeded (R.push f) :=
-  (h.pushLaw f).seeded h
-
-theorem Seeded.right (h : F.Seeded R) {A} (ha : W.Neutral A) (hp : 0 < W.r A) :
-    (F.right A).Seeded R :=
-  (h.rightLaw ha hp).seeded h
-
-theorem Prefull.push (h : F.Prefull R) (f : W.Strong V) [f.Here] :
-    (F.push f).Prefull (R.push f) :=
-  (h.pushLaw f).prefull h
-
-theorem Prefull.right (h : F.Prefull R) {A} (ha : W.Neutral A) (hp : 0 < W.r A) :
-    (F.right A).Prefull R :=
-  (h.rightLaw ha hp).prefull h
 
 theorem Ready.push (h : F.Ready R) (f : W.Strong V) [f.Here] :
     (F.push f).Ready (R.push f) :=

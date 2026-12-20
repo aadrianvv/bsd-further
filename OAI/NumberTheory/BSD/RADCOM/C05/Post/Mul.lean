@@ -209,10 +209,6 @@ theorem arrow_plus (t e) :
   exact plus_block c.shape d.shape
     (fun i => (((c ⊞ d).lane i).grid W t).arrow e)
 
-theorem d_plus (t F p A) :
-    ((c ⊞ d).grid W t).d F p A = (c.grid W t).d F p A ⊞ (d.grid W t).d F p A :=
-  arrow_plus c d W t (.wall F p A)
-
 theorem mul_plus (t u F G A B) :
     (c ⊞ d).mul W t u F G A B =
     (c.mul W t u F G A B ⊞ d.mul W t u F G A B) ⊚

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 import Mathlib.Algebra.QuadraticDiscriminant
@@ -54,9 +55,6 @@ structure Repaint (z w : Ink) : Prop where
   tiny : S.r.Tiny (R.q (w-z))
 
 variable {R} {z w : Ink}
-
-theorem Mark.self (m : R.Mark z) : R.Repaint z z :=
-  ⟨m,m.paint,by rw [show z-z=0 by standardize; simp,q_zero]; trop -triggers⟩
 
 namespace Repaint
 variable (h : R.Repaint z w)

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.HPerm
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Arena
 
-
 open NSA Growth
 set_option synthInstance.maxSize 4096
 universe u

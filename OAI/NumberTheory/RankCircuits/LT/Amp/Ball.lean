@@ -82,11 +82,6 @@ end Spot
 lemma Place.ballG_compact (v : Place K) : IsCompact (v.ballG : Set (GL2 v.F)) :=
   v.spot.ballG_compact
 
-lemma Place.ballG_open (v : Place K) (h : v.row ≠ none) : IsOpen (v.ballG : Set (GL2 v.F)) := by
-  rcases v with ⟨_|p,v⟩
-  · exact (h rfl).elim
-  exact v.ballG_open
-
 namespace B
 
 @[simp] lemma ballG_none : ballG K none = ⊥ := by simp [ballG]

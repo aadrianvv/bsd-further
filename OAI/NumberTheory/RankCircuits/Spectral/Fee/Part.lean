@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -28,9 +29,6 @@ structure Part (S : Set V.Aut) (L M : Loss V) : Prop where
 lemma Mute.refl (h : Mute S L) : Part S L L :=
   ⟨h, 0, mute_zero, (add_zero _).symm⟩
 
-lemma Mute.rflPart (h : Mute S L) (e : L = M) : Part S L M :=
-  e ▸ h.refl
-
 lemma Mute.part_zero (h : Mute S M) : Part S (0 : Loss V) M :=
   ⟨mute_zero, M, h, (zero_add _).symm⟩
 
@@ -49,10 +47,6 @@ lemma big (h : Part S L M) : Mute S M := by
 lemma le (h : Part S L M) (X) : L X ≤ M X := by
   obtain ⟨R,_,rfl⟩ := h.split
   rw [add_apply]; cash
-
-lemma mono (h : Part S L M) (e : S ⊆ T) : Part T L M := by
-  obtain ⟨R,r,rfl⟩ := h.split
-  exact (h.small.mono e).inl (r.mono e)
 
 lemma trans (h : Part S L M) (g : Part S M N) : Part S L N := by
   obtain ⟨_,s,rfl⟩ := g.split

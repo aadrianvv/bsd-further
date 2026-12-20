@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Cost
@@ -22,8 +23,6 @@ abbrev Pool (s : Slot) : z.main.H.View gS :=
   (z.main.pool s hiSlot).volView gS (by trop)
 
 @[legal] theorem legal_Pool : Legal z.Pool := by unfold Pool; legal
-
-example (s : Slot) : z.main.G.Small (z.main.hitIdx s hiSlot) := inferInstance
 
 end
 

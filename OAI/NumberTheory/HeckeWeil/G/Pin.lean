@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Decor
 public import OAI.NumberTheory.HeckeWeil.G.Focus
@@ -99,9 +100,5 @@ abbrev Stage.Pins.trim (p : S.Pins r) : S.trim.Pins r where
 
 /-! Web.decor.pull (Decor.lift ..) computes as pullback along
 the undecorated recoding. -/
-
-example (p : S.Pins r) : S.pinned.X.pull p.lift = S.X.pull r := rfl
-
-example (p : S.Pins r) (v : P) : (S.pinned.Y v).pull p.lift = (S.Y v).pull r := rfl
 
 end OAI.NumberTheory.HeckeWeil.G

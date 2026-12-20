@@ -136,8 +136,6 @@ def trans (e : Ext G H) (f : Ext H I) : Ext G I where
     (e.trans f).pe = e.pe.trans f.pe := rfl
 @[simp] theorem trans_refl (e : Ext G H) : e.trans (.refl H) = e := rfl
 @[simp] theorem refl_trans (e : Ext G H) : (refl G).trans e = e := rfl
-theorem trans_assoc (e : Ext G H) (f : Ext H I) (g : Ext I J) :
-    (e.trans f).trans g = e.trans (f.trans g) := rfl
 
 end Ext
 

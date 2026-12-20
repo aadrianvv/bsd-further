@@ -106,8 +106,6 @@ def K := w.T false + w.T true
 
 theorem L_apply (z) : w.L z = (w.x z.1, w.y z.2) := rfl
 
-theorem c_apply (z) : w.c z = A.c (w.L z) := rfl
-
 theorem c_xy (z) : w.c z = w.cxy z.1 z.2 := rfl
 
 theorem pol_xy (z z') :

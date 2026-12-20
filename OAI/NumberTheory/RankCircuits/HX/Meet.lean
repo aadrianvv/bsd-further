@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Pi
@@ -143,17 +144,8 @@ theorem meet_mono (h : ∀ i, U i ≤ V i) (hV : Legal V := by legal) :
   le_meet fun i => (meet_le U i).trans (h i)
 
 
-theorem leAt_meet_iff [s.q.Small I] {W : X.Sub}
-    (hU : Legal U := by legal) :
-    (W ⊆[s] ⋀ₕ i, U i) ↔ ∀ i, W ⊆[s] U i := by
-  simp only [leAt_iff,mem_meet hU]; exact ⟨fun h i _ hx => h hx i, fun h _ hx i => h i hx⟩
-
 @[simp] theorem meet_top : (⋀ₕ _ : I, (⊤ : X.Sub)) = ⊤ := by
   ext; simp (disch := licit)
-
-theorem meet_inf (hU : Legal U := by legal) (hV : Legal V := by legal) :
-    (⋀ₕ i, (U i ⊓ V i)) = (⋀ₕ i, U i) ⊓ (⋀ₕ i, V i) := by
-  ext; simp (disch := licit) [forall_and]
 
 theorem pi_eq_meet {U : ∀ i, (A i).Sub}
     (hA : Legal A := by legal) (hU : Legal U := by legal) :

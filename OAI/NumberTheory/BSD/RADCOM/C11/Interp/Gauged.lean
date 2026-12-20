@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Interp.Sec
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Sigma
@@ -25,16 +26,12 @@ section
 variable {S : Type*} [Finite S]
   (t : S → I → Γ) (e : Matrix J J P.aff.Fn) (row : S → Matrix Unit J (mp I).Fn)
 
-theorem gaugedArr_on : P.gaugedArr t e row :ₒ W.cols J ⟶ W.cols S := ⟨rfl,rfl⟩
-
 @[simp] theorem src_gaugedArr : (P.gaugedArr t e row).src = W.cols J := rfl
 @[simp] theorem tgt_gaugedArr : (P.gaugedArr t e row).tgt = W.cols S := rfl
 
 /-- Columnwise gauge isomorphism. -/
 @[expose] def gaugeCols : C.Arr :=
   (W.colsStack S).diag (W.colsStack S) (fun x => P.arrow (t x))
-
-theorem gaugeCols_on : P.gaugeCols t :ₒ W.cols S ⟶ W.cols S := ⟨rfl,rfl⟩
 
 theorem iso_gaugeCols : (P.gaugeCols t).Iso :=
   (Stack.iso_diag_iff _ _ (fun _ => Ob.Hom.on _)).mpr (fun _ => Ob.Hom.iso_coe_unit _)

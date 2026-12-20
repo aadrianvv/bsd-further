@@ -106,18 +106,6 @@ theorem sum {s : Finset β} {F G : β → α → ℝ} (h : ∀ i ∈ s, F i ≤�
     exact (h i (Finset.mem_insert_self ..)).add
       (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
-theorem max (hfg : f ≤ᵃ[l] g) (hhk : h ≤ᵃ[l] k) :
-    (fun x => max (f x) (h x)) ≤ᵃ[l] (fun x => max (g x) (k x)) :=
-  fun ε hε => ((hfg ε hε).and (hhk ε hε)).mono fun _ hx => by
-    rw [← max_add_add_right]
-    exact max_le_max hx.1 hx.2
-
-theorem min (hfg : f ≤ᵃ[l] g) (hhk : h ≤ᵃ[l] k) :
-    (fun x => min (f x) (h x)) ≤ᵃ[l] (fun x => min (g x) (k x)) :=
-  fun ε hε => ((hfg ε hε).and (hhk ε hε)).mono fun _ hx => by
-    rw [← min_add_add_right]
-    exact min_le_min hx.1 hx.2
-
 theorem mul_of_bdd (hfg : f ≤ᵃ[l] g)
     (hn : ∀ᶠ x in l, 0 ≤ h x) (hb : IsBoundedUnder (· ≤ ·) l h) :
     (fun x => h x * f x) ≤ᵃ[l] (fun x => h x * g x) := by
@@ -160,10 +148,6 @@ theorem _root_.Filter.Tendsto.ge_ale (hf : Tendsto f l (𝓝 a)) :
     (fun _ => a) ≤ᵃ[l] f := by
   simpa using hf.neg.ale.neg
 
-theorem of_tendsto (hf : Tendsto f l (𝓝 a)) (hg : Tendsto g l (𝓝 b)) (hab : a ≤ b) :
-    f ≤ᵃ[l] g :=
-  hf.ale.trans ((const hab).trans hg.ge_ale)
-
 theorem le [l.NeBot] (hfg : f ≤ᵃ[l] g)
     (hf : Tendsto f l (𝓝 a)) (hg : Tendsto g l (𝓝 b)) : a ≤ b :=
   (hf.ge_ale.trans (hfg.trans hg.ale)).le_const
@@ -201,19 +185,6 @@ theorem const_right_limit [m.NeBot] {v : β → ℝ}
     (hv : Tendsto v m (𝓝 a)) (h : ∀ᶠ i in m, f ≤ᵃ[l] (fun _ => v i)) :
     f ≤ᵃ[l] (fun _ => a) := by
   simpa using (const_left_limit hv.neg (h.mono fun _ hi => hi.neg)).neg
-
-theorem exists_ge_tendsto (hfa : f ≤ᵃ[l] (fun _ => a)) :
-    ∃ g, Tendsto g l (𝓝 a) ∧ ∀ x, f x ≤ g x :=
-  ⟨fun x => Max.max (f x) a, tendsto
-    (of_forall fun _ => le_max_right _ _)
-    (by simpa using hfa.max (.refl (fun _ => a))),
-    fun _ => le_max_left _ _⟩
-
-theorem exists_le_tendsto (haf : (fun _ => a) ≤ᵃ[l] f) :
-    ∃ g, Tendsto g l (𝓝 a) ∧ ∀ x, g x ≤ f x :=
-  ⟨fun x => Min.min (f x) a, tendsto
-    (by simpa using haf.min (.refl (fun _ => a)))
-    (of_forall fun _ => min_le_right _ _), fun _ => min_le_left _ _⟩
 
 end ALE
 end OAI.NumberTheory.BSD.RADCOM

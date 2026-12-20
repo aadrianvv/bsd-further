@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Primitives
 
@@ -16,16 +17,6 @@ attribute [rich] IsInternal.pair_internal
 
 /- Reindexed primitive contexts. -/
 variable {D : I → Obj.{v}}
-
-@[rich] theorem IsInternal.boxed_slot_pullback (h : IsInternal D)
-    {J : Obj} {r : J → Extend D} (hr : IsInternal r) :
-    Boxed (fun j => h.slot (r j)) :=
-  h.boxed_slot.pull hr
-
-@[rich] theorem IsInternal.index_pullback (h : IsInternal D)
-    {J : Obj} {r : J → Extend D} (hr : IsInternal r) :
-    IsInternal (fun j => Extend.index (D := D) (r j)) :=
-  h.index_internal.comp hr
 
 namespace Boxed
 variable {E : I → Obj}
@@ -66,23 +57,6 @@ domain and codomain families. -/
       ∀ k : ∀ j, D (r j), Boxed k → Boxed (fun j => f (r j) (k j))) :
     Boxed (fun i => ipack (f i)) :=
   pack hD hE (hf _ _ hD.index_internal _ hD.boxed_slot)
-
-@[rich] theorem opacked (hD : IsInternal D) (hE : IsInternal E)
-    (hf : ∀ (J : Obj.{max u v}) (r : J → I), IsInternal r →
-      ∀ k : ∀ j, D (r j), Boxed k → Boxed (fun j => f (r j) (k j))) :
-    Boxed (fun i => opack (f i)) :=
-  packed hD hE hf
-
-@[rich] theorem opackedOn (hD : IsInternal D) (hE : IsInternal E)
-    (p : ∀ i, IPred (D i))
-    (hf : ∀ (J : Obj.{max u v}) (r : J → I), IsInternal r →
-      ∀ k : ∀ j, D (r j), Boxed k → Boxed (fun j => f (r j) (k j))) :
-    Boxed (fun i => opackOn (p i) (f i)) := by
-  obtain ⟨g,hg,e⟩ := packed_exists hD hE (hf _ _ hD.index_internal _ hD.boxed_slot)
-  convert hg using 1
-  exact funext fun i => by
-    rw [← funext (e i),opackOn,ite_eq_left (isInternal_arr _)]
-    exact opack_arr ..
 
 @[rich] theorem eq_pred {x y : ∀ i, D i} (hx : Boxed x) (hy : Boxed y) :
     IsPredicate (fun i => x i = y i) := by
@@ -142,12 +116,5 @@ variable {p : ∀ i, D i → Prop}
       (hD.apply_pair p i k).symm.trans (propext (e _))
   rw [eq]
   is_internal
-
-@[rich] theorem forall_ (hD : IsInternal D)
-    (h : ∀ (J : Obj.{max u v}) (r : J → I), IsInternal r →
-      ∀ k : ∀ j, D (r j), Boxed k → IsPredicate (fun j => p (r j) (k j))) :
-    IsPredicate (fun i => ∀ k, p i k) := by
-  simpa using (exists_ (p := fun i k => ¬p i k) hD
-    (fun _ _ hr _ hk => (h _ _ hr _ hk).neg)).neg
 
 end IsPredicate

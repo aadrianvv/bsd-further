@@ -71,16 +71,6 @@ lemma of_entries'
   · subst j; simpa only [Edges.coeff_diag] using hk i
   · simpa only [Edges.coeff_of_ne _ _ _ hij] using hq j i (Ne.symm hij)
 
-lemma of_entries (ha : 0 < a) (hk : Tendsto k l (𝓝 (widths a D)))
-    (hq : ∀ i j, i ≠ j → Tendsto (fun n => (A n i j).q) l (𝓝 (D j i)))
-    (he : ∀ i j, Tendsto (fun n => (A n i j).δ) l (𝓝 0))
-    (hm : ∀ i j, r i ≤ r j → Tendsto (fun n => (A n i j).comass) l (𝓝 0)) :
-    Centering a l r A k D := by
-  refine of_entries' (fun i => ?_) hq he hm
-  rw [← coe_widths_div ha]
-  exact (Quaternion.continuous_coe.tendsto _).comp
-    ((tendsto_pi_nhds.mp hk i).div_const _)
-
 lemma comp (h : Centering a l r A k D) {m : Filter β} {f : β → α} (hf : Tendsto f m l) :
     Centering a m r (fun n => A (f n)) (fun n => k (f n)) D :=
   ⟨h.err.comp hf, h.coeff.comp hf⟩

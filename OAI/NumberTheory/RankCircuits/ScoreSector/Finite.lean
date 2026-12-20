@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.ScoreSector.Mono
@@ -83,14 +84,6 @@ lemma sector_le_of_cofinal
   have hx {x} (h : x ∈ s) : x = f (g x) := by obtain ⟨a,rfl⟩ := hsf h; exact (he a).symm
   exact ⟨_, _, fun _ h => congrArg w (hx h), fun _ h => congrArg T (hx h),
     (P.sector_pull_le (fun y => w (f y)) (fun y => T (f y)) hg).trans hp⟩
-
-lemma sector_le_of_rectangle (hL : L.supp.Finite)
-    (h : ∀ (s : Set X) (hs : L.Rectangle s), s.Finite →
-      P.sector hs.layout (fun x => w x) (fun x => T x) ≤ z) :
-    P.sector L w T ≤ z := by
-  refine P.sector_le_of_cofinal fun u hu _ => ?_
-  obtain ⟨s, hus, hs, hfin⟩ := Layout.exists_rectangle hL hu
-  exact ⟨_, _, _, hs.local_val, fun x hx => ⟨⟨x,hus hx⟩,rfl⟩, h s hs hfin⟩
 
 lemma sector_le_of_contract_finsum (L : Layout S X) (hM : M.supp.Finite) (w : X → ℝ)
     {D : X × Y → K}

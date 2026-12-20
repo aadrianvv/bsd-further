@@ -65,10 +65,6 @@ lemma SplitMono.cancel (h : SplitMono f) {a b : Matrix m p R} (e : f*a=f*b) : a=
   let ⟨r,s⟩ := h
   by simpa only [← Matrix.mul_assoc, s, Matrix.one_mul] using congrArg (r * ·) e
 
-lemma SplitEpi.cancel (h : SplitEpi f) {a b : Matrix p n R} (e : a*f=b*f) : a=b :=
-  let ⟨r,s⟩ := h
-  by simpa only [Matrix.mul_assoc, s, Matrix.mul_one] using congrArg (· * r) e
-
 lemma SplitMono.transpose (h : SplitMono f) : SplitEpi fᵀ :=
   let ⟨r,s⟩ := h
   ⟨rᵀ, by rw [← Matrix.transpose_mul, s, Matrix.transpose_one]⟩
@@ -115,21 +111,6 @@ lemma Split.lift (h : Split f g) {a : Matrix n q R} (ha : g*a=0) :
   refine ⟨r*a, ?_⟩
   simpa only [Matrix.add_mul, Matrix.mul_assoc, ha, Matrix.mul_zero, add_zero, Matrix.one_mul]
     using congrArg (· * a) e
-
-lemma Split.desc (h : Split f g) {a : Matrix q n R} (ha : a*f=0) :
-    ∃ b : Matrix q p R, b*g=a := by
-  obtain ⟨_,r,s,_,_,e⟩ := h
-  refine ⟨a*s, ?_⟩
-  simpa only [Matrix.mul_add, ← Matrix.mul_assoc, ha, Matrix.zero_mul, zero_add, Matrix.mul_one]
-    using congrArg (a * ·) e
-
-lemma Split.of_diag (h : g*f=0) (mo : SplitMono f) (e : SplitEpi g)
-    {r : Matrix m n R} {s : Matrix n p R} (k : f*r+s*g=1) : Split f g := by
-  refine ⟨h,r,s,mo.cancel ?_,e.cancel ?_,k⟩
-  · simpa only [Matrix.add_mul, Matrix.mul_assoc, h, Matrix.mul_zero, add_zero,
-      Matrix.one_mul, Matrix.mul_one] using congrArg (· * f) k
-  · simpa only [Matrix.mul_add, ← Matrix.mul_assoc, h, Matrix.zero_mul, zero_add,
-      Matrix.one_mul, Matrix.mul_one] using congrArg (g * ·) k
 
 lemma SplitMono.card [Nontrivial R] (h : SplitMono f) :
     Fintype.card m ≤ Fintype.card n := by
@@ -228,10 +209,6 @@ lemma SplitEpi.of_local_map (φ : F) [IsLocalHom φ] (surj : Function.Surjective
     rw [Matrix.map_mul, show (Matrix.of t).map φ = _ from Matrix.ext ht, e]
   convert isUnit_one (M := S)
   exact ((φ : R →+* S).map_det _).trans ((congrArg Matrix.det e').trans Matrix.det_one)
-
-lemma SplitMono.of_local_map (φ : F) [IsLocalHom φ] (surj : Function.Surjective φ)
-    (h : SplitMono (f.map φ)) : SplitMono f :=
-  (SplitEpi.of_local_map (f := fᵀ) φ surj h.transpose).transpose
 
 lemma splitEpi_iff_surjective : SplitEpi f ↔ Function.Surjective (Matrix.toLin' f) := by
   constructor

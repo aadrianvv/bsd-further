@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mail.Dispatch
@@ -36,14 +37,6 @@ lemma sum_blend [Fintype α] (c : α → P.R) (x : α → L → 𝓞 K) :
   exact Finset.sum_congr rfl (fun a _ => (Algebra.smul_def (Over.ofL K (c a)) (P.κ _)).symm)
 
 variable {R : Ray P S} {w : World S p α}
-
-lemma solo [IsGalois ℚ K] [Fintype α] {h c} (fit : R.Fits h) (hc : c ∈ R.palette h w)
-    {x : α → L → 𝓞 K} (tag : ∀ σ i, X.Posted R w σ (fun a => x a i)) :
-    P.blend c x ∈ lanes L X.ghost ⊔ lanes L (P.crate R.D.k R.D.d) := by
-  rw [lanes_sup,mem_lanes]
-  intro i; rw [blend_apply]
-  exact X.dispatch fit hc (fun a => mem_lanes.mp (X.cast_lat (x a)) i) one_ne_zero (t := 1)
-    (fun σ => tag σ i) (by simp)
 
 variable [Fintype L] {X}
 variable {r : (L → P.F) →ₗ[P.T] (L → P.F)} {A : Gal(K/ℚ) → Matrix L L K}

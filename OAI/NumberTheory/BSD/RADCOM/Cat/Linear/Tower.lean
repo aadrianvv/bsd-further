@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Algebra.Rat
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Defs
@@ -68,21 +69,6 @@ def Arr.qsmul (q : ℚ) (f : C.Arr) : C.Arr :=
     let := Classical.choice h
     q • f
   else f
-
-lemma Arr.qsmul_on (q : ℚ) (f : C.Arr) : f.qsmul q :ₒ f.src ⟶ f.tgt := by
-  unfold Arr.qsmul
-  split
-  next h =>
-    let := Classical.choice h
-    change (q • f) :ₒ _ ⟶ _
-    exact ⟨rfl, ((Linear.scalar q).on _).tgt⟩
-  next => exact ⟨rfl, rfl⟩
-
-@[simp] lemma Arr.src_qsmul (q : ℚ) (f : C.Arr) : (f.qsmul q).src = f.src :=
-  (f.qsmul_on q).src
-
-@[simp] lemma Arr.tgt_qsmul (q : ℚ) (f : C.Arr) : (f.qsmul q).tgt = f.tgt :=
-  (f.qsmul_on q).tgt
 
 end rational
 

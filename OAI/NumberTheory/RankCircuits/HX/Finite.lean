@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -48,12 +49,6 @@ without changing types.
 -/
 
 variable {s : Obs G}
-
-example (U V : X.Sub) : U ⊆[s] V ↔ s.Vanish (U.leak V) := Obj.Sub.leAt_iff_vanish
-
-example {U V : X.Sub} (h : U ≤ V) (x y : X.El s) (hx : x ∈ₕ U) (hy : y ∈ₕ V) :
-    x + y ∈ₕ V :=
-  V.add_mem (h hx) hy
 
 /-!
 ## Maps, products, relations
@@ -106,27 +101,6 @@ for splitting quantified pairs. Membership lemmas named `mem_inf`,
 `hx_mem` or targeted rewrites.
 -/
 
-example (f : X ⟶ₕ Y) (g : X ⟶ₕ Z) :
-    (Hom.fst Y Z).comp (f.pair g) = f := by
-  ext; simp
-
-example (f : X ⟶ₕ Y) : f.graph.vert = ⊥ := by
-  ext; simp [eq_comm]
-
-example (f : X ⟶ₕ Y) (U : X.Sub) (x : X.El s) :
-    x ∈ₕ U → f x ∈ₕ f.image U := f.mem_image_of_mem
-
-example (R : (X ×ₕ Y).Sub) (S : (Y ×ₕ Z).Sub) :
-    (S.after R).dom ≤ R.dom := by
-  intro t x
-  simp [hx_mem]
-  rintro _ y h _
-  exact ⟨y,h⟩
-
-example (f : X ⟶ₕ Y) (g : X ⟶ₕ Z) (V : (Y ×ₕ Z).Sub) :
-    (f.pair g).preimage V = (g.pair f).preimage V.inv := by
-  ext; simp
-
 /-!
 ## Rank, leak
 
@@ -140,9 +114,6 @@ principle `Obj.Sub.leak_le`.
 testable at ⊤, dimension criteria. Also `f.inv h`, `f.monoLift g ..`,
 `f.epiDesc g ..`.
 -/
-
-example (f : X ⟶ₕ Y) (U : X.Sub) (V : Y.Sub) :
-    (f.image U).leak V = U.leak (f.preimage V) := f.leak_image U V
 
 /-!
 ## Subquotients
@@ -164,10 +135,6 @@ f.quoMap U V h          -- descends to quotients
 See `Quotient`.
 -/
 
-example (U : X.Sub) : U.proj.comp U.inc = 0 := by ext; simp
-
-example (U : X.Sub) : U.inc.ker = ⊥ := U.inc_injective.ker
-
 /-!
 ## Legality
 
@@ -182,15 +149,6 @@ Selections in legal families indexed by any `I`, internal type
 `y` legally. See `Obj.Sub.lift_dom`, `Hom.lift_image`,
 `Hom.lift_range`, `Zone.lift_image`.
 -/
-
-example :
-    Legal (fun (A B : C.Obj) (f : A ⟶ₕ B) (U : A.Sub) (V : B.Sub) =>
-      (V ⊓ f.image U).dim + V.leak (f.image U)) := by legal
-
-example {I : Obj.{0}} [Testable I] (U : I → X.Sub) (hU : Legal U)
-    (y : ∀ i, (U i).quo.El s) (hy : Legal y) :
-    ∃ x : I → X.El s, Legal x ∧ ∀ i, (U i).proj (x i) = y i :=
-  Hom.lift_range (fun i => (U i).proj) y (by simp [Hom.Surjective.range])
 
 /-!
 ## Wires

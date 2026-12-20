@@ -34,9 +34,6 @@ variable (z : Archive)
 @[simp] theorem mass_Z : z.Z.mass = 1 :=
   HX.Obj.mass_volView _ _ (z.main.volumeUnit_X_eq_dim z.main_slots)
 
-@[simp] theorem mass_Zg : z.Zg.mass = 1 :=
-  HX.Obj.mass_volView _ _ (z.main.volumeUnit_X_eq_dim z.main_slots)
-
 variable {s : Slot}
 
 theorem unit_stageView (hs : s.Good z.main.u) : (z.stageView s).unit = z.main.G.res s.mu :=
@@ -46,8 +43,6 @@ theorem mass_stageView (hs : s.Good z.main.u) : (z.stageView s).mass = 1 :=
   HX.Obj.mass_volView _ _ (z.main.volumeUnit_X_eq_dim hs)
 
 theorem unit_High : z.High.unit = z.main.G.res hiSlot.mu := z.unit_stageView z.main_slots
-
-@[simp] theorem mass_High : z.High.mass = 1 := z.mass_stageView z.main_slots
 
 end Archive
 end OAI.NumberTheory.RankCircuits

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Tape
 public import Mathlib.GroupTheory.Perm.ViaEmbedding
@@ -50,10 +51,3 @@ open NSA
 /-- Internal version of `act`. -/
 @[internal] def hact (S P : Obj.{0}) (B : ℕˢ) (g : HPerm S) : HPerm P :=
   ★(act S P B g)
-
-@[simp] theorem hact_one (S P B) : hact S P B 1 = 1 := by
-  standardize; exact map_one (act ..)
-
-theorem hact_mul (S P B g h) :
-    hact S P B (g*h) = hact S P B g * hact S P B h := by
-  standardize; exact map_mul (act ..) _ _

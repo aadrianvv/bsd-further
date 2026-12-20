@@ -48,15 +48,6 @@ theorem range_changeY {e : ℕˢ} (h : z.Sub s p m n)
     Hom.range, Hom.image_comp]
   exact Hom.image_le_range ..
 
-omit [FlightPage z] in
-theorem ker_changeY {e : ℕˢ} (h : z.Sub s p m n)
-    (j : z.FliesV s p n m (z.powMat p e)) :
-    (z.changeY s p m n).ker ≤ (z.powY s p m e).ker := by
-  rw [powY, verY, ← z.fly_changeY hs hp hm hn hm j h]
-  intro _ x hx
-  rw [Hom.mem_ker, Hom.comp_apply, Hom.mem_ker.mp hx, Hom.apply_zero]
-
-
 omit hs hp hm hn
 
 @[internal] def changeDepth (s : Slot) (p : HPrime) (m n : Mode) :=

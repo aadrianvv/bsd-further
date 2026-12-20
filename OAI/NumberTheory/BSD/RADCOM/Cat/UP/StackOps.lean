@@ -42,18 +42,6 @@ omit [Small.{1} ι] [UPTheory]
 variable {J K : Type*} [Finite J] [Finite K] {s t : ∀ i, (C i).Stack J}
   {r : ∀ i, (C i).Stack K} {a : ∀ i, J → (C i).Arr}
 
-theorem FitsStack.lift (hs : FitsStack U s) (hx : Fits U X) :
-    FitsArr U (fun i => (s i).lift (X i) (a i)) :=
-  ⟨hx,hs⟩
-
-theorem FitsStack.desc (hs : FitsStack U s) (hx : Fits U X) :
-    FitsArr U (fun i => (s i).desc (X i) (a i)) :=
-  ⟨hs,hx⟩
-
-theorem FitsStack.diag (hs : FitsStack U s) (ht : FitsStack U t) :
-    FitsArr U (fun i => (s i).diag (t i) (a i)) :=
-  ⟨hs,ht⟩
-
 theorem FitsStack.mat (hs : FitsStack U s) (hr : FitsStack U r)
     {m : ∀ i, K → J → (C i).Arr} :
     FitsArr U (fun i => (s i).mat (r i) (m i)) :=

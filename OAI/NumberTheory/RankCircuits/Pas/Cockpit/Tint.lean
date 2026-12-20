@@ -109,16 +109,6 @@ def TinMat (w : FinEmb K p) (A : Matrix I J K) : Prop :=
 namespace TinMat
 variable {A B : Matrix I J K}
 
-lemma zero : TinMat w (0 : Matrix I J K) := fun _ _ => zero_mem _
-
-lemma one [DecidableEq I] : TinMat w (1 : Matrix I I K) := by
-  intro i j; rw [Matrix.one_apply]; split
-  · exact one_mem _
-  · exact zero_mem _
-
-lemma add (ha : TinMat w A) (hb : TinMat w B) : TinMat w (A+B) :=
-  fun _ _ => add_mem (ha ..) (hb ..)
-
 lemma sub (ha : TinMat w A) (hb : TinMat w B) : TinMat w (A-B) :=
   fun _ _ => sub_mem (ha ..) (hb ..)
 

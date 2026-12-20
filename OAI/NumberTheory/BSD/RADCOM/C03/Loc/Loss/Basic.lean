@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Loss.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Basic
@@ -41,34 +42,6 @@ theorem cutLoss_split (h : Y ≤ Y') (h' : Y' ≤ (W.η.arr f).map X ⊔ Y) :
   rw [inf_assoc, inf_of_le_right ((W.η.arr f).comap_mono h), hm, Arr.map_inf_comap,
     inf_comm _ Y', inf_sup_assoc_of_le _ h, inf_of_le_left h']
   abel
-
-theorem cutLoss_comp (h : f.tgt = g.src) (X Z : W.G.Cut) :
-    W.cutLoss (g ⊚ f) X Z =
-      W.cutLoss f X ((W.η.arr g).comap Z) +
-        W.cutLoss g ((W.η.arr f).map X ⊔ (W.η.arr g).comap Z) Z := by
-  unfold cutLoss
-  rw [W.η.arr_comp h, Arr.map_comp, Arr.comap_comp, Arr.map_sup, Arr.map_comap,
-    sup_assoc, show ∀ a b : W.G.Cut, (a ⊔ b) ⊓ b = b from fun _ _ => inf_of_le_right le_sup_right,
-    show ∀ a b : W.G.Cut, (a ⊓ b) ⊔ b = b from fun _ _ => sup_of_le_right inf_le_right, Arr.src_comp, Arr.tgt_comp, h]
-  · abel
-  · simp [h]
-  all_goals simp
-
-theorem cutLoss_comp' (h : f.tgt = g.src) (X Z : W.G.Cut) :
-    W.cutLoss (g ⊚ f) X Z =
-      W.cutLoss f X ((W.η.arr f).map X ⊓ (W.η.arr g).comap Z) +
-        W.cutLoss g ((W.η.arr f).map X) Z := by
-  have he : X ⊓ (W.η.arr f).comap ((W.η.arr g).comap Z) ≤
-      (W.η.arr f).comap ((W.η.arr f).map X) := by
-    apply (Arr.map_le_iff_le_comap (inf_le_right.trans <| Arr.comap_le_full _ _)).mp
-    exact (W.η.arr f).map_mono inf_le_left
-  unfold cutLoss
-  rw [W.η.arr_comp h, Arr.map_comp, Arr.comap_comp, Arr.comap_inf, sup_inf_self,
-    inf_comm ((W.η.arr f).comap ((W.η.arr f).map X)), ← inf_assoc, inf_of_le_left he,
-    Arr.src_comp, Arr.tgt_comp, h]
-  · abel
-  · simp [h]
-  all_goals simp
 
 theorem cutLoss_split' (h : X' ≤ X) (h' : X ⊓ (W.η.arr f).comap Y ≤ X')
     (hx : X' ≤ (W.η.ob f.src).full) :
@@ -139,17 +112,6 @@ theorem map {V : Coh} [W.Strict] [V.Strict] (hf : W.Isogeny A B f) (F : W.Map V)
   refine ⟨F.bundle hf.source, F.bundle hf.target, F.c.arr_on hf.on, ?_⟩
   rw [F.eta_arr]
   exact F.g.iso_arrT hf.generic
-
-/-- If a composite is an isogeny, a left or right factor that is already an isogeny
-forces the other one to be so. -/
-theorem of_comp_right (hf : W.Isogeny A B f) (hg : g :ₒ B ⟶ D)
-    (h : W.Isogeny A D (g ⊚ f)) : W.Isogeny B D g := by
-  refine ⟨hf.target, h.target, hg, ?_⟩
-  have h₁ := h.generic
-  rw [W.η.arr_compT (hf.on.tgt.trans hg.src.symm)] at h₁
-  refine h₁.epi.of_comp.iso_of_le ?_
-  rw [W.η.src_arr, W.η.tgt_arr, hg.src, hg.tgt]
-  exact (hf.r_eq.symm.trans h.r_eq).le
 
 theorem of_comp_left (hg : W.Isogeny B D g) (hf : f :ₒ A ⟶ B)
     (h : W.Isogeny A D (g ⊚ f)) : W.Isogeny A B f :=

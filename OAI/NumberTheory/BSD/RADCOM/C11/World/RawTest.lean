@@ -64,11 +64,6 @@ end Quat
 namespace Raw.Valid
 variable [C.Length] [C.Rectangle] [C.Linear KB] [C.Complete] {w : Raw W σ} {β : Beta}
 
-theorem chart_d (h : w.Valid β) (A : (W.word I).Col) :
-    (w.chart I).d A = 0 :=
-  HMat.eq_zero_of_quad (fun x => h.total (separate x) A)
-
-
 theorem letter_d (h : w.Valid β) (A : W.Col) :
     w.letter.d A = 0 := by
   apply HMat.eq_zero_of_quad
@@ -76,11 +71,6 @@ theorem letter_d (h : w.Valid β) (A : W.Col) :
   have := Words.ZeroTotal.letter h.total x A
   rw [Quat.words_letter] at this
   exact this
-
-theorem real_d (h : w.Valid β) (A : (W.word I).Col) :
-    (w.real β I).d A = 0 := by
-  change β.realify ((w.chart I).d A) = 0
-  rw [h.chart_d, map_zero]
 
 theorem realLetter_d (h : w.Valid β) (A : W.Col) :
     (w.realLetter β).d A = 0 := by

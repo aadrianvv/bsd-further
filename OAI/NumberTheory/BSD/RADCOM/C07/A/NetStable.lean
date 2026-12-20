@@ -60,10 +60,6 @@ variable [SupSet L] [InfSet L]
   (hs : ∀ x ∈ S, n.Sideline B sh A x)
 include hb hn hs
 
-theorem sSup : n.Sideline B sh A (sSup S) :=
-  ⟨.sSup hb hn (fun _ hx => (hs _ hx).band),
-   fun _ hk => hb.fanStable_sSup hn (fun _ hx => (hs _ hx).stable hk)⟩
-
 theorem sInf [IsModularLattice L] : n.Sideline B sh A (sInf S) :=
   ⟨.sInf hb hn (fun _ hx => (hs _ hx).band),
    fun _ hk => hb.fanStable_sInf hn (fun _ hx => (hs _ hx).stable hk)⟩
@@ -83,8 +79,6 @@ theorem sideline (hu : n.Invariant B sh p s u) : n.Sideline B sh (p.axes s) u :=
   · exact hu.vert (Pairing.inl_axes.mp hk)
   · obtain ⟨i,hi,rfl⟩ := Pairing.inr_axes.mp hk
     exact hu.horiz hi
-
-theorem mem (hu : n.Invariant B sh p s u) : u ∈ Icc n.lo n.hi := hu.band.mem
 
 theorem mono (hu : n.Invariant B sh p s u) (hs : t ⊆ s) :
     n.Invariant B sh p t u :=

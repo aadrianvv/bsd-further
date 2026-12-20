@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ramp.Errand
 public import OAI.NumberTheory.RankCircuits.NSA.Sections
@@ -18,9 +19,6 @@ variable {E : EC.Env}
 
 @[internal] def chartArm (a : Schema E) (r : Row) : Arm E (rowLevel r) :=
   ★(a r)
-
-theorem chartArm_eq (a : Schema E) (r) :
-    chartArm a r = evalSec a (by legal) r := by standardize; rfl
 
 /-- Radius of a grid shift on row r, after the schema basis.
 Integer center radius (max norm), not divided by side. -/

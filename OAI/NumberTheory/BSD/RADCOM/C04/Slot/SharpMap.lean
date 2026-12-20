@@ -36,16 +36,8 @@ theorem sharp_iff (on : f :ₒ A ⟶ B) :
     exact h.generic
   · exact ⟨h.toIsogeny.map F, h.nonneg, h.le, L.mpr h.lower, U.mpr h.upper⟩
 
-theorem isSharp_iff (on : f :ₒ A ⟶ B) :
-    w.IsSharp (F.c.ob A) (F.c.ob B) (F.c.arr f) ↔ v.IsSharp A B f := by
-  simp only [Place.IsSharp, p.sharp_iff on]
-
 theorem sharp (h : v.Sharp A B f lo hi) :
     w.Sharp (F.c.ob A) (F.c.ob B) (F.c.arr f) lo hi :=
   (p.sharp_iff h.on).mpr h
-
-theorem isSharp (h : v.IsSharp A B f) :
-    w.IsSharp (F.c.ob A) (F.c.ob B) (F.c.arr f) :=
-  (p.isSharp_iff h.isogeny.on).mpr h
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Map.Places

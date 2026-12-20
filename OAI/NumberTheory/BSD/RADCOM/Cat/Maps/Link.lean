@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
@@ -105,10 +106,6 @@ theorem arr_id_cmp (l m : F.Link) {X} (h : X = l.src) :
   rwₒ [arr, F.arr_id, id_comp, cmp]
 @[simp] theorem cmp_self (l : F.Link) : l.cmp l = l.tgt.id := by
   rw [cmp, l.isIso.comp_inv, tgt_iso]
-theorem cmp_cmp (l m n : F.Link) (h : l.src = m.src) :
-    m.cmp n ⊚ l.cmp m = l.cmp n := by
-  unfold cmp
-  rwₒ [comp_assoc, ← comp_assoc m.iso.inv, m.isIso.inv_comp, id_comp]
 theorem inv_cmp (l m : F.Link) (h : l.src = m.src) :
     (l.cmp m).inv = m.cmp l := by
   rwₒ [cmp, inv_comp_eq, l.isIso.inv_inv, cmp]
@@ -169,10 +166,6 @@ theorem link_arr (h : f :ₒ X ⟶ Y) (d : F.Dom X) (e : F.Dom Y) :
     (F.link X).arr (F.link Y) f = F.arr f := by
   apply Link.arr_eq _ _ (by wt) (by wt)
   rwₒ [iso_link, iso_link, comp_id, id_comp]
-
-@[simp] theorem link_cmp (l : F.Link) : (F.link l.src).cmp l = l.iso := by
-  have h := Link.cmp_iso (F.link l.src) l (by wt)
-  rwa [iso_link F l.dom, comp_id (by wt)] at h
 
 theorem link_zero [F.StrictAdd] : F.link 0 = 0 := by
   apply Link.ext (by wt)

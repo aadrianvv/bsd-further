@@ -43,9 +43,6 @@ theorem mem (hx : x ∈ Icc a b) : f x ∈ Icc c d :=
   ⟨h.lo.ge.trans (h.mono (left_mem_Icc.mpr hab) hx hx.1),
     (h.mono hx (right_mem_Icc.mpr hab) hx.2).trans h.hi.le⟩
 
-theorem le (hab : a ≤ b) : c ≤ d :=
-  h.lo.ge.trans (h.mem (left_mem_Icc.mpr hab)).2
-
 theorem sub (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
     s (f x) - s (f y) = k * (r x - r y) := by
   rw [← sub_sub_sub_cancel_right _ _ (s c), h.scale hx, h.scale hy, ← mul_sub,
@@ -54,11 +51,6 @@ theorem sub (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
 theorem coscale (hx : x ∈ Icc a b) :
     s d - s (f x) = k * (r b - r x) := by
   rw [← h.hi]; exact h.sub (right_mem_Icc.mpr (hx.1.trans hx.2)) hx
-
-theorem interval (hx : a ≤ x) (hy : y ≤ b) :
-    MonoScaleOn x y r (f x) (f y) s f k :=
-  ⟨rfl,rfl,h.mono.mono (Icc_subset_Icc hx hy), h.nonneg, fun hz =>
-    h.sub (Icc_subset_Icc hx hy hz) ⟨hx,hz.1.trans (hz.2.trans hy)⟩⟩
 
 theorem dual :
     MonoScaleOn (toDual b) (toDual a) (fun x => -r (ofDual x))
@@ -85,26 +77,6 @@ theorem gap_le (hs : IsValOn c d s) (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
   exact sub_le_sub_left
     (hs.mono (h.mem (inf_mem_Icc hx hy)) (inf_mem_Icc (h.mem hx) (h.mem hy))
       (h.inf_le hx hy)) _
-
-theorem dist_le (hs : IsValOn c d s) (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
-    rankDist s (f x) (f y) ≤ k * rankDist r x y := by
-  rw [rankDist, rankDist, ← h.sub (sup_mem_Icc hx hy) (inf_mem_Icc hx hy)]
-  exact sub_le_sub
-    (hs.mono (sup_mem_Icc (h.mem hx) (h.mem hy)) (h.mem (sup_mem_Icc hx hy))
-      (h.le_sup hx hy))
-    (hs.mono (h.mem (inf_mem_Icc hx hy)) (inf_mem_Icc (h.mem hx) (h.mem hy))
-      (h.inf_le hx hy))
-
-theorem inf_of_sup (hr : IsValOn a b r) (hs : IsStrictOn c d s)
-    (hx : x ∈ Icc a b) (hy : y ∈ Icc a b)
-    (sup : f (x ⊔ y) = f x ⊔ f y) :
-    f (x ⊓ y) = f x ⊓ f y := by
-  apply hs.eq_of_le (h.mem (inf_mem_Icc hx hy)) (inf_mem_Icc (h.mem hx) (h.mem hy))
-    (h.inf_le hx hy)
-  have hsu := h.scale (sup_mem_Icc hx hy)
-  rw [sup] at hsu
-  linarith only [hsu, congrArg (k * ·) (hr.val hx hy), hs.val (h.mem hx) (h.mem hy),
-    h.scale hx, h.scale hy, h.scale (inf_mem_Icc hx hy)]
 
 end MonoScaleOn
 end OAI.NumberTheory.BSD.RADCOM

@@ -99,9 +99,6 @@ theorem Over.add (h : Over s t f g) (h' : Over s t f' g') : Over s t (f+f') (g+g
   rw [Arr.add_apply (h.arr.par h'.arr), Arr.add_apply (h.obj.par h'.obj)]
   exact (h.rel r).add (h'.rel r)
 
-theorem Over.sub (h : Over s t f g) (h' : Over s t f' g') : Over s t (f-f') (g-g') :=
-  h.add h'.neg
-
 theorem over_whole (h : f :ₒ X ⟶ Y) : Over X.whole Y.whole f f := by
   refine X.valid_whole.over Y.valid_whole h h fun _ _ r => ?_
   rw [Ob.rel_whole_iff] at *
@@ -126,9 +123,6 @@ theorem map_push (hu : U ≤ s.hi) : g.map (s.push U) = t.push (f.map U) := by
 
 theorem map_eq_push (U : C.Cut) : g.map U = t.push (f.map (s.pull U)) := by
   rw [← h.map_push (s.pull_le_hi _), h.src.push_pull', ← h.obj.src, Arr.map_inf_src]
-
-theorem map_le_iff : g.map U ≤ V ↔ f.map (s.pull U) ≤ t.pull V := by
-  rw [h.map_eq_push, h.tgt.push_le_iff ((f.map_mono (s.pull_le_hi U)).trans h.span.hi)]
 
 theorem im : g.im = t.push (f.map s.hi) := by
   rw [Arr.im, h.map_eq_push, h.obj.src, h.src.pull_full]
@@ -233,10 +227,6 @@ theorem exact (k : Over t u Y.id g') (mid : s.hi = u.lo) : Exact g g' := by
   refine ⟨h.obj.tgt.trans k.obj.src.symm, ?_⟩
   rw [h.im_id, k.ker_id, mid]
 
-theorem shortExact (k : Over t u Y.id g') (lo : s.lo = t.lo) (mid : s.hi = u.lo)
-    (hi : t.hi = u.hi) : ShortExact g g' :=
-  ⟨h.exact k mid, h.mono_id lo, k.epi_id hi⟩
-
 theorem id_comp (h' : Over u s f g') : Over u t f (g ⊚ g') := by
   have e := h.comp h'
   rwa [Arr.id_comp (h'.arr.tgt.trans h.host_src.symm)] at e
@@ -253,18 +243,6 @@ theorem Valid.exists_over_iso (hs : s.Valid) (ht : t.Valid) (e : s.host = t.host
   obtain ⟨g, hg⟩ := (hs.span_id ht e lo.le hi.le).exists_over
   exact ⟨g, hg, hg.iso_id lo hi⟩
 
-theorem Valid.over_slice [C.Ab] (hs : s.Valid) :
-    ∃ g, Over s (s.host.slice s.lo s.hi) s.host.id g ∧ g.Iso :=
-  hs.exists_over_iso (Ob.valid_slice _ _ _) rfl
-    (Ob.lo_slice s.lo_le_hi hs.hi_le).symm (Ob.hi_slice hs.hi_le).symm
-
-theorem Span.comp (h' : Span t u f') (h : Span s t f) : Span s u (f' ⊚ f) :=
-  (h'.over.comp h.over).span
-
-theorem Span.act_comp (h' : Span t u f') (h : Span s t f) :
-    s.act u (f' ⊚ f) = t.act u f' ⊚ s.act t f :=
-  (h'.over.comp h.over).act
-
 /-! ### Same -/
 
 theorem Valid.same (h : s.Valid) : Same s s := ⟨h,h,rfl,rfl,rfl⟩
@@ -279,9 +257,6 @@ theorem trans (h : Same s t) (k : Same t u) : Same s u :=
 
 theorem pull (h : Same s t) (U : C.Cut) : s.pull U = t.pull U := by
   exact Cut.ext fun x => by rw [h.src.mem_pull, h.tgt.mem_pull, h.rel]
-
-theorem push (h : Same s t) (U : C.Cut) : s.push U = t.push U := by
-  exact Cut.ext fun x => by rw [h.src.mem_push, h.tgt.mem_push, h.rel]
 
 theorem lo (h : Same s t) : s.lo = t.lo := h.pull ⊥
 

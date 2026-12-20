@@ -94,16 +94,8 @@ end
 
 variable (n : ℕ)
 
-@[simp] lemma HecN_zero : HecN n (0 : X) = 0 := map_zero (op X n)
-
 @[simp] lemma HecN_add (x y : X) : HecN n (x+y) = HecN n x + HecN n y :=
   map_add (op X n) x y
-
-@[simp] lemma HecN_sub (x y : X) : HecN n (x-y) = HecN n x - HecN n y :=
-  map_sub (op X n) x y
-
-@[simp] lemma HecN_neg (x : X) : HecN n (-x) = - HecN n x :=
-  map_neg (op X n) x
 
 lemma Hec_HecN (q : Primes) (x : X) :
     Hec q (HecN n x) = HecN n (Hec q x) := by

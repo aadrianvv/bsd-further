@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -54,11 +55,3 @@ theorem real_ne (L : Pole ι) : L.real ≠ 0 := by
     simpa [Pole.real,Pole.vec,Pi.single_apply,k] using congrFun h i
   | minus i j k =>
     simpa [Pole.real,Pole.vec,Pi.single_apply,k] using congrFun h i
-
-theorem Lit.anchor {P : Palette R ι} {c Y} (h : P.Lit c Y)
-    {p} (cheap : Capped (S.invoice (Y p)) 0) : P.Anchor c (Y p) (dues p) where
-  box := h.box p
-  cheap := cheap
-  pulse i b := by
-    rw [dues,←single_real]
-    exact h.matches_price (.single i) p b

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.CapAt
@@ -50,11 +51,6 @@ variable {R : Rotor W G} [R.Law] [R.HasTapes] {T S : Kernel W G}
 theorem clear_diag (hT : T.Input R) (hS : S.Input R) (P : Profile G) :
     W.Clear (T.obj*S.obj) (T.diag S P) :=
   R.rectangle_spec.clear_diag hT hS P
-
-theorem increment (hT : T.Input R) (hS : S.Input R)
-    {P F H : Profile G} (h : P.Rect F H) (M N : Profile G) :
-    T.diag S P ⊓ (T.ker M * S.ker N) ≤ T.rect S (M+F) (N+H) :=
-  R.rectangle_spec.increment hT hS h M N
 
 end Kernel.Input
 end OAI.NumberTheory.BSD.RADCOM

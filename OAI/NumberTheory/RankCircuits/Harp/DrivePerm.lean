@@ -14,13 +14,6 @@ set_option synthInstance.maxSize 4096
 
 variable (z : Archive) [z.Ukulele]
 
-def permAux (f : HPerm (Active z.E)) : z.Z.Aut := z.driveAux (z.k.pm f)
-
-@[legal] theorem legal_permAux : Legal z.permAux := by unfold permAux; legal
-
-@[simp] theorem permAux_one : z.permAux 1 = 1 := by
-  rw [permAux,NF.pm_one,driveAux_one]
-
 def permActor (f : HPerm (Actor z.E)) : z.Z.Aut := z.driveActor (z.k.pm f)
 
 @[legal] theorem legal_permActor : Legal z.permActor := by unfold permActor; legal

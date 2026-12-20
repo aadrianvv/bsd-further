@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Line
 
@@ -37,9 +38,6 @@ theorem base (h : Z.PointClosed) (φ : A →+* B) : (Z.base φ).PointClosed := b
   obtain ⟨s, hs⟩ := h (R := R.restrict φ) x
   refine ⟨s, fun {S} f => ?_⟩
   exact hs (S := S.restrict φ) ⟨f.toRingHom, fun a => f.commutes (φ a)⟩
-
-theorem top : (⊤ : X.Sub).PointClosed :=
-  fun _ _ => ⟨∅, fun _ => by simp⟩
 
 /-- Reflect membership by a collectively detecting family. -/
 theorem detect (h : Z.PointClosed) (x : X R)

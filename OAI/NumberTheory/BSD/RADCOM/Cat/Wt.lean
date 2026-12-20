@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.SubMap
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Box
@@ -17,12 +18,6 @@ attribute [wt] src_comp tgt_comp
   src_pair tgt_pair src_copair tgt_copair src_plus tgt_plus
   src_into tgt_into src_outOf tgt_outOf src_inv tgt_inv
   src_subMap tgt_subMap src_quotMap tgt_quotMap
-
-@[wt] theorem src_pick (X Y : C.Ob) (P : C.Arr → Prop) :
-    (pick X Y P).src = X := (pick_on ..).src
-
-@[wt] theorem tgt_pick (X Y : C.Ob) (P : C.Arr → Prop) :
-    (pick X Y P).tgt = Y := (pick_on ..).tgt
 
 attribute [wt] map_le_full comap_le_full ker_le_full im_le_full graph_le_full
 attribute [wt] apply_mem

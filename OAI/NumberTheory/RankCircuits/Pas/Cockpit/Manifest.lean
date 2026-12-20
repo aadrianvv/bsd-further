@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cabin
 public import OAI.NumberTheory.RankCircuits.Pas.Numbers
@@ -49,9 +50,6 @@ variable (a : Air S pencilWidthN T)
 @[internal] abbrev home : HP S (HFin volLong) := a.long (std 2)
 
 @[internal] abbrev extra : HP S (HFin volExtra) := a.wing (std 8) volExtra_dvd
-
-example : hpOrth a.home a.extra :=
-  a.orth_wing (by standardize; decide)
 
 end Air
 end OAI.NumberTheory.RankCircuits.Pas

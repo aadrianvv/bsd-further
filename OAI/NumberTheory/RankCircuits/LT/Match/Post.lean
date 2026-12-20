@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Match.Local
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Routes
@@ -20,15 +21,5 @@ lemma Rooted.postG (v : Place K) (g : GL2 v.F) :
 lemma Amp.Local.postG (v : Place K) (A : Amp (GL2 v.F)) :
     (A.push v.postG).Local {v} :=
   (A.within_univ.push _).mono (by rintro _ ⟨_,_,rfl⟩; exact Rooted.postG _ _)
-
-lemma Rooted.postRow (r : Row) (g : GL2 (B K r)) :
-    Rooted {v | v.row = r} (Ade.postG r g) := by
-  intro w hw
-  change w.readG _ = _
-  rw [w.readG_def, Ade.getG_postG_of_ne hw, map_one]
-
-lemma Amp.Local.postRow (r : Row) (A : Amp (GL2 (B K r))) :
-    (A.push (Ade.postG r)).Local {v | v.row = r} :=
-  (A.within_univ.push _).mono (by rintro _ ⟨_,_,rfl⟩; exact Rooted.postRow _ _)
 
 end OAI.NumberTheory.RankCircuits.LT

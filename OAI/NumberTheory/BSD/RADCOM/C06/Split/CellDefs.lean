@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Split.Retention
 
@@ -26,8 +27,6 @@ lemma peak_eq [Nonempty (Set.Icc x y)] (P : W.C.Ob) (t : ℝ) :
   dite_eq_left ‹_›
 
 lemma Box.bundle (h : Box P x y) : W.Bundle P := h.left.bundle
-
-lemma Box.fact (h : Box P x y) : Fact (x ≤ y) := ⟨h.le⟩
 
 lemma Box.nonempty (h : Box P x y) : Nonempty (Set.Icc x y) := ⟨⟨x, le_rfl, h.le⟩⟩
 

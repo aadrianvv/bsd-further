@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Line.Summand
@@ -31,18 +32,6 @@ structure Matches (R : G.Retract G' i p)
   sq (L M) : R.gen.Sq R.gen (W.η.arr (γ L M)) (W.η.arr (γ' L M))
 
 variable {R : G.Retract G' i p}
-
-theorem Matches.compat (m : R.Matches γ γ') {f f'} (h : R.gen.Sq R.gen f f')
-    (hf : G'.Compat γ' f') : G.Compat γ f :=
-  ⟨R.acts h hf.acts, fun L M =>
-    ((m.sq L M).comp h).eq_of_eq (h.comp (m.sq L M)) (hf.comm L M)⟩
-
-theorem Matches.amp [W.Strict] (m : R.Matches γ γ') {A A' j q} (S : W.IRetract A A' j q) :
-    (R.amp S).Matches (fun L M => γ L M * A.id) (fun L M => γ' L M * A'.id) := by
-  constructor
-  intro L M
-  rwₒ [W.η.arr_mul, W.η.arr_mul, W.η.arr_idT, W.η.arr_idT]
-  exact ((m.sq L M).mul S.gen.sq_id).retype
 
 end Retract
 

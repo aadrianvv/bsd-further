@@ -102,15 +102,6 @@ theorem mat_diag (s' : C.Stack ι) (M : κ → ι → C.Arr)
   rw [mat_eq_lift, lift_comp _ (diag_on ..), mat_eq_lift]
   simp only [desc_diag s s' _ _ hf]
 
-theorem lift_desc {g : κ → C.Arr}
-    (hg : ∀ i, g i :ₒ X ⟶ t.part i) (f : ι → C.Arr) :
-    t.lift X g ⊚ s.desc X f = s.mat t fun i j => g i ⊚ f j := by
-  rw [mat_eq_lift, lift_comp _ (desc_on ..)]
-  apply congrArg (t.lift _)
-  funext i
-  rw [comp_desc _ (hg i)]
-
-
 theorem diag_eq_mat [DecidableEq ι] (s' : C.Stack ι) {f : ι → C.Arr}
     (hf : ∀ i, f i :ₒ s.part i ⟶ s'.part i) :
     s.diag s' f =
@@ -126,12 +117,6 @@ theorem diag_eq_mat [DecidableEq ι] (s' : C.Stack ι) {f : ι → C.Arr}
     · subst j; exact hf i
     · wt
   · wt
-
-theorem id_eq_mat [DecidableEq ι] :
-    s.total.id =
-      s.mat s fun i j => if i = j then (s.part i).id else (s.part j).zero (s.part i) := by
-  rw [← s.diag_id, diag_eq_mat]
-  exact fun _ => by wt
 
 theorem map_mat_box_le_iff (hM : ∀ i j, M i j :ₒ s.part j ⟶ t.part i)
     (U : ι → C.Cut) (V : κ → C.Cut) :

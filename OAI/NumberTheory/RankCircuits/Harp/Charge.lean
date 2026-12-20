@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -101,6 +102,5 @@ def proxy (r : Row) (t : ℝˢ) :=
 @[legal] theorem legal_pen : Legal (pen E) := by unfold pen; legal
 @[legal] theorem legal_ign : Legal (ign E) := by unfold ign; legal
 @[legal] theorem legal_flash : Legal (flash E) := by unfold flash; legal
-@[legal] theorem legal_proxy : Legal (proxy E) := by unfold proxy; legal
 
 end OAI.NumberTheory.RankCircuits.Harp

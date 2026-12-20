@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Defs
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Bridge
@@ -57,15 +58,6 @@ lemma deck_on (A t) :
 @[simp, wt] lemma tgt_deck (A t) :
     (W.deck E A t).tgt = W.horiz E A := (W.deck_on ..).tgt
 
-lemma hren_on (A f) :
-    W.hren E A f :ₒ W.horiz E A ⟶ W.horiz E (A.ren f) := W.lift_on ..
-
-@[simp, wt] lemma src_hren (A f) :
-    (W.hren E A f).src = W.horiz E A := (W.hren_on ..).src
-
-@[simp, wt] lemma tgt_hren (A f) :
-    (W.hren E A f).tgt = W.horiz E (A.ren f) := (W.hren_on ..).tgt
-
 lemma mark_on (A B s) :
     W.mark T A B s :ₒ W.horiz T.E A ⟶ W.horiz T.E B := W.lift_on ..
 
@@ -83,8 +75,6 @@ def marker (s : Finset ℕ) : Pen T W.C where
   map := W.mark T
   map_on := W.mark_on T
 
-lemma marker_supp (s) : (W.marker T s).supp = s := rfl
-lemma marker_dom (s) : (W.marker T s).dom = Pen.pdDom s := rfl
 lemma marker_obj (s) : (W.marker T s).obj = W.horiz T.E := rfl
 lemma marker_map (s) : (W.marker T s).map = W.mark T := rfl
 

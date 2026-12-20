@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.Hand
 public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.Pin
@@ -103,9 +104,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Stamp
 variable {K : Type} {I : Type 1} {u : Ultrafilter I}
   {R A : I → Type} {g : ∀ i, Gen K (R i)} {h : ∀ i, Gen K (A i)}
   {τ : Type} {D : Decor τ} {L M : Layout τ}
-
-lemma Caged.mono (hg : Caged u g) (p : ∀ᶠ i in u, (h i).supp ⊆ (g i).supp) : Caged u h :=
-  let ⟨b,q⟩ := hg; ⟨b,p.mp (q.mono fun _ hi e x hx => hi x (e hx))⟩
 
 lemma Caged.translate (hg : Caged u g) (v : Plane) :
     Caged u (fun i => (g i).move (· - v)) := by

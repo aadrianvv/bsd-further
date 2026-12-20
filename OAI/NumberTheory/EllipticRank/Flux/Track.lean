@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Vertical
 
@@ -44,8 +45,6 @@ abbrev eye (p : Job m) : Pointer p cell := Hom.single (fun _ => p.V) dot
 abbrev back (p : Job m) : p.V.pow cell.ix ⟶ₕ p.V := Hom.eval _ dot
 
 theorem sight : Passable (eye p) := Moves.single ..
-
-theorem back_eye : (back p).comp (eye p) = Hom.id p.V := by ext; simp (disch := licit) [eye, back]
 
 /-- Activation observer. -/
 abbrev scope (z : Input) [Regime z] : Obs z.G where

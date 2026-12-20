@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Lazy.Dial
 
@@ -57,7 +58,6 @@ def e (a k) := (q.frame a).e (q.tap k)
 @[legal] theorem legal_nudge' : Legal q.nudge := q.legal_nudge
 @[legal] theorem legal_e' : Legal q.e := q.legal_e
 
-@[cash_rule rhs] theorem nudge_nn (a b) : 0 ≤ q.nudge a b := V.nn ..
 @[simp] theorem nudge_self (a) : q.nudge a a = 0 := V.self _
 theorem nudge_triangle (a b c) : q.nudge a c ≤ q.nudge a b + q.nudge b c := V.triangle ..
 @[cash_rule rhs] theorem e_nn (a k) : 0 ≤ q.e a k := Curve.e_nn ..
@@ -67,7 +67,6 @@ def step (a k) := q.e a k - q.e a (k+1)/4
 /-- Squared-length cost at the k-th dyadic pitch,
 scaled back to units of finest pitch. -/
 def energy (a k) := q.e a k * shrinkBy k ^ 2
-@[cash_rule rhs] theorem energy_nn (a k) : 0 ≤ q.energy a k := by unfold energy; cash
 
 theorem step_eq (a k) (h : k ≤ kTop) :
     q.step a k = (q.frame a).step (q.tap k) := by

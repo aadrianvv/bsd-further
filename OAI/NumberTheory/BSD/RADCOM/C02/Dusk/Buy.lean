@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Purse
@@ -278,11 +279,3 @@ scoped syntax (name := buyTac) &"buy" (" [" term,* "]")? : tactic
   | _ => throwUnsupportedSyntax
 
 end
-
-example {A : Type*} [AddCommMonoid A] [PartialOrder A] [IsOrderedAddMonoid A] [Purse A]
-    {x y z t : A} [Token t]
-    (h : Free t x)
-    (g : y + cash 1 ≤ x + t)
-    (k : z ≤ y + t + cash 1) :
-    t + z ≤ x := by
-  buy [h, g, k]

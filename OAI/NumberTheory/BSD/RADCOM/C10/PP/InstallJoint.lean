@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Adds
@@ -93,10 +94,6 @@ namespace PinSplit.Pair
 variable (s : Kit) [s.AtomLaw] {I : Type} [Finite I] {P R Q : Pins I}
     {t : PinSplit P R Q} {α : R.J ↪ ℕ} {c : Ctx P} {d : Ctx Q} (k : t.Pair α c d)
 include k
-
-theorem core_eq :
-    d.core s = s.atom c.shade (c.combine c.incl.anc (R.atom (pinTint α))) :=
-  k.adds.core_eq s
 
 theorem atom_withPins {B : Atom I} (hs : Sep (pinTint d.paint) B.tint) :
     s.atom d.shade (d.combine d.incl.anc B) =

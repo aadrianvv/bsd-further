@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Ops
 public import OAI.NumberTheory.HeckeWeil.G.Power
@@ -84,10 +85,6 @@ end Replica
 @[implicit_reducible]
 def powRecode (F : Frame) (n : ℕ) : Recode F F :=
   Replica.get (Replica.go F n)
-
-lemma powRecode_obj (A : F) (n : ℕ) : powRecode F n A = powReg A n := rfl
-lemma powRecode_zero : powRecode F 0 = .nil F := rfl
-lemma powRecode_succ (n : ℕ) : powRecode F (n + 1) = (powRecode F n).cons := rfl
 
 variable {W : Web F} {A B : F}
 

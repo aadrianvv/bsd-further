@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Ward
@@ -46,8 +47,5 @@ theorem Ward.ne (h : Ward E n t x) : x ≠ 0 := by standardize with h; exact h.n
 
 theorem Ward.mul (h : Ward E n t x) (g : Ward E m s y) :
     Ward E (n+m) (t+s) (x*y) := by standardize with h g; exact h.mul g
-
-theorem Ward.whole (h : Ward E n t x) :
-    NF.Whole ((field E).nn (purge E n) * x) := by standardize with h; exact h.whole
 
 end OAI.NumberTheory.RankCircuits.Igneous

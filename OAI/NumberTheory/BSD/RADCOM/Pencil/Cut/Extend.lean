@@ -141,16 +141,6 @@ lemma LexCut.rawLexCut (h : F.LexCut X) (hg : Grid F.supp F.dom) : F.RawLexCut X
     obtain ⟨s,t,hp⟩ := T.exists_pencil hd
     exact ⟨1,s,t,one_pos,hp,fun _ hu => h.detect hu (hg.step hu hi zero_le_one) hd hp⟩
 
-lemma FlatCut.rawFlatCut (h : F.FlatCut X) (hg : Grid F.supp F.dom) : F.RawFlatCut X where
-  toStable := h.toStable
-  axes {i} hi := by
-    let d := (1 : ℚ) • HMat.diagId {i}
-    have hd : d.Step := (HMat.Step.axis i).rat_smul zero_le_one
-    obtain ⟨s,t,hp⟩ := T.exists_pencil hd
-    refine ⟨1,s,t,one_pos,hp,fun _ hu => ?_⟩
-    have hv := hg.step hu hi zero_le_one
-    exact ⟨h.detect hu hv hd hp, h.generate hu hv (hg.step hv hi zero_le_one) hd hp⟩
-
 variable [Laws] [C.Reg]
 
 lemma RawLexCut.sub (h : F.RawLexCut X) (hf : F.RawLex) : (F.sub X).RawLex :=

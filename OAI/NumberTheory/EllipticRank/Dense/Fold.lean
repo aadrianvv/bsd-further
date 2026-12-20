@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Shrink
 
@@ -25,9 +26,6 @@ lemma pts_inj (hm : G.Mod m) (hn : G.Mod n) :
   have he : m + hval i = m + hval j := hnatCast_inj.mp (congrArg Subtype.val h)
   standardize with he
   exact Fin.ext (add_left_cancel he)
-
-lemma val_trop (i : HFin n) : (hval i : ℝˢ) < n :=
-  hnatCast_lt.mpr (val_lt i)
 
 lemma sub (h : R.Rules k) (hd : d ≤ k) (a b) :
     R.read d (a - b) = R.read d a - R.read d b := by

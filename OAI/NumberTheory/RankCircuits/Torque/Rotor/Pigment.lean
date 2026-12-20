@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Rotor.Core
@@ -49,12 +50,6 @@ lemma paint_printable [HIdx S] {G : Scale} (large : QS 400000 < G) (r : Orders S
     Printable G (D.paint r) :=
   ⟨by rtrop [h.paint_tones r], fun i => by rtrop [D.paint_abs r i]⟩
 
-lemma paint_anti (r : Orders S) (i j : S)
-    (e : hval (D.pos r i) ≤ hval (D.pos r j)) : D.paint r j ≤ D.paint r i := by
-  have p := h.pos.le
-  standardize with e p
-  exact spoke_mono _ p e
-
 lemma brush_budget (i j : Rows m) {d : ℕˢ} (l : hval j ≤ hval i + d) :
     D.brush i - D.brush j ≤ ((d:ℝˢ)/m + 1/comb)/D.θ := by
   have p := h.pos
@@ -75,16 +70,6 @@ lemma seated (r : Orders S) (hr : hpFree D.strip r) :
 namespace Valid
 variable (h : D.Valid t)
 include h
-
-lemma brush_mean [Nonempty (Rows m)] :
-    hexpect (HDist.unif (Rows m)) D.brush = 0 := by
-  have t := h.teeth
-  standardize with t
-  rw [FProb.eval_uniform]
-  apply div_eq_zero_iff.mpr
-  left
-  convert t.spoke_sum D.θ using 2
-  congr!
 
 omit h in
 private lemma gap_avg {m r : ℕ} (u : Teeth m r) {θ} (p : 0 < θ) :

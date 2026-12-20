@@ -99,10 +99,6 @@ theorem len_map_eq_of_le {x y} (h : x ≤ y) (hy : len (r.map y) = len y) :
     len (r.map x) = len x :=
   r.len_map_eq.mpr ((r.len_map_eq.mp hy).mono_left h)
 
-theorem map_congr {r r' : Pull L L'} (h : ∀ x, r.map x = r'.map x) (y) :
-    r.comap y = r'.comap y :=
-  (ext r r' h) ▸ rfl
-
 def comp (q : Pull L' L'') (r : Pull L L') : Pull L L'' where
   map := q.map ∘ r.map
   comap := r.comap ∘ q.comap
@@ -126,9 +122,6 @@ theorem len_comap (y) : len (r.comap y) = len r.ker + len y := by
 theorem map_comap (y) : r.map (r.comap y) = y := by
   rw [r.map_comap, h.top, top_inf_eq]
 
-theorem comap_le_comap {x y} : r.comap x ≤ r.comap y ↔ x ≤ y := by
-  rw [← r.map_le_iff, h.map_comap]
-
 theorem comap_sup (x y) : r.comap (x ⊔ y) = r.comap x ⊔ r.comap y := by
   simpa only [h.map_comap] using r.comap_sup_map x (r.comap y)
 
@@ -138,12 +131,6 @@ theorem comap_iSup [Nonempty ι] (f : ι → L') :
   have hle : r.ker ≤ ⨆ i, r.comap (f i) := le_iSup_of_le (Classical.arbitrary _) (r.ker_le _)
   rw [r.map_iSup, sup_eq_right.mpr hle] at this
   simpa only [h.map_comap] using this
-
-theorem gap_comap (x y) : gap (r.comap x) (r.comap y) = gap x y := by
-  rw [← r.gap_map, h.map_comap]
-
-theorem dist_comap (x y) : dist (r.comap x) (r.comap y) = dist x y := by
-  simp only [dist_eq_d1, d1_eq, h.gap_comap]
 
 end Epi
 

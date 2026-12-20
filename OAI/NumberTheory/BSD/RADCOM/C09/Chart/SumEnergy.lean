@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.SumH
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Word
@@ -27,9 +28,6 @@ include hd
 
 public theorem H_lat (A : S.F) : (d.lat A).H = (d.D A).H :=
   Deg.H_comap_Iic (fun _ => hd.le) (fun _ => rfl)
-
-public theorem slope_lat (A : S.F) : (d.lat A).slope = (d.D A).slope :=
-  Deg.slope_comap_Iic (fun _ => hd.le) (fun _ => rfl)
 
 omit [C.Length] in
 public theorem feasible_lat : (d.lat A).Feasible ↔ (d.D A).Feasible := by

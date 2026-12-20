@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Tilt
 public import OAI.NumberTheory.ShaFiniteness.Flags.Simple
@@ -53,18 +54,6 @@ theorem right (y : ι → Y.Flag) :
     ((W.D (A * B)).tilt (fun i => X.rFlag Y (y i))).slope =
       W.slope A * ((W.D B).tilt y).slope := by
   simpa only [Ob.zero_tensorFlag, Deg.tilt_zero, slope] using mul' ha hb he hf (fun _ => 0) y
-
-theorem mixed (x : ι → X.Flag) (y : κ → Y.Flag) :
-    ((W.D (A * B)).tilt (Sum.elim
-      (fun i => X.lFlag Y (x i))
-      (fun j => X.rFlag Y (y j)))).slope =
-      ((W.D A).tilt x).slope * ((W.D B).tilt y).slope := by
-  have h := mul' ha hb he hf (Sum.elim x (fun _ => 0)) (Sum.elim (fun _ => 0) y)
-  simp only [Deg.tilt_sum, Deg.tilt_zero] at h
-  refine Eq.trans ?_ h
-  congr 2
-  funext i
-  cases i <;> simp
 
 end Cylinder
 

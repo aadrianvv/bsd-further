@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Basic
@@ -63,9 +64,6 @@ lemma IsGauss.sim (x y) : dist (G x) (G y) = 1 * dist x y :=
 
 lemma IsGauss.map_pair (x y) : pair (G x) (G y) = pair x y := by
   rw [pair, h.map_dist, h.map_size, h.map_size, pair]
-
-lemma IsGauss.map_cadd (x y) : G (cadd x y) = cadd (G x) (G y) :=
-  similarity_cadd h.zero h.sim x y
 
 lemma IsGauss.map_dil (x t) : G (dil t x) = dil t (G x) :=
   similarity_dil h.zero h.sim x t

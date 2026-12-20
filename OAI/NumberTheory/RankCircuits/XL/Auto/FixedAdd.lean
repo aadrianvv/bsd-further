@@ -50,11 +50,6 @@ lemma Stable.sum {ι : Type*} {s : Finset ι} {f : ι → X}
     Stable q U (∑ i ∈ s, f i) :=
   (stableGroup X q U).sum_mem h
 
-lemma Stable.fintype_sum {ι : Type*} [Fintype ι] {f : ι → X}
-    (h : ∀ i, Stable q U (f i)) :
-    Stable q U (∑ i, f i) :=
-  Stable.sum (fun i _ => h i)
-
 lemma Stable.smul {R : Type*} [SMul R X] [SMulCommClass GA R X]
     (h : Stable q U x) (r : R) : Stable q U (r • x) :=
   fun _ hg => by rw [smul_comm _ r, h _ hg]
@@ -94,16 +89,6 @@ def centeredGroup (X : Type*) [AddCommGroup X] [DistribMulAction GA X] :
   zero_mem' := Centered.zero
   add_mem' := Centered.add
   neg_mem' := Centered.neg
-
-lemma Centered.sum {ι : Type*} {s : Finset ι} {f : ι → X}
-    (h : ∀ i ∈ s, Centered (f i)) :
-    Centered (∑ i ∈ s, f i) :=
-  (centeredGroup X).sum_mem h
-
-lemma Centered.fintype_sum {ι : Type*} [Fintype ι] {f : ι → X}
-    (h : ∀ i, Centered (f i)) :
-    Centered (∑ i, f i) :=
-  Centered.sum (fun i _ => h i)
 
 lemma Centered.smul {R : Type*} [SMul R X] [SMulCommClass GA R X]
     (h : Centered x) (r : R) : Centered (r • x) :=

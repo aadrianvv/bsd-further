@@ -61,8 +61,6 @@ lemma mat_apply (f : X.Fn →ₗ[KB] Y.Fn) (i : κ) (j : ι) :
 
 lemma proj_apply (i j : ι) : F.proj i j = F.coord (F.sec j) i := rfl
 
-lemma mat_id : F.mat F LinearMap.id = F.proj := rfl
-
 variable [Fintype ι]
 
 def synth : (ι → KB) →ₗ[KB] X.Fn where
@@ -218,13 +216,6 @@ lemma coord_mem (hF : F.Over K) (hL : F.For L)
     F.coord s i ∈ K := by
   rw [K.mem_iff_fix]; intro σ hσ
   rw [← hF.coord_twist hL hσ hs, h σ hσ]
-
-lemma mat_mem [Fintype κ] (hF : F.Over K) (hG : G.Over K)
-    (hL : F.For L) (hM : G.For M)
-    (hf : ∀ s ∈ L.sects, f s ∈ M.sects)
-    (hk : ∀ s ∈ L.sects, s.Over K → (f s).Over K) (i j) :
-    F.mat G f i j ∈ K :=
-  hG.coord_mem hM (hf _ (hL.sec_mem j)) (hk _ (hL.sec_mem j) (hF.sec_over j)) i
 
 end Over
 end

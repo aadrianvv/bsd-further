@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Law.Deck
@@ -36,9 +37,6 @@ variable {l D} {f g h : ∀ i, (D i).α → ℝ}
 theorem Tiny.congr (hf : Tiny l D f) (he : ∀ i a, f i a = g i a) : Tiny l D g :=
   (show f = g from funext fun i => funext (he i)) ▸ hf
 
-theorem Moments.congr (hf : Moments l D f) (he : ∀ i a, f i a = g i a) : Moments l D g :=
-  (show f = g from funext fun i => funext (he i)) ▸ hf
-
 theorem Moments.bdd (hf : Moments l D f) : Bdd l D f := by
   simpa only [Bdd, sq_abs] using hf 2
 
@@ -47,9 +45,6 @@ theorem Tiny.bdd (hf : Tiny l D f) : Bdd l D f :=
 
 theorem Tiny.neg (hf : Tiny l D f) : Tiny l D (fun i a => -f i a) := by
   simpa only [Tiny, neg_sq]
-
-theorem Moments.neg (hf : Moments l D f) : Moments l D (fun i a => -f i a) := by
-  simpa only [Moments, abs_neg]
 
 theorem small_of_le {b : ι → ℝ}
     (hle : ∀ᶠ i in l, ((D i).avg fun a => f i a ^ 2) ≤ b i)
@@ -62,11 +57,6 @@ theorem Tiny.add (hf : Tiny l D f) (hg : Tiny l D g) :
   refine small_of_le (.of_forall fun i => (D i).avg_add_sq_le ..) ?_
   unfold Tiny at hf hg
   simpa only [add_zero, mul_zero] using (hf.add hg).const_mul 4
-
-theorem Tiny.sub (hf : Tiny l D f) (hg : Tiny l D g) :
-    Tiny l D (fun i a => f i a - g i a) := by
-  simp only [sub_eq_add_neg]
-  exact hf.add hg.neg
 
 theorem Tiny.const_mul (c : ℝ) (hf : Tiny l D f) :
     Tiny l D (fun i a => c * f i a) := by
@@ -95,11 +85,6 @@ theorem Moments.add (hf : Moments l D f) (hg : Moments l D g) :
   filter_upwards [hc, he] with i hi hj
   exact ((D i).avg_add_pow_le ..).trans <|
     mul_le_mul_of_nonneg_left (add_le_add hi hj) (pow_nonneg (by norm_num) _)
-
-theorem Moments.sub (hf : Moments l D f) (hg : Moments l D g) :
-    Moments l D (fun i a => f i a - g i a) := by
-  simp only [sub_eq_add_neg]
-  exact hf.add hg.neg
 
 theorem Moments.mul (hf : Moments l D f) (hg : Moments l D g) :
     Moments l D (fun i a => f i a * g i a) := by

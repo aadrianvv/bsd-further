@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Config.Basic
@@ -405,10 +406,6 @@ theorem Valid.scale (hx : x.Valid) {d} (hd : 0 ≤ d) : (scale d x).Valid :=
 theorem Holds.shift (h : x.Holds p f) (d) : (shift d x).Holds (Scene.shift d p) f :=
   fun _ _ hab => h fun r hr he =>
     hab ⟨Scene.shift d r.site, r.eqv⟩ (Multiset.mem_map.mpr ⟨r,hr,rfl⟩) (congrArg (Scene.shift d) he)
-
-theorem Holds.scale (h : x.Holds p f) (d) : (scale d x).Holds (d • p) f :=
-  fun _ _ hab => h fun r hr he =>
-    hab ⟨d • r.site,r.eqv⟩ (Multiset.mem_map.mpr ⟨r,hr,rfl⟩) (congrArg (d • ·) he)
 
 
 variable {t : ℝ} {z : XCfg S K α}

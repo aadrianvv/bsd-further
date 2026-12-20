@@ -105,8 +105,6 @@ theorem Valid.vol (h : S.Valid z) :
 
 variable (S)
 
-@[simp] theorem vol_zero : S.vol (0 : S.Ref A) = 0 := by simp [vol]
-
 @[simp] theorem prize_zero (x : S.X A) : S.prize 0 x = 0 := by
   simp [prize, fun v => (S.solar (A := A) v).charge_zero_right]
 
@@ -157,10 +155,6 @@ theorem prize_shift (hz : S.Valid z) (x : S.X A) (t : ℝ) :
   intro v _
   rw [(S.solar v).charge_shift_left]
   ring
-
-theorem prize_anchor (hz : S.Valid z) (t : ℝ) :
-    S.prize z (anchor t) = t * S.vol z := by
-  rw [anchor, S.prize_shift hz, prize_at_zero, zero_add]
 
 theorem prize_shift_ref (hz : S.Valid z) {t : P → ℝ} (ht : Set.Finite {v | t v ≠ 0})
     (x : S.X A) :
@@ -220,9 +214,6 @@ theorem expense_cost (hz : S.Valid z) : BTCost (S.expense z) := by
   rw [this]
   exact S.arith.aug_bt ..
 
-@[simp] theorem expense_top {x} :
-    S.expense z x = ⊤ ↔ S.h x = ⊤ := by simp [expense]
-
 theorem expense_eq {x} (h : S.h x ≠ ⊤) :
     S.expense z x = ↑(- S.val z x : ℝ) := by
   rw [expense, val, neg_sub, sub_eq_add_neg, WithTop.coe_add]
@@ -252,9 +243,6 @@ theorem val_supermod (hz : S.Valid z) {x y} (hx : S.h x ≠ ⊤) (hy : S.h y ≠
 
 @[simp] theorem val_at_zero (z : S.Ref A) : S.val z 0 = 0 := by
   simp [val, show S.h (0 : S.X A) = 0 from S.h_zero]
-
-theorem val_anchor (hz : S.Valid z) (t : ℝ) :
-    S.val z (anchor t) = t * S.vol z := by simp [val, S.prize_anchor hz, h_anchor]
 
 theorem val_le_prize (z : S.Ref A) (x : S.X A) :
     S.val z x ≤ S.prize z x := by
@@ -294,11 +282,6 @@ theorem val_stack (I : Slots) {z : I → S.Ref A} (h : ∀ i, S.Valid (z i))
   simp only [val, S.prize_stack I h, S.h_stack, ← ha, expect_sub_distrib,
     ← WithTop.coe_sum, ← WithTop.coe_mul, WithTop.untopD_coe]
   rw [Fintype.expect_eq_sum_div_card a, div_eq_inv_mul]
-
-theorem val_shift (hz : S.Valid z) (x : S.X A) (t : ℝ) :
-    S.val z (shift x t) = S.val z x + t * S.vol z := by
-  rw [val, val, S.prize_shift hz, S.h_shift]
-  ring
 
 theorem val_shift_ref (hz : S.Valid z) {t : P → ℝ} (ht : Set.Finite {v | t v ≠ 0})
     (x : S.X A) :

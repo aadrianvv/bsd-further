@@ -133,9 +133,5 @@ lemma rail_gap (hj : 0 < j) (hj' : j ≤ d.N) (s : S) :
   · exact le_mul_of_one_le_right (by positivity) l
   · gcongr
 
-lemma orth {A : Type*} (x : Port S A) (hx : x.Orth z) (hy : x.Orth b) :
-    x.Orth (rail d q j p z b o).strip :=
-  hy.pair (hx.sub_right _) (o.sub_right _)
-
 end Loom
 end OAI.NumberTheory.RankCircuits.Prism

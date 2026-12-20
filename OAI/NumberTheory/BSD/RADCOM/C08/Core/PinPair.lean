@@ -69,9 +69,6 @@ lemma ulen_sweep (P : Profile G) :
 variable [R.Atlas] {b L : ℝ} (hb : 0 < b)
 include hb
 
-lemma len_high (P : Profile G) : len (T.high g b P) = b * len (T.ker P) :=
-  len_pin_const g hb (h.visible _)
-
 lemma len_low (P : Profile G) : len (T.low g b P) = b * len (T.ker P) := by
   rw [low, len_pin g hb (h.visible_sweep g P), h.ulen_sweep]
 

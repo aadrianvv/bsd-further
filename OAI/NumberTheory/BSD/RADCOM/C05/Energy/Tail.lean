@@ -176,9 +176,6 @@ lemma Square.tendsto_tailReal (ha : a.Square) : Tendsto a.tailReal atTop (𝓝 0
   simpa only [h, setIntegral_empty] using! tendsto_setIntegral_of_antitone
     (fun _ => measurableSet_Ioi) (fun _ _ => Ioi_subset_Ioi) ⟨0, ha.int_fee 0⟩
 
-lemma Square.tendsto_tail (ha : a.Square) : Tendsto a.tail atTop (𝓝 0) := by
-  simpa only [ha.ofReal_tailReal, ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal ha.tendsto_tailReal
-
 /-- Truncated half mean square (in fee coordinates). -/
 def head (a : SLaw) (r : ℝ) := ∫ t in Ioc 0 r, a.fee t
 

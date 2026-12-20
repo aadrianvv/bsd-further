@@ -65,6 +65,4 @@ instance : Infinite E.labels := by
 
 variable [PacketFields]
 
-def pGoodSet : GoodSet := ⟨{p | E.PGood p}, E.eventually_pgood⟩
-
 end OAI.NumberTheory.BSD.RADCOM.Curve

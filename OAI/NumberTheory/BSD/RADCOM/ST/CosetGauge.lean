@@ -27,9 +27,6 @@ def adjust (g : G) : H := ⟨_, s.mem g⟩
 
 @[simp] lemma coe_adjust (g : G) : (s.adjust g : ℍ) = (s.r g : ℍ) * (g : ℍ) := rfl
 
-lemma inclusion_adjust (g : G) :
-    QGroup.inclusion s.le (s.adjust g) = s.r g * g := rfl
-
 @[fun_prop] lemma measurable_adjust : Measurable s.adjust :=
   (measurable_subtype_coe.comp (s.measurable.mul measurable_id)).subtype_mk
 

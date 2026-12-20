@@ -66,10 +66,5 @@ opaque ultraChoice (l : F.UPLink) (d : ∀ i, Chart (l.src i).columnShell V) :
     ⟨⟨fun _ => ⟨fun _ => False, fun _ => Classical.ofNonempty⟩⟩⟩
   exact ⟨Classical.epsilon (UltraLink l d), fun h => Classical.epsilon_spec h⟩
 
-/-- Choice of relaxed column chart. -/
-def ultra (l : F.UPLink) (d : ∀ i, Chart (l.src i).columnShell V) :
-    Chart l.tgt.columnShell V :=
-  (ultraChoice l d).val
-
 end Chart
 end OAI.NumberTheory.BSD.RADCOM

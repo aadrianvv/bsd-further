@@ -87,8 +87,6 @@ lemma add (h : t.Tune a f) (j : t.Tune a g) : t.Tune a (f+g) := by
   intro x; rw [ear_add]; exact (h x).add (j x)
 lemma neg (h : t.Tune a f) : t.Tune a (-f) := by
   intro x; rw [ear_neg]; exact (h x).neg
-lemma sub (h : t.Tune a f) (j : t.Tune a g) : t.Tune a (f-g) := by
-  intro x; rw [ear_sub]; exact (h x).sub (j x)
 lemma zero : t.Tune a 0 := by intro x; rw [ear_zero]; exact .zero
 
 lemma color (h : t.Tune a f) (x) : Colorful (t.ear a x f) := (h x).color
@@ -114,6 +112,3 @@ lemma prod {g : t.Ω r → b.Label} (h : t.Tune a f) (i : t.Tune b g) :
   rintro ⟨w,x|y⟩
   · exact h (w,x)
   · exact i (w,y)
-
-lemma perm (h : t.Tune a f) (π : (t.lab r).Perm) :
-    t.Tune a (f ∘ π.act) := fun x => (h x).perm π

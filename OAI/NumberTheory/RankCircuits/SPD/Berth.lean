@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SPD.Block
@@ -90,8 +91,6 @@ theorem fund_add (s t : ℝ) : p.fund (s+t) = p.fund s + p.fund t := by
 
 theorem fund_smul (s t : ℝ) : p.fund (s*t) = s • p.fund t := by ext; simp [fund]
 
-@[simp] theorem fund_zero : p.fund 0 = 0 := by ext; simp [fund]
-
 theorem fill_add (x y : n → ℝ) (s t : ℝ) : p.fill (x+y) (s+t) = p.fill x s + p.fill y t := by
   ext; simp only [fill, Function.comp_apply, fund_add, Pi.add_apply]; cases p.split.symm _ <;> rfl
 
@@ -126,12 +125,6 @@ omit [Fintype m] [DecidableEq n]
 
 /-- Compensate log coordinates by minus their sum distributed over the bank. -/
 def balance (x : n → ℝ) : m → ℝ := p.fill x (-(∑ i, x i) / p.bank.card)
-
-@[simp] theorem balance_emb (x : n → ℝ) (i : n) : p.balance x (p.emb i) = x i :=
-  fill_emb ..
-
-theorem balance_add (x y : n → ℝ) : p.balance (x+y) = p.balance x + p.balance y := by
-  simp only [balance, Pi.add_apply, Finset.sum_add_distrib, neg_add, add_div, fill_add]
 
 theorem balance_smul (s : ℝ) (x : n → ℝ) : p.balance (s • x) = s • p.balance x := by
   simp only [balance, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum, ← mul_neg,

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Pack.Density
@@ -66,9 +67,6 @@ lemma symm (d : Dust f g) : Dust g f := by
   have h := d.mul_left (-1)
   unfold Dust at *
   rwa [←mul_sub,neg_one_mul,neg_sub] at h
-
-lemma mul (d : Dust f g) (d' : Dust f' g') : Dust (f*f') (g*g') :=
-  (d.mul_right _).trans (d'.mul_left _)
 
 
 lemma add (d : Dust f g) (d' : Dust f' g') : Dust (f+f') (g+g') := by

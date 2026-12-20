@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Copies
 
@@ -147,15 +148,6 @@ instance : CompleteCat (band W) where
     intro l h
     choose x hx using fun j => CompleteSpace.complete (h.map (coord_lipschitz j).uniformContinuous)
     exact ⟨assemble x, tendsto_id'.mp (band_tendsto hx)⟩⟩
-
-@[simp] lemma coord_chord (j : J) (x y : band W A) (t : unitInterval) :
-    coord j (chord x y t) = chord (coord j x) (coord j y) t := by
-  have e : assemble (fun j => chord (coord j x) (coord j y) t) = chord x y t := by
-    have h := t.property.1
-    have h' := sub_nonneg.mpr t.property.2
-    apply eq_chord <;> apply le_of_sq_le_sq _ (by positivity) <;>
-      simp [mul_pow, band_dist_sq, mul_expect]
-  rw [← e, coord_assemble]
 
 end
 

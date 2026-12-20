@@ -107,11 +107,6 @@ theorem lift_box {K : Type} [Fintype K] {R' : Pins K} (g : PinEmb R R') :
     (box e f U V).lift g = box (e.trans g) (f.trans g) U V :=
   rfl
 
-theorem map_swap_box :
-    (box e f U V).map (Y * X) (X.swap Y) = box f e V U := by
-  unfold box lamp
-  rwₒ [map_inf_of_mono, map_map, swap_swap, map_id, inf_comm]
-
 variable [s.AtomLaw] [s.PPLaw] [s.PPRank]
   {U V e f} {u : Term s P X} {v : Term s Q Y} {A : HMat I} {B : HMat J}
   (h : PinSum e f) (ha : P.Legal A) (hb : Q.Legal B)

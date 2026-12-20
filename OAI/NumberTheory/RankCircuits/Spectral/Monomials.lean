@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
@@ -78,35 +79,5 @@ theorem cell_pow_le (u : X → ℂ) (n : ℕ) :
 
 abbrev PairBound (n : ℕ) :=
   {p : Fin (n+1) × Fin (n+1) // p.1.val + p.2.val ≤ n}
-
-theorem cell_pair_pow_le (u v : X → ℂ) (n : ℕ) :
-    (cell u ⊔ cell v) ^ n ≤
-      cards (fun p : PairBound n => u ^ p.val.1.val * v ^ p.val.2.val) := by
-  let f (m : ℕ) (p : PairBound m) := u ^ p.val.1.val * v ^ p.val.2.val
-  have h (m i j) (e : i+j ≤ m) : u ^ i * v ^ j ∈ cards (f m) :=
-    mem_cards (f m) ⟨(⟨i, by omega⟩, ⟨j, by omega⟩), e⟩
-  induction n with
-  | zero =>
-    rw [pow_zero, Submodule.one_le]
-    simpa only [pow_zero, one_mul] using h 0 0 0 le_rfl
-  | succ n ih =>
-    rw [pow_succ]
-    refine (mul_le_mul_left ih _).trans ?_
-    rw [Submodule.mul_sup, cell_cards, cell_cards, cards_mul, cards_mul]
-    apply sup_le
-    · rw [cards_le]
-      rintro ⟨⟨⟨i,j⟩,e⟩,_|_⟩
-      · simpa using h (n+1) i j (Nat.le_succ_of_le e)
-      · change i.val + j.val ≤ n at e
-        change (u ^ i.val * v ^ j.val) * u ∈ _
-        rw [mul_right_comm, ← pow_succ]
-        exact h _ _ _ (by omega)
-    · rw [cards_le]
-      rintro ⟨⟨⟨i,j⟩,e⟩,_|_⟩
-      · simpa using h (n+1) i j (Nat.le_succ_of_le e)
-      · change i.val + j.val ≤ n at e
-        change (u ^ i.val * v ^ j.val) * v ∈ _
-        rw [mul_assoc, ← pow_succ]
-        exact h _ _ _ (by omega)
 
 end OAI.NumberTheory.RankCircuits.Spectral

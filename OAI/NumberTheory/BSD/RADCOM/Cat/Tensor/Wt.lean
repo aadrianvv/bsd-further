@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Rectangle
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
@@ -36,8 +37,5 @@ theorem Arr.Iso.inv_mul (hf : f.Iso) (hg : g.Iso) :
 
 @[simp] theorem Ob.inv_swap (X Y : C.Ob) : (X.swap Y).inv = Y.swap X :=
   (iso_swap ..).inv_eq_of_right (by wt) (by rw [swap_swap, tgt_swap])
-
-@[simp] theorem Arr.inv_one_arr : (1 : C.Arr).inv = 1 :=
-  iso_one.inv_eq_of_right (by wt) (by rw [comp_one src_one, tgt_one, id_one])
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet

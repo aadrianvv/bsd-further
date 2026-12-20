@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -37,9 +38,6 @@ variable {p q : K[X]}
 lemma one : Tight v 1 := fun n => by simp [coeff_one]; split <;> simp
 
 lemma var : Tight v X := fun n => by rw [coeff_X]; split <;> simp
-
-lemma const {a : K} (ha : v a ≤ 1) : Tight v (C a) :=
-  fun n => by rw [coeff_C]; split <;> simp [ha]
 
 lemma neg (hp : Tight v p) : Tight v (-p) := fun n => by simpa using hp n
 

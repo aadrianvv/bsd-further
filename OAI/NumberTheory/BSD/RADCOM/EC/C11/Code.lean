@@ -71,10 +71,6 @@ lemma evalT_mem {s : M.Fn} (h : s ∈ L.sects) : evalT s ∈ code L := ⟨s,h,rf
 lemma code_one : (1 : Γ → KB) ∈ code 0 :=
   ⟨_,Line.one_mem,map_one evalT⟩
 
-lemma code_const (c : KB) : (fun _ : Γ => c) ∈ code 0 := by
-  have h := (code 0).smul_mem c (code_one)
-  rwa [show c • (1 : Γ → KB) = fun _ => c by ext; simp] at h
-
 lemma code_mul (h : u ∈ code L) (h' : v ∈ code L') :
     u*v ∈ code (L+L') := by
   obtain ⟨s,hs,rfl⟩ := mem_code.mp h
@@ -158,17 +154,6 @@ lemma isTwist_divL (D : Finset Γ) : IsTwist (divL D) D.card := by
 
 lemma evalT_divS_zero (D : Finset Γ) (x : Γ) : evalT (divS D) x = 0 ↔ x ∈ D := by
   simp [divS, Finset.prod_eq_zero_iff, evalT_pointS_zero]
-
-lemma evalT_divS_one {D : Finset Γ} {x : Γ} (h : x ∉ D) :
-    evalT (divS D) x = 1 := by
-  simp only [divS, map_prod, Finset.prod_apply]
-  exact Finset.prod_eq_one fun _ hb => evalT_pointS_one (ne_of_mem_of_not_mem hb h).symm
-
-lemma evalT_divS (D : Finset Γ) (x : Γ) [Decidable (x ∈ D)] :
-    evalT (divS D) x = if x ∈ D then 0 else 1 := by
-  split
-  · exact (evalT_divS_zero ..).mpr ‹_›
-  · exact evalT_divS_one ‹_›
 
 lemma coprime_fn {s t : X.Fn} (h : ∀ {R} (x : X R), IsCoprime (s x) (t x)) :
     IsCoprime s t := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Rank
@@ -27,7 +28,6 @@ instance : RankLat (Iic a) where
   complete := isClosed_Iic.completeSpace_coe
 
 lemma len_Iic (x : Iic a) : len x = len (x : L) := rfl
-lemma gap_Iic (x y : Iic a) : gap x y = gap (x : L) y := rfl
 lemma total_Iic : total (Iic a) = len a := rfl
 
 lemma interval_len_val (a x y : L) :
@@ -44,7 +44,6 @@ instance : ValLat (Icc a b) where
   len_mono _ _ h := sub_le_sub (len_mono h) le_rfl
   len_val x y := interval_len_val a x y
 
-lemma len_Ici (x : Ici a) : len x = len (x : L) - len a := rfl
 lemma len_Icc (x : Icc a b) : len x = len (x : L) - len a := rfl
 
 lemma gap_Ici (x y : Ici a) : gap x y = gap (x : L) y :=
@@ -62,8 +61,5 @@ instance [Fact (a ≤ b)] : RankLat (Icc a b) where
   dist_eq_d1 x y := by rw [Subtype.dist_eq, dist_eq_d1, d1, d1, gap_Icc, gap_Icc]
   strict := ⟨fun _ _ h => (sub_lt_sub_iff_right _).mpr (strictMono_len (L := L) h)⟩
   complete := isClosed_Icc.completeSpace_coe
-
-lemma total_Ici : total (Ici a) = total L - len a := rfl
-lemma total_Icc [Fact (a ≤ b)] : total (Icc a b) = len b - len a := rfl
 
 end OAI.NumberTheory.ShaFiniteness

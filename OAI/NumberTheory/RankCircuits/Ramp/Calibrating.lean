@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: discrete Sample.
 
@@ -23,9 +24,6 @@ variable {g : Scale} {A : Arena g} {V : A.Obj}
 namespace Sample
 
 def jump (s : Sample V) (x y : ℝˢ) : ℝˢ := ((s.curve x).d (s.curve y)).val
-
-@[trop_trigger jump] theorem jump_nonneg (s : Sample V) (x y) : 0 ≤ s.jump x y :=
-  d_nonneg ..
 
 def unit (s : Sample V) : ℝˢ := (s.jump 0 mesh / mesh)^2
 

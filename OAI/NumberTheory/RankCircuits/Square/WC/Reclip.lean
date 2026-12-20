@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Pole
@@ -58,15 +59,6 @@ theorem grade_reclip (h : k.rate ≤ l.rate) (f : X ⟶ₕ Y) (U : X.Sub) (V : Y
       a.le_reclip h (f.stop U V) (f.stop U' V'),
       b.le_reclip h (f.pass U V) (f.pass U' V')]
   rtrop -triggers only [e,a.grade b f U' V' l]
-
-theorem pole_mono (h : k.rate ≤ l.rate) (f : X ⟶ₕ Y) :
-    a.pole b f k ≤ₐ[t.h.v] a.pole b f l := by
-  have e := a.grade_reclip (a ×ᵥ b) h ((Hom.id X).pair f) ⊤ ⊥
-  have ker : ((Hom.id X).pair f).ker = ⊥ := by ext; simp [El.ext_iff]; simp +contextual
-  rw [Hom.pass_bot, ← Hom.graphOver_eq_image, Hom.graphOver_top] at e
-  simp [ker] at e
-  change a.vol k - (a ×ᵥ b).d f.graph k ≤ₐ[t.h.v] _
-  rtrop -triggers only [e, a.pole_pair a b (Hom.id X) f l, a.pole_id l]
 
 end Curve.Bundle
 end OAI.NumberTheory.RankCircuits.Square

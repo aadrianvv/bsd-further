@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.TileBasic
 
@@ -76,14 +77,6 @@ def prodAdd (Z A B : Rows ι) :
     · rw [snd_pair_assoc]
       simp
 
-lemma addProd_pair (f : Mat S A) (g : Mat S B) (h : Mat T Z) :
-    (addProd A B Z).hom ⋄ f.pair g ⊡ h = pair (f ⊡ h) (g ⊡ h) := by
-  apply ext_into <;> simp [addProd]
-
-lemma prodAdd_pair (h : Mat T Z) (f : Mat S A) (g : Mat S B) :
-    (prodAdd Z A B).hom ⋄ h ⊡ f.pair g = pair (h ⊡ f) (h ⊡ g) := by
-  apply ext_into <;> simp [prodAdd]
-
 end Iso
 
 variable [Nonempty ι]
@@ -116,12 +109,6 @@ lemma mass_eq (h : Grade p i) : mass S = mass A + mass B := by
 lemma left (h : Grade p i) : Bal S A := by
   obtain ⟨e, _⟩ := h.chart
   exact e.bal.trans h.bal.left
-
-lemma right (h : Grade p i) : Bal S B := h.left.trans h.bal
-
-lemma zero (h : Grade p i) : p ⋄ i = 0 := by
-  obtain ⟨e, rfl, rfl⟩ := h.chart
-  simp
 
 lemma prod_right (h : Grade p i) (Z : Rows ι) :
     Grade (p ⊡ (Mat.id : Mat Z Z)) (i ⊡ (Mat.id : Mat Z Z)) := by
@@ -174,11 +161,6 @@ lemma std₂ (bal : Bal A B) : Proj (snd : Mat (A.sum B) B) := by
 
 lemma add (A : Rows ι) : Proj (fst + snd : Mat (A.sum A) A) :=
   (Grade.shear A).proj
-
-lemma pre (h : Proj p) (e : Iso T S) : Proj (p ⋄ e.hom) := by
-  obtain ⟨B,b,f,rfl⟩ := h.chart
-  rw [assoc]
-  exact of_chart b (e.trans f)
 
 lemma post (h : Proj p) (e : Iso A B) : Proj (e.hom ⋄ p) := by
   obtain ⟨C,b,f,rfl⟩ := h.chart

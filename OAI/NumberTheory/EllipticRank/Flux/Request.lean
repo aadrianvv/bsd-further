@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.IndexLaw
 public import OAI.NumberTheory.EllipticRank.Flux.Pool
@@ -83,15 +84,12 @@ def probe (t : Z ⟶ₕ V.pow K) (Y : (V.pow I).Sub) : (Z.pow I).Sub :=
   (tubePow t).preimage (Y.pow K)
 
 @[legal] theorem legal_tubePow : Legal (@tubePow z m) := by unfold tubePow; legal
-@[legal] theorem legal_probe : Legal (@probe z m) := by unfold probe; legal
 
 /-- Fee paid on a cut.
 Sign convention: larger is worse; we seek an interval with small fee *gain*.
 `rate` times dimension subtracted from charge of pullback at zero minus that at Y. -/
 def fee (t : Z ⟶ₕ V.pow K) (rate : z.G.R) (Y : (V.pow I).Sub) : z.G.R :=
   charge m (probe (I := I) t ⊥) - charge m (probe t Y) - rate * Y.dim
-
-@[legal] theorem legal_fee : Legal (@fee z m) := by unfold fee; legal
 
 end
 

@@ -65,8 +65,6 @@ def link : L.BLink := ⟨_, _, _, h.pass⟩
 include h
 lemma mid : ∀ᶠ i in U, (P i).base = m.src i := h.link.eta_src
 lemma base : Q.base = m.tgt := h.link.eta_tgt
-lemma adm : Adm U X (fun i => (P i).tgt) := h.link.adm
-
 end
 
 variable (F K L N)

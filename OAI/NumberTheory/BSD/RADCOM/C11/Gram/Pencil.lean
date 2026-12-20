@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Gram.Differences
 public import OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.ThetaWord
@@ -177,8 +178,6 @@ private theorem d2_letter (h : Pencils f) (hχ : GradesTo.Monotone f χ)
   rw [d2_t, le_antisymm hle (d2_letter_nonneg h hχ u v L), sub_zero, l_letter, r_letter]
 
 theorem l_mixed (hp : p 0 = 0) (u v) : l p (mixed u v) = 0 := by simp [mixed, hp]
-
-theorem r_mixed (hp : p 0 = 0) (u v) : r p (mixed u v) = 0 := by simp [mixed, hp]
 
 theorem b_mixed (hp : Para p) (u v) : b p (mixed u v) = polar p u v := by
   simp [mixed, hp.polar_zero_left, hp.polar_zero_right]

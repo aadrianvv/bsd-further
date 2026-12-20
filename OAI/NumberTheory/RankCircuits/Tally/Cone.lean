@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Tally.ConePair
@@ -43,20 +44,5 @@ end OAI.NumberTheory.RankCircuits.Tally
 
 namespace OAI.NumberTheory.RankCircuits.Tally
 open NSA Growth
-
-example {G : Scale} {I : Obj.{0}} (s : HFinset I) [G.Light s]
-    (x y : I → G.R) (lx : Legal x) (ly : Legal y)
-    (h : ∀ i ∈ s, (x i).val ≼₊ (y i).val) :
-    (Scale.sumOn s x).val ≼ (Scale.sumOn s y).val := by
-  have e : Scale.sumOn s x ≼₊ Scale.sumOn s y := by
-    focus_sum +ae
-    intro i hi
-    rtrop only [h i hi]
-  rtrop only [e]
-
-example {I : Obj.{0}} (μ : HMeasure I) [HMeasure.SlimSupport μ] (x y : I → ℝˢ)
-    (lx : Legal x) (ly : Legal y) (k : ℝˢ)
-    (h : ∀ i, x i ≼₊[k] y i) : heval μ x ≼₊[k] heval μ y :=
-  summed[heval μ] h
 
 end OAI.NumberTheory.RankCircuits.Tally

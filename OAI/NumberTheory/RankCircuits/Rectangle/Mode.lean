@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Manifest
@@ -49,18 +50,6 @@ theorem ext {m n : Mode} (h : m.shape = n.shape) (e : m.shift = n.shift) : m = n
 
 theorem twist_add (e e') : m.twist (e+e') = (m.twist e).twist e' := by
   apply Mode.ext <;> simp [add_assoc]
-
-theorem by_cases {P : Mode → Prop}
-    (hc : ∀ e, P (canon.twist e)) (hs : ∀ e, P (sep.twist e))
-    (hr : ∀ e, P (ratio.twist e)) (m) : P m := by
-  have h : m = canon.twist m.shift ∨ m = sep.twist m.shift ∨ m = ratio.twist m.shift := by
-    standardize
-    obtain ⟨i,s⟩ := m
-    fin_cases i <;> simp
-  rcases h with h|h|h
-  · exact h.symm ▸ hc _
-  · exact h.symm ▸ hs _
-  · exact h.symm ▸ hr _
 
 end Mode
 

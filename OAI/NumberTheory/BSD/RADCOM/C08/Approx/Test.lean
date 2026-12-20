@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.Stock
 import Mathlib.Tactic.Ring
@@ -15,7 +16,6 @@ open Finset Wing Tile
 abbrev Key := Option Pin
 
 lemma card_pin : Fintype.card Pin = 4 := by decide
-lemma card_key : Fintype.card Key = 5 := by simp [Key, card_pin]
 
 lemma weights (n : ℕ) (hn : 0 < n) (s : Finset Key) :
     ∃ w : Key → ℕ, ∀ a b : Key → Fin n,

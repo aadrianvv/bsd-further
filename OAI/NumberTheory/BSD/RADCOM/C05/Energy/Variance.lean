@@ -52,9 +52,6 @@ theorem EBase.variance_nonneg (h : d.EBase) : 0 ≤ d.variance := by
 
 variable {e : Deg L ℝ} {c : FChain L}
 
-theorem Same.variance (h : d.Same e) (ht : d.Reg ⊤) : d.variance = e.variance := by
-  rw [Deg.variance, Deg.variance, avg, avg, h.energy, h.eq ht]
-
 theorem Same.betweenV (h : d.Same e) (hc : d.ChainReg c) :
     d.betweenV c = e.betweenV c := by
   unfold Deg.betweenV

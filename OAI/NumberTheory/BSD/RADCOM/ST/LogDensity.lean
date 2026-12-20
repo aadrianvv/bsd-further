@@ -50,10 +50,6 @@ lemma congr (h : LogDensity w d) (h' : w =ᶠ[cofinite] w') : LogDensity w' d :=
   fun _ hm hb h0 ↦ (h hm hb h0).congr' <|
     (eventually_logWindow hb.bddBelow h').mono fun _ hmem ↦ Finset.sum_congr rfl hmem
 
-lemma zero : LogDensity (fun _ ↦ 0) 0 := by
-  intro s hm hb h0
-  simp
-
 lemma add (h : LogDensity w d) (h' : LogDensity w' d') :
     LogDensity (fun p ↦ w p + w' p) (d + d') := by
   intro s hm hb h0

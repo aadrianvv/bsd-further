@@ -27,8 +27,6 @@ def active (_q : QBar G P labels D sigX) (p : P) : G.R := if p ∈ labels then D
 
 @[legal] theorem legal_active : Legal (q.active) := by unfold active; legal
 
-theorem active_nonneg : 0 ≤ q.active p := by unfold active; split; exact q.depth_nonneg; exact le_rfl
-
 theorem dim_red (U : q.C.Zone A) : (q.red p U).dim = q.active p * U.dim := by
   unfold active
   split

@@ -38,16 +38,6 @@ lemma bar_back_map (hg : g.Epi) (Y) :
     v.bar h A (f.back.map Y) = g.back.map (v.bar h B Y) := by
   rw [bar, bar, ← s.on'.perp_comap, s.on.orth_map, s.spec_comap_of_epi e hg (Ob.orth_le ..)]
 
-lemma bar_back_comap (hg : g.Mono) (X) :
-    v.bar h B (f.back.comap X) = g.back.comap (v.bar h A X) := by
-  rw [bar, bar, ← s.on'.perp_map, s.on.orth_comap, s.spec_map_of_mono e hg (Ob.orth_le ..)]
-
-lemma bar_back_ker_eq (hg : g.Mono) :
-    v.bar h B f.back.ker = g.back.ker := by
-  have j := s.spec_map_of_mono e hg le_rfl
-  rwₒ [Arr.map_full, v.spec_full s.nonneg s.left, Arr.map_full] at j
-  rw [bar, ← s.on'.perp_im, s.on.orth_ker, j]
-
 end Place.Specializes
 
 variable {ι : Sort*} {vs : ι → W.Place}
@@ -57,11 +47,5 @@ lemma SpecIso.bar_back_map (s : W.SpecIso vs A B f)
     (vs i).bar h A (f.back.map Y) =
       ((vs i).shadow h A B f).back.map ((vs i).bar h B Y) :=
   (s.specializes i p).bar_back_map e (s.shadow_iso i p).epi Y
-
-lemma SpecIso.bar_back_comap (s : W.SpecIso vs A B f)
-    (i : ι) (e : (vs i).Extended) {h} (p : 0 ≤ h) (X) :
-    (vs i).bar h B (f.back.comap X) =
-      ((vs i).shadow h A B f).back.comap ((vs i).bar h A X) :=
-  (s.specializes i p).bar_back_comap e (s.shadow_iso i p).mono X
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

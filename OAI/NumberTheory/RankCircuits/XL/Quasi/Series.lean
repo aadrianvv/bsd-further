@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Quasi.Basic
@@ -110,9 +111,6 @@ def slashGamma (f : ModularForm Γ(N) k) (γ : SL(2, ℤ)) : ModularForm Γ(N) k
     rintro _ ⟨x, hx, rfl⟩
     rw [map_inv, Subgroup.mem_inv_pointwise_smul_iff, ConjAct.toConjAct_smul]
     exact ⟨_, (Gamma_normal N).conj_mem x hx γ, by rw [map_mul, map_mul, map_inv]; rfl⟩)
-
-lemma coe_slashGamma (f : ModularForm Γ(N) k) (γ : SL(2, ℤ)) :
-    ⇑(slashGamma f γ) = ⇑f ∣[k] γ := rfl
 
 lemma shows_qExpansion [Fact (IsCusp OnePoint.infty G)] (f : ModularForm G k)
     {h : ℝ} (hh : 0 < h) (hp : h ∈ G.strictPeriods) : Shows h (qExpansion h f) f :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.BLimit.Defs
@@ -25,9 +26,5 @@ theorem BPass.linear (p : BPass L F G G.dom b)
     apply (p.arr hu hu (by rw [sub_self]; exact T.scalar_mem a)).eq_of (.sca _ a)
     filter_upwards [h.map_sca hu a, p.src hu] with i hi e
     rw [hi, e]
-
-theorem BSource.linear [L.BundleLaws] (p : BSource L F D b)
-    (S : Finset ℕ) (h : EvLinear U F D) : (blim L F S D b).Linear :=
-  BPass.linear (p.bPass S) h
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

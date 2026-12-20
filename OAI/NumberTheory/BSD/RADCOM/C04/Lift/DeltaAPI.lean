@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.Delta
@@ -80,11 +81,6 @@ theorem delta_of_le (hK : F ≤ K) (ht : 0 ≤ t) {x y} (h : x ≤ y) :
   unfold delta
   simp_rw [inf_eq_left.mpr ((A.isSpec _).mono h _), (A.isSpec _).len _ ht]
   exact Finset.expect_const (s.fiber_nonempty hK) _
-
-omit [AngleAPI.{u,0}] in
-theorem delta_comm (t : ℝ) (x y) :
-    A.delta p F s t x y = A.delta p F s t y x :=
-  Finset.expect_congr rfl fun _ _ => congrArg len (inf_comm ..)
 
 theorem delta_mono (t : ℝ) {x y x' y'} (hx : x ≤ x') (hy : y ≤ y') :
     A.delta p F s t x y ≤ A.delta p F s t x' y' :=

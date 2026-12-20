@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Port
 public import OAI.NumberTheory.EllipticRank.XTR.Metric
@@ -21,12 +22,6 @@ private theorem sq_slack {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedR
   linarith only [mul_le_mul_of_nonneg_left h (mul_nonneg ha.le hz),
     sq_nonneg (a*z - y), mul_nonneg ha.le (sq_nonneg (x-z))]
 
-theorem d_sq_slack (X Y Z : V.Flag) {a : G.R} (ha : 0 < a) :
-    X.d Z ^ 2 ≤ Y.d Z ^ 2 + a * (X.d Z)^2 + a⁻¹ * (X.d Y)^2 := by
-  apply sq_slack (X.d_nonneg Z) _ ha
-  rw [add_comm]
-  exact X.d_triangle Y Z
-
 theorem d_sq_tri (X Y Z : V.Flag) :
     X.d Z ^ 2 ≤ 2* (X.d Y)^2 + 2*(Y.d Z)^2 := by
   exact (pow_le_pow_left₀ (X.d_nonneg Z) (X.d_triangle Y Z) 2).trans
@@ -45,17 +40,10 @@ theorem gap_nonneg (F H : I → V.Flag) (lF : Legal F := by legal) (lH : Legal H
     0 ≤ gap F H := by
   unfold gap; focus_sum; exact fun _ => sq_nonneg _
 
-@[simp] theorem gap_self (F : I → V.Flag) : gap F F = 0 := by simp [gap]
-
 theorem gap_tri (F H A : I → V.Flag) (lF : Legal F := by legal) (lH : Legal H := by legal)
     (lA : Legal A := by legal) :
     gap F A ≤ 2 * gap F H + 2 * gap H A := by
   unfold gap; focus_sum; intro; exact d_sq_tri ..
-
-theorem gap_slack (F H A : I → V.Flag) {a : G.R} (ha : 0 < a)
-    (lF : Legal F := by legal) (lH : Legal H := by legal) (lA : Legal A := by legal) :
-    gap F A ≤ gap H A + a * gap F A + a⁻¹ * gap F H := by
-  unfold gap; focus_sum; intro; exact d_sq_slack _ _ _ ha
 
 theorem variance_nonneg (F : I → V.Flag) (lF : Legal F := by legal) :
     0 ≤ variance F := by

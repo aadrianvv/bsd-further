@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Active
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Mul
@@ -46,9 +47,6 @@ theorem arrow_on (he : W.TestEdge s t e) :
   rw [arrow_eq, X_eq, X_eq]
   exact Arr.On.mul (by wt) (by simpa using W.arrow_on (he.plug hl.point))
 
-theorem typed (h : W.Above s t) : (l.grid W t).Typed (W.fresh s t) :=
-  fun _ he => hl.arrow_on ⟨h,he⟩
-
 theorem comm_left (hf : W.Test s t F A) (he : W.Edge u e) (hd : Disjoint t u) :
     l.mul W t u F e.tgtF A e.tgtA ⊚ (l.X W t F A).id * (W.grid u).arrow e =
     (l.grid W (t ∪ u)).arrow (e.freeze F A) ⊚ l.mul W t u F e.srcF A e.srcA := by
@@ -76,14 +74,6 @@ theorem comm_right (he : W.TestEdge s t e) (hg : W.At u G B) (hd : Disjoint t u)
   have b := W.action.on (hl.eval he.tgt) hg hd
   rwₒ [mul_eq, arrow_eq, arrow_eq, mul_eq, Grid.Edge.freeze_comm _ G, mul_assoc,
     ← Arr.id_mul_comp, ← Arr.id_mul_comp, k]
-
-theorem action : W.Action (W.over s) (l.pad W) where
-  left := World.Action.mkLeft (fun _ _ _ _ _ _ => hl.mul_on)
-    (fun _ _ _ _ _ _ => hl.mul_iso) (fun _ _ _ _ _ => hl.comm_left)
-  right := World.Action.mkRight (fun _ _ _ _ _ _ => hl.mul_on)
-    (fun _ _ _ _ _ _ => hl.mul_iso) (fun _ _ _ _ _ => hl.comm_right)
-  mul_unit := hl.mul_unit
-  assoc := hl.assoc
 
 
 end Lane.Valid

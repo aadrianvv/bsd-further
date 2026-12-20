@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.FirstSpec
 public import OAI.NumberTheory.EllipticRank.XTR.Output
@@ -62,8 +63,6 @@ abbrev Bank := HFin N
 abbrev Pairing := Bit ×ᵢ Bank
 abbrev Reads := HFinset Pairing
 
-example [Deep G] : G.res N ≼ₐ[nGoal G] 1 := by rtrop
-
 scoped instance [Deep G] : G.Small Bank := Scale.small_hFin (by trop)
 scoped instance : Nonempty Bank := by
   have : 0 < N := by xtrop +cash
@@ -82,8 +81,5 @@ scoped instance : Nonempty Bank := by
 @[simp] theorem signs_ne : plus ≠ minus := by standardize; decide
 @[simp] theorem minus_ne : minus ≠ plus := signs_ne.symm
 theorem signs (s : Bit) : s = plus ∨ s = minus := by standardize; cases s <;> simp
-@[simp] theorem sides_ne : live ≠ spare := by standardize; decide
-@[simp] theorem spare_ne : spare ≠ live := sides_ne.symm
-theorem sides (s : Bit) : s = live ∨ s = spare := by standardize; cases s <;> simp
 
 end OAI.NumberTheory.RankCircuits.XTR.Player

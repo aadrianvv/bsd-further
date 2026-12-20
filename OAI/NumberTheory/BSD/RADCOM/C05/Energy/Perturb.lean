@@ -220,19 +220,11 @@ lemma Adm.shift_fd {x : F L} (hx : d.Adm x) (t : ℝ) :
     (d.shift t).fd x = d.fd x + t * len x := by
   rw [shift_eq_charge, hx.fd_charge, pair_anchor_left, smul_eq_mul, mul_one]
 
-lemma EClosed.shift (h : d.EClosed) (t : ℝ) : (d.shift t).EClosed := by
-  rw [shift_eq_charge]
-  exact h.charge ..
-
 lemma EBase.shift (h : d.EBase) (t : ℝ) : (d.shift t).EBase := by
   rw [shift_eq_charge]
   exact h.charge _ zero_le_one
 
 lemma EFin.shift (h : d.EFin) (t : ℝ) : (d.shift t).EFin := by
-  rw [shift_eq_charge]
-  exact h.charge _ zero_le_one
-
-lemma EGood.shift (h : d.EGood) (t : ℝ) : (d.shift t).EGood := by
   rw [shift_eq_charge]
   exact h.charge _ zero_le_one
 

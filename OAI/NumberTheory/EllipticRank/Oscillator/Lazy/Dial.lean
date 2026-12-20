@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import all OAI.NumberTheory.RankCircuits.ScaleSeq
 public import OAI.NumberTheory.EllipticRank.Oscillator.Lazy.Curve
@@ -19,8 +20,6 @@ abbrev kTop := startSteps
 
 def biasBits : ℕˢ := ★[q:=schedule](q.bias)
 def knob : ℕˢ := 2 ^ biasBits
-
-theorem knob_pow : (knob : ℝˢ) = 2 ^ biasBits := by unfold knob; standardize; norm_cast
 
 theorem gap : bits = kTop + Qbits 0 * 77 := by
   have : ((Qbits 0 * 77:ℕˢ):ℝˢ) < bits := by

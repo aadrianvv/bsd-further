@@ -59,21 +59,9 @@ def Haze.pre (f : β → α) : Haze S p α →+o Haze S p β :=
   Fog.amap _ (fun _ => Dusk.pre f) (fun _ => pre_cash f)
 
 
-@[simp] lemma Haze.pre_blur (f : β → α) (x : Clock → Ledger S p α) :
-    Haze.pre f (blur x) = blur (fun j => Dusk.pre f (x j)) :=
-  Fog.amap_of ..
-
-@[simp] lemma Haze.pre_haze (f : β → α) (x : Ledger S p α) :
-    Haze.pre f (haze x) = haze (Dusk.pre f x) :=
-  Haze.pre_blur ..
-
 @[simp] lemma Haze.pre_cash (f : β → α) (c) :
     Haze.pre f (cash c : Haze S p α) = cash c :=
   Fog.amap_cash ..
-
-@[gcongr] lemma Haze.pre_mono (f : β → α) {x y : Haze S p α} (h : x ≤ y) :
-    Haze.pre f x ≤ Haze.pre f y :=
-  (Haze.pre f).monotone' h
 
 lemma blur_le {x y : Clock → Ledger S p α} :
     blur x ≤ blur y ↔ ∀ ε : ℝ, 0 < ε → ∀ᶠ j in horizon, x j ≤ y j + cash ε :=

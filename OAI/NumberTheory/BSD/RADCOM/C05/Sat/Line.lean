@@ -165,9 +165,6 @@ lemma Trial.Valid.complex (h : r.Valid D F) (hd : D.Closed) (hw : Smooth D W) :
     rw [hw.mem hg hb hp (by simp), sub_add_cancel] at c
     exact Arr.ext rfl rfl fun x => Arr.congr_apply c x
 
-lemma Smooth.of_regular (hw : W.Regular D) : Smooth D W :=
-  ⟨hw.toLaws, hw.mem, hw.alt⟩
-
 omit [C.Linear KB] in
 private lemma pull {X Y Y' Z : C.Ob} {f g h k : C.Arr}
     (hf : f :ₒ X ⟶ Y) (hg : g :ₒ X ⟶ Y') (hh : h :ₒ Y ⟶ Z) (hk : k :ₒ Y' ⟶ Z)

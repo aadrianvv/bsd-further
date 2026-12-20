@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Bpf
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Defs
@@ -46,10 +47,6 @@ theorem CanCut.cartier (h : CanCut u ∅ i) : X.Cartier (u i) := by
   intro R x
   obtain ⟨S,y,f,hf,e,-,hr⟩ := h x (by simp)
   exact ⟨S,y,f,hf,e,hr⟩
-
-theorem CanCut.of_unit (h : ∀ ⦃R : LR A⦄ (x : X R), (∀ j ∈ s, u j x = 0) → IsUnit (u i x)) :
-    CanCut u s i :=
-  fun R x hx => ⟨R, x, .id .., ⟨fun _ => id⟩, mapOne_id _, hx, (h x hx).isRegular⟩
 
 theorem Cuts.first (hc : Cuts u s p) (hi : i ∈ s) (hmin : ∀ j ∈ s, p i ≤ p j) :
     X.Cartier (u i) :=

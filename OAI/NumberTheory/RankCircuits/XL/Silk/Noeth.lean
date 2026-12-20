@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Silk.Fg
 
@@ -81,10 +82,6 @@ lemma joint (h : Noeth R M) (r : Box R) (o : Over R L) (n : Over R N)
     eq_of_le_of_inf_le_of_sup_le (by silk) cup (by silk [v (k+1)])
   exact ⟨k, (eq_of_le_of_inf_le_of_sup_le up cap (by silk)).ge⟩
 
-lemma weave (h : Noeth R M) (r : Box R) (o : Over R L) (n : Over R N)
-    (le : L ≤ N + M) (disj : L ⊓ N ≤ 0) : Noeth R L :=
-  h.joint r o n ((zero R).sub (by silk) disj) le
-
 lemma add (h : Noeth R M) (g : Noeth R N) (r : Box R) : Noeth R (M + N) :=
   g.joint r (by silk) h.over (h.sub (by silk) inf_le_right) le_rfl
 
@@ -124,11 +121,6 @@ lemma den {s : Set F} (h : Noeth R M) (d : Denom R s) :
   refine ⟨d.over h.over, fun N n le => ?_⟩
   rw [← d.contract h.over n le]
   exact (h.small (by silk [d.le_den (M := R)]) inf_le_left).den d
-
-lemma loc (h : Noeth R M) (p : PrimeAt R P) :
-    Noeth (loc R P) (loc R P * M) := by
-  rw [p.loc_mul_eq_den h.over]
-  exact h.den p.surround
 
 lemma loc_self (h : Noeth R R) (p : PrimeAt R P) :
     Noeth (Silk.loc R P) (Silk.loc R P) :=

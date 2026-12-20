@@ -18,10 +18,6 @@ theorem fits_add_left (s t : Shape k) : s.Fits (s + t) :=
 theorem fits_add_right (s t : Shape k) : t.Fits (s + t) :=
   HMat.rowLE_add_right s.nonneg t.nonneg
 
-theorem rowSpace_add (s t : Shape k) :
-    (s + t).I.mat.rowSpace = s.I.mat.rowSpace ⊔ t.I.mat.rowSpace :=
-  HMat.rowSpace_add s.nonneg t.nonneg
-
 theorem add_fits_iff : (s + t).Fits u ↔ s.Fits u ∧ t.Fits u :=
   HMat.add_rowLE_iff s.nonneg t.nonneg
 
@@ -43,8 +39,6 @@ theorem apart_assoc : s.Apart t ∧ (s + t).Apart u ↔ s.Apart (t + u) ∧ t.Ap
 
 @[simp] theorem zero_apart (s : Shape k) : (0 : Shape k).Apart s := apart_iff.mpr (by simp)
 
-@[simp] theorem apart_zero (s : Shape k) : s.Apart 0 := (zero_apart _).symm
-
 namespace Apart
 
 theorem dim_add (h : s.Apart t) : (s + t).dim = s.dim + t.dim := apart_iff.mp h
@@ -60,19 +54,11 @@ theorem smaller_left (h : s.Apart t) (hs : u.Fits s) : u.Apart t :=
 theorem smaller_right (h : s.Apart t) (ht : v.Fits t) : s.Apart v :=
   h.mono_fits (.refl _) ht
 
-theorem left (h : s.Apart (t + u)) : s.Apart t := h.smaller_right (fits_add_left ..)
-
-theorem right (h : s.Apart (t + u)) : s.Apart u := h.smaller_right (fits_add_right ..)
-
 theorem assoc (h : s.Apart t) (g : (s + t).Apart u) : s.Apart (t + u) :=
   (apart_assoc.mp ⟨h, g⟩).1
 
 theorem assoc' (h : s.Apart (t + u)) (g : t.Apart u) : (s + t).Apart u :=
   (apart_assoc.mpr ⟨h, g⟩).2
-
-theorem eq_zero (h : s.Apart t) {ι : Type} {X : QMat ι ℕ}
-    (hs : X.RowLE s.I.mat) (ht : X.RowLE t.I.mat) : X = 0 :=
-  QMat.rowSpace_eq_bot.mp (bot_unique (h hs.space_le ht.space_le))
 
 theorem padding {p : Finset ℕ} (h : s.Apart (k.coord p)) {a b : Finset ℕ}
     (ha : a ⊆ p) (hb : b ⊆ p) (hd : Disjoint a b) :
@@ -89,10 +75,6 @@ variable {rw : Bool} {A B : HMat ℕ}
 
 theorem Valid.add_add (h : s.Valid rw A) (g : t.Valid rw B) :
     (s + t).Valid rw (A + B) :=
-  (h.mono (fits_add_left ..)).add (g.mono (fits_add_right ..))
-
-theorem Allows.add_add (h : s.Allows A) (g : t.Allows B) :
-    (s + t).Allows (A + B) :=
   (h.mono (fits_add_left ..)).add (g.mono (fits_add_right ..))
 
 variable {F G : Face} {w : Wall ℤ}
@@ -118,9 +100,6 @@ theorem Apart.disjoint (h : s.Apart t) (hf : s.IsFace F) (hg : t.IsFace G) :
     Disjoint F G :=
   hf.disjoint hg (h.disjoint_space hf hg)
 
-theorem Apart.notMem (h : s.Apart t) (hf : s.IsFace F) (hw : t.Step rw w) : w ∉ F :=
-  fun hx => hw.ray.ne (h.eq_zero (hf.step hx).ray.rowLE hw.ray.rowLE)
-
 variable [DecidableEq (Wall ℤ)]
 
 theorem IsFace.erase (h : s.IsFace F) (w : Wall ℤ) : s.IsFace (F.erase w) :=
@@ -131,9 +110,6 @@ theorem IsFace.of_insert (h : s.IsFace (insert w F)) : s.IsFace F :=
 
 theorem Point.erase (h : s.Point F) (hw : w ∈ F) : s.Curve (F.erase w) :=
   ⟨h.face.erase w, (Finset.card_erase_add_one hw).trans h.card⟩
-
-theorem Point.of_insert (h : s.Point (insert w F)) (hw : w ∉ F) : s.Curve F :=
-  ⟨h.face.of_insert, (Finset.card_insert_of_notMem hw).symm.trans h.card⟩
 
 theorem IsFace.insert (h : s.IsFace F) (hw : s.Step false w) (ht : 0 < w.t)
     (hx : ¬ w.v.RowLE F.cost.mat) : s.IsFace (insert w F) :=

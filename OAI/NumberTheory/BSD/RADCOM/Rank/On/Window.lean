@@ -77,23 +77,10 @@ variable (x y : RankWindow h)
 @[simp] theorem val_inf : (x ⊓ y).val = x.val ⊓ y.val := rfl
 @[simp] theorem val_sup : (x ⊔ y).val = x.val ⊔ y.val := rfl
 @[simp] theorem val_le_val : x.val ≤ y.val ↔ x ≤ y := Iff.rfl
-@[simp] theorem val_inj : x.val = y.val ↔ x = y := ⟨RankWindow.ext, congrArg val⟩
 
 theorem len_eq : len x = r x.val - r a := rfl
 
 @[simp] theorem dist_val : rankDist r x.val y.val = dist x y := rfl
-
-@[simp] theorem gap_val : rankGap r x.val y.val = gap x y :=
-  (sub_sub_sub_cancel_right _ _ (r a)).symm
-
-theorem scale_val (h : IsRankOn a b r) :
-    ScaleOn (⊥ : RankWindow h) ⊤ len a b r val 1 where
-  lo := rfl
-  hi := rfl
-  inf _ _ := rfl
-  sup _ _ := rfl
-  nonneg := zero_le_one
-  scale {x} _ := by rw [one_mul, OAI.NumberTheory.HeckeWeil.AR.len_bot, sub_zero, len_eq]
 
 end RankWindow
 
@@ -107,9 +94,6 @@ def clip (x : α) : RankWindow h :=
 theorem val_clip (hx : x ∈ Icc a b) : (h.clip x).val = x := by
   change (x ⊓ b) ⊔ a = x
   rw [inf_eq_left.mpr hx.2, sup_eq_left.mpr hx.1]
-
-@[simp] theorem clip_val (z : RankWindow h) : h.clip z.val = z :=
-  RankWindow.ext (h.val_clip z.mem)
 
 theorem clip_mono : Monotone h.clip :=
   fun _ _ hxy => sup_le_sup (inf_le_inf hxy le_rfl) le_rfl
@@ -214,11 +198,6 @@ theorem map_glb (hr : IsRankOn a b r) (hs : IsStrictOn c d s)
 
 variable [SupSet β] [InfSet β] (hr : IsRankOn a b r) (hs : IsRankOn c d s)
 include hr hs
-
-theorem map_sSup {u : Set α} (hn : u.Nonempty) (hu : u ⊆ Icc a b) :
-    f (sSup u) = sSup (f '' u) :=
-  (hf.map_lub hr hs.toIsStrictOn hn hu).unique
-    (hs.lub (hn.image _) (image_subset_iff.mpr (fun _ hx => hf.mem (hu hx))))
 
 theorem map_sInf {u : Set α} (hn : u.Nonempty) (hu : u ⊆ Icc a b) :
     f (sInf u) = sInf (f '' u) :=

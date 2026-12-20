@@ -128,10 +128,6 @@ theorem inAge_le (n j) (r s) : Z.inAge D B n j r s ≤ D.full B 0 := by
   unfold inAge
   rw [full_apply]; wt
 
-omit h [BackAPI] [DrumAPI] in
-theorem inAge_anti (B n j r) : Antitone (Z.inAge D B n j r) :=
-  fun _ _ l => Arr.map_mono _ (z.anti _ l _ _)
-
 theorem inAge_tier (l : age B n j ≤ B) (r s) :
     Z.inAge D B n j r s ≤ Z.tier r s B 0 :=
   (z.stitched _ _).up l _

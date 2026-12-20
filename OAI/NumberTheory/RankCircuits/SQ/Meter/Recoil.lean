@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -51,8 +52,6 @@ theorem next (i : HFin l.n) : l.level (hval i + 1) = l.level (hval i) + l.h := b
   unfold level
   xrtrop +cash only [l.finite,le]
 
-@[legal] theorem legal_total : Legal l.total := by unfold total; legal
-
 theorem step (f : G.R → G.R) (hf : Legal f := by legal) :
     l.total (fun x => f (x+l.h)) - l.total f = f l.cap - f 0 := by
   have e := Legal.sum_step (f := fun j => f (l.level j)) (by legal) l.n
@@ -68,8 +67,6 @@ variable {A : Arena G} {V : A.Obj} (X Y Z W : V.Pt)
 
 /-- One-sided. -/
 def toll := l.total (fun x => X.tail Y (-x)^2)
-
-@[legal] theorem legal_toll : Legal (@toll G l A) := by unfold toll; legal
 
 theorem nonneg : 0 ≤ l.toll X Y := by
   unfold toll total; focus_sum; intro; exact sq_nonneg _
@@ -158,8 +155,6 @@ variable {κC : HX.Sig G} {C : HX G κC} {U : C.Obj}
 /-- Two-sided reserve of tail costs. -/
 def penalty (R Y : U.Flag) :=
   l.toll R.unitPt Y.unitPt + l.toll Y.unitPt R.unitPt
-
-@[legal] theorem legal_penalty : Legal (@penalty G l _ C) := by unfold penalty; legal
 
 theorem positive (R Y : U.Flag) : 0 ≤ l.penalty R Y :=
   add_nonneg (l.nonneg ..) (l.nonneg ..)

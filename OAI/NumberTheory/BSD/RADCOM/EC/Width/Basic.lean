@@ -42,10 +42,6 @@ theorem cross_add (hr : r ∈ qIntI) :
   simp only [cross, gaussRe_add hr, gaussIm_add hr, add_smul]
   exact add_add_add_comm ..
 
-theorem cross_indep (J : OptI A) (h : q.imI = 0) :
-    E.cross I a b x y q = E.cross J a b x y q := by
-  simp [cross, gaussIm, h]
-
 theorem pull_cross (q : ℍ) (f : Z ⟶ Y) :
     (E.cross I a b x y q).pull f = E.cross I a b (f ≫ x) (f ≫ y) q := by
   simp only [cross, Line.pull_add, Line.pull_zsmul, pull_poincare, Category.assoc]
@@ -134,30 +130,9 @@ theorem width_nsmul (h : W.Standard g c) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [succ_nsmul, succ_nsmul, E.width_add I h, ih]
 
-theorem width_zsmul (h : W.Standard g c) (n : ℤ) :
-    E.width I c (n • W) = n • E.width I c W := by
-  cases n with
-  | ofNat n => simpa using E.width_nsmul I h n
-  | negSucc n =>
-    simp only [negSucc_zsmul, E.width_neg I (h.nsmul _), E.width_nsmul I h]
-
-theorem width_sum {α : Type*} {s : Finset α} {U : α → HMat ι}
-    (h : ∀ i ∈ s, (U i).Standard g c) :
-    E.width I c (∑ i ∈ s, U i) = ∑ i ∈ s, E.width I c (U i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    have hs : ∀ j ∈ s, (U j).Standard g c := fun j hj => h j (Finset.mem_insert_of_mem hj)
-    rw [Finset.sum_insert hi, Finset.sum_insert hi, E.width_add I (.sum hs), ih hs]
-
 end
 
 /-! ## Origin -/
-
-@[simp] theorem pull_zero_axisLine (i : ι) :
-    (E.axisLine A c i).pull (0 : Y ⟶ _) = 0 := by
-  rw [axisLine, ← Line.pull_comp, (E.axis_additive ..).zero_comp, pull_zero_theta]
 
 theorem pull_widthTerm_of_zero {c : ι → Color} (W : HMat ι)
     {f : Y ⟶ E.powX A c} {i j : ι}
@@ -190,17 +165,6 @@ theorem base_width (W : HMat ι) (φ : A →+* B) :
   obtain ⟨s,h⟩ := W.exists_on
   rw [E.width_of_on I c h, E.width_of_on (I.map φ) c h]
   simp only [Line.base_sum, base_widthTerm]
-
-theorem width_indep {c : ι → Color} (J : OptI A) (h : W.Integral False c) :
-    E.width I c W = E.width J c W := by
-  rw [width_def, width_def]
-  refine finsum_congr fun i => finsum_congr fun j => ?_
-  rcases eq_or_ne i j with rfl|hne
-  · rw [widthTerm_diag, widthTerm_diag]
-  rw [widthTerm_off _ _ _ _ hne, widthTerm_off _ _ _ _ hne]
-  apply cross_indep
-  obtain ⟨n, hn⟩ := mem_qInt.mp (by simpa using h.mem i j)
-  simp [← hn]
 
 /-! ## Diagonal -/
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Base
@@ -107,9 +108,6 @@ def v (c : Load) : ℝ := ∑ j ∈ c.s, c.w j ^ 2
 
 theorem v_nonneg (c : Load) : 0 ≤ c.v :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-theorem v_pos (h : c.s.Nonempty) : 0 < c.v :=
-  Finset.sum_pos (fun _ hj => pow_pos (c.pos hj) _) h
 
 @[simp] theorem v_zero : (0 : Load).v = 0 := by simp [v]
 @[simp] theorem v_perm (c : Load) (π) : (c.perm π).v = c.v := by simp [v]

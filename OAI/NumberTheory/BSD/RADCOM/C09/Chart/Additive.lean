@@ -75,10 +75,6 @@ theorem integral_zero (a : S.Ok A) (b : S.Ok B) :
   refine ⟨⟨a, b, by wt, e.symm ▸ hc.box (hc.full a) (hc.bot b)⟩, ?_⟩
   rw [pole, e, hc.deg_box (hc.full a) (hc.bot b), hc.deg_bot b, add_zero, d, sub_self]
 
-theorem tight_zero (a : S.Ok A) (b : S.Ok B) :
-    c.Tight A B ((S.η A).zero (S.η B)) :=
-  ⟨hc.integral_zero a b, by rw [ker_zero, im_zero, hc.deg_bot b, add_zero]; rfl⟩
-
 theorem integral_inl (a : S.Ok A) (b : S.Ok B) :
     c.Integral A (S.plus A B) ((S.η A).inl (S.η B)) := by
   simpa [pair_zero_right] using (hc.integral_id a).pair hc (hc.integral_zero a b)
@@ -270,24 +266,6 @@ private theorem neg_aux (hf : c.Rational A B f) (hc : c.Law) :
     rw [Arr.neg_comp, id_comp hf.on.tgt]
   rw [← e]
   exact ⟨i.toRational.comp hc hf, hf.pole_post hc i⟩
-
-theorem neg (hf : c.Rational A B f) (hc : c.Law) : c.Rational A B (-f) :=
-  (hf.neg_aux hc).1
-
-theorem pole_neg (hf : c.Rational A B f) (hc : c.Law) :
-    c.pole A B (-f) = c.pole A B f := by
-  have h := ((hf.neg hc).neg_aux hc).2
-  have e : - -f = f := Arr.ext rfl rfl fun x => neg_neg _
-  rw [e] at h
-  exact (hf.neg_aux hc).2.antisymm h
-
-theorem sub (hf : c.Rational A B f) (hc : c.Law) (hg : c.Rational A B g) :
-    c.Rational A B (f - g) :=
-  hf.add hc (hg.neg hc)
-
-theorem pole_sub (hf : c.Rational A B f) (hc : c.Law) (hg : c.Rational A B g) :
-    c.pole A B (f - g) ≤ c.pole A B f + c.pole A B g :=
-  (hf.pole_add hc (hg.neg hc)).trans_eq (congrArg _ (hg.pole_neg hc))
 
 end Rational
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Combine
@@ -115,10 +116,6 @@ theorem Within.seg (hx : X.Within a b) (hy : Y.Within a b) (t) :
 
 @[simp] theorem cut_clip : (X.clip b mb).cut t =
     if b < t then ⊥ else if t ≤ -b then ⊤ else X.cut t := cut_clamp
-
-theorem On.clamp (hx : X.On s) (ha : a ∈ s) (hb : b ∈ s) :
-    (X.clamp a b ma mb).On s :=
-  (hx.sup (on_const ha)).inf (on_const hb)
 
 theorem clamp_within (h : a ≤ b) : (X.clamp a b ma mb).Within a b where
   low k := by rw [cut_clamp, ite_eq_right (not_lt.mpr (k.trans h)), ite_eq_left k]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Brief.Tactic
 
@@ -12,10 +13,6 @@ open Growth
 variable {b : Budget} {X : Obj.{u}} {Y : Obj.{v}}
 
 namespace Brief
-
-theorem pick (hX : Brief b X) {p : IPred X} (hp : Brief b p) (h : ∃ x, x ∈ p) :
-    ∃ x, Brief b x ∧ x ∈ p :=
-  ⟨★(Classical.choose h), by brief, ★(Classical.choose_spec h)⟩
 
 /-- Recover Brief preimages. -/
 theorem pullback (hX : Brief b X) {f : X ⟶ᵢ Y} (hf : Brief b f)
@@ -46,12 +43,6 @@ theorem small (hX : Brief b X) [HFinite X] (h : b.q.Mod (hlog (hcard X))) (x : X
   apply hX.of_injective _ (address_injective X)
   · exact of_small (Budget.small_lt h (by standardize; exact (Finite.equivFin X x).isLt))
   brief
-
-theorem of_sub (hX : Brief b X) {p : IPred X} (hp : Brief b p)
-    [HFinite (ISub p)] (h : b.q.Mod (hlog (hcard (ISub p))))
-    {x : X} (hx : x ∈ p) : Brief b x := by
-  obtain ⟨y,rfl⟩ : ∃ y : ISub p, x = ival y := by standardize with hx; exact ⟨⟨_,hx⟩,rfl⟩
-  brief [small (by brief) h y]
 
 end Brief
 

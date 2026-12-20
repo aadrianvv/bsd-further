@@ -40,16 +40,6 @@ theorem winProj_eq_reduce (A) :
     v.winProj l u A = v.reduce (u-l) (v.shift u A) :=
   (v.reduce_shift ..).symm
 
-@[simp, wt] theorem src_winArr (f) :
-    (v.winArr l u f).src = v.win l u f.src := by
-  unfold winArr win
-  wt
-
-@[simp, wt] theorem tgt_winArr (f) :
-    (v.winArr l u f).tgt = v.win l u f.tgt := by
-  unfold winArr win
-  wt
-
 @[simp, wt] theorem src_winProj (A) :
     (v.winProj l u A).src = v.shift u A := by
   unfold winProj; wt
@@ -57,9 +47,6 @@ theorem winProj_eq_reduce (A) :
 @[simp, wt] theorem tgt_winProj (A) :
     (v.winProj l u A).tgt = v.win l u A := by
   unfold winProj win; wt
-
-theorem winProj_on (A) :
-    v.winProj l u A :ₒ v.shift u A ⟶ v.win l u A := by wt
 
 @[wt] theorem epi_winProj (A) : (v.winProj l u A).Epi := by
   unfold winProj; wt
@@ -72,8 +59,6 @@ theorem win_eq_quot (A) :
     v.win l u A = (v.shift u A).quot (v.step l u A).im := by
   rw [← tgt_winProj, winProj_eq_proj, tgt_proj]
 
-@[simp] theorem win_self (A) : v.win l l A = 0 := by simp [win]
-
 variable {l u}
 
 @[wt] theorem killed_win (p : l ≤ u) (A) : v.Killed (u-l) (v.win l u A) := by
@@ -82,9 +67,6 @@ variable {l u}
 
 @[wt] theorem tor_win (p : l ≤ u) (A) : W.Tor (v.win l u A) :=
   (v.killed_win p A).tor
-
-@[wt] theorem local_win (p : l ≤ u) (A) : v.Local (v.win l u A) :=
-  (v.killed_win p A).isLocal
 
 theorem winProj_eq_bandProj (p : l ≤ u) (a : W.Bundle A) :
     v.winProj l u A = W.bandProj (v.shift l A) (v.shift u A) := by
@@ -97,16 +79,6 @@ theorem win_eq_band (p : l ≤ u) (a : W.Bundle A) :
 variable (l u)
 
 /-! ## Functoriality -/
-
-@[simp] theorem winArr_id (A : W.C.Ob) :
-    v.winArr l u A.id = (v.win l u A).id := by
-  rw [winArr, redArr_id, shiftArr_id, win]
-
-@[wt] theorem iso_winArr (i : f.Iso) : (v.winArr l u f).Iso := by
-  rw [winArr, iso_shiftArr]; wt
-
-@[wt] theorem epi_winArr (i : f.Epi) : (v.winArr l u f).Epi := by
-  unfold winArr; wt
 
 /-! ## Subdivision -/
 
@@ -130,9 +102,6 @@ theorem winUp_eq_up (A) :
     (v.winDown i j k A).src = v.win i k A := by
   rw [winDown_eq_reduce, src_reduce]
 
-@[wt] theorem epi_winDown (A) :
-    (v.winDown i j k A).Epi := by rw [winDown_eq_reduce]; wt
-
 theorem ker_winDown (A) :
     (v.winDown i j k A).ker = v.power (k-j) (v.win i k A) := by
   rw [winDown_eq_reduce, ker_reduce]
@@ -154,20 +123,7 @@ theorem winUp_winProj (A) :
       show k-i-(j-i) = k-j by ring] at e
   rw [winUp_eq_up, winProj, e, winProj_eq_reduce, step_eq_incoming]
 
-@[simp] theorem winUp_self (A) :
-    v.winUp i k k A = (v.win i k A).id := by
-  rw [winUp_eq_up, up_self, win_eq_red]
-
-@[simp] theorem winDown_self (A) :
-    v.winDown i i k A = (v.win i k A).id := by
-  rw [winDown_eq_down, down_self, win_eq_red]
-
 variable {i j k}
-
-@[wt] theorem tgt_winDown (p : i ≤ j) (q : j ≤ k) (A) :
-    (v.winDown i j k A).tgt = v.win j k A := by
-  rw [winDown_eq_down, win_eq_red]
-  exact v.tgt_down (sub_nonneg.mpr q) (sub_le_sub_left p k) _
 
 theorem im_winUp (p : i ≤ j) (q : j ≤ k) (A) :
     (v.winUp i j k A).im = v.power (k-j) (v.win i k A) := by
@@ -177,11 +133,6 @@ theorem im_winUp (p : i ≤ j) (q : j ≤ k) (A) :
 theorem exact_winUp_winDown (p : i ≤ j) (q : j ≤ k) (A) :
     Exact (v.winUp i j k A) (v.winDown i j k A) :=
   ⟨by wt, (v.im_winUp p q A).trans (v.ker_winDown ..).symm⟩
-
-@[wt] theorem mono_winUp (p : i ≤ j) (q : j ≤ k) (a : W.Bundle A) :
-    (v.winUp i j k A).Mono := by
-  rw [winUp_eq_up]
-  exact v.mono_up (sub_nonneg.mpr p) (sub_le_sub_right q i) (by wt)
 
 end
 

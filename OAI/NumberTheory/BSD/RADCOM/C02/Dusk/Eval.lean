@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Sat
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Guard
@@ -137,12 +138,6 @@ lemma Eval.mul (hz : s.Eval x z) (hw : s.Eval x w) : s.Eval x (z * w) :=
 lemma Eval.den_mul (hz : s.Eval x z) (hw : s.Eval x w) :
     s.den x (z * w) = s.den x z * s.den x w := by
   rw [(hz.mul hw).den, hz.den, hw.den, ← map_mul]; rfl
-
-lemma Eval.neg (hz : s.Eval x z) : s.Eval x (-z) :=
-  (s.yard x).bounded.neg_mem hz
-
-lemma Eval.den_neg (hz : s.Eval x z) : s.den x (-z) = -s.den x z := by
-  rw [hz.neg.den, hz.den, ← map_neg]; rfl
 
 lemma Eval.smul (hz : s.Eval x z) (r : (Cp p)) : s.Eval x (r • z) :=
   (s.yard x).bounded.smul_mem hz r

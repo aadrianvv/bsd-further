@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Box
@@ -33,11 +34,7 @@ lemma y_foot : tap D.y.sym ≤ S.foot := Test.fst_le
 
 @[simp] lemma foot_stamp : S.foot.stamp 0 = S.foot := by simp [foot]
 
-@[simp] lemma foot_dil (d) : S.foot.dil d = S.foot := by simp [foot]
-
 @[simp] lemma base_empty : S.base ∅ = S.foot := by simp [base,foot]
-
-@[simp] lemma base_all : S.base S.box = tap D.y.sym := by simp [base]
 
 lemma base_le_base (h : a ⊆ b) : S.base b ≤ S.base a :=
   add_le_add le_rfl (tray_mono (sdiff_le_sdiff_left h) _)

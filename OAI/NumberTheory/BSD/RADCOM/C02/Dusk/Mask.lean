@@ -123,10 +123,6 @@ instance (x y : A) : Token (pieces p t x y) := by unfold pieces; infer_instance
 @[simp] lemma issue_pieces (φ : A →ₐ[Cp p] B) (x y : A) :
     issue φ (pieces p t x y) = pieces p t (φ x) (φ y) := by simp [pieces]
 
-lemma pieces_add (x y u v : A) :
-    pieces p t (x+u) (y+v) ≤ pieces p t x y + pieces p t u v :=
-  (add_le_add (bank_add ..) (tap_add ..)).trans_eq (add_add_add_comm ..)
-
 /-- Exposed asset after opening mask: witnesses -X and C x + X. -/
 def expose {A : Type} [CommRing A] [Algebra (Cp p') A] (t : Tool S.Site) (x : A) :=
   pieces p' t (-X) (C x + X)
@@ -161,12 +157,6 @@ lemma mask_le (x y : A) : mask p t (x + y) ≤ pieces p t x y := by
   rw [mask_pack, pieces, bank, tap_pack, ← pack_add]
   exact pack_mono (.of_forall fun i => i.mask_le ..)
 
-lemma mask_left (x : A) : mask p t x ≤ bank p t.upper x := by
-  simpa [pieces] using mask_le (p:=p) t x 0
-
-@[simp] lemma mask_zero : mask p t (0:A) = 0 :=
-  le_antisymm (by simpa using mask_left (p:=p) t (0:A)) (mask_nn ..)
-
 lemma mask_expose (x : A) : issue CAlgHom (mask p t x) ≤ expose p t x := by
   rw [issue_mask]
   change mask p t (C x) ≤ _
@@ -179,27 +169,3 @@ instance (x : A) : Token (mask p t x) where
     refine le_antisymm ?_ (le_add_of_nonneg_right (mask_nn ..))
     exact (close_add_issue t (expose p t x) _).symm.le.trans
       ((close t).monotone (free_iff.mpr (mask_expose ..)))
-
-lemma mask_open (x : A) {r : Asset S p A} [Token r] {s : Asset S p A}
-    (h : issue CAlgHom s ≤ expose p t x + issue CAlgHom r) :
-    s ≤ mask p t x + r := by
-  refine (le_add_of_nonneg_left (mask_nn t x)).trans ?_
-  rw [mask, ← close_add_issue, ← close_add_issue]
-  exact (close t).monotone (add_le_token (le_add_of_nonneg_right (token_nn _)) h)
-
-lemma mask_add_pieces (z x y : A) :
-    mask p t (z + (x + y)) ≤ mask p t z + pieces p t x y := by
-  refine mask_open t z ?_
-  rw [issue_mask, issue_pieces, map_add, map_add, expose]
-  change mask p t (C z + (C x + C y)) ≤ _
-  rw [show C z + (C x + C y) = (-X + C x) + (C z + X + C y) by abel]
-  exact (mask_le ..).trans (pieces_add ..)
-
-lemma mask_add (x y : A) :
-    mask p t (x + y) ≤ mask p t x + mask p t y := by
-  rw [add_comm (mask p t x)]
-  refine mask_open t y ?_
-  rw [issue_mask, issue_mask, map_add, add_comm (expose ..)]
-  change mask p t (C x + C y) ≤ _
-  conv_lhs => rw [show C y = -X + (C y + X) by abel]
-  exact mask_add_pieces ..

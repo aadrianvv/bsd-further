@@ -55,16 +55,6 @@ theorem dil_add : dil (x+y) = dil x * dil y := by
 @[simp] theorem dil_neg : dil (-x) = (dil x)⁻¹ :=
   eq_inv_of_mul_eq_one_right (by rw [← dil_add,add_neg_cancel,dil_zero])
 
-theorem dil_off (p : IPred I) (h : ∀ i, i ∉ p → x i = 0) :
-    FixedOff p (dil x) := by
-  intro i j hij
-  rw [dil_entry,hm_one_apply]
-  split
-  · subst j
-    rw [h i (or_self_iff.mp hij),zero_div]
-    standardize; exact Real.exp_zero
-  · rfl
-
 /-- Matrix permuting coordinates forward. -/
 @[internal] def reorder (r : HPerm I) : HGL I ℝ :=
   ★ᵢ[I](permMatrixHom.toHomUnits r)

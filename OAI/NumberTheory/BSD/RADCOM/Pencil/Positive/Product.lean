@@ -35,9 +35,6 @@ lemma PD.ready [C.Biexact] (h : F.PD s) (k : G.PD t) (d : Disjoint s t) :
 
 variable [C.Compatible KB]
 
-lemma PD.tensR {X : C.Ob} (h : F.PD s) (hx : X.Flat) : (F.tensR X).PD s :=
-  ⟨h.ex.tensR hx, h.linear.tensR X, h.supp, h.dom⟩
-
 lemma PD.tensL {X : C.Ob} (h : F.PD s) (hx : X.Flat) : (F.tensL X).PD s :=
   ⟨h.ex.tensL hx, h.linear.tensL X, h.supp, h.dom⟩
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Room
 public import OAI.NumberTheory.EllipticRank.XTR.Grade.See
@@ -44,7 +45,6 @@ def see (X : E.Ray) : s.lab.Ray :=
   ⟨fun w => (s.box w).see (X w), by legal⟩
 
 @[legal] theorem legal_up : Legal s.up := by unfold up; legal
-@[legal] theorem legal_down : Legal s.down := by unfold down; legal
 @[legal] theorem legal_see : Legal s.see := by unfold see; legal
 @[labEval] theorem up_val (a w) : s.up a w = (s.box w).up (a w) := rfl
 @[labEval] theorem down_val (a w) : s.down a w = (s.box w).down (a w) := rfl

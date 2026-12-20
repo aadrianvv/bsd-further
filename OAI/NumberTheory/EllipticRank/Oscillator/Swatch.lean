@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Knuckle
 public import OAI.NumberTheory.RankCircuits.NSA.RAvg
@@ -90,10 +91,6 @@ theorem volume_balance : A.loss B + B.vol = B.loss A + A.vol := by
 
 @[simp] theorem flat_loss (U V : X.Sub) : (flat I U).loss (flat I V) = U.leak V := by simp [loss]
 @[simp] theorem flat_vol (U : X.Sub) : (flat I U).vol = U.dim := by simp [vol]
-
-@[simp] theorem flat_like {U V : X.Sub} : (flat I U).Like (flat I V) ↔ U = V := by
-  rw [Like,flat_loss,flat_loss,Sub.leak_eq_zero,Sub.leak_eq_zero]
-  exact le_antisymm_iff.symm
 
 theorem roll_loss {π : I ⟶ᵢ I} (bij : Function.Bijective π) :
     (A.roll π).loss (B.roll π) = A.loss B := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.SVal
 public import OAI.NumberTheory.BSD.RADCOM.C11.GVal.Law
@@ -34,12 +35,6 @@ theorem continuous_mass (ε : I → ℤ) : Continuous (mass ε) := by
     fun_prop
   have g := HMat.continuous_quad.comp (h.prodMk (continuous_const (y := ones)))
   exact g
-
-@[fun_prop] theorem measurable_total : Measurable (total (I := I)) :=
-  continuous_total.measurable
-
-@[fun_prop] theorem measurable_mass (ε : I → ℤ) : Measurable (mass ε) :=
-  (continuous_mass ε).measurable
 
 end SVal
 

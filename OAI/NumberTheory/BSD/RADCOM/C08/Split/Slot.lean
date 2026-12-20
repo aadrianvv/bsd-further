@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Wt
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Hom
@@ -140,9 +141,6 @@ theorem ofEq_cut (h : X = Y) (hU : U ≤ X.full) :
     rwₒ [comp_cut, ofEq_cut]
   · intro f
     rw [comp_op, show (ofEq rfl).op f = f from Hom.ext (arr_ofEq_op ..)]
-
-theorem ofEq_comp (h : Y = Z) {a : C.Arr} (ha : a :ₒ X ⟶ Y) (i : a.Iso) :
-    (ofEq h).comp (ofIso a ha i) = ofIso a (by wt) i := by cases h; simp
 
 theorem ofIso_comp_eq {a : C.Arr} (ha : a :ₒ Y ⟶ Z) (i : a.Iso) (h : X = Y) :
     (ofIso a ha i).comp (ofEq h) = ofIso a (by wt) i := by cases h; simp

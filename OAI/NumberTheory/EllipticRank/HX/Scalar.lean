@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.Tel
 public import OAI.NumberTheory.EllipticRank.HX.Integer
@@ -134,11 +135,6 @@ theorem scalar_widen_sum {H : Scale} (h : H ≤ G)
   rw [Integer.partSum_emptyP,Integer.partSum_fullP,
     show Integer.widen h 0 = 0 from rfl,scalar_zero,add_zero] at e
   exact e
-
-theorem scalar_sum [G.Small I] {u : I → G.Integer}
-    (hu : Legal u := by legal) :
-    scalar X (Integer.sum u) = ∑ₕ i, scalar X (u i) :=
-  scalar_widen_sum X (le_refl G) hu
 
 end Hom
 end OAI.NumberTheory.RankCircuits.HX

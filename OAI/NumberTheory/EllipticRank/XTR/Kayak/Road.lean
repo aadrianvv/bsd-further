@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Stable
 
@@ -18,7 +19,6 @@ abbrev Flip := Toss rounds
 open scoped Classical
 
 def choose (t) (p) (b : Bit) := if b = std false then left t p else rhs t p
-@[legal] theorem legal_choose : Legal choose := by unfold choose; legal
 
 theorem getRoad :
     ∃ R : fixed ℕ ⟶ᵢ Stream ⟶ᵢ Flip ⟶ᵢ Mask, ∀ t w b i,

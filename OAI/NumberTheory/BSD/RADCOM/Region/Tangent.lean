@@ -176,21 +176,6 @@ theorem teq_tcompress (C : HMat ι) (hw : W.mat.RowLE I.mat) :
   rw [tcompress, pull_quad]
   exact quad_eq_support hw (tproj_mul_same I hx)
 
-theorem IsCost.tcompress_mono (h : I.IsCost C) (hle : C.TLe W Z) :
-    I.tcompress C W ≤ I.tcompress C Z :=
-  hle.pull_le h.tproj_tangent
-
-theorem IsCost.tcompress_congr (h : I.IsCost C) (he : C.TEq W Z) :
-    I.tcompress C W = I.tcompress C Z :=
-  he.pull_eq h.tproj_tangent
-
-theorem IsCost.tle_iff_tcompress (h : I.IsCost C)
-    (hw : W.mat.RowLE I.mat) (hz : Z.mat.RowLE I.mat) :
-    C.TLe W Z ↔ I.tcompress C W ≤ I.tcompress C Z :=
-  ⟨h.tcompress_mono,
-   fun hle => (teq_tcompress C hw).symm.tle.trans
-     ((TLe.of_le hle).trans (teq_tcompress C hz).tle)⟩
-
 theorem teq_zero_cost : (0 : HMat ι).TEq W Z ↔ W = Z := by
   constructor
   · intro h
@@ -266,11 +251,6 @@ theorem tinv_zero_cost (hw : W.mat.RowLE I.mat) :
 
 /-! ## Dependence on region and cost support only -/
 
-theorem tproj_change (hi : I.mat.rowSpace = J.mat.rowSpace)
-    (hc : C.mat.rowSpace = D.mat.rowSpace) :
-    I.tproj C = J.tproj D := by
-  rw [tproj, tproj, QMat.rowSpace_eq_iff_proj.mp hi, QMat.rowSpace_eq_iff_proj.mp hc]
-
 /-! ## Coefficient control -/
 
 section
@@ -281,15 +261,6 @@ variable {R : S} {α : Type} {K : α → S} {c : ι → α}
 theorem EntriesIn.tproj (hi : I.EntriesIn R) (hc : C.EntriesIn R) :
     (I.tproj C).EntriesIn R :=
   hi.mat.rowProj.sub hc.mat.rowProj
-
-theorem EntriesIn.tcompress (hi : I.EntriesIn R) (hc : C.EntriesIn R) (hw : W.EntriesIn R) :
-    (I.tcompress C W).EntriesIn R :=
-  hw.pull (hi.tproj hc)
-
-theorem EntriesIn.tinv (hi : I.EntriesIn R) (hc : C.EntriesIn R) (hw : W.EntriesIn R) :
-    (I.tinv C W).EntriesIn R := by
-  rw [EntriesIn, mat_tinv]
-  exact (hi.tcompress hc hw).mat.pinv
 
 theorem Graded.tproj (hi : I.Graded K c) (hc : C.Graded K c) :
     (I.tproj C).Graded K c c :=

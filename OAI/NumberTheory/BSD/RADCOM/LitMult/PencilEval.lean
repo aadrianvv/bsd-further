@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Key
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Eval
@@ -55,16 +56,6 @@ end
 
 section
 variable {k : Key E} {ks : List (Key E)}
-
-public theorem Key.Against.of_eval (h : ∀ᶠ D in divFilter,
-    ∀ (S : Type 1) [CommRing S] (u : SectionEval (HMat ℕ) E.world.Fn S),
-      Covers u → All (Killed u D) ks → Eval u D k 0) :
-    Against ks k := by
-  intro A hA
-  apply ImgLE.of_eval hA
-  filter_upwards [h] with D hD
-  intro S _ u hu hk
-  exact hD _ _ hu (.of_get hk)
 
 public theorem Key.AgainstAt.of_eval (h : ∀ᶠ (D : ℕ) in divFilter,
     ∃ n : ℕ, b * D^2 ≤ n * Real.log q.val ∧

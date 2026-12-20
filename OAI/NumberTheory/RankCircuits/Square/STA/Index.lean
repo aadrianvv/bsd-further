@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Swatch
@@ -24,12 +25,8 @@ open Params Chassis Sheets Plates Trial Factory
 def index (z : Station) (s : Slot) (M : Swatch) : z.G.R :=
   Scale.sumOn z.primes (fun p => z.cost s p (M p))
 
-@[legal] theorem legal_index (z : Station) : Legal z.index := by unfold index; legal
-
 abbrev change (z : Station) (s : Slot) (M N : Swatch) (p : HPrime) :=
   z.changeY s p (M p) (N p)
-
-@[legal] theorem legal_change (z : Station) : Legal z.change := by unfold change; legal
 
 variable (z : Station) {s : Slot} {M N : Swatch}
 
@@ -62,12 +59,6 @@ theorem index_change (hs : z.Live s) (hm : z.Worn M) (hn : z.Worn N)
     rw [Sub.leak,top_inf_eq,Sub.dim_top,(z.free_Y hs hp (hn p hp)).dim,
       z.dim_changeY hs hp (hm p hp) (hn p hp) (h p hp),sub_sub_cancel]
   all_goals legal
-
-theorem mod_index (hs : z.Live s) (hm : z.Worn M) :
-    z.d.Mod (z.index s M) := by
-  have : z.d.Light z.primes := ⟨by trop [z.u.light_mod z.primes]⟩
-  exact budget_sumOn z.primes (f := fun p => z.cost s p (M p)) (G := z.G)
-    (fun p hp => z.mod_cost hs hp (hm p hp))
 
 lemma coal_lt (p : HPrime) : z.u.Mod (z.coal p) := by
   by_cases h : z.Has p

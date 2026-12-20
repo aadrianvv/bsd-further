@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Shape
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Weave
@@ -45,9 +46,7 @@ lemma cast_rfl : cast (rfl : X = X) = unit X := ext fun _ => Wire.fwd_id
 lemma comp_apply (u : Ribbon Y Z) (v : Ribbon X Y) (a) : comp u v a = u a * v a := rfl
 
 lemma unit_apply (X : Shape c) (a) : unit X a = 1 := rfl
-lemma zero_apply (a) : (0 : Ribbon X Y) a = 0 := rfl
 lemma add_apply (u v : Ribbon X Y) (a) : (u + v) a = u a + v a := rfl
-lemma cast_apply (h : X = Y) (a) : cast h a = Wire.fwd _ (Shape.castSlot h a) := rfl
 lemma scal_apply (X : Shape c) (q : ℚ) (a) : scal X q a = q • 1 := rfl
 
 lemma unit_comp (u : Ribbon X Y) : comp (unit Y) u = u := ext fun _ => Matrix.one_mul _

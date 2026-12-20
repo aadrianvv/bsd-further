@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
 set_option synthInstance.maxSize 4096
 
-
 open Obj.Flag
 
 namespace RadialView.Pieced

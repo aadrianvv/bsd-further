@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.EllipticRank.Down.Lit
@@ -44,9 +45,6 @@ lemma ext {w w' : Cab k I} (h : ∀ i σ, w i σ = w' i σ) : w = w' := by
 
 @[simp] lemma hiToLo_apply : w.hiToLo i σ = w i (i.up σ) := by standardize; rfl
 @[simp] lemma loToHi_apply : w.loToHi i σ = w i (i.down σ) := by standardize; rfl
-@[simp] lemma hiToLo_loToHi : w.loToHi.hiToLo = w := by
-  apply ext
-  intro i σ; rw [hiToLo_apply,loToHi_apply,NF.Iris.down_up]
 @[simp] lemma loToHi_hiToLo : w.hiToLo.loToHi = w := by
   apply ext
   intro i σ; rw [loToHi_apply,hiToLo_apply,NF.Iris.up_down]
@@ -133,9 +131,6 @@ lemma hiToLo (h : w.Ignites p) : w.hiToLo.Ignites p :=
 lemma branch {A : k.Gal ⟶ᵢ k.mat I I} (h : ∀ σ, k.UnitAt p (A σ)) :
     (branch A).Ignites p := by
   rintro i rfl σ; rw [branch_apply]; exact (h σ).neutral
-
-lemma vert {A : k.mat I I} (h : k.UnitAt p A) : (vert A).Ignites p := by
-  rintro i rfl σ; rw [vert_apply]; exact h.neutral
 
 end Ignites
 

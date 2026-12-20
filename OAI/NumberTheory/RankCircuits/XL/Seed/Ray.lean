@@ -141,11 +141,6 @@ lemma Smooth.mono (h : Smooth t q) (s : t ⊆ u) : Smooth u q :=
   let ⟨_,hr⟩ := h
   hr.smooth (by simpa)
 
-lemma Smooth.congr {q' : D K →+ A} (h : Smooth t q)
-    (e : ∀ I, Away t I → q I = q' I) : Smooth t q' :=
-  let ⟨n,hr⟩ := h
-  ⟨n,fun x hx ↦ by rw [← e _ (by simpa using hx.away)]; exact hr x hx⟩
-
 lemma Smooth.move (h : Smooth t q) (hi : Away t I) (u : Finset (V K)) :
     ∃ J, Away u J ∧ q J = q I := by
   obtain ⟨n,hr⟩ := h

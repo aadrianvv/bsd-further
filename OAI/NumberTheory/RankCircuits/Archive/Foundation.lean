@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: based on seed Archive.Record, new layout. -/
 module
 public import OAI.NumberTheory.RankCircuits.Grid.Index
@@ -73,8 +74,6 @@ theorem spect_card :
 
 instance : Testable z.Spect := by
   rw [testable_iff_card]; trop [z.spect_card]
-
-example : Testable z.lanes := inferInstance
 
 theorem lanes_card : (hcard z.lanes : ℝˢ) ≤ Cloud 640000000 := by
   rw [lanes,card_prod,card_prod]

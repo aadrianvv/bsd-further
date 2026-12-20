@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Diagonal.Kite
@@ -23,9 +24,6 @@ variable {E : Curve} {Ps : GoodSet}
 of primes. -/
 def fee (Ps : GoodSet) (P Q : E.Point KB) : Bill :=
   E.contactBill (P-Q) (some '' Ps)
-
-theorem fee_nonneg (P Q : E.Point KB) : 0 ≤ fee Ps P Q :=
-  E.contactBill_nonneg ..
 
 theorem fee_none (P Q : E.Point KB) (v : Abs none) :
     fee Ps P Q v = 0 := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Integral
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Tensor
@@ -64,10 +65,6 @@ theorem isom_enter (ha : W.Bundle A) (r) :
     W.Isom A (A.tag r) ((W.η.ob A).enter r) :=
   W.isom ha (by wt) (iso_enter A r) (by rwₒ [W.η.arr_enter])
 
-theorem lift_enter (ha : W.Bundle A) (r) :
-    W.lift A (A.tag r) ((W.η.ob A).enter r) = A.enter r :=
-  W.lift_eq ha ((W.bundle_tag r).mpr ha) (by wt) (by rwₒ [W.η.arr_enter])
-
 variable {W}
 
 @[wt] theorem Bundle.tag (h : W.Bundle A) (r) : W.Bundle (A.tag r) :=
@@ -77,12 +74,6 @@ theorem Below.tag (h : W.Below A B) (r) : W.Below (A.tag r) (B.tag r) := by
   refine ((W.isom_enter h.left r).below_congr ?_).mp h
   rw [h.eta]
   exact W.isom_enter h.right r
-
-theorem Below.tag_incl (h : W.Below A B) (r) :
-    W.incl (A.tag r) (B.tag r) ⊚ A.enter r = B.enter r ⊚ W.incl A B := by
-  apply (h.right.tag r).ext (A := A) (by wt) (by wt)
-  rwₒ [W.η.arr_compT, W.η.arr_compT, (h.tag r).eta_incl, h.eta_incl,
-    id_comp, W.η.arr_enter, W.η.arr_enter, h.eta, comp_id]
 
 /-- Generic apartness lifts to bundles (swap is identity). -/
 theorem Bundle.apart (ha : W.Bundle A) (hb : W.Bundle B)

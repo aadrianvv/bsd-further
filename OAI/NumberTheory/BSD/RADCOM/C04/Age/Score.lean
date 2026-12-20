@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Age.Closure
@@ -49,15 +50,6 @@ lemma le (h : C.Score z f) (i : C.Score w g)
 lemma eq (h : C.Score z f) (i : C.Score w g) (hz : z =ᵐ[μ] w) : f = g :=
   le_antisymm (h.le i hz.le) (i.le h hz.symm.le)
 
-lemma unique (h : C.Score z f) (i : C.Score z g) : f = g :=
-  h.eq i .rfl
-
-lemma inCap (h : C.Score z f) (ha : 0 ≤ a) (hz : ∀ᵐ r ∂μ, z r ≤ a) : InCap 0 a f := by
-  refine ⟨by rw [anchor_zero]; exact h.nonneg, le_anchor_iff.mpr fun t ht => ?_⟩
-  rw [← h.lo_bot]
-  exact (h.has_cut (ha.trans_lt ht)).eq C.empty (hz.mono fun _ hz =>
-    iff_of_false (not_le.mpr (hz.trans_lt ht)) id)
-
 lemma hasEvent (h : C.Score z f) (t : ℝ) : C.HasEvent {r | t ≤ z r} := by
   rcases le_or_gt t 0 with ht | ht
   · exact C.hasEvent_univ.congr (h.ae_nonneg.mono fun _ hz => iff_of_true trivial (ht.trans hz))
@@ -89,23 +81,6 @@ lemma zero (hlo : C.lo = ⊥) : C.Score (fun _ => 0) 0 where
     exact C.empty
 
 
-lemma indicator (hlo : C.lo = ⊥) {A x} (hx : C.Has A x) :
-    C.Score (A.indicator fun _ => 1) (ind x) where
-  lo_bot := hlo
-  ae_nonneg := Eventually.of_forall <| indicator_nonneg (fun _ _ => zero_le_one)
-  bounded := ⟨1, Eventually.of_forall fun r => by by_cases hr : r ∈ A <;> simp [hr]⟩
-  nonneg := ind_nonneg x
-  has_cut {t} ht := by
-    rw [cut_ind, ite_eq_right (not_le.mpr ht)]
-    split
-    · rename_i ht'
-      exact hx.congr <| Eventually.of_forall fun r => by
-        by_cases hr : r ∈ A <;> simp [hr, ht', ht]
-    · rename_i ht'
-      rw [← hlo]
-      exact C.empty.congr <| Eventually.of_forall fun r => by
-        by_cases hr : r ∈ A <;> simp [hr, ht', ht]
-
 lemma dil (h : C.Score z f) (ha : 0 ≤ a) : C.Score (fun r => a * z r) (dil a f) := by
   rcases ha.eq_or_lt with he | ha'
   · simpa only [← he, zero_mul, dil_zero_left] using zero h.lo_bot
@@ -119,31 +94,6 @@ lemma dil (h : C.Score z f) (ha : 0 ≤ a) : C.Score (fun r => a * z r) (dil a f
       div_le_iff₀' ha')
 
 variable [CutTheory X]
-
-lemma inf (h : C.Score z f) (i : C.Score w g) :
-    C.Score (fun r => min (z r) (w r)) (f ⊓ g) where
-  lo_bot := h.lo_bot
-  ae_nonneg := (h.ae_nonneg.and i.ae_nonneg).mono fun _ h => le_min h.1 h.2
-  bounded := by
-    obtain ⟨b, hb⟩ := h.bounded
-    exact ⟨b, hb.mono fun _ hz => (min_le_left ..).trans hz⟩
-  nonneg := le_inf h.nonneg i.nonneg
-  has_cut ht := by
-    simp_rw [cut_inf, le_min_iff, ofPred_and]
-    exact (h.has_cut ht).inter (i.has_cut ht)
-
-lemma sup (h : C.Score z f) (i : C.Score w g) :
-    C.Score (fun r => max (z r) (w r)) (f ⊔ g) where
-  lo_bot := h.lo_bot
-  ae_nonneg := h.ae_nonneg.mono fun _ hz => hz.trans (le_max_left ..)
-  bounded := by
-    obtain ⟨b, hb⟩ := h.bounded
-    obtain ⟨c, hc⟩ := i.bounded
-    exact ⟨max b c, (hb.and hc).mono fun _ hr => max_le_max hr.1 hr.2⟩
-  nonneg := h.nonneg.trans le_sup_left
-  has_cut ht := by
-    simp_rw [cut_sup, le_max_iff, ofPred_or]
-    exact (h.has_cut ht).union (i.has_cut ht)
 
 end Score
 
@@ -222,19 +172,6 @@ lemma le_of_lt (hz : ∀ t : ℝ, 0 < t → D.HasEvent {r | t < z r}) (a : ℝ) 
     exact hz.asymm (h q ⟨h0, hqa⟩)
   rw [eq]
   exact .iInter fun _ => .iInter fun h => hz _ h.1
-
-lemma lt_of_le (hz : ∀ t : ℝ, 0 < t → D.HasEvent {r | t ≤ z r}) (a : ℝ) (ha : 0 ≤ a) :
-    D.HasEvent {r | a < z r} := by
-  have eq : {r | a < z r} = ⋃ q : ℚ, ⋃ (_ : a < (q : ℝ)), {r | (q : ℝ) ≤ z r} := by
-    ext r
-    simp only [mem_iUnion, mem_ofPred, exists_prop]
-    constructor
-    · intro h
-      obtain ⟨q, hq, hq'⟩ := exists_rat_btwn h
-      exact ⟨q, hq, hq'.le⟩
-    · exact fun ⟨q, hq, hq'⟩ => hq.trans_le hq'
-  rw [eq]
-  exact .iUnion fun q => .iUnion fun h => hz q (ha.trans_lt h)
 
 lemma lt_add (hz : ∀ t : ℝ, D.HasEvent {r | t ≤ z r})
     (hw : ∀ t : ℝ, D.HasEvent {r | t ≤ w r}) (a : ℝ) :
@@ -351,18 +288,6 @@ lemma pair_eq (h : C.Score z f) (i : C.Score w g) :
 
 lemma size_sq (h : C.Score z f) : size f ^ 2 = C.scale * ∫ r, (z r)^2 ∂μ := by
   simpa only [sq, pair_self] using h.pair_eq h
-
-lemma dist_sq (h : C.Score z f) (i : C.Score w g) :
-    dist f g ^ 2 = C.scale * ∫ r, (z r - w r)^2 ∂μ := by
-  rw [dist_sq_eq, h.size_sq, i.size_sq, h.pair_eq i]
-  have alg (x y : ℝ) : (x - y)^2 = x*x + y*y - 2 * (x*y) := by ring
-  simp_rw [alg, sq]
-  rw [integral_sub (f := fun r => z r * z r + w r * w r)
-    ((h.integrable_mul h).add (i.integrable_mul i))
-    ((h.integrable_mul i).const_mul 2),
-    integral_add (h.integrable_mul h) (i.integrable_mul i),
-    integral_const_mul]
-  ring
 
 lemma add (h : C.Score z f) (i : C.Score w g) :
     C.Score (fun r => z r + w r) (cadd f g) := by

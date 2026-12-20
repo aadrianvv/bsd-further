@@ -184,11 +184,6 @@ theorem cut_ker (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
     l.cut f.ker = (l.arr m f).ker := by
   rwₒ [cut_eq, F.cut_ker, ker_arr]
 
-theorem cmp_cut (l m : F.Link) (U : C.Cut) (h : l.src = m.src) :
-    (l.cmp m).map (l.cut U) = m.cut U := by
-  unfold cut
-  rwₒ [← map_comp, cmp_iso, h]
-
 theorem cut_box (l m : F.Link) (U V : C.Cut) (h : X = l.src) (k : Y = m.src) :
     (l ⊞ m).cut (X.box Y U V) = l.tgt.box m.tgt (l.cut U) (m.cut V) := by
   rwₒ [box, cut_sup, cut_map l, cut_map m, arr_inl_of, arr_inr_of, box]

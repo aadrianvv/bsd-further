@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Compare.Anchors
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Expr.Render
@@ -112,16 +113,6 @@ lemma box [W.Strict] (u : P.Cut x) (w : P.Cut y) :
 
 section
 variable [W.Strict]
-
-lemma graph (f : OAI.NumberTheory.BSD.RADCOM.Log.Hom x y) :
-    v.cut (P.graph f) = (A.arr f).graph := by
-  rw [Carpet.graph, v.map, v.top, Arr.graph, Arr.im, A.arr_eq, A.arr_eq, Anchors.top, A.host_eq]
-  simp
-
-lemma plus (u : P.Cut x) (w : P.Cut y) :
-    v.cut (P.plus u w) = (A.host x).box (A.host y) (v.cut u) (v.cut w) := by
-  rw [Carpet.plus, Carpet.block, v.sup, v.map, v.map, A.arr_eq, A.arr_eq]
-  simp [A.host_eq, Ob.box]
 
 end
 

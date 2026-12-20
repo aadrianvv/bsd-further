@@ -71,47 +71,10 @@ namespace HMat
 
 variable {A : HMat ι} {s : Finset ι} {B : HMat κ} {t : Finset κ}
 
-theorem det_restr_of_bijOn (hf : Set.BijOn f s t)
-    (h : ∀ i ∈ s, ∀ j ∈ s, B (f i) (f j) = A i j) :
-    (B.restr t).det = (A.restr s).det := by
-  rw [← ren_restr_of_bijOn hf h, det_ren _ (hf.equiv : s ≃ t).bijective]
-
-theorem On.det_restr_ren_of_subset [DecidableEq κ] (ha : A.On s) (hf : Set.InjOn f s)
-    {s' : Finset ι} (hs : s' ⊆ s) :
-    ((A.ren f).restr (s'.image f)).det = (A.restr s').det :=
-  det_restr_of_bijOn (bijOn_finsetImage (hf.mono hs))
-    fun _ hi _ hj => ha.ren_apply hf (hs hi) (hs hj)
-
-theorem On.det_restr_ren [DecidableEq κ] (ha : A.On s) (hf : Set.InjOn f s) :
-    ((A.ren f).restr (s.image f)).det = (A.restr s).det :=
-  ha.det_restr_ren_of_subset hf (Finset.Subset.refl s)
-
-theorem det_restr_ren [DecidableEq κ] (A : HMat ι) (s : Finset ι)
-    (hf : Function.Injective f) :
-    ((A.ren f).restr (s.image f)).det = (A.restr s).det :=
-  det_restr_of_bijOn (bijOn_finsetImage hf.injOn)
-    fun _ _ _ _ => ren_apply _ hf _ _
-
 theorem detP_restr_of_bijOn (hf : Set.BijOn f s t)
     (h : ∀ i ∈ s, ∀ j ∈ s, B (f i) (f j) = A i j) :
     (B.restr t).detP = (A.restr s).detP := by
   rw [← ren_restr_of_bijOn hf h, detP_ren _ (hf.equiv : s ≃ t).bijective]
-
-theorem On.detP_restr_ren_of_subset [DecidableEq κ] (ha : A.On s) (hf : Set.InjOn f s)
-    {s' : Finset ι} (hs : s' ⊆ s) :
-    ((A.ren f).restr (s'.image f)).detP = (A.restr s').detP :=
-  detP_restr_of_bijOn (bijOn_finsetImage (hf.mono hs))
-    fun _ hi _ hj => ha.ren_apply hf (hs hi) (hs hj)
-
-theorem On.detP_restr_ren [DecidableEq κ] (ha : A.On s) (hf : Set.InjOn f s) :
-    ((A.ren f).restr (s.image f)).detP = (A.restr s).detP :=
-  ha.detP_restr_ren_of_subset hf (Finset.Subset.refl s)
-
-theorem detP_restr_ren [DecidableEq κ] (A : HMat ι) (s : Finset ι)
-    (hf : Function.Injective f) :
-    ((A.ren f).restr (s.image f)).detP = (A.restr s).detP :=
-  detP_restr_of_bijOn (bijOn_finsetImage hf.injOn)
-    fun _ _ _ _ => ren_apply _ hf _ _
 
 end HMat
 end OAI.NumberTheory.BSD.RADCOM

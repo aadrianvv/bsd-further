@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Quotient
 public import OAI.NumberTheory.EllipticRank.HX.Matrix
@@ -58,11 +59,6 @@ scoped instance : Module G.Integer (X ⟶ₕ Y) where
 @[legal] lemma legal_hsmul : Legal (fun X Y : C.Obj =>
     (· • · : G.Integer → (X ⟶ₕ Y) → (X ⟶ₕ Y))) := by
   change Legal (fun _ _ a f => Hom.comp (Hom.scalar _ a) f)
-  legal
-
-@[legal] lemma legal_esmul : Legal (fun X : C.Obj =>
-    (· • · : G.Integer → X.El s → X.El s)) := by
-  change Legal (fun (X : C.Obj) a (x : X.El s) => Hom.scalar X a x)
   legal
 
 @[simp] lemma fst_smul (a : G.Integer) (x : (X ×ₕ Y).El s) :

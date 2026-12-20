@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pool.Tiny
@@ -31,11 +32,6 @@ theorem pool_unit :
 
 theorem pool_mass :
     (z.Pool s).mass = 1 := mass_volView _ _ (z.pool_unit l)
-
-theorem pool_vol :
-    (z.Pool s).unit / z.main.G.res (s.nu * hiSlot.mu) =ₐ[z.main.G.res gS.v] 1 := by
-  rw [z.pool_unit l]
-  exact (z.poolCross l).dim_pool_tiny z.gS_le_main_d (pool_error l)
 
 theorem pool_vol_range :
     s.nu * hiSlot.mu ≼ (z.Pool s).unit.val ∧

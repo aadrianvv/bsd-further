@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Archive.Clones
@@ -35,11 +36,6 @@ variable (z : Archive)
 
 theorem mainLift_clone : NF.Clones z.mainLift :=
   (z.k.clones_ditto ..).comp (z.k.clones_strand ..)
-
-example (A B : ActorMat z.E) :
-    z.mainLift (awaken z.E (A+B)) =
-      z.mainLift (awaken z.E A) + z.mainLift (awaken z.E B) := by
-  rw [(awaken_clone z.E).add, z.mainLift_clone.add]
 
 end Archive
 end OAI.NumberTheory.RankCircuits

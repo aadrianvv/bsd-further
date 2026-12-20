@@ -40,18 +40,6 @@ lemma expect_emb_comp (i : K →+* F) (g : Gal(K/ℚ)) :
   rw [Finset.expect_eq_sum_div_card, Finset.card_univ, NumberField.Embeddings.card,
     div_mul_eq_mul_div, one_mul]
 
-lemma emb_comp (i : K →+* F) (g : Gal(K/ℚ)) :
-    LogDensity
-      (fun p ↦ ∑ σ : FinEmb F p, if frobeniusAt (σ.comp i) = g then pWeight p else 0)
-      ((finrank ℚ F : ℝ) / finrank ℚ K) := by
-  have h := (expect_emb_comp i g).const_mul (finrank ℚ F : ℝ)
-  rw [mul_one_div] at h
-  refine h.congr (Eventually.of_forall fun p ↦ ?_)
-  have hF : 0 < finrank ℚ F := finrank_pos
-  beta_reduce
-  rw [Finset.expect_eq_sum_div_card, Finset.card_univ, NumberField.Embeddings.card,
-    mul_div_cancel₀ _ (by positivity)]
-
 end General
 
 variable {K F : NF} [IsGalois ℚ K]

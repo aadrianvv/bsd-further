@@ -39,9 +39,4 @@ theorem id_star_sca (X : R.Ob) (Y : N.Ob) (r : K) :
 instance (X) : (a.left X).Linear K := ⟨fun Y _ r => a.id_star_sca X Y r⟩
 instance (Y) : (a.right Y).Linear K := ⟨fun X _ r => a.sca_star_id X Y r⟩
 
-theorem star_smul (f : R.Arr) (g : N.Arr) (r : K) :
-    f ⋆[a] (r • g) = r • (f ⋆[a] g) := by
-  rw [← sca_comp _ rfl, ← sca_comp _ rfl, tgt_star,
-    ← id_star_sca, ← comp_star_comp, id_comp] <;> simp
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Action

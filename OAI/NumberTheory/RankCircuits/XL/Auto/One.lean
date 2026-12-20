@@ -42,9 +42,6 @@ lemma oneFixed_iff_rat (x : X) :
   · intro h γ m
     exact h _ (by rwa [irat_sgQ,Level.ig_mem_ga])
 
-lemma oneFixed {s : Sect X} (h : Fixed L s) : OneFixed L (s 1) :=
-  (oneFixed_iff_rat _).mpr fun γ m => h.stabilizer _ γ (by simpa)
-
 lemma ext_one (d : L.FullDet) {s t : Sect X}
     (hs : Fixed L s) (ht : Fixed L t) (e : s 1 = t 1) : s = t :=
   d.cover_one.ext hs ht (fun _ => e)
@@ -54,12 +51,6 @@ lemma exists_one (d : L.FullDet) {x : X} (h : OneFixed L x) :
   obtain ⟨s,f,e⟩ := d.cover_one.exists_sect d.toGood (fun _ => x)
     (fun _ _ γ m => (oneFixed_iff_rat _).mp h γ (by simpa using m))
   exact ⟨s,f,e ()⟩
-
-def ofOne (d : L.FullDet) (x : X) (h : OneFixed L x) : Sect X :=
-  (exists_one d h).choose
-
-@[simp] lemma ofOne_one (d : L.FullDet) (x : X) (h : OneFixed L x) :
-    ofOne d x h 1 = x := (exists_one d h).choose_spec.2
 
 end Sect
 

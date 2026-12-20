@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Defs
 public import Mathlib.Order.Filter.Basic
@@ -117,11 +118,6 @@ lemma fanFam [l.NeBot] (h : ∀ᶠ i in l, IsFanFam (lo i) (hi i) s a (P i)) :
   fan hj := p.fan hlo hhi (hq _ hj) (h.mono fun _ h => h.fan hj)
   stable hj hk ne g t := p.fanStable hlo hhi (hq _ hj) (hq _ hk g t)
     (h.mono fun _ h => h.stable hj hk ne g t)
-
-lemma famStable (hu : R u u') (h : ∀ᶠ i in l, FamStable (lo i) (hi i) s a (P i) (u i)) :
-    FamStable lo' hi' s a Q u' where
-  mem := p.icc hlo hhi hu (h.mono fun _ h => h.mem)
-  stable hj := p.fanStable hlo hhi (hq _ hj) hu (h.mono fun _ h => h.stable hj)
 
 end LatPass
 end OAI.NumberTheory.BSD.RADCOM

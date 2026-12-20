@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.SSA
 
@@ -31,9 +32,6 @@ theorem exactTop (p : M.Knows ⊤ g h) : M.cost (g ⊔ h) = M.cost g :=
 
 theorem free (hg : B.Ok g) (hh : B.Ok h) (l : M.cost (g ⊔ h) ≤ M.cost g) : M.Knows o g h :=
   ⟨hg,hh,by unfold delta; rtrop only [l,M.mono (hg.sup hh) le_sup_left]⟩
-
-theorem ofTop (p : M.Knows ⊤ g h) : M.Knows o g h :=
-  free p.left p.right p.exactTop.le
 
 theorem of_le (hg : B.Ok g) (l : h ≤ g) : M.Knows o g h :=
   free hg (hg.down l) (by rw [sup_eq_left.mpr l])

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Width
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Scale
@@ -16,18 +17,12 @@ abbrev rear (b : Frame a) : Frame a := ⟨∅,b.slots⟩
 lemma front_rear (b : Frame a) : b.front ⊔ b.rear = b := b.split
 lemma Valid.apart (h : b.Valid) : b.front.Apart b.rear := h.split
 
-@[simp] lemma axes_front (b : Frame a) : b.front.axes = b.mark := by simp [front]
-@[simp] lemma axes_rear (b : Frame a) : b.rear.axes = b.aux := by simp [rear, aux]
-
 /-- The width is the sum of its diagonal blocks. -/
 def Split (b : Frame a) (Q : HMat ℕ) : Prop :=
   Q.onSet b.mark + Q.onSet b.aux = Q
 
 lemma Split.add (h : b.Split Q) (k : b.Split R) : b.Split (Q+R) := by
   rw [Split, HMat.onSet_add, HMat.onSet_add, add_add_add_comm, h, k]
-
-lemma Split.sub (h : b.Split Q) (k : b.Split R) : b.Split (Q-R) := by
-  rw [Split, HMat.onSet_sub, HMat.onSet_sub, sub_add_sub_comm, h, k]
 
 lemma Valid.split_front (h : b.Valid) (hA : A.On b.mark) : b.Split A := by
   rw [Split, hA.onSet_eq, hA.onSet_eq_zero h.disj, add_zero]

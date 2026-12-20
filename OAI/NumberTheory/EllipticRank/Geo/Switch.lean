@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Inventory
@@ -171,13 +172,5 @@ theorem onGate_eval (Q : Scope p) (g : Gates p) (P : Scope p) (z x y) :
     onGate Q g P z x y = if P x ∧ Q z then g z x y else 0 := by
   rw [onGate,diag.post,diag.pre]
   split_ifs <;> grind
-
-theorem gate_fix {Q : Scope p} {g : Gates p} {P : Scope p}
-    (h : ∀ z x y, g z x y ≠ 0 → P x ∧ Q z) : onGate Q g P = g := by
-  funext z x y
-  rw [onGate_eval]
-  by_cases e : g z x y = 0
-  · simp [e]
-  · rw [ite_eq_left (h _ _ _ e)]
 
 end OAI.NumberTheory.EllipticRank.Geo

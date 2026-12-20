@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Noise
 public import OAI.NumberTheory.EllipticRank.Flux.Shade
@@ -37,8 +38,6 @@ variable [z.G.Small z.Ω]
 def cost (N : z.Ω → X.Sub) (U : X.Sub) :=
   charge m U + m.lip * z.meanRoll (fun i => U.travel (N i))
 
-@[legal] theorem legal_cost : Legal (fun X => cost (z := z) (m := m) (X := X)) := by unfold cost; legal
-
 /-- Quote for cut cost, as in `Stamp.Aware`. -/
 structure Approved (N : z.Ω → X.Sub) (v : z.G.R) : Prop where
   upper (U : X.Sub) : v ≤ cost N U + m.δ * charge m U
@@ -49,10 +48,6 @@ variable {r : Pool z}
 /-- Quote via PP recipe. -/
 def approval {N : z.Ω → X.Sub} (d : ∀ i, Shade r (N i)) (hd : Legal d := by legal) : z.G.R :=
   noise m (fun i => (d i).val)
-
-@[legal] theorem legal_approval :
-    Legal (fun X (N : z.Ω → HX.Obj.Sub X) (d : ∀ i, Shade r (N i)) hd =>
-      approval (m := m) d hd) := by unfold approval; legal
 
 /-- Cut cost quotation in a bare carrier: the zone-level winner
   clamps to a cut without increasing charge or travel to noise. -/

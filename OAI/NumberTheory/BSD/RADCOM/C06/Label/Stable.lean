@@ -35,9 +35,6 @@ lemma intertwines_id : L.Intertwines L X.id := by
   refine ⟨by wt, fun s ↦ ?_⟩
   simp
 
-lemma intertwines_proj (s) : L.Intertwines L (L.proj s) :=
-  ⟨L.on_proj _, L.proj_comm s⟩
-
 variable {L} {M : Label Y.End α} {N : Label Z.End α}
   {f g : C.Arr} {U V : C.Cut}
 
@@ -64,13 +61,6 @@ lemma Stable.split (h : L.Stable U) {s} (hs : MeasurableSet s) :
 lemma sup_inf_cut (h : L.Stable U) (k : L.Stable V) (s) :
     (U ⊔ V) ⊓ L.cut s = U ⊓ L.cut s ⊔ V ⊓ L.cut s := by
   rw [← h.map_proj, ← k.map_proj, ← (h.sup k).map_proj, Arr.map_sup]
-
-lemma mkStable (hle : U ≤ X.full)
-    (h : ∀ s, MeasurableSet s → (L.proj s).map U ≤ U) : L.Stable U :=
-  ⟨hle, fun s ↦ by
-    by_cases hs : MeasurableSet s
-    · exact h s hs
-    rw [L.proj_nonmeas hs]; simp⟩
 
 lemma mkIntertwines (hf : f :ₒ X ⟶ Y)
     (h : ∀ s, MeasurableSet s → f ⊚ L.proj s = M.proj s ⊚ f) : L.Intertwines M f :=
@@ -214,11 +204,9 @@ lemma intertwines_of_generateFrom {G : Set (Set α)} (hG : generateFrom G = ‹_
 section Prod
 variable {J : Label X.End (α × β)} {K : Label Y.End (α × β)}
 
-lemma Stable.fst (h : J.Stable U) : J.fst.Stable U := h.map _
 lemma Intertwines.fst (h : J.Intertwines K f) : J.fst.Intertwines K.fst f :=
   h.map measurable_fst
 
-lemma Stable.snd (h : J.Stable U) : J.snd.Stable U := h.map _
 lemma Intertwines.snd (h : J.Intertwines K f) : J.snd.Intertwines K.snd f :=
   h.map measurable_snd
 
@@ -241,10 +229,6 @@ end Prod
 section Pi
 variable {ι : Type*} {A : ι → Type*} [∀ i, MeasurableSpace (A i)]
   {J : Label X.End (∀ i, A i)} {K : Label Y.End (∀ i, A i)}
-
-lemma Stable.coord (h : J.Stable U) (i) : (J.coord i).Stable U := h.map _
-lemma Intertwines.coord (h : J.Intertwines K f) (i) :
-    (J.coord i).Intertwines (K.coord i) f := h.map (measurable_pi_apply i)
 
 lemma proj_coord (J : Label X.End (∀ i, A i)) {i} {s : Set (A i)} (hs : MeasurableSet s) :
     (J.coord i).proj s = J.proj ((fun x ↦ x i) ⁻¹' s) :=
@@ -346,17 +330,6 @@ lemma law_ge (h : L.Intertwines M f) (e : f.Epi) : M.law ≤ L.law := by
 
 lemma law_eq (h : L.Intertwines M f) (hi : f.Iso) : L.law = M.law :=
   le_antisymm (h.law_le hi.mono) (h.law_ge hi.epi)
-
-lemma law_add (h : L.Intertwines M f) (k : M.Intertwines N g)
-    (mf : f.Mono) (eg : g.Epi) (ex : f.im = g.ker) :
-    M.law = L.law + N.law := by
-  refine Measure.ext fun s hs ↦ ?_
-  rw [Measure.add_apply, M.law_apply hs, L.law_apply hs, N.law_apply hs,
-    L.rr_event, M.rr_event, N.rr_event, ← L.len_cut, ← M.len_cut, ← N.len_cut,
-    ← ENNReal.ofReal_add (Cut.len_nonneg _) (Cut.len_nonneg _), add_comm,
-    ← h.len_inf_cut mf, ex, inf_comm, ← k.map_cut_epi eg, g.len_map_add]
-  rw [k.on.src]
-  exact M.cut_le_full _
 
 end Intertwines
 

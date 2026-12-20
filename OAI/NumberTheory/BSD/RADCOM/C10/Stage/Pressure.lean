@@ -42,19 +42,11 @@ variable [Finite D] (z : ℝ) (hz : 0 ≤ z)
 theorem shift_cov (Z : HMat D) : (S.shift z hz).cov Z = S.cov (z • 1 + Z) :=
   S.toGeo.shift_cov z hz Z
 
-theorem mem_shift_dom {Z : HMat D} :
-    Z ∈ (S.shift z hz).dom ↔ z • 1 + Z ∈ S.dom :=
-  S.toGeo.mem_shift_dom z hz
-
 variable (Z : HMat D)
 
 theorem shift_ρ (U : S.Tpl) :
     (S.shift z hz).ρ Z U = S.ρ (z • 1 + Z) U := by
   simp only [ρ, shift_cov]; rfl
-
-theorem shift_dist (U V : S.Tpl) :
-    (S.shift z hz).dist Z U V = S.dist (z • 1 + Z) U V := by
-  rw [dist, dist, shift_ρ, shift_ρ]
 
 variable {S} {T : Stage s Ω a}
 
@@ -75,10 +67,6 @@ theorem reprobe_cov (Z : HMat D') : (S.reprobe L).cov Z = S.cov (Z.push L) :=
   S.toGeo.reprobe_cov L Z
 
 theorem reprobe_B : (S.reprobe L).B = S.B * L := rfl
-
-theorem mem_reprobe_dom {Z : HMat D'} :
-    Z ∈ (S.reprobe L).dom ↔ Z.push L ∈ S.dom :=
-  S.toGeo.mem_reprobe_dom L
 
 variable (Z : HMat D')
 

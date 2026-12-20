@@ -82,11 +82,4 @@ lemma path_d_val (hU : P.Named U) (hV : P.Named V) :
 
 variable [LinearOrder O.Lane]
 
-lemma path_grade (hU : P.Named U) {n : ℕ} (hu : O.Fresh (P.stage n) U) :
-    O.grade (O.r (P.stage n)) U = O.grade P.r U := by
-  have hm (s : Set O.Lane) :=
-    h.path_r (P.named_inf hU (P.named_piece s)) (h.fresh_inf hu (h.fresh_piece _ s))
-  funext a
-  simp only [grade, hm]
-
 end OAI.NumberTheory.BSD.RADCOM.Orchard.Basic

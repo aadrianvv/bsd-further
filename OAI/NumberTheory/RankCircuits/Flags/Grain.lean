@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
@@ -51,8 +52,6 @@ theorem exists_weight_eq (h : x ∈ s) : ∃ i, s.weight i = x :=
 
 @[internal] def card (s : Grain G) := hcard s.index
 
-theorem card_mod (s : Grain G) : G.Mod s.card := G.small_mod _
-
 def low (s : Finset ℝ) : ℝ := if h : s.Nonempty then s.min' h else 0
 def high (s : Finset ℝ) : ℝ := if h : s.Nonempty then s.max' h else 0
 
@@ -98,11 +97,6 @@ def single (x : ℝˢ) (m : G.Mod x) : Grain G :=
 
 @[simp] theorem mem_single (m : G.Mod x) : y ∈ single x m ↔ y = x :=
   HFinset.mem_singleton
-
-@[simp] theorem single_lo (m : G.Mod x) : (single x m).lo = x :=
-  (mem_single m).mp (lo_mem _)
-@[simp] theorem single_hi (m : G.Mod x) : (single x m).hi = x :=
-  (mem_single m).mp (hi_mem _)
 
 instance : Union (Grain G) := ⟨fun s t =>
   ⟨s.points ∪ t.points, inferInstance,

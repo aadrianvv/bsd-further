@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.PatchOps
 import OAI.NumberTheory.BSD.RADCOM.Tactic.Chase
@@ -90,37 +91,5 @@ lemma le_ker_patch_scalar (p : 0 ≤ t) (le : t ≤ h)
   · rw [smul_comp, comp_smul]
     filter_upwards [nz,hx.idem] with D nz eq
     simpa [nz]
-
-/-- Removing a depth-t scalar from a matrix test. -/
-lemma ker_patch_smul (p : 0 ≤ t) (le : t ≤ h)
-    (ha : A.Local S 0) (b : Based ⊤ (scalar x))
-    (nz : ∀ᶠ D in divFilter, x D ≠ 0)
-    (l : ∀ v ∈ S, Low v (-t) (scalar x))
-    (i : ∀ v ∈ S, Low v t (scalar x⁻¹)) :
-    (W.patch S h 0 (x • A)).ker =
-      (W.patch S (h-t) 0 A ⊚ (W.place r).down h (h-t) (W.lit.obj X)).ker := by
-  have a : Y.id.Local S 0 := local_id ha.tgt
-  have m : (x • Y.id).Local S (-t) := by simpa using a.smul (local_num.mpr ⟨b,l⟩)
-  have m0 := m.mono (neg_nonpos.mpr p)
-  have e : (x • Y.id) ⊚ₘ A ≈ₘ x • A := by
-    rw [smul_comp]; exact ha.id_comp.smul _
-  have q := p.trans le
-  rw [← W.patch_same q (m0.comp0 ha) e,
-    W.patch_comp_zero q m0 ha,
-    W.patch_down_zero (sub_nonneg.mpr le) (sub_le_self _ p) ha]
-
-  have f := W.project_patch q S 0 A
-  rw [Place.shift_zero] at f
-  have im (U : W.C.Cut) : (W.patch S h 0 A).map U ≤
-      (W.project S ((W.place r).red h (W.lit.obj Y))).im := by
-    rw [← f, Arr.map_comp]
-    exact Arr.map_le_im ..
-  rwₒ [Arr.ker_comp, Arr.ker_comp]
-
-  apply le_antisymm
-  · rwₒ [← Arr.map_le_iff_le_comap,
-      ← W.le_ker_patch_scalar p le ha.tgt b nz l i (im _), Arr.map_le_iff_le_comap]
-  · rwₒ [← Arr.map_le_iff_le_comap,
-      W.le_ker_patch_scalar p le ha.tgt b nz l i (im _), Arr.map_le_iff_le_comap]
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

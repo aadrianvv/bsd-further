@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -61,8 +62,6 @@ structure Valid (g : Scale) (u : Query E I) : Prop where
   fine : Fine E g u.rate
   priced : Priced u.test
   mod (b i) : g.Mod (P.shape u b i)
-
-theorem ringing (u : Query E I) : Ringing (P.line u) := ringing_probe _ _
 
 variable {P}
 

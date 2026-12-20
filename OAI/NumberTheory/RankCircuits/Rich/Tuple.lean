@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Hoist
 
@@ -63,12 +64,5 @@ theorem Richly.petit_index (hx : Richly x) : Petit D := hx.live.1
 @[rich 300] theorem Richly.eval (hx : Richly x) {k} (hk : Petit k) :
     Richly (fun i => x i (k i)) :=
   ⟨by rich,hx.live.2 (fun i => i) (by rich) _ hk⟩
-
-example (h : Richly x) {k} (hk : Petit k) :
-    Richly (fun i => x i (k i)) := by rich
-
-example (h : Richly x) {E : I → Obj} (hd : Petit D) (he : Petit E)
-    (f : ∀ i, E i → D i) (hf : Petit f) :
-    Richly (fun i k => x i (f i k)) := by rich
 
 end OAI.NumberTheory.RankCircuits.NSA

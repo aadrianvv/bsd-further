@@ -66,17 +66,9 @@ lemma dist_sq_ten (hx : Center x) (hx' : Center x') (y y' : W B) :
     dist (x ⊗ᵍ y) (x' ⊗ᵍ y') ^ 2 = dist x x' ^ 2 + dist y y' ^ 2 :=
   hx.radial.dist_sq_ten hx'.radial (short ..) y y'
 
-lemma dist_sq_ten' (hy : Center y) (hy' : Center y') (x x' : W A) :
-    dist (x ⊗ᵍ y) (x' ⊗ᵍ y') ^ 2 = dist x x' ^ 2 + dist y y' ^ 2 := by
-  rw [dist_ten_comm, hy.dist_sq_ten hy', add_comm]
-
 lemma size_sq_ten (hx : Center x) (y : W B) :
     size (x ⊗ᵍ y) ^ 2 = size x ^ 2 + size y ^ 2 := by
   simpa [size] using hx.dist_sq_ten center_zero y 0
-
-lemma size_sq_ten' (hy : Center y) (x : W A) :
-    size (x ⊗ᵍ y) ^ 2 = size x ^ 2 + size y ^ 2 := by
-  rw [size_ten_comm, hy.size_sq_ten, add_comm]
 
 lemma pair_ten (hx : Center x) (hx' : Center x') (y y' : W B) :
     pair (x ⊗ᵍ y) (x' ⊗ᵍ y') = pair x x' + pair y y' := by
@@ -144,10 +136,5 @@ lemma Center.pair_ten_left (hx : Center x) (hy : Center y) (x' : W A) (y' : W B)
   unfold pair
   rw [hx.size_sq_ten]
   linarith
-
-lemma Center.ten_iff (hx : Center x) : Center (x ⊗ᵍ y) ↔ Center y := by
-  rw [center_iff_drift, center_iff_drift]
-  have h := hx.ten (center_zero (W := W) (A := B))
-  rw [drift_comm (x ⊗ᵍ y), ← h.drift_left, drift_ten_l, drift_comm]
 
 end OAI.NumberTheory.HeckeWeil.G

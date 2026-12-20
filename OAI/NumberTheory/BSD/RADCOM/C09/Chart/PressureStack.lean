@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.PressureDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pressure.Basic
@@ -108,12 +109,6 @@ theorem feasible (hf : ∀ i, (c.D (a i)).Feasible) : (c.D A).Feasible where
     exact Finset.sum_le_sum fun i _ => hb i (hr i)
   host := ⟨_,fun _ => hc.le⟩
 
-theorem feasible_iff : (c.D A).Feasible ↔ ∀ i, (c.D (a i)).Feasible := by
-  refine ⟨fun h i => ⟨⟨_,hc.bot (hs.ok_part i)⟩,?_,⟨_,fun _ => hc.le⟩⟩, hs.feasible hc⟩
-  obtain ⟨b,hb⟩ := h.bdd
-  exact ⟨b, fun _ hx => ((hs.tight_inc hc i).deg_map_mono hc (s.mono_inc i) hx).ge.trans
-    (hb ((hs.inc i).map hc hx))⟩
-
 variable [G.Length]
 
 theorem pObj_echelon {p : Pens κ G.Cut} (hp : p.Nonneg) {X} (hx : c.Reg A X) (t : ℝ) :
@@ -190,16 +185,6 @@ theorem PBetween_box {U V : ι → G.Cut} (hu : ∀ i, c.Reg (a i) (U i))
   unfold Deg.PBetween
   rw [Finset.sum_sub_distrib, hs.pObj_box hc hu, hs.P_restrict_box hc hf hu le hp]
 
-theorem H_interval_box {U V : ι → G.Cut} (hu : ∀ i, c.Reg (a i) (U i))
-    (le : ∀ i, U i ≤ V i) (t : ℝ) :
-    ((c.D A).interval (s.box U) (s.box V)).H t =
-      ∑ i, ((c.D (a i)).interval (U i) (V i)).H t := by
-  have h := hs.PBetween_box hc hf hu le (p := .empty) (fun i => i.elim) (-t)
-  rw [Pens.map_empty, (hs.feasible hc hf).PBetween_empty (hs.box hc hu) (s.box_mono le),
-    neg_neg] at h
-  exact h.trans <| Finset.sum_congr rfl fun i _ => by
-    rw [Pens.map_empty, (hf i).PBetween_empty (hu i) (le i), neg_neg]
-
 theorem P_box {p : Pens κ (ι → G.Cut)} (hp : p.Nonneg) (t : ℝ) :
     (c.D A).P (p.map s.box) t =
       ∑ i, (c.D (a i)).P (p.map (· i)) t := by
@@ -214,19 +199,5 @@ theorem H_sum (t : ℝ) :
     (c.D A).H t = ∑ i, (c.D (a i)).H t := by
   simpa only [Pens.map_empty, Deg.P_empty, neg_neg] using
     hs.P_box hc hf (p := .empty) (fun i => i.elim) (-t)
-
-theorem P_split {p : Pens κ G.Cut} (hp : p.Nonneg) (ht : ∀ j, s.Split (p.tgt j)) (t : ℝ) :
-    (c.D A).P p t =
-      ∑ i, (c.D (a i)).P (p.map (s.pr i).map) t := by
-  let q := p.map (fun X i => (s.pr i).map X)
-  have e : q.map s.box = p := Pens.ext rfl (funext fun j => ht j)
-  exact (congrArg (fun p => (c.D A).P p t) e.symm).trans
-    (hs.P_box hc hf (p := q) hp t)
-
-theorem P_le_sum {p : Pens κ G.Cut} (hp : p.Nonneg) (ht : ∀ j, p.tgt j ≤ s.total.full) (t : ℝ) :
-    (c.D A).P p t ≤
-      ∑ i, (c.D (a i)).P (p.map fun X => (s.pr i).map (s.echelon X)) t :=
-  (hs.P_echelon hc (hs.feasible hc hf) hp t).trans_eq
-    (hs.P_split hc hf (p := p.map s.echelon) hp (fun j => s.split_echelon (ht j)) t)
 
 end OAI.NumberTheory.BSD.RADCOM.Chart.Stable

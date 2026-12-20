@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Trop
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -23,7 +24,6 @@ namespace Duplex
 variable {g x y z w : K}
 
 theorem left (h : Duplex g x y) : x ≼ₐ[g] 1 := by cases h; trop
-theorem symm (h : Duplex g x y) : Duplex g y x := ⟨h.approx.symm,h.left⟩
 theorem refl (h : x ≼ₐ[g] 1) : Duplex g x x := ⟨.refl _,h⟩
 theorem trans (h : Duplex g x y) (k : Duplex g y z) : Duplex g x z :=
   ⟨h.approx.trans k.approx,k.right⟩

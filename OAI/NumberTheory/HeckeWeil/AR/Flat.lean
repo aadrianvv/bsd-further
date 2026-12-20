@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.WBT
@@ -114,9 +115,6 @@ lemma ConeFlat.extend (h : ConeFlat S) (hz : ∀ x ∈ S, ∀ y ∈ S, Rotates x
       h.linear hx hy hw, (hz x hx y hy).dil u]
     simp only [pair_dil_left (add_nonneg hs ht), pair_dil_left hs, pair_dil_left ht]
     ring
-
-lemma ConeFlat.rotates (h : ConeFlat S) (hx : x ∈ S) (hy : y ∈ S) (hz : z ∈ S) :
-    Rotates x y z := h.linear hx hy hz
 
 lemma ConeFlat.geoconvex (h : ConeFlat S) : Geoconvex S := by
   intro x hx y hy t

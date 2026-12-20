@@ -169,27 +169,10 @@ lemma chord {P Q} (hP : P ≠ 0) (hQ : Q ≠ 0) (h : P+Q ≠ 0) : T.ChordData P 
   · rw [c.X]; ring
   · linear_combination c.Y / 2
 
-@[simp] lemma slope_neg (P Q) : T.slope (-P) (-Q) = -T.slope P Q := by
-  rw [slope,slope,←neg_add,zeta_neg,zeta_neg,zeta_neg]; ring
-
 @[simp] lemma slope_zero (P) : T.slope P 0 = 0 := by simp [slope]
 @[simp] lemma slope_zero_left (P) : T.slope 0 P = 0 := by simp [slope]
 lemma slope_of_sum {P Q} (h : P+Q = 0) : T.slope P Q = 0 := by
   rw [eq_neg_of_add_eq_zero_left h]; simp [slope]
-
-open Classical in
-lemma slope_formula {P Q} (hP : P ≠ 0) (hQ : Q ≠ 0) (h : P+Q ≠ 0) :
-    T.slope P Q = if T.x P = T.x Q then (3*T.x P^2 + T.A) / (2*T.y P)
-      else (T.y P - T.y Q)/(T.x P - T.x Q) := by
-  have c := T.chord hP hQ h
-  split
-  · rename_i e
-    rcases (T.x_eq_iff hP hQ).mp e with rfl|rfl
-    · exact (eq_div_iff (mul_ne_zero two_ne_zero ((T.y_eq_zero _).not.mpr h))).mpr
-        (c.tangent e).symm
-    · exact (h (neg_add_cancel Q)).elim
-  · rename_i e
-    exact (eq_div_iff (sub_ne_zero.mpr e)).mpr c.slope_eq.symm
 
 end Theta
 end OAI.NumberTheory.RankCircuits.EC

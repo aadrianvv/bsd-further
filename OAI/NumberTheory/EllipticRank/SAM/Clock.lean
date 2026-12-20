@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -144,12 +145,6 @@ theorem Clock.t_trigger : (c.t:ℝˢ) = (c.L:ℝˢ)*c.g := hnatCast_mul _ _
 
 /-! Use `open scoped Clock` to enable the triggers. -/
 open scoped Clock
-
-example : 1 ≺ c.d := by rtrop
-
-example : G.Mod (((c.q*c.t:ℕˢ):ℝˢ) + c.t) := by xrtrop +cash
-
-example : 1 ≺ₐ[c.d] (G.res c.M) := by rtrop
 
 theorem Clock.testable {A : Obj} [HFinite A] {n : ℕˢ}
     (h : hcard A ≤ 2^n) (w : (n:ℝˢ) ≼ (c.q:ℝˢ)^10) : Testable A := by

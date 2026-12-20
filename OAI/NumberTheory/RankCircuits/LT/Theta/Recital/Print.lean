@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Holo.Laws
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Fubini
@@ -25,13 +26,6 @@ structure Score (u : I → X → ℂ) : Prop where
 
 namespace Score
 variable {u v : I → X → ℂ}
-
-lemma comp (h : Score u) {f : Y → X} (hf : Continuous f) :
-    Score (fun i y => u i (f y)) where
-  cont i := (h.cont i).comp hf
-  dom s hs := by
-    obtain ⟨b,hb,e⟩ := h.dom _ (hs.image hf)
-    exact ⟨b,hb,fun i y hy => e i _ ⟨y,hy,rfl⟩⟩
 
 lemma mono (h : Score u) (c : ∀ i, Continuous (v i)) (m : ∀ i x, ‖v i x‖ ≤ ‖u i x‖) :
     Score v where

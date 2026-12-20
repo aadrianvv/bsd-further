@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Plots
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Sqrt
@@ -19,10 +20,6 @@ variable {I : NSA.Obj.{3}} {v : I → A.Obj} {x y : ∀ i, (v i).Pt} {t : I → 
   apply Penalty.sqrt
   · intro i; rw [← d_sq_pair]; exact sq_nonneg _
   · rich
-
-@[rich] theorem penalty_norm (hx : Richly x) : Penalty (fun i => (x i).norm) := by
-  have := petit_ambient hx
-  unfold norm; rich
 
 @[rich] theorem penalty_tail (hx : Richly x) (hy : Richly y) (ht : Petit t) :
     Penalty (fun i => (x i).tail (y i) (t i)) := by unfold tail; rich

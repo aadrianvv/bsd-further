@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Relax
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.ColOver
@@ -107,11 +108,6 @@ theorem testPD {x : ι → Form v} {X}
 theorem vRelax_lat (ha : L A a m) :
     Deg.VRelax U (h.ends ha).rankCone.Rep (fun i => (d i).lat (a i)) (c.lat A) :=
   (h.ends ha).vRelax_rankCone (h.relax ha)
-
-theorem eiLimit (ha : L A a m) {e E}
-    (hn : Deg.EINet U (fun i => (d i).lat (a i)) e E) :
-    Deg.EILimit (h.ends ha).rankCone (fun i => (d i).lat (a i)) (c.lat A) e E :=
-  ⟨hn, h.vRelax_lat ha⟩
 
 end FormLimit
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Desk
@@ -29,9 +30,6 @@ structure On (P : Setup F S) (K : Type) [Field K] (I : Type) where
 /-- Pack. -/
 abbrev On.batch [Fintype I] [Nonempty I] (x : On P K I) : Batch P K :=
   ⟨x.α, x.desk, I, x.signal, x.inj⟩
-
-/-- Unpack. -/
-abbrev unpack (x : Batch P K) : On P K x.I := ⟨x.α, x.desk, x.signal, x.inj⟩
 
 /-- Batch result with entropy and height bounds and per-lane tag propagation. -/
 structure Out (x : Desk P α) (f : α → I → 𝓞 K) (entropy height : ℝ) (y : Batch P K) : Prop where

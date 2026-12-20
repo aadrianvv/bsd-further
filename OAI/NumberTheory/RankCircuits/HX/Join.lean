@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.SumHom
@@ -146,20 +147,4 @@ theorem range_copi {f : ∀ i, A i ⟶ₕ X}
 
 end Hom
 
-namespace Obj.Sub
-
-theorem lift_join {T : NSA.Obj} [Testable T]
-    {J : T → NSA.Obj.{0}} [∀ t, G.Small (J t)] [∀ t, s.q.Small (J t)]
-    {A : T → C.Obj} (U : ∀ t, J t → (A t).Sub) (x : ∀ t, (A t).El s)
-    (h : ∀ t, x t ∈ₕ (⋁ₕ i, U t i))
-    (hJ : Legal J := by legal) (hA : Legal A := by legal)
-    (hU : Legal U := by legal) (hx : Legal x := by legal) :
-    ∃ y : ∀ t, J t → (A t).El s, Legal y ∧
-      ∀ t, (∀ i, y t i ∈ₕ U t i) ∧ (∑ₑ i, y t i) = x t := by
-  obtain ⟨y,hy,k⟩ := Hom.lift_image (fun t => Hom.codiag (J t) (A t))
-    (fun t => pi (U t)) x (fun t => by rw [← join_eq]; exact h t)
-  exact ⟨fun t i => (y t).eval i, by legal, fun t =>
-    ⟨eval_mem (k t).1,(El.sum_eval _).trans (k t).2⟩⟩
-
-end Obj.Sub
 end OAI.NumberTheory.RankCircuits.HX

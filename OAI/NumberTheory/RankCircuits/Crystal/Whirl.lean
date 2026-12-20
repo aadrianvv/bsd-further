@@ -39,7 +39,6 @@ lemma spiral_move (a : Duet) (f : CoupleAut E) (m : Move) :
   steer_move _ m (spin_move _ _ m)
 
 @[internal] def ice (i : Iris E) : Tone E := ★[u := job E](Forecast.strain u i)
-lemma ice_apply (i : Iris E) (x) : ice i x = frob i x := by standardize; rfl
 
 @[internal] def rivet (E : EC.Env) (a : Duet) (k : ℤˢ) : HPerm (Actor E) :=
   spiral a (inclineBy (EC.zscale k))

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Split
 public import OAI.NumberTheory.EllipticRank.HX.Tail
@@ -90,12 +91,3 @@ theorem Packing.injective (k : Packing a b f) : f.Injective := by
   obtain ⟨r, _, e⟩ := k.eval i
   simpa (disch := licit) [hx] using
     congrArg (fun g : _ ⟶ₕ _ => g x) e.symm
-
-theorem Packing.comp {c : p.Seat} {g : b.X ⟶ₕ c.X} {r : c.X ⟶ₕ b.X}
-    (k : Packing a b f) (hg : Moves b c g) (hr : Moves c b r)
-    (e : r.comp g = Hom.id _) : Packing a c (g.comp f) where
-  legal := k.legal
-  single i := by rw [Hom.comp_assoc]; exact hg.comp (k.single i)
-  eval i := by
-    obtain ⟨s,hs,w⟩ := k.eval i
-    exact ⟨_,hs.comp hr,by rw [Hom.comp_assoc, ← Hom.comp_assoc r, e]; simpa using w⟩

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Opens
@@ -44,10 +45,6 @@ lemma mem_iff {p} : p ∈ x.box ↔ ∃ i, x.atTicket i = p := by simp [box]
 lemma sub_iff : x.box ⊆ a ↔ ∀ i, x.atTicket i ∈ a := by
   refine ⟨fun h i => h (x.mem i),fun h p m => ?_⟩
   obtain ⟨_,rfl⟩ := x.mem_iff.mp m; exact h _
-
-lemma card : x.box.card = l.size := by
-  rw [box,Finset.card_image_of_injective _ x.inj,Finset.card_univ]
-  rfl
 
 lemma sum_box {G : Type*} [AddCommMonoid G] (f : D.Ticket → G) :
     ∑ p ∈ x.box, f p = ∑ i, f (x.atTicket i) :=

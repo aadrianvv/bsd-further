@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Couples
 
@@ -76,22 +77,7 @@ theorem gap (x : V.Pt) (a : g.R)
 
 variable [A.BoxCompact] [B.BoxCompact]
 
-theorem prox : t.Link (L.prox w X) (M.prox w Y) := by
-  let x := L.prox w X
-  have a := h.gap w inps x 0 (fun z => by simpa using L.prox_le w X z) (M.prox w Y)
-  have b := M.prox_le w Y (t.ship x)
-  refine (t.link_iff x _).mpr ⟨by cash, ?_⟩
-  exact (M.prox_eq w Y _ (by cash)).symm
-
 omit inps
-
-theorem envelope_P {x y} (k : t.Link x y) :
-    t.Link (L.envelope.P x) (M.envelope.P y) :=
-  h.prox .unary (fun _ => k)
-
-theorem envelope {x y} (k : t.Link x y) : L.envelope.D x = M.envelope.D y := by
-  have p := h.envelope_P k
-  rw [L.envelope_eq,M.envelope_eq,h.equal p,p.d k]
 
 end Carries
 end OAI.NumberTheory.RankCircuits.Arena.Tube

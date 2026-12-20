@@ -19,8 +19,6 @@ variable {V W : Set (AbsoluteValue F ℝ)} {v w : AbsoluteValue F ℝ} {s : Set 
 def incident (V : Set (AbsoluteValue F ℝ)) (s : Set F) : Set (AbsoluteValue F ℝ) :=
   {v | v ∈ V ∧ ∀ a ∈ s, v a = 1}
 
-lemma mem_incident : v ∈ incident V s ↔ v ∈ V ∧ ∀ a ∈ s, v a = 1 := Iff.rfl
-
 lemma cutBall_le (e : cutBall K v = cutBall K w) (hx : x ∈ K) :
     v x ≤ 1 ↔ w x ≤ 1 := by
   have : x ∈ cutBall K v ↔ x ∈ cutBall K w := by rw [e]
@@ -157,11 +155,6 @@ lemma mem_core : x ∈ core v ↔ v x < 1 := by
   intro _ _ a b
   mist only [a,b]
 
-lemma unit_disk : UnitAt (disk v) x ↔ v x = 1 :=
-  ⟨fun h => by mist only [h.ne, (mem_disk na).mp h.mem, (mem_disk na).mp h.inv_mem],
-    fun e => ⟨by mist only [e], (mem_disk na).mpr e.le,
-      (mem_disk na).mpr (by mist only [e])⟩⟩
-
 lemma local_disk : Local (disk v) (core v) where
   box := ⟨Span.one_le.mpr ((mem_disk na).mpr (by mist only)),
     Span.mul_le.mpr (by simp only [mem_disk na]; intro _ _; mist only)⟩
@@ -169,16 +162,6 @@ lemma local_disk : Local (disk v) (core v) where
     fun _ h => (mem_disk na).mpr ((mem_core na).mp h).le⟩
   proper := by rw [Span.one_le, mem_core na]; mist only
   inv := by simp only [mem_disk na, mem_core na]; intro _; mist only
-
-lemma Safe.local_disk (h : Safe K) : Local (K ⊓ disk v) (K ⊓ core v) := by
-  have := Silk.local_disk na
-  exact ⟨by silk, by silk, by silk, fun _ => by silk⟩
-
-lemma Safe.frac_disk (h : Safe K) : frac (K ⊓ disk v) = K := by
-  have b := (h.local_disk na).box
-  refine le_antisymm ((b.frac_le h).mpr inf_le_left) (fun x hx => ?_)
-  have : x ∈ disk v ∨ x⁻¹ ∈ disk v := by simp only [mem_disk na]; mist only
-  silk [b.safe_frac, b.le_frac, inv_inv x]
 
 end Disk
 

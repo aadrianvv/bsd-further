@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Flight.Landing
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Stamp
@@ -95,24 +96,10 @@ lemma drops_prod :
     drops D d ι a (fun t => (x t).prod (y t)) = drops D d ι a x + drops D d ι a y := by
   simp only [drops, push_prod, ledger_prod]
 
-lemma drops_bonus (c : ℝ) :
-    drops D d ι a (fun t => (x t).bonus c) = drops D d ι a x + cash (d * c) := by
-  simp only [drops, push_bonus, ledger_bonus]
-
 lemma drops_tensor (y : ℕ+ → Flight Plane (β → Cp p)) :
     drops D d ι a (fun t => (x t).tensor (y t)) =
       pre Prod.fst (drops D d ι a x) + pre Prod.snd (drops D d ι a y) := by
   simp only [drops, push_tensor, ledger_tensor]
-
-lemma drops_pi {I : Type} [Fintype I] (x : ℕ+ → I → Flight Plane (α → Cp p)) :
-    drops D d ι a (fun t => pi (x t)) = ∑ i, drops D d ι a (fun t => x t i) := by
-  simp only [drops, push_pi, ledger_pi]
-
-lemma drops_pack {I : Type} [Fintype I] {α : I → Type}
-    (x : ℕ+ → ∀ i, Flight Plane (α i → Cp p)) :
-    drops D d ι a (fun t => pack (x t)) =
-      ∑ i, pre (· i) (drops D d ι a (fun t => x t i)) := by
-  simp only [drops, push_pack, ledger_pack]
 
 lemma drops_wire [Finite α] [Nonempty α] (b : Plane) :
     drops D d ι a (fun _ => wire (Cp p) α b) = stamp D.S p (D.a.site (a + ι (d • b))) id := by

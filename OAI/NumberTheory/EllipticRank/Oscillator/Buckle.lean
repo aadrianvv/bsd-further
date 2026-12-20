@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Swatch
 
@@ -19,8 +20,6 @@ def flap (A : Swatch I X) (p : X.End) (π : I ⟶ᵢ I) : Swatch I X :=
 
 @[simp] theorem flap_val (A : Swatch I X) (p : X.End) (π : I ⟶ᵢ I) (i) :
     (A.flap p π).val i = p.gate (A.val i) (A.val (π i)) := rfl
-
-@[legal] theorem legal_flap : Legal (flap (I:=I) (X:=X)) := by unfold flap; legal
 
 variable [HFinite I] [Nonempty I] [Testable I]
 

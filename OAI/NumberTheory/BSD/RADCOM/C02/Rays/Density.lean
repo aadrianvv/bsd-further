@@ -33,9 +33,6 @@ lemma integrableOn_dR (f : ℝ → ℝ) {s : Set ℝ} (hs : MeasurableSet s) :
       (.of_forall (fun _ => ENNReal.ofReal_lt_top))]
   simp [ENNReal.toReal_ofReal, div_eq_inv_mul, sq_nonneg]
 
-lemma integral_dR (f : ℝ → ℝ) :
-    (∫ r, f r ∂dR) = ∫ r, f r / r^2 := by simpa using setIntegral_dR f MeasurableSet.univ
-
 lemma dR_Icc_lt_top {a b : ℝ} (ha : 0 < a) : dR (Icc a b) < ∞ := by
   suffices h : IntegrableOn (fun _ => (1:ℝ)) (Icc a b) dR by
     rw [integrableOn_const_iff] at h; simpa using h

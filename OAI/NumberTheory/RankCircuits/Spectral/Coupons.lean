@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Codes
@@ -21,15 +22,6 @@ variable {u v : X → ℂ} {U V G : Submodule ℂ (X → ℂ)} {d n d' n' : ℕ}
 
 theorem zero_zero : Draw u U G 0 0 ↔ Below (cell u) U := by
   simp [Draw, below_cell]
-
-theorem pullback (h : Draw u U G d n) (p : Y → X) :
-    Draw (u ∘ p) (pull p U) (pull p G) d n := by
-  obtain ⟨b,nz,den,num⟩ := h
-  refine ⟨b ∘ p, fun _ => nz _, ?_, ?_⟩
-  · rw [← map_pow, ← map_mul]
-    exact pull_mem p den
-  · rw [← map_pow, ← map_mul]
-    exact pull_mem p num
 
 theorem mono (h : Draw u U G d n) (le : Below U V) :
     Draw u V G d n := by

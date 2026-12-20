@@ -116,10 +116,6 @@ def kAt (b : Bool) (i : ι) (P : Profile G) : W.G.Cut := c.cyl i (c.needle b i P
 def kAll (b : Bool) (F : ι → Profile G) : W.G.Cut := batch fun i => c.needle b i (F i)
 
 omit [Finite ι] in
-theorem needle_slot (i) : c.needle false i = (c.slot i).ker := rfl
-omit [Finite ι] in
-theorem needle_shade (i) : c.needle true i = (c.shade i).ker := rfl
-omit [Finite ι] in
 @[simp] theorem needle_pull (b : Bool) (f : J ↪ ι) (i) :
     (c.pull f).needle b i = c.needle b (f i) := rfl
 
@@ -246,8 +242,6 @@ variable [L.Shaded]
 theorem shades_le (F) : c.shades F ≤ c.full := c.kAll_le true F
 
 @[simp] theorem shades_zero : c.shades 0 = c.full := c.kAll_zero true
-
-theorem shades_anti : Antitone c.shades := c.kAll_anti true
 
 theorem shades_split [Finite J] [Finite K] (d : Divides f g) (F) :
     c.shades F = (c.pull f).shades (F ∘ f) * (c.pull g).shades (F ∘ g) :=

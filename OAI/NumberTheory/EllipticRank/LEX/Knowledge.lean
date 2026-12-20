@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Bid
@@ -75,21 +76,11 @@ lemma add (h : τ.Knows A C) (k : τ.Knows B C) : τ.Knows (A+B) C :=
   mk' (fun l b => (h.based l b).add (k.based l b))
     (fun d => by simpa using (h.may d).add (k.may d))
 
-lemma bind (h : τ.Knows A B) (k : τ.Knows C (B+A)) : τ.Knows C B :=
-  k.trans (refl.add h)
-
 lemma zero : τ.Knows 0 A := le Test.nonneg
 
 lemma sum {ι : Type*} {s : Finset ι} {A : ι → Exact E.Ω}
     (h : ∀ i ∈ s, τ.Knows (A i) B) : τ.Knows (∑ i ∈ s, A i) B :=
   Finset.sum_induction _ (fun x => τ.Knows x B) (fun _ _ => add) zero h
-
-lemma add_iff : τ.Knows (A+B) C ↔ τ.Knows A C ∧ τ.Knows B C :=
-  ⟨fun h => ⟨h.down Test.fst_le,h.down Test.snd_le⟩, fun h => h.1.add h.2⟩
-
-lemma sum_iff {ι : Type*} {s : Finset ι} {A : ι → Exact E.Ω} :
-    τ.Knows (∑ i ∈ s, A i) B ↔ ∀ i ∈ s, τ.Knows (A i) B :=
-  ⟨fun h _ m => h.down (Test.le_sum m), sum⟩
 
 lemma congr {A' B'} (l : A.stamp 0 = A'.stamp 0) (r : B.stamp 0 = B'.stamp 0) :
     τ.Knows A B ↔ τ.Knows A' B' :=

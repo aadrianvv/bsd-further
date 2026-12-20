@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Lens.Eye
 @[expose] public section
 noncomputable section
 
-
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 open NSA Growth
 set_option synthInstance.maxSize 4096

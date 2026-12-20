@@ -82,13 +82,6 @@ lemma qRat_le (F : QField) : qRat ≤ F := by
 @[simp] lemma coe_mem_qComplex (x : ℝ) : (x : ℍ) ∈ qComplex := qReal_le_qComplex (coe_mem_qReal _)
 @[simp] lemma coeComplex_mem_qComplex (x : ℂ) : (x : ℍ) ∈ qComplex := ⟨_, rfl⟩
 
-lemma mem_qReal_iff {x : ℍ} :
-    x ∈ qReal ↔ x.imI = 0 ∧ x.imJ = 0 ∧ x.imK = 0 := by
-  rw [mem_qReal]
-  refine ⟨?_, fun h => ⟨x.re, ?_⟩⟩
-  · rintro ⟨_, rfl⟩; simp
-  · ext <;> simp [h]
-
 lemma mem_qReal_iff_star {x : ℍ} : x ∈ qReal ↔ star x = x :=
   Quaternion.eq_re_iff_mem_range_coe.symm.trans Quaternion.star_eq_self.symm
 
@@ -102,10 +95,6 @@ lemma mem_qComplex_iff_comm {x : ℍ} : x ∈ qComplex ↔ qi * x = x * qi := by
   rw [mem_qComplex_iff, qi_mul_comm_iff]
 
 @[simp] lemma qi_mem_qComplex : qi ∈ qComplex := mem_qComplex_iff_comm.mpr rfl
-
-lemma commute_of_mem_qReal {x : ℍ} (hx : x ∈ qReal) (y : ℍ) : Commute x y := by
-  obtain ⟨_, rfl⟩ := mem_qReal.mp hx
-  exact Quaternion.coe_commute _ _
 
 namespace QField
 

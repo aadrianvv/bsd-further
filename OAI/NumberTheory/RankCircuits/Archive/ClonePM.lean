@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Archive.Clones
 public import OAI.NumberTheory.RankCircuits.Grid.Permute
@@ -15,9 +16,6 @@ variable {I J : Obj.{0}}
 
 @[internal] def pprod (f : HPerm I) (g : HPerm J) : HPerm (I ×ᵢ J) :=
   ★(f.prodCongr g)
-
-theorem pprod_pair (f : HPerm I) (g : HPerm J) (i j) :
-    pprod f g (ipair i j) = ipair (f i) (g j) := by standardize; rfl
 
 end NSA
 

@@ -32,9 +32,6 @@ instance Station.box (z : Station) (g : NSA.Scale) [Fact (g < z.G)] :
     Arena.BoxCompact (z.C.views g) :=
   { toBoxStock := z.C.view_stock Fact.out }
 
-example (z : Station) : z.G.Pocket := inferInstance
-example (z : Station) : z.C.Compact := inferInstance
-
 instance Station.warm (z : Station) : z.H.Wealth := z.anchor.solvent.warm
 
 namespace Station

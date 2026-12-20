@@ -23,8 +23,6 @@ theorem sq_smul (c : ℝ) (i : B) (x : v i → ℝ) :
     sq v i (c • x) = c ^ 2 • sq v i x := by
   simp only [sq, map_smul, LinearMap.smul_apply, smul_smul, pow_two]
 
-@[simp] theorem sq_neg (i : B) (x : v i → ℝ) : sq v i (-x) = sq v i x := by simp [sq, -xy_self]
-
 theorem sq_add (i : B) (x y : v i → ℝ) :
     sq v i (x+y) = sq v i x + (2:ℝ) • xy v i x y + sq v i y := by
   simp only [sq, map_add, LinearMap.add_apply, xy_comm _ y x, two_smul ℝ]
@@ -146,90 +144,6 @@ namespace Euler
 /-- Nonnegativity on positive pairs. -/
 def Nonneg (e : Euler v) : Prop := ∀ ⦃X Y⦄, 0 ≤ X → 0 ≤ Y → 0 ≤ e X Y
 
-theorem nonneg_iff_probe {e : Euler v} :
-    e.Nonneg ↔ ∀ p q : Probe v, 0 ≤ e p.sq q.sq := by
-  refine ⟨fun h p q => h p.sq_nonneg q.sq_nonneg, fun h X Y hx hy => ?_⟩
-  induction X, hx using Form.psd_induction with
-  | add _ _ _ _ a b =>
-    rw [map_add, add_apply]
-    exact add_nonneg a b
-  | probe p =>
-    induction Y, hy using Form.psd_induction with
-    | probe q => exact h p q
-    | add _ _ _ _ a b =>
-      rw [map_add]; exact add_nonneg a b
-
 end Euler
 
-namespace Form
-
-variable {A C X Y : Form v}
-
-theorem Q_nonneg (ha : 0 ≤ A) (hc : 0 ≤ C) : (A.Q C).Nonneg := by
-  rw [Euler.nonneg_iff_probe]
-  intro p q
-  rw [Q_probe]
-  have h := det_pair_nonneg
-    (dot_nonneg p.sq_nonneg ha) (dot_nonneg q.sq_nonneg ha) (p.cs q ha)
-    (dot_nonneg p.sq_nonneg hc) (dot_nonneg q.sq_nonneg hc) (p.cs q hc)
-    (show |p.k q| ≤ 1 by rw [abs_of_nonneg (p.k_nonneg q)]; exact p.k_le_one q)
-  linarith only [h]
-
-theorem bonus_self_nonneg (g : Form v) : (g.bonus g).Nonneg := by
-  rw [Euler.nonneg_iff_probe]
-  intro p q
-  rw [bonus_probe]
-  exact mul_nonneg (p.k_nonneg q) (mul_self_nonneg _)
-
-theorem bonus_self_le (ha : 0 ≤ A) (hx : 0 ≤ X) (hy : 0 ≤ Y) :
-    A.bonus A X Y ≤ X.dot A * Y.dot A := by
-  simpa only [Q_self, sub_nonneg] using Q_nonneg ha ha hx hy
-
-theorem Q_self_le (g : Form v) (hx : 0 ≤ X) (hy : 0 ≤ Y) :
-    g.Q g X Y ≤ X.dot g * Y.dot g := by
-  rw [Q_self]
-  exact sub_le_self _ (bonus_self_nonneg g hx hy)
-
-
-/-- The spacer term is Cauchy–Schwarz controlled in the two forms,
-for fixed positive tests. -/
-theorem bonus_cs (g h : Form v) (hx : 0 ≤ X) (hy : 0 ≤ Y) :
-    g.bonus h X Y ^ 2 ≤ g.bonus g X Y * h.bonus h X Y := by
-  let d : Form v →ₗ[ℝ] Form v →ₗ[ℝ] ℝ :=
-    LinearMap.mk₂ ℝ (fun a b => a.bonus b X Y)
-      (by simp) (by simp) (by simp) (by simp)
-  refine bilinearCS d ?_ ?_ g h
-  · intro a b
-    change a.bonus b X Y = b.bonus a X Y
-    rw [bonus_comm]
-  · intro a
-    change 0 ≤ a.bonus a X Y
-    exact bonus_self_nonneg a hx hy
-
-theorem bonus_sq_le (ha : 0 ≤ A) (hc : 0 ≤ C) (hx : 0 ≤ X) (hy : 0 ≤ Y) :
-    A.bonus C X Y ^ 2 ≤ (X.dot A * Y.dot A) * (X.dot C * Y.dot C) :=
-  (bonus_cs A C hx hy).trans <| mul_le_mul
-    (bonus_self_le ha hx hy) (bonus_self_le hc hx hy)
-    (bonus_self_nonneg C hx hy)
-    (mul_nonneg (dot_nonneg hx ha) (dot_nonneg hy ha))
-
-theorem Q_le (ha : 0 ≤ A) (hc : 0 ≤ C) (hx : 0 ≤ X) (hy : 0 ≤ Y) :
-    A.Q C X Y ≤ X.dot A * Y.dot C + X.dot C * Y.dot A := by
-  have h : - A.bonus C X Y ≤ (X.dot A * Y.dot C + X.dot C * Y.dot A)/2 := by
-    apply le_of_sq_le_sq _ (div_nonneg (add_nonneg
-      (mul_nonneg (dot_nonneg hx ha) (dot_nonneg hy hc))
-      (mul_nonneg (dot_nonneg hx hc) (dot_nonneg hy ha))) (by norm_num))
-    linarith only [bonus_sq_le ha hc hx hy,
-      _root_.sq_nonneg (X.dot A * Y.dot C - X.dot C * Y.dot A)]
-  rw [Q_eq]
-  linarith only [h]
-
-
-theorem bonus_swap (g h X Y : Form v) : g.bonus h X Y = X.bonus Y g h := by
-  rw [bonus_comm g h, bonus_eq, bonus_eq]
-  refine Finset.sum_congr rfl fun i _ => congrArg (B.κ i * ·) ?_
-  rw [Matrix.trace_mul_comm]
-  simp only [Matrix.mul_assoc]
-
-end Form
 end OAI.NumberTheory.BSD.RADCOM.Energy

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Defs
@@ -133,9 +134,6 @@ theorem J_quad_right : IsQuad (fun y => J s y ^ 2) := by
 end
 
 def Orth (s t : Param m) := s.1 ⬝ᵥ t.1 = 0 ∧ s.2 ⬝ᵥ t.2 = 0
-
-theorem Orth.symm (h : Orth s t) : Orth t s :=
-  ⟨(dotProduct_comm ..).trans h.1, (dotProduct_comm ..).trans h.2⟩
 
 theorem Orth.zero (h : Orth s t) : J s t = 0 := sub_eq_zero.mpr (h.1.trans h.2.symm)
 

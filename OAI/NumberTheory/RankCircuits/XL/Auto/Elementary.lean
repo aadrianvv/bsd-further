@@ -61,13 +61,6 @@ lemma factor_of_c (hc : IsUnit g.c) (h : det g = 1) :
 lemma units_of_c_zero (hc : g.c = 0) : IsUnit g.a ∧ IsUnit g.d := by
   simpa [hc] using g.unit
 
-lemma factor_upper (hc : g.c = 0) :
-    ∃ u v y, g = diagA u * diagD v * upper y := by
-  obtain ⟨a,d⟩ := units_of_c_zero g hc
-  obtain ⟨y,h⟩ := a.dvd (a := g.b)
-  refine ⟨a.unit,d.unit,y,?_⟩
-  ext <;> simp [hc,h]
-
 variable [IsLocalRing R]
 
 lemma units_or :

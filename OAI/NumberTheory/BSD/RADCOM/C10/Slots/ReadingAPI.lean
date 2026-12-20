@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Reading
 import OAI.NumberTheory.BSD.RADCOM.HMat.Basic
@@ -42,40 +43,14 @@ theorem q_bot : R.q ⊥ = 0 := by
   apply q_eq; intro x
   rw [HMat.zero_quad, (g.full x).deg_bot]
 
-theorem q_host : R.q host = 0 := by
-  apply q_eq; intro x
-  rw [HMat.zero_quad, g.deg_host x]
-
 theorem vdeg_bot (Y) : (R.v Y).deg ⊥ = 0 :=
   show ⟪R.q ⊥, Y⟫ = 0 by rw [g.q_bot, inner_zero_left]
-
-theorem vdeg_host (Y) : (R.v Y).deg host = 0 :=
-  show ⟪R.q host, Y⟫ = 0 by rw [g.q_host, inner_zero_left]
 
 end Input
 
 namespace Law
 variable (g : R.Law host)
 include g
-
-theorem q_nonpos (ha : R.OK a) : R.q a ≤ 0 := by
-  intro x
-  rw [HMat.zero_quad, g.quadratic ha]
-  exact g.deg_nonpos (ha.reg _)
-
-theorem q_supermod (ha : R.OK a) (hb : R.OK b) :
-    R.q a + R.q b ≤ R.q (a ⊓ b) + R.q (a ⊔ b) := by
-  intro x
-  rw [HMat.add_quad, HMat.add_quad, g.quadratic ha, g.quadratic hb,
-    g.quadratic (g.ok_inf ha hb), g.quadratic (g.ok_sup ha hb)]
-  exact (g.full x).supermod (ha.reg _) (hb.reg _)
-
-theorem vertical_law : R.vertical.Law where
-  sup := g.ok_sup
-  inf := g.ok_inf
-  bot := g.ok_bot
-  deg_bot := g.q_bot
-  supermod := g.q_supermod
 
 theorem vdeg_cov (ha : R.OK a) (x : QCol D) :
     (R.v x.cov).deg a = (R.h x).deg a :=

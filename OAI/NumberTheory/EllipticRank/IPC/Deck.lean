@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Arm
@@ -97,9 +98,6 @@ lemma img : tap A.img ≤ T.foot := tap_right h.src
 
 lemma y : (A.cut.foyer T).Live (A.deck T) A.y :=
   (h.live_y _).trans (.add (h.promote (.le h.img)) (.le (Test.snd_le.trans Test.fst_le)))
-
-lemma z : (A.cut.foyer T).Live (A.deck T) A.z :=
-  (h.live_z _).up (by unfold deck; skim)
 
 set_option linter.unusedSectionVars false in
 lemma spark : T.τ.p (T.foot + tap A.img 1) = A.spark T := by

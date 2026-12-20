@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.FSum
 public import OAI.NumberTheory.EllipticRank.Gate.Theater
@@ -57,9 +58,6 @@ theorem W_upper : t.W ≤ t.dens₀ * t.eps^5 := by
 theorem W_fuel (i) : t.W ≤ t.eps * (t.fuelSite i).mass := by
   gpay geometry t [t.W_upper,t.fuel_lower i]
 
-theorem W_le : t.W ≤ t.eps := by
-  refine (t.W_fuel 0).trans (mul_le_of_le_one_right t.eps_pos.le (Sector.mass_le _))
-
 theorem W_lower : t.eps^101 ≤ t.W := by
   unfold W
   rw [le_div_iff₀ t.ratio_pos]
@@ -80,8 +78,6 @@ def mu := ∑ᶠ z : a.slot, t.ω (a.cell z)
 theorem mu_eq : t.mu a = a.vol * t.W / t.width := by
   rw [eq_div_iff t.width_pos.ne',mu,finsum_mul, Shape.vol,finsum_mul]
   exact finsum_congr fun _ => (div_mul_cancel₀ _ t.W_pos.ne').symm
-
-theorem mu_nn : 0 ≤ t.mu a := finsum_nonneg fun _ => (t.ω_pos _).le
 
 theorem mass_single (i) :
     ∑ᶠ z : a.slot, (t.site i (a.cell z)).mass ≤ 2*t.mu a := by

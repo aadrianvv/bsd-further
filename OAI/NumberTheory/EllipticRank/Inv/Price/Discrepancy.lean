@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Rate
@@ -28,15 +29,6 @@ theorem delta_nn (x y : Bundle P.W α) (h : w.Has (x.slots.prod y.slots)) :
   unfold delta
   cash only [hw.diff_lower x y h,hw.diff_lower y x h.swap,hw.invariant.diff_comm x y,
     we_nn x,we_nn y]
-
-theorem delta_ge (x y : Bundle P.W α) (h : w.Has (x.slots.prod y.slots)) :
-    w.q.diff x y - wr y + we y ≤ w.delta x y := by
-  unfold delta
-  cash only [hw.diff_lower y x h.swap,hw.invariant.diff_comm x y,we_nn x,we_nn y]
-
-theorem delta_comm (x y : Bundle P.W α) : w.delta x y = w.delta y x := by
-  unfold delta
-  cash only [hw.invariant.diff_comm x y]
 
 theorem proj_exchange (x y : Bundle P.W (K.prod I))
     (h : w.Has (x.slots.prod y.slots)) (v) {a : ℝ} (ha : 0 ≤ a) :

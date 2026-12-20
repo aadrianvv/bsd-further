@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.JetMat
 import all OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Jet
@@ -110,7 +111,6 @@ variable {S}
 local notation "φ" => sprout W t F S w P b
 local notation "J" => E.jetMat F S w P b
 
-@[wt] theorem src_sprout : (φ).src = W.η.ob (W.unary t w) := by unfold sprout; wt
 @[wt] theorem tgt_sprout : (φ).tgt = W.η.ob (plane W b) := by unfold sprout plane; wt
 
 theorem epi_matrix [JetRowThm] (hP : P ∈ E.rational F) (hb : b ≤ w) :

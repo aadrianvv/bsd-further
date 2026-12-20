@@ -175,20 +175,6 @@ theorem neutral_split (X Y) :
   rwₒ [Sheet.Map.comp_split, (T).split_idT, Sheet.Map.arr_idT, Sheet.Arr.comp_id] at h
   exact h
 
-theorem comp_neutral : V.νη.comp L.neutral = F := by
-  apply Sheet.Map.ext_total
-  exact L.neutral_arr
-
-theorem comp_neutral_unit : (V.νη.comp L.neutral).unit = (F).unit := by
-  rwₒ [Sheet.Map.comp_unit, Sheet.Map.StrictMul.unit_one («F» := V.νη),
-    ← Ob.id_one, Sheet.Arr.id_comp]
-  exact (data L).image_unit
-
-theorem comp_neutral_split (X Y) :
-    (V.νη.comp L.neutral).split X Y = (F).split X Y := by
-  rwₒ [Sheet.Map.comp_split, V.νη.split_idT, Sheet.Arr.id_comp]
-  exact (data L).image_split X Y
-
 instance : L.neutral.LengthPreserving := by
   refine .of_rk (fun X _ => ?_)
   rwₒ [← V.νη.rk_ob, neutral_ob, L.g.rk_ob, Sheet.Map.rk_ob]

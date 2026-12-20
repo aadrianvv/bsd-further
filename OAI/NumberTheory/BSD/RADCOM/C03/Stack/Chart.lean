@@ -63,21 +63,9 @@ omit [W.Strict] in
 @[simp] theorem ampChart_D (p : X.Col) :
     (W.ampChart X A).D p = W.D (W.amp p A) := rfl
 
-omit [W.Strict] in
-theorem ampChart_reg (p : X.Col) :
-    (W.ampChart X A).Reg p = W.Reg (W.amp p A) := rfl
-
-omit [W.Strict] in
-theorem ampChart_deg (p : X.Col) :
-    (W.ampChart X A).deg p = W.deg (W.amp p A) := rfl
-
 namespace Form
 variable {W} (h : W.Form A X)
 include h
-
-theorem ampChart_row :
-    (W.ampChart X A).row = W.D A := by
-  rw [Chart.row, W.ampChart_D, h.amp_oneCol]
 
 theorem ampChart_restriction :
     (W.ampChart X A).Restriction W.chart (fun p => W.amp p A) where

@@ -110,33 +110,7 @@ theorem localIso (c : w.Coprime v) : w.LocalIso f := by
   exact le_antisymm (sup_le (by wt) (by wt))
     ((c.sup p hf.hi_nonneg B).ge.trans (sup_le_sup_left hf.upper _))
 
-theorem iso_of_hi_zero (e : hi = 0) : f.Iso := by
-  refine ⟨hf.mono, le_antisymm (by wt) ?_⟩
-  simpa only [hf.on.tgt, power_zero] using hf.upper_le e.le
-
-theorem iso_of_localIso (h : v.LocalIso f) : f.Iso := by
-  have := (h hi hf.hi_nonneg).epi
-  rw [v.epi_redArr_criterion hi hf.on.tgt, sup_of_le_right hf.upper] at this
-  exact ⟨hf.mono, by rwa [Epi, hf.on.tgt]⟩
-
 omit hf
-
-/-- Cancel the left (postcomposed) factor. -/
-theorem of_comp_left (h : v.Sharp A C (g ⊚ f) lo hi)
-    (hg : W.Isogeny B C g) (on : f :ₒ A ⟶ B) :
-    v.Sharp A B f 0 hi := by
-  refine ⟨hg.of_comp_left on h.toIsogeny, le_rfl, h.hi_nonneg,
-    by rw [power_zero]; wt, ?_⟩
-  apply (hg.mono.map_le_map_iff (by wt)).mp
-  rw [← im_comp]
-  exact (v.map_power_le _ hg.on).trans h.upper
-
-/-- Cancel the right (precomposed) factor. -/
-theorem of_comp_right (h : v.Sharp A C (g ⊚ f) lo hi)
-    (h₁ : W.Isogeny A B f) (on : g :ₒ B ⟶ C) :
-    v.Sharp B C g 0 hi :=
-  ⟨h₁.of_comp_right on h.toIsogeny, le_rfl, h.hi_nonneg,
-    by rw [power_zero]; wt, h.upper.trans (im_comp_le_im ..)⟩
 
 end Sharp
 
@@ -158,15 +132,8 @@ theorem plus (hg : v.IsSharp C D g) : v.IsSharp (A ⊞ C) (B ⊞ D) (f ⊞ g) :=
   exact ((h.weaken le_rfl h.nonneg (le_max_left _ hi')).plus
     (k.weaken le_rfl k.nonneg (le_max_right hi _))).isSharp
 
-theorem mul (hg : v.IsSharp C D g) : v.IsSharp (A*C) (B*D) (f*g) := by
-  obtain ⟨_,_,h⟩ := hf; obtain ⟨_,_,k⟩ := hg
-  exact (h.mul k).isSharp
-
 theorem localIso (c : w.Coprime v) : w.LocalIso f := by
   obtain ⟨_,_,h⟩ := hf; exact h.localIso c
-
-theorem iso_of_localIso (k : v.LocalIso f) : f.Iso := by
-  obtain ⟨_,_,h⟩ := hf; exact h.iso_of_localIso k
 
 end IsSharp
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place

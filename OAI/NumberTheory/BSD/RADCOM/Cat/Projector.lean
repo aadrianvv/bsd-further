@@ -228,17 +228,6 @@ theorem comp_of_le (hq : q.ProjOn X V) (h : U ≤ V) : (p ⊚ q).ProjOn X U := b
   have t : p.map V ≤ V := (p.map_le_im V).trans (hp.im.le.trans h)
   simpa only [inf_eq_left.mpr h] using hp.comp hq t
 
-theorem sdiff (hq : q.ProjOn X V) (h : V ≤ U) (hqp : q ⊚ p = q) :
-    (p - q).ProjOn X (U ⊓ q.ker) := by
-  refine mk_of_el (by wt) ?_ ?_
-  · intro x
-    rwₒ [sub_apply]
-    have hu := U.sub_mem (hp.mem x) (h (hq.mem x))
-    refine ⟨hu, mem_ker.mpr ⟨hq.src.symm ▸ hp.le_full hu, ?_⟩⟩
-    rw [map_sub, hq.fix (hq.mem x), ← comp_apply, hqp, sub_self]
-  · intro x hx
-    rwₒ [sub_apply, hp.fix hx.1, (mem_ker.mp hx.2).2, sub_zero]
-
 theorem add (hq : q.ProjOn X V) (hpq : V ≤ p.ker) (hqp : U ≤ q.ker) :
     (p + q).ProjOn X (U ⊔ V) := by
   refine mk_of_el (by wt) ?_ ?_
@@ -249,12 +238,6 @@ theorem add (hq : q.ProjOn X V) (hpq : V ≤ p.ker) (hqp : U ≤ q.ker) :
     obtain ⟨u, hu, v, hv, rfl⟩ := Cut.mem_sup.mp hx
     rwₒ [add_apply, map_add, map_add, hp.fix hu, hq.fix hv, (mem_ker.mp (hpq hv)).2,
       (mem_ker.mp (hqp hu)).2, add_zero, zero_add]
-
-theorem plus (hq : q.ProjOn Y V) :
-    (p ⊞ q).ProjOn (X ⊞ Y) (X.box Y U V) := by
-  refine ⟨⟨by wt, ?_⟩, ?_⟩
-  · rwₒ [plus_comp_plus, hp.idem, hq.idem]
-  · rw [im_plus, hp.im, hq.im, hp.tgt, hq.tgt]
 
 end ProjOn
 

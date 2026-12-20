@@ -83,11 +83,5 @@ theorem pole_eq (v : ℝ) :
   (hx.hasRate.sub ((hx.plus hy).hasRate_deg (hf.stable_graph hx hy r))).const_of_nonneg
     (fun w ↦ (hf.rational_all hx hy r w).pole_nonneg) u v
 
-omit r in
-theorem integral_all (i : W.Integral (X.obj u) (Y.obj u) (f u)) (v : ℝ) :
-    W.Integral (X.obj v) (Y.obj v) (f v) :=
-  (hf.rational_all hx hy i.rational v).pole_zero_iff.mp
-    ((hf.pole_eq hx hy i.rational v).symm.trans i.pole_zero)
-
 end Sheet.Table.IsHom
 end OAI.NumberTheory.BSD.RADCOM

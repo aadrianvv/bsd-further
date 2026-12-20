@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.StarLaw
@@ -38,14 +39,6 @@ private theorem pn (U : Term s P Y) (ht : 0 ≤ t) (hr : 0 ≤ r) :
 theorem F_le (hx : P.Legal X) (z) (U : Term s P Y) (ht : 0 ≤ t) (hr : 0 ≤ r) :
     U.F X z t r ≤ t * U.rk X :=
   sub_le_self _ (W_nonneg hx z (pn U ht hr) t)
-
-theorem F_le' (hx : P.Legal X) (z) (U : Term s P Y) (ht : 0 ≤ t) (hr : 0 ≤ r) :
-    U.F X z t r ≤ r * (Y.rk - U.rk X) := by
-  have h := le_W_top hx z (pn U ht hr) t
-  simp only [Fintype.sum_unique, show (Pens.single (t+r) U).tgt default = U from rfl,
-    show (Pens.single (t+r) U).w default = t+r from rfl] at h
-  rw [F]
-  linarith
 
 theorem F_scale (hx : P.Legal X) (z) (U : Term s P Y) (ht : 0 ≤ t) (hr : 0 ≤ r)
     {c : ℝ} (hc : 0 < c) :
@@ -100,11 +93,6 @@ theorem F_zero (hx : P.Legal X) (U : Term s P Y)
 theorem F_bot (hx : P.Legal X) (z) (ht : 0 ≤ t) (hr : 0 ≤ r) :
     (⊥ : Term s P Y).F X z t r = 0 := by
   exact le_antisymm ((F_le hx z _ ht hr).trans_eq (by rw [rk_bot hx, mul_zero]))
-    (F_nonneg hx z _ ht hr)
-
-theorem F_top (hx : P.Legal X) (z) (ht : 0 ≤ t) (hr : 0 ≤ r) :
-    (⊤ : Term s P Y).F X z t r = 0 := by
-  exact le_antisymm ((F_le' hx z _ ht hr).trans_eq (by rw [rk_top hx, sub_self, mul_zero]))
     (F_nonneg hx z _ ht hr)
 
 omit [s.PPRank] in

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Standard
 
@@ -39,11 +40,6 @@ variable {W} {g : Prop} {c : ι → Color}
 
 theorem Standard.raise (h : (W.lower n).Standard g c) (hn : 0 < n) :
     W.Standard g c := by
-  rw [← W.sq_lower hn]
-  exact h.nsmul _
-
-theorem Doubled.raise (h : (W.lower n).Doubled g c) (hn : 0 < n) :
-    W.Doubled g c := by
   rw [← W.sq_lower hn]
   exact h.nsmul _
 

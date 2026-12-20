@@ -89,14 +89,8 @@ lemma split_glue (A : ι → L) : b.Split (b.glue A) := by
   change (⨆ i, b.block i ⊓ b.glue A) = _
   simp only [block_inf_glue]; rfl
 
-lemma split_of_le {A : L} {i : ι} (h : A ≤ b.block i) : b.Split A := by
-  refine le_antisymm (b.glue_le fun _ => inf_le_right) ?_
-  unfold glue
-  exact le_iSup_of_le i (le_inf h le_rfl)
-
 @[simp] lemma split_bot : b.Split ⊥ := by simp [Split, glue]
 @[simp] lemma split_top : b.Split ⊤ := by simp [Split, glue, b.cover]
-@[simp] lemma split_block (i : ι) : b.Split (b.block i) := b.split_of_le le_rfl
 
 lemma glue_inf (A B : ι → L) :
     b.glue A ⊓ b.glue B = b.glue (fun i => A i ⊓ B i) := by
@@ -120,15 +114,6 @@ lemma len_eq (hx : b.Split X) : len X = ∑ i, len (b.block i ⊓ X) :=
 
 lemma inf (hx : b.Split X) (hy : b.Split Y) : b.Split (X ⊓ Y) := by
   rw [← hx, ← hy, glue_inf]; apply split_glue
-
-lemma sup (hx : b.Split X) (hy : b.Split Y) : b.Split (X ⊔ Y) :=
-  le_antisymm (b.glue_le fun _ => inf_le_right)
-    (sup_le (hx.le_iff.mpr fun i => by rw [block_inf_glue]; gcongr; exact le_sup_left)
-      (hy.le_iff.mpr fun i => by rw [block_inf_glue]; gcongr; exact le_sup_right))
-
-lemma iSup {α : Sort*} {f : α → L} (h : ∀ j, b.Split (f j)) : b.Split (⨆ j, f j) :=
-  le_antisymm (b.glue_le fun _ => inf_le_right) (iSup_le fun j =>
-    (h j).le_iff.mpr fun i => by rw [block_inf_glue]; exact inf_le_inf_left _ (le_iSup _ _))
 
 lemma block_inf_iSup {α : Sort*} {f : α → L} (h : ∀ j, b.Split (f j)) (i : ι) :
     b.block i ⊓ (⨆ j, f j) = ⨆ j, b.block i ⊓ f j := by
@@ -302,9 +287,6 @@ lemma len_grade (A : L) : len (b.grade A) = len A := by
   rw [Finset.sum_sub_distrib, b.mass, sum_prefix_diff (fun s => len (b.mask s ⊔ A))]
   simp
 
-lemma gap_grade (A B : L) : gap (b.grade A) (b.grade B) ≤ gap A B := by
-  rw [gap_eq, gap_eq, len_grade, ← b.len_grade (A ⊓ B)]
-  exact sub_le_sub_left (len_mono (le_inf (b.mono_grade inf_le_left) (b.mono_grade inf_le_right))) _
 end Grade
 end Blocks
 end OAI.NumberTheory.ShaFiniteness

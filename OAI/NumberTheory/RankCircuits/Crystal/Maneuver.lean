@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Grid.SPD
 public import OAI.NumberTheory.RankCircuits.SPD.Binary
@@ -158,11 +159,5 @@ lemma fits_tilt (c : Clocks) (t) :
 
 @[simp] lemma shearAmount_zero (u) : shearAmount u 0 = 0 := by
   standardize; simp
-
-lemma shearAmount_exact (k : ℤˢ) {u} (hu : 0 < u) :
-    shearAmount u ((k:ℝˢ) / (shearBase * hsqrt u)) = k := by
-  have h : 0 < shearBase := by trop
-  standardize with hu h
-  rw [div_mul_cancel₀ _ (by positivity), Int.floor_intCast]
 
 end OAI.NumberTheory.RankCircuits.Crystal.Deck

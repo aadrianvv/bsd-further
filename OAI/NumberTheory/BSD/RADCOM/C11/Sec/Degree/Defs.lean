@@ -31,9 +31,7 @@ def costHom (i : Λ) : Atlas I Λ →+ (1 : Beta).Form I :=
 
 @[simp] lemma add_cost : (A + B).cost i = A.cost i + B.cost i := map_add (costHom i) A B
 @[simp] lemma sub_cost : (A - B).cost i = A.cost i - B.cost i := map_sub (costHom i) A B
-@[simp] lemma neg_cost : (-A).cost i = -A.cost i := map_neg (costHom i) A
 
-lemma nsmul_cost (n : ℕ) : (n • A).cost i = n • A.cost i := map_nsmul (costHom i) n A
 lemma zsmul_cost (n : ℤ) : (n • A).cost i = n • A.cost i := map_zsmul (costHom i) n A
 
 lemma sum_cost {J : Type*} (s : Finset J) (f : J → Atlas I Λ) :
@@ -62,9 +60,6 @@ theorem d_le {Y : C.Cut} (h : (g.d A).Reg Y) : Y ≤ V.full :=
   (h 0).1
 
 variable (g A)
-
-lemma dLat_reg (Y) : (g.dLat A).Reg Y ↔ (g.d A).Reg Y := .rfl
-lemma dLat_deg (Y) : (g.dLat A).deg Y = (g.d A).deg Y := rfl
 
 end Grid
 end OAI.NumberTheory.BSD.RADCOM.C11

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.NetBasic
 import OAI.NumberTheory.BSD.RADCOM.C07.A.Single.Map
@@ -42,15 +43,6 @@ namespace Carries
 
 theorem id (n : Net Λ L) (B : Box) (sh : Shape) : n.Carries n B sh id :=
   n.carries_map B sh _root_.id
-
-theorem comp {P : Type*} {n'' : Net Λ P} {g : M → P}
-    (hg : n'.Carries n'' B sh g) (hf : n.Carries n' B sh f) :
-    n.Carries n'' B sh (g ∘ f) where
-  lo := (congrArg g hf.lo).trans hg.lo
-  hi := (congrArg g hf.hi).trans hg.hi
-  box _ hb := (congrArg g (hf.box hb)).trans (hg.box hb)
-  y _ hi l d := (congrArg g (hf.y hi l d)).trans (hg.y hi l d)
-  z _ hi l d := (congrArg g (hf.z hi l d)).trans (hg.z hi l d)
 
 theorem packet (hf : n.Carries n' B sh f) (k) (hk : k ∈ sh.axes) (l d) :
     f (n.packet k l d) = n'.packet k l d := by

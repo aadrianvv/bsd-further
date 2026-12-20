@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: Sample interface after smoothing estimate. Ramp.Sample obsolete.
 
@@ -18,7 +19,6 @@ open NSA Growth ScaleSeq Igneous
 @[internal] def tick (i : ℕˢ) : ℝˢ := i * mesh
 
 theorem tick_zero : tick 0 = 0 := by unfold tick; cash
-theorem tick_one : tick 1 = mesh := by unfold tick; cash
 theorem tick_succ (i : ℕˢ) : tick (i+1) = tick i + mesh := by unfold tick; cash
 theorem tick_nonneg (i) : 0 ≤ tick i := by unfold tick; cash [mesh_pos]
 
@@ -40,18 +40,7 @@ theorem reach_spec : reach ≤ U^800 ∧ U^800 < reach + mesh := by
 @[trop_trigger NSA.hnatCast] theorem count_time :
     (count : ℝˢ) * mesh = reach := rfl
 
-theorem count_pos : 0 < count := by
-  have : (0:ℝˢ) < count := by trop
-  cash
-
 theorem tick_bound {i} (hi : i ≤ count) : tick i ≤ reach := (tick_le ..).mpr hi
-
-theorem tick_exists {z : ℝˢ} (p : 0 ≤ z) (b : z ≤ reach) :
-    ∃ i ≤ count, tick i ≤ z ∧ z ≤ tick i + mesh := by
-  let i := hnfloor (z/mesh)
-  have h : tick i ≤ z ∧ z ≤ tick i + mesh := by
-    unfold tick; constructor <;> cash [mesh_pos]
-  exact ⟨i,(tick_le ..).mp (h.1.trans b), h⟩
 
 @[internal] def pickTick (z : ℝˢ) : HFin (count+1) :=
   ★[m := mesh, c := count](⟨min ⌊z/m⌋₊ c, by omega⟩)

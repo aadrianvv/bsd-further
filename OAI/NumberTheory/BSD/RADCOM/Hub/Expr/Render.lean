@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Expr.Studio
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Realization
@@ -69,7 +70,6 @@ private lemma mark_eq {x : Expr I} {l : R.Link x} (h : R.boxes x = ⟨x,l⟩) :
   rw [R.boxes_eq] at h
   injection h
 
-public lemma mark_atom (i : I) : R.mark (.atom i) = R.pick _ := R.mark_eq rfl
 public lemma mark_zero : R.mark 0 = R.zero := R.mark_eq rfl
 public lemma mark_one : R.mark 1 = R.one := R.mark_eq rfl
 
@@ -167,10 +167,6 @@ variable {W : Coh} (R : P.Realization W)
 @[simp] public lemma eta_eval_colors (x : Expr I) :
     W.η.ob (x.eval R.colors) = x.eval R.hosts := by
   rw [← R.bun_mark, R.eta, R.ob_mark]
-
-@[simp] public lemma bundle_eval_colors (x : Expr I) :
-    W.Bundle (x.eval R.colors) := by
-  rw [← R.bun_mark]; exact R.bundle _
 
 @[simp] public lemma eta_colors (i : I) :
     W.η.ob (R.colors i) = R.hosts i :=

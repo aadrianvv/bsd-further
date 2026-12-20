@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Star
@@ -172,14 +173,6 @@ lemma bar (h : Mirror E d N μ) :
   · rw [r.eq (conj s) hs]
     simp [completed,scale_conj,diskGamma_conj,Echo.L_bar]
   · simpa [flip] using congrArg (conj) (r.fe (conj s))
-
-lemma nsmul (h : Mirror E d N μ) (n : ℕ) :
-    Mirror (n • E) (n • d) (N^n) (μ^n) := by
-  induction n with
-  | zero => simpa using zero
-  | succ n ih =>
-    rw [succ_nsmul,succ_nsmul,pow_succ,pow_succ]
-    exact ih.add h
 
 end Mirror
 

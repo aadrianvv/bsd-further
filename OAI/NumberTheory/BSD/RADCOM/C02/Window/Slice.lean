@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Section
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Action
@@ -56,8 +57,6 @@ lemma down_eq : y.map (m.play (back A e)) = x := by
   have k := Submodule.map_mono (f := m.play (back A e)) h.up
   rwa [← Submodule.map_comp, ← m.play_mul, back_fwd e h.inj, m.play_one, Submodule.map_id] at k
 
-lemma eq_of {x'} (k : m.Slice e x' y) : x = x' := h.down_eq.symm.trans k.down_eq
-
 lemma sup {x' y'} (k : m.Slice e x' y') : m.Slice e (x ⊔ x') (y ⊔ y') where
   inj := h.inj
   up := by rw [Submodule.map_sup]; exact sup_le_sup h.up k.up
@@ -85,9 +84,6 @@ end Slice
 
 lemma slice_bot (e : ι → κ) (he : Function.Injective e) : m.Slice e ⊥ ⊥ :=
   ⟨he, by simp, by simp⟩
-
-lemma slice_top (e : ι → κ) (he : Function.Injective e) : m.Slice e ⊤ ⊤ :=
-  ⟨he, le_top, le_top⟩
 
 lemma slice_basic (e : ι → κ) (he : Function.Injective e) (x : m.Space ι) :
     m.Slice e x (x.map (m.play (fwd A e))) := by

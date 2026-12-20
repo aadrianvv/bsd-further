@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Dust
 
@@ -9,10 +10,6 @@ open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
 set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
-
-example : Testable (Span z.E) := inferInstance
-example : Nonempty (Span z.E) := inferInstance
-example : HFinite (Span z.E) := inferInstance
 
 /-- Pinned integer-grid flags. -/
 abbrev Pebble (z : Archive) [z.Paver] :=

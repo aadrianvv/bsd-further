@@ -45,9 +45,6 @@ namespace Curve
 
 variable (E : Curve) [E.Smooth A]
 
-@[simp] theorem thetaDeck_zero (d : ℕ) (s : (E.X A).Fn) : E.thetaDeck d 0 s = s :=
-  Line.shift_zero ..
-
 @[simp] theorem thetaDeck_degree_zero (t : pt A ⟶ E.X A) (s : (E.X A).Fn) :
     E.thetaDeck 0 t s = (translate t).comap s := by
   simp [thetaDeck]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Restrict
@@ -22,11 +23,6 @@ variable {T : Tower} {C : Sheet} {D : GridDom}
   {W V : Grid T C} {f g : Face → HMat ℕ → C.Arr}
   {F G : Face} {A B : HMat ℕ} {e : Grid.Edge T} {p : Wall ℤ}
 
-theorem GridDom.Closed.mark (d : D.Closed) : D.toWallDom.MarkClosed D.Allows where
-  zero := d.zero
-  add := d.add
-  valid := d.valid_add
-
 variable {E E' : GridDom}
 
 theorem GridDom.Subdom.shift_zero (h : D ≤ E) : D.Shift 0 E where
@@ -40,19 +36,6 @@ theorem GridDom.Freeze.pre (r : D.Freeze F A E) (h : E' ≤ D) : E'.Freeze F A E
   valid a := r.valid (h.valid a)
   step p := r.step (h.step p)
   allows b := r.allows (h.allows b)
-
-theorem GridDom.Freeze.post (r : D.Freeze F A E) (h : E ≤ E') : D.Freeze F A E' where
-  node n := h.node (r.node n)
-  valid a := h.valid (r.valid a)
-  step p := h.step (r.step p)
-  allows b := h.allows (r.allows b)
-
-theorem GridDom.Freeze.comp (r : E.Freeze G B E') (q : D.Freeze F A E) :
-    D.Freeze (G ∪ F) (B + A) E' where
-  node n := by rw [Finset.union_assoc]; exact r.node (q.node n)
-  valid a := by rw [add_assoc]; exact r.valid (q.valid a)
-  step p := r.step (q.step p)
-  allows b := r.allows (q.allows b)
 
 namespace Shape
 
@@ -69,14 +52,6 @@ theorem all_closed (s : Shape k) (rw : Bool) : (s.all rw).Closed where
   zero := Allows.zero
   add a b := Allows.add a b
   valid_add a b := Valid.add_mark a b
-
-theorem markClosed (s : Shape k) (rw : Bool) : (s.wall rw).MarkClosed s.Allows :=
-  (s.dom_closed rw).mark
-
-theorem markSteps (s : Shape k) (rw : Bool) : (s.wall rw).MarkSteps s.Allows := by
-  intro H h st ne
-  obtain ⟨i, t, r, e, p, k⟩ := h.mark.width.exists_ray_row st ne
-  exact ⟨_, t, ⟨h.rowLE.mul_left _, r⟩, (s.wall_closed rw).rat e, p, k⟩
 
 variable {s t : Shape k} {rw : Bool}
 

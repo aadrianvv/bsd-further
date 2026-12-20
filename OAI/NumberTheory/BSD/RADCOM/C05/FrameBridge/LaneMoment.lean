@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.FrameBridge.LaneAPI
@@ -78,9 +79,6 @@ private theorem moment_radius (π : Fin r → Fin r) (j : ℕ) (hr : 0 < r) :
 
 @[fun_prop] theorem pleasant_slope : Pleasant d.slope := by
   unfold slope; fun_prop
-
-@[fun_prop] theorem pleasant_moment (j) : Pleasant (d.moment j) := by
-  unfold moment; fun_prop
 
 @[fun_prop] theorem pleasant_rawSq : Pleasant d.rawSq := by
   unfold rawSq dot; fun_prop

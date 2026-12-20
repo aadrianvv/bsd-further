@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Couple.Slot
 
@@ -17,8 +18,6 @@ def atom (i : ℕ) : AtomPair k :=
 /-- Slot of n consecutive coordinate pairs starting at i. -/
 def run (i n : ℕ) : Slot k :=
   ∑ j ∈ Finset.range n, (p.atom k (i + j)).slot 1
-
-@[simp] theorem run_zero (i) : p.run k i 0 = 0 := Finset.sum_range_zero _
 
 theorem run_add (i m n) : p.run k i (m+n) = p.run k i m + p.run k (i+m) n := by
   simp [run, Finset.sum_range_add, Nat.add_assoc]

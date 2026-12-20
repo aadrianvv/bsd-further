@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.Bundles
@@ -43,8 +44,6 @@ lemma FinReg.dil (hx : d.FinReg x) (a : ℝ) : d.FinReg (dil a x) :=
   SimpleOn.dil hx a
 
 lemma FinReg.top (hx : d.FinReg x) : d.Reg ⊤ := hx.top_mem
-
-lemma FinReg.bot (hx : d.FinReg x) : d.Reg ⊥ := hx.bot_mem
 
 lemma FinReg.transfer (hx : d.FinReg x) {d' : Deg L W}
     (h : ∀ ⦃U⦄, d.Reg U → d'.Reg U) : d'.FinReg x :=
@@ -150,11 +149,6 @@ lemma Adm.transfer (hx : d.Adm x)
     (he : ∀ ⦃U⦄, d.Reg U → d.deg U = e.deg U)
     (ht : d.deg ⊤ = e.deg ⊤) : e.Adm x :=
   ⟨hx.ae.mono (fun _ hu => h hu), hx.integrable.congr (hx.slab_congr he ht)⟩
-
-lemma Same.adm (h : d.Same e) (ht : d.Reg ⊤) : d.Adm x ↔ e.Adm x :=
-  ⟨fun hx => hx.transfer (fun _ => (h.iff _).mp) (fun _ => h.eq) (h.eq ht),
-    fun hx => hx.transfer (fun _ => (h.iff _).mpr)
-      (fun _ hu => (h.eq ((h.iff _).mpr hu)).symm) (h.eq ht).symm⟩
 
 lemma slab_shift (hb : d.deg ⊥ = 0) (x : F L) (a : ℝ) :
     d.slab (OAI.NumberTheory.HeckeWeil.AR.shift x a) = fun t => d.slab x (t - a) + d.slab (anchor a) t := by

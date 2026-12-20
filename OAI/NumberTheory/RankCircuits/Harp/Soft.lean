@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -39,11 +40,6 @@ theorem soft_one : Soft (1 : Line E) := by
 
 theorem soft_zero : Soft (0 : Line E) := by
   intro p; rw [NF.row_zero,NF.weil_zero]; trop
-
-theorem soft_const {a : (field E).K} (h : heightS.Mod (NF.weil a)) : Soft (iconst _ a) := by
-  intro p
-  rw [show iconst (ToneSpace E) a p = a by standardize; rfl]
-  exact h
 
 namespace Soft
 
@@ -105,17 +101,6 @@ theorem Soft.price {u : Line E} (h : Soft u) : heightS.Mod (NF.price (play u)) :
   have := placeAPI
   obtain ⟨t,ht,g⟩ := h.bound
   trop [play_price u g,field_rd E,NF.price_nonneg (play u)]
-
-theorem soft_hum (x : Stroke E) : Soft (hum x) := by
-  intro p
-  have : NF.weil (hum x p) ≤ 0 := by
-    standardize
-    refine (Divisor.Cost.ht_le (a := 0) ?_ le_rfl).trans_eq Divisor.deg_zero
-    intro v
-    classical
-    simp only [Rack.hum,Divisor.zero_apply,Real.exp_zero]
-    exact (Spectral.abs_chi ..).le
-  trop
 
 private theorem float_bound (j : Job E) {n t} {x}
     (h : (j.floatCost n t).Cost x) :

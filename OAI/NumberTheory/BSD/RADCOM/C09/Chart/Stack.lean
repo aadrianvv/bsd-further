@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.StackMaps
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Tight
@@ -163,44 +164,11 @@ variable [Finite ι] {s t : G.Stack ι} {a b : ι → S.F} {f : ι → G.Arr}
   (hs : c.Stable s a A) (hc : c.Law) (ht : c.Stable t b B)
 include hs hc ht
 
-theorem pointPlus :
-    c.Stable (s.pointPlus t) (fun i => S.plus (a i) (b i)) (S.plus A B) where
-  ok := S.ok_plus hs.ok ht.ok
-  total := by rw [Stack.pointPlus_total, hs.total, ht.total, S.eta_plus]
-  inc i := (hs.inc i).plus hc (ht.inc i)
-  pr i := (hs.pr i).plus hc (ht.pr i)
-
-omit hs hc ht in
-theorem _root_.OAI.NumberTheory.BSD.RADCOM.Sheet.Stack.graph_diag (s t : G.Stack ι)
-    (on : ∀ i, f i :ₒ s.part i ⟶ t.part i) :
-    (s.diag t f).graph = (s.pointPlus t).box (fun i => (f i).graph) := by
-  let g i := (f i).src.id.pair (f i)
-  have hg i : g i :ₒ s.part i ⟶ (s.pointPlus t).part i := by
-    have := on i
-    dsimp [g]
-    wt
-  have e : s.total.id.pair (s.diag t f) = s.diag (s.pointPlus t) g := by
-    refine s.inc_ext (by wt) (s.diag_on ..) fun i => ?_
-    have := on i
-    rwₒ [s.diag_inc _ hg, pair_comp, id_comp, s.diag_inc _ on, s.pointPlus_inc]
-    dsimp [g]
-    rwₒ [plus_pair, comp_id]
-  rw [graph, s.src_diag, e, s.im_diag _ hg]
-  rfl
-
 theorem integral_diag_iff (on : ∀ i, f i :ₒ s.part i ⟶ t.part i) :
     c.Integral A B (s.diag t f) ↔ ∀ i, c.Integral (a i) (b i) (f i) := by
   refine ⟨fun h i => ?_, hs.integral_diag hc ht⟩
   have := on i
   have r := (ht.pr i).comp hc (h.comp hc (hs.inc i))
-  rwₒ [s.diag_inc _ on, ← comp_assoc, t.pr_inc, id_comp] at r
-  exact r
-
-theorem rational_diag_iff (on : ∀ i, f i :ₒ s.part i ⟶ t.part i) :
-    c.Rational A B (s.diag t f) ↔ ∀ i, c.Rational (a i) (b i) (f i) := by
-  refine ⟨fun h i => ?_, hs.rational_diag hc ht⟩
-  have := on i
-  have r := (ht.pr i).toRational.comp hc (h.comp hc (hs.inc i).toRational)
   rwₒ [s.diag_inc _ on, ← comp_assoc, t.pr_inc, id_comp] at r
   exact r
 
@@ -228,17 +196,6 @@ theorem tight_diag_iff (on : ∀ i, f i :ₒ s.part i ⟶ t.part i) :
 
 end
 
-theorem pole_diag [Fintype ι] {s t : G.Stack ι} {a b : ι → S.F} {f : ι → G.Arr}
-    (hs : c.Stable s a A) (hc : c.Law) (ht : c.Stable t b B)
-    (h : ∀ i, c.Rational (a i) (b i) (f i)) :
-    c.pole A B (s.diag t f) = ∑ i, c.pole (a i) (b i) (f i) := by
-  have on i : f i :ₒ s.part i ⟶ t.part i := by
-    rw [hs.part, ht.part]
-    exact (h i).on
-  rw [pole, s.graph_diag t on, hs.d_eq hc,
-    (hs.pointPlus hc ht).deg_box hc (fun i => (h i).reg), ← Finset.sum_sub_distrib]
-  rfl
-
 end Stable
 
 theorem Law.stable_unique (hc : c.Law) (oa : S.Ok A) [Unique ι] :
@@ -258,18 +215,6 @@ theorem Law.stable_pair (hc : c.Law) (oa : S.Ok A) (ob : S.Ok B) :
   pr
     | false => hc.integral_fst oa ob
     | true => hc.integral_snd oa ob
-
-theorem Rational.pole_plus {A' B' : S.F} {f g} (hf : c.Rational A B f)
-    (hc : c.Law) (hg : c.Rational A' B' g) :
-    c.pole (S.plus A A') (S.plus B B') (f ⊞ g) = c.pole A B f + c.pole A' B' g := by
-  have e := (hc.stable_pair hf.ok_src hg.ok_src).pole_diag hc
-    (hc.stable_pair hf.ok_tgt hg.ok_tgt) (f := fun i => cond i g f)
-    (by rintro (_|_); exact hf; exact hg)
-  rw [Stack.pair_diag, Fintype.sum_bool, add_comm] at e
-  · exact e
-  · rintro (_|_)
-    · exact hf.on
-    · exact hg.on
 
 namespace Stable
 variable [Finite ι] {s : G.Stack ι} {a : ι → S.F}
@@ -292,36 +237,12 @@ theorem plus {κ : Type*} [Finite κ] {t : G.Stack κ} {b : κ → S.F}
     · exact (hs.pr i).comp hc (hc.integral_fst hs.ok ht.ok)
     · exact (ht.pr j).comp hc (hc.integral_snd hs.ok ht.ok)
 
-theorem sigma {κ : ι → Type*} [∀ i, Finite (κ i)] {t : ∀ i, G.Stack (κ i)}
-    {b : ∀ i, κ i → S.F} (ht : ∀ i, c.Stable (t i) (b i) (a i)) {h} :
-    c.Stable (s.sigma t h) (fun p => b p.1 p.2) A where
-  ok := hs.ok
-  total := hs.total
-  inc p := (hs.inc p.1).comp hc ((ht p.1).inc p.2)
-  pr p := ((ht p.1).pr p.2).comp hc (hs.pr p.1)
-
-theorem prod {κ : Type*} [Finite κ] {t : ι → G.Stack κ}
-    {b : ι → κ → S.F} (ht : ∀ i, c.Stable (t i) (b i) (a i)) {h} :
-    c.Stable (s.prod t h) (fun p => b p.1 p.2) A where
-  ok := hs.ok
-  total := hs.total
-  inc p := (hs.inc p.1).comp hc ((ht p.1).inc p.2)
-  pr p := ((ht p.1).pr p.2).comp hc (hs.pr p.1)
-
 theorem change_total {Z : G.Ob} (e : c.Isom A B Z.id) :
     c.Stable s a B where
   ok := e.ok_tgt
   total := hs.total.trans (e.on.src.symm.trans e.on.tgt)
   inc i := (hs.inc i).change_tgt hc e
   pr i := (hs.pr i).change_src hc e
-
-theorem change_parts {b : ι → S.F} {Z : ι → G.Ob}
-    (e : ∀ i, c.Isom (a i) (b i) (Z i).id) :
-    c.Stable s b A where
-  ok := hs.ok
-  total := hs.total
-  inc i := (hs.inc i).change_src hc (e i)
-  pr i := (hs.pr i).change_tgt hc (e i)
 
 theorem isom_total (ht : c.Stable s a B) :
     c.Isom A B s.total.id :=

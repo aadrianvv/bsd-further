@@ -43,10 +43,6 @@ theorem redArr_on (hf : f :ₒ A ⟶ B) :
     v.redArr h (A.zero B) = (v.red h A).zero (v.red h B) :=
   mul_zero_arr ..
 
-theorem redArr_add (e : f.Par g) :
-    v.redArr h (f + g) = v.redArr h f + v.redArr h g :=
-  mul_add_arr _ e
-
 @[simp] theorem redArr_neg (f) :
     v.redArr h (-f) = -v.redArr h f :=
   mul_neg_arr ..
@@ -219,12 +215,6 @@ theorem red_red_of_le {h k} (p : 0 ≤ k) (le : k ≤ h) (A) :
     v.red k (v.red h A) = v.red k A := by
   rw [red_comm, v.red_red_of_ge p le]
 
-theorem red_red {h k} (p : 0 ≤ h) (q : 0 ≤ k) (A) :
-    v.red h (v.red k A) = v.red (min h k) A := by
-  rcases le_total h k with r|r
-  · rw [min_eq_left r, v.red_red_of_le p r]
-  · rw [min_eq_right r, v.red_red_of_ge q r]
-
 theorem redArr_redArr_of_ge {h k} (p : 0 ≤ h) (le : h ≤ k) (f : W.C.Arr) :
     v.redArr k (v.redArr h f) = v.redArr h f :=
   ((v.killed_red p f.src).of_le le).redArr_eq
@@ -233,12 +223,6 @@ theorem redArr_redArr_of_ge {h k} (p : 0 ≤ h) (le : h ≤ k) (f : W.C.Arr) :
 theorem redArr_redArr_of_le {h k} (p : 0 ≤ k) (le : k ≤ h) (f) :
     v.redArr k (v.redArr h f) = v.redArr k f := by
   rw [redArr_comm, v.redArr_redArr_of_ge p le]
-
-theorem redArr_redArr {h k} (p : 0 ≤ h) (q : 0 ≤ k) (f) :
-    v.redArr h (v.redArr k f) = v.redArr (min h k) f := by
-  rcases le_total h k with r|r
-  · rw [min_eq_left r, v.redArr_redArr_of_le p r]
-  · rw [min_eq_right r, v.redArr_redArr_of_ge q r]
 
 theorem reduce_red_of_ge {h k} (p : 0 ≤ h) (le : h ≤ k) (A) :
     v.reduce k (v.red h A) = (v.red h A).id :=
@@ -251,12 +235,6 @@ theorem reduce_reduce_of_ge {h k} (p : 0 ≤ h) (le : h ≤ k) (A) :
 theorem reduce_reduce_of_le {h k} (p : 0 ≤ k) (le : k ≤ h) (A) :
     v.reduce k (v.red h A) ⊚ v.reduce h A = v.reduce k A := by
   rw [reduce_comm, v.reduce_reduce_of_ge p le]
-
-theorem reduce_reduce {h k} (p : 0 ≤ h) (q : 0 ≤ k) (A) :
-    v.reduce h (v.red k A) ⊚ v.reduce k A = v.reduce (min h k) A := by
-  rcases le_total h k with r|r
-  · rw [min_eq_left r, v.reduce_reduce_of_le p r]
-  · rw [min_eq_right r, v.reduce_reduce_of_ge q r]
 
 @[simp, wt] theorem red_red_self (A) : v.red h (v.red h A) = v.red h A := by
   rcases lt_or_ge h 0 with n|p
@@ -293,15 +271,6 @@ theorem redArr_swap (A B : W.C.Ob) :
     v.redArr h (A.swap B) = (v.red h A).swap (v.red h B) := by
   rw [swap_red_left, swap_red_right, redArr_redArr_self]
 
-theorem red_mul_red_min {h k} (p : 0 ≤ h) (q : 0 ≤ k) (A B) :
-    v.red h A * v.red k B = v.red (min h k) (A * B) := by
-  rw [← red_mul, ← mul_red, v.red_red p q]
-
-theorem reduce_mul_reduce_min {h k} (p : 0 ≤ h) (q : 0 ≤ k) (A B) :
-    v.reduce h A * v.reduce k B = v.reduce (min h k) (A * B) := by
-  rw [mul_eq_comp, tgt_reduce, src_reduce, ← reduce_mul,
-      ← mul_reduce, ← mul_red, v.reduce_reduce p q]
-
 namespace Killed
 variable {v h}
 
@@ -322,18 +291,6 @@ theorem mul_redArr_eq (a : v.Killed h A) (b : v.Killed h B) (hf : f :ₒ A ⟶ B
 theorem reduce_mul_id (a : v.Killed h A) (B) :
     v.reduce h B * A.id = (B * A).id := by
   rw [← reduce_mul, (a.mul_left _).reduce_eq]
-
-theorem id_mul_reduce (a : v.Killed h A) (B) :
-    A.id * v.reduce h B = (A * B).id := by
-  rw [← mul_reduce, (a.mul_right _).reduce_eq]
-
-theorem reduce_mul_eq (a : v.Killed h A) (t : f.tgt = A) (B) :
-    v.reduce h B * f = B.id * f := by
-  rwₒ [mul_eq_comp, t, a.reduce_mul_id, src_reduce, id_comp]
-
-theorem mul_reduce_eq (a : v.Killed h A) (t : f.tgt = A) (B) :
-    f * v.reduce h B = f * B.id := by
-  rwₒ [mul_eq_comp', t, a.id_mul_reduce, src_reduce, id_comp]
 
 end Killed
 

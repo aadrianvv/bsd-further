@@ -159,17 +159,6 @@ include s
 
 namespace Pins.Legal
 
-theorem exists_ctx_colors_uses (h : P.Legal X) (α : P.J ↪ ℕ) (S : Finset ℕ) :
-    ∃ c : Ctx P, c.Weighs X ∧ c.colors = α ∧ c.Uses S := by
-  obtain ⟨c,w⟩ := h.exists_ctx s
-  obtain ⟨d,⟨e⟩,h⟩ := c.exists_iso_colors_uses α S
-  exact ⟨d,w.iso e,h⟩
-
-theorem exists_ctx_colors (h : P.Legal X) (α : P.J ↪ ℕ) :
-    ∃ c : Ctx P, c.Weighs X ∧ c.colors = α := by
-  obtain ⟨c,w,h,_⟩ := h.exists_ctx_colors_uses s α ∅
-  exact ⟨c,w,h⟩
-
 theorem exists_ctx_fresh {J : Type} [Finite J] (h : P.Legal X) (α : J ↪ ℕ) :
     ∃ c : Ctx P, c.Weighs X ∧ c.Fresh α := by
   obtain ⟨c,w⟩ := h.exists_ctx s

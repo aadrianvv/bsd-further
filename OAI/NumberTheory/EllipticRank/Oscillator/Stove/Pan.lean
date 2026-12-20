@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Stove.Tree
 
@@ -81,12 +82,3 @@ theorem warp_le : warp a b c d ≤ 4*dip a b c d := by
   linarith only [x,y,z]
 
 theorem dip_nonneg : 0 ≤ dip a b c d := by cash [warp_le a b c d,warp_nonneg a b c d]
-
-theorem dip_center :
-    (mid (mid a b) (mid c d)).d (mid a d)^2 ≤ dip a b c d / 4 := by
-  have h : (mid a b).d (mid a d) ≤ b.d d / 2 := mid_share ..
-  have k : (mid c d).d (mid a d) ≤ a.d c / 2 := by
-    rw [mid_comm c,mid_comm a,d_comm a c]; apply mid_share
-  unfold dip
-  linarith only [mid_sq (mid a b) (mid c d) (mid a d),
-    pow_le_pow_left₀ (d_nonneg ..) h 2,pow_le_pow_left₀ (d_nonneg ..) k 2]

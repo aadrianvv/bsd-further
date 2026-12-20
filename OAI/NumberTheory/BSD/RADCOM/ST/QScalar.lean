@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Analysis.Quaternion
 
@@ -46,22 +47,10 @@ def qk : ℍ := ⟨0, 0, 0, 1⟩
 @[simp] lemma qk_mul_qk : qk * qk = -1 := by ext <;> simp
 
 @[simp] lemma star_qi : star qi = -qi := Quaternion.star_eq_neg.mpr rfl
-@[simp] lemma normSq_qi : Quaternion.normSq qi = 1 := by simp [Quaternion.normSq_def]
-@[simp] lemma norm_qi : ‖qi‖ = 1 := by
-  rw [norm_eq_sqrt_real_inner, Quaternion.inner_self]; simp
-@[simp] lemma inv_qi : qi⁻¹ = -qi := by simp [Quaternion.inv_def]
 
 @[simp] lemma star_qj : star qj = -qj := Quaternion.star_eq_neg.mpr rfl
-@[simp] lemma normSq_qj : Quaternion.normSq qj = 1 := by simp [Quaternion.normSq_def]
-@[simp] lemma norm_qj : ‖qj‖ = 1 := by
-  rw [norm_eq_sqrt_real_inner, Quaternion.inner_self]; simp
-@[simp] lemma inv_qj : qj⁻¹ = -qj := by simp [Quaternion.inv_def]
 
 @[simp] lemma star_qk : star qk = -qk := Quaternion.star_eq_neg.mpr rfl
-@[simp] lemma normSq_qk : Quaternion.normSq qk = 1 := by simp [Quaternion.normSq_def]
-@[simp] lemma norm_qk : ‖qk‖ = 1 := by
-  rw [norm_eq_sqrt_real_inner, Quaternion.inner_self]; simp
-@[simp] lemma inv_qk : qk⁻¹ = -qk := by simp [Quaternion.inv_def]
 
 /-- Standard orthonormal basis $(1, i, j, k)$. -/
 def qb : OrthonormalBasis (Fin 4) ℝ ℍ :=
@@ -89,65 +78,14 @@ lemma qRe_le (p : ℍ) : |p.re| ≤ ‖p‖ := by
 @[simp, norm_cast] lemma coeComplex_star (z : ℂ) :
     ((starRingEnd ℂ z : ℂ) : ℍ) = star (z : ℍ) := by ext <;> simp
 
-@[simp] lemma normSq_coeComplex (z : ℂ) :
-    Quaternion.normSq (z : ℍ) = Complex.normSq z := by
-  simp [Quaternion.normSq_def, Complex.normSq_apply]
-
-@[simp, norm_cast] lemma norm_coeComplex (z : ℂ) : ‖(z : ℍ)‖ = ‖z‖ := by
-  rw [norm_eq_sqrt_real_inner, Quaternion.inner_self, normSq_coeComplex,
-    Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-
-@[fun_prop] lemma continuous_coeComplex : Continuous Quaternion.coeComplex :=
-  Quaternion.ofComplex.toLinearMap.continuous_of_finiteDimensional
-
-@[simp, norm_cast] lemma coeComplex_sub (z w : ℂ) :
-    ((z - w : ℂ) : ℍ) = (z : ℍ) - (w : ℍ) := map_sub Quaternion.ofComplex _ _
-
-@[simp, norm_cast] lemma coeComplex_inv (z : ℂ) : ((z⁻¹ : ℂ) : ℍ) = (z : ℍ)⁻¹ :=
-  map_inv₀ Quaternion.ofComplex _
-
-@[simp, norm_cast] lemma coeComplex_div (z w : ℂ) :
-    ((z / w : ℂ) : ℍ) = (z : ℍ) / (w : ℍ) := map_div₀ Quaternion.ofComplex _ _
-
-lemma coeComplex_I : (Complex.I : ℍ) = qi := rfl
-
-lemma qi_mul_complex (z : ℂ) : qi * (z : ℍ) = (z : ℍ) * qi := by ext <;> simp
-
-lemma qj_mul_complex (z : ℂ) : qj * (z : ℍ) = star (z : ℍ) * qj := by ext <;> simp
-
 @[simp, norm_cast] lemma qcoe_ratCast (x : ℚ) : ((x : ℝ) : ℍ) = (x : ℍ) :=
   map_ratCast (algebraMap ℝ ℍ) _
-
-@[simp] lemma qre_ratCast (x : ℚ) : (x : ℍ).re = (x : ℝ) :=
-  congrArg (fun q : ℍ => q.re) (qcoe_ratCast x).symm
-
-@[simp] lemma qimI_ratCast (x : ℚ) : (x : ℍ).imI = 0 :=
-  congrArg (fun q : ℍ => q.imI) (qcoe_ratCast x).symm
-
-@[simp] lemma qimJ_ratCast (x : ℚ) : (x : ℍ).imJ = 0 :=
-  congrArg (fun q : ℍ => q.imJ) (qcoe_ratCast x).symm
-
-@[simp] lemma qimK_ratCast (x : ℚ) : (x : ℍ).imK = 0 :=
-  congrArg (fun q : ℍ => q.imK) (qcoe_ratCast x).symm
-
-lemma re_conj {u : ℍ} (hu : u ≠ 0) (x : ℍ) : (u * x * u⁻¹).re = x.re := by
-  rw [re_mul_comm, ← mul_assoc, inv_mul_cancel₀ hu, one_mul]
 
 lemma qi_mul_comm_iff (x : ℍ) : qi * x = x * qi ↔ x.imJ = 0 ∧ x.imK = 0 := by
   constructor
   · intro h
     have h₁ := congrArg (fun q : ℍ => q.imJ) h
     have h₂ := congrArg (fun q : ℍ => q.imK) h
-    simp at h₁ h₂
-    constructor <;> linarith
-  · rintro ⟨h₁, h₂⟩
-    ext <;> simp [h₁, h₂]
-
-lemma qi_mul_anticomm_iff (x : ℍ) : qi * x = -(x * qi) ↔ x.re = 0 ∧ x.imI = 0 := by
-  constructor
-  · intro h
-    have h₁ := congrArg (fun q : ℍ => q.re) h
-    have h₂ := congrArg (fun q : ℍ => q.imI) h
     simp at h₁ h₂
     constructor <;> linarith
   · rintro ⟨h₁, h₂⟩

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Series
@@ -65,8 +66,6 @@ unnormalized bound is ample on the log scale (job index reads
 the exponent of the level). -/
 def Blue (t : Test J) : Prop :=
   ∀ p, E.TwoWay ((J.k : ℝ)^100) (J.incl (t.read p))
-
-theorem Blue.flip {t : Test J} (h : Blue t) : Blue t.flip := fun _ => h _
 
 end Test
 

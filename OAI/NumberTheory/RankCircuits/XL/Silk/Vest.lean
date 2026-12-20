@@ -60,15 +60,6 @@ lemma twist_integral (hn : 0 < n) (hf : f ∈ K) :
   obtain ⟨a,_,na,_⟩ := c.fraction hf
   exact ⟨a, c.le (by silk), na, by silk [c.box]⟩
 
-lemma mixed (hn : 0 < n) (hf : f ∈ K)
-    (hx : x ∈ vest K R n f) (hy : y ∈ vest K R n f)
-    {i j : ℕ} (e : i+j = n) : f * x ^ i * y ^ j ∈ R := by
-  rw [c.mem_vest hn hf] at hx hy
-  refine c.cancel_pow hn (by silk [c.safe]) ?_
-  rw [mul_pow,mul_pow, pow_right_comm x i n, pow_right_comm y j n]
-  rw [show f ^ n = f ^ i * f ^ j by rw [← pow_add,e]]
-  silk +rotate [c.box, mul_pow f (x ^ n) i, mul_pow f (y ^ n) j]
-
 end Cuts
 
 namespace CutRoot
@@ -121,11 +112,6 @@ lemma noeth_vest (hn : 0 < n) (a : CutRoot V K n f) (hf : f ∈ R) :
   refine (s.noeth.mul_atom f⁻¹).sub (s.cuts.over_vest hn a.mem) ?_
   silk [s.cuts.f_vest_le hn hf, a.ne]
 
-lemma saturate (hx : x ∈ K) (h : ⌜x⌝ * m ≤ R) : x ∈ R := by
-  refine s.cuts.mem.mpr ⟨hx, fun v hv => ?_⟩
-  obtain ⟨y,hy,vy⟩ := s.below v hv
-  mist only [s.cuts.bound hv (show x*y ∈ R by silk), vy]
-
 lemma saturate_vest (hn : 0 < n) (hf : f ∈ K) (hx : x ∈ K)
     (h : ⌜x⌝ * m ≤ vest K R n f) : x ∈ vest K R n f := by
   refine (s.cuts.mem_vest hn hf).mpr ⟨hx,s.cuts.mem.mpr ⟨by silk [s.cuts.safe], ?_⟩⟩
@@ -135,20 +121,6 @@ lemma saturate_vest (hn : 0 < n) (hf : f ∈ K) (hx : x ∈ K)
   rw [mul_pow] at w
   have := s.cuts.bound hv w
   rwa [← mul_assoc, map_mul, map_pow, vy, one_pow, mul_one] at this
-
-lemma dimension (ne : m ≠ 0) (hx : x ∈ m) :
-    ∃ y ∈ m, ∀ n : ℕ, y ^ n ∉ R * ⌜x⌝ := by
-  by_contra! q
-  obtain ⟨z,hz,nz⟩ := SetLike.not_le_iff_exists.mp (show ¬m ≤ 0 by silk)
-  obtain ⟨_,w⟩ := q z hz
-  have u : UnitAt R x := by
-    refine s.cuts.unit_iff.mpr ⟨by silk,by silk [s.point,s.cuts.le],fun v hv => ?_⟩
-    obtain ⟨y,hy,vy⟩ := s.below v hv
-    obtain ⟨n,t⟩ := q y hy
-    obtain ⟨a,ha,e⟩ := mem_mul_atom.mp t
-    have g : v (a*x) = 1 := by rw [e,map_pow,vy,one_pow]
-    mist only [g, s.cuts.bound hv ha, s.cuts.bound hv (s.point.pocket.le hx)]
-  silk [s.point]
 
 end Sheet
 

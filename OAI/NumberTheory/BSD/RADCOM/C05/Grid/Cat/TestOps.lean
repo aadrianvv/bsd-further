@@ -106,12 +106,6 @@ theorem len_map_ker [E.Length] (h : τ.Valid D.Node) (w : W.Typed D) (a : D.Vali
   rw [φ.arr_matT _ _ (h.entry_on w a), e]
   exact ResSq.len_mat_ker _ _ _ _ (fun j i => φ.arr_on (h.entry_on w a j i)) rfl rfl
 
-theorem len_map [C.Length] [E.Length] [φ.PP] [φ.LengthPreserving]
-    (h : τ.Valid D.Node) (w : W.Typed D) (a : D.Valid A) :
-    τ.len (W.map φ) A = τ.len W A := by
-  rw [h.len_map_ker φ w a, ← φ.cut_kerT, φ.len_cut (φ.dom_all _) (Arr.ker_le_full _)]
-  rfl
-
 end Valid
 
 end

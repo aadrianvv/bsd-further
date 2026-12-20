@@ -60,13 +60,6 @@ theorem product_all (hd : Disjoint (m ∪ u) v) (hmu : Disjoint m u)
   simpa only [Finset.empty_union, Finset.union_empty, add_zero, empty_left] using
     product (n := ∅) (v := v) (by simpa using hd) hmu (by simp) ht HMat.Width.zero
 
-theorem product_pd (hd : Disjoint (m ∪ u) n) (hmu : Disjoint m u)
-    (ht : t.Width (m ∪ u)) :
-    hull ((m ∪ u) ∪ n) (boxDom (mixedDom m u t) (pdDom n)) =
-      mixedDom (m ∪ n) u t := by
-  simpa only [Finset.union_empty, add_zero, empty_right_zero] using
-    product (n := n) (v := ∅) (by simpa using hd) hmu (by simp) ht HMat.Width.zero
-
 theorem product_pd_all (hd : Disjoint m u) :
     hull (m ∪ u) (boxDom (pdDom m) (Pen.all u)) = mixedDom m u 0 := by
   simpa only [Finset.union_empty, Finset.empty_union, empty_right_zero] using

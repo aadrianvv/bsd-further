@@ -85,15 +85,6 @@ theorem Iso.isGrid (i : W.Iso (s.dom rw) Z f) (g : W.IsGrid s rw m) (w : Z.Typed
     rw [(i.on hf ha).src, (i.on hf ha).tgt] at r
     exact r.symm.trans (g.rk hf ha)
 
-theorem Iso.isAllGrid (i : W.Iso (s.all rw) Z f) (g : W.IsAllGrid s rw m)
-    (w : Z.Typed (s.all rw)) : Z.IsAllGrid s rw m where
-  toRegular := i.regular (s.all_closed rw) g.toRegular w
-  cuts := i.cuts (s.all_closed rw) g.typed w g.cuts
-  rk hf ha := by
-    have r := (i.iso hf ha).rk_eq
-    rw [(i.on hf ha).src, (i.on hf ha).tgt] at r
-    exact r.symm.trans (g.rk hf ha)
-
 section Sub
 variable [C.Reg]
 
@@ -121,16 +112,6 @@ theorem StableGrid.congr (u : W.StableGrid s rw m U) (t : W.Typed (s.dom rw))
   (u.incl t).stableGrid u.sub t (fun _ _ _ _ => incl_mono ..)
     (fun _ _ hf ha => (Ob.im_incl (u.le hf ha)).trans (e hf ha))
 
-theorem Iso.stableGrid (i : W.Iso (s.dom rw) Z f) (u : W.StableGrid s rw m U)
-    (t : W.Typed (s.dom rw)) (tz : Z.Typed (s.dom rw)) :
-    Z.StableGrid s rw m (fun F A => (f F A).map (U F A)) := by
-  apply (i.toHom.comp (u.incl t)).stableGrid u.sub tz
-  · intro F A hf ha
-    exact (i.iso hf ha).mono.comp (incl_mono ..)
-      (((u.incl t).on hf ha).tgt.trans (i.on hf ha).src.symm)
-  · intro F A hf ha
-    rw [Arr.im_comp, incl, Ob.im_incl (u.le hf ha)]
-
 end Sub
 
 section Tensor
@@ -142,30 +123,9 @@ theorem IsGrid.tensorLeft (g : W.IsGrid s rw m) (X : C.Ob) :
   cuts := g.cuts.tensorLeft X
   rk hf ha := by rw [tensorLeft_X, Ob.rk_mul, g.rk hf ha, mul_assoc]
 
-theorem IsAllGrid.tensorLeft (g : W.IsAllGrid s rw m) (X : C.Ob) :
-    (W.tensorLeft X).IsAllGrid s rw (X.rk * m) where
-  toRegular := g.toRegular.tensorLeft (s.all_closed rw) X
-  cuts := g.cuts.tensorLeft X
-  rk hf ha := by rw [tensorLeft_X, Ob.rk_mul, g.rk hf ha, mul_assoc]
-
-theorem StableGrid.tensorLeft [C.Reg] (u : W.StableGrid s rw m U) (t : W.Typed (s.dom rw))
-    (X : C.Ob) :
-    (W.tensorLeft X).StableGrid s rw (X.rk * m) (fun F A => X.full * U F A) := by
-  have h := (u.incl t).tensorLeft (s.dom_closed rw) u.sub.typed t (show X.id :ₒ X ⟶ X from by wt)
-  apply h.stableGrid (u.sub.tensorLeft X) (t.tensorLeft X)
-  · exact fun _ _ _ _ => Arr.Mono.mul (Ob.mono_id _) (incl_mono ..)
-  · intro F A hf ha
-    rw [Arr.im_mul, incl, Ob.im_incl (u.le hf ha), Ob.im_id]
-
 theorem IsGrid.tensorRight (g : W.IsGrid s rw m) (X : C.Ob) :
     (W.tensorRight X).IsGrid s rw (m * X.rk) where
   toRegular := g.toRegular.tensorRight (s.dom_closed rw) X
-  cuts := g.cuts.tensorRight X
-  rk hf ha := by rw [tensorRight_X, Ob.rk_mul, g.rk hf ha]; ring
-
-theorem IsAllGrid.tensorRight (g : W.IsAllGrid s rw m) (X : C.Ob) :
-    (W.tensorRight X).IsAllGrid s rw (m * X.rk) where
-  toRegular := g.toRegular.tensorRight (s.all_closed rw) X
   cuts := g.cuts.tensorRight X
   rk hf ha := by rw [tensorRight_X, Ob.rk_mul, g.rk hf ha]; ring
 

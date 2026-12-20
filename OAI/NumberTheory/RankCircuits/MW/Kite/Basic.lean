@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Score
@@ -24,8 +25,6 @@ def sqDist (X Y : V.Flag) := dot X X + dot Y Y - 2 * dot X Y
 @[legal] theorem legal_sqDist : Legal (@sqDist G _ C V) := by unfold sqDist; legal
 
 variable (X Y : V.Flag)
-
-@[simp] theorem mom_bot : mom X ⊥ = 0 := by simp [mom]
 
 theorem dot_lift : dot X Y = X.lift (mom Y) :=
   (X.lift_div Y.moment _).symm

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Star.Cloth
@@ -188,11 +189,6 @@ theorem aparte_peel {i} (h : Removes i f) :
 
 variable [Finite ι]
 
-theorem colors : c.obj.Colors (Set.range c.color) :=
-  colors_ten fun i _ => (colors_tag _ _).mono (Set.singleton_subset_iff.mpr ⟨i,rfl⟩)
-
-theorem obj_reindex (h : Function.Surjective f) : c.obj = (c.pull f).obj :=
-  batch_reindex c.pairwise_obj h
 theorem obj_split (d : Divides f g) : c.obj = (c.pull f).obj * (c.pull g).obj :=
   batch_split c.pairwise_obj d
 theorem obj_peel {i} (d : Removes i f) : c.obj = (c.slot i).obj * (c.pull f).obj :=
@@ -215,9 +211,6 @@ theorem obj_two_symm (i j) :
   ext k
   simp [and_comm]
 
-theorem base_split (d : Divides f g) :
-    c.baseOb = (c.pull f).baseOb * (c.pull g).baseOb := by
-  rw [baseOb, c.obj_split d, W.η.ob_mulT]
 theorem base_peel {i} (d : Removes i f) :
     c.baseOb = c.fiber i * (c.pull f).baseOb := by
   rw [baseOb, c.obj_peel d, W.η.ob_mulT]
@@ -241,8 +234,6 @@ theorem full_empty [IsEmpty ι] : c.full = 1 := c.full_batch.trans (batch_empty 
 theorem full_single [Subsingleton ι] (i) : c.full = (c.fiber i).full :=
   c.full_batch.trans (batch_single _ i)
 
-theorem full_reindex (h : Function.Surjective f) : c.full = (c.pull f).full := by
-  rw [full, c.obj_reindex h]; rfl
 theorem full_rest {i} (d : Removes i f) : (c.erase i).full = (c.pull f).full := by
   rw [full, c.obj_rest d]; rfl
 theorem full_two_rest {i} (d : Removes i f) (j : J) :

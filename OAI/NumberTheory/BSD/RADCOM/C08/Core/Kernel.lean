@@ -74,11 +74,6 @@ lemma ker_lipschitz : LipschitzWith ⟨T.ρ, h.ρ_pos.le⟩ T.ker :=
 
 lemma continuous_ker : Continuous T.ker := h.ker_lipschitz.continuous
 
-lemma ker_le_of_ae {P Q : Profile G} (hle : P.toFun ≤ᵐ[kappa G] Q) : T.ker Q ≤ T.ker P := by
-  apply le_of_gap
-  exact (h.gap_ker_le Q P).trans (by rw [P.mass_sub_eq_zero_iff Q |>.mpr hle, mul_zero])
-
-
 lemma len_ker_of_le (hle : P.mass ≤ T.width) :
     len (T.ker P) = T.ρ * (T.width - P.mass) := by
   rw [h.len_ker, max_eq_left (sub_nonneg.mpr hle)]

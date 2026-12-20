@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.EllipticRank.Down.SlotCode
@@ -30,8 +31,6 @@ theorem here_start : Here z z.floorWide := by trop
 theorem here_clamp (x : ℝˢ) : Here z (clamp z x) := by unfold clamp; trop
 
 variable {z}
-
-theorem Here.clamp_eq {x} (h : Here z x) : clamp z x = x := by unfold clamp; trop
 
 theorem Here.ticket {x s} (h : Here z x) (hs : z.Live s) : z.Ticket s x 0 :=
   ⟨hs,by trop,z.seat_zero⟩

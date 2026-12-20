@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Base
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Internal
@@ -86,25 +87,6 @@ variable {P : ∀ i, HDist (D i)} {s : ∀ i, HFinset (D i)}
     Boxed (fun i => HFinset.univ (D i)) := by
   rich
 
-@[rich] theorem rexpect_global [∀ i, SlimSupport (HDist.measure (P i))]
-    (hD : IsInternal D) (hP : Boxed P)
-    (hf : UnderBox D f (fun _ => Global)) :
-    Global (fun i => rexpect (P i) (f i)) :=
-  reval_global hD (measure_boxed hD hP) hf
-
-@[rich] theorem sumOn_global [∀ i, G.Light (s i)]
-    (hD : IsInternal D) (hs : Boxed s)
-    (hf : UnderBox D f (fun _ => Global)) :
-    Global (fun i => G.sumOn (s i) (f i)) :=
-  reval_global hD (count_boxed hD hs) hf
-
-@[rich] theorem sum_global [∀ i, G.Small (D i)]
-    (hD : IsInternal D)
-    (hf : UnderBox D f (fun _ => Global)) :
-    Global (fun i => G.sum (f i)) :=
-  have : ∀ i, HFinite (D i) := fun _ => G.small_hFinite _
-  sumOn_global hD (univ_boxed hD) hf
-
 @[rich] theorem rexpect_reward [∀ i, SlimSupport (HDist.measure (P i))]
     (hD : IsInternal D) (hP : Boxed P)
     (hf : UnderBox D f (fun _ => Reward)) :
@@ -148,16 +130,3 @@ variable {P : ∀ i, HDist (D i)} {s : ∀ i, HFinset (D i)}
     (hf : UnderBox D f (fun _ => TwoWay)) :
     TwoWay (fun i => rexpect (P i) (f i)) :=
   reval_twoway hD (measure_boxed hD hP) hf
-
-@[rich] theorem sumOn_twoway [∀ i, G.Light (s i)]
-    (hD : IsInternal D) (hs : Boxed s)
-    (hf : UnderBox D f (fun _ => TwoWay)) :
-    TwoWay (fun i => G.sumOn (s i) (f i)) :=
-  reval_twoway hD (count_boxed hD hs) hf
-
-@[rich] theorem sum_twoway [∀ i, G.Small (D i)]
-    (hD : IsInternal D)
-    (hf : UnderBox D f (fun _ => TwoWay)) :
-    TwoWay (fun i => G.sum (f i)) :=
-  have : ∀ i, HFinite (D i) := fun _ => G.small_hFinite _
-  sumOn_twoway hD (univ_boxed hD) hf

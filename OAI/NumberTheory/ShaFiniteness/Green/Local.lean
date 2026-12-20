@@ -53,8 +53,6 @@ def chordLift (x y) :=
 /-- Parallelogram defect for green, in the leading-coefficient chart. -/
 def chord (P Q : Pt) : ℂ := chordLift E P.up Q.up
 
-@[simp] lemma chord_ne (P Q) : chord E P Q ≠ 0 := by simp [chord,chordLift]
-
 private lemma chordMatch (g : AutC) (x y : E.Match g) :
     g (chordLift E (E.first x) (E.first y)) = chordLift E (E.second x) (E.second y) := by
   unfold chordLift
@@ -142,27 +140,5 @@ lemma green_congr {w' : World} {K : Amb} (h : ∀ x ∈ K, w.v x = w'.v x)
     {P} (hp : P ∈ Defined E K) :
     green E w P = green E w' P := by
   simpa using green_transport (g := 1) h hp
-
-lemma rho_fin_transport {w' : World} [Mist.Ultra w'.v] [Mist.Ultra w.v] (g : AutC)
-    (P) (h : w'.v (g (E.T.x P)) = w.v (E.T.x P)) :
-    E.rho w' (E.auto g P) = E.rho w P := by
-  rcases eq_or_ne P 0 with rfl|hp
-  · simp
-  have hr := E.rho_x w' (show E.auto g P ≠ 0 by simpa)
-  rw [E.auto_x,h] at hr
-  mist only [hr,E.rho_x w hp]
-
-lemma rho_wact (E : Geo) (w g P) :
-    E.rho (wact w g) P = E.rho w (E.auto g P) := by
-  cases w with
-  | inf e =>
-    change ‖E.auto (e*g) P‖ = _
-    rw [E.auto_mul,E.rho_inf]
-  | fin e =>
-    exact (rho_fin_transport (w := .fin (g.trans e)) g P rfl).symm
-
-lemma over_rho {K : Amb} {P} (hp : P ∈ Defined E K) :
-    Over K (fun w => E.rho w P) :=
-  over_iff.mpr (fun w g hg => by rw [rho_wact,hp g hg])
 
 end OAI.NumberTheory.ShaFiniteness

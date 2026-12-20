@@ -111,13 +111,6 @@ section Inverse
 
 variable [Finite κ]
 
-theorem elim (h : IsUnit A.mat) (B : QMat ι κ) (C : HMat κ) :
-    (A.block B C).pull
-      (.block (1 : QMat ι ι) (A.correction B) 0 (1 : QMat κ κ)) =
-      A.block 0 (A.schur B C) := by
-  simpa only [QMat.mul_one, pull_one] using
-    block_elim (B := B) (C := C) h (1 : QMat κ κ)
-
 theorem inv_block (h : IsUnit A.mat) (hs : IsUnit (A.schur B C).mat) :
     (A.block B C)⁻¹ =
       block (A⁻¹ + (A.schur B C)⁻¹.push (A.correction B))

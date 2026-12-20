@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -32,13 +33,3 @@ theorem indicator_tr (u : V.Sub) : u.flag.tr = u.dim := by
 
 theorem indicator_pair (u : V.Sub) (X : V.Flag) : u.flag.pair X = X.moment u := by
   rw [Flag.pair,u.indicator_lift _,Flag.moment_bot,sub_zero]
-
-
-theorem indicator_inf (u v : V.Sub) : (u ⊓ v).flag = u.flag ⊓ v.flag := by
-  ext1; simp; split_ifs <;> simp
-
-theorem indicator_over (u v : V.Sub) : u.flag.over v.flag = u.leak v := by
-  have := Flag.tr_sort u.flag v.flag
-  rw [← indicator_inf] at this
-  rw [Flag.over_eq,leak, ← indicator_tr, ← indicator_tr]
-  trop

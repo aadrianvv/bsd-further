@@ -15,8 +15,6 @@ variable (p : Nat.Primes)
 lemma v_p_norm : v p (p : ℕ) = ‖((p : ℕ) : QL p)‖ := by
   simpa using v_pour p (p : ℕ)
 
-lemma v_p : v p (p : ℕ) = ((p : ℕ) : ℝ)⁻¹ := (v_p_norm p).trans (norm_p p)
-
 lemma v_p_pos : 0 < v p (p : ℕ) := v_p_norm p ▸ norm_p_pos p
 
 lemma v_p_lt_one : v p (p : ℕ) < 1 := v_p_norm p ▸ norm_p_lt_one p
@@ -69,7 +67,6 @@ lemma rem_zero_iff (h : v p x ≤ 1) : rem p x = 0 ↔ v p x < 1 := by
 @[simp] lemma rem_zero : rem p 0 = 0 := by simpa using rem_pour p 0
 @[simp] lemma rem_one : rem p 1 = 1 := by simpa using rem_pour p 1
 @[simp] lemma rem_natCast (n : ℕ) : rem p n = n := by simpa using rem_pour p n
-@[simp] lemma rem_intCast (n : ℤ) : rem p n = n := by simpa using rem_pour p n
 
 @[simp] lemma rem_neg (x : ℂ) : rem p (-x) = -rem p x := by
   obtain ⟨z,hz⟩ := approx p x one_pos
@@ -143,14 +140,6 @@ lemma rem_mul_unit (x : ℂ) (hy : v p y = 1) :
 lemma rem_div_unit (x : ℂ) (hy : v p y = 1) :
     rem p (x/y) = rem p x / rem p y := by
   rw [div_eq_mul_inv, rem_mul_unit p x (by simp [hy]), rem_inv, div_eq_mul_inv]
-
-/-- Residue ring homomorphism for integral families. -/
-@[expose] def leftover {A : Type*} [Ring A] (f : A →+* ℂ) (h : ∀ x, v p (f x) ≤ 1) : A →+* kL p where
-  toFun x := rem p (f x)
-  map_zero' := by simp
-  map_one' := by simp
-  map_add' x y := by rw [map_add, rem_add p (h x) (h y)]
-  map_mul' x y := by rw [map_mul, rem_mul p (h x) (h y)]
 
 lemma rem_surj (a : kL p) : ∃ x ∈ snow p, v p x ≤ 1 ∧ rem p x = a := by
   obtain rfl | h := eq_or_ne a 0

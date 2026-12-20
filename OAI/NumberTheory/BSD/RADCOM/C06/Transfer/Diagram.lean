@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.Atom
 public import OAI.NumberTheory.BSD.RADCOM.C06.PP.TensorDefs
@@ -192,14 +193,6 @@ theorem Valid.wall_coherent (h : d.Valid) :
     conv at eq => rhs; rw [← mul_assoc x y z]
     exact eq.symm
 
-
-theorem Hom.wallRep {d' : Dia C} {f} (h : d.Hom d' f) :
-    (d.wallRep g).Hom (d'.wallRep g) (fun x : Lane g => f x.dev) where
-  on x := h.on (Lane.valid x)
-  nat {x y : Lane g} (e : Lane.Edge x y) := by
-    have h := h.comm e.valid x.valid
-    rw [e.go] at h
-    exact h
 
 theorem Valid.iso_perm (h : d.Valid) (b : Width B) (σ) :
     (d.arrow (.perm σ) B).Iso := by

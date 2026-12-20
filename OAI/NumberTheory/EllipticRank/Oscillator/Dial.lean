@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Glaze.Spiral
 
@@ -13,7 +14,6 @@ variable {z : Station}
 variable (p : z.Scope) {o : Obs z.G}
 
 abbrev tape := z.V p.w
-abbrev tape3 := p.tape ×ₕ (p.tape ×ₕ p.tape)
 
 /-- Test matrices for pinning. -/
 @[internal] def Affordable (M : z.intGrid) :=

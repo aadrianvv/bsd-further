@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Play.Fits
 
@@ -31,9 +32,6 @@ theorem gap_split :
 
 theorem gap_sq : (X+Z).d2 (Y+W) ≤ gap X Y Z W := by
   linarith only [gap_split X Y Z W,Y.super X Z]
-
-@[scoped trop_trigger gap] theorem gap_nn : 0 ≤ gap X Y Z W :=
-  le_trans (Ray.d2_nonneg ..) (gap_sq ..)
 
 variable {p : G.R} {X Y Z W : E.Ray}
 

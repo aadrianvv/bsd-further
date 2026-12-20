@@ -121,14 +121,6 @@ theorem bloat_trans (i : I ↪ J) (j : J ↪ K) (hu : U ≤ (X.letter I Y).full)
   rwₒ [map_comp, map_extract_bloat, map_mul_id, map_extract_bloat, eq, map_comp,
     map_extract_bloat, map_id_mul, map_full, fi.epi, hf.tgt, full_mul, mul_assoc]
 
-theorem map_withCoeff_bloat (i : I ↪ K)
-    {f : C.Arr} (hf : f :ₒ Y ⟶ Z) (hu : U ≤ (X.letter I Y).full) :
-    (X.withCoeff K f).map (X.bloat i Y U) =
-      X.bloat i Z ((X.withCoeff I f).map U) := by
-  apply ((iso_extract X i Z).mono.map_inj (by wt) (by wt)).mp
-  rwₒ [← map_comp, extract_withCoeff_on X i hf, map_comp, map_extract_bloat,
-    map_mul_id, map_extract_bloat]
-
 theorem bloat_mul (i : I ↪ K) (hu : U ≤ (X.letter I Y).full) (hv : V ≤ Z.full) :
     X.bloat i (Y * Z) (U * V) = X.bloat i Y U * V := by
   apply ((iso_extract X i (Y * Z)).mono.map_inj (by wt) (by wt)).mp
@@ -181,11 +173,6 @@ theorem map_peel_right_one (hv : V ≤ (X.letter J Z).full) :
 theorem comap_peel_left (hu : U ≤ (X.letter I Y).full) (Z : C.Ob) :
     (X.peel e Y Z).comap (U * (X.letter J Z).full) = X.bloat L Y U * Z.full := by
   rwₒ [← map_peel_left e hu, (iso_peel ..).mono.comap_map]
-
-theorem comap_peel_right (hv : V ≤ (X.letter J Z).full) (Y : C.Ob) :
-    (X.peel e Y Z).comap ((X.letter I Y).full * V) =
-      (X.withCoeff K (Z.swap Y)).map (X.bloat R Z V * Y.full) := by
-  rwₒ [← map_peel_right e hv, (iso_peel ..).mono.comap_map]
 
 theorem comap_peel_right_one (hv : V ≤ (X.letter J Z).full) :
     (X.peel e 1 Z).comap ((X.letter I 1).full * V) = X.bloat R Z V := by

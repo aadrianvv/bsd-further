@@ -31,9 +31,6 @@ variable [F.Total]
 
 def cmpArr (x : (UP U C).Ob) := (q.send (F.upLink (fits_rep x))).iso
 
-lemma iso_cmpArr (x) : (q.cmpArr x).Iso :=
-  (q.send _).isIso
-
 variable {R : (UP U C).Map (UP V C')}
 variable (M : Model φ S R)
 include M
@@ -88,9 +85,6 @@ def compare : (G.comp R).Trans (T.comp F) where
         · rw [F.tgt_arr, tgt_arr]
     rw [src_arr, tgt_arr, q.cmpArr_ob M hf.src, q.cmpArr_ob M hf.tgt,
       Map.comp_arr, (q.arr b).square, ← M.arr hf, Map.comp_arr]
-
-lemma iso_compare : (q.compare M).IsIso :=
-  fun x _ => q.iso_cmpArr x
 
 lemma compare_app_ob {X} (h : Fits U X) :
     (q.compare M).app (ob U X) = (q.send (F.upLink h)).iso :=

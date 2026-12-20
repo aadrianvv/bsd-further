@@ -43,20 +43,5 @@ theorem project_lower {A : Y.Sub} (ker : (E.slice s.a s.b).image q.ker ≤ A)
   rw [Hom.leak_image,← Sub.leak_bot,Hom.leak_image,Hom.preimage_bot]
   exact Sub.leak_anti_right _ (Hom.image_le.mp ker)
 
-/-- If radial spread does not leak, localised projection sees only spread. -/
-theorem project_locked {g : Scale} (via_slice : q.comp (E.slice s.a s.b) = q)
-    {U : X.Sub} (lock : P.Locked g s U)
-    {t : G.R} (ker : Y.rollIm t ≤ q.ker) (tm : g.Mod t.val) :
-    q.image (R U) ≡ₐ[g] q.image (R (P.spread s U)) :=
-  ⟨fun _ hx => r.project_spread via_slice U hx, r.image_mono ker tm lock⟩
-
-/-- A cold support beyond the projection is invisible. -/
-theorem project_zero (via_slice : q.comp (E.slice s.a s.b) = q)
-    {U : X.Sub} (ker : U ≤ (P.slice s.a s.b).ker) :
-    q.image (R U) = ⊥ := by
-  have e : P.spread s U = ⊥ := bot_unique (Hom.image_le.mpr ker)
-  have h := r.project_spread via_slice U
-  simpa [e,r.bot] using h
-
 end RadialModel
 end OAI.NumberTheory.RankCircuits.Square

@@ -45,8 +45,6 @@ namespace Sight
 
 variable {S T : Submodule ℤ_[p] R} (s : Sight S T)
 
-lemma zero : s.see 0 = 0 := s.kills S.zero_mem T.zero_mem
-
 lemma sub {x y} (hx : x ∈ S) (hy : y ∈ S) : s.see (x-y) = s.see x - s.see y := by
   rw [eq_sub_iff_add_eq, ← s.add (S.sub_mem hx hy) hy, sub_add_cancel]
 

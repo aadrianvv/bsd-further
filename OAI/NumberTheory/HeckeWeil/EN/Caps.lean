@@ -88,9 +88,6 @@ lemma chord {x' : G A} (h' : Lower x' t) (r : I) :
     Lower (chord x x' r) t := by
   simpa only [show (1 - (r : ℝ)) * t + r * t = t from by ring] using h.interpolate h' r
 
-lemma halfChord {x' : G A} (h' : Lower x' t) : Lower (halfChord x x') t :=
-  h.chord h' _
-
 lemma dil [Conical G] {r : ℝ} (hr : 0 ≤ r) : Lower (dil r x) (r * t) := by
   rw [Lower, ← dil_anchor hr]; exact h.arrow.dil r
 
@@ -124,13 +121,6 @@ lemma shift (r : ℝ) : Upper (shift x r) (t + r) := by
 lemma interpolate {x' : G A} (h' : Upper x' u) (r : I) :
     Upper (chord x x' r) ((1 - (r : ℝ)) * t + r * u) := by
   rw [Upper, ← chord_anchor]; exact h.arrow.chord h'.arrow r
-
-lemma chord {x' : G A} (h' : Upper x' t) (r : I) :
-    Upper (chord x x' r) t := by
-  simpa only [show (1 - (r : ℝ)) * t + r * t = t from by ring] using h.interpolate h' r
-
-lemma halfChord {x' : G A} (h' : Upper x' t) : Upper (halfChord x x') t :=
-  h.chord h' _
 
 lemma dil [Conical G] {r : ℝ} (hr : 0 ≤ r) : Upper (dil r x) (r * t) := by
   rw [Upper, ← dil_anchor hr]; exact h.arrow.dil r
@@ -196,9 +186,6 @@ lemma ctrl (p : ∀ i, A i → (C i ≃ C i)) :
 lemma emit_anchor (f : Value A B) : Emit x f (anchor t) :=
   h.arrow.map_val f
 
-lemma emit (f : Value A B) (h' : Upper y t) : Emit x f y :=
-  (h.emit_anchor f).trans h'
-
 lemma act (p : Gate A B) : Lower (p.act x) t :=
   (emit_act_iff ..).mpr (h.emit_anchor _)
 
@@ -213,8 +200,5 @@ lemma pad (p : Gate (A ×ₑ B) (A ×ₑ C)) (hp : ∀ i a, (p i a).1 = a.1) :
   rw [h.pad_act (.refl _) p hp, Gate.act_refl]
 
 end Lower
-
-@[simp] lemma lower_act_iff (p : Gate A B) : Lower (p.act x) t ↔ Lower x t :=
-  ⟨fun h => p.symm_act_act x ▸ h.act p.symm, fun h => h.act _⟩
 
 end OAI.NumberTheory.HeckeWeil.Ent

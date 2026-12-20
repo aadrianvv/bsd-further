@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Sticky.Soft
@@ -38,13 +39,6 @@ lemma ramp_nn {t} (ht : 0 ≤ t) : 0 ≤ q.ramp t := by
   have := q.k_nn; have := q.c_pos; have := q.N_pos
   unfold ramp
   positivity
-
-lemma ramp_le {t} (ht : t ≤ q.c) : q.ramp t ≤ 2*q.c := by
-  unfold ramp
-  rw [div_le_iff₀ q.N_pos]
-  have := q.c_pos
-  linear_combination 2*ht + 2*q.c*q.many
-
 
 lemma ramp_add (t h) : q.ramp (t+h) = q.ramp t + 2*h / q.N := by unfold ramp; ring
 

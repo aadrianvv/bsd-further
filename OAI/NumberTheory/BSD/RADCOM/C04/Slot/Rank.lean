@@ -73,11 +73,6 @@ theorem retract_rad {p : Nat.Primes} (hp : p ∈ P) {u v : ℝ} (hu : u ≤ v) :
       rw [← e, comp_assoc, ← comp_assoc (a.copair b).inv, iso.inv_comp,
         id_comp (by unfold a b; wt), fst_inl]
 
-theorem mono_rad {p : Nat.Primes} (hp : p ∈ P) {u v : ℝ} (hu : u ≤ v) :
-    (X.rad p u v).Mono := by
-  obtain ⟨g,_,e⟩ := h.retract_rad hp hu
-  exact mono_of_left_inv (g := g) (by rw [e, (h.valid.rad ..).src])
-
 theorem mono_arr_rad {D : Sheet} (φ : W.C.Map D) [φ.Total]
     {p : Nat.Primes} (hp : p ∈ P) {u v : ℝ} (hu : u ≤ v) :
     (φ.arr (X.rad p u v)).Mono := by

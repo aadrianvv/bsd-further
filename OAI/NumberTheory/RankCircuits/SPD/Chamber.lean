@@ -108,9 +108,6 @@ instance : ProperSpace (Chamber n) where
     exact ⟨(q.row,q.c), ⟨(q.dist_row p).trans h, (q.dist_c p).trans
       (mul_le_mul_of_nonneg_left h (by norm_num))⟩, rfl⟩
 
-theorem row_chord (t : ℝ) : (p.chord q t).row = p.row.chord q.row t := rfl
-theorem c_chord (t : ℝ) : (p.chord q t).c = p.c.chord q.c t := rfl
-
 @[simp] theorem chord_zero : p.chord q 0 = p := by simp [chord]
 @[simp] theorem chord_one : p.chord q 1 = q := by simp [chord]
 @[simp] theorem chord_self (t : ℝ) : p.chord p t = p := by simp [chord]
@@ -126,23 +123,9 @@ theorem dsq_chord (s t : ℝ) :
     (p.chord q s).dsq (p.chord q t) = (t-s)^2 * p.dsq q := by
   simp only [dsq, chord, SPD.dsq_chord]; ring
 
-@[simp] theorem dsq_eq_zero : p.dsq q = 0 ↔ p = q := by simp [← dist_sq]
-
-theorem dsq_comm : p.dsq q = q.dsq p := by rw [← dist_sq, ← dist_sq, dist_comm]
-
-theorem dsq_chord_right (t : ℝ) : p.dsq (p.chord q t) = t^2 * p.dsq q := by
-  simpa using p.dsq_chord q 0 t
-
-theorem dist_chord (s t : ℝ) : dist (p.chord q s) (p.chord q t) = |t-s| * dist p q := by
-  rw [dist_eq, dsq_chord, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, ← dist_eq]
-
 @[fun_prop] theorem continuous_dsq {p q : α → Chamber n}
     (hp : Continuous p) (hq : Continuous q) : Continuous fun x => (p x).dsq (q x) := by
   simp only [← dist_sq]; fun_prop
-
-@[fun_prop] theorem continuous_chord {p q : α → Chamber n} {t : α → ℝ}
-    (hp : Continuous p) (hq : Continuous q) (ht : Continuous t) :
-    Continuous fun x => (p x).chord (q x) (t x) := by unfold chord; fun_prop
 
 def panel : Panel n := ⟨p.row.logH, p.row.logV, p.c⟩
 
@@ -171,9 +154,6 @@ def chamber (θ : ℝ) : Chamber n := ⟨SPD.hv p.a p.b θ, p.c⟩
 
 @[simp] theorem panel_chamber (θ : ℝ) : (p.chamber θ).panel = p := by
   simp [chamber, Chamber.panel]
-
-theorem chamber_panel (x : Chamber n) : x.panel.chamber x.row.theta = x := by
-  simp [chamber, Chamber.panel, SPD.hv_coords]
 
 @[simp] theorem theta_chamber (θ : ℝ) : (p.chamber θ).row.theta = θ := SPD.theta_hv ..
 
@@ -269,23 +249,14 @@ theorem chord_comm (t : ℝ) : p.chord q t = q.chord p (1-t) := by
   dsimp only
   rw [chamber_chord, chamber_chord, Chamber.chord_comm]
 
-@[simp] theorem dsq_eq_zero : p.dsq q = 0 ↔ p = q := by simp [← dist_sq]
-
 theorem dsq_comm : p.dsq q = q.dsq p := by rw [← dist_sq, ← dist_sq, dist_comm]
 
 theorem dsq_chord_right (t : ℝ) : p.dsq (p.chord q t) = t^2 * p.dsq q := by
   simpa using p.dsq_chord q 0 t
 
-theorem dist_chord (s t : ℝ) : dist (p.chord q s) (p.chord q t) = |t-s| * dist p q := by
-  rw [dist_eq, dsq_chord, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, ← dist_eq]
-
 @[fun_prop] theorem continuous_dsq {p q : α → Panel n}
     (hp : Continuous p) (hq : Continuous q) : Continuous fun x => (p x).dsq (q x) := by
   simp only [← dist_sq]; fun_prop
-
-@[fun_prop] theorem continuous_chord {p q : α → Panel n} {t : α → ℝ}
-    (hp : Continuous p) (hq : Continuous q) (ht : Continuous t) :
-    Continuous fun x => (p x).chord (q x) (t x) := by unfold chord; fun_prop
 
 /-- Interchange clocks. -/
 def swap : Panel n := ⟨p.b, p.a, p.c⟩
@@ -296,18 +267,9 @@ omit [Fintype n] [DecidableEq n] in
 omit [Fintype n] in
 @[simp] theorem swap_zero : (0 : Panel n).swap = 0 := rfl
 
-theorem swap_chord (t : ℝ) : (p.chord q t).swap = p.swap.chord q.swap t := rfl
-
 theorem dsq_swap : p.swap.dsq q.swap = p.dsq q := by simp [swap, dsq, add_comm]
 
 @[fun_prop] theorem continuous_swap : Continuous (swap (n := n)) := by unfold swap; fun_prop
-
-theorem abs_a_sub_le : |p.a - q.a| ≤ dist p q := by
-  apply le_of_sq_le_sq _ dist_nonneg
-  rw [sq_abs, dist_sq, dsq_comm, dsq]
-  linarith [q.c.dsq_nonneg p.c, sq_nonneg (p.b-q.b)]
-
-theorem dist_c : dist p.c q.c ≤ 2 * dist p q := (p.chamber 0).dist_c (q.chamber 0)
 
 /-! ## Vertical prices and their gradient flow lines -/
 
@@ -324,8 +286,6 @@ theorem price_nonneg (x : n → ℝ) : 0 ≤ p.price x :=
 
 theorem price_pos {x : n → ℝ} (hx : x ≠ 0) : 0 < p.price x :=
   mul_pos (Real.exp_pos _) (p.c.eval_pos hx)
-
-@[simp] theorem price_zero : p.price 0 = 0 := by simp [price]
 
 theorem price_smul (x : n → ℝ) (t : ℝ) :
     p.price (t • x) = t^2 * p.price x := by simp [price, SPD.eval_smul, mul_left_comm]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Tilt
@@ -214,8 +215,6 @@ structure Anchor.Fits (a : Anchor p) (r : GRes p) : Prop where
   scalarI (q) : a.bar.ScalarI q ↔ r.ScalarI q
   scalarW (q) : a.bar.ScalarW q ↔ r.ScalarW q
   packet (V : GRep p) : V.bar = r → ∃ z : Packet a, z.Fits V
-
-lemma Anchor.Fits.trFr (h : a.Fits r) (q) : a.bar.trFr q = r.trFr q := h.tr _
 
 theorem Anchor.fits_of_tilt {u : (Mat (ZMod p))ˣ} (h : r.tilt u = a.bar) : a.Fits r where
   tr g := by rw [← h]; exact r.tilt_tr u g

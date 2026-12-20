@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.EPoly.Subst
 public import OAI.NumberTheory.BSD.RADCOM.C06.EPoly.Interp
@@ -186,24 +187,6 @@ lemma tendsto_op (hp : p.Shell s) (hP : ∀ᶠ i in l, (P i).Shell s)
     (h _ (ha j)).mul (((A • v j).continuous.tendsto _).comp hw)).congr' ?_
   exact hP.mono fun i hi => (he' _ hi _).symm
 
-lemma tendsto (hp : p.Shell s) (hP : ∀ᶠ i in l, (P i).Shell s)
-    (h : ∀ W ∈ D, Tendsto (fun i => P i W) l (𝓝 (p W)))
-    {w : α → HMat ℕ} (hw : Tendsto w l (𝓝 W)) :
-    Tendsto (fun i => P i (w i)) l (𝓝 (p W)) := by
-  simpa using hD.tendsto_op hp hP h 1 hw
-
-lemma exists_limit (hP : ∀ᶠ i in l, (P i).Shell s)
-    (h : ∀ W ∈ D, ∃ x, Tendsto (fun i => P i W) l (𝓝 x)) :
-    ∃ p : Poly (HMat ℕ), p.Shell s ∧ ∀ W, Tendsto (fun i => P i W) l (𝓝 (p W)) := by
-  obtain ⟨_, _, a, v, ha, hv, he⟩ := hD.quadrature
-  choose x hx using fun j => h _ (ha j)
-  refine ⟨∑ j, x j • v j, .sum (fun j _ => (hv j).smul _), fun W => ?_⟩
-  simp only [Poly.sum_apply, Poly.smul_apply]
-  refine (tendsto_finsetSum _ fun j _ =>
-    (hx j).mul tendsto_const_nhds).congr' ?_
-  filter_upwards [hP] with i hi
-  simpa using congrArg (fun p : Poly _ => p W) (he _ hi).symm
-
 end IsCone
 
 instance (s : Finset ℕ) : FiniteDimensional ℝ (subspace s) := by
@@ -242,14 +225,6 @@ lemma mul (hf : IsInk f) (hg : IsInk g) : IsInk (fun W => f W * g W) := by
   exact ⟨_, s ∪ t, (hp.mono Finset.subset_union_left).mul (hq.mono Finset.subset_union_right),
     by ext; simp⟩
 
-lemma neg (hf : IsInk f) : IsInk (fun W => -f W) := by simpa using (const (-1)).mul hf
-
-lemma sub (hf : IsInk f) (hg : IsInk g) : IsInk (fun W => f W - g W) := by
-  simpa only [sub_eq_add_neg] using hf.add hg.neg
-
-lemma div_const (hf : IsInk f) (r : ℝ) : IsInk (fun W => f W / r) := by
-  simpa only [div_eq_mul_inv] using hf.mul (const r⁻¹)
-
 lemma shift (hf : IsInk f) (U : HMat ℕ) : IsInk (fun W => f (W+U)) := by
   obtain ⟨p, s, hp, rfl⟩ := hf
   exact ⟨_, s, hp.shift U, by ext; simp⟩
@@ -264,22 +239,6 @@ lemma pull (hf : IsInk f) {P : QMat ℕ ℕ} (hc : P.Tint) :
   exact ⟨_, t, hp.pull hc ht, by ext; simp⟩
 
 variable {ι : Type*} {I : Finset ι} {f : ι → HMat ℕ → ℝ}
-
-lemma sum (hf : ∀ i ∈ I, IsInk (f i)) : IsInk (fun W => ∑ i ∈ I, f i W) := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simpa using const 0
-  | @insert i I hi ih =>
-    simp_rw [Finset.sum_insert hi]
-    exact (hf i (Finset.mem_insert_self ..)).add (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
-
-lemma prod (hf : ∀ i ∈ I, IsInk (f i)) : IsInk (fun W => ∏ i ∈ I, f i W) := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simpa using const 1
-  | @insert i I hi ih =>
-    simp_rw [Finset.prod_insert hi]
-    exact (hf i (Finset.mem_insert_self ..)).mul (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
 end IsInk
 

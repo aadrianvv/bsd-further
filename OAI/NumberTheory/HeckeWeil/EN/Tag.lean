@@ -105,14 +105,6 @@ lemma tag_left (hf : Uniform f) (B) :
     Gate.act_refl, tensor_zero]
   intro; exact hg _
 
-lemma tag_right (hf : Uniform f) (B) :
-    tag G (B ×ₑ A) (fun a => f a.2) = 0 ⊗ₑ tag G A f := by
-  rw [← Gate.act_swap, ← tag_left G hf]
-  symm
-  apply tag_push
-  · exact hf.comp (uniform_fst _ _)
-  · intro; rfl
-
 lemma tag_prod (hf : Uniform f) {w : B () → β} (hw : Uniform w) :
     tag G (A ×ₑ B) (fun a => (f a.1, w a.2)) = tag G A f ⊗ₑ tag G B w := by
   obtain ⟨_, g, hg⟩ := coords hf
@@ -130,12 +122,6 @@ lemma size_sq_tag (hf : Uniform f) : size (tag G A f) ^ 2 = log (Nat.card α) :=
   change log (Nat.card α) * 1 ^ 2 + 0 ^ 2 = _; ring
 
 end
-
-lemma Sys.h_tag {ι : Type} {ν : ι → ℝ} (S : Sys .single ν) (hf : Uniform f) :
-    S.h (tag S.G A f) = 0 := by
-  obtain ⟨_, g, hg⟩ := coords hf
-  rw [← S.h_act g, act_tag _ g hg, S.h_tensor, ← anchor_zero,
-    (S.good _).anchor, (S.good _).anchor, add_zero]
 
 variable (G) [Conical G]
 

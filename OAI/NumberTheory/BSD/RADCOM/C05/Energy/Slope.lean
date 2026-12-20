@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.Calls
@@ -35,10 +36,6 @@ lemma RelativeLaw.energy_eq (h : d.RelativeLaw) (hb : d.EBase) :
   obtain ⟨hc, hp, _⟩ := h.slope_data hb.bot hb.deg_bot hb.top (fun _ _ => le_top)
   exact energy_eq_of_slope hb h.toFeasible hc hp
 
-lemma RelativeLaw.small_iff_square (h : d.RelativeLaw) (hb : d.EBase) :
-    d.Small ↔ d.slope.Square :=
-  small_iff_square_of_eq (h.energy_eq hb)
-
 lemma Full.energy_eq (h : d.Full) : d.energy = ↑(d.slope.moment2 / 2 : ℝ≥0∞) :=
   energy_eq_of_slope h.eBase h.feasible h.call h.put
 
@@ -47,8 +44,5 @@ lemma Full.small_iff_square (h : d.Full) : d.Small ↔ d.slope.Square :=
 
 lemma Full.eGood_of_square (h : d.Full) (hs : d.slope.Square) : d.EGood :=
   h.eGood (h.small_iff_square.mpr hs)
-
-lemma EFin.energy_eq (h : d.EFin) : d.energy = ↑(d.slope.moment2 / 2 : ℝ≥0∞) :=
-  energy_eq_of_slope h.toEBase h.feasible h.slope_call h.slope_put
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

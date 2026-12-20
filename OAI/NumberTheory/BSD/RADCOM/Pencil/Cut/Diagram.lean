@@ -89,12 +89,6 @@ lemma Stable.detect_iff (hx : F.Stable X) (hu : u ∈ F.dom) (hv : u+d ∈ F.dom
       (F.col u d s t).comap ((F.obj (u+d)).box (F.obj (u+d)) (X (u+d)) (X (u+d))) = X u := by
   rw [detect_iff_col, le_antisymm_iff, and_iff_left (hx.comap_col hu hv hp)]
 
-lemma Stable.generate_iff (hx : F.Stable X) (hv : u+d ∈ F.dom) (hw : u+d+d ∈ F.dom)
-    (hp : T.Pencil d s t) :
-    F.Generate X (u+d) (u+d+d) s t ↔
-      (F.row u d s t).map ((F.obj (u+d)).box (F.obj (u+d)) (X (u+d)) (X (u+d))) = X (u+d+d) := by
-  rw [generate_iff_row, le_antisymm_iff, and_iff_right (hx.map_row hv hw hp)]
-
 lemma detect_bot_iff : F.Detect ⊥ u (u+d) s t ↔ (F.col u d s t).Mono := by
   simp [detect_iff_col, Mono]
 

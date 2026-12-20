@@ -169,11 +169,6 @@ theorem arr_local (u : L P) (v : R P) (i j : I) :
     (left P u * right P v).arr i j = (u i).arr * (v j).arr := by
   rwₒ [arr_mul, arr_left, arr_right, ← comp_mul_comp, comp_id, id_comp]
 
-theorem commute_local (u : L P) (v : R P) : Commute (left P u) (right P v) := by
-  show _ * _ = _
-  ext i j : 1
-  rwₒ [arr_local, arr_mul, arr_left, arr_right, ← comp_mul_comp, comp_id, id_comp]
-
 /-- Two-by-two matrix at the left sites. -/
 def localBlock (u v w z : L P) : L (P*bit) := fun i =>
   let s := (P.l i).twice
@@ -202,12 +197,6 @@ theorem add (hx : x.IsLeft) (hy : y.IsLeft) : (x+y).IsLeft :=
   (left P).range.add_mem hx hy
 
 theorem neg (hx : x.IsLeft) : (-x).IsLeft := (left P).range.neg_mem hx
-
-@[simp] theorem neg_iff : (-x).IsLeft ↔ x.IsLeft := by
-  exact ⟨fun h => by simpa only [neg_neg] using h.neg, neg⟩
-
-theorem mul (hx : x.IsLeft) (hy : y.IsLeft) : (x*y).IsLeft :=
-  (left P).range.mul_mem hx hy
 
 theorem block (ha : a.IsLeft) (hb : b.IsLeft) (hc : c.IsLeft) (hd : d.IsLeft) :
     (block a b c d).IsLeft := by

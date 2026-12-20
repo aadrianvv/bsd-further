@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Basic
@@ -73,10 +74,6 @@ variable (a b : V.Aut)
 def up (X : V.Flag) := b.move X ⊔ a.move X
 def down (X : V.Flag) := b.symm.move X ⊓ a.symm.move X
 def ratio := a⁻¹ * b
-
-@[legal] theorem legal_up : Legal (@up G _ C V) := by unfold up; legal
-@[legal] theorem legal_down : Legal (@down G _ C V) := by unfold down; legal
-@[legal] theorem legal_ratio : Legal (@ratio G _ C V) := by unfold ratio; legal
 
 variable {X : V.Flag}
 theorem up_box {r} (hx : X.box r) : (up a b X).box r :=

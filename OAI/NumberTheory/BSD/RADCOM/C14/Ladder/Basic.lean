@@ -26,17 +26,8 @@ def bump (f : ℝ → α) (a : ℝ) (t : ℝ) : α := f (t-a)
 
 theorem bump_apply (f : ℝ → α) (a t) : bump f a t = f (t-a) := rfl
 
-@[simp] theorem bump_zero (f : ℝ → α) : bump f 0 = f := by
-  ext; rw [bump, sub_zero]
-
 theorem bump_bump (f : ℝ → α) (a b : ℝ) : bump (bump f a) b = bump f (a+b) := by
   ext; simp only [bump, sub_sub, add_comm b a]
-
-@[simp] theorem bump_add (f : ℝ → α) (a t : ℝ) : bump f a (t+a) = f t := by
-  rw [bump, add_sub_cancel_right]
-
-/-- Multiply each score by a positive real. -/
-def stretch (f : ℝ → α) (a : ℝ) (t : ℝ) : α := f (t/a)
 
 section
 variable [Bot α]
@@ -52,10 +43,6 @@ variable {X : α} {f : ℝ → α} {a b t : ℝ}
 theorem Ceil.mono (h : Ceil f a) (hle : a ≤ b) : Ceil f b :=
   fun _ ht => h (hle.trans_lt ht)
 
-theorem Ceil.after (h : Ceil f a) (hf : Stepped f) : after f a = ⊥ := by
-  obtain ⟨_,h',e⟩ := hf.exists_after a
-  exact e.symm.trans (h h')
-
 theorem Ceil.comp (h : Ceil f a) {k r : ℝ → ℝ} (hk : GaloisConnection k r) :
     Ceil (fun t => f (k t)) (r a) :=
   fun _ ht => h (lt_of_not_ge fun h' => ht.not_ge ((hk _ _).mp h'))
@@ -63,12 +50,7 @@ theorem Ceil.comp (h : Ceil f a) {k r : ℝ → ℝ} (hk : GaloisConnection k r)
 theorem Ceil.bump (h : Ceil f a) (b : ℝ) : Ceil (bump f b) (a+b) :=
   fun _ ht => h (lt_sub_iff_add_lt.mpr ht)
 
-theorem Ceil.stretch (h : Ceil f a) (hb : 0 < b) : Ceil (stretch f b) (a*b) :=
-  fun _ ht => h ((lt_div_iff₀ hb).mpr ht)
-
 theorem rung_of_le (X : α) (h : t ≤ a) : rung X a t = X := ite_eq_left h
-
-@[simp] theorem rung_self (X : α) (a) : rung X a a = X := rung_of_le X le_rfl
 
 theorem ceil_rung (X : α) (a) : Ceil (rung X a) a :=
   fun _ h => ite_eq_right h.not_ge
@@ -167,9 +149,6 @@ theorem full_of_le (hf : Ladder X f) (h : g ≤ f) (h' : g a = X) : f a = X :=
   (hf.le a).antisymm (h' ▸ h a)
 
 end Ladder
-
-theorem Ceil.of_le (h : Ceil f a) (hle : g ≤ f) : Ceil g a :=
-  fun _ ht => bot_unique ((hle _).trans_eq (h ht))
 
 theorem ladder_rung (X : α) (a) : Ladder X (rung X a) where
   step := (Stepped.const X).cases_le (Stepped.const ⊥) a

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Testable
 public import OAI.NumberTheory.HeckeWeil.G.Height
@@ -70,7 +71,6 @@ variable [ResetAPI]
 lemma reset_le {A : S.F} (x : S.X A) : S.reset.h x ≤ S.h x :=
   S.feasible.reset_le_wt (fun _ e => e.le)
 
-lemma reset_witnessed : Witnessed S.tests S.reset.h := S.feasible.witnessed
 lemma reset_robust : Robust S.reset := S.feasible.robust
 
 end OAI.NumberTheory.HeckeWeil.G.Stage

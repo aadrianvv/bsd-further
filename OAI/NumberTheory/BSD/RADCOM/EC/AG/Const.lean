@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Around
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Fn
@@ -62,9 +63,6 @@ theorem ProperConnected.of_retract [X.ProperConnected] (i : Y ⟶ X) (p : X ⟶ 
     change s ((i ≫ p).base φ x) = s ((i ≫ p).base φ y) at hh
     rw [h] at hh
     exact hh
-
-theorem ProperConnected.of_iso [X.ProperConnected] (e : X ≅ Y) : Y.ProperConnected :=
-  ProperConnected.of_retract e.inv e.hom e.inv_hom_id
 
 private theorem prod_aux [X.ProperConnected] [Y.ProperConnected] [IsLocalRing A]
     {s : (X.prod Y).Fn} (h : s ∈ (X.prod Y).Reg)

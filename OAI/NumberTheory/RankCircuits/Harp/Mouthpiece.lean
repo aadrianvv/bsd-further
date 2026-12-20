@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -39,31 +40,6 @@ theorem Resonates.costs_toot (r : z.Resonates g P X) (v : Slant I)
   refine (r.costs_peep _ (priced_basic _ _) f.peak_fine ?_).atMatrix ?_
   · intro b i; rw [eq]; exact m b i
   · intro b i j; rw [eq,eq]; trop
-
-theorem Guarded.transport (g : z.Guarded X s q)
-    (h : ∀ (d : ℕˢ) i, ifst i = d • s → z.harp.note i Y = z.harp.note i X) :
-    z.Guarded Y s q ∧ z.toot Y s q = z.toot X s q := by
-  have one : (1 : ℕˢ) • s = s := by standardize; simp
-  have taps (d : ℕˢ) (r : ℝˢ) (i : Hy Bool) :
-      z.tap (d • s) r i Y = z.tap (d • s) r i X := by
-    unfold tap peep
-    rw [Loss.rsum_apply (by legal),Loss.rsum_apply (by legal)]
-    focus_sum
-    intro j
-    unfold chirp
-    split; swap; · rfl
-    have e := h (octave z.E (hval j) * d) (probeNote (up (d • s) (hval j)) i) (by
-      unfold up; standardize; exact (mul_smul ..).symm)
-    simp only [harp_note_apply, noteLine_probe, offset_probe, Scale.res_zero,neg_zero] at e
-    rw [ping, Loss.smul_apply,Loss.smul_apply,Loss.owe_apply,Loss.owe_apply,
-      min_self,e]
-  have le : z.leash s Y = z.leash s X := by
-    rw [leash_apply,leash_apply]
-    focus_sum
-    intro i; exact h 1 _ (by rw [one]; standardize; rfl)
-  refine ⟨⟨g.fine,by rw [le]; exact g.leash,fun i => ?_⟩,?_⟩
-  · rw [← one,taps,one]; exact g.taps i
-  · unfold toot up; rw [taps]
 
 def bite (z : Archive) [z.Ukulele] (s : Rod z.E) (i : Bool) (X) :=
   z.noise (probeLine s (basicPick z.E (std i))) X X

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Rise
@@ -86,8 +87,6 @@ theorem C_close : Close (p.e.s^500) (r.C : ℝ) (r.R/(1+r.t)^8) :=
 theorem palette_le : r.C * (1+r.t)^8 ≤ r.R := (le_div_iff₀ (by grows)).mp r.C_le
 
 theorem cols_pos : 0 < r.cols := by grows
-theorem R_pos : 0 < r.R := by grows
-theorem C_pos : 0 < r.C := by grows
 
 theorem rows_fit : p.rows * r.R ≤ 2*r.I := by
   rw [mul_comm]; exact_mod_cast (le_div_iff₀ (by grows)).mp r.R_le

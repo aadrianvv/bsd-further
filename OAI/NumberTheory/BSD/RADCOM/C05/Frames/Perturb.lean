@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Compass
@@ -178,9 +179,6 @@ theorem dist_f {t : ℝ} (ht : 0 ≤ t) (X Z) :
   unfold H; fun_prop
 
 @[fun_prop] theorem ple_drift : Pleasant (d.drift p C) := by unfold drift; fun_prop
-
-omit [A.Valid] in
-theorem drift_nn (X) : 0 ≤ d.drift p C X := dist_nonneg
 
 theorem norm_Y (X) : ‖d.Y p C X‖ ≤ ‖C X‖ + d.n * p.slope := by
   apply (A.norm_Y _ (d.good p) _).trans_eq

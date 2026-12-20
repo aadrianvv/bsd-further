@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Flag.Mass
@@ -54,8 +55,6 @@ lemma strict (l) : StrictMono (X.μ l) := mass_strict (α_ne p l) (X.cap l)
 
 lemma nn (l) (I : Seg L) : 0 ≤ I.d (X.μ l) :=
   I.d_nonneg (X.strict l).monotone
-
-lemma μ_bot (l) : X.μ l ⊥ = 0 := mass_bot ..
 
 lemma sub : Submod (X.μ none) := by
   intro U V

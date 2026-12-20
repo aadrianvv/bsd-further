@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Natural
 
@@ -26,8 +27,6 @@ def Strict (L : Line X) : Prop :=
 
 namespace Strict
 
-theorem zero : (0 : Line X).Strict := fun _ _ _ _ _ => rfl
-
 theorem add (h : L.Strict) (k : M.Strict) : (L+M).Strict := by
   intro R S f hf x
   rw [add_act, h f hf, k f hf, one_mul]
@@ -43,10 +42,6 @@ theorem sub (h : L.Strict) (k : M.Strict) : (L-M).Strict := by
 theorem nsmul (h : L.Strict) (n : ℕ) : (n • L).Strict := by
   intro R S f hf x
   rw [nsmul_act, h f hf, one_pow]
-
-theorem zsmul (h : L.Strict) (n : ℤ) : (n • L).Strict := by
-  intro R S f hf x
-  rw [zsmul_act, h f hf, one_zpow]
 
 theorem pull (h : L.Strict) (g : Y ⟶ X) : (L.pull g).Strict :=
   fun _ _ f hf x => h f hf (g x)

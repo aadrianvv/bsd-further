@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Red
@@ -237,9 +238,6 @@ theorem clip_le_cap (U : X.Sub) (k : t.Speed) : a.clip U k ≤ a.cap := by
 
 theorem d_le_cap (U : X.Sub) (k : t.Speed := t.fast) : a.d U k ≤ a.cap :=
   (sub_le_self _ (a.clip_bot_nonneg k)).trans (a.clip_le_cap U k)
-
-omit [W.Sound] in
-@[legal] theorem legal_cap : Legal (@cap G _ C _ H t W) := by unfold cap; legal
 
 namespace Best
 variable {a} {U V : X.Sub} {k : t.Speed}

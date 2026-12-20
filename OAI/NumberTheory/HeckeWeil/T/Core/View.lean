@@ -150,10 +150,6 @@ lemma vval_single [DecidableEq X] (V : View E X) (x : X) (a : K) :
   · exact ⟨(), by symm; assumption⟩
   · contradiction
 
-lemma val_single [DecidableEq X] (L : Layout E X) (x : X) (a : K) :
-    p.val L (Pi.single x a) = C.scalar a := by
-  rw [← h.vval_view, h.vval_single]
-
 end Rules
 
 end OAI.NumberTheory.HeckeWeil.T

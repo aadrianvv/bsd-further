@@ -54,26 +54,6 @@ end Kit
 namespace Room
 variable {W : Coh} [W.Core] {G : QGroup} {a : ℕ} (r : Room W G a)
 
-section
-variable [r.QueryLaw]
-
-lemma due_zero (x) : r.due x (0 : I → Pulse) = 0 := by simp [due, toll_zero]
-
-end
-
-lemma query_capacity [r.Atoms] [r.TrialLaw]
-    (x) (t : I ↪ ℕ) {A B : Atom I} {v : Ind I} {k : ℕ} (g : A.Grow B v k)
-    (q : I → Pulse) (hq : ∀ i, (v.ask i).val x = q i) (Y : W.N.Ob) :
-    ((W.D ((r.kit x).board t A * Y).widen).restrict
-        (· ≤ r.query x t A q * (W.νη.ob Y).full)).P .empty (v.b + r.due x q) =
-      len ((r.kit x).atom t B) * Y.rk := by
-  have he : Pens.empty.map W.νη.cut = Pens.empty := by ext i <;> cases i
-  rw [← he, r.query_pressure x t g _ hq Y _ (fun i => Empty.elim i) (lo := 0)]
-  · apply Kit.len_trial_empty
-    rw [← (r.kit x).board_grow t g]
-    exact (r.kit x).atom_le ..
-  · constructor <;> intro i <;> exact Empty.elim i
-
 variable [UPTheory] [r.Atoms]
 
 local notation "Rob" => UP.RepOb (U := NW.ul) (C := fun _ => W.N)

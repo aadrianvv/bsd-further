@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.BoxDefs
@@ -87,10 +88,6 @@ lemma profile_le (z : Z G) : B.profile z ≤ B.h := by
 
 lemma support_profile_subset : (B.profile (G := G)).support ⊆ B.strip :=
   fun _ hz => by_contra (fun h => hz (B.profile_of_notMem h))
-
-lemma support_profile (h : 0 < B.h) : (B.profile (G := G)).support = B.strip :=
-  B.support_profile_subset.antisymm
-    fun _ hz => B.profile.mem_support.mpr ((B.profile_of_mem hz).symm ▸ h)
 
 lemma le_profile_iff {P : Profile G} :
     P ≤ B.profile ↔ P.support ⊆ B.strip ∧ ∀ z, P z ≤ B.h := by
@@ -220,8 +217,6 @@ lemma M_profile : i.M B.profile = B.vol := by
 variable {B} {P : Profile G}
 
 lemma m_le_mass (h : P ≤ B.profile) : i.m P ≤ B.mass := (i.m_mono h).trans (i.m_profile _).le
-
-lemma M_le_vol (h : P ≤ B.profile) : i.M P ≤ B.vol := (i.M_mono h).trans (i.M_profile _).le
 
 lemma nuLo_mul_m_le_M (h : P ≤ B.profile) : B.nuLo * i.m P ≤ i.M P := by
   rw [mul_comm, m, ← smul_eq_mul, ← setIntegral_const]

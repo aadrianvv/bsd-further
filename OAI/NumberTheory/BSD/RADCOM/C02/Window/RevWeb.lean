@@ -43,16 +43,10 @@ def revPt (x : W A) : W.rev A := ⟨x⟩
 
 namespace Reversed
 
-lemma val_act (g : A ⟶ᵍ B) (x : W.rev A) :
-    (g ▷ᵍ x).val = g ▷ᵍ x.val := rfl
-
 lemma val_ten (x : W.rev A) (y : W.rev B) :
     (x ⊗ᵍ y).val = x.val ⊗ᵍ y.val := rfl
 
-lemma val_zero : (0 : W.rev A).val = 0 := rfl
-
 lemma dist_eq (x y : W.rev A) : dist x y = dist x.val y.val := rfl
-lemma size_eq (x : W.rev A) : size x = size x.val := rfl
 
 lemma center (x : W.rev A) : Center x ↔ Center x.val := Iff.rfl
 
@@ -74,12 +68,6 @@ instance : Lat W.rev where
 
 lemma le_iff {x y : W.rev A} : x ≤ y ↔ y.val ≤ x.val := .rfl
 
-lemma len_eq (x : W.rev A) : len x = -len x.val := rfl
-
-lemma gap_eq (x y : W.rev A) : gap x y = gap y.val x.val := Rev.gap_eq ..
-
-lemma val_shift (x : W.rev A) (t) : (shift x t).val = shift x.val (-t) := rfl
-lemma val_anchor (t) : (anchor t : W.rev A).val = anchor (-t) := rfl
 lemma val_inf (x y : W.rev A) : (x ⊓ y).val = x.val ⊔ y.val := rfl
 lemma val_sup (x y : W.rev A) : (x ⊔ y).val = x.val ⊓ y.val := rfl
 
@@ -92,7 +80,6 @@ instance [AllTight W] : AllTight W.rev where
 instance [Conic W] : Conic W.rev where
   cone A := ConeKit.of (Rev (W A))
 
-lemma val_dil [Conic W] (x : W.rev A) (t) : (dil t x).val = dil t x.val := rfl
 end
 
 variable [Copies F]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -89,12 +90,6 @@ variable (E : Env)
 
 @[internal] def strikeCord {E : Env} (v : Cord) (z : GridM E) : Tile ⟶ᵢ Registry E :=
   ★(Rack.strikeCord v z)
-
-theorem strikeCord_apply {E : Env} (v : Cord) (z : GridM E) (b i) :
-    strikeCord v z b i = v b i • z := by standardize; rfl
-
-@[simp] theorem recall_zero : recall E 0 = 0 := by
-  standardize; funext; simp only [Rack.recall,Pi.zero_apply,zero_smul,Finset.sum_const_zero]
 
 theorem recall_add (v w : Cord) :
     recall E (v+w) = recall E v + recall E w := by

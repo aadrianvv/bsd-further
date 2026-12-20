@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Lit
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Zonal
@@ -50,10 +51,6 @@ lemma lit_obj {X : Mold} (h : X.Good ⊤) :
 lemma lit_map {X Y : Mold} {A : X.Mat Y} (h : A.Global ⊤) :
     F.g.arr (W.lit.map A) = V.lit.map A :=
   F.lit.map h
-
-lemma lit_line (d : Bill) :
-    F.c.ob (W.lit.line d) = V.lit.line d :=
-  F.lit.line (by simp)
 
 end Map
 end OAI.NumberTheory.BSD.RADCOM.Coh

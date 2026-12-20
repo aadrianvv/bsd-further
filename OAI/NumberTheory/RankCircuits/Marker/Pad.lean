@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Marker.Plumb
 
@@ -16,10 +17,6 @@ open NSA Growth Matrix
 
 @[simp] theorem pad_bit (x i) : pad x (bitCol i) = 0 := by standardize; rfl
 
-@[simp] theorem pad_add (x y) : pad (x+y) = pad x + pad y := by
-  standardize
-  funext i; cases i <;> simp
-
 @[simp] theorem pad_smul (a : ℝˢ) (x) : pad (a • x) = a • pad x := by
   standardize
   funext i; cases i <;> simp
@@ -32,12 +29,6 @@ open NSA Growth Matrix
   have h : hdot (pad x) (pad x) = hdot x x := by
     standardize; simp [dotProduct,Fintype.sum_sum_type]
   exact sq_eq_sq₀ (hvnorm_nonneg _) (hvnorm_nonneg _) |>.mp (by simpa [hvnorm_sq])
-
-@[simp] theorem wide_pad (u x) :
-    hmvec (hm (wide u)) (pad x) = pad (hmvec (hm u) x) := by
-  standardize
-  rw [panels_val,fromBlocks_mulVec]
-  simp
 
 @[simp] theorem wide_trans_pad (u x) :
     hmvec (htrans (hm (wide u))) (pad x) = pad (hmvec (htrans (hm u)) x) := by

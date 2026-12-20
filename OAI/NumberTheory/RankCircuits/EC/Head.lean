@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Biquad
 
@@ -20,10 +21,6 @@ structure Head (p : F[X]) (n : ℕ) (c : F) : Prop where
 namespace Head
 
 variable {p q : F[X]} {n m : ℕ} {c d : F}
-
-lemma ne (h : Head p n c) (hc : c ≠ 0) : p ≠ 0 := by
-  rintro rfl
-  exact hc (h.coeff.symm.trans (coeff_zero _))
 
 lemma natDegree (h : Head p n c) (hc : c ≠ 0) : p.natDegree = n :=
   le_antisymm h.le (le_natDegree_of_ne_zero (by rwa [h.coeff]))

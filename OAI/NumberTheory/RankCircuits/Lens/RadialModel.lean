@@ -57,9 +57,5 @@ theorem cut_support (h : RadialModel B R s P E)
     rw [e] at u
     rw [bot_unique u,h.bot]; exact bot_le
 
-theorem cut_range (h : RadialModel B R s P E) (x : ℝˢ) : R (P x).range = (E x).range := by
-  apply le_antisymm (h.cut_support le_rfl)
-  simpa [h.top] using h.cut x ⊤
-
 end RadialModel
 end OAI.NumberTheory.RankCircuits.Square

@@ -160,10 +160,6 @@ theorem slice_postHost (a : f.src = s.host) (df : F.Dom f.tgt) :
     F.slice (s.postHost f) = (F.slice s).postHost (F.arr f) :=
   Slice.ext (by simp) rfl rfl (by rwₒ [i_slice,i_postHost,i_postHost,i_slice,arr_comp]) rfl
 
-theorem slice_postObj (a : f.src = s.obj) (df : F.Dom f.tgt) :
-    F.slice (s.postObj f) = (F.slice s).postObj (F.arr f) :=
-  Slice.ext rfl rfl (by simp) rfl (by rwₒ [p_slice,p_postObj,p_postObj,p_slice,arr_comp])
-
 theorem slice_preMid (a : f.tgt = s.mid) (df : F.Dom f.src) :
     F.slice (s.preMid f) = (F.slice s).preMid (F.arr f) :=
   Slice.ext rfl (by simp) rfl

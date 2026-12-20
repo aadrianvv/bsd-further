@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Crown
@@ -45,12 +46,6 @@ lemma of_rows (hm : m ≤ L) {η : ℝ} (e : 4*η*L ≤ exp (-4*g)) {coeff : Fin
       ((hu i).specialize h _ (cmp i) m hm).smul (coeff i)
 
 variable {x p : Fin L → R.A} {y : R.A}
-
-lemma quiet (c : Prefix m g ϖ tint x p y) (h : R.Hue) (cmp : ∀ i, h.Like (x i) (tint i • p i))
-    (hp : ∀ i, h.ink.On (p i)) : h.ink.On y := by
-  obtain ⟨u,pu,e⟩ := c.specialize h cmp
-  exact e.ink (Port.On.sum (fun i _ =>
-    ((pu i).quiet h (hp i)).smul h.ideal.scalar _))
 
 end Prefix
 end Crown

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.Cat.Cut
 public import OAI.NumberTheory.BSD.RADCOM.C14.Ladder.Flags
@@ -36,9 +37,6 @@ theorem inf_delta (N : S.Cut) (cd : C ≤ D) :
 namespace Ladder
 variable (f : Ladder X F)
 include f
-
-theorem total : reward F X = pay (fun t => len (F t)) :=
-  pay_congr fun t => congrArg len (inf_eq_left.mpr (f.le t))
 
 theorem reward_mono (g : Ladder X G) (l : F ≤ G) (cd : C ≤ D) :
     reward F D - reward F C ≤ reward G D - reward G C := by

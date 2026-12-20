@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Dyad
@@ -64,7 +65,6 @@ def error (i : ℕˢ) (e : Template) (t : ℝˢ) :=
   (v.knot e t).d (v.mean i e t)
 
 @[legal] theorem legal_branch : Legal v.branch := by unfold branch; legal
-@[legal] theorem legal_mean : Legal v.mean := by unfold mean; legal
 
 @[trop_trigger error] theorem error_nonneg (i e t) : 0 ≤ v.error i e t := Pt.d_nonneg ..
 

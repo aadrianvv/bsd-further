@@ -20,11 +20,6 @@ open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness MeasureTheory
 variable {C : Sheet} [C.Length] [C.Complete] {X : C.Ob}
   {U : C.Cut} {x y : C.NFlag} {a b : ℝ}
 
-theorem Simple.integrableOn (hx : x.Simple) (f : C.Cut → ℝ) :
-    IntegrableOn (fun t => f (x.cut t)) (Set.Ioc a b) := by
-  flag_at x.host at hx ⊢
-  exact hx.integrableOn (fun U : NC x.host => f U.val)
-
 theorem Simple.integrable (hx : x.Simple) (h : x.host = X) (f : C.Cut → ℝ)
     (hb : f ⊥ = 0) (ht : f X.full = 0) :
     Integrable (fun t => f (x.cut t)) := by
@@ -96,15 +91,6 @@ theorem indic_full (X : C.Ob) : X.indic X.full = X.anchor 1 := by
 theorem pair_full (h : x.host = X) : x.pair (X.indic X.full) = x.mean := by
   rw [indic_full]; flag_at X
   rw [pair_anchor, one_mul]
-
-theorem mean_layer (h : x.host = X) (hx : x.InCap a b) :
-    X.rk * x.mean = a * X.rk + ∫ t in Set.Ioc a b, len (x.cut t) := by
-  rw [← pair_full h, pair_layer h hx le_rfl]
-  simp_rw [show ∀ t, x.cut t ⊓ X.full = x.cut t from fun _ => inf_of_le_left (by wt)]
-  rfl
-
-theorem mean_lipschitz (h : x.host = y.host) : |x.mean - y.mean| ≤ x.d₁ y := by
-  flag_at x.host; exact abs_sub_le_d1 ..
 
 theorem pair_lipschitz (hx : x.host = X) (hy : y.host = X) (h : 0 < X.rk)
     (hu : U ≤ X.full) :

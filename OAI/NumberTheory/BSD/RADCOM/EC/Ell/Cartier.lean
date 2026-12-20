@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.GroupSpace
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Boundary
@@ -32,28 +33,6 @@ theorem cartier_sz_fst (Y : Space A) :
     rw [← mapOne_comp, he, mapOne_id]), isRegular_iff_mem_nonZeroDivisors.mpr hz⟩
 
 variable {E A} [E.Smooth A]
-
-theorem divisor_graph {Y : Space A} (p : Y ⟶ E.X A) :
-    Divisor ((fst _ _ - snd _ _ ≫ p).comap (E.sz A)) (p.pair (𝟙 Y)) where
-  cartier := by
-    let Z := (E.X A).prod Y
-    let e : Z ≅ Z :=
-      { hom := (fst _ _ - snd _ _ ≫ p).pair (snd _ _)
-        inv := (fst _ _ + snd _ _ ≫ p).pair (snd _ _)
-        hom_inv_id := Hom.ext _ _ fun z => Prod.ext (sub_add_cancel z.1 (p z.2)) rfl
-        inv_hom_id := Hom.ext _ _ fun z => Prod.ext (add_sub_cancel_right z.1 (p z.2)) rfl }
-    exact (E.cartier_sz_fst A Y).iso e
-  injective _ _ _ h := congrArg Prod.snd h
-  image z := by
-    rcases z with ⟨x,y⟩
-    have iff : (x - p y).z = 0 ↔ x - p y = 0 := Proj.z_eq_zero _
-    refine iff.trans (sub_eq_zero.trans ?_)
-    constructor
-    · rintro rfl
-      exact ⟨_,rfl⟩
-    · rintro ⟨y',h⟩
-      obtain ⟨rfl,rfl⟩ := Prod.mk.inj h
-      rfl
 
 theorem divisor_point (p : pt A ⟶ E.X A) :
     Divisor ((𝟙 _ - (E.X A).toPt ≫ p).comap (E.sz A)) p where

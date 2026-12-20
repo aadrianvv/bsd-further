@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Liquidity
@@ -75,9 +76,6 @@ lemma Stock.upgrade (hx : x.Stock) (hT : T.Good) : (x.upgrade T).Ready :=
 
 lemma Stock.upgrade_ext (hx : x.Stock) (hT : T.Good) : Extension x (x.upgrade T) id :=
   (hx.attach_ext hT).trans (hx.attach hT).promote_ext
-
-lemma Stock.loss_nonneg (hx : x.Stock) (hT : T.Good) : 0 ≤ x.loss T :=
-  sub_nonneg.mpr ((hx.upgrade_ext hT).H hx.roll (hx.upgrade hT).roll id)
 
 lemma Stock.upgrade_e (hx : x.Stock) (hT : T.Good) :
     (x.upgrade T).e = (x.attach T).e :=

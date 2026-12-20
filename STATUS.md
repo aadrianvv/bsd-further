@@ -103,7 +103,6 @@ The first local commit contains that source unchanged. The pinned environment us
 | Rank routes and local factorization | 13,829 | 1,889,192 | 72,246,989 | 199,776 (9.56%) |
 | Weight raising, capacity and binary matching | 13,826 | 1,888,134 | 72,205,629 | 200,834 (9.61%) |
 | Real Gram rank and determinant cancellation | 13,826 | 1,887,944 | 72,201,714 | 201,024 (9.62%) |
-| Witt laws and interval scores | 13,826 | 1,887,691 | 72,191,438 | 201,277 (9.64%) |
 
 These are cumulative physical source counts, including blank lines and comments. Lake's import parser follows each local module once, starting at the comparator solution. Mathlib, tests, the separate challenge and build tools are excluded. The counts measure source length. They give no estimate of kernel term size or build time.
 
@@ -235,7 +234,6 @@ The local checks used the pinned Lean compiler directly with cached Mathlib arti
 * Through 7bd416b7, [#74](https://github.com/1337isnot1337/bsd-further/pull/74) removed 51 declarations. I found no uses outside the deleted proofs in the compiled reference graph. The contributor reported rebuilding 81 modules. Both weight raising arguments keep the seed level because the later bounds only constrain primes other than 3. Lean checked the changed modules and selected callers, including both weight raising paths, the determinant calculation and the prime selection argument.
 * The capacity and binary matching changes passed focused Lean builds and a combined replay of the final theorem with cached dependencies. The comparison checked 80 expanded declarations against the adapted upstream statements and proof terms. The theorem used only `propext`, `Classical.choice` and `Quot.sound`. A joint rebuild and independent comparison of this revision are still pending.
 * At f8dfba00, the real rank estimate tests the Gram inequality on preimages of an orthonormal basis of the column space. Seven modules and two axiom probes passed. The five-by-five determinant proof keeps its integer multiplier in the quotient and cancels it only after acting on the vector. Lean checked that proof and its use in the frame argument. For [#75](https://github.com/1337isnot1337/bsd-further/pull/75), the contributor reported compiling all 23 changed modules. I checked the declaration headers and reviewed the proof changes, including proofs inside definitions. The import count includes all three changes.
-* Through eb6c8063, the interval score changes passed Lean in the seven edited modules and three C11 callers. The axiom checks covered the clamp, section product and section interval results. The Witt change removes unused fields and lemmas. A search of compiled references found no surviving callers of the 37 removed declarations and fields. PR #76 restores the freshness proof used by width recognition. A full rebuild is pending. A separate experiment removing unused declarations across the proof failed its first build and is excluded from these counts.
 
 ## Reproduction
 

@@ -82,10 +82,6 @@ open HMat
 
 variable {X : QMat ι κ}
 
-theorem IsFullRow.rank_pull (h : X.IsFullRow) (A : HMat ι) :
-    (A.pull X).mat.rank = A.mat.rank := by
-  rw [mat_pull, h.rank_mul, h.adj.rank_mul]
-
 end QMat
 
 namespace HMat
@@ -115,11 +111,6 @@ theorem posDef_pull_iff (ha : 0 ≤ A) :
   rw [posDef_iff_nonneg_and_isFullCol, and_iff_right (pull_nonneg ha X),
     ← rowSpace_eq_top, rowSpace_pull ha, rowSpace_eq_top]
 
-theorem PosDef.rowSpace_pull (ha : A.PosDef) (X : QMat ι κ) :
-    (A.pull X).mat.rowSpace = X.rowSpace := by
-  rw [HMat.rowSpace_pull ha.nonneg, rowSpace_mul_of_isFullCol
-    (posDef_iff_nonneg_and_isFullCol.mp ha).2]
-
 theorem posDef_select_iff (ha : 0 ≤ A) [Finite κ] (f : κ → ι) :
     (A.select f).PosDef ↔ (QMat.select f * A.mat).IsFullRow := by
   rw [← isFullCol_adj, adj_mul, adj_mat, ← posDef_pull_iff ha, pull_adj]
@@ -136,7 +127,6 @@ theorem posDef_pull_pinv (ha : 0 ≤ A) (hx : X.IsFullRow) (h : X.RowLE A.mat) :
   have := hx.finite
   rw [posDef_pull_iff ha]
   exact (h.mul_right X.pinv).isFullCol (by rw [hx.mul_pinv_self]; simp)
-
 
 section Order
 

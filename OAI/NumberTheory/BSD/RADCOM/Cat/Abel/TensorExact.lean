@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Abel.TensorLaws
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Exact
@@ -84,9 +85,6 @@ lemma acts_mul (h : w.Acts I J f a) (k : w.Acts I' J' g b) :
   exact p.checks h.check k.check
 
 lemma ob_one : j.ob 1 = 1 := (w.idx_all 1).symm.trans p.one
-
-lemma ob_mul (X Y) : j.ob (X*Y) = j.ob X * j.ob Y := by
-  rw [← w.idx_all, Tile.all_mul, p.prod, w.idx_all, w.idx_all]
 
 lemma arr_mul (a b : C.Arr) : j.arr (a*b) = j.arr a * j.arr b := by
   have h := w.acts_arr (a.on_self.mul b.on_self)

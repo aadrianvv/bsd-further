@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Trio
@@ -39,9 +40,6 @@ abbrev swing (w) := (z.helm s).glide (T.gun s) x w
 @[legal] theorem legal_roll : Legal (@roll z T) := by unfold roll; legal
 @[legal] theorem legal_swing : Legal (@swing z T) := by unfold swing; legal
 
-lemma roll_eq (k) : T.roll s x k = T.gun s (drive • k) *
-    ((T.gun s (drive • hpNode x))⁻¹ * (z.helm s).shift x (-k) * T.gun s (drive • hpNode x)) := rfl
-
 lemma swing_eq (w) : T.swing s x w = T.roll s x (tickMany w) := rfl
 
 variable {s}
@@ -64,14 +62,6 @@ lemma trio (hs : z.main.Live s) :
   (T.rigged hs).trio T _ _ _ (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
 
 variable {k : Steps z}
-
-lemma gun_eq (k) : T.gun s k = T.cold s (T.rock k) := rfl
-lemma mast_eq (k) : T.mast s k = T.cold s (uniform (T.flag k)) := rfl
-lemma yaw_eq (k) : T.yaw s k = T.cold s (T.pivot k) := rfl
-
-lemma gun_hom (hs : z.main.Live s) (hk : LoadsRaw k) :
-    (T.gun s k).hom = z.main.br s (T.branch (T.rock k)) :=
-  T.cold_hom hs (hk.safe_rock T)
 
 lemma mast_hom (hs : z.main.Live s) (hk : LoadsRaw k) :
     (T.mast s k).hom = z.main.ver s (T.vertical (T.flag k)) :=

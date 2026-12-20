@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Tick
 public import OAI.NumberTheory.RankCircuits.Ramp.Boil
@@ -37,9 +38,6 @@ theorem delta_keyed [HFinite B] (x : Packet E ⟶ᵢ B) :
   standardize; exact fun _ _ h => congrArg Prob.point h
 
 variable {n : ℕˢ} [NeZero n]
-
-theorem salt_boil (x : Packet E ⟶ᵢ HZMod n) (σ : ℝˢ) :
-    salt x σ = boil (fun p => saltCost σ (x p)) := rfl
 
 theorem salt_out (x : Packet E ⟶ᵢ HZMod n) (σ : ℝˢ) :
     out (salt x σ) = HZMod n := boil_out _

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Decode
@@ -23,7 +24,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Trials
 public lemma event_top : event .top = univ := rfl
 public lemma event_bot : event .bot = ∅ := rfl
 public lemma event_inf (e f) : event (.inf e f) = event e ∩ event f := rfl
-public lemma event_sup (e f) : event (.sup e f) = event e ∪ event f := rfl
 
 public lemma measurableSet_event (e) : MeasurableSet (event e) := by
   induction e with

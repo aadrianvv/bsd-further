@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pool.Flags
@@ -64,10 +65,6 @@ theorem high_dim : (z.X H).volumeUnit = (z.X H).dim := by
 
 theorem low_unit : (z.X L).volumeUnit = z.G.res L.mu := by rw [c.low_dim,z.dim_X c.low]
 theorem high_unit : (z.X H).volumeUnit = z.G.res H.mu := by rw [c.high_dim,z.dim_X c.high]
-
-theorem lens_unit (hp : p ∈ z.hits L H) :
-    (z.lensObj .lo L H p).volumeUnit = (z.lensObj .lo L H p).dim := by
-  apply volumeUnit_eq; rw [c.dim_lensObj hp]; rtrop [c.dim_mod hp,HitSide.lo.dim_pos L H p]
 
 end PoolCross
 

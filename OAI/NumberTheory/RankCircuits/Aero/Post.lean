@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Issue
@@ -20,11 +21,6 @@ variable {X Y : Type} {L : Layout S X} {M : Layout S Y} {f : X → A} {g : Y →
 /-- Post an asset on a layout, no scores. -/
 def post (P : Market S K) (L : Layout S X) (f : X → A) : Asset P A :=
   mint P (baseDev L f)
-
-lemma charge_post [Finite X] (T : A →ₗ[K] K) (L : Layout S X) (f) :
-    charge T (post P L f) = embedBot (P.q.val L (fun x => T (f x))) := by
-  rw [post, charge_mint]
-  exact P.base ..
 
 lemma post_eq (e : X ≃ Y) (he : L.Local M e) (hf : ∀ x, f x = g (e x)) :
     post P L f = post P M g :=

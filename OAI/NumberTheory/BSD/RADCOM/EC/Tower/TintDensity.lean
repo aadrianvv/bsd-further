@@ -52,23 +52,6 @@ variable {ι κ C S : Type} [SetLike S ℍ]
 
 namespace QMat
 
-lemma isClosed_graded (K : C → S) (c : ι → C) (d : κ → C)
-    (h : ∀ k, IsClosed (K k : Set ℍ)) : IsClosed {A : QMat ι κ | A.Graded K c d} := by
-  rw [isClosed_iff_frequently]
-  intro A hA
-  change ∃ᶠ x in 𝓝 A, x.Graded K c d at hA
-  constructor
-  · intro i j nz
-    by_contra ne
-    exact nz (isClosed_singleton.mem_of_frequently_of_tendsto
-      (hA.mono fun _ hx => hx.eq_zero ne) (continuous_entry i j).continuousAt)
-  · intro i j
-    exact (h _).mem_of_frequently_of_tendsto
-      (hA.mono fun _ hx => hx.mem i j) (continuous_entry i j).continuousAt
-
-lemma isClosed_tint : IsClosed {A : QMat ℕ ℕ | A.Tint} :=
-  isClosed_graded _ _ _ Color.isClosed_tintCoeff
-
 variable {s : Finset ι} {t : Finset κ}
 
 lemma Graded.mem_closure {A : QMat ι κ} {S' : Type} [SetLike S' ℍ]
@@ -96,10 +79,6 @@ lemma Graded.mem_closure_coeff {A : QMat ι κ} {c : ι → Color} {d : κ → C
 
 variable {s : Finset ℕ}
 
-lemma Tint.mem_closure_allowed {A : QMat ℕ ℕ} (hA : A.Tint) (hs : A.On s) :
-    A ∈ closure {x : QMat ℕ ℕ | x.Allowed ∧ x.On s} :=
-  hA.mem_closure_coeff hs.1 hs.2
-
 lemma TintRay.mem_closure_ray {v : QRow ℕ} {k} (hv : v.TintRay k) (hs : v.Cols s) :
     v ∈ closure {x : QRow ℕ | x.Ray k ∧ x.Cols s} :=
   closure_mono (by rintro x ⟨h,_,hc⟩; exact ⟨h,hc⟩) (hv.mem_closure_coeff v.rows_univ hs)
@@ -107,13 +86,6 @@ lemma TintRay.mem_closure_ray {v : QRow ℕ} {k} (hv : v.TintRay k) (hs : v.Cols
 end QMat
 
 namespace HMat
-
-lemma isClosed_graded (K : C → S) (c : ι → C)
-    (h : ∀ k, IsClosed (K k : Set ℍ)) : IsClosed {A : HMat ι | A.Graded K c} :=
-  (QMat.isClosed_graded K c c h).preimage continuous_mat
-
-lemma isClosed_tint : IsClosed {A : HMat ℕ | A.Tint} :=
-  isClosed_graded _ _ Color.isClosed_tintCoeff
 
 variable {s : Finset ι}
 
@@ -147,12 +119,6 @@ lemma Tint.mem_closure_allowed {A : HMat ℕ} (hA : A.Tint) (hs : A.On s) :
 lemma Tint.mem_closure_width {A : HMat ℕ} (hA : A.Tint) (hs : A.On s) :
     A ∈ closure {x : HMat ℕ | x.Width s} :=
   closure_mono (by rintro x ⟨h,k⟩; exact ⟨h,k⟩) (hA.mem_closure_allowed hs)
-
-lemma closure_width (s : Finset ℕ) :
-    closure {x : HMat ℕ | x.Width s} = {x | x.Tint ∧ x.On s} := by
-  refine Set.Subset.antisymm (closure_minimal ?_ (isClosed_tint.inter (isClosed_on s))) ?_
-  · intro x hx; exact ⟨hx.allowed.tint,hx.on⟩
-  · rintro x ⟨h,hs⟩; exact h.mem_closure_width hs
 
 end HMat
 end OAI.NumberTheory.BSD.RADCOM

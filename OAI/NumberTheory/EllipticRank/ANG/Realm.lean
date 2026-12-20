@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Studio
@@ -134,14 +135,6 @@ lemma const (e : ∀ u v, x u = x v) : Black x := fun _ _ => .const e
 
 lemma zero [Zero A] : Black (0 : E.Ω → A) := const fun _ _ => rfl
 
-lemma map (h : Black x) (f : A → B) : Black (fun u => f (x u)) :=
-  fun _ _ => (h ..).map _
-
-lemma add [Add A] {y : E.Ω → A} (h : Black x) (j : Black y) : Black (x+y) :=
-  fun _ _ => (h ..).add (j ..)
-
-lemma sub [Sub A] {y : E.Ω → A} (h : Black x) (j : Black y) : Black (x-y) :=
-  fun _ _ => (h ..).sub (j ..)
 end Black
 
 namespace Agree

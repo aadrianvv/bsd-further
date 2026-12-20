@@ -47,10 +47,6 @@ lemma map_coeff_coord (M : Matrix m n (Spec A B).Fn) (h : ∀ i j, M i j ∈ (Sp
     (M.map coeff).map (coord A B) = M :=
   Matrix.ext fun i j => coord_coeff (h i j)
 
-lemma eval_map_coeff (M : Matrix m n (Spec A B).Fn) (h : ∀ i j, M i j ∈ (Spec A B).Reg)
-    {S} (x : Spec A B S) : (M.map coeff).map x = M.map (Fn.eval x) :=
-  Matrix.ext fun i j => eval_coeff (h i j) x
-
 lemma isUnit_coord_iff (A : Type) [CommRing A] [Algebra A B] (b : B) :
     IsUnit (coord A B b) ↔ IsUnit b := by
   refine ⟨fun h => ?_, fun h => h.map _⟩

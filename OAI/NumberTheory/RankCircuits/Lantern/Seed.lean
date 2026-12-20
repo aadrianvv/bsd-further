@@ -54,9 +54,6 @@ theorem penRay_eq {X : Packet z.E ⟶ᵢ B} {Y : Packet z.E ⟶ᵢ C} {p}
 
 def back (X : Packet z.E ⟶ᵢ B) := z.enact (z.backCast X)
 
-@[legal] theorem legal_back : Legal (fun B x => z.back (B:=B) x) := by
-  unfold back; legal
-
 @[simp] theorem backCast_apply (X : Packet z.E ⟶ᵢ B) (a) :
     z.backCast X a = z.penBack X (seen a) := by standardize; rfl
 
@@ -93,9 +90,6 @@ theorem penMT_eq {p}
   opack fun a => z.penShadow h (ifst a) (seen a)
 
 def shadowMT (h : IPred Bit) := z.enact (z.shadowCast h)
-
-@[legal] theorem legal_shadowMT : Legal z.shadowMT := by
-  unfold shadowMT; legal
 
 @[simp] theorem shadowCast_apply (h : IPred Bit) (a) :
     z.shadowCast h a = z.penShadow h (ifst a) (seen a) := by standardize; rfl

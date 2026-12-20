@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Agreement
@@ -23,8 +24,6 @@ def Output.Poolpt (o : Output z) (s : Slot) : (z.Pool s).Pt :=
   (z.Pool s).project ((z.main.poolLow s hiSlot).map ((o.Y s).clip amplitude))
     ((Flag.fits_clip (by trop) (by trop)).map _)
 
-@[legal] theorem Output.legal_Poolpt : Legal (@Output.Poolpt z) := by unfold Poolpt; legal
-
 variable [PlaceAPI] {o : Output z} {s : Slot} {a : Flank}
 
 theorem Dawn.Poolpt_low (d : Dawn o) (s) :
@@ -42,12 +41,6 @@ theorem Dawn.Poolpt_high (d : Dawn o) (l : Low s) :
   rtrop -triggers only [d.pool_d₁ l, edge_v (gS_G z)]
 
 variable (r : Region z a)
-
-theorem Dawn.Poolpt (d : Dawn o) :
-    (z.Pool r.s).Projects (r.send.map (o.Y r.slot)) (o.Poolpt r.s) := by
-  cases a
-  · exact d.Poolpt_low _
-  · exact d.Poolpt_high r.low
 
 theorem Dawn.expense (d : Dawn o) (u) :
     r.expense ((o.Y r.slot).cut u) ≤ z.main.G.res (Q 4300) :=

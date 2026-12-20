@@ -135,13 +135,7 @@ section
 
 variable (w : Col r m)
 
-theorem cmp_L (z) : (p.compress w).L z = p.L (plug w z) := rfl
-
-theorem cmp_c (z) : (p.compress w).c z = p.c (plug w z) := rfl
-
 theorem cmp_test (i z) : (p.compress w).test i z = p.test i (plug w z) := rfl
-
-theorem cmp_G (i z) : (p.compress w).G i z = p.G i (plug w z) := rfl
 
 theorem compatible : (p.compress w).Compatible (design p.cxy w) :=
   fun _ => design_vec ..

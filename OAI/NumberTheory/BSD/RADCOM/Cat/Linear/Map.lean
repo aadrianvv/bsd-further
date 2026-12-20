@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Hom
@@ -74,8 +75,6 @@ theorem arr_smul (a : K) (d : F.Dom f.src) (e : F.Dom f.tgt) :
 variable {F}
 theorem Link.arr_sca (l : F.Link) (a : K) :
     l.arr l (l.src.sca a) = l.tgt.sca a := (F.semiLinear_id K).link_sca l a
-theorem Link.arr_sca_of (l : F.Link) (h : X = l.src) (a : K) :
-    l.arr l (X.sca a) = l.tgt.sca a := by subst X; exact l.arr_sca a
 theorem Link.arr_smul (l m : F.Link) (a : K) (t : f :ₒ l.src ⟶ m.src) :
     l.arr m (a • f) = a • l.arr m f := (F.semiLinear_id K).link_smul l m a t
 
@@ -131,50 +130,7 @@ instance [C.Linear ℚ] [D.Linear ℚ] (F : C.Map D) : F.Linear ℚ where
 
 variable (F : C.Map D) [F.PP] [F.Total] [F.Reflects] [F.Full]
 
-def pullCenterOne (z : D.Center) : C.Center where
-  app X := F.liftArr X X (z.app (F.ob X))
-  on _ := by wt
-  natural f := by
-    rwₒ [← F.arr_inj, arr_comp, arr_comp, arr_liftArr, arr_liftArr, z.natural_on
-      (F.arr_on f.on_self)]
-  stable X U u := by
-    rwₒ [← F.cut_le_cut (F.dom_all X), cut_map, arr_liftArr]
-    exact z.stable _ _ (by wt)
-
-theorem arr_pullCenterOne (z : D.Center) (X : C.Ob) :
-    F.arr ((F.pullCenterOne z).app X) = z.app (F.ob X) :=
-  F.arr_liftArr (by wt) (by wt) (by wt)
-
-def pullCenter : D.Center →+* C.Center where
-  toFun := F.pullCenterOne
-  map_zero' := Center.ext fun _ => by
-    rwₒ [← F.arr_inj, arr_pullCenterOne, Center.zero_app, Center.zero_app, arr_zero]
-  map_one' := Center.ext fun _ => by
-    rwₒ [← F.arr_inj, arr_pullCenterOne, Center.one_app, Center.one_app, arr_id]
-  map_add' _ _ := Center.ext fun _ => by
-    rwₒ [← F.arr_inj, arr_pullCenterOne, Center.add_app, Center.add_app, arr_add,
-      arr_pullCenterOne, arr_pullCenterOne]
-  map_mul' _ _ := Center.ext fun _ => by
-    rwₒ [← F.arr_inj, arr_pullCenterOne, Center.mul_app, Center.mul_app, arr_comp,
-      arr_pullCenterOne, arr_pullCenterOne]
-
-theorem arr_pullCenter (z : D.Center) (X : C.Ob) :
-    F.arr ((F.pullCenter z).app X) = z.app (F.ob X) := F.arr_pullCenterOne ..
-
-variable {F} in
-theorem Link.arr_pullCenter (l : F.Link) (z : D.Center) :
-    l.arr l ((F.pullCenter z).app l.src) = z.app l.tgt := by
-  apply Link.arr_eq _ _ (by wt) (by wt)
-  rw [F.arr_pullCenter, z.natural_on l.iso_on]
-
 variable (K) [D.Linear K]
-
-@[instance_reducible] def pullLinear : C.Linear K :=
-  Sheet.Linear.ofScalar (F.pullCenter.comp (D.scalar K))
-
-theorem linear_pull : let := F.pullLinear K; F.Linear K :=
-  let := F.pullLinear K
-  ⟨fun X _ a => F.arr_pullCenter (D.scalar K a) X⟩
 
 end Map
 

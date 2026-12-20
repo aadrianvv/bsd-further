@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Tuner
@@ -54,11 +55,6 @@ lemma port_stable : c.port.Stable := c.regular.port_stable _
 
 lemma full (h : c.I = ⊤) (x) : c.port x :=
   c.regular.univ (by rw [h]; exact u.rational_full) _ x
-
-lemma mono (h : c.I ≤ d.I) : c.port ≤ d.port := by
-  refine Microscope.Stable.mono _ c.regular d.regular ?_
-  rintro _ ⟨n,hn,x,hx,e⟩
-  exact ⟨n,hn,x,h hx,e⟩
 
 lemma product (h : c.I * d.I ≤ f.I) : c.port.Product d.port f.port :=
   Microscope.Stable.product _ c.regular d.regular f.regular (fun _ hx _ hy =>

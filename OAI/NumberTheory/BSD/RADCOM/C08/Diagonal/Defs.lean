@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.KernelDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Cyl.Defs
@@ -42,10 +43,6 @@ theorem le_diag {P} {X : W.G.Cut}
     (h : ∀ ⦃F H⦄, Profile.Rect P F H → X ≤ T.rect S F H) :
     X ≤ T.diag S P :=
   le_ciInf fun b => h b.rect
-
-theorem le_diag_iff {P X} :
-    X ≤ T.diag S P ↔ ∀ ⦃F H⦄, P.Rect F H → X ≤ T.rect S F H :=
-  ⟨fun h _ _ r => h.trans (T.diag_le_rect S r), fun h => T.le_diag S h⟩
 
 theorem diag_antitone : Antitone (T.diag S) := by
   intro P Q h

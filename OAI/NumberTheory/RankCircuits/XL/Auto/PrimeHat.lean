@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Dpos
@@ -101,33 +102,6 @@ lemma hereG_diagA_uniformizer :
     dpos (hereG q (GL2.diagA (uniformizer q))) = (primeHat q)⁻¹ := by
   simp [hereG_diagA_uniformizer]
 
-@[simp] lemma drat_diagA_uniformizer :
-    drat (hereG q (GL2.diagA (uniformizer q))) = primeRat q := by
-  simp [hereG_diagA_uniformizer]
-
-lemma irat_primeD :
-    irat (QG.primeD q) =
-      hereG q (GL2.diagD (uniformizer q)) * ig (KA.diagD (primeHat q)) := by
-  apply GA.ext
-  intro l
-  rw [evG_irat, qrat_primeD]
-  rcases eq_or_ne l q with rfl|h
-  · simp
-  · simp [h, kinUnit_primeHat h]
-
-lemma hereG_diagD_uniformizer :
-    hereG q (GL2.diagD (uniformizer q)) =
-      irat (QG.primeD q) * (ig (KA.diagD (primeHat q)))⁻¹ := by
-  rw [irat_primeD, mul_inv_cancel_right]
-
-@[simp] lemma dpos_diagD_uniformizer :
-    dpos (hereG q (GL2.diagD (uniformizer q))) = (primeHat q)⁻¹ := by
-  simp [hereG_diagD_uniformizer]
-
-@[simp] lemma drat_diagD_uniformizer :
-    drat (hereG q (GL2.diagD (uniformizer q))) = primeRat q := by
-  simp [hereG_diagD_uniformizer]
-
 lemma irat_primeScalar :
     irat (QG.scalar (primeRat q)) =
       hereG q (GL2.scalar (uniformizer q)) * ig (KA.scalar (primeHat q)) := by
@@ -137,18 +111,5 @@ lemma irat_primeScalar :
   rcases eq_or_ne l q with rfl|h
   · simp
   · simp [h, kinUnit_primeHat h]
-
-lemma hereG_scalar_uniformizer :
-    hereG q (GL2.scalar (uniformizer q)) =
-      irat (QG.scalar (primeRat q)) * (ig (KA.scalar (primeHat q)))⁻¹ := by
-  rw [irat_primeScalar, mul_inv_cancel_right]
-
-@[simp] lemma dpos_scalar_uniformizer :
-    dpos (hereG q (GL2.scalar (uniformizer q))) = (primeHat q ^ 2)⁻¹ := by
-  simp [hereG_scalar_uniformizer]
-
-@[simp] lemma drat_scalar_uniformizer :
-    drat (hereG q (GL2.scalar (uniformizer q))) = primeRat q ^ 2 := by
-  simp [hereG_scalar_uniformizer]
 
 end OAI.NumberTheory.RankCircuits.XL.Auto

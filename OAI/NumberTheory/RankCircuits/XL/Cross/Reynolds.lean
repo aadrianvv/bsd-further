@@ -114,20 +114,6 @@ theorem reynolds (hu : TameLevel p U) (hv : TameLevel p V)
   simpa only [map_inv, inv_inv] using
     C.reynolds_inv hu hv le norm (inverse_reps r (normalizes_ka norm))
 
-/-- More directly, traces even without normality. -/
-theorem lift_trace (hu : TameLevel p U) (hv : TameLevel p V)
-    (le : V ≤ U) (r : Reps U.ka V.ka g)
-    (m : ℕ) {x : SymH p t} (hx : Fixed U x) (ex : (p.val ^ m : ℕ) • x = 0) :
-    ∃ y, Fixed V y ∧ (p.val ^ m : ℕ) • y = 0 ∧ ∑ i, ig (g i) • y = x := by
-  obtain ⟨κ,_,k,s⟩ := compact_reps hu.good
-  refine ⟨∑ j, C.put hv (edge (k j)) (jumpN p (k j) x),
-    Fixed.fintype_sum (fun _ => C.fixed _ _ _), ?_, ?_⟩
-  · simp only [Finset.smul_sum, ← map_nsmul, ex, map_zero, Finset.sum_const_zero]
-  · simp only [Finset.smul_sum]
-    rw [Finset.sum_comm]
-    simp only [C.trace_left hu hv le r.ig_map]
-    exact C.expansion hu s hx
-
 end Columns
 
 end OAI.NumberTheory.RankCircuits.XL.Cross

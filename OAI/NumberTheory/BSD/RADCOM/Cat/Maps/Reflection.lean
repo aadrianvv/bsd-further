@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.PP
 
@@ -71,31 +72,15 @@ theorem cut_inj (l : F.Link) (u : U ≤ l.src.full) (v : V ≤ l.src.full) :
   ⟨fun h => le_antisymm ((l.cut_le_cut u).mp h.le) ((l.cut_le_cut v).mp h.ge),
     congrArg l.cut⟩
 
-theorem mono_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
-    (l.arr m f).Mono ↔ f.Mono := by
-  unfold Mono
-  rwₒ [← cut_ker, ← l.cut_bot, cut_inj]
-
 theorem epi_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
     (l.arr m f).Epi ↔ f.Epi := by
   unfold Epi
   rwₒ [← cut_im, tgt_arr, ← m.cut_full_of h.tgt, cut_inj]
 
-theorem iso_arr_iff (l m : F.Link) (h : f :ₒ l.src ⟶ m.src) :
-    (l.arr m f).Iso ↔ f.Iso :=
-  and_congr (mono_arr_iff l m h) (epi_arr_iff l m h)
-
 theorem exact_arr_iff (l m n : F.Link) (hf : f :ₒ l.src ⟶ m.src) (hg : g :ₒ m.src ⟶ n.src) :
     Exact (l.arr m f) (m.arr n g) ↔ Exact f g := by
   refine ⟨fun h => ⟨by wt, ?_⟩, exact_arr l m n hf hg⟩
   rwₒ [← m.cut_inj, cut_im l, cut_ker _ n, h.eq]
-
-theorem shortExact_arr_iff (l m n : F.Link)
-    (hf : f :ₒ l.src ⟶ m.src) (hg : g :ₒ m.src ⟶ n.src) :
-    ShortExact (l.arr m f) (m.arr n g) ↔ ShortExact f g :=
-  ⟨fun h => ⟨(exact_arr_iff l m n hf hg).mp h.toExact, (mono_arr_iff l m hf).mp h.mono,
-    (epi_arr_iff m n hg).mp h.epi⟩,
-    shortExact_arr l m n hf hg⟩
 
 theorem isGraph_cut_iff (l m : F.Link) (u : U ≤ (l.src ⊞ m.src).full) :
     l.tgt.IsGraph m.tgt ((l ⊞ m).cut U) ↔ l.src.IsGraph m.src U := by
@@ -228,10 +213,6 @@ theorem arr_liftArr [F.Full] (d : F.Dom X) (e : F.Dom Y) {g}
     (t : g :ₒ F.ob X ⟶ F.ob Y) : F.arr (F.liftArr X Y g) = g :=
   F.arr_liftArr_of_exists (F.arr_surj d e t)
 
-theorem liftArr_arr [F.Faithful] (d : F.Dom X) (e : F.Dom Y) (s : f :ₒ X ⟶ Y) :
-    F.liftArr X Y (F.arr f) = f :=
-  (F.arr_inj (by wt) (by wt) (by wt)).mp (F.arr_liftArr_of_exists ⟨f, s, rfl⟩)
-
 section
 variable [F.PP]
 
@@ -267,10 +248,6 @@ theorem arr_liftArr_of_exists (l m : F.Link) {g}
 theorem arr_liftArr [F.Full] (l m : F.Link) {g} (t : g :ₒ l.tgt ⟶ m.tgt) :
     l.arr m (l.liftArr m g) = g := l.arr_liftArr_of_exists m (l.arr_surj m t)
 
-theorem liftArr_arr [F.Faithful] (l m : F.Link) (s : f :ₒ l.src ⟶ m.src) :
-    l.liftArr m (l.arr m f) = f :=
-  (l.arr_inj m (by wt) s).mp (l.arr_liftArr_of_exists m ⟨f, s, rfl⟩)
-
 variable [F.PP]
 
 @[no_expose] def liftCut (l : F.Link) : D.Cut → C.Cut := pickCut l.src l.cut
@@ -282,9 +259,6 @@ theorem cut_liftCut_of_exists (l : F.Link) {W} (h : ∃ U, U ≤ l.src.full ∧ 
 theorem cut_liftCut [F.CutSurj] (l : F.Link) {W} (w : W ≤ l.tgt.full) :
     l.cut (l.liftCut W) = W := l.cut_liftCut_of_exists (l.cut_surj w)
 
-theorem liftCut_cut [F.Reflects] (l : F.Link) (u : U ≤ l.src.full) :
-    l.liftCut (l.cut U) = U :=
-  (l.cut_inj (by wt) u).mp (l.cut_liftCut_of_exists ⟨U, u, rfl⟩)
 end Link
 
 /-- Pick a link with given target, if one exists. -/
@@ -292,9 +266,6 @@ def liftLink (Z : D.Ob) : F.Link := Classical.epsilon fun l => l.tgt = Z
 
 theorem tgt_liftLink_of_exists {Z : D.Ob} (h : ∃ l : F.Link, l.tgt = Z) :
     (F.liftLink Z).tgt = Z := Classical.epsilon_spec h
-
-@[simp, wt] theorem tgt_liftLink [F.EssSurj] (Z : D.Ob) : (F.liftLink Z).tgt = Z :=
-  F.tgt_liftLink_of_exists (EssSurj.ess_surj Z)
 
 /-! ## Instances -/
 

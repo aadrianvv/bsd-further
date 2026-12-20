@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Basic
@@ -46,20 +47,6 @@ theorem FreeF.toRegularF (hx : W.FreeF A x) : W.RegularF A x :=
 
 theorem TestF.toStepF (hx : W.TestF A x) : W.StepF A x :=
   ⟨hx.toRegularF, hx.simple⟩
-
-theorem RegularF.wt_iff :
-    W.RegularF A x ↔ x.host = W.H A ∧ W.Bundle A ∧ ∀ t, W.Regular A (x.cut t) :=
-  ⟨fun h => ⟨h.host,h.bundle,h.regular⟩, fun h => ⟨h.1,h.2.2⟩⟩
-
-theorem FreeF.wt_iff :
-    W.FreeF A x ↔ x.host = W.H A ∧ W.Neutral A ∧ ∀ t, W.Free A (x.cut t) :=
-  ⟨fun h => ⟨h.host,h.neutral,h.free⟩, fun h => ⟨h.1,h.2.2⟩⟩
-
-theorem StepF.wt_iff : W.StepF A x ↔ x.Simple ∧ W.RegularF A x :=
-  ⟨fun h => ⟨h.simple,h.toRegularF⟩, fun h => ⟨h.2,h.1⟩⟩
-
-theorem TestF.wt_iff : W.TestF A x ↔ x.Simple ∧ W.FreeF A x :=
-  ⟨fun h => ⟨h.simple,h.toFreeF⟩, fun h => ⟨h.2,h.1⟩⟩
 
 attribute [wt_fwd] RegularF.host RegularF.bundle RegularF.regular
 attribute [wt_fwd] FreeF.host FreeF.neutral FreeF.free

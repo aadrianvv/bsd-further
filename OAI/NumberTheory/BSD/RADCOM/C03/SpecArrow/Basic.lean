@@ -287,15 +287,6 @@ theorem spec_comap_of_epi (s : v.Specializes h A B f f') (e : v.Extended)
   rwₒ [Charge.gap, Charge.gap, inf_of_le_right, inf_of_le_right, sub_le_sub_iff_left] at gaple
   exact v.eq_of_charge_red (A := A) s.nonneg (by wt) (s.spec_comap_le e hy) gaple
 
-theorem mono (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
-    (m : f'.Mono) : f.Mono := by
-  have le := s.spec_ker_le e
-  rw [m.ker, le_bot_iff] at le
-  have x : v.Dom A f.ker := by wt
-  have d := x.charge_spec s.nonneg
-  rw [le, W.charge.zero] at d
-  exact Cut.len_eq_zero.mp ((mul_eq_zero.mp d.symm).resolve_left (mul_pos v.pos hp).ne')
-
 theorem epi (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
     (i : f'.Epi) : f.Epi := by
   have y : v.Dom B f.im := by wt
@@ -306,10 +297,6 @@ theorem epi (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
     (s.right.dom_full v).charge_spec s.nonneg] at d
   exact eq_of_len_eq f.im_le_full (s.on.tgt.symm ▸
     mul_left_cancel₀ (mul_pos v.pos hp).ne' d.symm)
-
-theorem iso (s : v.Specializes h A B f f') (e : v.Extended) (hp : 0 < h)
-    (i : f'.Iso) : f.Iso :=
-  ⟨s.mono e hp i.mono, s.epi e hp i.epi⟩
 
 end Specializes
 
@@ -368,15 +355,6 @@ theorem specializable_of_epi (s : v.Specializes h A B f f') (e : v.Extended)
   rwₒ [← map_comp, fst_plus, map_comp, s.on'.src, src_id, t.total,
     map_full, i.im, s.on'.tgt] at k
   exact k
-
-theorem of_mono (t : v.Specializes h B C g g') (e : v.Extended)
-    (hf : f :ₒ W.η.ob A ⟶ W.η.ob B) (hf' : f' :ₒ v.red h A ⟶ v.red h B)
-    (m : g'.Mono) (s : v.Specializes h A C (g ⊚ f) (g' ⊚ f')) :
-    v.Specializes h A B f f' := by
-  obtain ⟨r,u⟩ := t.specializable_of_mono e hf m s.specializable
-  have k := s.unique (t.comp u e)
-  have eq : f' = r := m.cancel (by wt) (by wt) k
-  rwa [eq]
 
 theorem of_epi (s : v.Specializes h A B f f') (e : v.Extended)
     (hg : g :ₒ W.η.ob B ⟶ W.η.ob C) (hg' : g' :ₒ v.red h B ⟶ v.red h C)

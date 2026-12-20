@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Rack
 public import OAI.NumberTheory.EllipticRank.FQ.Press.Shear
@@ -30,11 +31,6 @@ def charge (g : Guard (abc z)) :=
 
 theorem reads (hg : (stock z).Ok g) : Reads z ω (invoice v g) (charge ω v g) :=
   (good_panel _ _ (free_back ω v hg).ok.1 hg).reads _
-
-theorem legal_charge :
-    Legal (fun (v : Mode z) g (_ : (stock z).Ok g) => charge ω v g) := by
-  legal_intro P v hv g hg h hh
-  exact plot_reads (r := fun i => invoice (v i) (g i)) (by legal) (fun i => reads ω _ (h i))
 
 variable {ω v} {p : Firing x} {q : Firing y}
 

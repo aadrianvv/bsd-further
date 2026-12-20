@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Cursor
 
@@ -28,7 +29,6 @@ variable {plain : Bool} (z : Plates plain)
 /-- Pack digits into an integer width. -/
 def parcel (k : ℕˢ) [z.G.Small (HFin k)] : (z.V 1).pow (HFin k) ⟶ₕ z.V k :=
   Hom.copi fun i => z.vx 1 k (z.parcelNo (hval i))
-@[legal] lemma legal_parcel : Legal z.parcel := by unfold parcel; legal
 
 end Plates
 

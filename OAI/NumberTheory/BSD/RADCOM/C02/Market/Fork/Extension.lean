@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Budget
@@ -450,11 +451,6 @@ lemma Extension.trans {Ω'' γ : Type} [Finite Ω''] [Nonempty Ω'']
 
 lemma Extension.cap (h : x.Extension y f) (hx : x.Ready) (hy : y.Ready) :
     hx.cap ≤ hy.cap := hx.cap_mono hy (fun _ hz => h.mono hz)
-
-lemma Extension.H (h : x.Extension y f) (hx : x.Roll) (hy : y.Roll)
-    {A : Type} (g : β → A) : y.H g ≤ x.H (g ∘ f) := by
-  rw [← (prod_unit_iso x).H hx (g ∘ f), ← (prod_unit_iso y).H hy g]
-  exact h.dom ready_unit _
 
 /-- Trial with independent clocks in a product. -/
 def duet (x : XReel C Ω α) (y : XReel C Ω' β) (T : XCfg S K (α × β)) (s t : Clock) :=

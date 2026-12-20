@@ -79,9 +79,6 @@ end
 def twist (a : Site) (w : BVec) : Twist :=
   ⟨_, _, (isMat_thetaMat p.fee_symm).pull_path a w⟩
 
-omit [Fintype I] in
-theorem deg_twist (a w) : (p.twist a w).deg = qval p.fee w := rfl
-
 theorem pull_line (a w b) :
     (p.line A b).pull (path a w) =
       A.curveLine (p.matrix *ᵥ w) (affT 0 p.matrix a) (p.twist a w).L b := by

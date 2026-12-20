@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Clock
 public import OAI.NumberTheory.EllipticRank.SAM.Balance
@@ -25,11 +26,6 @@ theorem descend (f : ℕˢ → G.R) (hn : (n : ℝˢ) ≼ₐ[(c.q : ℝˢ)] 1)
   focus_sum +side
   · intro i; trop only [step (hval i) (by standardize; exact i.isLt)]
   all_goals first | legal | (change G.res _ ≼ₐ[c.d] _; rw [hcard_hFin]; rtrop)
-
-theorem ascend (f : ℕˢ → G.R) (hn : (n : ℝˢ) ≼ₐ[(c.q : ℝˢ)] 1)
-    (step : ∀ i < n, f i ≤ₐ[c.d] f (i+1)) (lf : Legal f := by legal) :
-    f 0 ≤ₐ[c.d] f n := by
-  trop only [descend c (fun i => -f i) hn (fun i h => by trop only [step i h])]
 
 private theorem power_range {a : ℝˢ} (i : ℕˢ) (l : 0 ≤ a) (r : a ≤ 1) :
     0 ≤ a^i ∧ a^i ≤ 1 := by standardize with l r; exact ⟨pow_nonneg l _,pow_le_one₀ l r⟩

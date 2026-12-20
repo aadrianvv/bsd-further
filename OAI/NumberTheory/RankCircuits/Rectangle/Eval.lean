@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station refactoring. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.SlotOrder
@@ -140,13 +141,6 @@ theorem ev_pair_dim_mass {s t x} (hs : z.Live s) (ht : z.Live t)
   rw [← d, Hom.rank]
   apply add_left_cancel (a := (Hom.pi f).ker.dim)
   rw [Hom.dim_ker_add_range, ker, Hom.dim_ker_add_range]
-
-theorem ev_pair_inj {s t x} (hs : z.Live s) (ht : z.Live t)
-    (hx : z.Width x) (apart : s.Apart t)
-    (h : x ≤ₐ[z.G.v] s.mu + t.mu) :
-    ((z.ev s x).pair (z.ev t x)).Injective := by
-  rw [Hom.injective_iff_dim_le_rank, z.ev_pair_dim_mass hs ht hx apart, z.dim_V_mass hx]
-  exact mul_le_mul_of_nonneg_left (le_min le_rfl (by rtrop)) z.unit_nonneg
 
 theorem ev_pair_surj {s t x} (hs : z.Live s) (ht : z.Live t)
     (hx : z.Width x) (apart : s.Apart t)

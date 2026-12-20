@@ -137,15 +137,6 @@ lemma dew_eq (q : Primes) (n : ℕ) (T : ℤ_[q] × ℤ_[q]) :
     dew q n T =
       if Auto.residue q n T.2 = 0 then 1 - ZMod.stdAddChar (Auto.residue q n T.1) else 1 := rfl
 
-lemma dew_eq_zero {q : Primes} {n : ℕ} {T : ℤ_[q] × ℤ_[q]} :
-    dew q n T = 0 ↔ Auto.residue q n T.1 = 0 ∧ Auto.residue q n T.2 = 0 := by
-  rw [dew_eq]
-  split
-  next h =>
-    rw [and_iff_left h, sub_eq_zero, eq_comm,
-      ← AddChar.map_zero_eq_one (ZMod.stdAddChar (N := q.val ^ n)), ZMod.injective_stdAddChar.eq_iff]
-  next h => simp [h]
-
 /-- The unit ball induced on a subfield, as an ambient set. -/
 def closedUnit (L : Subfield X) (v : AbsoluteValue X ℝ) : Set X :=
   {x | x ∈ L ∧ v x ≤ 1}

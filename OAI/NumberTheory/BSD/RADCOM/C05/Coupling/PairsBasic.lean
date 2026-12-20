@@ -50,13 +50,6 @@ theorem axisSet_mono (c) : Monotone (p.axisSet c) :=
 theorem axes_mono : Monotone p.axes :=
   fun _ _ h => Finset.union_subset_union (p.axisSet_mono _ h) (p.axisSet_mono _ h)
 
-@[simp] theorem axisSet_zero (c) : p.axisSet c 0 = ∅ := by simp [axisSet]
-@[simp] theorem axes_zero : p.axes 0 = ∅ := by simp [axes]
-
-theorem axisSet_succ (c n) :
-    p.axisSet c (n+1) = insert (p.axis c n) (p.axisSet c n) := by
-  simp [axisSet, Finset.range_add_one]
-
 theorem range_axis_fin (c n) :
     Set.range (fun i : Fin n => p.axis c i) = ↑(p.axisSet c n) :=
   Set.ext fun _ => mem_axisSet_fin.symm
@@ -64,13 +57,6 @@ theorem range_axis_fin (c n) :
 variable {p}
 
 theorem work_subset (p : Pairs) (pool) : p.work pool ⊆ pool := fun _ hi => hi.1
-
-theorem disjoint_axes {s : Finset ℕ} (hs : ↑s ⊆ p.work pool) (n) :
-    Disjoint s (p.axes n) := by
-  refine Finset.disjoint_left.mpr ?_
-  intro i hi hj
-  obtain ⟨c, a, _, rfl⟩ := mem_axes_iff.mp hj
-  exact (hs hi).2.2 _ _ rfl
 
 namespace Valid
 

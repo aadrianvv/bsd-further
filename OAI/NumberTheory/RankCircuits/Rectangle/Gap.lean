@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station refactoring. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Fare
@@ -52,16 +53,6 @@ private theorem mdiv (s : Slot) :
 /-- Sufficient shift gap from any mode into any mode. -/
 @[internal,trop_unfold] def toll (s : Slot) (p : HPrime) :=
   z.fare p (z.ratioBill s) + z.fare p (z.sepBill s p)
-
-theorem toll_le {p} (hp : z.Has p) (s : Slot) :
-    z.toll s p ≤ₐ[z.G.v] s.t * (2 * z.k.diff p + 3 * p.log) := by
-  have b : z.toll s p ≤ s.t * (2 * z.k.diff p + 3 * p.log) +
-      1/(z.n:ℝˢ) * (2 * z.k.diff p + 3 * p.log) := by
-    rw [toll, fare_eq]
-    exact le_trans (add_le_add
-      (mul_le_mul_of_nonneg_right (z.ratioBill_load s).2 p.log_pos.le)
-      (z.sepBill_le s p).2) (le_of_eq (by ring))
-  trop [z.log_mod p hp]
 
 /-- Number of turns for a mode gap. -/
 @[internal] def gapBill (s : Slot) (p : HPrime) (m n : Mode) :=

@@ -132,9 +132,6 @@ lemma star_apply (A : Amp G) (hf : Continuous f) :
 lemma Within.star (h : A.Within s) : (star A).Within (s⁻¹) :=
   (h.mirror.push _).mono (by rintro _ ⟨x,hx,rfl⟩; simpa)
 
-lemma Bound.star (h : A.Bound C s) : (star A).Bound C (s⁻¹) :=
-  (h.mirror.push _).mono le_rfl (by rintro _ ⟨x,hx,rfl⟩; simpa)
-
 lemma Within.commute_of_point (h : A.Within s) (e : ∀ x ∈ s, Commute (point x) B) :
     Commute A B := by
   show A*B=B*A

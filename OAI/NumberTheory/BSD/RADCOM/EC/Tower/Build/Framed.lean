@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Group
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Canon
@@ -58,8 +59,6 @@ lemma map_map (hf : f.Additive) (hg : g.Additive) :
 
 lemma map_congr {f' : X ⟶ Y} {hf : f.Additive} {hf' : f'.Additive} (e : f = f') :
     p.map hf = p.map hf' := by cases e; rfl
-
-lemma map_id : p.map .id = p := rfl
 
 def eval (L : Line X) : X.Fn →ₗ[K] K where
   toFun s := s p.val / p.basis L

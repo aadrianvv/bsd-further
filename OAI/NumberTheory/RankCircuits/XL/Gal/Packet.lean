@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Color
@@ -24,10 +25,6 @@ structure Lifting (r : Resid χ) where
 namespace Lifting
 
 variable {r : Resid χ}
-
-theorem ext {V W : Lifting r} (h : ∀ g, V.rho g = W.rho g) : V = W := by
-  have he := DFunLike.ext _ _ h
-  cases V; cases W; cases he; rfl
 
 variable (V : Lifting r)
 
@@ -85,8 +82,6 @@ lemma Tame.res (h : V.Tame) : r.Tame := by
   intro g hg
   exact (V.reduction g).unique (by rw [h g hg]; exact .one)
 
-lemma Ur.tame (h : V.Ur) : V.Tame := fun g hg => h g (wild_le_inertia q hg)
-
 lemma Ur.finIn (h : V.Ur) : V.FinIn :=
   (Set.finite_singleton 1).subset (Set.range_subset_iff.mpr fun g =>
     Set.mem_singleton_iff.mpr (h _ g.property))
@@ -134,10 +129,6 @@ structure Packet (a : Anchor p) extends Lifting a.bar where
 namespace Packet
 
 variable {a : Anchor p}
-
-theorem ext {V W : Packet a} (h : ∀ g, V.rho g = W.rho g) : V = W := by
-  have he := Lifting.ext h
-  cases V; cases W; cases he; rfl
 
 variable (V : Packet a)
 

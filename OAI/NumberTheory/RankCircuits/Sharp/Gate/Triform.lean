@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Knife
@@ -23,13 +24,6 @@ variable {α : Type*}
 
 lemma tray_eta (x : Trio α) : tray (x 0) (x 1) (x 2) = x := by
   funext i; fin_cases i <;> rfl
-
-lemma in_tray {a b c : α} {P : α → Prop} (ha : P a) (hb : P b) (hc : P c) :
-    ∀ j, P (tray a b c j) := by
-  intro j; fin_cases j
-  · exact ha
-  · exact hb
-  · exact hc
 
 lemma three {P : Fin 3 → Prop} (a : P 0) (b : P 1) (c : P 2) : ∀ i, P i := by
   intro i; fin_cases i

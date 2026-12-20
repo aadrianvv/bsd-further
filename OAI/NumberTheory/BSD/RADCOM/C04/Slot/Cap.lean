@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Rect
@@ -84,12 +85,6 @@ theorem Tight.val (hx : m.Tight x) (hy : m.Tight y) :
     m.low x + m.low y = m.low (x ⊔ y) + m.low (x ⊓ y) := by
   apply le_antisymm (m.sup_low ..)
   exact (add_le_add (m.le _) (m.le _)).trans (by rw [hx,hy]; exact m.sup_high ..)
-
-theorem Tight.sup (hx : m.Tight x) (hy : m.Tight y) : m.Tight (x ⊔ y) := by
-  have := hx.val hy
-  unfold Tight at *
-  apply le_antisymm (m.le _)
-  linarith [m.sup_high x y, m.le (x ⊓ y)]
 
 end Mask
 

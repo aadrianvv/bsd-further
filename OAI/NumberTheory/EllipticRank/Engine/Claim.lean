@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Rewrite
 public import OAI.NumberTheory.EllipticRank.Engine.Splice
@@ -68,8 +69,6 @@ theorem mem_load {c} {g} : c ∈ u ▷ g ↔ ∃ c' ∈ g, u.run c' = c := by
 
 theorem run_mem {g} {c} (h : c ∈ g) : u.run c ∈ u ▷ g := u.mem_load.mpr ⟨_,h,rfl⟩
 
-@[simp] theorem load_bot : u ▷ ⊥ = ⊥ := by standardize; exact Finset.image_empty ..
-
 @[simp] theorem load_sup (g h) : u ▷ (g ⊔ h) = u ▷ g ⊔ u ▷ h := by
   standardize; exact Finset.image_union ..
 
@@ -107,8 +106,6 @@ variable (g h : Guard s) (d e : ℝˢ)
 
 theorem mem_shift {c} : c ∈ g.shift d ↔ ∃ b ∈ g, Claim.shift b d = c := by
   standardize; exact Finset.mem_image
-
-@[simp] theorem bot_shift : (⊥ : Guard s).shift d = ⊥ := by standardize; exact Finset.image_empty ..
 
 @[simp] theorem sup_shift : (g ⊔ h).shift d = g.shift d ⊔ h.shift d := by
   standardize; exact Finset.image_union ..

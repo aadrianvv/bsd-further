@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Hop
 public import OAI.NumberTheory.EllipticRank.Engine.ModelAPI
@@ -59,9 +60,6 @@ theorem run_run : e.run (d.run a) = (d+e).run a := by
   obtain ⟨x,h,rfl⟩ := H.rep_pin a; obtain ⟨y,k,rfl⟩ := H.rep_pin c
   rw [← h.pin_add k,d.run_pin (h.add k),d.run_pin h,d.run_pin k,
     Op.act_add,(h.hop d.mod).pin_add (k.hop d.mod)]
-
-@[simp] theorem run_zero : d.run (0 : H.model.Pin o A) = 0 := by
-  simpa using d.run_add (0 : H.model.Pin o A) 0
 
 @[simp] theorem run_sub : d.run (a-c) = d.run a - d.run c := by
   rw [eq_sub_iff_add_eq,← run_add,sub_add_cancel]

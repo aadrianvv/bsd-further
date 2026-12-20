@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.Lab
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.CutFacts
@@ -106,7 +107,6 @@ def e := x.op 1
 lemma op_eq (f) : x.op f = x.word.cyl (x.lift f) := rfl
 
 lemma e_op (f) : x.e * x.op f = x.op f := by rw [e, ← map_mul, one_mul]
-lemma op_e (f) : x.op f * x.e = x.op f := by rw [e, ← map_mul, mul_one]
 
 lemma full_op (v : Word C) (f) : (full v).op f = v.cyl f := by
   suffices h : (full v).lift f = f by exact congrArg v.cyl h

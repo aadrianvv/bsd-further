@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Reads
@@ -65,9 +66,6 @@ theorem zero : b.Ticket 0 0 0 :=
   ⟨0,.zero V,by rw [CutMap.map_zero]; exact .zero W,by rw [charge,Flag.lift_zero]; rtrop⟩
 
 variable {b} {X : V.carrier.Flag} {x : V.Pt} {y : W.Pt} {c d : g.R}
-
-theorem raise (e : b.Ticket x y c) (le : c ≤ d) : b.Ticket x y d := by
-  obtain ⟨X,p,q,t⟩ := e; exact ⟨X,p,q,by rtrop⟩
 
 theorem distant (h : X.Fits g) {t} (l : ¬g.Mod t) :
     X.cut t = (0 : V.carrier.Flag).cut t := by

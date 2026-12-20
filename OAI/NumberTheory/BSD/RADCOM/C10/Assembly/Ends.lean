@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Data.Finset.Lattice.Fold
 
@@ -27,8 +28,6 @@ def map (e : Ends L) (f : L → M) : Ends M := ⟨f e.lo, f e.hi⟩
 @[simp] theorem map_hi (e : Ends L) (f : L → M) : (e.map f).hi = f e.hi := rfl
 
 @[simp] theorem map_id (e : Ends L) : e.map id = e := rfl
-theorem map_map (e : Ends L) (f : L → M) (g : M → N) :
-    (e.map f).map g = e.map (g ∘ f) := rfl
 
 structure Valid [LE L] (e : Ends L) (a : L) : Prop where
   le : e.lo ≤ e.hi

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Bpjt
 public import OAI.NumberTheory.BSD.RADCOM.C14.DFan.Defs
@@ -24,9 +25,6 @@ def rect (g : Sites d E.dyadic) (x : Depth d) : Drum.Thread W :=
   fun B w => fmeet (W.H (P.D.S B w)).full univ (fun i => P.pkt B w i (g i) (x i))
 
 def vert : Vt W d E.dyadic := ⟨P.D, P.rect⟩
-
-theorem vert_D : P.vert.D = P.D := rfl
-theorem vert_rect : P.vert.rect = P.rect := rfl
 
 variable [W.Zonal]
 

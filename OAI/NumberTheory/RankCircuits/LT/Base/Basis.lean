@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Block
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -93,9 +94,6 @@ private lemma coords_bijective : Function.Bijective (coords r b) := by
 def basis : Basis ι (Ground r) (B K r) :=
   Basis.ofEquivFun (LinearEquiv.ofBijective _ (coords_bijective r b))
 
-
-lemma basis_repr (x : B K r) (i : ι) :
-    (basis r b).repr x i = trace r (x * diag r (b.traceDual i)) := by rfl
 
 lemma basis_apply (i : ι) : basis r b i = diag r (b i) := by
   apply (basis r b).repr.injective

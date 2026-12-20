@@ -31,19 +31,12 @@ def fchain : FChain (Iic f.base.full) :=
     (fun h => Subtype.ext (hf.last h))
     (fun h => Subtype.ext (hf.empty h).symm)
 
-theorem fchain_ι : hf.fchain.ι = γ := rfl
 @[simp] theorem fchain_lo (i : γ) : (hf.fchain.lo i : C.Cut) = f.lo i := rfl
 @[simp] theorem fchain_hi (i : γ) : (hf.fchain.hi i : C.Cut) = f.hi i := rfl
 
 include hf
 
 theorem disjoint {i j : γ} (h : i < j) : f.hi i ≤ f.lo j := hf.fchain.disjoint h
-
-theorem mono_lo : Monotone f.lo := by
-  intro i j h
-  rcases h.eq_or_lt with rfl|h'
-  · exact le_rfl
-  · exact (f.lo_le_hi i).trans (hf.disjoint h')
 
 theorem mono_hi : Monotone f.hi := by
   intro i j h
@@ -55,30 +48,6 @@ theorem telesc [inst : Fintype γ] {A : Type*} [AddCommGroup A] (p : C.Cut → A
     ∑ i, (p (f.hi i) - p (f.lo i)) = p f.base.full - p ⊥ := by
   rw [Subsingleton.elim inst hf.fchain.finite]
   exact hf.fchain.telesc_add (p ∘ Subtype.val)
-
-theorem push_lo (i j : γ) :
-    (f.cell i).push (f.lo j) = if i < j then (f.stack.part i).full else ⊥ := by
-  split
-  next h =>
-    apply le_antisymm (hf.push_le _ _)
-    rw [← hf.obj, ← (hf.cell i).push_hi]
-    exact (f.cell i).push_mono (hf.disjoint h)
-  next h =>
-    apply bot_unique
-    rw [← (hf.cell i).push_lo]
-    exact (f.cell i).push_mono (hf.mono_lo (le_of_not_gt h))
-
-theorem push_hi (i j : γ) :
-    (f.cell i).push (f.hi j) = if i ≤ j then (f.stack.part i).full else ⊥ := by
-  split
-  next h =>
-    apply le_antisymm (hf.push_le _ _)
-    rw [← hf.obj, ← (hf.cell i).push_hi]
-    exact (f.cell i).push_mono (hf.mono_hi h)
-  next h =>
-    apply bot_unique
-    rw [← (hf.cell i).push_lo]
-    exact (f.cell i).push_mono (hf.disjoint (lt_of_not_ge h))
 
 end Sheet.Fil.Chain
 

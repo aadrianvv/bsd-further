@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Print.Deck
@@ -59,19 +60,6 @@ theorem abs_q (hJ : 0 < J) : |d.q x Y.o J| ≤ b := by
 
 include d in
 theorem nonneg : 0 ≤ b := (abs_nonneg _).trans (h.abs_q d one_pos)
-
-theorem control : d.Control (exp (2 * b)) x := by
-  have hb := h.nonneg d
-  refine ⟨Real.one_le_exp (by positivity), h.fair d, ?_,
-    _, _, h.lower, d.align_o.lift (-b), ?_⟩
-  · apply (h.exp_upper d (by norm_num)).trans
-    exact le_of_eq <| congrArg _ (by ring)
-  · have hh : (0 : ℝ) < 1 / 2 := by norm_num
-    rw [Desk.R_lift_right _ hh, d.align_o.R_eq hh, mul_one]
-    exact le_of_eq <| congrArg _ (by ring)
-
-theorem abs_v : |d.v x| ≤ b :=
-  le_of_tendsto (h.good d).q_v.abs ((eventually_gt_atTop 0).mono fun _ => h.abs_q d)
 
 end Collar
 

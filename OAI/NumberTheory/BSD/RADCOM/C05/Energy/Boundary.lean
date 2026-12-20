@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.MatrixLimit
@@ -152,14 +153,6 @@ theorem test (hd : EINet l d e E)
   exact (h.fixed (hd.ei.mono fun _ hi => hi.toEGrowth) hy).of_dist_opt
     (hd.ei.mono fun _ hi => hi.test hy) (hd.net.test hx hn).fin
     (hd.tendsto_dist_test hx hn tendsto_const_nhds (Eventually.of_forall fun _ => hy))
-
-theorem side (hd : EINet l d e E)
-    {f : ∀ i, J → F (L i)} (hf : ∀ j, RankCone.Uniform l (fun i => f i j))
-    {a : ι → Side v J} {A} (ha : Tendsto a l (𝓝 A)) (hn : ∀ᶠ i in l, 0 ≤ a i) :
-    ETight l (fun i => (d i).side (f i) (a i)) :=
-  (h.test hd ha.fst_nhds (hn.mono fun _ hi => hi.1)).charges
-    (hd.net.test ha.fst_nhds (hn.mono fun _ hi => hi.1)).fin hf (hn.mono fun _ hi => hi.2)
-    ha.snd_nhds.isBoundedUnder_le
 
 end EITight
 

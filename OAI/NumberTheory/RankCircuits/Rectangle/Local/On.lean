@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Move
 
@@ -45,11 +46,6 @@ namespace On
 variable {P}
 
 lemma mono (h : P.On x L) (l : L ≤ M) : P.On x M := le_trans h l
-
-lemma enlarge (h : P.On x L) (d : x ∣ y) : P.On y L :=
-  (P.I_mono d).trans h
-
-lemma inf (h : P.On x L) (k : P.On x M) : P.On x (L ⊓ M) := le_inf h k
 
 lemma shift (h : P.On x L) (u : P.Fˣ) : P.On x (u ◉ L) := by
   unfold On

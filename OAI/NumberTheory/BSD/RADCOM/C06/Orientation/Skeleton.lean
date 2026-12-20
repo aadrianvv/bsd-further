@@ -298,9 +298,4 @@ def trace (P : Page κ) (u : List (Move κ)) : ℝ :=
 structure Traced (P : Page κ) : Prop extends IsTrace (trace P) where
   read {l} : Pattern (tiles l) → trace P (blue l) = readout P l
 
-example (P : Page κ) (x y z : Mark κ) :
-    readout P [x,y,z] =
-    -(((bra z.inRow x.outRow * (bra x.inRow y.outRow * (bra y.inRow z.outRow * 1))) •
-      P [x.edge,y.edge,z.edge]) 0) := rfl
-
 end OAI.NumberTheory.BSD.RADCOM.Ori

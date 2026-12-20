@@ -37,12 +37,6 @@ def chart {u m} (h : Cylinder u f.a m (pool f.s f.i)) :
 def pass (x : Celluloid p) : f.r.Pass :=
   if h : pool f.s f.i (f.a.wipe x) then f.number ⟨_,h⟩ else 0
 
-theorem pass_congr {x y} (h : f.a.wipe x = f.a.wipe y) : f.pass x = f.pass y := by
-  unfold pass; simp only [h]
-
-@[simp] theorem pass_put (k x) : f.pass (f.a.put k x) = f.pass x :=
-  f.pass_congr (f.a.wipe_put _ _)
-
 variable {u : Board p} {m : ℕ} (h : Cylinder u f.a m (pool f.s f.i))
 
 @[simp] theorem chart_pass (l : Lane u) : (f.chart h l).1 = f.pass l.val := by

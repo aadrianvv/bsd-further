@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.Algebra.Field.ZMod
@@ -71,16 +72,6 @@ instance [CharZero F] : E.Smooth F where
 /-- Excluding 2, 3 and primes dividing the discriminant of this equation. -/
 def Good (p : Nat.Primes) : Prop :=
   5 ≤ p.val ∧ ¬(p.val : ℤ) ∣ 4 * E.a ^ 3 + 27 * E.b ^ 2
-
-theorem Good.smooth {E : Curve} {p : Nat.Primes} (h : E.Good p)
-    (F : Type*) [Field F] [CharP F p.val] : E.Smooth F := by
-  have h5 := h.1
-  have hp (m : ℕ) (hm : 0 < m) (hm' : m < 5) : IsUnit (m : F) := by
-    rw [isUnit_iff_ne_zero, Ne, CharP.cast_eq_zero_iff F p.val]
-    exact Nat.not_dvd_of_pos_of_lt hm (hm'.trans_le h5)
-  exact ⟨by simpa using hp 2 (by decide) (by decide),
-    by simpa using hp 3 (by decide) (by decide),
-    isUnit_iff_ne_zero.mpr ((CharP.intCast_eq_zero_iff F p.val _).not.mpr h.2)⟩
 
 open Filter in
 theorem eventually_good : ∀ᶠ p in cofinite, E.Good p := by

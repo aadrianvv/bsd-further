@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Pole
@@ -86,42 +87,7 @@ theorem vol_pi (k : t.Speed := t.fast)
     (pi α hA hA' hα).vol k =ₐ[t.h.v] Scale.sum (fun i => (α i).vol k) := by
   simpa (disch := licit) using d_pi α (fun _ => ⊤) k
 
-omit [C.Compact] in
-private theorem graph_block_join (f : ∀ i, A i ⟶ₕ B i)
-    (hA : Legal A) (hB : Legal B) (hf : Legal f) :
-    (Hom.block f).graph =
-      ⋁ₕ i, ((Hom.single A i).prod (Hom.single B i)).image (f i).graph := by
-  rw [← Hom.graphOver_top, ← Sub.pi_top (A:=A), Sub.pi_eq_join,
-    Hom.graphOver_eq_image, Hom.image_join _]
-  congr 1
-  funext i
-  rw [← Hom.graphOver_top, Hom.graphOver_eq_image,
-    ← Hom.image_comp, ← Hom.image_comp]
-  congr 1
-  ext; simp (disch := licit)
-
 variable (β)
-
-theorem pole_block (f : ∀ i, A i ⟶ₕ B i) (k : t.Speed := t.fast)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal)
-    (hB : Legal B := by legal) (hB' : Legal B' := by legal)
-    (hβ : Legal β := by legal)
-    (hf : Legal f := by legal) :
-    (pi α hA hA' hα).pole (pi β hB hB' hβ) (Hom.block f) k
-      =ₐ[t.h.v] Scale.sum (fun i => (α i).pole (β i) (f i) k) := by
-  have : t.h.Small I := Scale.Small.mono (inferInstance : t.r.Small I) t.gaps.2.1.le
-  unfold pole
-  rw [graph_block_join f hA hB hf,
-    Scale.sum_sub (f:=fun i => (α i).vol k) (by legal) (by legal)]
-  have h := (pi α ×ᵥ pi β).d_direct (fun i => α i ×ᵥ β i)
-    (fun i => (Hom.single A i).prod (Hom.single B i))
-    (fun i => ⟨_,_,_,(arrow_single α i).prod (arrow_single β i),
-      (arrow_eval α i).prod (arrow_eval β i),
-      by ext <;> simp (disch := licit), fun j hj => by
-        ext <;> simp (disch := first | exact Ne.symm hj | licit)⟩)
-    (fun i => (f i).graph) k
-  rtrop -triggers only [h, vol_pi α k]
 
 end Curve.Bundle
 end OAI.NumberTheory.RankCircuits.Square

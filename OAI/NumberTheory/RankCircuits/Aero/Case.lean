@@ -67,9 +67,6 @@ def units (o : Pick n) : ℝ := Option.elim o 0 (fun _ => n)
 def tick (b : Band) (m : ℝ) (o : Pick n) : ℝ :=
   b.a * cutP m o + b.b * cutM m o
 
-lemma tick_nn (b) {m : ℝ} (h : 0 ≤ m) (o : Pick n) : 0 ≤ tick b m o :=
-  add_nonneg (mul_nonneg b.pos.le (cutP_nn h o)) (mul_nonneg b.pos'.le (cutM_nn h o))
-
 def drift (t : ℝ) (b : Band) (m : ℝ) (o : Pick n) : ℝ :=
   units o * (Real.log t + Real.log (reach b)) + tick b m o / 2
 

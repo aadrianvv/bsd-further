@@ -56,14 +56,6 @@ theorem Arr.mtrx (l : F.UPLink) (M : Matrix J K k) :
     (l.cols K).Arr (l.cols J) (fun i => (l.src i).mtrx M) (l.tgt.mtrx M) :=
   (stacked_cols K l).mat (stacked_cols J l) (fun _ _ => Arr.sca l _)
 
-theorem Arr.row (l : F.UPLink) (c : J → k) :
-    (l.cols J).Arr l (fun i => (l.src i).row c) (l.tgt.row c) :=
-  (stacked_cols J l).desc (fun _ => Arr.sca l _)
-
-theorem Arr.col (l : F.UPLink) (c : J → k) :
-    l.Arr (l.cols J) (fun i => (l.src i).col c) (l.tgt.col c) :=
-  (stacked_cols J l).lift (fun _ => Arr.sca l _)
-
 end
 
 variable [∀ i, (C i).Tensor] [∀ i, (C i).Rectangle] [∀ i, (C i).ProductLength]

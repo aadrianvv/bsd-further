@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Play.Local
 
@@ -37,8 +38,6 @@ def slope (m : accuracy.Mod a) (n : accuracy.Mod s) : Curve G where
   mono := by intro x y h; standardize with h; apply owe_mono; linarith
   mod := by intros; trop [m,n]
   legal := by legal
-
-@[legal] theorem legal_slope : Legal (slope G) := by unfold slope; legal
 
 theorem slopeSoft {p : G.R}
     (k : accuracy.v ≼ₐ[p.val] 1) :

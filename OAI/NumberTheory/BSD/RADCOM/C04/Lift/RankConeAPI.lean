@@ -35,12 +35,6 @@ theorem tendsto_len_top :
     Tendsto (fun i => r i * len (⊤ : L i)) l (𝓝 (total M)) :=
   c.valCone.tendsto_len c.lim_top
 
-include c in
-theorem tendsto_len_bot :
-    Tendsto (fun i => r i * len (⊥ : L i)) l (𝓝 0) := by
-  rw [← len_bot (L := M)]
-  exact c.valCone.tendsto_len c.lim_bot
-
 /-- Limit as a lattice hom on Pi. -/
 def hom : BoundedLatticeHom (∀ i, L i) M where
   toFun := c.lim
@@ -93,10 +87,6 @@ variable [l.NeBot]
 theorem le_iff' :
     c.lim x ≤ c.lim y ↔ Tendsto (fun i => gap (x i) (y i)) l (𝓝 0) := by
   simpa only [one_mul] using c.le_iff x y
-
-theorem eq_iff' :
-    c.lim x = c.lim y ↔ Tendsto (fun i => d1 (x i) (y i)) l (𝓝 0) := by
-  simpa only [one_mul] using c.eq_iff x y
 
 end Unit
 
@@ -160,49 +150,5 @@ theorem tendsto_total' : Tendsto (fun i => total (L i)) l (𝓝 (total M)) := by
   simpa only [one_mul] using c.tendsto_total
 
 end Rank
-
-section Factor
-variable {N : Type*}
-variable [∀ i, ValLat (L i)] [∀ i, BoundedOrder (L i)] [RankLat M] [RankLat N]
-variable (c : RankCone l L M r) (d : RankCone l L N r)
-variable [l.NeBot]
-
-/-- Universal property: factors through any surjective cone. -/
-theorem exists_factor (hs : Function.Surjective c.lim) :
-    ∃ f : BoundedLatticeHom M N,
-      (∀ x, f (c.lim x) = d.lim x) ∧ (∀ x, len (f x) = len x) ∧ Isometry f := by
-  choose g hg using id hs
-  let f := fun x => d.lim (g x)
-  have hf (x) : f (c.lim x) = d.lim x :=
-    (d.eq_iff ..).mpr ((c.eq_iff ..).mp (hg _))
-  let F : BoundedLatticeHom M N := {
-    toFun := f
-    map_sup' := by
-      intro x y
-      obtain ⟨x, rfl⟩ := hs x
-      obtain ⟨y, rfl⟩ := hs y
-      rw [← c.lim_sup, hf, hf, hf, d.lim_sup]
-    map_inf' := by
-      intro x y
-      obtain ⟨x, rfl⟩ := hs x
-      obtain ⟨y, rfl⟩ := hs y
-      rw [← c.lim_inf, hf, hf, hf, d.lim_inf]
-    map_top' := by rw [← c.lim_top, hf, d.lim_top]
-    map_bot' := by rw [← c.lim_bot, hf, d.lim_bot]
-  }
-  refine ⟨F, hf, ?_, Isometry.of_dist_eq ?_⟩
-  · intro x
-    obtain ⟨x, rfl⟩ := hs x
-    change len (f _) = _
-    rw [hf]
-    exact tendsto_nhds_unique (d.tendsto_len x) (c.tendsto_len x)
-  · intro x y
-    obtain ⟨x, rfl⟩ := hs x
-    obtain ⟨y, rfl⟩ := hs y
-    change dist (f _) (f _) = _
-    rw [hf, hf, dist_eq_d1, dist_eq_d1]
-    exact tendsto_nhds_unique (d.tendsto_d1 x y) (c.tendsto_d1 x y)
-
-end Factor
 
 end OAI.NumberTheory.BSD.RADCOM.RankCone

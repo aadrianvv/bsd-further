@@ -67,9 +67,6 @@ structure Formed (F : W.C.RF) (P : GoodSet) : Prop extends F.RFLaws P where
   neutral (w) : W.Neutral (F.T w)
   rank (i) : W.r (F.obj i) = F.ρ * i.scale
 
-lemma BaseRF.formed [W.Here] (h : F.BaseRF P) : F.Formed P :=
-  ⟨h.toRFLaws,h.bundle,h.tape.neutral,h.rank⟩
-
 namespace Formed
 variable (h : F.Formed P)
 include h

@@ -45,26 +45,6 @@ lemma Same.energy (h : d.Same e) : d.energy = e.energy := by
 
 lemma Same.s (h : d.Same e) : d.s = e.s := congrArg EReal.toReal h.energy
 
-lemma Same.sigma (h : d.Same e) : d.sigma = e.sigma :=
-  congrArg (fun r => √(2*r)) h.s
-
-lemma Same.shadow (h : d.Same e) : d.opt = e.opt := by
-  unfold Deg.opt
-  congr 1
-  funext p
-  rw [h.sigma]
-  apply propext
-  apply and_congr_right
-  intro _
-  constructor
-  · intro hd y hy
-    have hy' := h.finReg.mpr hy
-    rw [← hy'.fd_congr (fun _ => h.eq)]
-    exact hd y hy'
-  · intro he y hy
-    rw [hy.fd_congr (fun _ => h.eq)]
-    exact he y (h.finReg.mp hy)
-
 lemma sigma_nonneg (d : Deg L ℝ) : 0 ≤ d.sigma := Real.sqrt_nonneg _
 
 lemma energy_le_of_growth {c : ℝ} (h : ∀ x, d.FinReg x → d.fd x ≤ c * size x) :
@@ -227,14 +207,6 @@ lemma obj_le (hx : d.Adm x) : d.obj x ≤ d.s :=
 lemma dist_opt_le (hx : d.Adm x) : dist d.opt x ≤ √(2 * (d.s - d.obj x)) :=
   Real.le_sqrt_of_sq_le (by linarith only [h.gap hx])
 
-/-- Near-support estimate. -/
-lemma near_support (hx : d.Adm x) (hy : d.Adm y) :
-    d.fd y ≤ pair x y + √(2 * (d.s - d.obj x)) * size y := by
-  apply (h.support hy).trans
-  rw [add_comm, ← sub_le_iff_le_add]
-  exact (le_of_abs_le (abs_pair_sub_left ..)).trans
-    (mul_le_mul_of_nonneg_right (h.dist_opt_le hx) (size_nonneg _))
-
 lemma tendsto_opt {ι : Type*} {l : Filter ι} {f : ι → F L}
     (hf : ∀ᶠ i in l, d.Adm (f i))
     (ht : Tendsto (fun i => d.obj (f i)) l (𝓝 d.s)) :
@@ -279,11 +251,6 @@ lemma deg_le_uniform {U : L} (hr : d.Reg U) :
 
 lemma bdd : ∃ C : ℝ, ∀ ⦃U⦄, d.Reg U → d.deg U ≤ C :=
   ⟨_, fun _ => h.deg_le_uniform⟩
-
-lemma sub_deg_top_le {U : L} (hr : d.Reg U) :
-    d.deg U - d.deg ⊤ ≤ d.sigma * √(dist U ⊤) := by
-  rw [h.deg_top_eq_pair, ← h.size_opt, ← dist_sq_indic, Real.sqrt_sq dist_nonneg]
-  exact (sub_le_sub (h.deg_le_pair hr) le_rfl).trans (le_of_abs_le (abs_pair_sub_right ..))
 
 lemma abs_deg_top_le : |d.deg ⊤| ≤ d.sigma * √(total L) := by
   rw [h.deg_top_eq_pair, ← h.size_opt, show total L = len (⊤ : L) from rfl, ← size_indic]
@@ -344,20 +311,7 @@ lemma obj_le_energy (hx : d.Adm x) : (d.obj x : EReal) ≤ d.energy := by
   rw [← hf.coe_s]
   exact EReal.coe_le_coe (hf.obj_le hx)
 
-lemma growth_of_unit {c : ℝ} (hc : ∀ x, d.FinReg x → size x ≤ 1 → d.fd x ≤ c)
-    (x) (hx : d.FinReg x) : d.fd x ≤ c * size x := by
-  rcases (size_nonneg x).eq_or_lt with he|hp
-  · have hx0 : x = 0 := dist_eq_zero.mp he.symm
-    rw [← he, mul_zero, hx0, h.fd_zero]
-  have hi := inv_pos.mpr hp
-  have hi' : size (dil (size x)⁻¹ x) ≤ 1 := by rw [size_dil hi.le, inv_mul_cancel₀ hp.ne']
-  have ha := hc _ (hx.dil _) hi'
-  rw [h.fd_dil hi.le, smul_eq_mul, ← div_eq_inv_mul] at ha
-  exact (div_le_iff₀ hp).mp ha
-
 end EBase
-
-lemma IsOpt.small (hx : d.IsOpt x) : d.Small := small_of_le hx.eq.le
 
 lemma IsOpt.obj_eq (hx : d.IsOpt x) : d.obj x = d.s := by
   rw [s, hx.eq]

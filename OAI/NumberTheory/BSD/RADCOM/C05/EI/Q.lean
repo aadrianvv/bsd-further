@@ -48,8 +48,6 @@ theorem IsSymm.zero : IsSymm (0 : Euler v) := fun _ _ => rfl
 theorem IsSymm.add (he : e.IsSymm) (hf : f.IsSymm) : (e+f).IsSymm :=
   fun X Y => congrArg₂ (· + ·) (he X Y) (hf X Y)
 
-theorem IsSymm.sub (he : e.IsSymm) (hf : f.IsSymm) : (e-f).IsSymm :=
-  fun X Y => congrArg₂ (· - ·) (he X Y) (hf X Y)
 theorem IsSymm.smul (c : ℝ) (he : e.IsSymm) : (c • e).IsSymm :=
   fun X Y => congrArg (c • ·) (he X Y)
 theorem IsSymm.sum {α : Type*} {s : Finset α} {d : α → Euler v}

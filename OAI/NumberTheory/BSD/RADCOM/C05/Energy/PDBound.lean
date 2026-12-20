@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Cross
@@ -100,9 +101,6 @@ lemma eGrowth (hX : X.PD) (hs : (d.test X).Small) : d.EGrowth := by
   obtain ⟨δ,hδ,hδX⟩ := hX.boundary
   have hf : (d.test X).EFin := ⟨hd.test hX.nonneg, hs⟩
   exact (h.bound_of_pd hd hδ hδX hf.coe_s.ge).eGrowth
-
-lemma growth (hX : X.PD) (hs : (d.test X).Small) : d.Growth :=
-  (h.eGrowth hd hX hs).growth
 
 lemma ei (he : e.IsSymm) (hX : X.PD) (hs : (d.test X).Small) : d.EI e :=
   ⟨h.eGrowth hd hX hs, he, h⟩

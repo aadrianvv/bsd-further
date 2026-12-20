@@ -109,18 +109,5 @@ theorem hot_hom (hu : Cooled p u) :
     (T.hot s p m u).hom = z.main.brY s p m m (T.branch u) :=
   z.main.pilotY_hom d.slot d.prime d.mode (hu.ready T d.test ..)
 
-theorem hot_mul (hu : Cooled p u) (hv : Cooled p v) :
-    T.hot s p m (u*v) = T.hot s p m u * T.hot s p m v := by
-  apply hom_injective
-  rw [hom_mul,hot_hom _ d (hu.mul hv),hot_hom _ d hu,hot_hom _ d hv,branch_mul]
-  unfold Plates.brY
-  rw [local_mul]
-  exact z.main.fly_mul d.slot d.prime d.mode.valid d.mode.valid d.mode.valid
-    (hu.flies T d.test ..) (hv.flies T d.test ..)
-
-theorem hot_comm (hu : Cooled p u) (hv : Cooled p v) :
-    T.hot s p m u * T.hot s p m v = T.hot s p m v * T.hot s p m u := by
-  rw [← hot_mul _ d hu hv,← hot_mul _ d hv hu,show u*v=v*u by standardize; exact mul_comm ..]
-
 end Torch
 end OAI.NumberTheory.RankCircuits.Igneous.Freeze

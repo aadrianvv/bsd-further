@@ -69,15 +69,6 @@ theorem sum {ι : Type*} (s : Finset ι) {x : ι → ℝ} {f : ι → Ω → ℝ
   rw [integral_finsetSum s hi, Finset.sum_mul]
   exact Finset.sum_congr rfl fun i hi => (h i hi).eq
 
-theorem rescale (a : Spread Ω r x f) (h : 0 < r) (r' : ℝ) :
-    Spread Ω r' x (fun ω => f ω / r * r') :=
-  ⟨(a.integrable.div_const r).mul_const _, by
-    rw [integral_mul_const, integral_div, ← a.eq, mul_div_cancel_right₀ _ h.ne']⟩
-
-theorem normalized (a : Spread Ω r x f) (h : 0 < r) :
-    Spread Ω 1 x (fun ω => f ω / r) := by
-  simpa only [mul_one] using a.rescale h 1
-
 theorem le (h : 0 < r) (a : Spread Ω r x f) (b : Spread Ω r y g)
     (e : ∀ ω, f ω ≤ g ω) : x ≤ y := by
   apply le_of_mul_le_mul_right _ h

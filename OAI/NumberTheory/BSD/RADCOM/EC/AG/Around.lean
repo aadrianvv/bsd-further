@@ -102,10 +102,6 @@ theorem induction_point {motive : ∀ R : LR A, X R → Prop}
     erw [value_ofValue] at h
     exact h
 
-theorem around_map (f : X ⟶ Y) (x : X R) :
-    around (f x) = around x ≫ f.base (algebraMap A R) :=
-  Hom.ext _ _ fun _ => (f.natural_one _ x).symm
-
 end Space
 
 end OAI.NumberTheory.BSD.RADCOM.AG

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Step
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Statement
@@ -54,7 +55,6 @@ lemma view_le_grade (Y) : W.view Y ≤ W.step.grade Y :=
   sup_le_sup le_rfl (inf_le_inf W.cap_le le_rfl)
 
 lemma view_bot : W.view ⊥ = W.base := by simp [view]
-lemma view_cap : W.view W.cap = W.roof := by simp [view, roof]
 
 lemma root_roof : (root : Window L).roof = ⊤ := by simp [roof, root]
 lemma root_step : (root : Window L).step = Step.full := by rw [step, root_roof]; rfl

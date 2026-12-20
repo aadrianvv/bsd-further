@@ -21,26 +21,8 @@ lemma zero : (0 : HMat ι).Doubled g c := ⟨by rw [smul_zero]; exact .zero⟩
 lemma add (ha : A.Doubled g c) (hb : B.Doubled g c) : (A+B).Doubled g c :=
   ⟨by rw [smul_add]; exact ha.half.add hb.half⟩
 
-lemma neg (h : A.Doubled g c) : (-A).Doubled g c :=
-  ⟨by rw [smul_neg]; exact h.half.neg⟩
-
-lemma sub (ha : A.Doubled g c) (hb : B.Doubled g c) : (A-B).Doubled g c := by
-  rw [sub_eq_add_neg]
-  exact ha.add hb.neg
-
 lemma nsmul (h : A.Doubled g c) (n : ℕ) : (n • A).Doubled g c :=
   ⟨by rw [smul_comm]; exact h.half.nsmul _⟩
-
-lemma zsmul (h : A.Doubled g c) (n : ℤ) : (n • A).Doubled g c :=
-  ⟨by rw [smul_comm]; exact h.half.zsmul _⟩
-
-lemma sum {α : Type*} {s : Finset α} {f : α → HMat ι}
-    (h : ∀ i ∈ s, (f i).Doubled g c) :
-    (∑ i ∈ s, f i).Doubled g c :=
-  ⟨by rw [Finset.smul_sum]; exact .sum fun i hi => (h i hi).half⟩
-
-lemma mono {p : Prop} (h : A.Doubled g c) (hp : g → p) :
-    A.Doubled p c := ⟨h.half.int_mono hp⟩
 
 lemma integral (h : A.Doubled g c) : A.Integral g c := by
   have h' := h.half.add h.half
@@ -109,17 +91,10 @@ def addSubgroup (g : Prop) (c : ι → Color) : AddSubgroup (HMat ι) where
 lemma nsmul (h : A.Standard g c) (n : ℕ) : (n • A).Standard g c :=
   (addSubgroup g c).nsmul_mem h n
 
-lemma zsmul (h : A.Standard g c) (n : ℤ) : (n • A).Standard g c :=
-  (addSubgroup g c).zsmul_mem h n
-
 lemma sum {α : Type*} {s : Finset α} {f : α → HMat ι}
     (h : ∀ i ∈ s, (f i).Standard g c) :
     (∑ i ∈ s, f i).Standard g c :=
   (addSubgroup g c).sum_mem h
-
-lemma mono {p : Prop} (h : A.Standard g c) (hp : g → p) :
-    A.Standard p c :=
-  ⟨h.integral.int_mono hp, fun _ _ hij => Color.intCoeff_mono hp _ (h.offdiag hij)⟩
 
 lemma of_diagonal (h : A.Integral g c) (hd : A.Diagonal) :
     A.Standard g c :=
@@ -155,15 +130,6 @@ lemma pull {P : QMat ι κ} (h : A.Standard g c) (hp : P.Integral g c d)
   rw [he]
   exact (h.sub_diagPart.pull hp).standard.add
     (of_diagonal (h.integral.diagPart.pull hp) ((diagPart_diagonal _).pull _ hs))
-
-lemma pull_select [Finite ι] {f : ι → κ} (h : A.Standard g c) (hf : ∀ i, d (f i) = c i) :
-    (A.pull (.select f)).Standard g d := by
-  classical
-  apply h.pull (.select hf)
-  intro i j k hj hk
-  have hj' : f i = j := Classical.byContradiction fun h => hj (by simp [QMat.select_apply,h])
-  have hk' : f i = k := Classical.byContradiction fun h => hk (by simp [QMat.select_apply,h])
-  exact hj'.symm.trans hk'
 
 lemma select [Finite κ] {f : κ → ι} (h : A.Standard g c)
     (hf : ∀ i, c (f i) = d i) (hi : Function.Injective f) :

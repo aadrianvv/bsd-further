@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Base
@@ -67,6 +68,5 @@ instance (h : EjS 2 ≤ G) : (clock h).Fast :=
     trop⟩
 
 theorem q_clock (h : EjS 2 ≤ G) : (clock h).q = n := rfl
-theorem N_clock (h : EjS 2 ≤ G) : (clock h).N = phase := rfl
 
 end OAI.NumberTheory.EllipticRank.Geo

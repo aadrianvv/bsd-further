@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Assembly.Grab
@@ -63,8 +64,6 @@ lemma Mist.fog (h : Mist z X Y) : Fog z X Y := by
 
 namespace Fog
 
-lemma refl (X : V.Flag) : Fog z X X := (Mist.refl _).fog
-
 lemma symm (h : Fog z X Y) : Fog z Y X := by unfold Fog; rw [Pt.gap_comm]; exact h
 
 lemma trans (h : Fog z X Y) (k : Fog z Y Z) : Fog z X Z := by
@@ -77,8 +76,6 @@ lemma smul (a : V.Aut) (h : Fog z X Y) : Fog z (a • X) (a • Y) := by
   unfold Pt.gap Pt.oweCut
   simp only [(V.unitView.act a).owe]
   exact h
-
-lemma mono (h : Fog z X Y) (k : w ≼ₐ[z] 1) : Fog w X Y := by trop only [h,k]
 
 end Fog
 

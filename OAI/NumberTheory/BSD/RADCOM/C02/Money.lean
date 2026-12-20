@@ -194,9 +194,6 @@ theorem mk_add (f g : I → ℝ) :
 theorem mk_sub (f g : I → ℝ) :
     mk U (fun i => f i - g i) = mk U f - mk U g := map_sub (mk U) f g
 
-theorem mk_mul (a : ℝ) (f : I → ℝ) :
-    mk U (fun i => a * f i) = a • mk U f := map_smul (mk U) a f
-
 open Classical in
 /-- Send internal charges to `WithBot Money`. -/
 def bill (U : Ultrafilter I) (p : I → WithBot ℝ) : WithBot (Money U) :=

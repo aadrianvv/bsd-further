@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Index
 
@@ -59,8 +60,5 @@ def tape (inj : Injective w loc) : Tape c ↥(page w) where
 variable (inj : Injective w loc)
 
 lemma tape_fee : (tape w loc inj).fee = ∑ i, w i := by simp [tape, Tape.fee]
-
-lemma tape_get (u) (i) : ((tape w loc inj).get u).val i =
-    parse (w i) (fun a => u (loc i a).1 (loc i a).2) := rfl
 
 end OAI.NumberTheory.HeckeWeil.Flats.Press.Ribbon

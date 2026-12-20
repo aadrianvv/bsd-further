@@ -64,16 +64,6 @@ namespace Tests.Good
 variable (h : Y.Good)
 include h
 
-lemma ext_r [W.Strict] (hf : F.Fine) {S} (hs : Fresh F.supp S) :
-    F.extSys Y.c W.r S = F.gen.extSys Y.g Ob.rk S := by
-  have p := h.tuned_r.prod_fine hf hs
-  exact (h.tuned_g.ext_joint (hf.pushT W.η).sound_true hs
-    ((h.tuned_r.prod_joint hf hs).pushT W.η) (p.pushT W.η).sound_true).symm
-
-lemma gram_r [W.Strict] (hf : F.Fine) (u) :
-    F.gram Y.c W.r u = F.gen.gram Y.g Ob.rk u :=
-  gram_congr (fun _ => h.ext_r hf) _
-
 omit [Pen.Laws] in
 lemma tuned_bundle :
     Y.c.Tuned Y.J W.Bundle W.d :=
@@ -110,12 +100,6 @@ lemma gram_d_left (j : H.Joint F G) (hf : F.Fine) (hg : G.Act) (hh : H.Fine)
     (hn : W.Neutral (G.obj v)) :
     (H.gram Y.c W.d (u+v)).onSet F.supp = W.r (G.obj v) • F.gram Y.c W.d u :=
   h.tuned_d.gram_left j hh.sound_true hf.sound_true hg hu hv hn.scaler_d
-
-lemma gram_d_right (j : H.Joint F G) (hf : F.Act) (hg : G.Fine) (hh : H.Fine)
-    (hu : u ∈ F.dom) (hv : v.On G.supp)
-    (hn : W.Neutral (F.obj u)) :
-    (H.gram Y.c W.d (u+v)).onSet G.supp = W.r (F.obj u) • G.gram Y.c W.d v :=
-  h.tuned_d.gram_right j hh.sound_true hf hg.sound_true hu hv hn.scaler_d
 
 end Tests.Good
 end OAI.NumberTheory.BSD.RADCOM

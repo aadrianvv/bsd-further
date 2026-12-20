@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.NarrowTensor
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.StrictBuilder
@@ -58,13 +59,6 @@ instance : (ι).Full where
   surj X Y _ _ g h :=
     ⟨g.narrow (by rw [h.src]; exact X.widen_property) (by rw [h.tgt]; exact Y.widen_property),
      widen_on.mp h, rfl⟩
-
-theorem narrowIncl_embeds_of_sub
-    (sub : ∀ X U, P X → P (X.sub U)) : (ι).Embeds := by
-  refine { cut_surj := ?_ }
-  intro X _ U u
-  have h := (narrow_iff X.widen_property u).mpr (sub _ _ X.widen_property)
-  exact ⟨U.narrow h, u, rfl⟩
 
 variable [C.Tensor] [WideTensor P]
 

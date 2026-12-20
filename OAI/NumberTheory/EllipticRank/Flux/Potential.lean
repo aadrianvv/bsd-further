@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Cap
 public import OAI.NumberTheory.EllipticRank.HX.SectorOps
@@ -89,16 +90,6 @@ theorem pot_pow (x : a.X.Sector) :
     d.pot t (a.pow I) (x.pow I) = z.G.res (hcard I) * d.pot t a x := by
   rw [pot,Sector.lo_pow,Sector.hi_pow,(d.score_left t).pow,(d.score_right t).pow,← mul_add]
   rfl
-
-theorem pot_pack {u : I → p.Seat} {f : row u ⟶ₕ a.X} (h : Packing u a f)
-    (x : ∀ i, (u i).X.Sector) (hx : Legal x := by legal) :
-    d.pot t a ((Sector.pi x (by have hu : Legal u := h.legal; legal) hx).image f) =
-      Scale.sum fun i => d.pot t (u i) (x i) := by
-  have hu : Legal u := h.legal
-  unfold pot
-  simp only [Sector.lo_image,Sector.lo_pi,Sector.hi_image,Sector.hi_pi]
-  rw [(d.score_left t).pack h (fun i => (x i).lo), (d.score_right t).pack h (fun i => (x i).hi),
-    Scale.sum_add (by legal) (by legal)]
 
 variable {a} {b : p.Seat} {f : a.X ⟶ₕ b.X}
 

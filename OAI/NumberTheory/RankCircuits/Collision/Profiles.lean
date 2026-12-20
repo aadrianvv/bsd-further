@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -35,16 +36,6 @@ lemma neutral (F : Follows tail P) (X : V.Flag)
     (h : ∀ i, g.Tiny (profile tail X i)) : g.Tiny (P.pair X) := by
   obtain ⟨i,e⟩ := some_average _ (F.profile_legal X)
   rw [F.pair]
-  rtrop only [h i,e]
-
-lemma neutral_diff (F : Follows tail P) (X Y : V.Flag)
-    (h : ∀ i, g.Tiny (profile tail X i - profile tail Y i : G.R)) :
-    g.Tiny (P.pair X - P.pair Y : G.R) := by
-
-  have lx : Legal (profile tail X) := F.profile_legal X
-  have ly : Legal (profile tail Y) := F.profile_legal Y
-  obtain ⟨i,e⟩ := some_average (fun i => profile tail X i - profile tail Y i)
-  rw [F.pair,F.pair,← avg_sub _ _ lx ly]
   rtrop only [h i,e]
 
 lemma profile_kernel (X : V.Flag) (i : (grid G).cell)

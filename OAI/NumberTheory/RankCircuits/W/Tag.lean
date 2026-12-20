@@ -115,17 +115,6 @@ lemma signal_const (c : 𝓞 K) :
     w.signal (fun _ => c) = Over.ofR _ c := by
   rw [signal_eq,overVal_const,Over.map_ofR]
 
-lemma signal_map (f : α → γ) (g : γ → 𝓞 K) :
-    (w.map f).signal g = w.signal (g ∘ f) :=
-  Over.ext (RingOfIntegers.basis K) fun _ => by
-    rw [coord_signal]
-    refine Eq.trans ?_ (w.coord_signal _ _ _).symm
-    exact w.x.wval_map ..
-
-lemma tag_map (f : α → γ) (g : γ → 𝓞 K) (v : FinEmb K p) (F : Frame S) (U) (n) :
-    (w.map f).Tag F U v n g ↔ w.Tag F U v n (g ∘ f) := by rw [Tag,signal_map]; rfl
-
-
 variable {w} {v : FinEmb K p} {F : Frame S} {U : Set F.M}
 variable [IsGalois ℚ K]
 

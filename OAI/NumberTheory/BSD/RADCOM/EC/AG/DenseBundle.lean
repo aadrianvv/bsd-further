@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Dense
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Bundle
@@ -48,13 +49,6 @@ end Bundle
 namespace Space.Dense
 
 variable {T : Set (pt A ⟶ X)}
-
-theorem eq_hom (h : X.Dense T) (hf : f ∈ V.hom W) (hg : g ∈ V.hom W)
-    (ht : ∀ p ∈ T, f.map p.comap = g.map p.comap) :
-    f = g :=
-  Mat.fn_ext (fun x => h.test (Bundle.pointClosed_homEq hf hg)
-    (fun p hp S => congrArg (fun a : Matrix n m (pt A).Fn =>
-      a.map (Fn.eval (X := pt A) (R := S) ())) (ht p hp)) x)
 
 theorem eq_hom_value [IsLocalRing A] (h : X.Dense T) (hf : f ∈ V.hom W) (hg : g ∈ V.hom W)
     (ht : ∀ p ∈ T, f.map (Fn.eval (value p)) = g.map (Fn.eval (value p))) :

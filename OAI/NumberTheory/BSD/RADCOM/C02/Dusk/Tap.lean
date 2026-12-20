@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Digit
 
@@ -132,12 +133,6 @@ namespace Free
 lemma tapAdd (hx : Free (tap p l x) r) (hy : Free (tap p l y) r) :
     Free (tap p l (x+y)) r := (hx.add hy).weaken (tap_add l x y)
 
-lemma tapNeg (hx : Free (tap p l x) r) : Free (tap p l (-x)) r := by
-  simpa only [tap_neg]
-
-lemma tapSub (hx : Free (tap p l x) r) (hy : Free (tap p l y) r) :
-    Free (tap p l (x-y)) r := by rw [sub_eq_add_neg]; exact hx.tapAdd hy.tapNeg
-
 lemma tapWeaken {m : Line S.Site} (hx : Free (tap p l x) r)
     (h : ∀ᶠ n in atTop, (m n).Fits (l n)) :
     Free (tap p m x) r := hx.weaken (tap_weaken _ h)
@@ -161,9 +156,6 @@ lemma port_bank {l m} (h : Pair.Fits l m) (hm : m ∈ D.pairs) (x : A) :
     i.port l x ≤ i.bank D x :=
   (i.port_weaken x h).trans (Aero.port_le_bank (Finset.mem_image_of_mem _ hm))
 
-lemma port_bank_of_mem {l} (h : l ∈ D.pairs) (x : A) : i.port l x ≤ i.bank D x :=
-  i.port_bank D ⟨rfl,le_rfl⟩ h x
-
 lemma bank_le {x : A} {r : Aero.Asset i.market A} [Token r]
     (h : ∀ l ∈ D.pairs, i.port l x ≤ r) :
     i.bank D x ≤ r := by
@@ -173,13 +165,6 @@ lemma bank_le {x : A} {r : Aero.Asset i.market A} [Token r]
   obtain ⟨m,hm,rfl⟩ := Finset.mem_image.mp hl
   exact h m hm
 
-lemma bank_add (x y : A) :
-    i.bank D (x+y) ≤ i.bank D x + i.bank D y := by
-  refine i.bank_le _ (fun l h => le_trans ?_
-    (add_le_add (i.port_bank_of_mem D h x) (i.port_bank_of_mem D h y)))
-  rw [port, port, port, Aero.port, Aero.port, Aero.port, ← Aero.mint_prod]
-  exact Aero.via (Device.tap_add ..)
-
 @[simp] lemma issue_bank (φ : A →ₐ[Cp p] B) (x : A) :
     Aero.issue φ (i.bank D x) = i.bank D (φ x) := by
   simp only [bank, Aero.bank_sum, map_sum, Aero.issue_port]
@@ -187,10 +172,6 @@ lemma bank_add (x y : A) :
 
 @[simp] lemma bank_neg (x : A) : i.bank D (-x) = i.bank D x := by
   simp only [bank, Aero.bank_sum, Aero.port_neg]
-
-@[simp] lemma bank_zero : i.bank D (0:A) = 0 := by
-  refine le_antisymm (i.bank_le _ fun l _ => ?_) (token_nn _)
-  simpa only [map_zero] using i.port_const (A:=A) l 0 (by rw [norm_zero]; positivity)
 
 end State
 
@@ -208,12 +189,6 @@ instance (x : A) : Token (bank p w x) := by unfold bank; infer_instance
     issue φ (bank p w x) = bank p w (φ x) := by simp [bank]
 
 @[simp] lemma bank_neg (x : A) : bank p w (-x) = bank p w x := by simp [bank]
-
-@[simp] lemma bank_zero : bank p w (0:A) = 0 := by simp [bank]
-
-lemma bank_add (x y : A) : bank p w (x+y) ≤ bank p w x + bank p w y := by
-  rw [bank, bank, bank, ← pack_add]
-  exact pack_mono (.of_forall fun i => i.bank_add ..)
 
 lemma tap_bank (x : A) (h : ∀ᶠ n in atTop, ∃ m ∈ (w n).pairs, (l n).Fits m) :
     tap p l x ≤ bank p w x :=

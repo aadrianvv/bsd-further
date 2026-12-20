@@ -1,6 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Box
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -198,16 +200,6 @@ variable {A B : Box} {w : ℝ}
 lemma width_pos (hw : Precise p w B t) (ht : 0 ≤ t) : 0 < w :=
   lt_of_le_of_lt
     (add_nonneg (mul_nonneg B.h_nonneg (lg_pos p).le) (div_nonneg ht B.nuLo_pos.le)) hw
-
-lemma of_le (hw : Precise p w B t) (hst : s ≤ t) : Precise p w B s :=
-  lt_of_le_of_lt (by gcongr) hw
-
-lemma mono (hw : Precise p w B t) {w' : ℝ} (hle : w ≤ w') : Precise p w' B t :=
-  lt_of_lt_of_le hw hle
-
-lemma box_le (hw : Precise p w B t) (ht : 0 ≤ t) (h : A ≤ B) : Precise p w A t :=
-  lt_of_le_of_lt (add_le_add (mul_le_mul_of_nonneg_right h.2 (lg_pos p).le)
-    (div_le_div_of_nonneg_left ht B.nuLo_pos (Real.exp_le_exp.mpr h.1.1))) hw
 
 /-- Precision covers the layer count and permits both test-depth choices:
 the nominal mesh-depth base, and the affine scale n*t before rounding. -/

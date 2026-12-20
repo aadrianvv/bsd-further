@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.FlowDefs
@@ -30,11 +31,6 @@ def post : W.C.Table N := X.quot (X.sat x)
 
 @[simp] theorem obj_pre (i) : (X.pre x).obj i = W.pre (X.obj i) (x i) := rfl
 @[simp] theorem obj_post (i) : (X.post x).obj i = W.post (X.obj i) (x i) := rfl
-
-theorem arr_pre (e) :
-    (X.pre x).arr e = (X.arr e).subMap (X.sat x (N.src e)) (X.sat x (N.tgt e)) := rfl
-theorem arr_post (e) :
-    (X.post x).arr e = (X.arr e).quotMap (X.sat x (N.src e)) (X.sat x (N.tgt e)) := rfl
 
 end Table
 

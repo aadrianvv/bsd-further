@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Model
 public import OAI.NumberTheory.RankCircuits.HX.ZoneDim
@@ -43,9 +44,6 @@ theorem pi_zone {I : NSA.Obj.{0}} [G.Small I] {W : I → K.Wire}
     (E : ∀ i, H.Ticket (W i)) (hw : Legal W) (he : Legal E) :
     H.model.piZone (fun i => H.zone (E i)) = H.zone (H.stack E hw he) :=
   Band.pi_band ..
-
-theorem dim_zone (E : H.Ticket A) :
-    (H.zone E).dim = H.dim E := rfl
 
 theorem zone_leAt (E F : H.Ticket A) :
     H.zone E ⊆[o] H.zone F ↔ o.Vanish (H.toll (H.eye A) E F) :=
@@ -98,9 +96,6 @@ theorem pin_eq_zero (hx : H.Live o x) :
 
 theorem pin_add (hx : H.Live o x) (hy : H.Live o y) :
     H.pin o (x+y) = H.pin o x + H.pin o y := hx.snap_add hy
-
-theorem pin_sub (hx : H.Live o x) (hy : H.Live o y) :
-    H.pin o (x-y) = H.pin o x - H.pin o y := hx.snap_sub hy
 
 theorem act_pin (hx : H.Live o x) (f : K.Arr A B) :
     H.model.act f (H.pin o x) = H.pin o (H.send f x) :=

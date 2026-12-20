@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Receipt
@@ -196,14 +197,7 @@ abbrev fine : C.View G := ⟨V,1,zero_lt_one,by rtrop,le_rfl⟩
 abbrev prob (g : Scale) (le : g ≤ G) (d : 0 < V.dim) : C.View g :=
   ⟨V,V.dim,d,by rw [div_self d.ne']; rtrop,le⟩
 
-@[legal] theorem legal_prob :
-    Legal (fun V : C.Obj => V.prob g) := by unfold prob; legal
-
 @[simp] theorem carrier_prob (le d) : (V.prob g le d).carrier = V := rfl
 @[simp] theorem unit_prob (le d) : (V.prob g le d).unit = V.dim := rfl
-
-@[simp] theorem mass_prob (le d) : (V.prob g le d).mass = 1 := by
-  rw [Arena.Obj.mass_eq,carrier_prob]
-  simp [Chart.read,Chart.rel,d.ne']
 
 end OAI.NumberTheory.RankCircuits.HX.Obj

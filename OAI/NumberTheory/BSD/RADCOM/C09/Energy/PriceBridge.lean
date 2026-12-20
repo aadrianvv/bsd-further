@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Statement
@@ -13,11 +14,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy
 
 variable {G : QGroup} (k : KernelPrice G) [k.Basic]
-
-lemma scalingLaw_cost : ScalingLaw k.cost where
-  lower hP w _ := KernelPrice.Basic.lower hP w
-  rt hP w _ := KernelPrice.Basic.rt hP w
-  scale hP w _ := KernelPrice.Basic.scale hP w
 
 lemma PacketBound.regular_profile {a} (h : PacketBound a k.cost)
     (hg : G.Full) (p : Packet) : k.Regular (p.profile G) := by

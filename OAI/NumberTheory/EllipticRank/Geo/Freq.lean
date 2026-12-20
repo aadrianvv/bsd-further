@@ -27,8 +27,6 @@ theorem yn_nonneg (p) : 0 ≤ yn p := by
   unfold yn; split_ifs <;> simp
 theorem yn_le_one (p) : yn p ≤ 1 := by
   unfold yn; split_ifs <;> simp
-@[simp] theorem yn_not (p) : yn (¬ p) = 1 - yn p := by
-  by_cases p <;> simp_all
 @[simp] theorem yn_and (p q) : yn (p ∧ q) = yn p * yn q := by
   by_cases p <;> simp_all
 theorem yn_or (p q) : yn (p ∨ q) ≤ yn p + yn q := by
@@ -95,10 +93,6 @@ theorem freq_or (P Q : α → Prop) :
   unfold freq
   rw [← expect_add_distrib]
   exact expect_le_expect fun _ _ => yn_or _ _
-
-@[simp] theorem freq_not [Nonempty α] (P : α → Prop) :
-    freq (fun a => ¬ P a) = 1 - freq P := by
-  simp [freq, expect_sub_distrib]
 
 theorem freq_exists (P : β → α → Prop) :
     freq (fun a => ∃ b, P b a) ≤ ∑ b, freq (P b) := by

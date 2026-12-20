@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Sys.Slip
@@ -21,7 +22,6 @@ def drop : Bool → End ℤ_[p] b.H
   | false => LowerL q 1 ℤ_[p]
   | true => LowerL q 1 ℤ_[p] * roll p b.H (Wq q 1)
 
-lemma drop_false (x) : b.drop q false x = Lower q 1 x := rfl
 lemma drop_true (x) : b.drop q true x = Lower q 1 (Wq q 1 • x) := rfl
 
 lemma drop_tr (i) (f : GQ) : Commute (b.drop q i) (b.tr f) := by

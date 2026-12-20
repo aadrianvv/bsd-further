@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -114,8 +115,6 @@ theorem mod_cost (U : X.Sub) : t.r.Mod (a.cost U) := by
   rtrop only [a.cost_nonneg U, a.cost_le_full U, q.nn, q.le_one, a.port.mod_total]
 
 theorem mark_out (U : X.Sub) : a.out.mark U = a.mark U := rfl
-theorem red_out : a.out.red = a.raw.red := rfl
-theorem prod_out : (a.out ×ᵥ b.out) = (a.prod b).out := rfl
 
 theorem rebate_out (f : X ⟶ₕ Y) (U : X.Sub) (V : Y.Sub) :
     a.out.rebate b.out f U V + q.credit a.raw b.raw f U V = a.raw.rebate b.raw f U V :=

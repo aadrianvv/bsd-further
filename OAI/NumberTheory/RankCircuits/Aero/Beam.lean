@@ -121,12 +121,3 @@ lemma kiosk_via {C : ℝ} (hk : 0 ≤ P.k) (p : S) (f : α → X → K) (u : α 
   · apply WithBot.coe_le_coe.mpr
     refine mul_le_mul_of_nonneg_left ((Real.log_le_log ?_ (hb _ _)).trans_eq (Real.log_exp C)) hk
     exact lt_of_le_of_ne (P.v.nonneg _) (Ne.symm ‹_›)
-
-
-lemma beam_via {C : ℝ} [Finite Y] [Nonempty Y] (hk : 0 ≤ P.k)
-    (p : S) (A : α → X → Y → K) (u : α → Z)
-    (hu : ∀ x y, u x = u y → A x = A y) (hb : ∀ x i j, P.v (A x i j) ≤ Real.exp C) :
-    beam P p p A ≤ stamp P p u + coin (P.k*C + P.q.dist p p *
-      (mass (Set.range u) + (mass X + mass Y))) := by
-  rw [beam_kiosk, ← mass_prod]
-  exact kiosk_via hk _ _ _ (by intros; rw [hu _ _ ‹_›]) (fun _ _ => hb ..)

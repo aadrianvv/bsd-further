@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Basin.Boat
@@ -90,9 +91,6 @@ export Fair (sharp_eq space unit_pos dim_strip under hot_le hotPair_le dim_hot d
   monochrome duplex)
 
 variable (z : Boat) [Fair z]
-example : SectionPage z.toPlates := inferInstance
-example : z.roomy = true := z.space
-
 variable {p : HPrime}
 
 lemma color_zero {o} (hp : z.Has p) :

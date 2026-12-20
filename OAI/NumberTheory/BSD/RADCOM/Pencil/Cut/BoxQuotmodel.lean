@@ -54,10 +54,6 @@ lemma crossCut_bot_right (H F G : Pen T C) (X) :
     H.crossCut F G X ⊥ = H.cylR F G X := by
   simp only [crossCut, cylR, productCut, Pi.bot_apply, Ob.cross_bot_right, full]
 
-lemma crossCut_bot_left (H F G : Pen T C) (Y) :
-    H.crossCut F G ⊥ Y = H.cylL F G Y := by
-  simp only [crossCut, cylL, productCut, Pi.bot_apply, Ob.cross_bot_left, full]
-
 variable [T.Laws] [Laws] [C.Reg] [C.RightExact]
 
 lemma Product.boxQuotmodel
@@ -99,22 +95,6 @@ lemma Product.cylR_quot
   simpa only [crossCut_bot_right, Pi.bot_apply, Ob.cross_bot_right] using
     p.boxQuotmodel q df dg hh hk hx.quotmodel G.quotmodel_bot
 
-lemma Product.cylL_quot
-    (p : H.Product F G) (q : K.Product F (G.quot Y))
-    (df : Domain F.supp F.dom) (dg : Domain G.supp G.dom)
-    (hh : H.Ex) (hk : K.Ex) (hy : G.Stable Y) :
-    H.BoxQuotmodel F.dom G.dom (H.cylL F G Y) (fun u v => (F.obj u).full * Y v)
-      K (H.jointMap K F G F (G.quot Y) F.id (G.proj Y)) := by
-  simpa only [crossCut_bot_left, Pi.bot_apply, Ob.cross_bot_left] using
-    p.boxQuotmodel q df dg hh hk F.quotmodel_bot hy.quotmodel
-
-section
-
-omit [C.RightExact]
-variable [C.Linear KB] [C.Compatible KB] [C.Biexact]
-
-end
-
 lemma Product.cylR_quot_iso
     (p : H.Product F G) (q : K.Product (F.quot X) G)
     (df : Domain F.supp F.dom) (dg : Domain G.supp G.dom)
@@ -125,16 +105,5 @@ lemma Product.cylR_quot_iso
   obtain ⟨f,hf,he⟩ := (p.cylR_quot q df dg hh hk hx).iso
   refine ⟨f, hf, fun _ _ hu hv => (he _ (p.mem hu hv)).trans ?_⟩
   exact (p.jointMap_on q df dg ⟨rfl,rfl⟩ ⟨rfl,rfl⟩ hh.toAct hk.toLex hx.proj (.refl ..)).2 hu hv
-
-lemma Product.cylL_quot_iso
-    (p : H.Product F G) (q : K.Product F (G.quot Y))
-    (df : Domain F.supp F.dom) (dg : Domain G.supp G.dom)
-    (hh : H.Ex) (hk : K.Ex) (hy : G.Stable Y) :
-    ∃ f, (H.quot (H.cylL F G Y)).IsoOn K f H.dom ∧
-      ∀ ⦃u v⦄, u ∈ F.dom → v ∈ G.dom →
-        f (u+v) ⊚ H.proj (H.cylL F G Y) (u+v) = (F.obj u).id * G.proj Y v := by
-  obtain ⟨f,hf,he⟩ := (p.cylL_quot q df dg hh hk hy).iso
-  refine ⟨f, hf, fun _ _ hu hv => (he _ (p.mem hu hv)).trans ?_⟩
-  exact (p.jointMap_on q df dg ⟨rfl,rfl⟩ ⟨rfl,rfl⟩ hh.toAct hk.toLex (.refl ..) hy.proj).2 hu hv
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Unimodular
@@ -63,14 +64,6 @@ instance : GL.Pivot (B K r) where
   clear g := by
     obtain ⟨x,y,_,_,e⟩ := clear g.c g.d
     exact ⟨x,y,(GL.clear_iff ..).mpr e⟩
-
-lemma iwasawa (g : GL2 (B K (some p))) :
-    ∃ k ∈ ballG K (some p), (g*k).c = 0 := by
-  obtain ⟨x,y,a,b,h⟩ := clear g.c g.d
-  rw [ballG_some]
-  simp only [radius, reduceCtorEq, ↓reduceIte] at a b
-  refine ⟨_,?_,(GL.clear_iff ..).mpr h⟩
-  exact mul_mem (by simpa) (by simpa)
 
 end B
 

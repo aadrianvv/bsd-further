@@ -20,9 +20,6 @@ lemma Core.typed [W.Zonal] [W.RRegular P] {q : PacketRF W P E} (h : q.Core s c) 
 section Agreement
 variable [W.Here] [W.RRegular P] {q q' q'' : PacketRF W P E} {f k : HMat ℕ → (W.R P).Arr}
 
-lemma Agree.refl (q : PacketRF W P E) (s) : q.Agree s q :=
-  ⟨.refl .., by intros; rfl⟩
-
 lemma Agree.symm (h : q.Agree s q') : q'.Agree s q :=
   ⟨h.wall.symm, fun a v _ _ _ _ => (h.cut a v ..).symm⟩
 
@@ -43,9 +40,6 @@ lemma Agree.iso (h : q.Agree s q') (t : q.Typed s) :
   cut_eq a v B w g b := by
     rw [Map.arr_idT, Ob.map_id, ← h.cut a v]
     exact inf_eq_left.mpr (t.le a v ..)
-
-lemma Iso.refl (t : q.Typed s) : q.Iso s q (fun A => (q.X A).id) :=
-  (Agree.refl ..).iso t
 
 lemma Iso.congr (i : q.Iso s q' f)
     (e : ∀ ⦃A⦄, (WallDom.rat s).Valid A → f A = k A) : q.Iso s q' k where
@@ -79,12 +73,6 @@ lemma Full.iso (h : q.Full s c K) (t : q'.Typed s) (i : q.Iso s q' f) :
   K_nonneg := h.K_nonneg
   priceBound _ r := (h.price_iso t i r).le.trans (h.priceBound r)
 
-lemma Agree.basic (e : q.Agree s q') (h : q.Basic s c) : q'.Basic s c :=
-  h.iso (e.typed h.typed) (e.iso h.typed)
-
-lemma Agree.full (e : q.Agree s q') (h : q.Full s c K) : q'.Full s c K :=
-  h.iso (e.typed h.typed) (e.iso h.typed)
-
 lemma Agree.price (e : q.Agree s q') (h : q.Basic s c) {r : PRTest E} (hr : r.Valid s) :
     q'.price s r = q.price s r :=
   h.price_iso (e.typed h.typed) (e.iso h.typed) hr
@@ -110,15 +98,6 @@ variable [RFTransport] [U.Coords] [U.RRegular P]
 
 lemma Basic.map (h : q.Basic s c) : (q.map F).Basic s c :=
   (Transport.basic_map_iff F h.typed).mpr h
-
-lemma MarkedOn.map [T.BasicLaws] (h : q.MarkedOn s G D m)
-    (p : (WallDom.rat s).MarkClosed G) (t : q.Typed s) :
-    (q.map F).MarkedOn s G D (m.map (F.rf P)) :=
-  (Transport.mark_map_iff F p t h.laws.typed).mpr h
-
-lemma Iso.map (i : q.Iso s q' f) (t : q.Typed s) (t' : q'.Typed s) :
-    (q.map F).Iso s (q'.map F) (fun A => (F.rf P).arr (f A)) :=
-  (Transport.iso_map_iff F t t' (fun _ a => i.wall.on a)).mpr i
 
 lemma Full.map (h : q.Full s c K) : (q.map F).Full s c K where
   toBasic := h.toBasic.map F

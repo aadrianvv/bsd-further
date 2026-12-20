@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Scale
@@ -43,8 +44,6 @@ theorem grain : Grain 1000000 [(s.J,1),(s.l,1),(s.L,32),(s.G,32),(s.M,64),
   simpa [H_eq] using mup (show 1 ≤ s.R from one_le_pow₀ f)
 
 theorem H_pos : 0 < s.H := by grains s.grain
-theorem M_pos : 0 < s.M := by grains s.grain
-theorem L_pos : 0 < s.L := by grains s.grain
 theorem B_pos : 0 < s.B := by grains s.grain [s.B_ge]
 
 end OAI.NumberTheory.EllipticRank.Inv.Scale

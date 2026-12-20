@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Geometry
 
@@ -16,10 +17,6 @@ protected theorem size_nonneg (x : C.NFlag) : 0 ≤ x.size := by
 theorem size_smul (x : C.NFlag) {t : ℝ} (ht : 0 ≤ t) : (t • x).size = t * x.size := by
   flag_at x.host
   exact size_dil ht _
-
-theorem size_add_le (h : x.host = y.host) : (x + y).size ≤ x.size + y.size := by
-  flag_at x.host
-  exact size_cadd_le ..
 
 theorem d₂_zero (h : x.host = X) : x.d₂ (X.anchor 0) = x.size := by
   flag_at X

@@ -156,17 +156,6 @@ def drop : (V.refine e).Drop V where
     exact (V.shrink_proj e (a.scale (by rtrop) (V.up t.mod)) (f.scale t.mod)).uniq
       ((V.shrink_proj e a f).scale t _)
 
-@[legal] theorem legal_drop : Legal (@drop G g κ C h) := by
-  legal_intro I v lv d ld
-  change Plot (fun i x (_ : Pt.Fits x g) => (v i).shrink (d i) x)
-  apply plot_iff_legal.mpr
-  legal_intro J i li x lx p lp
-  rcases isEmpty_or_nonempty J with _ | ⟨j⟩
-  · rw [funext fun j => show (v (i j)).shrink (d (i j)) (x j) = 0 from isEmptyElim j]
-    legal
-  exact plot_iff_legal.mpr (legal_shrink (v := fun j => v (i j)) (z := x) (d (i j.some))
-    (by legal) lx.asLegal p)
-
 theorem drops (p : x.Fits g) :
     ∃ X, (V.refine e).Projects X x ∧ V.Projects X (V.drop e x) :=
   let ⟨_,r,f⟩ := V.refine_exists e p

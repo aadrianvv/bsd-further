@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.HomBox
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Pull
@@ -258,20 +259,9 @@ theorem linear [T.BasicLaws] [C.Linear KB] (hd : H.dom = boxDom D E)
     rw [p.map_left hu hu hv (T.scalar_at u a), p.obj_left hu hv]
     exact (lx v hv).map_sca (h.mem_left hu hv) _
 
-theorem eqOn [T.BasicLaws] {K : Pen T C} (p' : K.Slices D E X Y)
-    (hs : Disjoint S U) (hd : Widths S D) (he : Widths U E)
-    (hh : H.Act) (hk : K.Act) : H.EqOn K (boxDom D E) :=
-  .of_split hd he hs hh hk (Set.subset_inter p.subset p'.subset)
-    (fun hu hv => by rw [p.obj_left hu hv, p'.obj_left hu hv])
-    (fun hu hu' hv hv' hs ht => by
-      rw [p.map_mul hh hu hu' hv hv' hs ht, p'.map_mul hk hu hu' hv hv' hs ht])
-
 theorem slice_left (S) (hv : v ∈ E) : (H.slice S v).EqOn (X v) D where
   obj hu := p.obj_left hu hv
   map hu hu' hs := p.map_left hu hu' hv hs
-
-theorem slice_right (U) (hu : u ∈ D) : (H.slice U u).EqOn (Y u) E :=
-  p.symm.slice_left U hu
 
 end Slices
 

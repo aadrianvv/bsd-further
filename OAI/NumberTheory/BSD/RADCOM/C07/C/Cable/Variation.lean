@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Cable.Hom
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Variation.Net
@@ -35,9 +36,6 @@ variable {X : Cable T C} {P : C.Ob → Prop} {S : Finset ℕ} {b : ℚ}
 
 lemma Sound.rep_pen (h : X.Sound P S b) : X.Rep S b (X.pen S b) :=
   (Classical.epsilon_spec h.rep).over_hull
-
-lemma Sound.imp {Q} (h : X.Sound P S b) (hp : ∀ ⦃A⦄, P A → Q A) : X.Sound Q S b :=
-  ⟨h.rep, fun hc => hp (h.all hc)⟩
 
 def charge [C.Tensor] (X : Cable T C) (ℓ : C.LocLen) (Y : Tests T C) (S : Finset ℕ) (b : ℚ) (c : Widths)
     (row : QRow ℕ) : ℝ :=

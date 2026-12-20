@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -73,9 +74,6 @@ theorem heavy : 0 ≤ cashMass w ∧ 1 ≼ₐ[R.B] cashMass w := by
   trop -triggers only [a,b,h.weight i]
 
 theorem nonempty : Nonempty I := h.some.choose |> Nonempty.intro
-
-theorem units : 0 ≤ m ∧ 1 ≼ₐ[R.B] m ∧ 0 ≤ n ∧ 1 ≼ₐ[R.B] n := by
-  trop -triggers only [h.paid,h.heavy,h.dm.approx,h.dn.approx]
 
 omit h
 open StdFinite

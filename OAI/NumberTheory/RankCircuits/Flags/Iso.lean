@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality (Rich). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Gates
@@ -12,15 +13,6 @@ variable {g : Scale} {A : Arena g} {V : A.Obj}
 
 namespace Pt
 variable (X Y Z : V.Pt)
-
-/-- Embeddings preserving distances preserve affine segments, by this uniqueness. -/
-theorem eq_seg {t : g.R} (p : 0 ≤ t) (q : t ≤ 1)
-    (x : X.d Z ≤ t * X.d Y) (y : Y.d Z ≤ (1-t) * X.d Y) : Z = X.seg Y t := by
-  have u := pow_le_pow_left₀ (d_nonneg ..) x 2
-  have v := pow_le_pow_left₀ (d_nonneg ..) y 2
-  symm
-  rw [← d_eq_zero]
-  cash [d_seg_sq X Y Z p q]
 
 theorem d_sq_join :
     X.d (X ⊔ Y) ^ 2 + Y.d (X ⊔ Y) ^ 2 = X.d Y ^ 2 := by
@@ -272,7 +264,6 @@ include i in
 theorem mass : W.mass = V.mass := i.embeds.mass
 
 theorem map_add : i (X + Y) = i X + i Y := i.embeds.add ..
-theorem map_smul (a : g.R) : i (a • X) = a • i X := i.embeds.smul ..
 theorem map_shift (a : g.R) : i (X.shift a) = (i X).shift a := i.embeds.shift ..
 theorem map_seg (a : g.R) : i (X.seg Y a) = (i X).seg (i Y) a := i.embeds.seg ..
 theorem map_sup : i (X ⊔ Y) = i X ⊔ i Y := i.embeds.sup ..
@@ -312,8 +303,6 @@ theorem inv_eq (j : V.Aut) : j⁻¹ = j.symm := rfl
 @[simp] theorem apply_inv_apply (j : V.Aut) : j (j⁻¹ X) = X := j.apply_symm _
 @[simp] theorem smul_eq (j : V.Aut) : j • X = j X := rfl
 
-@[legal] theorem legal_one : Legal (fun v : A.Obj => (1 : v.Aut)) := legal_refl
-
 @[legal] theorem legal_mul : Legal (fun (v : A.Obj) (j k : v.Aut) => j * k) := by
   change Legal (fun (v : A.Obj) (j k : v.Aut) => k.trans j)
   legal
@@ -323,10 +312,6 @@ theorem inv_eq (j : V.Aut) : j⁻¹ = j.symm := rfl
 
 @[legal] theorem legal_smul : Legal (fun (v : A.Obj) (j : v.Aut) (x : v.Pt) => j • x) := by
   simp only [smul_eq]; legal
-
-@[rich] theorem rich_smul {I : NSA.Obj.{3}} {v : I → A.Obj} {j : ∀ i, (v i).Aut}
-    {x : ∀ i, (v i).Pt} (hv : Petit v) (hj : Petit j) (hx : Richly x) :
-    Richly (fun i => j i • x i) := rich_toFun hv hv hj hx
 
 end Iso
 end Obj

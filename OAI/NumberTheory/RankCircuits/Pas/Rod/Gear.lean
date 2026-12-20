@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Radio.Slide
@@ -41,9 +42,6 @@ lemma Fits.mul (h : g.Fits n) (h' : (n':ℝˢ) ≼ₐ[pasFuel] 1) : g.Fits (n'*n
 lemma Fits.neg (h : g.Fits n) : g.Fits (-n) := by
   unfold Fits at *; push_cast; trop only [h]
 
-
-lemma Fits.of_extra (h : (n:ℝˢ) ≼ₐ[pasFuel] volExtra) : g.Fits n := by
-  cases g <;> dsimp only [Fits, radius] <;> trop only [h]
 
 lemma Fits.raw (h : g.Fits n) : (n:ℝˢ) ≼ₐ[pasFuel] shearBase := by
   cases g <;> dsimp only [Fits, radius] at h <;> trop only [h]

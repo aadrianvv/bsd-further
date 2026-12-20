@@ -28,8 +28,6 @@ variable {G H : Geo s} (i : Site G W r)
 
 lemma size_apply (x : G A) : size (i x) = size x := by rw [size, ← i.zero, i.dist]; rfl
 
-lemma pair_apply (x y : G A) : pair (i x) (i y) = pair x y := by simp [pair, size_apply]
-
 lemma center (x : G A) : Center (i x) := by
   rw [Center, ← W.size_act (r.zip A A) (_ ⊗ᵍ _), ← i.tensor, size_apply, size_apply, size_sq_tensor]
   ring
@@ -69,16 +67,6 @@ abbrev through {T' : Stage ν} (e : Step T T') : Hosting S T' where
   height x := (e.height (h.gen.center x)).trans (h.height x)
 
 variable (U)
-
-/-- A hosting gives input to the landing construction. -/
-abbrev landing : Landing s U where
-  r := h.r
-  gen := h.gen.anchors
-  loc v := (h.loc v).anchors
-  agree v A t := (h.solar v (anchor t : S.G A)).symm.trans
-    (congrArg _ ((S.solar v).anchor t))
-  free A t := le_antisymm
-    ((h.height (anchor t : S.G A)).trans ((S.good A).anchor t).le) (T.arith.nonneg _)
 
 end Hosting
 

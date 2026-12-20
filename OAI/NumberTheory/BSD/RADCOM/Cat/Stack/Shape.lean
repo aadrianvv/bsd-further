@@ -38,10 +38,6 @@ def canon : C.StackShape ι :=
 def zero : C.StackShape Empty :=
   ⟨fun _ => .zero C, fun _ => funext fun i => Empty.elim i⟩
 
-theorem zero_make (x : Empty → C.Ob) :
-    zero.make x = Stack.zero C := zero.make_eq_raw x
-
-
 /-- Singleton stacks. -/
 def single : C.StackShape Unit :=
   ⟨fun x => .single (x ()), fun _ => rfl⟩

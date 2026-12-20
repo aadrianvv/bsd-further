@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Part
@@ -17,17 +18,6 @@ variable {G : Scale} {A : Arena G} {V : A.Obj} {S : Set V.Aut}
 structure Slope (L : Loss V) (X : V.Pt) (c : G.R) : Prop where
   nonneg : 0 ≤ c
   bound (Y : V.Pt) : L X - L Y ≤ c * X.d Y
-
-lemma Slope.mono (h : L.Slope X c) (e : c ≤ d) : L.Slope X d :=
-  ⟨h.nonneg.trans e, fun Y => (h.bound Y).trans (by cash)⟩
-
-lemma Slope.add (h : L.Slope X c) (k : M.Slope X d) : (L+M).Slope X (c+d) := by
-  refine ⟨add_nonneg h.nonneg k.nonneg, fun Y => ?_⟩
-  rw [add_apply, add_apply]; cash [h.bound Y, k.bound Y]
-
-lemma Slope.smul (h : L.Slope X c) (hd : 0 ≤ d) : (d • L).Slope X (d*c) := by
-  refine ⟨mul_nonneg hd h.nonneg, fun Y => ?_⟩
-  rw [smul_apply, smul_apply]; cash [h.bound Y]
 
 lemma Slope.div (h : (d • L).Slope X c) (hd : 0 < d) : L.Slope X (c/d) := by
   refine ⟨div_nonneg h.nonneg hd.le, fun Y => ?_⟩

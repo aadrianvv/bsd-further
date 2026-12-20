@@ -53,10 +53,6 @@ lemma Control.err_add (hx : D.Control K x) (hy : D.rev.Control K y) (hJ : 2 ≤ 
     sub_sub, add_comm (D.err X.o y J)] at h
   exact h
 
-lemma Control.err_le (hx : D.Control K x) (hy : D.rev.Control K y) (hJ : 2 ≤ J) :
-    D.err x y J ≤ 48*K + (D.err x Y.o J + D.err X.o y J) :=
-  sub_le_iff_le_add.mp (abs_le.mp (hx.err_add hy hJ)).2
-
 lemma Align.err_le (p : D.Align x y) (hx : D.Control K x)
     (hy : D.rev.Control K y) (hJ : 2 ≤ J) : D.err x Y.o J ≤ 48*K := by
   have jp := zero_lt_two.trans_le hJ
@@ -69,16 +65,6 @@ lemma Align.gen (p : D.Align x y) : D.Gen x := by
   exact ⟨p.good, _, (eventually_ge_atTop 2).mono fun _ => p.err_le hx hy⟩
 
 lemma gen_o (D : Desk X Y) [D.Laws] : D.Gen X.o := D.align_o.gen
-
-lemma Gen.err_bounded (hx : D.Gen x) (hy : D.rev.Gen y) :
-    ∃ C, ∀ᶠ J in atTop, D.err x y J ≤ C := by
-  obtain ⟨k,hxk,hyk⟩ := (hx.toGood.control.and hy.toGood.control).exists
-  obtain ⟨c,hc⟩ := hx.bounded
-  obtain ⟨d,hd⟩ := hy.bounded
-  refine ⟨48*k + (c+d), ?_⟩
-  filter_upwards [eventually_ge_atTop 2, hc, hd] with J hJ hc hd
-  rw [rev_err] at hd
-  exact (hxk.err_le hyk hJ).trans (add_le_add le_rfl (add_le_add hc hd))
 
 lemma Good.qerr_le (hx : D.Good x) (hy : D.rev.Good y) (hJ : 0 < J) :
     J * (D.q x y J - (D.v x + D.rev.v y)) ≤ D.err x y J :=

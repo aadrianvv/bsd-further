@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.DeskTheory.API
 
@@ -61,8 +62,6 @@ lemma npos : 0 < (g.N : ℝ) := by exact_mod_cast g.pos
 lemma δ_pos : 0 < g.δ := div_pos (ell_pos _) g.npos
 
 lemma δ_all : g.δ * g.N = ell p := div_mul_cancel₀ _ g.npos.ne'
-
-lemma log_step : log g.step = g.δ := log_exp _
 
 lemma step_pos : 0 < g.step := exp_pos _
 
@@ -132,9 +131,6 @@ lemma code_mod (i : g.Tile) (j) : g.code i j % g.N = i.val := by
 def cell (i : g.Tile) := g.atom i.val
 
 lemma cell_a (i) : 1 ≤ (g.cell i).a := g.pt_zero ▸ g.pt_strict.monotone (by positivity)
-
-lemma cell_b (i) : (g.cell i).b ≤ p.val := by
-  rw [← g.pt_N]; exact g.pt_strict.monotone (by omega)
 
 lemma cell_step (i) : (g.cell i).b = g.step * (g.cell i).a := g.pt_next _
 

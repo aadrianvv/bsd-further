@@ -54,9 +54,6 @@ theorem hitEar_mul (p q : HPerm (Packet E)) :
     hitEar (p*q) = hitEar p * hitEar q := by
   standardize; exact map_mul Rack.hitEar p q
 
-@[simp] theorem hitEar_one : hitEar (1 : HPerm (Packet E)) = 1 := by
-  standardize; exact map_one Rack.hitEar
-
 theorem hitEar_inv (p : HPerm (Packet E)) :
     hitEar p⁻¹ = (hitEar p)⁻¹ := by standardize; exact map_inv Rack.hitEar p
 
@@ -80,15 +77,10 @@ theorem seen_moveActor (a : Actor E) (s : Move) :
     seen (satActor b ρ d ω) = ω := by
   standardize; exact Rack.seen_satActor ..
 
-example : Nonempty (Ear E) := inferInstance
-
 @[internal] def letterbook (E : EC.Env) : Packet E ⟶ᵢ Letters E := opack letters
 
 @[internal] def codon (E : EC.Env) : Packet E ⟶ᵢ (Marks E ×ᵢ Bits E) :=
   opack fun p => ipair (marks p) (bits p)
-
-theorem letterbook_apply (p : Packet E) : letterbook E p = letters p := by standardize; rfl
-theorem codon_apply (p : Packet E) : codon E p = ipair (marks p) (bits p) := by standardize; rfl
 
 end Igneous
 end OAI.NumberTheory.RankCircuits

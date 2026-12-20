@@ -81,24 +81,6 @@ end
 
 variable [Finite ι] (s : C.Stack ι)
 
-theorem chargeFlag_const (a : ℝ) :
-    s.chargeFlag (fun _ => a) = anchor a := s.boxFlag_anchor a
-
-@[simp] theorem chargeFlag_zero : s.chargeFlag 0 = 0 :=
-  (s.chargeFlag_const 0).trans (by simp)
-
-theorem chargeFlag_add (c r : ι → ℝ) :
-    s.chargeFlag (c + r) = cadd (s.chargeFlag c) (s.chargeFlag r) := by
-  let := Fintype.ofFinite ι
-  simp only [chargeFlag_eq]
-  exact s.blocks.flag_add c r
-
-@[simp] theorem size_chargeFlag_neg (c : ι → ℝ) :
-    size (s.chargeFlag (-c)) = size (s.chargeFlag c) := by
-  let := Fintype.ofFinite ι
-  simp only [chargeFlag_eq]
-  exact s.blocks.size_flag_neg c
-
 theorem dist_chargeFlag (c r : ι → ℝ) :
     dist (s.chargeFlag c) (s.chargeFlag r) = size (s.chargeFlag (c - r)) := by
   let := Fintype.ofFinite ι
@@ -109,11 +91,6 @@ theorem dist_chargeFlag (c r : ι → ℝ) :
   let := Fintype.ofFinite ι
   simp only [width_eq]
   exact s.blocks.width_zero x
-
-@[simp] theorem width_neg (x : s.total.Flag) (c : ι → ℝ) : s.width x (-c) = s.width x c := by
-  let := Fintype.ofFinite ι
-  simp only [width_eq]
-  exact s.blocks.width_neg x c
 
 theorem width_add_le (x : s.total.Flag) (c r : ι → ℝ) :
     s.width x (c + r) ≤ s.width x c + s.width x r := by

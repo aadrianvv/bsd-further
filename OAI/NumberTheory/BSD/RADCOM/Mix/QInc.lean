@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Incidence
 import OAI.NumberTheory.BSD.RADCOM.HMat.Support
@@ -52,17 +53,5 @@ theorem re_cov_qinc (i j : ℕ) :
       · simp [he]
     rw [b.gram_on.cols.eq_zero hj, b.cov_qinc_on.cols.eq_zero hj]
   rw [b.gram_on.rows.eq_zero hi, b.cov_qinc_on.rows.eq_zero hi]
-
-theorem qinc_congr {c : Frame a} (h : b ≤ c) {i} (hi : i ∈ b.aux) (t) :
-    c.qinc i t = b.qinc i t := by
-  obtain ⟨l,hl,_,rfl⟩ := mem_μsupp.mp hi
-  rw [b.qinc_μ hl, c.qinc_μ (h.2 hl)]
-
-theorem qinc_sup {c : Frame a} (h : Disjoint b.slots c.slots) :
-    (b ⊔ c).qinc = b.qinc + c.qinc := by
-  simp only [qinc, incidence, slots_sup, Finset.sum_union h, QMat.add_mul]
-
-theorem Apart.qinc_sup {b c : Frame a} (h : b.Apart c) :
-    (b ⊔ c).qinc = b.qinc + c.qinc := b.qinc_sup h.slots
 
 end OAI.NumberTheory.BSD.RADCOM.Mix.Frame

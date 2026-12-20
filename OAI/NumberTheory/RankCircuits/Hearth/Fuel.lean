@@ -135,15 +135,6 @@ def total (g : Row → ℝˢ → α) : α :=
 @[simp] theorem total_one (g) : (one r t).total (α:=α) g = g r t := by simp [total]
 @[simp] theorem total_pair (g) : (pair r t s u).total (α:=α) g = g r t + g s u := by simp [total]
 
-theorem total_mono [Preorder α] [AddLeftMono α] [AddRightMono α]
-    {g h : Row → ℝˢ → α} (hle : ∀ i a, f.Has i a → g i a ≤ h i a) :
-    f.total g ≤ f.total h := by
-  cases f using Fuel.cases
-  · rw [total_one,total_one]
-    apply hle; simp
-  rw [total_pair,total_pair]
-  exact add_le_add (hle _ _ (by simp)) (hle _ _ (by simp))
-
 theorem total_congr {g h : Row → ℝˢ → α} (he : ∀ i a, f.Has i a → g i a = h i a) :
     f.total g = f.total h := by
   cases f using Fuel.cases
@@ -151,10 +142,6 @@ theorem total_congr {g h : Row → ℝˢ → α} (he : ∀ i a, f.Has i a → g 
     apply he; simp
   rw [total_pair,total_pair]
   exact congrArg₂ _ (he _ _ (by simp)) (he _ _ (by simp))
-
-theorem total_shift (a) (g : Row → ℝˢ → α) :
-    (f.shift a).total g = f.total (fun i t => g i (t+a)) := by
-  cases f using Fuel.cases <;> simp
 
 end Fuel
 end OAI.NumberTheory.RankCircuits.Hearth

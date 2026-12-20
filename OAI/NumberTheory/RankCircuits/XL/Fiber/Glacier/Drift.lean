@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.North.Current
 public import OAI.NumberTheory.RankCircuits.XL.Auto.PrimeHat
@@ -46,9 +47,6 @@ lemma glide_froben : Froben q (glide q) := by
   rw [map_mul, map_inv, mul_inv_eq_one] at e
   rw [← air_eq_drift, e, air_eq_drift]
   exact froben_frob q
-
-lemma glide_cycl : cycl q (loc q (glide q)) = 1 := by
-  rw [← cyclHat_apply, glide_cyclHat, primeHat_self]
 
 lemma glide_dpos :
     dpos ((hereG q (GL2.diagA (uniformizer q)))⁻¹) = cyclHat (loc q (glide q)) := by

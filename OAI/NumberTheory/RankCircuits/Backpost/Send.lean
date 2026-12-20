@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Lifted
@@ -40,15 +41,5 @@ theorem y_mail (d : Dawn o) (gs : s.Good pin) (gt : t.Good pin) (ws : Wide s.mu)
 theorem main_link (d : Dawn o) (gs : s.Good gS) :
     ((main gs).tube z).Link (o.Ypt hiSlot) (o.Ypt s) :=
   ⟨(main gs).y_mail d (by trop) (by trop) (by trop),rfl⟩
-
-omit [PlaceAPI] in
-/-- Or compare any two qualifying slots through a wider temporary one. -/
-theorem hub {s t : Slot} (gs : s.Good pin) (gt : t.Good pin) :
-    ∃ u : Slot, u.Good pin ∧ Nonempty (Wrap s u) ∧ Nonempty (Wrap t u) := by
-  let x := Q 1000001 * (s.mu + t.mu)
-  refine ⟨stampSlot 1 (1/2) x,?_⟩
-  have e := stampSlot_eq (a := 1) (l := 1/2) (t := x) (by trop +zetaDelta)
-  have g : (stampSlot 1 (1/2) x).Good pin := by trop +zetaDelta
-  exact ⟨g,⟨⟨by trop,by trop,by trop +zetaDelta⟩⟩,⟨⟨by trop,by trop,by trop +zetaDelta⟩⟩⟩
 
 end OAI.NumberTheory.RankCircuits.Backpost.Wrap

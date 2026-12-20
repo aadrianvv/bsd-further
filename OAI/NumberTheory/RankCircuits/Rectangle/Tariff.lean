@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Manifest
@@ -108,9 +109,6 @@ theorem vert_zero : z.vert 0 = 0 := by standardize; rfl
 
 @[simp,trop_trigger priceB] theorem priceB_one : z.priceB 1 = 0 := by
   rw [← z.vert_one, priceB_vert, price_one]
-
-@[simp,trop_trigger htB] theorem htB_one : z.htB 1 = 0 := by
-  rw [← z.vert_one, htB_vert, ht_one]
 
 variable {z} in
 theorem Cheap.add {A B} (h : z.Cheap A) (j : z.Cheap B) : z.Cheap (A+B) := by trop

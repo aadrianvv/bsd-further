@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Fog
 public import OAI.NumberTheory.RankCircuits.Aero.Inner
@@ -48,9 +49,6 @@ abbrev w : AbsoluteValue (Cp p) ℝ := (self p).w i.pf
 abbrev price : Price i.q.width i.w := (self p).price i.pf
 
 abbrev market : Aero.Market S.Site (Cp p) := Aero.sectorMarket i.price
-
-lemma market_fin {K : Type} [Field K] (v : FinEmb K p) :
-    i.market = (Aero.Inner.fin v).market i.pf := rfl
 
 lemma log_w (x : Cp p) :
     Real.log (i.w x) = Real.log ‖x‖ / i.t :=

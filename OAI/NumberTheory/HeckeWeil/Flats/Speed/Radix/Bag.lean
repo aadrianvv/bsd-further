@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Radix.Coin
 
@@ -23,9 +24,6 @@ def Same (x : I → α) (y : J → α) : Prop :=
   ∃ e : I ≃ J, ∀ i, x i = y (e i)
 
 variable {x : I → α} {y : J → α} {z : K → α}
-
-lemma Same.refl (x : I → α) : Same x x :=
-  ⟨.refl _, fun _ => rfl⟩
 
 lemma Same.pull (x : I → α) (e : J ≃ I) : Same (fun j => x (e j)) x :=
   ⟨e, fun _ => rfl⟩

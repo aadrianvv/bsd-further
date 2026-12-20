@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Base
 
@@ -35,12 +36,9 @@ instance : LE E.Cut := ⟨fun x y => x.val ≤ y.val⟩
 instance : LT E.Cut := ⟨fun x y => x.val < y.val⟩
 instance : Lattice E.Cut := injective.lattice _ Iff.rfl Iff.rfl (fun _ _ => rfl) (fun _ _ => rfl)
 
-theorem le_def (x y : E.Cut) : x ≤ y ↔ ∀ w, x w ≤ y w := .rfl
-
 @[simp, labEval] theorem sup_val (x y : E.Cut) (w) : (x ⊔ y) w = x w ⊔ y w := rfl
 @[simp, labEval] theorem inf_val (x y : E.Cut) (w) : (x ⊓ y) w = x w ⊓ y w := rfl
 
-@[legal] theorem legal_sup : Legal (· ⊔ · : E.Cut → _ → _) := by legal
 @[legal] theorem legal_inf : Legal (· ⊓ · : E.Cut → _ → _) := by legal
 
 end Cut
@@ -72,12 +70,9 @@ instance : LE E.Ray := ⟨fun x y => x.val ≤ y.val⟩
 instance : LT E.Ray := ⟨fun x y => x.val < y.val⟩
 instance : Lattice E.Ray := injective.lattice _ Iff.rfl Iff.rfl (fun _ _ => rfl) (fun _ _ => rfl)
 
-theorem le_def (x y : E.Ray) : x ≤ y ↔ ∀ w, x w ≤ y w := .rfl
-
 @[simp, labEval] theorem sup_val (x y : E.Ray) (w) : (x ⊔ y) w = x w ⊔ y w := rfl
 @[simp, labEval] theorem inf_val (x y : E.Ray) (w) : (x ⊓ y) w = x w ⊓ y w := rfl
 
-@[legal] theorem legal_sup : Legal (· ⊔ · : E.Ray → _ → _) := by legal
 @[legal] theorem legal_inf : Legal (· ⊓ · : E.Ray → _ → _) := by legal
 
 end Ray
@@ -97,7 +92,6 @@ instance : IsModularLattice E.Cut where
   sup_inf_le_assoc_of_le := by intros x y z h w; exact sup_inf_le_assoc_of_le _ (h w)
 
 def bit (x : E.Cut) : E.Ray := ⟨fun w => (x w).flag, by legal⟩
-@[legal] theorem legal_bit : Legal (bit (E := E)) := by unfold bit; legal
 @[labEval] theorem bit_val (x : E.Cut) (w) : x.bit w = (x w).flag := rfl
 
 end Cut
@@ -120,7 +114,6 @@ instance : AllLegal (Curve G) := ⟨fun f => f.legal⟩
 end Curve
 
 def const (E : Lab C) (a : ℝˢ) (m : G.Mod a := by score_mod) : E.Ray := ⟨fun w => (E.V w).const a m, by legal⟩
-@[legal] theorem legal_const : Legal (@const G κ C E) := by unfold const; legal
 @[labEval] theorem const_val (E : Lab C) (a : ℝˢ) (m : G.Mod a) (w) : const E a m w = (E.V w).const a m := rfl
 
 namespace Ray
@@ -141,11 +134,9 @@ def bend (X : E.Ray) (f : Curve G) : E.Ray := ⟨fun w => (X w).rescore f f.mono
 
 /-- Multiply scores by a (clipped to nonnegative). -/
 def scale (X : E.Ray) (a : ℝˢ) (m : G.Mod a := by score_mod) : E.Ray := ⟨fun w => (X w).scale a m, by legal⟩
-@[legal] theorem legal_scale : Legal (@scale G κ C E) := by unfold scale; legal
 @[labEval] theorem scale_val (X : E.Ray) (a : ℝˢ) (m : G.Mod a) (w) : scale X a m w = (X w).scale a m := rfl
 
 def shift (X : E.Ray) (a : ℝˢ) (m : G.Mod a := by score_mod) : E.Ray := ⟨fun w => (X w).shift a m, by legal⟩
-@[legal] theorem legal_shift : Legal (@shift G κ C E) := by unfold shift; legal
 @[labEval] theorem shift_val (X : E.Ray) (a : ℝˢ) (m : G.Mod a) (w) : shift X a m w = (X w).shift a m := rfl
 
 def d2 (X Y : E.Ray) := E.mean (fun w => (X w).d (Y w) ^ 2)
@@ -174,7 +165,6 @@ def tr (X : E.Ray) := E.mean (fun w => (X w).tr)
 
 /-- Integrated square positive part of x−y+a, using pair law. -/
 def tail2 (X Y : E.Ray) (a : G.R) := E.mean (fun w => (X w).tail (Y w) a ^ 2)
-@[legal] theorem legal_tail2 : Legal (@tail2 G κ C E) := by unfold tail2; legal
 @[xderive] theorem stat_tail2 (X Y : E.Ray) (a : G.R) :
     E.Stat (tail2 X Y a) (fun w => (X w).tail (Y w) a ^ 2) :=
   E.stat_mean _
@@ -201,20 +191,10 @@ def leak (x y : E.Cut) := E.mean (fun w => (x w).leak (y w))
 
 end Cut
 
-example (X : E.Ray) : 0 ≤ X.energy := by
-  pilot E; intro w
-  stage (X w) (X w); intro x; intros; exact mul_self_nonneg x
-
 @[xderive] theorem Cut.pilot_eq (x y : E.Cut) :
     E.Goal (x = y) (fun w => x w = y w) := fun h => Cut.ext (funext h)
 
-@[xderive] theorem Cut.pilot_le (x y : E.Cut) :
-    E.Goal (x ≤ y) (fun w => x w ≤ y w) := fun h => h
-
 @[xderive] theorem Ray.pilot_eq (x y : E.Ray) :
     E.Goal (x = y) (fun w => x w = y w) := fun h => Ray.ext (funext h)
-
-@[xderive] theorem Ray.pilot_le (x y : E.Ray) :
-    E.Goal (x ≤ y) (fun w => x w ≤ y w) := fun h => h
 
 end OAI.NumberTheory.RankCircuits.XTR.Lab

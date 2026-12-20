@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Round
 
@@ -48,8 +49,6 @@ def line (G : Scale) (a r : ℝˢ) (n : ℕˢ)
     have : (i : ℝˢ) ≤ n := by exact_mod_cast h
     trop
 
-@[legal] theorem legal_line : Legal (@line G) := by unfold line; legal
-
 variable {s : Grain G} {a r : ℝˢ} {n : ℕˢ}
 
 theorem line_mem {ma mr mn x} :
@@ -94,8 +93,6 @@ def uniform (G : Scale) (a b : ℝˢ) (n : ℕˢ)
     have : (n : ℝˢ) = 0 ∨ 1 ≤ (n : ℝˢ) := by standardize; exact_mod_cast (show n=0 ∨ 1 ≤ n by omega)
     trop) mn
 
-@[legal] theorem legal_uniform : Legal (@uniform G) := by unfold uniform; legal
-
 theorem uniform_mesh {b ma mb mn} (ab : a ≤ b) (hn : 0 < n) :
     (uniform G a b n ma mb mn).HasMesh a b ((b-a)/n) ((b-a)/n) := by
   unfold uniform
@@ -132,8 +129,6 @@ def mesh (G : Scale) (a b d : ℝˢ) (ab : a ≤ b) (p : 0 < d)
     (ma : G.Mod a := by score_mod) (mb : G.Mod b := by score_mod)
     (md : G.Mod d⁻¹ := by score_mod) :=
   uniform G a b (meshCount a b d) ma mb (by trop [meshCount_spec ab p])
-
-@[legal] theorem legal_mesh : Legal (@mesh G) := by unfold mesh; legal
 
 theorem mesh_spec {b d ab p ma mb md} :
     (mesh G a b d ab p ma mb md).HasMesh a b (min (b-a) (d/2)) d := by

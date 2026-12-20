@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.Action
@@ -76,10 +77,6 @@ lemma comap (h : Φ.Code B Y) (i : W.Integral A B f) (a : W.Neutral A) :
 lemma mul [W.Strict] (h : Φ.Code A X) (k : Φ.Code B Y) :
     Φ.Code (A * B) (X * Y) :=
   ⟨h.core.mul k.core, h.reg.mul k.reg⟩
-
-lemma cyl [W.Strict] (h : Φ.Code A X) (k : Φ.Code B Y) :
-    Φ.Code (A * B) (W.cyl A B X Y) :=
-  ⟨h.core.cyl k.core, h.reg.cyl k.reg⟩
 
 end Code
 end CoreAction

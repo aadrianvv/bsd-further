@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSum
 
@@ -30,9 +31,6 @@ instance : HFinite (idx s) := by standardize; infer_instance
 instance (G : Scale) [G.Light s] : G.Small (idx s) := by
   have e : hcard (idx s) = HFinset.card s := by standardize; simp [Seq]
   exact ⟨inferInstance, e.symm ▸ G.light_mod s⟩
-
-theorem inj : Function.Injective (atIdx s) := by
-  intro i j; standardize; exact fun h => (emb s).injective h
 
 theorem mem (i) : atIdx s i ∈ s := by standardize; exact emb_mem ..
 

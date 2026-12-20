@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.LimitHere
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.HereComp
@@ -21,8 +22,5 @@ lemma Diag.here (D : L.Diag F) (h : ∀ᶠ i in U, (F i).Here) : D.Here where
 
 instance (D : L.Diag F) [∀ i, (F i).Here] : D.Here :=
   D.here (Eventually.of_forall fun _ => inferInstance)
-
-example {L : Ultra U (fun _ => Z) V} [L.BundleLaws] [L.FractionLaws] [L.CutLaws] [L.Here]
-    (D : L.Const) : D.Here := inferInstance
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

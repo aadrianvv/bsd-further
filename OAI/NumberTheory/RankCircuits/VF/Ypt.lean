@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Dawn
@@ -17,8 +18,6 @@ variable {z : Archive}
 /-- `Y` through gS, clipped to be defined without assuming Dawn. -/
 def Output.Ypt (o : Output z) (s : Slot) : (z.stageView s).Pt :=
   (z.stageView s).project ((o.Y s).clip amplitude) (Flag.fits_clip (by trop) (by trop))
-
-@[legal] theorem Output.legal_Ypt : Legal (@Output.Ypt z) := by unfold Ypt; legal
 
 variable [PlaceAPI] {o : Output z} {s : Slot}
 

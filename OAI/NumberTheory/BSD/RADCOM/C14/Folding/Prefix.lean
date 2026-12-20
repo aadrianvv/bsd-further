@@ -47,11 +47,6 @@ theorem bmass_pfx (p : 0 ≤ s) (l : s ≤ h) (a : W.Bundle A) :
   rw [pfx, ← map_full (v.src_paste p l A),
     W.bmass.map_mono_arr (by wt) (by wt), v.bmass_bred p a]
 
-theorem Normal.bmass_pfx {v : W.Place} (n : v.Normal)
-    (p : 0 ≤ s) (l : s ≤ h) (a : W.Bundle A) :
-    W.bmass (v.pfx h A s) = s * W.r A := by
-  rw [v.bmass_pfx p l a, n.one, one_mul]
-
 theorem bmass_inf_pfx (p : 0 ≤ s) (l : s ≤ h) (A U) :
     W.bmass (U ⊓ v.pfx h A s) = W.bmass (v.frontPart s h A U) := by
   rw [inf_comm, pfx, ← v.map_frontPart, W.bmass.map_mono_arr (by wt) (by wt)]

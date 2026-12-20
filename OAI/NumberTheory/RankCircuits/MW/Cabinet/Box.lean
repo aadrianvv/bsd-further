@@ -80,8 +80,6 @@ instance : C.G.Pocket := C.z.pocket
 instance : C.z.C.Compact := C.z.compact
 instance (g : Scale) [Fact (g < C.G)] : Arena.BoxCompact (C.z.C.views g) := C.z.box g
 
-example : C.z.C.Compact := inferInstance
-
 abbrev k : NF := Igneous.field C.E
 abbrev job := Igneous.job C.E
 

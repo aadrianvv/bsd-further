@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Factor
@@ -54,9 +55,6 @@ theorem hom_injective : Function.Injective (@hom G kx C X Y) := by
   rintro ⟨_,_⟩ ⟨_,_⟩ h
   cases h; rfl
 
-@[simp] theorem hom_inj {u v : X ≃ₕ Y} : u.hom = v.hom ↔ u = v :=
-  hom_injective.eq_iff
-
 @[ext] theorem ext {u v : X ≃ₕ Y} (h : ∀ x : X.El ⊤, u x = v x) : u = v :=
   hom_injective (Hom.ext h)
 
@@ -85,7 +83,6 @@ theorem surjective : u.hom.Surjective := u.bijective.2
   (u.hom.apply_zero).symm ▸ (u.apply_inj (x := x) (y := 0))
 
 theorem hom_refl : (refl X).hom = Hom.id X := rfl
-theorem hom_symm : u.symm.hom = u.hom.inv u.bijective := rfl
 theorem hom_trans (v : Y ≃ₕ Z) : (u.trans v).hom = v.hom.comp u := rfl
 
 @[simp] theorem refl_apply (x : X.El s) : refl X x = x := Hom.id_apply _
@@ -146,9 +143,6 @@ theorem preimage_eq (V : Y.Sub) : u.preimage V = u.symm.image V :=
 @[simp] theorem image_inj : u.image U = u.image U' ↔ U = U' := by
   rw [le_antisymm_iff,image_le_image,image_le_image,← le_antisymm_iff]
 
-@[simp] theorem image_leAt_image : u.image U ⊆[s] u.image U' ↔ U ⊆[s] U' := by
-  rw [Hom.image_leAt,u.preimage_image]
-
 @[simp] theorem dim_image (U : X.Sub) : (u.image U).dim = U.dim :=
   u.injective.dim_image U
 
@@ -189,8 +183,6 @@ variable (u v : X.Aut)
 @[simp] theorem one_apply (x : X.El s) : (1 : X.Aut) x = x := refl_apply _
 @[simp] theorem mul_apply (x : X.El s) : (u * v) x = u (v x) := trans_apply ..
 
-theorem inv_eq_symm : u⁻¹ = u.symm := rfl
-
 @[simp] theorem image_one (U : X.Sub) : (1 : X.Aut).image U = U := image_refl _
 @[simp] theorem image_mul (U : X.Sub) : (u * v).image U = u.image (v.image U) :=
   image_trans ..
@@ -218,8 +210,6 @@ instance : MulAction X.Aut X.Sub where
   smul u := u.image
   one_smul := image_one
   mul_smul := image_mul
-
-theorem smul_eq (U : X.Sub) : u • U = u.image U := rfl
 
 @[legal] theorem legal_smul : Legal (fun (X : C.Obj) (u : X.Aut) (U : X.Sub) => u • U) := by
   legal

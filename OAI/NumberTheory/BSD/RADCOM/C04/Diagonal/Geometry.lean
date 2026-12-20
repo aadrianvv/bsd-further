@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Diagonal.Wing
@@ -24,8 +25,6 @@ variable {W : Coh} [W.Zonal] {E : Curve} (D : Duo W E)
 
 theorem gen_eq : D.gen = D.V.gen * D.H.gen := W.η.ob_mulT ..
 
-theorem bundle : W.Bundle D.amb := D.v.bundle.mul D.h.bundle
-
 theorem reg_cross (hx : W.Reg D.V.amb X) (hy : W.Reg D.H.amb Y) :
     W.Reg D.amb (D.cross X Y) :=
   (hx.mul hy.bundle.reg_full).sup (hx.bundle.reg_full.mul hy)
@@ -41,11 +40,6 @@ theorem cross_full (hy : Y ≤ D.H.gen.full) :
 theorem cross_full' (hx : X ≤ D.V.gen.full) :
     D.cross X D.H.gen.full = D.gen.full :=
   D.gen_eq.symm ▸ Ob.cross_full_right hx _
-
-theorem cross_inf (hx : X ≤ D.V.gen.full) (hx' : X' ≤ D.V.gen.full)
-    (hy : Y ≤ D.H.gen.full) :
-    D.cross (X ⊓ X') Y = D.cross X Y ⊓ D.cross X' Y :=
-  Ob.cross_inf_left hx hx' hy
 
 theorem flag_eq (u) : D.flag u = D.cross (D.V.age u) ⊥ :=
   (Ob.cross_bot_right ..).symm

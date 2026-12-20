@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Cabinet.Table
 public import OAI.NumberTheory.RankCircuits.Spectral.Separate
@@ -120,8 +121,3 @@ theorem Ratio.unary (a : Ratio d 0 f) (dn : d ≤ 2*n) (x : C.Loop) :
 theorem Ratio.binary (a : Ratio d z f) (dn : 3*d ≤ 2*n) (x y : C.Loop) :
     C.Binary x y n n (C.draw (x+y) f / (C.draw x f * C.draw y f)) := by
   standardize with a dn; exact Raw.add a dn _ _
-
-theorem key_ratio (t : Test E) : Ratio 2 0 (key t) := by
-  standardize
-  exact EC.Job.ratio_of (by rw [add_zero]; exact t.num_sec) t.den_sec t.read_ne
-    (fun x => (t.eval x _ (pr_up _)).symm)

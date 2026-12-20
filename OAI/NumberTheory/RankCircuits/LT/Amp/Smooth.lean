@@ -55,19 +55,6 @@ lemma Smooth.add (h : A.Smooth) (h' : B.Smooth) : (A+B).Smooth := by
 lemma Smooth.smul (h : A.Smooth) (c : ℂ) : (c • A).Smooth := by
   obtain ⟨_,d⟩ := h; exact ⟨_,d.smul c⟩
 
-lemma Smooth.neg (h : A.Smooth) : (-A).Smooth := by simpa using h.smul (-1)
-
-lemma Smooth.sub (h : A.Smooth) (h' : B.Smooth) : (A-B).Smooth := by
-  simpa only [sub_eq_add_neg] using h.add h'.neg
-
-lemma Smooth.mirror (h : A.Smooth) : A.mirror.Smooth := by
-  obtain ⟨_,d⟩ := h; exact ⟨_,d.mirror⟩
-
-lemma Smooth.weigh (h : A.Smooth) (φ : G → ℂ) : (A.weigh φ).Smooth := by
-  by_cases c : Continuous φ
-  · obtain ⟨_,d⟩ := h; exact ⟨_,d.weigh c⟩
-  rw [weigh_of_not_continuous _ c]; exact smooth_zero
-
 lemma Smooth.mul_left (h : A.Smooth) (B : Amp G) : (B*A).Smooth := by
   obtain ⟨_,d⟩ := h; exact ⟨_,d.mul_left B⟩
 

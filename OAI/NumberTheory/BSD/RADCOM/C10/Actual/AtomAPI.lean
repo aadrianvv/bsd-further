@@ -29,53 +29,8 @@ variable [s.AtomLaw]
 
 /-! ## Recoloring -/
 
-lemma atom_recolor (t t' : I ↪ ℕ) (A : Atom I) (c d) :
-    s.atom t' (A.recolor c d) =
-      (s.boardRetag t t' A c d).map (s.atom t A) := by
-  let r := AtomEmb.refl A
-  let e : AtomEmb (.refl I) A (A.recolor c d) := ⟨r.spr, r.ind, r.cols, r.verts, r.edges⟩
-  exact s.atom_iso (e := e) t t' (fun i => ⟨i,rfl⟩)
-    ⟨fun i => ⟨i,rfl⟩, fun i => ⟨i,rfl⟩⟩
-
 variable {A : Atom I} {B : Atom I'} {f : I ↪ I'} {e : AtomEmb f A B}
 
-omit [Fintype I'] in
-lemma atom_colored (t t') (e : AtomEmb f A B) :
-    s.atom (f.trans t') e.colored = (s.boardMap t t' e).map (s.atom t A) :=
-  s.atom_recolor ..
-
 /-! ## Unused anchors -/
-
-lemma atom_no_aux (t) (A : Atom I) [IsEmpty A.spr.J] [IsEmpty A.K] :
-    s.atom t A = (s.anc t).full := by
-  have hm : A.spr.mat = 0 := by ext i j : 1; exact isEmptyElim j
-  have hb : A.bg = 0 := by ext i j : 1; exact isEmptyElim i
-  rw [s.atom_free t A hm (fun k => isEmptyElim k) hb, board, panel,
-    plate_empty, tray_empty, mul_one, mul_one]
-
-lemma atom_slot_free (t' : I' ↪ ℕ) (h : e.Full) (p : e.Preserving)
-    {J : Type} [Fintype J] {g : J ↪ I'} (sp : Split f g) :
-    s.atom t' B = s.atom (f.trans t') A * (s.anc (g.trans t')).full := by
-  have : IsEmpty (Pins.empty J).J := inferInstanceAs (IsEmpty Empty)
-  let Z := (Pins.empty J).atom (.ofIsEmpty)
-  have : IsEmpty Z.K := inferInstanceAs (IsEmpty Empty)
-  have : IsEmpty Z.spr.J := inferInstanceAs (IsEmpty Empty)
-  let z : AtomEmb g Z B := ⟨.ofIsEmpty, .ofIsEmpty,
-    by ext i j : 1; exact isEmptyElim j, fun k => isEmptyElim k, fun k => isEmptyElim k⟩
-  have hx : AtomSplit e z :=
-    { spr := ⟨fun _ j => isEmptyElim j, fun i => .inl (h.spr i)⟩
-      ind := ⟨fun _ j => isEmptyElim j, fun i => .inl (h.ind i)⟩
-      anc := sp
-      cross := fun _ j => isEmptyElim j }
-  have pz : z.Preserving := ⟨fun j => isEmptyElim j, fun j => isEmptyElim j⟩
-  rw [s.atom_split t' hx p pz, s.atom_no_aux _ Z]
-
-lemma atom_full (t' : I' ↪ ℕ) (h : e.Full) (p : e.Preserving) :
-    s.atom t' B = s.atom (f.trans t') A * (s.ancOn t' (offRange f)).full := by
-  let g := Function.Embedding.subtype (· ∉ Set.range f)
-  have sp : Split f g :=
-    { disj := fun i j he => j.property ⟨i,he⟩
-      cover := fun i => or_iff_not_imp_left.mpr fun hn => ⟨⟨i,hn⟩,rfl⟩ }
-  rw [s.atom_slot_free t' h p sp, s.ancOn_split t' sp]
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Kit

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Basic
 
@@ -36,15 +37,6 @@ theorem saturated_of_le (u : U ≤ A.full)
   apply h (by wt)
   rwₒ [W.η.cut_comapT, e, Arr.comap_bot, ← W.η.cut_kerT, Ob.ker_proj u]
 
-theorem saturated_of_max (u : U ≤ A.full)
-    (h : ∀ ⦃V⦄, U ≤ V → V ≤ A.full → W.η.cut V = W.η.cut U → V ≤ U) :
-    W.Saturated A U := by
-  apply W.saturated_of_le u
-  intro V v e
-  apply le_trans le_sup_right
-  apply h le_sup_left (sup_le u v)
-  rw [W.η.cut_sup, sup_eq_left.mpr e]
-
 theorem saturated_bot : W.Saturated A ⊥ ↔ W.Bundle A := by
   constructor
   · exact fun h => h.bundle.of_mono (A.proj_on ⊥) A.iso_proj_bot.mono
@@ -62,10 +54,6 @@ variable {W}
 theorem eq_of_eta (h : W.Saturated A U) (k : W.Saturated A V)
     (e : W.η.cut U = W.η.cut V) : U = V :=
   le_antisymm ((k.le_iff h.le).mpr e.le) ((h.le_iff k.le).mpr e.ge)
-
-theorem eta_inj (h : W.Saturated A U) (k : W.Saturated A V) :
-    W.η.cut U = W.η.cut V ↔ U = V :=
-  ⟨h.eq_of_eta k, congrArg _⟩
 
 theorem map_le_iff (h : W.Saturated B V) (hf : f :ₒ A ⟶ B) (u : U ≤ A.full) :
     f.map U ≤ V ↔ (W.η.arr f).map (W.η.cut U) ≤ W.η.cut V := by
@@ -148,26 +136,8 @@ theorem le_sat (u : U ≤ A.full) : U ≤ W.sat A (W.η.cut U) := by
 theorem sat_full (A) : W.sat A (W.η.ob A).full = A.full :=
   (W.saturated_full A).sat_eq (W.η.cut_fullT A)
 
-theorem saturated_sat_bot (A) : W.Saturated A (W.sat A ⊥) := by
-  rw [← W.η.cut_bot]; exact (W.sat_of_cut bot_le).1
-
-@[simp] theorem eta_sat_bot (A) : W.η.cut (W.sat A ⊥) = ⊥ := by
-  rw [← W.η.cut_bot]; exact (W.sat_of_cut bot_le).2
-
-theorem le_sat_bot_iff (u : U ≤ A.full) : U ≤ W.sat A ⊥ ↔ W.η.cut U = ⊥ := by
-  rw [(W.saturated_sat_bot _).le_iff u, eta_sat_bot, le_bot_iff]
-
-theorem tor_pre_bot (A) : W.Tor (W.pre A ⊥) :=
-  (W.tor_sub (W.saturated_sat_bot A).le).mpr (W.eta_sat_bot A)
-
-theorem tor_iff_sat_bot : W.Tor A ↔ W.sat A ⊥ = A.full := by
-  rw [← (W.saturated_sat_bot A).le.ge_iff_eq, le_sat_bot_iff _ le_rfl, W.η.cut_fullT, tor_iff]
-
 theorem Bundle.sat_bot {W : Coh} {A} (h : W.Bundle A) : W.sat A ⊥ = ⊥ :=
   h.saturated_bot.sat_eq W.η.cut_bot
-
-theorem bundle_iff_sat_bot : W.Bundle A ↔ W.sat A ⊥ = ⊥ :=
-  ⟨Bundle.sat_bot, fun e => W.saturated_bot.mp (e ▸ W.saturated_sat_bot A)⟩
 
 /-! ## Rational cuts -/
 
@@ -208,19 +178,12 @@ theorem le_sat_iff (h : W.Reg A X) (u : U ≤ A.full) :
     U ≤ W.sat A X ↔ W.η.cut U ≤ X := by
   rw [h.saturated.le_iff u, h.eta_sat]
 
-theorem le_sat (h : W.Reg A X) (u : U ≤ A.full) (l : W.η.cut U ≤ X) :
-    U ≤ W.sat A X := (h.le_sat_iff u).mpr l
-
 theorem sat_le_sat (h : W.Reg A X) (k : W.Reg A Y) :
     W.sat A X ≤ W.sat A Y ↔ X ≤ Y := by
   rw [k.le_sat_iff h.sat_le, h.eta_sat]
 
 theorem sat_mono (h : W.Reg A X) (k : W.Reg A Y) (le : X ≤ Y) :
     W.sat A X ≤ W.sat A Y := (h.sat_le_sat k).mpr le
-
-theorem sat_inj (h : W.Reg A X) (k : W.Reg A Y) :
-    W.sat A X = W.sat A Y ↔ X = Y := by
-  rw [le_antisymm_iff, h.sat_le_sat k, k.sat_le_sat h, ← le_antisymm_iff]
 
 theorem eta_inf_sat (h : W.Reg A X) (k : W.Reg A Y) :
     W.η.cut (W.sat A X ⊓ W.sat A Y) = X ⊓ Y := by
@@ -332,19 +295,6 @@ theorem deg_map_of_mono (h : W.Reg A X) (hf : f :ₒ A ⟶ B) (m : f.Mono)
 theorem deg_map_of_iso (h : W.Reg A X) (hf : f :ₒ A ⟶ B) (i : f.Iso) :
     W.deg B ((W.η.arr f).map X) = W.deg A X :=
   h.deg_map_of_mono hf i.mono (by rw [i.epi.im, hf.tgt]; exact W.saturated_full B)
-
-theorem deg_map_of_epi (h : W.Reg A X) (hf : f :ₒ A ⟶ B)
-    (e : f.Epi) (l : (W.η.arr f).ker ≤ X) :
-    W.deg B ((W.η.arr f).map X) = W.deg A X - W.charge f.ker := by
-  rwₒ [deg, h.sat_map_of_epi hf e l, W.charge.map_eq_gap, Charge.gap,
-    inf_eq_right.mpr ((h.ker_le_sat_iff hf.src).mpr l), charge_sat]
-
-theorem deg_comap_of_mono (h : W.Reg B Y) (hf : f :ₒ A ⟶ B) (m : f.Mono)
-    (k : W.Saturated B f.im) (l : Y ≤ (W.η.arr f).im) :
-    W.deg A ((W.η.arr f).comap Y) = W.deg B Y := by
-  have le : W.sat B Y ≤ f.im := by
-    rwa [k.le_iff h.sat_le, h.eta_sat, W.η.cut_imT]
-  rw [deg, h.sat_comap hf, W.charge.comap_mono_arr m, inf_eq_right.mpr le, charge_sat]
 
 theorem deg_comap_of_epi (h : W.Reg B Y) (hf : f :ₒ A ⟶ B) (e : f.Epi) :
     W.deg A ((W.η.arr f).comap Y) = W.deg B Y + W.charge f.ker := by

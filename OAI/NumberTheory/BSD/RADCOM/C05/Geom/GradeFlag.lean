@@ -92,18 +92,4 @@ theorem pair_gradedFlag_charge (x : s.total.Flag) {c : ι → ℝ} (hc : Antiton
   rw [dist_sq_eq, dist_sq_eq, s.via_gradedFlag.size_map_sq] at h
   linarith
 
-theorem gradedFlag_cadd (x : s.total.Flag) {c : ι → ℝ} (hc : Antitone c) :
-    s.gradedFlag (cadd x (s.chargeFlag c)) = cadd (s.gradedFlag x) (s.chargeFlag c) := by
-  rw [s.via_gradedFlag.map_cadd, gradedFlag_chargeFlag]
-  rw [gradedFlag_chargeFlag, s.dist_gradedFlag_charge x hc, one_mul]
-
-theorem gradeFlag_cadd (x : s.total.Flag) {c : ι → ℝ} (hc : Antitone c) (i : ι) :
-    s.gradeFlag (cadd x (s.chargeFlag c)) i = shift (s.gradeFlag x i) (c i) := by
-  rw [← cadd_anchor]
-  have h := s.gradedFlag_cadd x hc
-  unfold gradedFlag chargeFlag at h
-  rw [← boxFlag_cadd, boxFlag_inj] at h
-  exact h i
-
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Stack

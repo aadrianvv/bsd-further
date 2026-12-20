@@ -33,11 +33,6 @@ lemma part_shift (a : (W.place r).Local A) (v : W.Place) (t) (u : U ≤ A.full) 
     W.part S (v.shift t A) (v.shiftCut t U) = v.shiftCut t (W.part S A U) :=
   W.part_mul_right S a le_rfl u
 
-lemma charge_part_shift (a : (W.place r).Local A) (v : W.Place) (t) (u : U ≤ A.full) :
-    W.charge (W.part S (v.shift t A) (v.shiftCut t U)) =
-      W.charge (W.part S A U) := by
-  rw [W.part_shift S a v t u, a.tor.charge_shiftCut v t (by wt)]
-
 variable {X : W.G.Cut}
 
 lemma charge_part_spec (p : 0 ≤ h) (x : W.Host A X) :
@@ -48,24 +43,6 @@ lemma charge_part_spec (p : 0 ≤ h) (x : W.Host A X) :
       d.charge_mul' p W.bundle_one, W.charge_project_tape S p]
   rw [(W.place r).red_one]
   wt
-
-lemma charge_part_winSpec {l u : ℝ} (p : l ≤ u) (x : W.Host A X) :
-    W.charge (W.part S ((W.place r).win l u A) ((W.place r).winSpec l u A X)) =
-      S.weight * (u-l) * len X := by
-  have q := sub_nonneg.mpr p
-  rw [Place.win, Place.winSpec,
-      W.charge_part_shift S ((W.place r).local_red q A) _ _ ((W.extended r).spec_le q x)]
-  exact W.charge_part_spec S q x
-
-lemma charge_part_win {l u : ℝ} (p : l ≤ u) (a : W.Bundle A) :
-    W.charge (W.part S ((W.place r).win l u A) ((W.place r).win l u A).full) =
-      S.weight * (u-l) * W.r A := by
-  rw [← (W.place r).winSpec_full p a]
-  exact W.charge_part_winSpec S p ⟨a, le_rfl⟩
-
-lemma charge_part_mono (a : (W.place r).Local A) (h : U ≤ V) :
-    W.charge (W.part S A U) ≤ W.charge (W.part S A V) :=
-  a.tor.strict.mono_le (by wt) (W.part_mono S A h)
 
 lemma charge_part_sup {S T : Zone r} (a : (W.place r).Local A) (U) (d : Disjoint S T) :
     W.charge (W.part (S ⊔ T) A U) = W.charge (W.part S A U) + W.charge (W.part T A U) := by

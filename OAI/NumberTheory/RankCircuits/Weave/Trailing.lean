@@ -130,13 +130,6 @@ theorem raw_box (hx : X.Fits g) : ∃ a : G.R, X.finePt.box a ∧ g.Mod a := by
   · obtain ⟨a,-,h⟩ := X.finePt.exists_box
     exact ⟨a,h,by rtrop⟩
 
-theorem unit_box (hx : X.Fits g) : ∃ a : G.R, X.unitPt.box a ∧ g.Mod a := by
-  rcases le_total g G with m|m
-  · obtain ⟨b,l,f⟩ := hx
-    exact ⟨G.res b,f.unitPt (by trop),by rtrop⟩
-  · obtain ⟨a,-,h⟩ := X.unitPt.exists_box
-    exact ⟨a,h,by rtrop⟩
-
 theorem trails_d (hx : X.Fits g) (hy : Y.Fits g) :
     Trails g (X.d Y ^ 2) (fun t => X.owe Y t + Y.owe X t) := by
   obtain ⟨_,h,m⟩ := raw_box hx; obtain ⟨_,k,n⟩ := raw_box hy

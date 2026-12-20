@@ -25,10 +25,6 @@ variable {L M : Type*} [Lattice L] [Lattice M]
   {s t : Finset Λ} {d e : Λ → ℝ}
   {C : Set ι} {w : ι → ℝ} {F : ι → Λ → ℝ → L} {i j : Λ}
 
-@[simp] theorem le_packetMeet_iff : x ≤ packetMeet hi P s d ↔
-    x ≤ hi ∧ ∀ g ∈ s, x ≤ P g (d g) :=
-  le_fmeet_iff
-
 theorem le_packetMeet (hx : x ≤ hi) (h : ∀ g ∈ s, x ≤ P g (d g)) :
     x ≤ packetMeet hi P s d := le_fmeet hx h
 

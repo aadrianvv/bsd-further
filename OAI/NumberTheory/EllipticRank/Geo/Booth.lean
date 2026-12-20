@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Paint
@@ -45,9 +46,6 @@ def center (g : Pad p.e.d s.gridN) (i) := s.level j + knot (s.total j) (g i)
 /-- Stage cell: one tile of the state box. -/
 def booth (g : Pad p.e.d s.gridN) : Cell p.e.d :=
   ⟨s.level j,s.paint,⟨s.center j g,fun _ => s.width j⟩⟩
-
-theorem center_one (g i) : s.center j g i = s.level j + s.total j * knot 1 (g i) := by
-  rw [center, ←knot_mul, mul_one]
 
 theorem center_bound (g i) :
     |s.center j g i - s.level j| + s.width j / 2 ≤ s.total j / 2 := by

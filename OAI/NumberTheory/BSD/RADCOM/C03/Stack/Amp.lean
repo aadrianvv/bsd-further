@@ -47,10 +47,6 @@ theorem stable_cols (h : W.Form A X) (ι : Type*) [Finite ι] :
     W.Stable (X.colsStack ι) (fun _ => A) (A.cols ι) :=
   W.stable_stack_canon (fun _ => h)
 
-theorem cols (h : W.Form A X) (ι : Type*) [Finite ι] :
-    W.Form (A.cols ι) (X.cols ι) :=
-  (h.stable_cols ι).toForm
-
 theorem amp_tensor (h : W.Form A X) (k : W.Form B Y)
     (p : X.Col) (q : Y.Col) :
     W.amp (p.tensor q) (A * B) = W.amp p A * W.amp q B :=
@@ -60,43 +56,9 @@ theorem amp_tensorLeft (h : W.Form A X) (k : W.Form B Y) (p : X.Col) :
     W.amp (p.tensorLeft Y) (B * A) = B * W.amp p A :=
   ((h.stable_amp p).tensorLeft k).total_eq
 
-theorem r_amp (h : W.Form A X) (p : X.Col) :
-    W.r (W.amp p A) = Nat.card p.I * W.r A := by
-  let := Fintype.ofFinite p.I
-  rw [(h.stable_amp p).r_eq]
-  simp [Nat.card_eq_fintype_card]
-
-theorem d_amp (h : W.Form A X) (p : X.Col) :
-    W.d (W.amp p A) = Nat.card p.I * W.d A := by
-  let := Fintype.ofFinite p.I
-  rw [(h.stable_amp p).d_eq]
-  simp [Nat.card_eq_fintype_card]
-
-theorem amp_integral_iff (h : W.Form A X) (k : W.Form B Y)
-    {p : X.Col} {q : Y.Col} {f} (hf : f :ₒ p.total ⟶ q.total) :
-    W.Integral (W.amp p A) (W.amp q B) f ↔
-      ∀ i j, W.Integral A B (q.pr j ⊚ f ⊚ p.inc i) :=
-  (h.stable_amp p).integral_iff (k.stable_amp q) hf
-
 end Form
 
 variable {f : W.G.Arr}
-
-theorem Below.amp (h : W.Below A B) (p : X.Col) (e : W.η.ob A = X) :
-    W.Below (W.amp p A) (W.amp p B) := by
-  have h1 : W.Form A X := ⟨h.left, e⟩
-  have h2 : W.Form B X := ⟨h.right, h.eta.symm.trans e⟩
-  exact ((h1.stable_amp p).below_iff (h2.stable_amp p)).mpr fun _ => h
-
-theorem Integral.cols (h : W.Integral A B f) (ι : Type*) [Finite ι] :
-    W.Integral (A.cols ι) (B.cols ι) (f.cols ι) :=
-  ((h.form_left rfl).stable_cols ι).integral_diag ((h.form_right rfl).stable_cols ι)
-    (fun _ => h)
-
-theorem Isom.cols (h : W.Isom A B f) (ι : Type*) [Finite ι] :
-    W.Isom (A.cols ι) (B.cols ι) (f.cols ι) :=
-  ((h.form_left rfl).stable_cols ι).isom_diag ((h.form_right rfl).stable_cols ι)
-    (fun _ => h)
 
 theorem Isom.amp_repart (h : W.Isom A B f)
     (p : Y.Col) (hf : f :ₒ X ⟶ Y) (hi : f.Iso) :
@@ -112,13 +74,6 @@ namespace Stable
 
 variable {ι κ : Type*} [Finite ι] [Finite κ]
 variable {s t : W.G.Stack ι} {a b : ι → W.C.Ob}
-
-theorem pointPlus (h : W.Stable s a A) (k : W.Stable t b B) :
-    W.Stable (s.pointPlus t) (fun i => a i ⊞ b i) (A ⊞ B) where
-  toForm := h.toForm.plus k.toForm
-  part i := (h.part i).plus (k.part i)
-  inc i := (h.inc i).plus (k.inc i)
-  pr i := (h.pr i).plus (k.pr i)
 
 /-- Exchange two levels of stable decompositions. -/
 theorem transp {r : ι → W.G.Stack κ} {c : κ → W.G.Stack ι}

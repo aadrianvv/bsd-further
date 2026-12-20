@@ -149,11 +149,6 @@ theorem IsFullRow.rank_eq (h : A.IsFullRow) : A.rank = Nat.card ι := by
       simpa only [adj_adj] using hw.adj
   rw [he, ← (adjLinearEquiv.submoduleMap _).finrank_eq, finrank_rowSpace, rank_adj]
 
-theorem rank_eq_of_colSpace_eq {C : QMat ι δ} (h : A.colSpace = C.colSpace) :
-    A.rank = C.rank := by
-  have he : 4 * A.rank = 4 * C.rank := by rw [← finrank_colSpace, h, finrank_colSpace]
-  omega
-
 end Trace
 
 section Rules
@@ -172,29 +167,15 @@ theorem IsFullCol.rank_eq (h : A.IsFullCol) : A.rank = Nat.card κ := by
 @[simp] theorem rank_one [Finite ι] : (1 : QMat ι ι).rank = Nat.card ι :=
   isFullRow_one.rank_eq
 
-@[simp] theorem rank_pick (s : Finset ι) : (pick s).rank = s.card := by
-  rw [(isFullRow_pick s).rank_eq]
-  simp
-
 @[simp] theorem rank_diagId (s : Finset ι) : (diagId s).rank = s.card := by
   apply Nat.cast_injective (R := ℝ)
   rw [← tr_rowProj, rowProj_diagId, tr_diagId]
-
-@[simp] theorem rank_pinv (A : QMat ι κ) : A.pinv.rank = A.rank := by
-  apply Nat.cast_injective (R := ℝ)
-  rw [← tr_rowProj, rowProj_pinv, tr_colProj]
-
-@[simp] theorem rank_neg (A : QMat ι κ) : (-A).rank = A.rank :=
-  rank_eq_of_rowSpace_eq (rowSpace_neg _)
 
 theorem rank_smul {x : ℝ} (hx : x ≠ 0) (A : QMat ι κ) : (x • A).rank = A.rank :=
   rank_eq_of_rowSpace_eq (rowSpace_smul hx _)
 
 @[simp] theorem rank_adj_mul_self (A : QMat ι κ) : (A.adj * A).rank = A.rank :=
   rank_eq_of_rowSpace_eq (rowSpace_gram _)
-
-@[simp] theorem rank_mul_adj_self (A : QMat ι κ) : (A * A.adj).rank = A.rank :=
-  rank_eq_of_colSpace_eq (colSpace_gram _)
 
 theorem rank_add_le (A B : QMat ι κ) : (A + B).rank ≤ A.rank + B.rank := by
   have h := Submodule.finrank_mono (rowSpace_add_le A B)
@@ -207,9 +188,6 @@ end Rules
 section
 
 variable {A : QMat ι κ} {B : QMat η κ}
-
-@[simp] theorem rank_rowProj (A : QMat ι κ) : A.rowProj.rank = A.rank :=
-  rank_eq_of_rowSpace_eq (rowSpace_rowProj _)
 
 theorem RowLE.rank_le (h : A.RowLE B) : A.rank ≤ B.rank := by
   have h' := Submodule.finrank_mono h.space_le
@@ -227,9 +205,6 @@ theorem rank_le_card_col [Finite κ] (A : QMat ι κ) : A.rank ≤ Nat.card κ :
 theorem rank_eq_card_col_iff [Finite κ] : A.rank = Nat.card κ ↔ A.IsFullCol :=
   ⟨fun h => ((rowLE_one A).symm_of_rank_le (by rw [rank_one, h])).isFullCol isFullCol_one,
     IsFullCol.rank_eq⟩
-
-theorem Cols.rank_le {s} (h : A.Cols s) : A.rank ≤ s.card :=
-  (rowLE_diagId.mpr h).rank_le.trans_eq (rank_diagId _)
 
 theorem rank_row {v : QRow κ} (hv : v ≠ 0) : v.rank = 1 := by
   rw [(isFullRow_row.mpr hv).rank_eq]; simp
@@ -255,9 +230,6 @@ section
 
 variable {A : QMat κ ι} {B : QMat κ η}
 
-@[simp] theorem rank_colProj (A : QMat κ ι) : A.colProj.rank = A.rank :=
-  rank_eq_of_colSpace_eq (colSpace_colProj _)
-
 theorem ColLE.rank_le (h : A.ColLE B) : A.rank ≤ B.rank := by
   have h' := Submodule.finrank_mono h.space_le
   rw [finrank_colSpace, finrank_colSpace] at h'
@@ -274,9 +246,6 @@ theorem rank_le_card_row [Finite κ] (A : QMat κ ι) : A.rank ≤ Nat.card κ :
 theorem rank_eq_card_row_iff [Finite κ] : A.rank = Nat.card κ ↔ A.IsFullRow :=
   ⟨fun h => ((colLE_one A).symm_of_rank_le (by rw [rank_one, h])).isFullRow isFullRow_one,
     IsFullRow.rank_eq⟩
-
-theorem Rows.rank_le {s} (h : A.Rows s) : A.rank ≤ s.card :=
-  (colLE_diagId.mpr h).rank_le.trans_eq (rank_diagId _)
 
 variable {C : QMat κ δ}
 
@@ -301,14 +270,6 @@ theorem rank_mul_le_right (A : QMat ι κ) (B : QMat κ η) :
   (mul_rowLE ..).rank_le
 
 variable {A : QMat ι κ} {B : QMat κ η}
-
-theorem IsFullRow.rank_mul (h : B.IsFullRow) (A : QMat ι κ) :
-    (A * B).rank = A.rank :=
-  rank_eq_of_colSpace_eq (colSpace_mul_of_isFullRow h _)
-
-theorem IsFullCol.rank_mul (h : A.IsFullCol) (B : QMat κ η) :
-    (A * B).rank = B.rank :=
-  rank_eq_of_rowSpace_eq (rowSpace_mul_of_isFullCol h _)
 
 theorem rank_mul_eq_right_iff : (A * B).rank = B.rank ↔ B.RowLE (A * B) :=
   ⟨fun h => (mul_rowLE ..).symm_of_rank_le h.ge,

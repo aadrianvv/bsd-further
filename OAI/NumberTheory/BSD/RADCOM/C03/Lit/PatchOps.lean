@@ -31,12 +31,6 @@ lemma patch_zero (S : Zone r) (p : 0 ≤ h) (c : ℝ)
   rw [add_zero] at i
   chase only [i,W.patch_on S h c (0 : X.Mat Y)]
 
-lemma patch_neg (p : 0 ≤ h) (ha : A.Local S c) :
-    W.patch S h c (-A) = -W.patch S h c A := by
-  have i := W.patch_add p ha ha.neg
-  rw [add_neg_cancel, W.patch_zero S p c ha.src ha.tgt ha.grade] at i
-  chase only [i,W.patch_on S h c A,W.patch_on S h c (-A)]
-
 lemma patch_eq_zero (p : 0 ≤ h) (ha : A.Local S (c-h)) :
     W.patch S h c A =
       ((W.place r).red h (W.lit.obj X)).zero
@@ -78,28 +72,6 @@ lemma patch_id (S : Zone r) (p : 0 ≤ h) (hx : X.Good ⊤) :
   rw [← W.lit.map_id hx] at s
   rwₒ [W.patch_specializes_zero S (global_id hx) (local_id hx) s, Arr.comp_id]
 
-lemma patch_paid (p : 0 ≤ h) (ha : A.Good ⊤)
-    (hp : Pays (c • Bill.atRP r) (entries A)) :
-    W.patch (⊤ : Zone r) h c A =
-      (W.place r).redArr h
-        (W.lift (W.lit.obj X) ((W.place r).shift c (W.lit.obj Y)) (W.lit.map A)) := by
-  have i := W.lit.integral ha (by simp) hp
-  rw [W.lit_line, ← Place.shift] at i
-  exact (W.specializes_patch_top p (ha.global hp)
-    (ha.loc hp (by simp))).unique (i.specializes (W.place r) p)
-
-lemma patch_down (p : 0 ≤ k) (le : k ≤ h) (ha : A.Local S c) :
-    W.patch S k c A ⊚ (W.place r).down h k (W.lit.obj X) =
-      (W.place r).down h k ((W.place r).shift c (W.lit.obj Y)) ⊚ W.patch S h c A := by
-  obtain ⟨_,m⟩ := ha.masked (p.trans le)
-  exact (W.specializes_patch (p.trans le) m).down
-    (W.specializes_patch p (m.down le)) (W.extended r) le
-
-lemma patch_down_zero (p : 0 ≤ k) (le : k ≤ h) (ha : A.Local S 0) :
-    W.patch S k 0 A ⊚ (W.place r).down h k (W.lit.obj X) =
-      (W.place r).down h k (W.lit.obj Y) ⊚ W.patch S h 0 A := by
-  simpa using W.patch_down p le ha
-
 lemma patch_step (p : 0 ≤ h) (ha : A.Local S c) (le : c ≤ d) :
     W.patch S h d A =
       (W.place r).step c d ((W.place r).red h (W.lit.obj Y)) ⊚ W.patch S h c A := by
@@ -118,13 +90,6 @@ lemma patch_shift_on (S : Zone r) (h c : ℝ) (A : X.Mat Y) :
 
 namespace Map
 variable {W} {V : Coh} [V.Coords] (F : W.Map V) [F.Coords]
-
-lemma patch (p : 0 ≤ h) (ha : A.Local S c) :
-    F.c.arr (W.patch S h c A) = V.patch S h c A := by
-  obtain ⟨_,m⟩ := ha.masked p
-  have s := (W.specializes_patch p m).push (F.place r)
-  rw [(F.place r).shift, F.lit_obj ha.src, F.lit_obj ha.tgt, F.lit_map m.gl] at s
-  exact (V.patch_eq m s).symm
 
 end Map
 end OAI.NumberTheory.BSD.RADCOM.Coh

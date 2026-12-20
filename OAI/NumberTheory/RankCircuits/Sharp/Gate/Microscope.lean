@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Order.Filter.Germ.Basic
@@ -460,9 +461,6 @@ lemma ideal (h : ∀ x ∈ V, ∀ y, x*y ∈ V) : (hV.port T).Ideal := by
   exact hx.mono (fun _ a => h _ a _)
 
 end Stable
-
-lemma seq_smul (x) (c : K) :
-    c • seq p T x = seq p T (fun i => c • x i) := rfl
 
 lemma seq_sq (x) : (seq p T x)^2 = seq p T (fun i => (x i)^2) := by
   simp only [sq]; rfl

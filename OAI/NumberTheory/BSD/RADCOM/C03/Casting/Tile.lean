@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Piece
 
@@ -56,8 +57,6 @@ instance : Zero (Tile W A ι) := ⟨⟨fun _ => 0, fun _ => capped_zero⟩⟩
 @[simp] lemma row_sup (x y : Tile W A ι) (h) :
     (x ⊔ y).row h = x.row h ⊔ y.row h := rfl
 
-lemma le_def (x y : Tile W A ι) : x ≤ y ↔ ∀ h, x.row h ≤ y.row h := Iff.rfl
-
 def flat (r : ℝ) : Tile W A ι := ⟨fun _ => anchor r, fun _ => ⟨_,_,le_rfl,le_rfl⟩⟩
 
 @[simp] lemma row_flat (r : ℝ) (h) : (flat r : Tile W A ι).row h = anchor r := rfl
@@ -87,12 +86,6 @@ def act (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) (x : Tile W A ι) : Tile W B 
 
 @[simp] lemma act_zero (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) :
     act σ g (0 : Tile W A ι) = 0 := by ext; simp
-
-lemma act_seq (σ : ι ≃ κ) (g : ι → (A ⟶ᵍ B)) (e : κ ≃ τ) (f : κ → (B ⟶ᵍ C))
-    (x : Tile W A ι) :
-    act e f (act σ g x) = act (σ.trans e) (fun i => g i ≫ᵍ f (σ i)) x := by
-  ext
-  rw [row_act, row_act, row_act, ← Web.act_seq, Row.deco_seq]
 
 def perm (σ : ι ≃ κ) (x : Tile W A ι) : Tile W A κ :=
   act σ (fun _ => F.id A) x

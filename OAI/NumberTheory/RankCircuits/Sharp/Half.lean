@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Zoom
@@ -50,8 +51,6 @@ def ring (K : Type) [Field K] : Subring K where
   one_mem' := one
   mul_mem' := mul
 
-lemma mem_ring : x ∈ ring K ↔ Half x := Iff.rfl
-
 lemma sub (hx : Half x) (hy : Half y) : Half (x-y) :=
   (ring K).sub_mem hx hy
 
@@ -62,29 +61,11 @@ lemma sum {I : Type*} {f : I → K} {s : Finset I} (h : ∀ i ∈ s, Half (f i))
 lemma pow (hx : Half x) (n : ℕ) : Half (x^n) :=
   (ring K).pow_mem hx n
 
-lemma intCast (n : ℤ) : Half (n : K) :=
-  intCast_mem (ring K) n
-
-lemma natCast (n : ℕ) : Half (n : K) :=
-  natCast_mem (ring K) n
-
 lemma inv_two : Half (2⁻¹ : K) := by
   by_cases h : (2 : K) = 0
   · rw [h, inv_zero]
     exact zero
   exact ⟨1, 1, by rw [pow_one,mul_inv_cancel₀ h]; rfl⟩
-
-lemma div_two (hx : Half x) : Half (x / 2) := by
-  rw [div_eq_mul_inv]; exact hx.mul inv_two
-
-lemma zpow_two (n : ℤ) : Half ((2:K)^n) := by
-  have h : Half (2 : K) := natCast 2
-  cases n with
-  | ofNat n => simpa using h.pow n
-  | negSucc n =>
-    rw [zpow_negSucc, ← inv_pow]
-    exact inv_two.pow _
-
 
 lemma eventually (h : Half x) :
     ∀ᶠ n : ℕ in Filter.atTop, ∃ y : 𝓞 K, (2:K)^n * x = y := by

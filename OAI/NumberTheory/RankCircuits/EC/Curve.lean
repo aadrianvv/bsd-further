@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Atlas
 
@@ -37,10 +38,6 @@ lemma Smooth.two (h : Smooth a b F) : (2:F) ≠ 0 := by
 lemma Smooth.disc (h : Smooth a b F) : 4*(a:F)^3 + 27*(b:F)^2 ≠ 0 := by
   rw [Smooth,discriminant_cast] at h
   exact right_ne_zero_of_mul h
-
-lemma Smooth.map_iff (j : F →+* K) : Smooth a b K ↔ Smooth a b F := by
-  rw [Smooth,Smooth,←map_intCast j]
-  exact map_ne_zero_iff _ j.injective
 
 def On (a b : ℤ) (x y : F) := y^2 = x^3 + a*x + b
 

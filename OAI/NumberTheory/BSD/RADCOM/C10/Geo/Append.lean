@@ -28,11 +28,6 @@ variable [Finite I]
 abbrev enlarge (P : Pins I) (J : Type) : Pins (I ⊕ J) :=
   P.map .inl
 
-theorem enlarge_mat (P : Pins I) (J : Type) [Finite J] :
-    (P.enlarge J).mat = P.mat.vcat 0 := by
-  change (QMat.select Sum.inl).adj * P.mat = _
-  hmat
-
 /-- Add queries while adding anchors. -/
 abbrev addEmb (P : Pins I) [Finite J] (a : I ↪ J) (R : Pins J) :
     PinEmb P ((P.map a).cat R) :=
@@ -76,13 +71,6 @@ theorem half_inr_mat (I J : Type) [Finite I] [Fintype J] :
 
 section
 variable (P : Pins I) (J : Type) [Fintype J]
-
-theorem dock_mat :
-    (P.dock J).mat = QMat.block P.mat 0 0 ((1/2 : ℝ) • (1 : QMat J J)) := by
-  unfold dock
-  rw [cat_mat, enlarge_mat, half_inr_mat]
-  change (P.mat.vcat 0).hcat (QMat.vcat 0 ((1/2 : ℝ) • (1 : QMat J J))) = _
-  hmat
 
 theorem free_dockEmb : (P.dockEmb J).Free := by
   apply free_addEmb_inl P _ ((2 : ℝ) • (1 : QMat J J))
@@ -227,10 +215,6 @@ abbrev geo : Geo Ω a where
     · exact continuous_const
     · exact continuous_const
   legal := A.legal
-
-theorem geo_X : A.geo.X = G.X.block A.cross A.bot := rfl
-
-theorem geo_B : A.geo.B = G.B.vcat A.B := rfl
 
 theorem geo_noise (ω : Ω) : A.geo.noise ω = (G.noise ω).block 0 0 := rfl
 

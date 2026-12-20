@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Guard
 
@@ -196,8 +197,6 @@ def plain : Page q :=
   ⟨A.toTerrace,A.N,A.tame,A.step,0,(frost_mono (Nat.zero_le A.n)).trans A.ground⟩
 
 lemma plain_M : A.plain.M = A.N := by simp [plain,M_eq]
-lemma plain_zero : A.plain.n = 0 := rfl
-lemma plain_le : A.plain ≤ A := ⟨A.plain_M.symm ▸ A.N_dvd,le_rfl⟩
 
 /-- Function field. -/
 def F : Span X := stopDelta <| subfield (fiber A.M A.K)

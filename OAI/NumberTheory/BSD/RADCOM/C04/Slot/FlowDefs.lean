@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.RFDefs
@@ -58,9 +59,6 @@ theorem qrate_eq (X : W.C.Radial) (x : ℝ → W.G.Cut) :
   ring
 
 variable {X : W.C.Radial} {Q Q' : Set Nat.Primes}
-
-theorem Stable.mono {x} (h : X.Stable Q x) (hle : Q' ⊆ Q) : X.Stable Q' x :=
-  ⟨h.reg, fun hp ↦ h.map_eq (hle hp)⟩
 
 variable [W.Here]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Length
@@ -69,18 +70,6 @@ theorem sup (h : Close U A A') (k : Close U B B') :
 theorem map (h : Close U A B) (f : ∀ i, (C i).Arr) :
     Close U (fun i => (f i).map (A i)) (fun i => (f i).map (B i)) :=
   of_dist_le h.tendsto (.of_forall fun _ => Arr.dist_map_le ..)
-
-theorem comap (h : Close U A B) (f : ∀ i, (C i).Arr) :
-    Close U (fun i => (f i).comap (A i)) (fun i => (f i).comap (B i)) :=
-  of_dist_le h.tendsto (.of_forall fun _ => Arr.dist_comap_le ..)
-
-theorem pull (h : Close U A B) (s : ∀ i, (C i).Slice) :
-    Close U (fun i => (s i).pull (A i)) (fun i => (s i).pull (B i)) :=
-  of_dist_le h.tendsto (.of_forall fun _ => Slice.dist_pull_le ..)
-
-theorem push (h : Close U A B) (s : ∀ i, (C i).Slice) :
-    Close U (fun i => (s i).push (A i)) (fun i => (s i).push (B i)) :=
-  of_dist_le h.tendsto (.of_forall fun _ => Slice.dist_push_le ..)
 
 theorem tendsto_sub_len (h : Close U A A') :
     Tendsto (fun i => len (A i) - len (A' i)) U (𝓝 0) := by
@@ -154,9 +143,6 @@ theorem refl (vs : ∀ᶠ i in (U : Filter ι), (s i).Valid) : Lane U s s :=
 theorem trans (h : Lane U s t) (k : Lane U t u) : Lane U s u :=
   ⟨h.near.trans k.near, (h.lo.and k.lo).mono fun _ e => e.1.trans e.2,
     (h.hi.and k.hi).mono fun _ e => e.1.trans e.2⟩
-
-theorem same (e : ∀ᶠ i in (U : Filter ι), (s i).Same (t i)) : Lane U s t :=
-  ⟨.same e, e.mono fun _ h => h.lo.le, e.mono fun _ h => h.hi.le⟩
 
 theorem over (h : Lane U s t) :
     ∀ᶠ i in (U : Filter ι), (s i).Over (t i) (s i).host.id (via s t i) := by

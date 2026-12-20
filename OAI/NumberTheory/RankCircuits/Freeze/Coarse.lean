@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -89,19 +90,6 @@ theorem coarse_signal (h : Kindling δ) {k : Steps z}
       gcongr ?_ * ?_ * ?_ * ?_ <;> first | exact ph | trop
     _ = (2 * (rank z.E * primeBase z.E^2)) * θ^2 / δ * s.a := by ring
     _ ≤ _ := by gcongr <;> first | exact (coarseK_bounds z.E).1 | trop
-
-theorem coarse_freight
-    (hs : s.Mod gS) (h : Kindling δ) (ht : θ ≼ 1)
-    {k : Steps z} (hk : ∀ i, |phase s.a (k i)| ≤ θ) :
-    z.main.Freight s (T.cold s (uniform (T.coarse δ k))).hom
-      (std (coarseK z.E) * θ^2 / δ * s.mu) := by
-  apply ((T.coarse_signal h hk).freight_uniform T (by trop) (by trop)).relax
-  apply AlmostLE.of_le
-  rw [mul_assoc]
-  gcongr ?_ * ?_
-  · trop [coarseK_standard z.E]
-  · rw [mul_comm]
-    exact (le_div_iff₀ (by trop)).mp s.nu_bounds.2
 
 end Torch
 

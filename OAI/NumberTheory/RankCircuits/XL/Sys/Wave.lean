@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Algebra.Algebra.Basic
@@ -142,14 +143,6 @@ def over (L : Type) [Field L] [Algebra R L] (S : Submodule R M) :
 
 lemma over_mono {S T : Submodule R M} (h : S ≤ T) : over L S ≤ over L T :=
   fun _ hx b => h (hx b)
-
-lemma send_over {S : Submodule R M} {T : Submodule R N} {f : M →ₗ[R] N}
-    (hf : ∀ v ∈ S, f v ∈ T) {x : Wave R L M} (hx : x ∈ over L S) :
-    send L f x ∈ over L T := fun _ => hf _ (hx _)
-
-lemma act_over {S : Submodule R M} {f : End R M} (hf : ∀ v ∈ S, f v ∈ S)
-    {x : Wave R L M} (hx : x ∈ over L S) : act L f x ∈ over L S :=
-  send_over hf hx
 
 def restr {S : Submodule R M} (x : Wave R L M) (hx : x ∈ over L S) : Wave R L S :=
   ⟨x.out.codRestrict S hx⟩

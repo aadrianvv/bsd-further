@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Enlarge
@@ -66,9 +67,6 @@ lemma vec_emb : x.vec ∘ x.chart.emb = x.symEq := by
   rw [symEq_sym,sym_vec]
   exact congrArg _ (Chart.emb_at (x.idx i).2 ω)
 
-lemma vec_surjective : Function.Surjective x.vec :=
-  Function.Surjective.of_comp (by rw [x.vec_emb]; exact x.symEq.surjective)
-
 abbrev backing (i) :
     (Kit.item x.chart.ctx (x.idx i)).Ω ≃ (Kit.item c i).Ω := (E.code _).back
 
@@ -105,11 +103,6 @@ lemma atQ (v : E.Mode) (s : E.Spot → ℝ) (T : Test (E.port v) c.Ω) :
   rw [Chart.atQ,Test.pull_dil,Test.pull_pull,vec_emb,Kit.Q_eq,Kit.Q_eq]
   refine congrArg (· / E.Z) ?_
   exact Lab.pay_iso _ (x.iso _) (Kit.rig_run c _) _
-
-lemma chart_q (v : E.Mode) (u : ℝ) (T : Test (E.port v) c.Ω) :
-    x.chart.q v u (T.pull x.vec) =
-      c.Q v (fun _ => E.D * u) (T.dil E.D) / E.Z :=
-  atQ x v (fun _ => u) T
 
 lemma feed_le_reveals (t : E.Spot → ℝ) (s : c.I → ℝ)
     (e : ∀ i, t (x.idx i).val = s i) {P : Flow.Ports} :

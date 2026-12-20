@@ -19,24 +19,12 @@ variable {B : Blocks} {v : Dims B} {e b : Euler v}
 section Single
 variable {L : Type u} [RankLat L] (d : Deg L (Form v))
 
-@[simp] theorem shiftIncrement_neg_avg :
-    d.shiftIncrement (-d.avg) = -(total L • d.avg.Q d.avg) := by
-  simp [shiftIncrement]
-
 variable {d}
 
 theorem HasBonus.test (h : d.HasBonus e b) {X Y : Form v}
     (hX : 0 ≤ X) (hY : 0 ≤ Y) :
     e X Y + b X Y ≤ Y.dot (d.fd (d.test X).opt) := by
   simpa using h (ι := Empty) (f := fun _ => 0) (by simp) (a := 0) le_rfl hX hY
-
-theorem HasBonus.charge (h : d.HasBonus e b) {x : F L} (hx : d.Adm x)
-    {a : ℝ} (ha : 0 ≤ a) {X Y : Form v} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
-    e X Y + b X Y + a * Y.dot (d.fd x) ≤
-      Y.dot (d.fd ((d.test X).charge x a).opt) := by
-  rw [charge_eq_charges]
-  simpa [side] using h (ι := Unit) (f := fun _ => x) (fun _ => hx)
-    (a := fun _ => a) (fun _ => ha) hX hY
 
 end Single
 
@@ -81,14 +69,5 @@ theorem EBase.grade_bonus (hd : d.EBase) (hc : d.ChainReg c) (h : (d.grade c).EI
   rw [chainBonus_eq]
   intro ι _ f hf
   exact GradedEI.bonus (d := d.layerD c) (w := fun _ => ⟨1, one_pos⟩) base h hf
-
-/-- To get good EI on a grading, it suffices to check the energy system
-axioms there. See also `Energy.PDBound` for growth from a single PD test. -/
-theorem EI.grade_of_system (hd : d.EI e) (hc : d.ChainReg c)
-    (hs : (d.grade c).ESystem) :
-    (d.grade c).EIGood e where
-  toESystem := hs
-  symm := hd.symm
-  ineq := GradedEI.grade hd.toEBase hd.ineq hc
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

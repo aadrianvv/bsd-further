@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Envelope
@@ -18,12 +19,6 @@ theorem d_sq_close {X X' : V.Pt} (h : X.d X' ≺ 1) (Y : V.Pt) (k : X.d Y ≼ 1)
     X.d Y ^ 2 =ₐ[2] X'.d Y ^ 2 := by
   refine AlmostEq.pow ?_ k _
   trop [X.d_triangle X' Y, X'.d_triangle X Y, X.d_comm X']
-
-theorem d_sq_close' {X X' : V.Pt} (h : X.d X' ≺ 1) (Y : V.Pt) (k : Y.d X ≼ 1) :
-    Y.d X ^ 2 =ₐ[2] Y.d X' ^ 2 := by
-  rw [Y.d_comm X] at *
-  rw [Y.d_comm X']
-  exact d_sq_close h Y k
 
 theorem D_close (L : Envelope V) {X X' : V.Pt} (h : X.d X' ≺ 1) (k : L.D X ≼ 1) :
     L.D X =ₐ[2] L.D X' := by

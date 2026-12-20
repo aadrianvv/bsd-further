@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Section
 
@@ -39,10 +40,6 @@ lemma line (e : ι → κ) (g : ι → (A ⟶ᵍ A)) (i : ι) :
     Sends (line e g) i (e i) (bead (g i)) := by
   classical
   exact (sends_iff ..).mpr fun _ => line_apply ..
-
-lemma fwd (e : ι → κ) (i : ι) : Sends (fwd A e) i (e i) 1 := by
-  classical
-  exact (sends_iff ..).mpr fun _ => fwd_apply ..
 
 lemma mul_apply [Fintype κ] (h : Sends m i j x) (n : Wire A κ τ) (k) :
     (n * m) k i = n k j * x := by

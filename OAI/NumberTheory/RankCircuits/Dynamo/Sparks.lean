@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Benchmark
@@ -17,8 +18,6 @@ namespace Voice
 variable {A : Arena topS} [A.BoxCompact] {E : EC.Env} {V : A.Obj} (v : Voice E V)
 
 def spark (t : ℝˢ) := v.D.spark (.one v.row t) v.X
-
-@[legal] theorem legal_spark : Legal v.spark := by unfold spark; legal
 
 theorem spark_motion {t u} (ht : |t| ≤ clockCap) (hu : |u| ≤ clockCap)
     (d : |t-u| ≤ 4*T) :

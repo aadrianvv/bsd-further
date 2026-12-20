@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Index
 import OAI.NumberTheory.BSD.RADCOM.HMat.LDL
@@ -59,11 +60,6 @@ lemma Legal.wt_pos {x : TI} (h : Legal G s x) (hne : x ≠ 0) : 0 < wt x := by
     rw [map_zero] at hpos
     exact .inr ⟨hle.1, hpos⟩
   · exact .inl ⟨h.wi.wt_pos hz, hle.2⟩
-
-lemma Legal.wt_lt {x y : TI} (hx : Legal G s x) (hy : Legal G s y)
-    (hlt : x < y) : wt x < wt y := by
-  rw [← sub_pos, ← map_sub]
-  exact (hy.sub hx hlt.le).wt_pos (sub_ne_zero.mpr hlt.ne')
 
 end TI
 end OAI.NumberTheory.BSD.RADCOM.C04

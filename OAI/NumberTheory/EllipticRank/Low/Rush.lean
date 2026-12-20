@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.FilmPi
 public import OAI.NumberTheory.EllipticRank.Low.Fast
@@ -61,12 +62,6 @@ theorem product {V : ∀ i, Film h (B (g i))}
   dsimp only [core_prod]
   exact (hU u hu j hj).product (fun k => g (u k))
     (fun p => core (A p)) (fun p => core (B p)) (hV u hu j hj) (hg.comp hu)
-
-theorem inf {V : ∀ i, Film h (A (g i))}
-    (hU : Rush q d U) (hV : Rush q d V)
-    (hg : IsInternal g) (hA : Legal A := by legal) :
-    Rush q (fun j => d j + 12) (fun i => U i ⊓ V i) :=
-  fun _ u hu j hj => (hU u hu j hj).inf _ (fun p => core (A p)) (hV u hu j hj) (hg.comp hu)
 
 theorem io (f : ∀ p, r.sig.Arr (A p) (B p))
     (hU : Rush q d U) (low : Rush q d (fun p => (⊥ : Film h (B p))))

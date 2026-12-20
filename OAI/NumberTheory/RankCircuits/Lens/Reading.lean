@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Quote
@@ -51,16 +52,6 @@ theorem hit (hp : p ∈ S) :
   obtain ⟨_,sz⟩ := a.sized
   have h := (a.prices hp).hit (a.cross.pairing hp) a.cross.low (n.low_sub ..)
     sz a.gd (a.reads.hit e) (a.locked p)
-  rw [← HitSide.dim] at h
-  trop only [h,e.low_error]
-
-theorem len_hit (hp : p ∈ S) :
-    (f p).val - n.dim L H p * P.lenShare (n.low L H p) U
-    ≼ n.dim L H p * n.error L H := by
-  have e := a.cross.hit hp
-  obtain ⟨_,sz⟩ := a.sized
-  have h := (a.prices hp).len_hit (a.cross.pairing hp) a.cross.low (n.low_sub ..)
-    sz (a.reads.hit e) (a.locked p)
   rw [← HitSide.dim] at h
   trop only [h,e.low_error]
 

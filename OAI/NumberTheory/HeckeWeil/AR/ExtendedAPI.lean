@@ -89,11 +89,6 @@ lemma le_iff_val {x y : Part o} : x ≤ y ↔ x.val ≤ y.val := (spec o).le_iff
 @[simp] lemma val_shift (x : Part o) (s : ℝ) : (shift x s).val = move x.val s :=
   (spec o).val_shift ..
 
-@[simp] lemma val_anchor (o : X) (s : ℝ) : (anchor s : Part o).val = move o s := by
-  simp [anchor]
-
-@[simp] lemma rate_part (o : X) : rate (Part o) = mass X := (spec o).rate
-
 lemma eGap_val (x y : Part o) : eGap x.val y.val = ENNReal.ofReal (gap x y) :=
   (spec o).eGap_val ..
 
@@ -104,13 +99,5 @@ end ELat.Part
 namespace ELat
 
 variable (X : Type*) [ELat X] [Theory X]
-
-/-- To make an instance if desired on a concrete type. -/
-abbrev emetric : EMetricSpace X where
-  edist := eD
-  edist_self := eD_self
-  edist_comm := eD_comm
-  edist_triangle := eD_triangle
-  eq_of_edist_eq_zero := eD_zero.mp
 
 end OAI.NumberTheory.HeckeWeil.AR.ELat

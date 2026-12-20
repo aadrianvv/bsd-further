@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Staple
@@ -23,7 +24,6 @@ abbrev nextSite := Zoom.final.next
 abbrev tip := Zoom.final.terminal
 abbrev tag := Zoom.final.tag 0
 
-@[legal] theorem legal_tag : Legal tag := by unfold tag; legal
 theorem on_tip : On tip := Zoom.final_good.terminal_on
 
 def wa (v : Site) := ρ (Zoom.final.dist 0 v).a
@@ -83,8 +83,6 @@ def route := D.run Zoom.final 0
 def charge (f : Fuel) (v : Site) := D.cost (tag f v)
 
 @[legal] theorem legal_route : Legal D.route := by unfold route; legal
-omit [A.BoxCompact] in
-@[legal] theorem legal_charge : Legal D.charge := by unfold charge; legal
 
 variable (f : Fuel) (X : V.Pt) {v : Site}
 

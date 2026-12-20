@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: trim; imports and namespace; incorporate needed Lineup lemmas.
 
@@ -28,9 +29,6 @@ open Hearth
 variable {E : EC.Env} (o : ReadPerm E)
 @[internal] def letterAt (r : Row) : Packet E ⟶ᵢ Letter E (rowLevel r) :=
   opack fun p => letter E (letters (o p)) r
-
-theorem letter_factor (r : Row) : hFactors (letterAt o r) (allLetters o) := by
-  standardize; intro _ _ e; exact congrFun e r
 
 theorem passive_factor (f : Fuel) : hFactors (passive o f) (allLetters o) := by
   standardize; intro _ _ e; funext; beta_reduce; split
@@ -114,12 +112,6 @@ theorem engaged_pair (r t s u) :
     rcases h with rfl | rfl
     · exact e.1
     · exact e.2⟩
-
-theorem engaged_eq {f g : Fuel} (h : ∀ r, f.Uses r ↔ g.Uses r) :
-    engaged o f = engaged o g := by
-  standardize with h
-  classical
-  funext p r; beta_reduce; exact if_congr (h r) rfl rfl
 
 theorem passive_eq {f g : Fuel} (h : ∀ r, f.Uses r ↔ g.Uses r) :
     passive o f = passive o g := by

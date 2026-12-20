@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Positive
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -32,8 +33,6 @@ lemma sup_le (h : x ≤ z) (k : y ≤ z) : x ⊔ y ≤ z := (Laws.sup_le_iff ..)
 lemma sup_left (x y : L) : x ≤ x ⊔ y := ((Laws.sup_le_iff ..).mp le_rfl).1
 
 lemma sup_right (x y : L) : y ≤ x ⊔ y := ((Laws.sup_le_iff ..).mp le_rfl).2
-
-lemma gap_nonneg (x y : L) : 0 ≤ gap x y := sub_nonneg.mpr (len_mono (inf_left ..))
 
 lemma gap_alt (x y : L) : gap x y = len (x ⊔ y) - len y := by
   unfold gap

@@ -124,9 +124,4 @@ end Hecke
 variable {X : Type*} [AddCommGroup X] [DistribMulAction GA X] {x : X}
   {q : Primes} {n : ℕ}
 
-lemma Stable.mira_Up (h : Stable q (flagOne q n) x) (hn : n ≠ 0) :
-    Stable q (flagOne q n) (Up q x) := by
-  rw [Hecke.Up_trace]
-  exact ((Hecke.lifts_fin q).upper_reps hn).stable (Hecke.diag_stable h)
-
 end OAI.NumberTheory.RankCircuits.XL.Auto

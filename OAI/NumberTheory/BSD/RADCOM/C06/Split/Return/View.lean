@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Split.Return.Tail
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Standard
@@ -68,9 +69,6 @@ theorem dense (x : Expr I) (d : s.M x ⊆ closure (s.N x)) :
   intro q
   rw [(v.cut_isometry x).isEmbedding.isInducing.closure_eq_preimage_closure_image]
   exact closure_mono (fun _ h => v.surj_reg h) (d (v.mem q))
-
-theorem rk (x) : P.rk x = (A.host x).rk := by
-  rw [Carpet.rk, ← v.len_cut, v.top, target, Ob.len_full, Ob.rk_mul, s.rk, mul_one]
 
 theorem reg_map (f : (S).Hom x y) (h : P.Reg q) : P.Reg (P.map f q) := by
   rw [v.reg, v.map]

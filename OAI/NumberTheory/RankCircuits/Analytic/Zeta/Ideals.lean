@@ -91,8 +91,6 @@ lemma one_le_div (J I : FI K) : 1 ≤ J / I ↔ I ≤ J := by
   change (1 : FractionalIdeal (𝓞 K)⁰ K) ≤ (J / I).val ↔ I.val ≤ J.val
   rw [Units.val_div_eq_div_val, FractionalIdeal.le_div_iff_mul_le I.ne_zero, one_mul]
 
-lemma one_le_inv (J : FI K) : 1 ≤ J⁻¹ ↔ J ≤ 1 := by rw [← one_div, one_le_div]
-
 /-- Lattice nodes. -/
 abbrev Node (J : FI K) := ↥(J.val : Submodule (𝓞 K) K)
 
@@ -101,18 +99,5 @@ def latBasis (J : FI K) : Basis (Arch K) ℤ (Node J) :=
 
 lemma countable_field (K : Type*) [Field K] [NumberField K] : Countable K :=
   (integralBasis K).equivFun.injective.countable
-
-lemma countable_fi (K : Type*) [Field K] [NumberField K] : Countable (FI K) := by
-  have := countable_field K
-  let f (J : FI K) (i) := ((latBasis J) i).val
-  have mono (J I) (h : f J = f I) : J ≤ I := by
-    intro x hx
-    let z : Node J := ⟨x,hx⟩
-    let a := (latBasis J).repr z
-    have e : (∑ i, a i • f J i) = x := by
-      simpa [f, a, z, -Basis.sum_repr] using congrArg Subtype.val ((latBasis J).sum_repr z)
-    rw [← e, h]
-    exact I.val.val.sum_mem (fun i _ ↦ zsmul_mem ((latBasis I) i).property _)
-  exact Function.Injective.countable (f := f) fun _ _ h ↦ le_antisymm (mono _ _ h) (mono _ _ h.symm)
 
 end OAI.NumberTheory.RankCircuits.Zeta

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Scale
 public import OAI.NumberTheory.RankCircuits.NSA.Analytic
@@ -136,8 +137,6 @@ theorem Brief.mono {x : X} (h : b ≤ c) (hx : Brief b x) : Brief c x :=
 instance : Preorder Budget where
   le_refl b := ⟨le_rfl,b.brief_seed⟩
   le_trans _ _ _ f g := ⟨f.1.trans g.1,f.2.mono g⟩
-
-theorem Budget.q_le (h : b ≤ c) : b.q ≤ c.q := (le_def.mp h).1
 
 /-- A Brief arrow with brief types on both ends. -/
 structure BriefArrow (b : Budget) {A : Obj.{u}} {B : Obj.{v}} (f : A ⟶ᵢ B) : Prop where

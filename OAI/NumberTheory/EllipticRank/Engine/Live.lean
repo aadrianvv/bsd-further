@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Home
 public import OAI.NumberTheory.EllipticRank.Engine.Persist
@@ -57,9 +58,6 @@ def Plays (M : Market B) (o : Obs G) (u : Op s) :=
 variable {f : Socket s} {u v : Op s}
 
 namespace Ready
-
-theorem home (p : M.Ready o f) : M.Valid o f.range.home ∧ f.range ⊆ f.range.home.area :=
-  let ⟨_,v,h⟩ := p; Region.spec v h
 
 theorem comp (p : M.Ready o f) (i) : M.Ready o (f.comp i) := by
   obtain ⟨_,v,h⟩ := p
@@ -133,15 +131,9 @@ theorem both (p : M.Silent o g) (q : M.Silent o h) : M.Silent o (g ⊔ h) :=
 theorem null (hr : B.sense r) (md : G.Mod d) : M.Silent o {see r d 0} :=
   bot.trans (.null B.ok_bot hr md)
 
-theorem neg (p : M.Silent o {see r d x}) : M.Silent o {see r d (-x)} :=
-  p.trans ((Knows.refl p.ok).neg)
-
 theorem sub (p : M.Silent o {see r d x}) (q : M.Silent o {see r d y}) :
     M.Silent o {see r d (x-y)} :=
   let ⟨_,v,h⟩ := p.both q; ⟨_,v,h.fst.sub h.snd⟩
-
-theorem add (p : M.Silent o {see r d x}) (q : M.Silent o {see r d y}) :
-    M.Silent o {see r d (x+y)} := by simpa using p.sub q.neg
 
 theorem earlier (p : M.Silent o {see r d x}) {e} (me : G.Mod e) (l : e ≤ d) :
     M.Silent o {see r e x} :=

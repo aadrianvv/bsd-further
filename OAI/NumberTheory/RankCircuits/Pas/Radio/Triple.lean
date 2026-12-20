@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Radio.Basic
@@ -39,11 +40,6 @@ local notation "a" => traceP z.E p
     Keys.chip J (Keys.join J (k i • correction J y (verticalAt v σ)) 0))
 
 variable {p}
-
-lemma ringing_triple (h : TestPrime z.E p) (j k) : Ringing (triple T p j k) :=
-  ((ringing_broadcast (T.rock_cooled h _) _).mul (ringing_broadcast (T.rock_cooled h _) _)).mul
-    (ringing_broadcast (T.rock_cooled h _) _)
-
 
 section
 variable [PlaceAPI]

@@ -72,7 +72,6 @@ abbrev poolMotion (s : Slot) (m : Move) : (z.Pool s).Aut :=
 
 @[legal] theorem legal_rally : Legal z.rally := by unfold rally; legal
 @[legal] theorem legal_poolPerm : Legal z.poolPerm := by unfold poolPerm; legal
-@[legal] theorem legal_poolMotion : Legal z.poolMotion := by unfold poolMotion; legal
 
 /-- Certificate for placewise calculations. -/
 def Badge {s : Slot} (a : (z.Pool s).Aut) (f : z.k.Iris → ActorMat z.E) :=

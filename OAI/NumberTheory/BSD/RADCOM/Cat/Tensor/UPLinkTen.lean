@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Univ
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkTensor
@@ -31,43 +32,11 @@ variable {ι κ ν : Type*}
     (s.ten x).tgt = s.ten fun j => (x j).tgt :=
   tgt_list_ten ..
 
-@[simp] theorem toLink_list_ten (l : List ι) (x : ι → F.UPLink) :
-    (l.ten x).toLink = l.ten fun j => (x j).toLink := by
-  induction l <;> simp [*]
-
-@[simp] theorem toLink_ten (s : Finset ι) (x : ι → F.UPLink) :
-    (s.ten x).toLink = s.ten fun j => (x j).toLink :=
-  toLink_list_ten ..
-
 variable {l k : List ι} {s : Finset ι} {x y : ι → F.UPLink}
 variable {f : ∀ i, ι → (C i).Arr} {a : ι → D.Arr}
 
-theorem Arr.list_ten (h : ∀ j ∈ l, (x j).Arr (y j) (fun i => f i j) (a j)) :
-    (l.ten x).Arr (l.ten y) (fun i => l.ten (f i)) (l.ten a) := by
-  induction l with
-  | nil => exact Arr.one
-  | cons j l ih =>
-    rw [List.forall_mem_cons] at h
-    exact h.1.mul (ih h.2)
-
-theorem Arr.ten (h : ∀ j ∈ s, (x j).Arr (y j) (fun i => f i j) (a j)) :
-    (s.ten x).Arr (s.ten y) (fun i => s.ten (f i)) (s.ten a) :=
-  Arr.list_ten (l := s.toList) (by simpa using h)
-
 section
 variable [D.Rectangle] [F.PP] [F.Rect] {A : ∀ i, ι → (C i).Cut} {B : ι → D.Cut}
-
-theorem Cut.list_ten (h : ∀ j ∈ l, (x j).Cut (fun i => A i j) (B j)) :
-    (l.ten x).Cut (fun i => l.ten (A i)) (l.ten B) := by
-  induction l with
-  | nil => exact Cut.one
-  | cons j l ih =>
-    rw [List.forall_mem_cons] at h
-    exact h.1.mul (ih h.2)
-
-theorem Cut.ten (h : ∀ j ∈ s, (x j).Cut (fun i => A i j) (B j)) :
-    (s.ten x).Cut (fun i => s.ten (A i)) (s.ten B) :=
-  Cut.list_ten (l := s.toList) (by simpa using h)
 
 end
 
@@ -110,26 +79,6 @@ theorem Arr.interchange (a b c d : F.UPLink) :
   rw [← mul_assoc, mul_assoc a, ← mul_assoc (a*c), mul_assoc a c]
   exact ((Arr.id a).mul (Arr.swap b c)).mul (Arr.id d)
 
-theorem Arr.unzipWord (l : List ι) :
-    (l.ten fun j => x j * y j).Arr (l.ten x * l.ten y)
-      (fun i => unzipWord l (fun j => (x j).src i) (fun j => (y j).src i))
-      (unzipWord l (fun j => (x j).tgt) (fun j => (y j).tgt)) := by
-  induction l with
-  | nil =>
-    simp only [List.ten_nil, mul_one, unzipWord_nil]
-    exact Arr.one
-  | cons j l ih =>
-    have h := Arr.interchange (x j) (y j) (l.ten x) (l.ten y)
-    simp only [src_list_ten, tgt_list_ten] at h
-    simpa only [List.ten_cons, unzipWord_cons, src_mul, tgt_mul] using
-      h.comp ((Arr.id (x j * y j)).mul ih)
-
-theorem Arr.unzipTen (s : Finset ι) :
-    (s.ten fun j => x j * y j).Arr (s.ten x * s.ten y)
-      (fun i => unzipTen s (fun j => (x j).src i) (fun j => (y j).src i))
-      (unzipTen s (fun j => (x j).tgt) (fun j => (y j).tgt)) :=
-  Arr.unzipWord ..
-
 variable [Fintype ι] [Fintype κ] [Fintype ν] {τ : κ → Type*} [∀ k, Fintype (τ k)]
 
 theorem Arr.reTen (e : κ ≃ ι) :
@@ -144,17 +93,5 @@ theorem Arr.splitTen (e : κ ⊕ ν ≃ ι) :
       (fun i => splitTen (fun j => (x j).src i) e)
       (splitTen (fun j => (x j).tgt) e) := by
   simpa [Ob.splitTen] using Arr.weave x (perm_splitTen e) (nodup_toList _)
-
-theorem Arr.groupTen (e : κ × ν ≃ ι) :
-    (univ.ten x).Arr (univ.ten fun k => univ.ten fun i => x (e (k,i)))
-      (fun i => groupTen (fun j => (x j).src i) e)
-      (groupTen (fun j => (x j).tgt) e) := by
-  simpa [Ob.groupTen] using Arr.weave x (perm_groupTen e) (nodup_toList _)
-
-theorem Arr.groupTen' (e : (Σ k : κ, τ k) ≃ ι) :
-    (univ.ten x).Arr (univ.ten fun k => univ.ten fun i => x (e ⟨k,i⟩))
-      (fun i => groupTen' (fun j => (x j).src i) e)
-      (groupTen' (fun j => (x j).tgt) e) := by
-  simpa [Ob.groupTen'] using Arr.weave x (perm_groupTen' e) (nodup_toList _)
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

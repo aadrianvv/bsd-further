@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.ST.ZFacts
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Integral
@@ -81,8 +82,6 @@ variable (U : Ultrafilter ι)
 @[simp] lemma val_H (q) : val (G := G) (.H q) U = q.val := rfl
 
 @[simp] lemma val_V (q) (z : ZSeq G ι) : val (.V q z) U = q.val * (z.lim U).s := rfl
-
-lemma val_V_one (q) : val (G := G) (.V q 1) U = q.val := by simp
 
 end Dial
 

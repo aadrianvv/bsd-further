@@ -66,45 +66,13 @@ lemma covers_fromCols (A : IMat f d) (B : IMat f e) :
   · exact .inl ⟨j,k,rfl⟩
   · exact .inr ⟨j,k,rfl⟩
 
-lemma Over.fromRows {A : IMat d f} {B : IMat e f}
-    (hA : A.Over K) (hB : B.Over K) : (A.fromRows B).Over K :=
-  (covers_fromRows ..).over hA hB
-
-lemma Integral.fromRows {A : IMat d f} {B : IMat e f}
-    (hA : A.Integral K) (hB : B.Integral K) : (A.fromRows B).Integral K :=
-  (covers_fromRows ..).integral hA hB
-
-lemma ArchBound.fromRows {A : IMat d f} {B : IMat e f}
-    (hA : A.ArchBound a) (hB : B.ArchBound a) : (A.fromRows B).ArchBound a :=
-  (covers_fromRows ..).bound hA hB
-
 lemma Small.fromRows {A : IMat d f} {B : IMat e f}
     (hA : A.Small K a) (hB : B.Small K a) : (A.fromRows B).Small K a :=
   (covers_fromRows ..).small hA hB
 
-lemma IntegralAt.fromRows {A : IMat d f} {B : IMat e f}
-    (hA : A.IntegralAt K p) (hB : B.IntegralAt K p) : (A.fromRows B).IntegralAt K p :=
-  (covers_fromRows ..).integralAt hA hB
-
-lemma Over.fromCols {A : IMat f d} {B : IMat f e}
-    (hA : A.Over K) (hB : B.Over K) : (A.fromCols B).Over K :=
-  (covers_fromCols ..).over hA hB
-
-lemma Integral.fromCols {A : IMat f d} {B : IMat f e}
-    (hA : A.Integral K) (hB : B.Integral K) : (A.fromCols B).Integral K :=
-  (covers_fromCols ..).integral hA hB
-
-lemma ArchBound.fromCols {A : IMat f d} {B : IMat f e}
-    (hA : A.ArchBound a) (hB : B.ArchBound a) : (A.fromCols B).ArchBound a :=
-  (covers_fromCols ..).bound hA hB
-
 lemma Small.fromCols {A : IMat f d} {B : IMat f e}
     (hA : A.Small K a) (hB : B.Small K a) : (A.fromCols B).Small K a :=
   (covers_fromCols ..).small hA hB
-
-lemma IntegralAt.fromCols {A : IMat f d} {B : IMat f e}
-    (hA : A.IntegralAt K p) (hB : B.IntegralAt K p) : (A.fromCols B).IntegralAt K p :=
-  (covers_fromCols ..).integralAt hA hB
 
 def fst (d e : Dim M) : IMat (d.sum e) d := fromRows (one d) 0
 def snd (d e : Dim M) : IMat (d.sum e) e := fromRows 0 (one e)

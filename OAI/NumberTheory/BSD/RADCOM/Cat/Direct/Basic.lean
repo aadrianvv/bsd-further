@@ -118,15 +118,6 @@ variable {X : C.Ob} {U : ι → C.Cut}
 lemma le (h : Direct X U) (i : ι) : U i ≤ X.full :=
   (Finset.le_sup (Finset.mem_univ i)).trans_eq h.sup_eq
 
-lemma reindex {κ : Type*} [Fintype κ] (h : Direct X U) (e : κ ≃ ι) :
-    Direct X (fun i => U (e i)) := by
-  constructor
-  · apply (Finset.supIndep_map (f := U) (g := e.toEmbedding)).mp
-    rw [Finset.map_univ_equiv]
-    exact h.indep
-  · change Finset.univ.sup (U ∘ ⇑e.toEmbedding) = _
-    rw [← Finset.sup_map, Finset.map_univ_equiv, h.sup_eq]
-
 lemma transport (h : Direct X U) {Y : D.Ob} (f : C.Cut → D.Cut)
     (hf0 : f ⊥ = ⊥) (hf : f X.full = Y.full)
     (hsup : ∀ a b, a ≤ X.full → b ≤ X.full → f (a ⊔ b) = f a ⊔ f b)

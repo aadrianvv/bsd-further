@@ -77,15 +77,6 @@ theorem test_columns (hX : 0 ≤ X) : (w.test q X).Columns :=
   (h.matrixLaw q).columns hX fun p => h.law.columns (PProbe.arr q p.vec)
 
 section
-variable {A B : (W.word I).Col} {f : C.Arr}
-
-theorem test_integral (hX : 0 ≤ X) (hf : ∀ x, (w.probe q x).Integral A B f) :
-    (w.test q X).Integral A B f :=
-  (h.matrixLaw q).integral hX fun p => hf p.vec
-
-end
-
-section
 variable {ι : Type*} [Fintype ι] {x : ι → I × Fin 2 → ℝ}
 
 theorem test_blend (hX : X = ∑ i, β.sq (x i)) :
@@ -113,16 +104,6 @@ theorem test_rename (hX : 0 ≤ X) (e : J ≃ I) (A : (W.word J).Col) (hi) :
   obtain ⟨ι, f, ne, x, hx⟩ := Beta.exists_sum_sq_ne hX
   exact (h.test_blend q hx).same_D (h.test_blend_select q hx e)
     fun i => h.law.rename' e (PProbe.arr q (x i)) A hi
-
-theorem test_boxed {K : Type} [Fintype K] [DecidableEq K] [Nonempty K]
-    (hX : 0 ≤ X) (e : J ⊕ K ≃ I) (hi) :
-    (w.test (q ∘ e ∘ Sum.inl) ((β.select (Prod.map (e ∘ Sum.inl) id)).push X)).Boxed
-      (w.test (q ∘ e ∘ Sum.inr) ((β.select (Prod.map (e ∘ Sum.inr) id)).push X))
-      (w.test q X)
-      (columnBox (W.wordSplit_on e) hi) := by
-  obtain ⟨ι, f, ne, x, hx⟩ := Beta.exists_sum_sq_ne hX
-  exact (h.test_blend_select q hx _).boxed (h.test_blend_select q hx _)
-    (h.test_blend q hx) fun i => h.law.boxed' e (PProbe.arr q (x i)) hi
 
 end Law
 

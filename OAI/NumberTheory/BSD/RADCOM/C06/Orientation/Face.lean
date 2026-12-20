@@ -52,8 +52,6 @@ lemma mem_supp (i) : i ∈ e.supp ↔ i = e.a ∨ i = e.b := by simp [supp]
 @[simp] lemma a_mem : e.a ∈ e.supp := (e.mem_supp _).mpr (.inl rfl)
 @[simp] lemma b_mem : e.b ∈ e.supp := (e.mem_supp _).mpr (.inr rfl)
 
-@[simp] lemma card_supp : e.supp.card = 2 := by simp [supp,e.ne]
-
 @[simp] lemma supp_rv : e.rv.supp = e.supp := by
   ext; simp [mem_supp, or_comm]
 
@@ -62,9 +60,6 @@ lemma mem_supp (i) : i ∈ e.supp ↔ i = e.a ∨ i = e.b := by simp [supp]
 
 lemma disjoint_left {s : Finset ℕ} : Disjoint e.supp s ↔ e.a ∉ s ∧ e.b ∉ s := by
   simp [supp]
-
-lemma disjoint_right {s : Finset ℕ} : Disjoint s e.supp ↔ e.a ∉ s ∧ e.b ∉ s :=
-  disjoint_comm.trans e.disjoint_left
 
 lemma exists_axis (c : Color) (s : Finset ℕ) : ∃ i, color i = c ∧ i ∉ s := by
   have h : Set.Infinite {i | color i = c} :=
@@ -108,12 +103,6 @@ lemma perm_outside {i} (hi : i ∉ e.supp) (hi' : i ∉ f.supp) : e.perm f i = i
   exact Eq.trans (Equiv.swap_apply_of_ne_of_ne ((swap e.a f.a).injective.ne hi.2)
     (h.symm ▸ hi'.2)) h
 
-private lemma color_swap {a b} (h : color a = color b) (i) :
-    color (swap a b i) = color i := by
-  rw [Equiv.swap_apply_def]
-  split_ifs <;> simp_all
-
-
 namespace Maps
 
 variable {σ : ℕ → ℕ}
@@ -134,24 +123,13 @@ lemma bijOn (h : e.Maps f σ) : Set.BijOn σ e.supp f.supp := by
     · exact ⟨e.a,e.a_mem,h.a⟩
     · exact ⟨e.b,e.b_mem,h.b⟩
 
-lemma shape (h : e.Maps f σ) (hc : ∀ i, color (σ i) = color i) :
-    e.shape = f.shape :=
-  Shape.ext ((hc _).symm.trans (congrArg color h.a)) ((hc _).symm.trans (congrArg color h.b))
-
 
 lemma eqOn {τ} (h : e.Maps f σ) (h' : e.Maps f τ) : Set.EqOn σ τ e.supp := by
   intro i hi
   rcases (e.mem_supp i).mp hi with rfl|rfl <;> simp [h.a,h.b,h'.a,h'.b]
 
-lemma self : e.Maps e id := ⟨rfl,rfl⟩
-
 lemma trans {g τ} (h : e.Maps f σ) (h' : f.Maps g τ) : e.Maps g (τ ∘ σ) :=
   ⟨(congrArg τ h.a).trans h'.a, (congrArg τ h.b).trans h'.b⟩
-
-lemma symm {σ : Perm ℕ} (h : e.Maps f σ) : f.Maps e σ.symm :=
-  ⟨by rw [← h.a, σ.symm_apply_apply], by rw [← h.b, σ.symm_apply_apply]⟩
-
-lemma rv (h : e.Maps f σ) : e.rv.Maps f.rv σ := ⟨h.b,h.a⟩
 
 end Maps
 

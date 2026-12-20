@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Iris
 public import OAI.NumberTheory.RankCircuits.Crystal.BottleUses
@@ -67,8 +68,6 @@ def freeze : r.Winter where
     exact (h P hp Q eq ne nz).imp r.p.teq.mpr (same r)
 
 
-lemma grow_eq (α : (gust E r.q).Order) (x) : grow J (eye r) α x = (freeze r).action α x := rfl
-lemma strain_eq (x) : strain J (eye r) x = (freeze r).pi x := Subtype.ext ((freeze r).pi_val x).symm
 lemma grow_dual_here (α) (x y) :
     J.bow (grow J (eye r) α x) y = J.bow x (grow J (eye r) (star α) y) :=
   J.incl.injective ((freeze r).dual α x y)

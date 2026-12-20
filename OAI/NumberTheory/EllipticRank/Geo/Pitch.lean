@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Chip
@@ -87,9 +88,6 @@ theorem Move.B_eq (h : s.Move t i k) :
   rw [Hue.bump (g:=p.y ∘ t.n) (f:=p.y ∘ s.n)
     (fun j hj => congrArg p.y (h.off j hj)) hd]
   ring
-
-theorem Move.P_le (h : s.Move t i k) : s.P ≤ t.P := by rw [h.P_eq]; exact le_add_of_nonneg_right (by grows)
-theorem Move.B_le (h : s.Move t i k) : t.B ≤ s.B := by rw [h.B_eq]; exact sub_le_self _ (by grows)
 
 /-- Defect increment from a zero input. -/
 theorem Move.defect_eq (h : s.Move t i k) (h₀ : s.n i = 0) :

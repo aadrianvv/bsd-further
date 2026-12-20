@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Diagnostic
 public import OAI.NumberTheory.RankCircuits.Lens.Tiles
@@ -30,8 +31,6 @@ theorem ell : v.ell = u.ell := by
   have h := d.ratio
   standardize with h
   exact congrArg Real.log h
-
-theorem mu : v.mu = P*u.mu := by rw [Slot.mu,d.ell,d.2.2,mul_assoc, Slot.mu]
 
 theorem nu : v.nu = u.nu := by
   rw [Slot.nu,d.1,d.2.1,d.2.2,Slot.nu]
@@ -68,10 +67,6 @@ theorem ratio : Dilates u v (v.a/u.a) := by
   obtain ⟨k,-,d⟩ := b
   rw [d.scale]; exact d
 
-theorem le : u.a ≤ v.a := by
-  obtain ⟨k,o,d⟩ := b
-  rw [d.1]; exact le_mul_of_one_le_left u.a_pos.le o
-
 omit b in
 private theorem ofNat (p : HPrime) (k : ℤˢ) (e : 1 ≤ p.num ^ k) :
     ∃ i : ℕˢ, p.num ^ k = p.num ^ i := by
@@ -79,12 +74,6 @@ private theorem ofNat (p : HPrime) (k : ℤˢ) (e : 1 ≤ p.num ^ k) :
   standardize with e h
   have z : 0 ≤ k := (zpow_right_strictMono₀ h).le_iff_le.mp (by rwa [zpow_zero])
   exact ⟨k.toNat, by rw [←zpow_natCast,Int.toNat_of_nonneg z]⟩
-
-theorem characterized :
-    ∃ k : ℕˢ, Dilates u v (p.num ^ k) := by
-  obtain ⟨k,o,d⟩ := b
-  obtain ⟨i,e⟩ := ofNat p k o
-  exact ⟨i,e ▸ d⟩
 
 omit b in
 theorem create {k : ℕˢ} (d : Dilates u v (p.num ^ k)) : Bond p u v := by
@@ -97,17 +86,6 @@ theorem create {k : ℕˢ} (d : Dilates u v (p.num ^ k)) : Bond p u v := by
 
 
 variable {z : Station}
-
-theorem pairing (lt : u.a < v.a) (lo : z.Live u) (hi : z.Live v) (hp : z.Has p) :
-    ∃ k, z.Pairing u v p k := by
-  obtain ⟨k,d⟩ := b.characterized
-  refine ⟨k,lo,hi,hp,?_,d.1,d.2.1⟩
-  by_contra! hk
-  have a : p.num ^ k = 1 := by
-    standardize with hk
-    rw [Nat.eq_zero_of_le_zero hk,pow_zero]
-  rw [d.1,a,one_mul] at lt
-  exact lt.false
 
 theorem fits {w : ℝˢ} (wp : 0 ≤ w) (cap : w ≤ u.t*p.log)
     (lo : z.Live u) (hi : z.Live v) (hp : z.Has p)

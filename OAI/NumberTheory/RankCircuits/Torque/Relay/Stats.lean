@@ -40,11 +40,6 @@ lemma nd_prod :
   simp only [nd_sq,d_sq_pair,pair_prod,volume_pair m]
   ring
 
-lemma nd₁_prod :
-    (X.prod Y).nd₁ (X'.prod Y') = (X.nd₁ X' + Y.nd₁ Y')/2 := by
-  simp only [nd₁_eq,d₁_prod,volume_pair m]
-  ring
-
 end Flag
 
 end HX.Obj
@@ -82,6 +77,3 @@ lemma send_nd : (h.send p X).nd (h.send p Y) = X.nd Y := by
   rw [send_def,send_def,Iso.nd_move]
   apply (sq_eq_sq₀ (by trop) (by trop)).mp
   rw [Flag.nd_prod m]; ring
-
-lemma send_nd₁ : (h.send p X).nd₁ (h.send p Y) = X.nd₁ Y := by
-  rw [send_def,send_def,Iso.nd₁_move,Flag.nd₁_prod m]; ring

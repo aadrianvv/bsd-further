@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.Arity
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Ren
@@ -42,7 +43,6 @@ theorem Width.diag (s) : Width (HMat.diagId s) := HMat.entriesIn_diagId _ _
 
 theorem Width.add (h : Width A) (k : Width B) : Width (A+B) := h.rat.add k
 theorem Width.neg (h : Width A) : Width (-A) := h.rat.neg
-theorem Width.sub (h : Width A) (k : Width B) : Width (A-B) := h.rat.sub k
 theorem Width.ren (h : Width A) (f) : Width (A.ren f) := h.rat.ren _
 
 theorem Allowed.step (h : Allowed p) (on : p.v.Cols s) : (WallDom.rat s).Step p :=
@@ -98,11 +98,6 @@ theorem exists_on (u : Atom) : ∃ s, u.On s := by
   cases u with
   | wall p => exact p.v.exists_cols
   | perm σ => exact σ.exists_on
-
-theorem On.go (h : u.On s) (a : A.On s) : (u.go A).On s := by
-  cases u with
-  | wall p => exact a.add ((QMat.Cols.sq h).smul _)
-  | perm σ => exact (FPerm.On.image h) ▸ (a.ren σ)
 
 theorem On.go_add (h : u.On s) (b : B.On t) (d : Disjoint s t) :
     u.go (A+B) = u.go A + B := by

@@ -64,9 +64,6 @@ lemma prove (hx : Good x c) (hy : Good y d) (h : ∀ i, c i = d i) (h0 : x = 0 �
   · exact hz.trans (h0.mp hz).symm
   · exact (hf hz).symm.trans (hg (h0.not.mp hz))
 
-lemma cancel {a b : M} (e : a = b) (h : x*b = y*a) (ha : a ≠ 0) : x = y :=
-  mul_right_cancel₀ ha (by rwa [←e] at h)
-
 end
 
 lemma int_pow_eq_zero {M : Type*} [CommGroupWithZero M] {x : M} {n : ℤ} :

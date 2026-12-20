@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Forge.Lump
 
@@ -62,11 +63,6 @@ theorem carries_zero (D : M) : Carries D D 0 :=
 /-- Radix minus shift. -/
 def spring (r : ℕ) (S : M) : M := (r : K) • (1 : M) - S
 
-omit [Fintype I] in
-theorem spring_integral {S : M} (s : Integral S) (r : ℕ) :
-    Integral (spring r S) :=
-  integral_sub (integral_one.smul (isIntegral_natCast r)) s
-
 theorem commute_spring {A S : M} (c : Commute A S) (r : ℕ) :
     Commute A (spring r S) := by
   unfold spring
@@ -85,16 +81,6 @@ theorem carry_pow (r : ℕ) {S : M} (s : Integral S) (k : ℕ) :
 
 variable [NumberField K] {S : Matrix I I K} (s : rowHt S ≤ 0) {r : ℕ} (p : 0 < r)
 include s p
-
-theorem spring_row : rowHt (spring r S) ≤ log r + 1 := by
-  have h : house (r : K) ≤ log r :=
-    house_le.mpr ⟨log_nonneg (by exact_mod_cast p),fun σ => by simp [exp_log (by positivity : (0:ℝ)<r)]⟩
-  rw [spring,sub_eq_add_neg]
-  apply (rowHt_add ..).trans
-  rw [rowHt_neg]
-  gcongr
-  refine max_le ((rowHt_smul ..).trans ?_) (s.trans (log_nonneg (by exact_mod_cast p)))
-  rwa [rowHt_one,add_zero]
 
 /-- Archimedean bound after removing one spring factor on left. -/
 theorem spring_back (l : 2 ≤ log r) (C : M) :

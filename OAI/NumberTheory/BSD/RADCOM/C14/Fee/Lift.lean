@@ -152,12 +152,6 @@ theorem liftPrice_le (u : U ≤ (v.bred T A).full) (x : W.Regular A X) :
 theorem liftPrice_nonneg (u : U ≤ (v.bred T A).full) : 0 ≤ v.liftPrice T A U :=
   r.le_liftPrice fun _ => r.liftBill_nonneg u
 
-omit [BackLocal] [W.Strict] in
-theorem exists_bill (U) {ε : ℝ} (hε : 0 < ε) :
-    ∃ X, W.Regular A X ∧ v.liftBill T A U X ≤ v.liftPrice T A U + ε := by
-  by_contra! h
-  exact (r.le_liftPrice (fun X hx => (h X hx).le)).not_gt (lt_add_of_pos_right _ hε)
-
 theorem liftPrice_compare (u : U ≤ (v.bred T A).full) (w : V ≤ (v.bred T A).full) :
     v.liftPrice T A U ≤ v.liftPrice T A V + W.rent T A U V := by
   rw [← sub_le_iff_le_add, rent_comm]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Core
 
@@ -46,13 +47,6 @@ lemma toll_reindex (e : X ≃ X') (g : Y ≃ Y') (s : X' → ℝ) (t : Y' → �
   · refine (C.toll_le_iff ..).mpr fun T => ?_
     rw [← C.marks_reindex g, ← mv_reindex e, ← C.marks_reindex e s T]
     exact C.marks_mv ..
-
-lemma toll_mul {I : Type} [Fintype I] (s : X → ℝ) (u : I → ℝ) (t : Y → ℝ)
-    (A : Matrix I X K) (B : Matrix Y I K) :
-    C.toll s t (B * A) ≤ C.toll s u A + C.toll u t B :=
-  (C.toll_le_iff ..).mpr fun T => by
-    rw [mul_mv, ← add_assoc]
-    exact (C.marks_mv u t B _).trans (add_le_add (C.marks_mv ..) le_rfl)
 
 lemma toll_one [DecidableEq X] (s : X → ℝ) :
     C.toll s s (1 : Matrix X X K) ≤ 0 := (C.toll_le_iff ..).mpr (by simp)

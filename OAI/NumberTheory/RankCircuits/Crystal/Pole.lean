@@ -48,8 +48,6 @@ def den (A : s.Basket) (x : Z) : ℂ := (A.map fun a => s.T.psi a.u x).prod
 @[simp] theorem den_cons (a : s.Pole) (A) (x) :
     den (a ::ₘ A) x = s.T.psi a.u x * den A x := by simp [den]
 @[simp] theorem den_single (a : s.Pole) (x) : den ({a} : s.Basket) x = s.T.psi a.u x := by simp [den]
-@[simp] theorem den_repl (a : s.Pole) (n) (x) :
-    den (replicate n a) x = s.T.psi a.u x ^ n := by simp [den]
 
 @[simp] theorem label_zero : label (s:=s) 0 = 0 := by simp [label]
 @[simp] theorem label_add (A B : s.Basket) : label (A+B) = label A + label B := by simp [label]
@@ -137,10 +135,6 @@ theorem smul (hf : Mer A f) (c : ℂ) : Mer A (c • f) :=
 theorem neg (hf : Mer A f) : Mer A (-f) := by simpa using hf.smul (-1)
 theorem mul (hf : Mer A f) (hg : Mer B g) : Mer (A+B) (f*g) :=
   let ⟨_,hf⟩ := hf; let ⟨_,hg⟩ := hg; ⟨_,hf.mul hg⟩
-theorem pow (hf : Mer A f) (n : ℕ) : Mer (n • A) (f^n) := by
-  induction n with
-  | zero => rw [pow_zero]; exact mer_one
-  | succ n ih => rw [pow_succ,succ_nsmul]; exact ih.mul hf
 theorem single (hf : Mer {a} f) : Mer 0 f := let ⟨_,hf⟩ := hf; hf.at_single
 theorem const (hf : Mer 0 f) (x y) : f x = f y := by
   obtain ⟨F,hf⟩ := hf
@@ -166,9 +160,6 @@ theorem Mild.sub (hf : Mild A f) (hg : Mild A g) : Mild A (f-g) :=
   ⟨hf.mer.sub hg.mer,fun t => (hf.bd t).sub (hg.bd t)⟩
 theorem Mild.mul (hf : Mild A f) (hg : Mild B g) : Mild (A+B) (f*g) :=
   ⟨hf.mer.mul hg.mer,fun t => (hf.bd t).lmul (hg.bd t)⟩
-theorem Mild.pow (hf : Mild A f) (n : ℕ) : Mild (n • A) (f^n) :=
-  ⟨hf.mer.pow _,fun t => (hf.bd t).pow₀ _⟩
-
 theorem mild_const {c} (hc : s.p.B 0 c) : Mild A (fun _ => c) := by
   rw [show (fun _ : s.G => c) = c • (1 : s.G → ℂ) from funext fun _ => (mul_one c).symm]
   exact mild_one.smul hc
@@ -190,15 +181,8 @@ theorem linear_at {d} : ((linear A).soft n).At d f ↔ Approx n (d • A) f := .
 
 namespace Approx
 
-theorem bd (hf : Approx n A f) (t) : s.p.B 0 (f t) :=
-  let ⟨_, h,v⟩ := hf; (v t).bound (h.bd t) (by omega)
 theorem inflate (hf : Approx n A f) (h : A ≤ B) : Approx n B f :=
   let ⟨_, hf,v⟩ := hf; ⟨_,hf.inflate h,v⟩
-theorem haze {m} (hf : Approx n A f) (h : m ≤ n) : Approx m A f :=
-  let ⟨_, hf,v⟩ := hf; ⟨_,hf,fun t => (v t).mono (by omega)⟩
-theorem near (hf : Approx n A f) (h : ∀ t, s.p.Same n (g t) (f t)) : Approx n A g :=
-  let ⟨_, hf,v⟩ := hf; ⟨_,hf,fun t => (h t).trans (v t)⟩
-
 theorem add (hf : Approx n A f) (hg : Approx n A g) : Approx n A (f+g) :=
   let ⟨_,hf,v⟩ := hf; let ⟨_,hg,w⟩ := hg; ⟨_,hf.add hg,fun t => (v t).add (w t)⟩
 theorem sub (hf : Approx n A f) (hg : Approx n A g) : Approx n A (f-g) :=
@@ -206,8 +190,6 @@ theorem sub (hf : Approx n A f) (hg : Approx n A g) : Approx n A (f-g) :=
 theorem neg (hf : Approx n A f) : Approx n A (-f) :=
   let ⟨_,hf,v⟩ := hf; ⟨_,hf.neg,fun t => (v t).neg⟩
 
-theorem smul {c} (hf : Approx n A f) (hc : s.p.B 0 c) : Approx n A (c • f) :=
-  let ⟨_,hf,v⟩ := hf; ⟨_,hf.smul hc,fun t => hc.same (v t)⟩
 /-- Scaling by a constant (possibly with loss of precision). -/
 theorem scale {c i} {m : ℕ} (hf : Approx n A f) (hc : s.p.B i c) (cost : (m : ℤ) ≤ i+n)
     (bd : ∀ t, s.p.B 0 (c*f t)) : Approx (m : ℕ) A (c • f) := by
@@ -216,10 +198,6 @@ theorem scale {c i} {m : ℕ} (hf : Approx n A f) (hc : s.p.B i c) (cost : (m : 
     rw [Fog.Same, ←mul_sub]
     exact (hc.mul (v t)).mono cost
   exact ⟨_, ⟨h.mer.smul c, fun t => (near t).symm.bound (bd t) (by omega)⟩,near⟩
-theorem mul (hf : Approx n A f) (hg : Approx n B g) : Approx n (A+B) (f*g) :=
-  have b := hg.bd
-  let ⟨_,hf,v⟩ := hf; let ⟨_,hg,w⟩ := hg
-  ⟨_,hf.mul hg,fun t => (v t).prod (w t) (hf.bd t) (b t)⟩
 theorem const (hf : Approx n 0 f) (x y) : s.p.Same n (f x) (f y) := by
   obtain ⟨g,h,v⟩ := hf
   refine (v x).trans ?_

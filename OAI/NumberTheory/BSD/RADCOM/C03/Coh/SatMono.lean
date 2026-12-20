@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Defs
 import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Plus
@@ -33,9 +34,6 @@ theorem src : W.Bundle f.src := h.tgt.of_mono f.on_self h.mono
 theorem eta : (W.η.arr f).Mono := W.η.mono_arrT h.mono
 
 theorem reg : W.Reg f.tgt (W.η.arr f).im := h.tgt.reg_im rfl
-
-theorem sat_eq : W.sat f.tgt (W.η.arr f).im = f.im :=
-  h.saturated.sat_eq (W.η.cut_imT f)
 
 theorem length : len (W.η.arr f).im = W.r f.src := by
   rw [Arr.len_im, h.eta.len_eq, W.η.src_arr, W.rk_eta]

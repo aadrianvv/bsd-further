@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.WalletSlots
@@ -81,9 +82,6 @@ theorem we_nn (x : Bundle P.W α) : 0 ≤ we x :=
 
 @[simp] theorem we_pi {X : ι → Shape P.g} (x : ∀ i, Bundle P.W (X i)) :
     we (.pi x) = ∑ i, we (x i) := by
-  simp only [we,slot_simp]
-
-@[simp] theorem we_nil (P : Palette) : we (.nil P.W) = 0 := by
   simp only [we,slot_simp]
 
 end OAI.NumberTheory.EllipticRank.Inv.Palette

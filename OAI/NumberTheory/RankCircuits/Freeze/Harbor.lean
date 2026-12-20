@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Port
@@ -101,11 +102,6 @@ theorem arrive_dist (g : Pilot E) (d : Lights E) :
   apply (sq_eq_sq₀ (hdist_nonneg ..) (hvnorm_nonneg _)).mp
   rw [hvnorm_sq]
   standardize; rw [dist_sq,dsq_flat]; simp [dotProduct,sq]
-
-theorem arrive_cross (g : Pilot E) (d : Lights E) (t : ℝˢ) :
-    cross E (arrive E g) (arrive E (g*dil d)) t = arrive E (g*dil (t • d)) := by
-  rw [arrive_dil,arrive_dil, ← inlet_zero]
-  standardize; rw [chord_flat,smul_zero,zero_add]
 
 open scoped Matrix.Norms.Frobenius in
 theorem fair_of_ns {g : Pilot E} (h : NS (arrive E g)) : Fair E g := by

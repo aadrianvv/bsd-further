@@ -49,7 +49,6 @@ lemma rho_inf (g) (P) : E.rho (.inf g) P = ‖E.auto g P‖ := rfl
 lemma rho_nonneg (P) : 0 ≤ E.rho w P := (E.rho_basic w P).1
 lemma rho_le_one (P) : E.rho w P ≤ 1 := (E.rho_basic w P).2.1
 
-@[simp] lemma rho_eq_zero (P) : E.rho w P = 0 ↔ P = 0 := (E.rho_basic w P).2.2
 lemma rho_pos {P} (hp : P ≠ 0) : 0 < E.rho w P := by mist only [hp]
 
 section

@@ -24,9 +24,6 @@ theorem Span.fits (h : t.Span X x) : t.Fits X := by
   unfold Span Fits at *
   rtrop
 
-theorem Span.score (h : t.Span X x) : t.score X = x :=
-  Scale.res_eq h
-
 theorem Fits.of_le (h : t.Fits X) (p : 0 ≤ Y) (e : Y ≤ X) : t.Fits Y := by
   unfold Fits at *
   have : Y / t.unit ≤ X / t.unit := by gcongr; exact t.pos.le

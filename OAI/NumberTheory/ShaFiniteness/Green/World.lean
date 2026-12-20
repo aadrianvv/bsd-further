@@ -113,14 +113,6 @@ lemma lift_cofinite (hf : WFinite f) [NumberField K] (hK : Over K f) :
   simp_rw [hK.lift_place]
   exact hf.fin
 
-lemma wact (hf : WFinite f) (e : AutC) : WFinite (fun w => f (wact w e)) := by
-  obtain ⟨K,_,hK⟩ := hf.field
-  refine ⟨⟨K.map e.toRingHom.toRatAlgHom,inferInstance,fun w w' h => hK ?_⟩,
-    hf.fin.mono fun _ h _ => h _⟩
-  rw [place_wact,place_wact,h]
-
-lemma congr (hf : WFinite f) (h : ∀ w, f w = g w) : WFinite g := funext h ▸ hf
-
 lemma zero : WFinite (fun _ => 0) :=
   ⟨⟨⊥,inferInstance,fun _ _ _ => rfl⟩, Eventually.of_forall fun _ _ => rfl⟩
 
@@ -143,34 +135,8 @@ lemma add (hf : WFinite f) (hg : WFinite g) : WFinite (fun w => f w + g w) :=
 lemma sub (hf : WFinite f) (hg : WFinite g) : WFinite (fun w => f w - g w) :=
   hf.map₂ hg (· - ·) (by simp)
 
-lemma max (hf : WFinite f) (hg : WFinite g) : WFinite (fun w => f w ⊔ g w) :=
-  hf.map₂ hg (· ⊔ ·) (by simp)
-
-lemma min (hf : WFinite f) (hg : WFinite g) : WFinite (fun w => f w ⊓ g w) :=
-  hf.map₂ hg (· ⊓ ·) (by simp)
-
-lemma mul (hf : WFinite f) (hg : WFinite g) : WFinite (fun w => f w * g w) :=
-  hf.map₂ hg (· * ·) (by simp)
-
-lemma neg (hf : WFinite f) : WFinite (fun w => -f w) :=
-  hf.map₂ hf (fun x _ => -x) (by simp)
-
 lemma const_mul (hf : WFinite f) (a : ℝ) : WFinite (fun w => a * f w) :=
   hf.map₂ hf (fun x _ => a*x) (by simp)
-
-lemma mul_const (hf : WFinite f) (a : ℝ) : WFinite (fun w => f w * a) :=
-  hf.map₂ hf (fun x _ => x*a) (by simp)
-
-lemma sum {ι : Type*} {f : ι → World → ℝ} {s : Finset ι}
-    (hf : ∀ i ∈ s, WFinite (f i)) :
-    WFinite (fun w => ∑ i ∈ s, f i w) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact zero
-  | @insert i s hi ih =>
-    simp only [Finset.forall_mem_insert] at hf
-    simp only [Finset.sum_insert hi]
-    exact hf.1.add (ih hf.2)
 
 end WFinite
 

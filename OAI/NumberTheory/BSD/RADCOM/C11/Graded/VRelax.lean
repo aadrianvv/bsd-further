@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.DegDefs
 
@@ -76,16 +77,6 @@ lemma vRelax_iff : VRelax l rep d D ↔
     · intro x hx
       obtain ⟨xs, hxs, hev, hl⟩ := ((h x).2 hx).1
       exact ⟨_, hxs, hx, hev, hl⟩
-
-lemma VRelax.same (h : VRelax l rep d D) {E} (h' : VRelax l rep d E) : D.Same E := by
-  have hr x := (vRelax_iff.mp h x).1.trans (vRelax_iff.mp h' x).1.symm
-  exact ⟨hr, fun hx => (h.greatest hx).unique (h'.greatest ((hr _).mp hx))⟩
-
-lemma VRelax.vrelax [Nonempty V] (h : VRelax l rep d D) :
-    VRelax l rep d (vrelax l rep d) := by
-  refine vRelax_iff.mpr fun x => ⟨.rfl, fun hx => ?_⟩
-  exact Classical.epsilon_spec (p := IsGreatest (attainable l rep d x))
-    ⟨_, h.greatest ((vRelax_iff.mp h x).1.mpr hx)⟩
 
 lemma VRelax.of_attainable {M : ι → Type*}
     {rep' : (∀ i, M i) → X → Prop} {e : ∀ i, Deg (M i) V}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Meet
@@ -80,10 +81,6 @@ theorem pi_ext {f g : X ⟶ₕ Πₕ i, A i}
     (h : ∀ i, (eval A i).comp f = (eval A i).comp g) : f = g := by
   ext x i
   simpa using congrArg (fun k => k x) (h i)
-
-theorem pi_eta (f : X ⟶ₕ Πₕ i, A i) (hA : Legal A := by legal) :
-    pi (fun i => (eval A i).comp f) = f := by
-  ext; simp (disch := licit)
 
 
 /-- Coordinatewise (block diagonal) map. -/

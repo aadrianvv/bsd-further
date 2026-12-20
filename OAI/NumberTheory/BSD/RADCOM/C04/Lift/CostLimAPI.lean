@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.CostLim
@@ -94,11 +95,5 @@ theorem relax_submod
   refine (add_le_add (c.relax_le_liminf h _) (c.relax_le_liminf h _)).trans ?_
   exact le_of_tendsto_of_tendsto ((tendsto_lower _).add (tendsto_lower _)) (hx.add hy)
     (hsub.mono fun i hi => hi _ _)
-
-theorem relax_mono (g : ∀ i, L i → ℝ≥0∞) (hle : ∀ᶠ i in U, ∀ x, h i x ≤ g i x)
-    (x : M) : c.relax h x ≤ c.relax g x := by
-  obtain ⟨x, rfl, hx⟩ := c.recover g hs x
-  exact (c.relax_le_liminf h x).trans
-    (le_of_tendsto_of_tendsto (tendsto_lower _) hx (hle.mono fun _ hi => hi _))
 
 end OAI.NumberTheory.BSD.RADCOM.RankCone

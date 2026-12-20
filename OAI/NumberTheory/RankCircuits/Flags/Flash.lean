@@ -31,13 +31,8 @@ variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ} (V : (C.views g).Obj)
 def flashFlag (u : V.carrier.Sub) : V.Pt :=
   V.project u.flag (u.flag_fits _)
 
-@[legal] theorem legal_flashFlag : Legal (@flashFlag G g κ C) := by unfold flashFlag; legal
-
 theorem projects_flashFlag (u) : V.Projects u.flag (V.flashFlag u) :=
   V.projects_project ..
-
-theorem flashFlag_box (u) : (V.flashFlag u).box 1 :=
-  (V.projects_flashFlag u).box (by rtrop) u.flag_box
 
 end Arena.Obj
 end OAI.NumberTheory.RankCircuits

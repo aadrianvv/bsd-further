@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Iso
 
@@ -153,11 +154,6 @@ theorem owe_zero (p : x.Fits g) (q : y.Fits g) :
 
 theorem d₁ (p : x.Fits g) (q : y.Fits g) : Tracks (x.d₁ y) ((D x).d₁ (D y)) := by
   unfold Pt.d₁; rtrop [D.owe_zero p q,D.owe_zero q p]
-
-theorem le_iff (p : x.Fits g) (q : y.Fits g) :
-    D x ≤ D y ↔ g.Tiny (x.owe y 0).val := by
-  rw [← show (D x).owe (D y) 0 = 0 ↔ D x ≤ D y by simp]
-  rtrop [D.owe_zero p q]
 
 theorem eq_iff (p : x.Fits g) (q : y.Fits g) : D x = D y ↔ g.Tiny (x.d y).val := by
   rw [← Pt.d_eq_zero]; rtrop [D.d p q]

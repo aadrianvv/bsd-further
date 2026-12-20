@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.GL2
@@ -59,8 +60,6 @@ def iris (s : ℤ_[p]) : ℤ_[p]ˣ :=
 /-- Coordinates on the congruence subgroup. -/
 def prism (v : Fin 4 → ℤ_[p]) : GL2 ℤ_[p] :=
   ray p 0 (v 0) * ray p 1 (v 1) * ray p 2 (v 2) * GL2.scalar (iris p (v 3))
-
-@[simp] lemma prism_zero : prism p 0 = 1 := by simp [prism]
 
 lemma prism_eq_genpow (v : Fin 4 → ℤ_[p]) (w : Fin 3 → ℕ)
     (h : ∀ i : Fin 3, v i.castSucc = w i) :

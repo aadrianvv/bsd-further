@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Robust
 public import OAI.NumberTheory.BSD.RADCOM.KB
@@ -30,14 +31,6 @@ def sect (L M : AG.Line X) (s : X.Fn) : C.Arr :=
 theorem sect_on (L M : AG.Line X) (s : X.Fn) : p.sect L M s :ₒ W ⟶ W :=
   (p.op.val _ _ _).on
 
-@[simp]
-theorem src_sect (L M : AG.Line X) (s : X.Fn) : (p.sect L M s).src = W :=
-  (p.sect_on ..).src
-
-@[simp]
-theorem tgt_sect (L M : AG.Line X) (s : X.Fn) : (p.sect L M s).tgt = W :=
-  (p.sect_on ..).tgt
-
 /-- A vertical actor-commuting integral endomorphism. -/
 structure Acts (c : Chart S ℝ) (f : C.Arr) : Prop where
   integral : c.Integral p.base p.base f
@@ -61,8 +54,6 @@ include h
 theorem robust : p.op.Robust c p.q p.base := h
 
 theorem good : p.op.Good c p.q p.base := h.robust.good
-
-theorem rational : p.op.Rational c p.base := h.robust.rational
 
 theorem law : c.Law := h.good.law
 

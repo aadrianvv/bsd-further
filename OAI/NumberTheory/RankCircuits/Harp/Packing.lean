@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Circuit
@@ -26,8 +27,6 @@ theorem rawGram_eq [f : HFinite A] (a : QPack E I A) (b i j) :
 abbrev extraPages (I : Obj.{0}) :=
   UnionObj (fixed Bool) (I ×ᵢ I ×ᵢ fixed Spectral.Exterior.Ten) ×ᵢ fixed Bool
 
-example {G : Scale} [G.Small I] : G.Small (extraPages I) := inferInstance
-
 abbrev Counts (I : Obj.{0}) := I ⟶ᵢ ℕˢ
 
 @[internal] def onPins {K : Obj.{0}} (a : I ⟶ᵢ K) : pins I ⟶ᵢ K :=
@@ -55,20 +54,7 @@ variable (P : Pool E I)
 @[internal] def pairs (k : Counts I) : QPack E I (Reps (onPins k)) :=
   repeatBy (onPins k) P.pegs
 
-@[internal] def flaw (v : Slant I) : Line E := ★[w := P.worldPool](w.flaw v)
-
-@[simp] theorem pairs_apply (k) (p) : P.pairs k p = P.peg (Reps.index p) := by
-  rw [pairs,repeatBy_apply,pegs_apply]
-
 variable [fi : HFinite I]
-
-theorem pays_flaw (L : Counts I) (v : Slant I)
-    (small : ∀ b i, |(v b i : ℝˢ)|+1 ≤ L i) :
-    Pays (oneBook (P.flaw v)) (P.lines (P.pairs (bufferCount L))) := by
-  standardize with fi small
-  let := Fintype.ofFinite I
-  rw [Nat.card_eq_fintype_card]
-  exact Spectral.Pool.pays_flaw _ L v (fun b i => by exact_mod_cast small b i)
 
 theorem pack [fa : HFinite A] [fb : HFinite B] (L : Counts I)
     (a : QPack E I A) (d : QPack E I B)

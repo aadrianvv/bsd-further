@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Prism.Teeth
@@ -44,20 +45,6 @@ lemma spoke_snd (h : Teeth m r) (i : Fin m) :
     2 * spoke r 1 (sndRow i) = -1 - jitter r i := by
   rw [h.spoke_one, val_sndRow, h.center_add, jitter]; ring
 
-
-lemma spoke_rev (h : Teeth m r) (θ) (i : Fin (2*m)) :
-    spoke r θ i.rev = -spoke r θ i := by
-  unfold spoke
-  rw [← clip_neg, ← neg_div]
-  have f := h.center_flip (i := i.rev) (j := i) (k := 2) (by rw [Fin.val_rev]; omega)
-  rw [Nat.cast_ofNat] at f
-  rw [show 1 - center m r i.rev = -(1-center m r i) from by linarith]
-
-lemma spoke_sum (h : Teeth m r) (θ) : ∑ i : Fin (2*m), spoke r θ i = 0 := by
-  have e := Equiv.sum_comp (Fin.revPerm (n := 2*m)) (spoke r θ)
-  change ∑ i : Fin (2*m), spoke r θ i.rev = _ at e
-  simp only [h.spoke_rev, Finset.sum_neg_distrib] at e
-  linarith
 
 lemma spoke_sub (h : Teeth m r) {θ} (p : 0 < θ) {i j : Fin (2*m)} {d : ℕ} (l : j.val ≤ i.val + d) :
     spoke r θ i - spoke r θ j ≤ (d / (m:ℝ) + 1 / (r:ℝ)) / θ := by

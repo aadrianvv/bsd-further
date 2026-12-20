@@ -80,11 +80,6 @@ lemma spin_hoist (d : N ∣ M) (g) (P) :
   obtain ⟨P,rfl⟩ := lower_surj d P
   rw [← lower_spin, hoist_lower, hoist_lower, map_nsmul]
 
-lemma down_trans {L : ℕ} (d : N ∣ M) (e : M ∣ L) (x) :
-    down d (down e x) = down (d.trans e) x := by
-  obtain ⟨x,rfl⟩ := ZMod.intCast_surjective x
-  simp
-
 lemma index_pos [NeZero M] (d : N ∣ M) : 0 < M/N :=
   Nat.pos_of_ne_zero fun e => NeZero.ne M (by
     simpa [e] using (Nat.div_mul_cancel d).symm)

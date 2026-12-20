@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.LitShadow
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.ZoneInstall
@@ -11,8 +12,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet
 
 variable (W : Coh) [W.Coords] {r : RP} {h : ℝ}
-
-lemma lit_here : W.lit.Here := W.lit_line
 
 lemma red_mask_unit (p : 0 ≤ h) (S : Zone r) :
     ((W.place r).redArr h (W.incl (W.lit.mask S h) 1)).im =

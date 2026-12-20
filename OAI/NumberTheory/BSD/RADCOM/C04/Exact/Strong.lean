@@ -66,14 +66,6 @@ theorem arr_gv_rf (i X) :
   rw [arr_vertex_rf, F.eta_arr]
   rfl
 
-theorem cut_gv_rf (i U) :
-    (V.gv P i).cut ((F.rf P).cut U) = F.g.cut ((W.gv P i).cut U) := by
-  induction U using Cut.induction_sup with
-  | sup _ _ h k => simp only [Sheet.Map.cut_sup, h, k]
-  | single X U u =>
-    rwₒ [← Ob.im_incl u, Sheet.Map.cut_im, Sheet.Map.cut_im, arr_gv_rf,
-      Sheet.Map.cut_im, Sheet.Map.cut_im]
-
 instance : (F.rf P).LengthPreserving := by
   refine .of_rk fun X _ => ?_
   have h := F.rk ((W.gv P (.tape 1)).ob X)

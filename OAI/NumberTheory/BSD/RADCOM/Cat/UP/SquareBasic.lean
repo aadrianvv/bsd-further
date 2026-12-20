@@ -67,13 +67,6 @@ theorem injective_on [T.Total] [T.Faithful] (hs : l.src = m.src)
 variable [T.Total] [∀ i, (S i).PP] [T.PP]
 variable [F.Total] [F.PP] [G.PP] [∀ i, (C i).Reg] [D.Reg]
 
-theorem cut {A b} (h : l.Cut A b) :
-    (q.send l).Cut (fun i => (S i).cut (A (φ i))) (T.cut b) := by
-  have d := (q.arr (Map.UPLink.Arr.incl l A)).im
-  rw [← T.cut_imT, Ob.im_incl (l.cut_le_full A), h.eq] at d
-  refine d.congr ((q.tendsto.eventually h.host).mono fun i hi => ?_)
-  rw [← (S i).cut_imT, Ob.im_incl hi]
-
 variable [G.Total]
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.UP.Square

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.QPrice.Basic
@@ -88,13 +89,5 @@ lemma val_push_le_push (t : I → K) (f : I → X) (g : I → Y)
     · rw [Function.comp_apply, e i h]
   rw [eq]
   exact p.val_push_le hk _
-
-lemma val_push_eq_push (t : I → K) (f : I → X) (g : I → Y)
-    (h : ∀ s i j, t i ≠ 0 → t j ≠ 0 →
-      (L.rel s (f i) (f j) ↔ M.rel s (g i) (g j))) :
-    p.val L (push f t) = p.val M (push g t) :=
-  le_antisymm
-    (p.val_push_le_push _ _ _ fun s i j hi hj => (h s i j hi hj).mpr)
-    (p.val_push_le_push _ _ _ fun s i j hi hj => (h s i j hi hj).mp)
 
 end OAI.NumberTheory.RankCircuits.QPrice

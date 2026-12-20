@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Defs
 
@@ -87,9 +88,6 @@ theorem dual : FanStable (L := Lᵒᵈ) hi ⊤ a P z := h
 
 theorem le : z ≤ hi := h.dual.mem.1
 
-theorem sup_inf (hp : DFanPair a P x y) : (z ⊔ x) ⊓ (z ⊔ y) = z :=
-  (h.dual.splits hp).sup
-
 end DFanStable
 
 namespace CompatibleDFans
@@ -125,10 +123,6 @@ theorem stable (hi' : i ∈ s) (hj : j ∈ s) (hne : i ≠ j) (g t) :
     DFanStable hi (w i) (F i) (F j g t) :=
   h.dual.stable hi' hj hne g t
 
-theorem compat (hi' : i ∈ s) (hj : j ∈ s) (hne : i ≠ j) :
-    CompatibleDFans hi (w i) (w j) (F i) (F j) :=
-  ⟨h.fan hi', h.fan hj, h.stable hj hi' hne.symm, h.stable hi' hj hne⟩
-
 end IsDFanFam
 
 namespace DFamStable
@@ -136,10 +130,6 @@ variable (h : DFamStable hi s w F x)
 include h
 
 theorem dual : FamStable (L := Lᵒᵈ) hi ⊤ s w F x := h
-
-theorem le : x ≤ hi := h.dual.mem.1
-
-theorem stable (hi' : i ∈ s) : DFanStable hi (w i) (F i) x := h.dual.stable hi'
 
 end DFamStable
 end OAI.NumberTheory.BSD.RADCOM

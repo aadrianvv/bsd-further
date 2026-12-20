@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Production
@@ -20,15 +21,6 @@ structure Runnable (f : Hy Frame) (G : Scale) (A : ℝˢ) : Prop where
   marks_light : G.Light (I := ★(f.Label)) ★(f.labels)
   places_test : Testable ★(f.K.V)
 
-theorem runnable (x : Input) : Runnable x.f x.G x.A :=
-  { ready := x.ready
-    age := x.age
-    width := x.width
-    L_mod := x.L_mod
-    g_large := x.g_large
-    marks_light := x.marks_light
-    places_test := x.places_test }
-
 @[internal] def frameOf (p : Hy Production) : Hy Frame := ★(p.frame)
 
 /-- A viewing at one precision. -/
@@ -48,10 +40,5 @@ macro_rules
 | `(tactic| pstd $[with $hs:ident*]?) => do
   let z := Lean.mkIdent `z
   `(tactic| std_named [$(Lean.mkIdent `P) := ($z).p] $[with $hs*]?)
-
-theorem Performance.label (z : Performance) :
-    z.input.P = fixed Nat.Primes := by
-  pstd
-  rfl
 
 end OAI.NumberTheory.EllipticRank.Casting

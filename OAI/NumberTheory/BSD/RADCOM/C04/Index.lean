@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Order.Monoid.Prod
 public import OAI.NumberTheory.BSD.RADCOM.C04.DigitIndex
@@ -66,8 +67,6 @@ namespace IndexLegal
 
 variable {x : WI}
 
-lemma rat (hx : WI.Legal s x) (l) : RatReal (x l) := hx.mem l
-
 lemma wi_mono (hx : WI.Legal s x) (h : s ⊆ s') : WI.Legal s' x :=
   hx.mono fun _ h' => ⟨h'.1, h'.2.mono h⟩
 
@@ -130,14 +129,8 @@ lemma zero : Legal G s 0 := ⟨IndexLegal.zero, IndexLegal.zero⟩
 lemma add (hx : Legal G s x) (hy : Legal G s y) : Legal G s (x + y) :=
   ⟨hx.wi.add hy.wi, hx.di.add hy.di⟩
 
-lemma sub (hx : Legal G s x) (hy : Legal G s y) (h : y ≤ x) : Legal G s (x - y) :=
-  ⟨hx.wi.sub hy.wi h.1, hx.di.sub hy.di h.2⟩
-
 lemma sup (hx : Legal G s x) (hy : Legal G s y) : Legal G s (x ⊔ y) :=
   ⟨hx.wi.sup hy.wi, hx.di.sup hy.di⟩
-
-lemma inf (hx : Legal G s x) (hy : Legal G s y) : Legal G s (x ⊓ y) :=
-  ⟨hx.wi.inf hy.wi, hx.di.inf hy.di⟩
 
 lemma nsmul (hx : Legal G s x) (n : ℕ) : Legal G s (n • x) :=
   ⟨hx.wi.nsmul n, hx.di.nsmul n⟩
@@ -173,16 +166,9 @@ variable (v : QRow ℕ) (j : ℤ) (p : Nat.Primes)
 lemma wall_nonneg {t} (ht : 0 ≤ t) : 0 ≤ wall v j t :=
   ⟨Finsupp.single_nonneg.mpr ht, le_rfl⟩
 
-lemma digit_nonneg {t} (ht : 0 ≤ t) : 0 ≤ digit p t :=
-  ⟨le_rfl, Finsupp.single_nonneg.mpr ht⟩
-
 lemma wall_mono : Monotone (wall v j) := fun _ _ h => by
   rw [← sub_nonneg, ← map_sub]
   exact wall_nonneg _ _ (sub_nonneg.mpr h)
-
-lemma digit_mono : Monotone (digit p) := fun _ _ h => by
-  rw [← sub_nonneg, ← map_sub]
-  exact digit_nonneg _ (sub_nonneg.mpr h)
 
 variable {v j p}
 

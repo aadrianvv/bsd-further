@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.FMeasure
@@ -114,9 +115,6 @@ namespace HMeasure
 
 
 theorem mass_nonneg (μ : HMeasure I) : 0 ≤ mass μ := by standardize; exact μ.mass_nonneg
-
-theorem weight_nonneg (μ : HMeasure I) (i : I) : 0 ≤ weight μ i := by
-  standardize; exact μ.weight_nonneg i
 
 theorem mem_supp {μ : HMeasure I} {i : I} : i ∈ supp μ ↔ 0 < weight μ i := by
   standardize; exact μ.mem_supp_iff_pos
@@ -312,19 +310,6 @@ theorem heval_mul (c : ℝˢ) (hf : Legal f) :
     ← heval_congr μ (by legal) (by legal) ha]
   standardize; exact μ.eval_mul ..
 
-
-theorem heval_cs (hf : Legal f) (hg : Legal g) :
-    heval μ (fun i => f i * g i) ^ 2 ≤
-      heval μ (fun i => f i ^ 2) * heval μ (fun i => g i ^ 2) := by
-  obtain ⟨a,ha⟩ := hf.on_supp μ
-  obtain ⟨b,hb⟩ := hg.on_supp μ
-  rw [← heval_congr μ (f := fun i => a i * b i) (g := fun i => f i * g i)
-      (by legal) (by legal) (fun i hi => by rw [ha i hi,hb i hi]),
-    ← heval_congr μ (f := fun i => a i ^ 2) (g := fun i => f i ^ 2)
-      (by legal) (by legal) (fun i hi => by rw [ha i hi]),
-    ← heval_congr μ (f := fun i => b i ^ 2) (g := fun i => g i ^ 2)
-      (by legal) (by legal) (fun i hi => by rw [hb i hi])]
-  standardize; exact μ.cs ..
 
 end
 

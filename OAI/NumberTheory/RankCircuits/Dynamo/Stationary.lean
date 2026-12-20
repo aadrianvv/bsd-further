@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Anchor
 
@@ -41,13 +42,9 @@ def soloD (h : Hist) (r : Row) (t u : ℝˢ) :=
 
 @[legal] theorem legal_solo : Legal (@solo A _ E V) := by unfold solo; legal
 @[legal] theorem legal_twin : Legal (@twin A _ E V) := by unfold twin; legal
-@[legal] theorem legal_heat : Legal (@heat A _ E V) := by unfold heat; legal
-@[legal] theorem legal_soloD : Legal (@soloD A _ E V) := by unfold soloD; legal
 
 @[trop_trigger soloD] theorem soloD_nn (h r t u) : 0 ≤ D.soloD S h r t u := Pt.d_nonneg ..
 @[trop_trigger twinD] theorem twinD_nn (h d c b) : 0 ≤ D.twinD S h d c b := Pt.d_nonneg ..
-@[trop_trigger heat] theorem heat_nn (h r t) : 0 ≤ D.heat S h r t := Loss.nonneg ..
-
 
 variable {D S} {a : Bay} {h : Hist} {d e : Duet} {c b c' b' : Clocks}
 

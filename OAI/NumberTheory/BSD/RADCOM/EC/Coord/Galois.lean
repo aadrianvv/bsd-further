@@ -149,9 +149,6 @@ lemma add (hs : Over F s) (ht : Over F t) : Over F (s + t) :=
 lemma neg (hs : Over F s) : Over F (-s) :=
   fun σ h => by rw [map_neg, hs σ h]
 
-lemma sub (hs : Over F s) (ht : Over F t) : Over F (s - t) :=
-  fun σ h => by rw [map_sub, hs σ h, ht σ h]
-
 lemma mul (hs : Over F s) (ht : Over F t) : Over F (s * t) :=
   fun σ h => by rw [map_mul, hs σ h, ht σ h]
 
@@ -162,9 +159,6 @@ lemma smul (hs : Over F s) {a : KB} (ha : a ∈ F) : Over F (a • s) :=
   fun σ h => by
     have : σ a = a := (F.field.mem_fixingSubgroup_iff σ).mp h a ha
     rw [twist_smul, hs σ h, this]
-
-lemma algebraMap {a : KB} (ha : a ∈ F) : Over F (algebraMap KB X.Fn a) := by
-  simpa only [Algebra.smul_def, mul_one] using (one (X := X)).smul ha
 
 variable {ι : Type*} {u : Finset ι} {f : ι → X.Fn}
 
@@ -199,17 +193,11 @@ lemma zero : Over F (0 : Line X) := fun _ _ => map_zero _
 lemma add (hL : Over F L) (hM : Over F M) : Over F (L + M) :=
   fun σ h => by rw [map_add, hL σ h, hM σ h]
 
-lemma neg (hL : Over F L) : Over F (-L) :=
-  fun σ h => by rw [map_neg, hL σ h]
-
 lemma sub (hL : Over F L) (hM : Over F M) : Over F (L - M) :=
   fun σ h => by rw [map_sub, hL σ h, hM σ h]
 
 lemma nsmul (hL : Over F L) (n : ℕ) : Over F (n • L) :=
   fun σ h => by rw [map_nsmul, hL σ h]
-
-lemma zsmul (hL : Over F L) (n : ℤ) : Over F (n • L) :=
-  fun σ h => by rw [map_zsmul, hL σ h]
 
 lemma sum {ι : Type*} {u : Finset ι} {f : ι → Line X}
     (hf : ∀ i ∈ u, Over F (f i)) : Over F (∑ i ∈ u, f i) :=

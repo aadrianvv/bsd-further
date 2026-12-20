@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Complex.Exponential
@@ -129,8 +130,6 @@ def vol : ℝ := B.h * B.dNu
 lemma mass_nonneg : 0 ≤ B.mass := mul_nonneg B.h_nonneg B.ell_pos.le
 lemma vol_nonneg : 0 ≤ B.vol := mul_nonneg B.h_nonneg B.dNu_pos.le
 lemma mass_pos : 0 < B.mass ↔ 0 < B.h := mul_pos_iff_of_pos_right B.ell_pos
-lemma vol_pos : 0 < B.vol ↔ 0 < B.h := mul_pos_iff_of_pos_right B.dNu_pos
-
 /-- The product order on band and thickness. -/
 instance : PartialOrder Box where
   le A B := A.band ≤ B.band ∧ A.h ≤ B.h

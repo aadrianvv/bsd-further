@@ -55,15 +55,6 @@ lemma push (hy : D.Reg y) (hlo : s.lo ≤ y) (hhi : y ≤ s.hi) : E.Reg (s.push 
 
 lemma bot : E.Reg ⊥ := (h.reg _).mpr ⟨bot_le,h.lo⟩
 
-lemma full : E.Reg s.obj.full :=
-  (h.reg _).mpr ⟨le_rfl, by rw [h.valid.pull_full]; exact h.hi⟩
-
-lemma deg_full : E.deg s.obj.full = D.deg s.hi - D.deg s.lo := by
-  rw [h.deg h.full, h.valid.pull_full]
-
-lemma same : E.Same (D.slice s) :=
-  ⟨h.reg, fun hx => h.deg hx⟩
-
 end
 
 section Law
@@ -89,8 +80,6 @@ lemma law_of_sort
     h.valid.pull_inf, h.valid.pull_sup, ← add_sub_add_comm,
     ← add_sub_add_comm]
   exact sub_le_sub (supermod (h.pull hx) (h.pull hy)) le_rfl
-
-lemma law (hd : D.Law) : E.Law := h.law_of_sort hd.inf hd.sup hd.supermod
 
 end Law
 
@@ -140,11 +129,6 @@ lemma good (hd : D.ClosedLaw) : E.Good where
     rw [← and_assoc, ← h.reg]
     exact and_congr_right fun hx => by rw [h.deg hx, le_sub_iff_add_le]; rfl
 
-lemma fullOn (hd : D.ClosedLaw) : E.FullOn s.obj.full where
-  toGood := h.good hd
-  top := h.full
-  le := h.le
-
 end
 
 variable {ι : Type*} [Fintype ι]
@@ -173,16 +157,6 @@ lemma penalize_pull (q : Pens ι C.Cut) :
       h.valid.loss_map_pull (h.le hx), ← s.pull_bot,
       h.valid.loss_map_pull bot_le, Pens.loss_bot]
     abel
-
-lemma shift (c : ℝ) : (D.shift c).Sliced s (E.shift c) where
-  valid := h.valid
-  lo := h.lo
-  hi := h.hi
-  reg := h.reg
-  deg {x} hx := by
-    change E.Reg x at hx
-    simp only [Deg.shift, plus, h.deg hx, h.valid.len_pull (h.le hx)]
-    ring
 
 lemma score (hx : E.Reg x) (t : ℝ) :
     E.score t x = D.score t (s.pull x) - D.score t s.lo := by
@@ -246,13 +220,6 @@ lemma H_le (b : C.Cut) (t : ℝ) :
   simpa [sub_eq_add_neg] using
     (h.cover_le b t).H (hd.restrict ⟨_,h.lo,le_rfl,s.lo_le_pull _⟩)
 
-lemma H_Icc {a b : C.Cut} (ha : E.Reg a) (hab : a ≤ b)
-    (t : ℝ) :
-    (E.restrict (· ∈ Icc a b)).H t =
-      (D.restrict (· ∈ Icc (s.pull a) (s.pull b))).H t - D.score t s.lo := by
-  simpa [sub_eq_add_neg] using
-    (h.cover_Icc (h.le ha) b t).H (hd.restrict ⟨_,h.pull ha,le_rfl,s.pull_mono hab⟩)
-
 lemma P (p : Pens ι C.Cut) (t : ℝ) :
     E.P (p.map s.push) t =
       (D.restrict (· ∈ Icc s.lo s.hi)).P p t - D.pObj p t s.lo := by
@@ -271,13 +238,6 @@ lemma P_le (b : C.Cut) (p : Pens ι C.Cut) (t : ℝ) :
       (D.restrict (· ∈ Icc s.lo (s.pull b))).P p t - D.pObj p t s.lo := by
   rw [pObj_eq_score]
   exact (h.penalize p).H_le (hd.penalize _) b (-t)
-
-lemma P_Icc {a b : C.Cut} (ha : E.Reg a) (hab : a ≤ b)
-    (p : Pens ι C.Cut) (t : ℝ) :
-    (E.restrict (· ∈ Icc a b)).P (p.map s.push) t =
-      (D.restrict (· ∈ Icc (s.pull a) (s.pull b))).P p t - D.pObj p t s.lo := by
-  rw [pObj_eq_score]
-  exact (h.penalize p).H_Icc (hd.penalize _) ha hab (-t)
 
 end
 
@@ -299,27 +259,6 @@ lemma pull_hi (t : ℝ) :
     hd.restrict_Icc ⟨_,h.lo,le_rfl,s.lo_le_hi⟩
   obtain ⟨l,u⟩ := (h'.hi_reg t).2
   exact h.valid.pull_push l u
-
-lemma lo_push (t : ℝ) :
-    E.lo t =
-      s.push ((D.restrict (· ∈ Icc s.lo s.hi)).lo t) :=
-  (h.cover t).lo (hd.restrict_Icc ⟨_,h.lo,le_rfl,s.lo_le_hi⟩)
-    (fun _ _ _ _ hxy => s.push_mono hxy)
-
-lemma pull_lo (t : ℝ) :
-    s.pull (E.lo t) =
-      (D.restrict (· ∈ Icc s.lo s.hi)).lo t := by
-  rw [h.lo_push hd t]
-  have h' : (D.restrict (· ∈ Icc s.lo s.hi)).ClosedLaw :=
-    hd.restrict_Icc ⟨_,h.lo,le_rfl,s.lo_le_hi⟩
-  obtain ⟨l,u⟩ := (h'.lo_reg t).2
-  exact h.valid.pull_push l u
-
-lemma lo_push_le (b : C.Cut) (t : ℝ) :
-    (E.restrict (· ≤ b)).lo t =
-      s.push ((D.restrict (· ∈ Icc s.lo (s.pull b))).lo t) :=
-  (h.cover_le b t).lo (hd.restrict_Icc ⟨_,h.lo,le_rfl,s.lo_le_pull _⟩)
-    (fun _ _ _ _ hxy => s.push_mono hxy)
 
 lemma lo_push_Icc {a b : C.Cut} (ha : E.Reg a) (hab : a ≤ b)
     (t : ℝ) :

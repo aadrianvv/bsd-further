@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Core
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Positive.Defs
@@ -23,7 +24,6 @@ variable {A : HMat ℕ} {s : Finset ℕ}
 lemma Pen.mem_wallDom : A ∈ wallDom s ↔ A.WallPD s := Iff.rfl
 
 lemma HMat.WallPD.valid (ha : A.WallPD s) : (WallDom.rat s).Valid A := ⟨ha.on, ha.rat⟩
-lemma HMat.WallPD.mem_wallDom (ha : A.WallPD s) : A ∈ Pen.wallDom s := ha
 lemma HMat.WallPD.width (ha : A.WallPD s) : A.Width s := ha.toWidth
 
 end

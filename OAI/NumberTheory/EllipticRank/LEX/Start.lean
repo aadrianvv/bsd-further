@@ -203,7 +203,6 @@ lemma rootsTest_insert [DecidableEq E.Root] {r} (m : r ∉ s) (d) :
     rootsTest (insert r s) d = tap r.sym d + rootsTest s d := Finset.sum_insert m
 
 namespace Trace
-lemma good_nil : (nil E).Good 0 := by simpa [nil] using good_roots (E := E) ∅ 0
 
 lemma good_single (r : E.Root) (d) : (start {r}).Good (tap r.sym d) := by
   simpa using good_roots {r} d

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Span.Cone
@@ -74,7 +75,6 @@ def high (a : Arrival z L T H p k) (hp : InPacket p) :=
   a.highEpi.push (V.launch (a.highLand hp))
 
 lemma box_low : (V.low a hp).box amplitude := (V.box _).map a.lowEpi.cutMap
-lemma box_high : (V.high a hp).box amplitude := (V.box _).map a.highEpi.cutMap
 
 lemma cross (s : Signal (F.ret V.q) H p) :
     Mist (z.main.G.res gS.v) (V.low a hp) ((V.tag k).high a hp) := by

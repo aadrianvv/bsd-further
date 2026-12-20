@@ -61,17 +61,9 @@ theorem petit_ambient (hx : Richly x) : Petit v := A.petit_ambient hx
 @[rich] theorem twoway_owe (hx : Richly x) (hy : Richly y) (ht : Petit t) :
     TwoWay (fun i => (x i).owe (y i) (t i)) := by unfold owe; rich
 
-@[rich] theorem twoway_d₁ (hx : Richly x) (hy : Richly y) :
-    TwoWay (fun i => (x i).d₁ (y i)) := by unfold d₁; rich
-
 @[rich] theorem twoway_d_sq (hx : Richly x) (hy : Richly y) :
     TwoWay (fun i => (x i).d (y i)^2) := by
   simp only [d_sq_pair]; rich
-
-@[rich] theorem twoway_norm_sq (hx : Richly x) :
-    TwoWay (fun i => (x i).norm^2) := by
-  have := petit_ambient hx
-  unfold norm; rich
 
 @[rich] theorem twoway_tail_sq (hx : Richly x) (hy : Richly y) (ht : Petit t) :
     TwoWay (fun i => (x i).tail (y i) (t i)^2) := by unfold tail; rich

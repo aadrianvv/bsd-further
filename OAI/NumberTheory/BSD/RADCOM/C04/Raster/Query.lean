@@ -31,10 +31,6 @@ lemma All.map {m : Mask g P} {good : P → Prop} {good' : P' → Prop} {f : P �
     (m.map f).All good' :=
   fun i => hf _ (h i)
 
-lemma map_congr {f₁ f₂ : P → P'} {m : Mask g P} (h : m.All (fun x => f₁ x = f₂ x)) :
-    m.map f₁ = m.map f₂ :=
-  Mask.ext rfl (funext fun i => h i)
-
 /-- Scoring function for ages, ignoring the labels. -/
 def score (m : Mask g P) (y : Fin g → ℝ) : ℝ := ∑ i ∈ m.active, y i
 
@@ -70,8 +66,6 @@ lemma label_pair (i j : Fin g) (p q : P) (k : Fin g) :
 
 lemma label_pair_right {i j : Fin g} (h : i ≠ j) (p q : P) : (pair i j p q).label j = q := by
   simp [label_pair, h.symm]
-
-@[simp] lemma score_empty (y) : (empty : Mask g P).score y = 0 := by simp [score]
 
 @[simp] lemma score_single (i : Fin g) (p : P) (y) : (single i p).score y = y i := by
   simp [score]
@@ -150,12 +144,6 @@ lemma All.map {good : P → Prop} {good' : P' → Prop} {f : P → P'}
   cases q with
   | axis m => exact Mask.All.map h hf
   | ray v p => exact hf p h
-
-lemma map_congr {f₁ f₂ : P → P'} (h : q.All (fun x => f₁ x = f₂ x)) :
-    q.map f₁ = q.map f₂ := by
-  cases q with
-  | axis m => exact congrArg axis (Mask.map_congr h)
-  | ray v p => exact congrArg (ray v) h
 
 lemma All.mono {good good' : P → Prop} (h : q.All good) (hg : ∀ x, good x → good' x) :
     q.All good' := by

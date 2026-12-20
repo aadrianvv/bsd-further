@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Chain
 public import OAI.NumberTheory.BSD.RADCOM.C03.Cyl.Defs
@@ -47,9 +48,6 @@ variable {T}
 
 theorem Step.mono (h : T.Step L M z δ) {r : ℝ} (le : δ ≤ r) : T.Step L M z r :=
   ⟨h.toSpan, h.pt, h.thin.mono le⟩
-
-theorem Valid.nonneg (h : T.Valid) (L M) : 0 ≤ T.size L M :=
-  mul_nonneg h.pos.le (Profile.mass_nonneg _)
 
 /-- If a quantity decreases at most negligibly on thin steps,
 it doesn't decrease at all between any two ordered profiles. -/

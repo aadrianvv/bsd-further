@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Padded
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Eventual
@@ -57,11 +58,6 @@ theorem ERightAction.of_eventually (h : ∀ᶠ i in F, RightAction (W i) pool D 
   assoc hs ht hu st su tu a b c := h.mono fun _ g => g.assoc hs ht hu st su tu a b c
   d_left hs ht st a b p := h.mono fun _ g => g.d_left hs ht st a b p
   d_right hs ht st a b p := h.mono fun _ g => g.d_right hs ht st a b p
-
-theorem ESym.of_eventually (h : ∀ᶠ i in F, (W i).Coherent pool D) :
-    ESym F W pool D where
-  unit := h.mono fun _ g => g.unit
-  comm hs ht st a b := h.mono fun _ g => g.comm hs ht st a b
 
 end TensorWalls
 

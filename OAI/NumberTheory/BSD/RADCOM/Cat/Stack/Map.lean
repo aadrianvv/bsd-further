@@ -118,10 +118,6 @@ include d
 
 @[wt] theorem via_total : (s.via F).total = F.ob s.total := by rw [s.via_eq_send F d]; rfl
 
-theorem via_inc (i) : (s.via F).inc i = F.arr (s.inc i) := by rw [s.via_eq_send F d]; rfl
-
-theorem via_pr (i) : (s.via F).pr i = F.arr (s.pr i) := by rw [s.via_eq_send F d]; rfl
-
 end Stack
 
 namespace Map
@@ -246,14 +242,6 @@ theorem send_stack (X : ι → C.Ob) (d : ∀ i, F.Dom (X i)) :
 @[wt] theorem ob_stack (X : ι → C.Ob) (d : ∀ i, F.Dom (X i)) :
     F.ob (stack X).total = (stack fun i => F.ob (X i)).total :=
   congrArg Stack.total (F.send_stack X d)
-
-theorem arr_stack_inc (X : ι → C.Ob) (d : ∀ i, F.Dom (X i)) (i) :
-    F.arr ((stack X).inc i) = (stack fun i => F.ob (X i)).inc i :=
-  congrArg (fun r => Stack.inc r i) (F.send_stack X d)
-
-theorem arr_stack_pr (X : ι → C.Ob) (d : ∀ i, F.Dom (X i)) (i) :
-    F.arr ((stack X).pr i) = (stack fun i => F.ob (X i)).pr i :=
-  congrArg (fun r => Stack.pr r i) (F.send_stack X d)
 
 end Map
 end OAI.NumberTheory.BSD.RADCOM.Sheet

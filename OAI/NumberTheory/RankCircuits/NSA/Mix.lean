@@ -91,7 +91,6 @@ abbrev supp (μ : Mix G I) := HMeasure.supp μ.raw
 
 abbrev eval (μ : Mix G I) (f : I → G.R) := reval μ.raw f
 
-@[legal] theorem legal_eval : Legal (@eval G I) := by legal
 @[legal] theorem legal_supp : Legal (@supp G I) := by legal
 
 instance : Zero (Mix G I) := ⟨⟨0, by rw [HMeasure.mass_zero]; trop, inferInstance⟩⟩
@@ -204,18 +203,6 @@ theorem lift_approx (le : G ≤ H) (μ : Mix G I) {f : I → G.R} {g : I → H.R
   have lg : heval μ.raw a =ₐ[H.v] ((μ.lift le).eval g).val :=
     reval_approx_on (μ.lift le).raw (by legal) ha
   rtrop
-
-@[simp] theorem zero_supp : (0 : Mix G I).supp = ∅ := HMeasure.supp_zero
-
-theorem add_supp (μ ν : Mix G I) :
-    (μ + ν).supp = μ.supp ∪ ν.supp := HMeasure.supp_add ..
-
-@[simp] theorem atom_supp (i : I) : (atom (G := G) i).supp = {i} := HMeasure.supp_dirac i
-
-theorem sum_supp {J : Obj.{0}} [G.Small J] (μ : J → Mix G I) (h) {i : I} :
-    i ∈ (sum μ h).supp ↔ ∃ j, i ∈ (μ j).supp := by
-  have := G.small_hFinite J
-  exact HMeasure.supp_sum (μ := fun j => (μ j).raw) (by legal)
 
 end Mix
 end OAI.NumberTheory.RankCircuits.NSA

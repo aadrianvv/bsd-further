@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.LittleSig
 public import OAI.NumberTheory.EllipticRank.HX.ActZ
@@ -49,8 +50,6 @@ attribute [local instance] Wire.bigger
 @[simp] theorem run_add (f g : Arr A B) :
     run h X (f+g) = run h X f + run h X g := by simp [run]
 
-@[simp] theorem run_neg (f : Arr A B) :
-    run h X (-f) = -(run h X f) := by simp [run]
 @[simp] theorem run_sub (f g : Arr A B) :
     run h X (f-g) = run h X f - run h X g := by simp [run]
 
@@ -59,8 +58,6 @@ def onProd (A B : Wire D) :
     on h X (prod A B) ≃ₕ (on h X A ×ₕ on h X B) :=
   haveI : Fact (D ≤ G) := ⟨h⟩
   X.powSum A.ix B.ix
-
-@[legal] theorem legal_onProd : Legal (@onProd G kx C D) := by unfold onProd; legal
 
 @[simp] theorem run_fst (x : (on h X (prod A B)).El s) :
     run h X (fst A B) x = ((onProd h X A B) x).fst := by

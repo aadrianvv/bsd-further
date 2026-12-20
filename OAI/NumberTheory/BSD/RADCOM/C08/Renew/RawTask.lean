@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C08.Renew.HatTask
@@ -86,9 +87,6 @@ def rawCross (b : ℝ) (p : Nat.Primes) (d : ℝ) (B A : Box) (w : ℝ) : W.C.Ar
 def rawHom (b : ℝ) (F' : PhaseRF W S G) (f : SlotV → W.C.Arr) (i : SlotV) : W.C.Arr :=
   (F.rawSlice R s (addWidth b i)).act (F'.rawSlice R s (addWidth b i))
     (f (addWidth b i) * s.host.id)
-
-theorem raw_S (b : ℝ) (B : Box) (w : ℝ) :
-    (F.raw R s b).S B w = (F.boxSlice R s B (w+b)).obj := rfl
 
 structure RawLaw : Prop where
   rad (b B p u v) :

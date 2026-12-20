@@ -37,9 +37,6 @@ def avg (q : Quad Ω) (f : Ω → ℝ) : ℝ :=
   pos t := Finset.prod_pos fun _ _ => q.pos _
   sum_one := (Fintype.prod_sum (fun _ : C => q.wt)).symm.trans (by simp [q.sum_one])
 
-lemma pi_pt (q : Quad Ω) (C : Type) [Fintype C] (t : C → q.I) :
-    (q.pi C).pt t = q.pt ∘ t := rfl
-
 lemma pi_wt (q : Quad Ω) (C : Type) [Fintype C] (t : C → q.I) :
     (q.pi C).wt t = ∏ c, q.wt (t c) := rfl
 
@@ -220,10 +217,6 @@ namespace Samples
 /-- The finite positive-weight quadrature rule. -/
 def quad (Ω : Samples) (δ : Ω → ℝ) (k : ℕ) : Quad Ω :=
   (Quad.exists_quad Ω δ k).choose
-
-lemma mesh_quad (Ω : Samples) (δ : Ω → ℝ) (k : ℕ) :
-    (Ω.quad δ k).Mesh (1 / (k + 1)) :=
-  (Quad.exists_quad Ω δ k).choose_spec.1
 
 variable {ι Z : Type*} [TopologicalSpace Z] {C : Type} [Fintype C]
 

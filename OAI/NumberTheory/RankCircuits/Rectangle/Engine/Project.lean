@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Dye
@@ -57,8 +58,6 @@ lemma left_earth : (z.left (p := p)).Sends z.earth z.earth := by
 @[simp] lemma right_zip (x y : z.yarn c) : z.right.hit (z.zip x y) = y := by standardize; rfl
 
 lemma right_sea : (z.right (p := p)).Sends z.sea z.sea := by
-  standardize; exact fun _ _ h => mem_lanes.mpr (fun i => mem_lanes.mp h (.inr i))
-lemma right_earth : (z.right (p := p)).Sends z.earth z.earth := by
   standardize; exact fun _ _ h => mem_lanes.mpr (fun i => mem_lanes.mp h (.inr i))
 
 lemma zip_earth {x y : z.yarn c} (h : x ∈ₗ z.earth) (k : y ∈ₗ z.earth) :

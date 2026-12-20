@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.MoldPair
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Collect
@@ -62,10 +63,6 @@ def Depicts (ω : Oracle.Eye) (m : Scene v a) (E : Plan a) :=
 namespace Depicts
 
 variable {ω : Oracle.Eye} {m n : Scene v a} {E : Plan a}
-
-theorem shoot {x : Bed z} {p : Firing x}
-    (h : p.Free ω v E.foot) : Depicts ω (E.shoot p v) E :=
-  ⟨_,_,h,by standardize; exact .refl _⟩
 
 theorem same (h : Depicts ω m E) (s : m.Same n) : Depicts ω n E := by
   obtain ⟨x,p,d,t⟩ := h

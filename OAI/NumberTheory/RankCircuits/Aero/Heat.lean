@@ -37,8 +37,6 @@ lemma kn : 0 ≤ (mk i).k := one_div_nonneg.mpr (pos _).le
 
 def glow (x : ℝ) : ℂ := Real.exp x
 
-@[simp] lemma glow_zero : glow 0 = 1 := by simp [glow]
-
 @[simp] lemma norm_glow (x) : ‖glow x‖ = Real.exp x := by
   rw [glow,Complex.norm_real,Real.norm_of_nonneg (by positivity)]
 

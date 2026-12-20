@@ -18,30 +18,10 @@ variable {A B α β γ : Type*}
 section
 variable [Finite A]
 
-/-- Monotonicity under refinement. -/
-lemma info_mono {f : A → α} {g : A → β}
-    (h : ∀ a b, g a = g b → f a = f b) : info f ≤ info g := by
-  let := Fintype.ofFinite A
-  rw [info_eq_expect, info_eq_expect]
-  refine expect_le_expect fun a _ => neg_le_neg <| log_le_log (mass_pos g a) ?_
-  unfold mass
-  exact prob_mono (fun b => h b a)
-
-lemma info_map_le (f : A → α) (g : α → β) :
-    info (fun a => g (f a)) ≤ info f :=
-  info_mono (fun _ _ => congrArg g)
-
-lemma info_map (f : A → α) {g : α → β} (h : Function.Injective g) :
-    info (fun a => g (f a)) = info f :=
-  (info_map_le ..).antisymm (info_mono (fun _ _ hx => h hx))
-
 lemma info_const [Nonempty A] (i : α) : info (fun _ : A => i) = 0 := by
   let := Fintype.ofFinite A
   rw [info_eq_expect]
   simp [mass_eq_expect]
-
-lemma info_le_log_source [Nonempty A] (f : A → α) : info f ≤ log (Nat.card A) :=
-  (info_mono (g := fun a => a) (fun _ _ => congrArg f)).trans_eq (uniform_id A).info_eq
 
 end
 
@@ -89,35 +69,6 @@ lemma info_le_log_card (f : A → α) {s : Finset α} (hs : ∀ a, f a ∈ s) :
     (fun _ => by positivity) (fun _ => by positivity) hs
     (by simp [mul_inv_cancel₀ this.ne'])
   simpa using h
-
-lemma info_le_log_range (f : A → α) : info f ≤ log (Nat.card (Set.range f)) := by
-  simpa [← Set.ncard_eq_toFinset_card] using
-    info_le_log_card f (s := (Set.finite_range f).toFinset) (by simp)
-
-lemma info_le_log_target [Finite α] (f : A → α) :
-    info f ≤ log (Nat.card α) := by
-  let := Fintype.ofFinite α
-  rw [Nat.card_eq_fintype_card, ← card_univ]
-  exact info_le_log_card f (fun _ => mem_univ _)
-
-/-- Subadditivity. -/
-lemma info_pair (f : A → α) (g : A → β) :
-    info (fun a => (f a, g a)) ≤ info f + info g := by
-  let := Fintype.ofFinite A
-  refine (info_le_cross (fun a => (f a, g a)) (fun i => mass f i.1 * mass g i.2)
-    (fun i => mul_nonneg (mass_nonneg _ _) (mass_nonneg _ _))
-    (fun a => mul_pos (mass_pos f a) (mass_pos g a))
-    (s := (Set.finite_range f).toFinset ×ˢ (Set.finite_range g).toFinset)
-    (by simp) ?_).trans_eq ?_
-  · rw [sum_product, ← sum_mul_sum, sum_mass_of _ (by simp), sum_mass_of _ (by simp)]
-    simp
-  · rw [info_eq_expect, info_eq_expect, ← expect_add_distrib]
-    refine expect_congr rfl fun a _ => ?_
-    rw [log_mul (mass_pos f a).ne' (mass_pos g a).ne', neg_add]
-
-lemma info_map₂_le (f : A → α) (g : A → β) (k : α → β → γ) :
-    info (fun a => k (f a) (g a)) ≤ info f + info g :=
-  (info_map_le (fun a => (f a, g a)) (fun p => k p.1 p.2)).trans (info_pair ..)
 
 /-- If the event `bad` is rare and there are at most `u` possible values
 otherwise, pay log u plus a correction based on a bound `v` on total range.
@@ -191,11 +142,6 @@ lemma info_le_sqrt (f : A → α) (i : α) {v : ℝ}
   refine (info_le_sparse f i hv (δ := √p) (by positivity)).trans ?_
   change √p + p * _ ≤ _
   linarith only [h]
-
-omit [Nonempty A] in
-lemma card_range_le_source (f : A → α) :
-    (Nat.card (Set.range f) : ℝ) ≤ Nat.card A :=
-  Nat.cast_le.mpr (Nat.card_le_card_of_surjective _ Set.rangeFactorization_surjective)
 
 omit [Finite A] [Nonempty A] in
 lemma card_range_le_target [Finite α] (f : A → α) :

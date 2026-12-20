@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Leaf.Normal
@@ -23,48 +24,6 @@ variable (σ a τ b : ℝˢ)
 
 theorem howe_lip :
     |howe σ a - howe τ b| ≤ |σ-τ| + |a-b| := by standardize; exact owe_lip ..
-
-theorem howe_scale {t : ℝˢ} (p : 0 ≤ t) :
-    howe (t*σ) (t*a) = t * howe σ a := by
-  standardize with p; exact owe_scale _ _ p
-
-theorem howe_zero : howe 0 a = max a 0 := by standardize; exact owe_zero _
-
-end
-
-def rowe (σ a : g.R) : g.R := g.res (howe σ.val a.val)
-
-
-
-section
-variable (σ a τ b : g.R)
-
-@[trop_trigger rowe] theorem val_rowe :
-    g.Tiny ((rowe σ a).val - howe σ.val a.val) := by unfold rowe; rtrop
-
-theorem res_owe {σ a : ℝˢ} (s : g.Mod σ) (m : g.Mod a) :
-    g.res (howe σ a) = rowe (g.res σ) (g.res a) := by
-  rtrop [howe_lip σ a (g.res σ).val (g.res a).val]
-
-@[legal] theorem legal_rowe : Legal (rowe (g:=g)) :=
-  legal_binary howe (by legal) fun _ _ s m => ⟨by trop,res_owe s m⟩
-
-theorem rowe_nonneg : 0 ≤ rowe σ a := by rtrop
-
-theorem rowe_le : rowe σ a ≤ |σ| + |a| := by rtrop
-
-theorem rowe_lip : |rowe σ a - rowe τ b| ≤ |σ-τ| + |a-b| := by
-  rtrop [howe_lip σ.val a.val τ.val b.val]
-
-theorem rowe_scale {t : g.R} (p : 0 ≤ t) :
-    rowe (t*σ) (t*a) = t * rowe σ a := by
-  unfold rowe
-  rw [Scale.R.val_mul,Scale.R.val_mul, howe_scale _ _ (t:=t.val) p, Scale.res_mul (by trop) (by trop)]
-  simp
-
-theorem rowe_zero : rowe 0 a = max a 0 := by
-  have h : g.Tiny ((rowe 0 a).val - howe 0 a.val) := val_rowe _ _
-  rtrop [howe_zero a.val]
 
 end
 
@@ -102,9 +61,6 @@ theorem res_tail {σ a : ℝˢ} (s : g.Mod σ) (m : g.Mod a) :
     g.res (htail σ a) = rtail (g.res σ) (g.res a) := by
   rtrop [htail_lip σ a (g.res σ).val (g.res a).val]
 
-@[legal] theorem legal_rtail : Legal (rtail (g:=g)) :=
-  legal_binary htail (by legal) fun _ _ s m => ⟨by trop,res_tail s m⟩
-
 theorem rtail_nonneg : 0 ≤ rtail σ a := by rtrop
 
 theorem rtail_le : rtail σ a ≤ |σ| + |a| := by rtrop
@@ -118,17 +74,7 @@ theorem rtail_scale {t : g.R} (p : 0 ≤ t) :
   rw [Scale.R.val_mul,Scale.R.val_mul, htail_scale _ _ (t:=t.val) p, Scale.res_mul (by trop) (by trop)]
   simp
 
-theorem rtail_zero : rtail 0 a = max a 0 := by
-  have h : g.Tiny ((rtail 0 a).val - htail 0 a.val) := val_rtail _ _
-  rtrop [htail_zero a.val]
-
 end
-
-theorem howe_le_tail (σ a : ℝˢ) : howe σ a ≤ htail σ a := by
-  standardize; exact owe_le_tail ..
-
-theorem rowe_le_tail (σ a : g.R) : rowe σ a ≤ rtail σ a := by
-  rtrop [howe_le_tail σ.val a.val]
 
 theorem htail_exp (σ a : ℝˢ) : htail σ a ≤ hexp (a + σ^2) := by
   standardize; exact tail_exp ..

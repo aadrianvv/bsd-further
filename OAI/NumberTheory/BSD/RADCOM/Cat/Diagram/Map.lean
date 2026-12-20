@@ -79,16 +79,6 @@ theorem exists_isHom [F.Full] [F.Faithful] [F.Total] (hx : X.Valid) (hy : Y.Vali
   choose f hf e using fun i => Full.surj _ _ (F.dom_all _) (F.dom_all _) _ (h.on i)
   exact ⟨f, F.isHom_of_table hx hy hf (by simp only [e]; exact h), e⟩
 
-theorem Trans.isHomOn {F G : C.Map D} (η : F.Trans G) (hx : X.Valid)
-    (dx : ∀ i, F.Dom (X.obj i)) :
-    (F.table X).IsHom (G.table X) fun i => η.app (X.obj i) where
-  on i := η.on _
-  comm e := by rw [← hx.src, ← hx.tgt]; exact (η.natural' _ (by wt) (by wt)).symm
-
-theorem Trans.isHom {F G : C.Map D} [F.Total] (η : F.Trans G) (hx : X.Valid) :
-    (F.table X).IsHom (G.table X) fun i => η.app (X.obj i) :=
-  η.isHomOn hx (fun _ => F.dom_all _)
-
 theorem table_sub [F.Total] [F.PP] [C.Reg] [D.Reg] [F.StrictSub]
     (hx : X.Valid) (hu : X.IsCut U) :
     F.table (X.sub U) = (F.table X).sub (fun i => F.cut (U i)) := by

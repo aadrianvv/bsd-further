@@ -59,12 +59,6 @@ theorem axes_disjoint (hp : p.Valid Y Z) (hs : s ⊆ p.s) (hs' : s' ⊆ p.s)
     cases hp.inj (hs' hi') (hs hi) he
     exact Finset.disjoint_left.mp hd hi hi'
 
-theorem prod_axes {R : Type*} [CommMonoid R] (hp : p.Valid Y Z) (hs : s ⊆ p.s)
-    (f : ℕ ⊕ ℕ → R) :
-    ∏ k ∈ p.axes s, f k = ∏ i ∈ s, f (.inl i) * f (.inr (p.j i)) := by
-  rw [Pairing.axes, Finset.prod_disjSum, Finset.prod_mul_distrib, Finset.prod_image]
-  exact hp.inj.mono hs
-
 end Valid
 end Pairing
 
@@ -93,10 +87,6 @@ theorem Valid.toRect (hr : r.Valid B s) (hp : p.Valid sh.Y sh.Z) (hs : s ⊆ p.s
 end Grant
 
 variable {R R' : Rect Λ}
-
-theorem Rect.Valid.mono {A A' : Finset (ℕ ⊕ ℕ)} (h : R.Valid B A)
-    (hb : B ≤ B') (ha : A ⊆ A') : R.Valid B' A' :=
-  ⟨h.sub.trans hb, h.axes.trans ha, h.nonneg⟩
 
 namespace Net
 
@@ -142,10 +132,6 @@ theorem rect_subset (hs : s ⊆ s') : n.rect p s r ≤ n.rect p s' r :=
 
 @[simp] theorem rect_empty : n.rect p ∅ r = n.box r.b := rfl
 
-theorem rect_insert : n.rect p (insert i s) r =
-    (n.y i (r.g i) (r.y i) ⊔ n.z (p.j i) (p.tag i (r.g i)) (r.z i)) ⊔ n.rect p s r :=
-  fjoin_insert ..
-
 theorem rect_union : n.rect p (s ∪ s') r = n.rect p s r ⊔ n.rect p s' r :=
   fjoin_union ..
 
@@ -189,23 +175,9 @@ theorem fan_y (hi : i ∈ sh.Y) : IsFan n.lo n.hi (sh.a i) (n.y i) :=
   h.fan (Shape.inl_axes.mpr hi)
 theorem fan_z (hi : i ∈ sh.Z) : IsFan n.lo n.hi (sh.c i) (n.z i) :=
   h.fan (Shape.inr_axes.mpr hi)
-theorem width_pos (hk : k ∈ sh.axes) : 0 < sh.width k := (h.fan hk).pos
-theorem a_pos (hi : i ∈ sh.Y) : 0 < sh.a i := (h.fan_y hi).pos
-theorem c_pos (hi : i ∈ sh.Z) : 0 < sh.c i := (h.fan_z hi).pos
-
 theorem anyRect_mem (hR : R.Valid B sh.axes) :
     n.anyRect R ∈ Set.Icc n.lo n.hi :=
   h.fans.packetRect_mem (h.grid.bound hR.sub) hR.axes ..
-
-theorem anyRect_le (hR : R.Valid B sh.axes)
-    (hb : R'.b ≤ R.b) (ha : R.axes ⊆ R'.axes)
-    (hg : ∀ k ∈ R.axes, R.g k = R'.g k)
-    (hd : ∀ k ∈ R.axes, R'.d k ≤ R.d k) :
-    n.anyRect R ≤ n.anyRect R' := by
-  refine anyRect_le_iff.mpr ⟨(h.grid.anti hb hR.sub).trans box_le_anyRect, ?_⟩
-  intro k hk
-  rw [hg k hk]
-  exact ((h.fan (hR.axes hk)).anti _ (hd k hk)).trans (le_anyRect (ha hk))
 
 end Basic
 
@@ -231,9 +203,6 @@ theorem horiz (hi : i ∈ p.s) : IsFan n.lo n.hi (sh.c (p.j i)) (n.z (p.j i)) :=
 
 theorem cap_pos (hi : i ∈ p.s) (v : ℝ) : 0 < sh.cap p i v :=
   Cones.cap_pos (h.vert hi).pos (h.horiz hi).pos v
-theorem continuous_cap (hi : i ∈ p.s) : Continuous (sh.cap p i) :=
-  Cones.continuous_cap (h.vert hi).pos (h.horiz hi).pos
-
 theorem rect_eq (hs : s ⊆ p.s) :
     n.rect p s r = n.anyRect (r.toRect p s) :=
   (anyRect_toRect h.pairing hs).symm

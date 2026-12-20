@@ -53,12 +53,6 @@ lemma law_tensor : (L.tensor M).law = L.law.prod M.law := by
 
 variable {L M}
 
-lemma Stable.tensor {U V} (h : L.Stable U) (k : M.Stable V) :
-    (L.tensor M).Stable (U*V) := by
-  apply stable_prod
-  · rw [fst_tensor]; exact h.tensorRight k.le_full
-  · rw [snd_tensor]; exact k.tensorLeft h.le_full
-
 lemma Intertwines.tensor {L' : Label Z.End α} {M' : Label W.End β}
     {f g} (h : L.Intertwines L' f) (k : M.Intertwines M' g) :
     (L.tensor M).Intertwines (L'.tensor M') (f*g) := by
@@ -76,34 +70,6 @@ lemma map_tensor (L : Label X.End α) (M : Label Y.End β)
   rfl
 
 variable (L M)
-
-lemma swap_tensor :
-    (L.tensor M).Intertwines ((M.tensor L).map Prod.swap) (X.swap Y) := by
-  have e₁ : ((M.tensor L).map Prod.swap).fst = L.tensorLeft Y :=
-    ((M.tensor L).map_map measurable_fst measurable_swap).trans (snd_tensor _ _)
-  have e₂ : ((M.tensor L).map Prod.swap).snd = M.tensorRight X :=
-    ((M.tensor L).map_map measurable_snd measurable_swap).trans (fst_tensor _ _)
-  apply intertwines_prod
-  · rw [fst_tensor, e₁]; exact L.swap_tensorRight Y
-  · rw [snd_tensor, e₂]; exact M.swap_tensorLeft X
-
-lemma Commutes.tensor [StandardBorelSpace γ] [StandardBorelSpace δ]
-    {L : Label X.End α} {M : Label Y.End β}
-    {L' : Label X.End γ} {M' : Label Y.End δ}
-    (h : L.Commutes L') (k : M.Commutes M') :
-    (L.tensor M).Commutes (L'.tensor M') := by
-  refine commutes_prod (.symm (commutes_prod ?_ ?_)) (.symm (commutes_prod ?_ ?_))
-  · simpa using h.symm.tensorRight Y
-  · simpa using L'.commutes_cylinders M
-  · simpa using (L.commutes_cylinders M').symm
-  · simpa using k.symm.tensorLeft X
-
-omit [C.Tensor] [C.Rectangle] [C.ProductLength] [Nonempty α] [Nonempty β]
-  [StandardBorelSpace α] [StandardBorelSpace β] in
-private lemma same_prod {J : Label X.End (α × β)} {K : Label Y.End (α × β)}
-    (h : J.fst.Same K.fst) (k : J.snd.Same K.snd) : J.Same K := by
-  cases h.obj
-  exact .of_eq (ext_prod h.eq k.eq)
 
 end Label
 end OAI.NumberTheory.BSD.RADCOM

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Match.Score
 public import OAI.NumberTheory.RankCircuits.LT.Match.Prism
@@ -22,9 +23,6 @@ lemma under_fiber {j k : Key E S} (ns : ¬ t.Split (j.under t.i).v)
   have eq := one_above t (w:=j.v) rfl ns
   apply loc_inj
   exact eq.subset (congrArg loc h)
-
-lemma above (j : Key E S) :
-    j.loc ∈ Place.under t.i ⁻¹' {(j.under t.i).loc} := rfl
 
 end Key
 

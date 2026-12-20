@@ -102,12 +102,8 @@ def coat : Swatch := k.pad k.offset
 theorem coat_off {p : HPrime} (hp : p ≠ k.p₀) : k.coat p = k.base p := by
   rw [coat,pad,Swatch.twist_at,ite_eq_right hp]
 
-theorem coat₀ : k.coat k.p₀ = Mode.ratio.twist (-(k.offset : ℤˢ)) := by
-  rw [coat,pad,Swatch.twist_at_self,k.base₀]
-
 theorem coat₁ : k.coat k.p₁ = .ratio := (k.coat_off k.ne₀₁.symm).trans k.base₁
 theorem coat₂ : k.coat k.p₂ = .ratio := (k.coat_off k.ne₀₂.symm).trans k.base₂
-theorem coat_q : k.coat z.q = .canon := (k.coat_off k.ne₀.symm).trans k.base_q
 
 theorem coat_big {p : HPrime} (hp : ¬ p.num ≼ 1) : k.coat p = .canon :=
   (k.coat_off (by rintro rfl; exact hp k.num₀)).trans (k.base_big hp)

@@ -249,10 +249,6 @@ theorem path_on_node (hf : L.shape.Node F)
   (g.trip_on_node (g.ind.via_port hc) hf (.of_subset (k.facePart_subset ..))).comp
     (g.trip_on (g.ind.leg₁ hc))
 
-theorem path_on (c) (hf : L.shape.Point F) :
-    W.path L c F :ₒ W.anchorOb L ⟶ W.X F L.width :=
-  g.path_on_node hf.node (hf.part c)
-
 theorem path_eval (c) (hf : L.shape.Point F) :
     W.path L c F ⊚ W.evalAt L = (V).res ∅ F L.width := by
   have p := g.ind.leg₁ (hf.part c)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Maps
 
@@ -44,11 +45,6 @@ lemma of_log (h : Tendsto (fun i => log (f i) / n i) limFilter (𝓝 a)) : Growt
   exact hi
 
 lemma const (c : ℝ) : Growth (fun _ => c) 0 := of_log (tendsto_const_div_n _)
-
-lemma exp_n (a : ℝ) : Growth (fun i => exp (n i * a)) a := by
-  intro ε hε
-  exact Eventually.of_forall fun _ =>
-    exp_le_exp.mpr (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hε.le) (by positivity))
 
 lemma mul (hf : Growth f a) (hg : Growth g b) (hg0 : ∀ i, 0 ≤ g i) :
     Growth (fun i => f i * g i) (a + b) := by
@@ -102,10 +98,6 @@ lemma norm_arch_le_mag (x : Vec F d i) (j) (σ : F →+* ℂ) : ‖σ (x j)‖ �
 lemma tile_le_mag (x : Vec F d i) (j) : ‖Tile.arch F (x j)‖ ≤ mag x :=
   norm_le_pi_norm (fun j => Tile.arch F (x j)) j
 
-lemma mag_zero : mag (0 : Vec F d i) = 0 := by
-  refine le_antisymm ((mag_le le_rfl).mpr ?_) (mag_nonneg _)
-  simp
-
 lemma mag_neg (x : Vec F d i) : mag (-x) = mag x := by
   unfold mag
   simp only [Pi.neg_apply, map_neg]
@@ -125,11 +117,6 @@ lemma mag_nsmul (x : Vec F d i) (k : ℕ) : mag (k • x) = k * mag x := by
   simp only [Pi.smul_apply, map_nsmul]
   change ‖k • (fun j => Tile.arch F (x j))‖ = _
   rw [← Nat.cast_smul_eq_nsmul ℝ, norm_smul, Real.norm_natCast]
-
-lemma mag_single_le (j : d.idx i) : mag (Pi.single j 1 : Vec F d i) ≤ 1 := by
-  apply (mag_le zero_le_one).mpr
-  intro k σ
-  obtain rfl | h := eq_or_ne k j <;> simp [*]
 
 lemma coord_le_mag (x : Vec F d i) (j k) :
     |(Tile.coord F (x j) k : ℝ)| ≤ Tile.cd F * mag x :=
@@ -159,13 +146,6 @@ namespace Op
 
 variable {A A' : Op F d K e}
 
-lemma Bound.mono (h : A.Bound a) (hab : a ≤ b) : A.Bound b := by
-  intro ε hε
-  filter_upwards [h ε hε] with i hi
-  intro x
-  refine (hi x).trans (mul_le_mul_of_nonneg_right ?_ (mag_nonneg _))
-  exact exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by gcongr) (by positivity))
-
 lemma Bound.of_growth {C : ℕ → ℝ} (h : Growth C a)
     (hA : ∀ᶠ i in limFilter, ∀ x, mag (A i x) ≤ C i * mag x) : A.Bound a := by
   intro ε hε
@@ -177,34 +157,6 @@ lemma id_bound : (Op.id F d).Bound 0 :=
 
 lemma scalar_bound {k : ℕ → ℕ} (h : Growth (fun i => k i) a) : (Op.scalar F d k).Bound a :=
   Bound.of_growth h (Eventually.of_forall fun _ _ => (mag_nsmul _ _).le)
-
-lemma Bound.add (h : A.Bound a) (h' : A'.Bound a) : Op.Bound (A + A') a := by
-  intro ε hε
-  filter_upwards [h _ (half_pos hε), h' _ (half_pos hε),
-    Growth.const 2 _ (half_pos hε)] with i hi hi' hc
-  intro x
-  exact (mag_add_le _ _).trans <| (add_le_add (hi x) (hi' x)).trans (by
-    rw [← two_mul]
-    refine (mul_le_mul_of_nonneg_right hc (mul_nonneg (exp_pos _).le (mag_nonneg _))).trans ?_
-    rw [← mul_assoc, ← exp_add, ← mul_add, show 0 + ε/2 + (a + ε/2) = a + ε by ring])
-
-lemma zero_bound : Op.Bound (0 : Op F d K e) a := by
-  intro ε hε
-  exact Eventually.of_forall fun _ _ =>
-    mag_zero.le.trans (mul_nonneg (exp_pos _).le (mag_nonneg _))
-
-lemma Bound.neg (h : A.Bound a) : Op.Bound (-A) a := by
-  intro ε hε
-  filter_upwards [h ε hε] with i hi
-  exact fun x => (mag_neg _).le.trans (hi x)
-
-lemma Bound.comp {B : Op K e G r} (hB : B.Bound b) (hA : A.Bound a) :
-    (B.comp A).Bound (b+a) := by
-  intro ε hε
-  filter_upwards [hB _ (half_pos hε), hA _ (half_pos hε)] with i hi hi'
-  intro x
-  refine (hi (A i x)).trans ((mul_le_mul_of_nonneg_left (hi' x) (exp_pos _).le).trans ?_)
-  rw [← mul_assoc, ← exp_add, ← mul_add, show b+ε/2+(a+ε/2) = b+a+ε by ring]
 
 end Op
 
@@ -249,19 +201,6 @@ lemma Bound.op (h : A.Bound a) : (Op.ofMatrix A).Bound a := by
   refine (mul_le_mul_of_nonneg_right hd (mul_nonneg (exp_pos _).le (mag_nonneg _))).trans ?_
   rw [← mul_assoc, ← exp_add, ← mul_add, show 0 + ε/2 + (a + ε/2) = a + ε by ring]
 
-lemma bound_of_op (h : (Op.ofMatrix A).Bound a) : A.Bound a := by
-  intro ε hε
-  filter_upwards [h ε hε] with i hi
-  intro σ j k
-  refine le_trans ?_ ((hi (Pi.single k 1)).trans
-    (mul_le_of_le_one_right (exp_pos _).le (mag_single_le _)))
-  have h1 := norm_arch_le_mag ((A i).mulVec (Pi.single k 1)) j σ
-  change _ ≤ mag ((A i).mulVec _)
-  simpa using h1
-
-lemma Bound.mono (h : A.Bound a) (hab : a ≤ b) : A.Bound b :=
-  bound_of_op (h.op.mono hab)
-
 omit [NumberField F] in
 lemma ofMatrix_mul (B : Mat F e r) (A : Mat F d e) :
     Op.ofMatrix (fun i => B i * A i) = (Op.ofMatrix B).comp (Op.ofMatrix A) := by
@@ -269,10 +208,6 @@ lemma ofMatrix_mul (B : Mat F e r) (A : Mat F d e) :
   apply AddMonoidHom.ext
   intro x
   exact (Matrix.mulVec_mulVec ..).symm
-
-lemma Bound.mul {B : Mat F e r} (hB : B.Bound b) (hA : A.Bound a) :
-    Mat.Bound (fun i => B i * A i) (b+a) :=
-  bound_of_op (by rw [ofMatrix_mul]; exact hB.op.comp hA.op)
 
 omit [NumberField F] in
 lemma ofMatrix_add (A A' : Mat F d e) :
@@ -282,27 +217,11 @@ lemma ofMatrix_add (A A' : Mat F d e) :
   intro x
   exact Matrix.add_mulVec _ _ _
 
-lemma Bound.add (h : A.Bound a) (h' : A'.Bound a) : Mat.Bound (A+A') a :=
-  bound_of_op (by rw [ofMatrix_add]; exact h.op.add h'.op)
-
-lemma Bound.neg (h : A.Bound a) : Mat.Bound (-A) a := by
-  intro ε hε
-  filter_upwards [h ε hε] with i hi
-  intro σ j k
-  simpa using hi σ j k
-
 omit [NumberField F] in
 lemma Bound.transpose (h : A.Bound a) : Mat.Bound (fun i => (A i).transpose) a := by
   intro ε hε
   filter_upwards [h ε hε] with i hi
   exact fun σ j k => hi σ k j
-
-omit [NumberField F] in
-lemma bound_of_le_const (C : ℝ)
-    (h : ∀ᶠ i in limFilter, ∀ (σ : F →+* ℂ) j k, ‖σ (A i j k)‖ ≤ C) : A.Bound 0 := by
-  intro ε hε
-  filter_upwards [h, Growth.const C ε hε] with i hi hc
-  exact fun σ j k => (hi σ j k).trans hc
 
 end Mat
 end OAI.NumberTheory.BSD.RADCOM.Tape

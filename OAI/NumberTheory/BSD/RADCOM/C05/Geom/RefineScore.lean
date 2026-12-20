@@ -55,12 +55,6 @@ theorem trF_scoreFlag : r.trF (r.scoreFlag s) = d.center s := by
   rw [r.rowsFiber.get_iter_trF, r.rowsFiber.get_iter_center, get_scoreFlag]
   exact gradeF_flag (r.rowsFiber.anti hs i)
 
-theorem eq_of_trF {x} (h : r.trF x = d.center s) : r.scoreFlag s = x := by
-  refine WProd.get_ext fun i => ?_
-  rw [get_scoreFlag]
-  refine flag_eq_of_grade (r.rowsFiber.anti hs i) ?_
-  rw [← r.rowsFiber.get_iter_trF, h, r.rowsFiber.get_iter_center]
-
 theorem simple : Simple (r.scoreFlag s) := by
   rw [WProd.simple_get_iff]
   intro i
@@ -86,13 +80,6 @@ theorem pair_scoreFlag (x : F c.Gr) :
   rw [get_scoreFlag, r.rowsFiber.get_iter_trF, r.rowsFiber.get_iter_center]
   exact pair_flag_gradeF (r.rowsFiber.anti hs i) _
 
-theorem inCap {a b} (lo : ∀ u, a ≤ s u) (hi : ∀ u, s u ≤ b) :
-    InCap a b (r.scoreFlag s) := by
-  rw [WProd.inCap_get_iff]
-  intro i
-  rw [get_scoreFlag]
-  exact inCap_flag (r.rowsFiber.anti hs i) (fun _ => lo _) (fun _ => hi _)
-
 /-- Layer formula in the product degree convention: sum of layer integrals per parent,
 for endpoint difference function `f(U) - f(parent.lo)`. -/
 theorem sum_integral_layer {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -117,10 +104,6 @@ theorem Rows.get_scoreFlag {g} (w : r.Rows g) (hs : r.Anti s) (i) :
   refine flag_eq_of_grade (w.anti hs i) ?_
   rw [← w.get_iter_trF, hs.trF_scoreFlag, w.get_iter_center]
 
-theorem Anti.comp_parent {e : FChain L} (hs : r.Anti s) (r' : d.Refine e) :
-    (r.trans r').Anti (s ∘ r'.parent) :=
-  fun _ _ h l => hs h (r'.mono l)
-
 end OAI.NumberTheory.BSD.RADCOM.FChain.Refine
 
 namespace OAI.NumberTheory.BSD.RADCOM.FChain
@@ -131,9 +114,6 @@ open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
 variable {L : Type*} [RankLat L] (c : FChain L)
 
 def IsTrivial : Prop := ∀ ⦃u⦄, c.Edge u → u = ⊥ ∨ u = ⊤
-
-def refineSingle : (single L).Refine c :=
-  .of (fun _ => ()) monotone_const (fun _ => bot_le) (fun _ => le_top)
 
 namespace IsTrivial
 variable {c} (h : c.IsTrivial)
@@ -169,13 +149,6 @@ def iso (h : c.IsTrivial) : RIso L c.Gr where
       exact c.cat_mono k
   }
   len_eq := c.len_grade
-
-theorem alignedF (x : F L) : c.AlignedF x := fun _ => h.aligned _
-
-theorem canCatF (x : F c.Gr) : c.CanCatF x := fun _ => h.canCat _
-
-theorem strictify : c.strictify.IsTrivial :=
-  fun _ e => h (c.edge_strictify.mp e)
 
 end IsTrivial
 end OAI.NumberTheory.BSD.RADCOM.FChain

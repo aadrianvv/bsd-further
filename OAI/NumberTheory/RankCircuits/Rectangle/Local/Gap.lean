@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Rix
 public import OAI.NumberTheory.RankCircuits.Prism
@@ -32,10 +33,6 @@ lemma Linked.sub {A B : Submodule R M} (h : Linked X Y) (xa : X ≤ A) (ay : A �
     (xb : X ≤ B) (by' : B ≤ Y) : Linked A B :=
   ⟨rix_ne_zero h.1 xa by', rix_ne_zero h.1 xb ay⟩
 
-lemma Linked.map (h : Linked X Y) (f : M →ₗ[R] N) (hf : Function.Injective f) :
-    Linked (X.map f) (Y.map f) := by
-  simpa only [Linked, rix_map f hf]
-
 lemma Linked.sup (h : Linked X Y) : Linked X (X ⊔ Y) := by
   apply linked_of_le le_sup_left
   rw [rix_sup]
@@ -68,12 +65,6 @@ lemma len_add (k : rix X Z ≠ 0) (h : X ≤ Y) (i : Y ≤ Z) :
   rw [← rix_mul h i, Nat.cast_mul, Real.log_mul (by exact_mod_cast k.1)
     (by exact_mod_cast k.2), add_mul]
 
-lemma len_le {A B : Submodule R M} (k : rix X Y ≠ 0) (a : X ≤ A) (b : B ≤ Y) :
-    P.len A B ≤ P.len X Y :=
-  mul_le_mul_of_nonneg_right (Real.log_le_log
-    (by exact_mod_cast Nat.pos_of_ne_zero (rix_ne_zero k a b))
-    (by exact_mod_cast rix_le k a b)) P.factor_pos.le
-
 lemma len_lanes (ι : Type) [Finite ι] (X Y : Submodule R M) :
     P.len (lanes ι X) (lanes ι Y) = Nat.card ι * P.len X Y := by
   rw [len, rix_lanes, Nat.cast_pow, Real.log_pow, mul_assoc, len]
@@ -88,9 +79,6 @@ lemma gap_eq (h : X ≤ Y) : P.gap X Y = P.len X Y := by
 lemma gap_symm (X Y : Submodule R M) : P.gap X Y = -P.gap Y X := by simp [gap]
 
 lemma gap_self (X : Submodule R M) : P.gap X X = 0 := sub_self _
-
-lemma gap_map (f : M →ₗ[R] N) (hf : Function.Injective f) (X Y : Submodule R M) :
-    P.gap (X.map f) (Y.map f) = P.gap X Y := by simp [gap, len, rix_map f hf]
 
 lemma gap_common (h : rix X Z ≠ 0) (k : rix Y Z ≠ 0) (xz : X ≤ Z) (yz : Y ≤ Z) :
     P.gap X Y = P.len X Z - P.len Y Z := by

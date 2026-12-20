@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Standard
@@ -25,10 +26,6 @@ theorem IsStd.toDet (h : W.IsStd s rw c) : W.IsDet (.axes s rw) (Length.loc C) s
   cover := h.cover
   isLocal := fun _ _ => trivial
   len a := h.rk a
-
-theorem IsDet.toStd (h : W.IsDet (.axes s rw) (Length.loc C) s c) :
-    W.IsStd s rw c :=
-  ⟨h.laws, h.cover, fun a => h.len a⟩
 
 theorem IsStd.typed (h : W.IsStd s rw c) : W.Typed (.axes s rw) := h.laws.typed
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Reef.Surf
 
@@ -24,9 +25,6 @@ theorem flex_ge (n : ℕˢ) : (n:ℝˢ) ≤ flex n := by
   exact_mod_cast Nat.le_self_pow p.ne' n
 
 theorem flex_one : flex 1 = 1 := by unfold flex; standardize; simp
-theorem flex_zero : flex 0 = 0 := by
-  have p : wind ≠ 0 := by xrtrop +cash
-  unfold flex; standardize with p; simp [p]
 
 theorem flex_mul (m n) : flex (m*n) = flex m * flex n := by
   unfold flex; standardize; simp [mul_pow]

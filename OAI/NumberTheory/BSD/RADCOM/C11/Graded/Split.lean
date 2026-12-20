@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.Plus
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Split
@@ -36,12 +37,6 @@ theorem le_iff (hu : U ≤ f.gr.full) (hv : f.stack.Split V) :
   rw [← hf.push_pull, ← hf.push_pull]
   exact (f.cell i).push_mono (h i)
 
-theorem eq_iff (hu : f.stack.Split U) (hv : f.stack.Split V) :
-    U = V ↔ ∀ i, f.pull i U = f.pull i V := by
-  rw [le_antisymm_iff, hf.le_iff hu.le_full hv, hf.le_iff hv.le_full hu,
-      ← forall_and]
-  simp only [← le_antisymm_iff]
-
 theorem exists_split {W : γ → C.Cut} (hl : ∀ i, f.lo i ≤ W i)
     (hh : ∀ i, W i ≤ f.hi i) :
     ∃ V, f.stack.Split V ∧ ∀ i, f.pull i V = W i := by
@@ -61,11 +56,6 @@ theorem split_map (hu : f.stack.Split U) : g.stack.Split (y.map U) :=
 
 theorem split_comap (hv : g.stack.Split V) : f.stack.Split (y.comap V) :=
   h.diag ▸ hv.comap_diag _ h.cell_on
-
-theorem map_le_iff (hv : g.stack.Split V) :
-    y.map U ≤ V ↔ ∀ i, x.map (f.pull i U) ≤ g.pull i V := by
-  rw [h.tgt.le_iff (h.gr.tgt ▸ y.map_le_full U) hv]
-  simp only [h.pull_map, sup_le_iff, g.lo_le_pull, and_true]
 
 end Over
 

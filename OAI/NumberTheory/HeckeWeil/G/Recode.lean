@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Frame
 
@@ -126,14 +127,10 @@ lemma zip_shuffle (A B C D : F) :
 
 variable (s : Recode G H)
 
-lemma trans_obj (A) : r.trans s A = s (r A) := rfl
-
 lemma trans_map (g : A ⟶ᵍ B) : (r.trans s).map g = s.map (r.map g) := rfl
 
 lemma trans_zip (A B) :
     (r.trans s).zip A B = s.zip (r A) (r B) ≫ᵍ s.map (r.zip A B) := rfl
-
-lemma trans_start : (r.trans s).start = s.start ≫ᵍ s.map r.start := rfl
 
 /-- Extensionality, convenient to use when the object maps are definitionally equal. -/
 lemma ext {r r' : Recode F G} (obj : r.obj = r'.obj)

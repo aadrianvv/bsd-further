@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Finite
@@ -87,10 +88,6 @@ def Texture (s : Set ι) (A : Amp G) :=
   ∃ U : Amp (b.zone s), U.Smooth ∧ U.push (b.zone s).subtype = A
 
 variable {b} {A B : Amp G}
-
-lemma Texture.within (h : b.Texture s A) : A.Within (b.zone s) := by
-  obtain ⟨U,_,rfl⟩ := h
-  exact ((within_univ U).push _).mono (by rintro _ ⟨x,_,rfl⟩; exact x.property)
 
 lemma Texture.smooth (h : b.Texture Set.univ A) : A.Smooth := by
   obtain ⟨U,u,rfl⟩ := h

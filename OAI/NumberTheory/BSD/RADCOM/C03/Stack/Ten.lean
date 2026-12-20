@@ -24,27 +24,9 @@ theorem isom_one [W.Strict] : W.Isom 1 1 1 := by
 theorem integral_one [W.Strict] : W.Integral 1 1 1 :=
   W.isom_one.toIntegral
 
-theorem lift_one [W.Strict] : W.lift 1 1 1 = 1 := by
-  have h := W.lift_id W.bundle_one
-  rwa [W.η.ob_one, Ob.id_one, Ob.id_one] at h
-
 section
 variable {ι : Type*} {l : List ι} {s : Finset ι} {A B : ι → W.C.Ob}
   {X : ι → W.G.Ob} {f : ι → W.G.Arr}
-
-theorem bundle_list_ten (h : ∀ i ∈ l, W.Bundle (A i)) :
-    W.Bundle (l.ten A) := by
-  induction l with
-  | nil =>
-    simp only [List.ten_nil]
-    exact W.bundle_one
-  | cons i l ih =>
-    simp only [List.ten_cons]
-    exact (h i List.mem_cons_self).mul (ih fun j hj => h j (.tail _ hj))
-
-theorem bundle_ten (h : ∀ i ∈ s, W.Bundle (A i)) :
-    W.Bundle (s.ten A) :=
-  W.bundle_list_ten (l := s.toList) (fun i hi => h i (Finset.mem_toList.mp hi))
 
 variable [W.Strict]
 
@@ -83,46 +65,6 @@ theorem integral_ten (h : ∀ i ∈ s, W.Integral (A i) (B i) (f i)) :
 theorem integral_ten_univ [Fintype ι] (h : ∀ i, W.Integral (A i) (B i) (f i)) :
     W.Integral (Finset.univ.ten A) (Finset.univ.ten B) (Finset.univ.ten f) :=
   W.integral_ten (fun i _ => h i)
-
-theorem isom_list_ten (h : ∀ i ∈ l, W.Isom (A i) (B i) (f i)) :
-    W.Isom (l.ten A) (l.ten B) (l.ten f) := by
-  induction l with
-  | nil =>
-    simp only [List.ten_nil]
-    exact W.isom_one
-  | cons i l ih =>
-    simp only [List.ten_cons]
-    exact (h i List.mem_cons_self).mul (ih fun j hj => h j (.tail _ hj))
-
-theorem isom_ten (h : ∀ i ∈ s, W.Isom (A i) (B i) (f i)) :
-    W.Isom (s.ten A) (s.ten B) (s.ten f) :=
-  W.isom_list_ten (l := s.toList) (fun i hi => h i (Finset.mem_toList.mp hi))
-
-theorem below_list_ten (h : ∀ i ∈ l, W.Below (A i) (B i)) :
-    W.Below (l.ten A) (l.ten B) := by
-  induction l with
-  | nil =>
-    simp only [List.ten_nil]
-    exact W.bundle_one.below
-  | cons i l ih =>
-    simp only [List.ten_cons]
-    exact (h i List.mem_cons_self).mul (ih fun j hj => h j (.tail _ hj))
-
-theorem below_ten (h : ∀ i ∈ s, W.Below (A i) (B i)) :
-    W.Below (s.ten A) (s.ten B) :=
-  W.below_list_ten (l := s.toList) (fun i hi => h i (Finset.mem_toList.mp hi))
-
-theorem lift_list_ten (h : ∀ i ∈ l, W.Integral (A i) (B i) (f i)) :
-    W.lift (l.ten A) (l.ten B) (l.ten f) =
-      l.ten (fun i => W.lift (A i) (B i) (f i)) := by
-  induction l with
-  | nil =>
-    simp only [List.ten_nil]
-    exact W.lift_one
-  | cons i l ih =>
-    have h' : ∀ j ∈ l, W.Integral (A j) (B j) (f j) := fun j hj => h j (.tail _ hj)
-    simp only [List.ten_cons]
-    rw [(h i List.mem_cons_self).lift_mul (W.integral_list_ten h'), ih h']
 
 end
 

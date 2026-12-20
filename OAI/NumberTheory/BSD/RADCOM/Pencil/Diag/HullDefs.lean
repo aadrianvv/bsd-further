@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Diag.Defs
 
@@ -33,8 +34,6 @@ end Pen
 variable {s : Finset ℕ} {p : HMat ℕ → Prop} {A : HMat ℕ}
 
 lemma Pen.mem_dpSet : A ∈ dpSet s p ↔ A.DP s ∧ p A := Iff.rfl
-
-lemma Pen.mem_dpHull : A ∈ dpHull s p ↔ A.Width s ∧ ∃ B ∈ dpSet s p, B ≤ A := Iff.rfl
 
 lemma HMat.DP.mem_dpSet (ha : A.DP s) (hp : p A) : A ∈ Pen.dpSet s p := ⟨ha, hp⟩
 

@@ -57,12 +57,6 @@ lemma pull_hi (t : ℝ) :
         (· ∈ Icc (W.η.slice s).lo (W.η.slice s).hi)).hi t :=
   h.sliced.pull_hi h.host.good.closedLaw t
 
-lemma pull_lo (t : ℝ) :
-    (W.η.slice s).pull ((W.D s.obj).lo t) =
-      ((W.D s.host).restrict
-        (· ∈ Icc (W.η.slice s).lo (W.η.slice s).hi)).lo t :=
-  h.sliced.pull_lo h.host.good.closedLaw t
-
 end Sat
 
 namespace Reg
@@ -88,14 +82,6 @@ lemma eta_pull_preSlice :
   have e : (W.η.arr (W.inc A x)).src = W.η.ob (W.pre A x) := hx.preSlice.eta.i.src
   change (W.η.arr (W.inc A x)).map ((W.η.arr (W.pre A x).id).comap z) = _
   rw [W.η.arr_id (by wt), Ob.comap_id, ← e, Arr.map_inf_src]
-
-lemma eta_push_preSlice :
-    (W.η.slice (W.preSlice A x)).push = (W.η.arr (W.inc A x)).comap := by
-  funext z
-  have e : (W.η.arr (W.inc A x)).src = W.η.ob (W.pre A x) := hx.preSlice.eta.i.src
-  change (W.η.arr (W.pre A x).id).map ((W.η.arr (W.inc A x)).comap z) = _
-  rw [W.η.arr_id (by wt), Ob.map_id, ← e]
-  exact inf_eq_left.mpr (Arr.comap_le_full _ _)
 
 lemma eta_pull_postSlice :
     (W.η.slice (W.postSlice A x)).pull = (W.η.arr (W.proj A x)).comap := by
@@ -133,14 +119,6 @@ lemma H_pre (t : ℝ) :
   have e := hx.preSlice.H t
   rw [obj_preSlice, host_preSlice, hx.eta_lo_preSlice, hx.eta_hi_preSlice,
     hx.bundle.score_bot, sub_zero] at e
-  simpa using e
-
-lemma P_pre (p : Pens ι W.G.Cut) (t : ℝ) :
-    (W.D (W.pre A x)).P (p.map (W.η.arr (W.inc A x)).comap) t =
-      ((W.D A).restrict (· ≤ x)).P p t := by
-  have e := hx.preSlice.P p t
-  rw [obj_preSlice, host_preSlice, hx.eta_lo_preSlice, hx.eta_hi_preSlice,
-    hx.eta_push_preSlice, hx.bundle.law.pObj_bot, sub_zero] at e
   simpa using e
 
 lemma pull_hi_pre (t : ℝ) :

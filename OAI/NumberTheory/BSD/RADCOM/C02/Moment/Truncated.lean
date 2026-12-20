@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.AR.CallLaw
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -217,11 +218,6 @@ public lemma callOp_combo (J a b c d : ℝ) {C D : ℝ → ℝ}
   rw [callOp_add, callOp_smul, callOp_smul]
   · exact h.const_smul _
   · exact k.const_smul _
-
-omit [LawTheory Z] in
-public lemma part_nonneg (hJ : 0 < J) (a b : ℝ) (x y : Z) :
-    0 ≤ part J a b x y :=
-  integral_nonneg (ramp.nonneg hJ a b)
 
 public lemma part_le (hJ : 0 < J) (h : a ≤ b) {x y : Z} {Q : ℝ}
     (k : ∀ t, call x y t ≤ J * exp (-t/J) * Q) :

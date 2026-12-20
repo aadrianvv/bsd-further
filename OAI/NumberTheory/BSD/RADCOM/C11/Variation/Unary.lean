@@ -157,24 +157,11 @@ theorem qe_symm {e : QEuler ι} (he : e.IsSymm) : (β.qe e).IsSymm := qForm_symm
 @[simp] theorem realify_le (g h : HMat ι) : β.realify g ≤ β.realify h ↔ g ≤ h := by
   simp only [Energy.Form.le_iff_quad, realify_quad, HMat.le_iff, QMat.split_vec_surjective.forall]
 
-@[simp] theorem realify_nonneg (g : HMat ι) : 0 ≤ β.realify g ↔ 0 ≤ g := by
-  rw [← map_zero β.realify, realify_le]
-
 theorem realify_injective : Function.Injective (β.realify (ι := ι)) := by
   intro g h hgh
   rw [le_antisymm_iff, ← β.realify_le g h, ← β.realify_le h g, hgh]; exact ⟨le_rfl, le_rfl⟩
 
 theorem ease_monotone : Monotone (β.ease (ι := ι)) := β.qLift_monotone _
-
-@[simp] theorem realify_pd (g : HMat ι) : (β.realify g).PD ↔ g.PosDef := by
-  rw [Energy.Form.pd_iff_quad]
-  constructor
-  · intro h x hx
-    rw [← β.realify_quad_coord]
-    exact h _ (fun he => hx (by rw [← QMat.split_vec_coord x, he, map_zero]))
-  · intro h x hx
-    rw [realify_quad]
-    exact h ((map_ne_zero_iff _ QMat.split_vec_injective).mpr hx)
 
 @[simp] theorem realify_one : β.realify (1 : HMat ι) = 1 := by
   apply Energy.Form.ext_quad
@@ -211,10 +198,6 @@ def realSubst (A : QMat ι R) : β.Subst (ι × Fin 4) (R × Fin 4) := β.fromQ 
 theorem realSubst_act (A : QMat ι R) (x : R × Fin 4 → ℝ) :
     (β.realSubst A).act x = QMat.coord (A * (QMat.split R).vec x) := by
   rw [realSubst, fromQ_act, QMat.mul_vec]
-
-@[simp] theorem split_realSubst (A : QMat ι R) (x : R × Fin 4 → ℝ) :
-    (QMat.split ι).vec ((β.realSubst A).act x) = A * (QMat.split R).vec x := by
-  rw [realSubst_act, QMat.split_vec_coord]
 
 theorem realSubst_pull (A : QMat ι R) (g : HMat ι) :
     (β.realSubst A).pull (β.realify g) = β.realify (g.pull A) := by

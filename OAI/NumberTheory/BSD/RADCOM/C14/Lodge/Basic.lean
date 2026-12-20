@@ -32,9 +32,6 @@ lemma shift_on (r) :
 lemma shift_iso (r) : (L.shift r).Iso :=
   W.iso_Harr (l.iso r)
 
-lemma shift_zero : L.shift 0 = (W.H (L.pkt * L.sep)).id := by
-  rw [shift, l.zero, Harr_id]
-
 lemma shift_add (r s) : L.shift (r+s) = L.shift r ⊚ L.shift s := by
   rw [shift, l.add, W.Harr_comp ((l.on s).2.trans (l.on r).1.symm)]
   rfl

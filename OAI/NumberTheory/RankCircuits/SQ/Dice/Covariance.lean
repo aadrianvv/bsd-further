@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.TupleMint
@@ -28,9 +29,6 @@ abbrev Strategy := a.D → k.space.Sub
 def penalty (P : a.Strategy) :=
   ∑ i, a.price i * a.avg (fun d => a.mean i fun o => (P d).leak (P (a.force i o d)))
 
-omit [Soundness] in
-@[legal] theorem legal_penalty : Legal a.penalty := by unfold penalty; legal
-
 variable (g : a.Profile) (c : z.G.R)
 
 /-- Adapted payoff, less the penalty. -/
@@ -40,8 +38,6 @@ def adapt (P : a.Strategy) :=
 /-- Perturbed adapted payoff. -/
 def hot (P : a.Strategy) :=
   a.avg (fun d => a.b.flash (a.masks g d) c (P d)) - a.penalty P
-
-@[legal] theorem legal_hot : Legal a.hot := by unfold hot; legal
 
 section
 omit [Soundness]

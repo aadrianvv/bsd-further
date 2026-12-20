@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Join.Basic
@@ -172,28 +173,4 @@ public lemma gap_upward {G : F L → F R} (hg : Isometry G) (hz : G 0 = 0)
 
 end
 
-namespace Trial.Sound
-
-public lemma good_of_call {ι κ : Type} [FlagTheory.{1}] {l : Filter ι} [l.NeBot]
-    {k : ι → κ} {T : Trial l k} (S : T.Sound)
-    {η : ι → ℝ}
-    (hη : (fun i => η i / len (T.C i)) ≤ᵃ[l] (fun _ => 0))
-    (hi : ∀ᶠ i in l, ∀ U,
-      gap 0 (restr (T.C i) (dil (T.scale i)⁻¹ (T.G (k i) (ind U)))) ≤ η i)
-    {f : T.Test} {a b : ℝ} (hf : T.bounds f a b)
-    (hc : ∀ᶠ i in l, ∀ t, IsComplemented (cut (f (k i)) t))
-    (calls : ∀ t, a ≤ t → t ≤ b →
-      (fun i => gap (f (k i)) (anchor t)) ≤ᵃ[l]
-        (fun i => gap (T.roll f a b i) (anchor t) / len (T.C i))) :
-    T.Good f := by
-  refine S.good_of_call_and_order hf calls ?_
-  intro g c d hfb hgb h
-  have hb := S.le hfb
-  apply (hη.const_mul (sub_nonneg.mpr hb)).mono_sub
-  filter_upwards [S.rank, S.lift, hi, hfb, hgb, h, hc] with i hr hl hi hfi hgi h hc
-  rw [mul_zero, ← mul_div_assoc]
-  exact sub_le_sub (div_le_div_of_nonneg_right ((gap_clip_le _ _ _ _).trans
-    (gap_upward hl.1 hl.2 hi hb hfi hgi h hc)) hr.le) le_rfl
-
-end Trial.Sound
 end OAI.NumberTheory.BSD.RADCOM.C04.Join

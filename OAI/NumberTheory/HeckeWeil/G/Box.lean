@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Ops
 public import OAI.NumberTheory.HeckeWeil.G.Power
@@ -35,10 +36,6 @@ lemma Fraction.symm (h : Fraction x y t z) : Fraction y x (unitInterval.symm t) 
 lemma Short.symm (h : Short x y) : Short y x := by
   obtain ⟨z, hz⟩ := h
   exact ⟨z, by simpa using hz.symm⟩
-
-lemma Short.map {Y : Type*} [MetricSpace Y] {f : X → Y} (h : Short x y)
-    (hf : Isometry f) : Short (f x) (f y) :=
-  h.elim fun _ hz => ⟨_, hz.map hf⟩
 
 lemma Short.refl (x : X) : Short x x := ⟨x, by constructor <;> simp⟩
 

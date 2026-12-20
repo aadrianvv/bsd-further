@@ -34,10 +34,6 @@ lemma eqv (s : Symb W) (γ : QG) (g : GA) (x y : P) :
     s (irat γ * g) (γ • x) (γ • y) = s g x y := by
   rw [Sect.equiv, Paths.shift_smul]
 
-lemma rational (s : Symb W) (γ : QG) (g : GA) (x y : P) :
-    s (irat γ * g) x y = s g (γ⁻¹ • x) (γ⁻¹ • y) := by
-  rw [Sect.equiv, Paths.shift_apply]
-
 /-- Symbol constructor. -/
 def of (f : GA → P → P → W)
     (chain : ∀ g x y z, f g x y + f g y z = f g x z)

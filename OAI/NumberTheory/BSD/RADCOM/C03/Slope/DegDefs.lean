@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.LawDefs
 public import OAI.NumberTheory.HeckeWeil.AR.Rank
@@ -46,9 +47,6 @@ instance [Zero V] : Zero (Deg L V) := ⟨ofFun (fun _ ↦ 0)⟩
 
 instance [Add V] : Add (Deg L V) :=
   ⟨fun D E ↦ ⟨fun x ↦ D.Reg x ∧ E.Reg x, fun x ↦ D.deg x + E.deg x⟩⟩
-
-open Classical in
-def edeg (x : L) : WithBot V := if D.Reg x then ↑(D.deg x) else ⊥
 
 structure Same (E : Deg L V) : Prop where
   iff (x) : D.Reg x ↔ E.Reg x

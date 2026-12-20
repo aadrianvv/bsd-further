@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Window
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Comp
@@ -72,9 +73,6 @@ theorem step (s t A) : F.c.arr (v.step s t A) = w.step s t (F.c.ob A) := by
 theorem incoming (h A) : F.c.arr (v.incoming h A) = w.incoming h (F.c.ob A) := by
   rw [v.incoming_eq, p.step, w.incoming_eq]
 
-theorem outgoing (h A) : F.c.arr (v.outgoing h A) = w.outgoing h (F.c.ob A) := by
-  rw [v.outgoing_eq, p.step, w.outgoing_eq]
-
 theorem power (h A) : F.c.cut (v.power h A) = w.power h (F.c.ob A) := by
   unfold Place.power
   rw [F.c.cut_imT, p.incoming]
@@ -88,24 +86,9 @@ theorem reduce (h A) : F.c.arr (v.reduce h A) = w.reduce h (F.c.ob A) := by
 theorem tape (h) : F.c.ob (v.tape h) = w.tape h := by
   rw [← v.red_one, p.red, F.c.ob_one, w.red_one]
 
-theorem tapeProj (h) : F.c.arr (v.tapeProj h) = w.tapeProj h := by
-  rw [← v.reduce_one, p.reduce, F.c.ob_one, w.reduce_one]
-
 theorem redArr (h f) : F.c.arr (v.redArr h f) = w.redArr h (F.c.arr f) := by
   unfold Place.redArr
   rw [F.c.arr_mulT, F.c.arr_idT, p.tape]
-
-theorem down (h k A) : F.c.arr (v.down h k A) = w.down h k (F.c.ob A) := by
-  unfold Place.down
-  rw [p.reduce, p.red]
-
-theorem up (h k A) : F.c.arr (v.up h k A) = w.up h k (F.c.ob A) := by
-  apply (F.c.epi_arrT (v.epi_shiftArr_of_epi (h-k) (v.epi_reduce h A))).cancel (by wt)
-  · rw [p.shiftArr, p.reduce]
-    wt
-  · have e : -(k-h) = h-k := neg_sub ..
-    rwₒ [← F.c.arr_compT, v.up_reduce, F.c.arr_compT,
-         p.reduce, p.incoming, p.shiftArr, p.reduce, w.up_reduce]
 
 theorem killed_iff {h} : w.Killed h (F.c.ob A) ↔ v.Killed h A := by
   have e : w.power h (F.c.ob A) = ⊥ ↔ v.power h A = ⊥ := by
@@ -134,30 +117,10 @@ theorem spec_reg {h} (e : 0 ≤ h) (x : W.Reg A X) :
   rw [v.spec_reg e x, w.spec_reg e (F.reg x),
     ← Place.tape, ← Place.tape, F.c.cut_mul, F.c.cut_fullT, p.tape, F.cut_sat x]
 
-theorem win (l u A) :
-    F.c.ob (v.win l u A) = w.win l u (F.c.ob A) := by
-  unfold Place.win
-  rw [p.shift, p.red]
-
-theorem winArr (l u A) :
-    F.c.arr (v.winArr l u A) = w.winArr l u (F.c.arr A) := by
-  unfold Place.winArr
-  rw [p.shiftArr, p.redArr]
-
 theorem winProj (l u A) :
     F.c.arr (v.winProj l u A) = w.winProj l u (F.c.ob A) := by
   unfold Place.winProj
   rw [p.shiftArr, p.reduce]
-
-theorem winDown (l m u A) :
-    F.c.arr (v.winDown l m u A) = w.winDown l m u (F.c.ob A) := by
-  unfold Place.winDown
-  rw [p.shiftArr, p.down]
-
-theorem winUp (l m u A) :
-    F.c.arr (v.winUp l m u A) = w.winUp l m u (F.c.ob A) := by
-  unfold Place.winUp
-  rw [p.shiftArr, p.up]
 
 theorem winSpec_reg {l u} (e : l ≤ u) (x : W.Reg A X) :
     F.c.cut (v.winSpec l u A X) = w.winSpec l u (F.c.ob A) (F.g.cut X) := by
@@ -171,30 +134,10 @@ theorem bound {l u} (b : v.Bound l u A B) :
   lo := p.shift l A ▸ F.below b.lo
   hi := p.shift u A ▸ F.below b.hi
 
-theorem lat (b : v.Lat A B) :
-    w.Lat (F.c.ob A) (F.c.ob B) := by
-  obtain ⟨l,u,b⟩ := b
-  exact ⟨l,u,p.bound b⟩
-
-theorem modif {h U} (e : U ≤ (v.red h A).full) :
-    F.c.ob (v.modif h A U) = w.modif h (F.c.ob A) (F.c.cut U) := by
-  unfold Place.modif
-  rwₒ [F.c.ob_subT, F.c.cut_comapT, p.reduce]
-
-theorem modifCut (h) (b : W.Below B A) :
-    F.c.cut (v.modifCut h A B) = w.modifCut h (F.c.ob A) (F.c.ob B) := by
-  unfold Place.modifCut
-  rwₒ [F.c.cut_mapT, p.reduce, F.c.cut_imT, F.arr_incl b]
-
 theorem latticeOf {l u U} (e : U ≤ (v.win l u A).full) :
     F.c.ob (v.latticeOf l u A U) = w.latticeOf l u (F.c.ob A) (F.c.cut U) := by
   unfold Place.latticeOf
   rwₒ [F.c.ob_subT, F.c.cut_comapT, p.shift, p.winProj]
-
-theorem latticeCut {l u} (b : v.Bound l u A B) :
-    F.c.cut (v.latticeCut l u A B) = w.latticeCut l u (F.c.ob A) (F.c.ob B) := by
-  unfold Place.latticeCut
-  rwₒ [F.c.cut_mapT, p.winProj, F.c.cut_imT, F.arr_incl b.hi, p.shift]
 
 theorem val (A B) :
     w.val (F.c.ob A) (F.c.ob B) = v.val A B := by
@@ -203,40 +146,10 @@ theorem val (A B) :
 
 end Places
 
-theorem specPlaces_id (e : v.Extended) : (id W).SpecPlaces v v where
-  toPlaces := places_id v
-  left := e
-  right := e
-  spec _ _ := rfl
-
 namespace SpecPlaces
-
-theorem comp (q : G.SpecPlaces w z) (p : F.SpecPlaces v w) :
-    (G.comp F).SpecPlaces v z where
-  toPlaces := q.toPlaces.comp p.toPlaces
-  left := p.left
-  right := q.right
-  spec h x := by
-    rw [comp_c_cut, p.spec h x, q.spec h (F.host x)]
-    rfl
 
 variable (p : F.SpecPlaces v w)
 include p
-
-theorem dom (x : v.Dom A X) : w.Dom (F.c.ob A) (F.g.cut X) :=
-  p.right.dom (F.host x.toHost)
-
-theorem winSpec {l u} (e : l ≤ u) (x : W.Host A X) :
-    F.c.cut (v.winSpec l u A X) = w.winSpec l u (F.c.ob A) (F.g.cut X) := by
-  unfold Place.winSpec
-  rw [p.shiftCut, p.spec (sub_nonneg.mpr e) x]
-
-theorem panel {l u} (e : l ≤ u) (x : W.Host A X) :
-    F.c.ob (v.panel l u A X) = w.panel l u (F.c.ob A) (F.g.cut X) := by
-  unfold Place.panel
-  have s : v.winSpec l u A X ≤ (v.win l u A).full :=
-    v.shiftCut_le_full u (p.left.spec_le (sub_nonneg.mpr e) x)
-  rw [p.latticeOf s, p.winSpec e x]
 
 end SpecPlaces
 end OAI.NumberTheory.BSD.RADCOM.Coh.Map

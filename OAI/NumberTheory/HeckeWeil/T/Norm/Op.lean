@@ -86,9 +86,6 @@ lemma feeOp_bound (A : Matrix Y X K) :
   · rintro rfl
     exact bot_unique ((C.toll_le_iff ..).mpr (by simp))
 
-@[simp] lemma feeOp_eq_bot {A : Matrix Y X K} : C.feeOp A = ⊥ ↔ A = 0 := by
-  rw [feeOp_eq, toll_eq_bot]
-
 lemma feeOp_ultra (h : ¬ C.arch) {A : Matrix Y X K} {c}
     (he : ∀ y x, C.scalar (A y x) ≤ c) : C.feeOp A ≤ c := by
   let := Fintype.ofFinite X

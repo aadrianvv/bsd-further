@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.PrimeHat
@@ -88,11 +89,6 @@ lemma factor_irat_ig (g : GA) :
     ∃ x k, irat x * ig k = g := by
   obtain ⟨x,k,_,e⟩ := factor_irat_ig_of_mem g (KA.det_diagA _) univ_mem
   exact ⟨x,k,e⟩
-
-lemma factor_ig_irat (g : GA) :
-    ∃ k x, ig k * irat x = g := by
-  obtain ⟨x,k,e⟩ := factor_irat_ig g⁻¹
-  exact ⟨k⁻¹,x⁻¹,by rw [map_inv,map_inv,← mul_inv_rev,e,inv_inv]⟩
 
 lemma factor_irat_res (g : GA) {N : ℕ} [NeZero N] (r : GL2 (ZMod N))
     (h : r.det = UnitHat.res N (dpos g)) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.RevWeb
 
@@ -55,14 +56,6 @@ lemma val_powPt {F : Frame} {A : F} {W : Web F} (x : W.rev A) (n : ℕ) :
   | succ n ih => rw [powPt_succ, powPt_succ, val_ten, ih]
 
 variable (S : Stage ν) (w : S.Windows) {A : S.F}
-
-lemma height (x : (S.rev w).X A) : (S.rev w).h x = S.h x.val := rfl
-
-lemma val_R (v : P) (x : (S.rev w).X A) :
-    ((S.rev w).R v x).val = S.R v x.val := rfl
-
-lemma charge_eq (v : P) (x : (S.rev w).X A) (z : (S.rev w).Y v A) :
-    charge ((S.rev w).R v) x z = charge (S.R v) x.val z.val := rfl
 
 end Reversed
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Residue
@@ -52,8 +53,6 @@ def res : ZHat →+* ZMod N :=
 lemma continuous_res : Continuous (res N) :=
   (exists_res N (NeZero.ne N)).choose_spec
 
-lemma res_surjective : Function.Surjective (res N) := ZMod.ringHom_surjective _
-
 lemma prime_power_unique (p : Primes) (n : ℕ)
     (f : ZHat →+* ZMod (p.val ^ n)) (x : ZHat) :
     f x = residue p n (x p) := by
@@ -74,11 +73,6 @@ lemma prime_power_unique (p : Primes) (n : ℕ)
 lemma res_prime_power (p : Primes) (n : ℕ) (x : ZHat) :
     res (p.val ^ n) x = residue p n (x p) :=
   prime_power_unique p n _ _
-
-lemma cast_res_prime_power (p : Primes) (n : ℕ)
-    (h : p.val ^ n ∣ N) (x : ZHat) :
-    ZMod.castHom h _ (res N x) = residue p n (x p) :=
-  prime_power_unique p n ((ZMod.castHom h _).comp (res N)) _
 
 /-- Prime power component. -/
 def cut (p : Primes) : ZMod N →+* ZMod (p.val ^ N.factorization p.val) :=
@@ -168,10 +162,6 @@ lemma continuous_res : Continuous (res N) := by
 lemma cast_res {N M : ℕ} [NeZero N] [NeZero M] (h : M ∣ N) (u : UnitHat) :
     Units.map (ZMod.castHom h (ZMod M)) (res N u) = res M u :=
   Units.ext (ZHat.cast_res h (val u))
-
-lemma res_prime_power (p : Primes) (n : ℕ) (u : UnitHat) :
-    res (p.val ^ n) u = Units.map (residue p n) (u p) :=
-  Units.ext (ZHat.res_prime_power p n (val u))
 
 lemma res_prime (p : Primes) (u : UnitHat) :
     res p.val u = Units.map (PadicInt.toZMod (p := p.val)) (u p) :=

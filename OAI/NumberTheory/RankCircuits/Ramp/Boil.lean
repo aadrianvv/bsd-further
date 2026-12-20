@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: sparse legality.
 
@@ -29,12 +30,6 @@ theorem boil_out [HFinite A] [Nonempty A] (c : P → A → ℝˢ) :
   unfold boil; generalize opack _ = x
   standardize; rfl
 
-theorem boil_pull [Testable P] [Testable A] {R : Obj.{0}} [HFinite A] [Nonempty A]
-    (c : P → A → ℝˢ) (l : Legal c) (x : R ⟶ᵢ P) :
-    pull (boil c) x = boil (fun p => c (x p)) := by
-  obtain ⟨f,rfl⟩ := getArray l
-  standardize; rfl
-
 theorem boil_prod [Testable P] [Testable A] [Testable B]
     [fa : HFinite A] [na : Nonempty A] [fb : HFinite B] [nb : Nonempty B]
     (c : P → A → ℝˢ) (d : P → B → ℝˢ) (lc : Legal c) (ld : Legal d) :
@@ -58,9 +53,6 @@ theorem boil_equiv [Testable P] [Testable A] [Testable B] {g : Scale}
   refine ⟨e, fun p => ?_⟩
   change ((gibbs (x p)).map e).tv (gibbs (y p)) ≤ 0
   rw [map_gibbs, show (fun b => x p (e.symm b)) = y p by funext b; simp [h], Prob.tv_self]
-
-@[internal] def rperm {E : EC.Env} (o : ReadPerm E) : Packet E ⟶ᵢ Packet E :=
-  opack fun p => o p
 
 theorem pull_precomp {C : Obj.{0}} (K : HChannel B) (f : A ⟶ᵢ B) (x : C ⟶ᵢ A)
     (y : C ⟶ᵢ B) (h : ∀ p, f (x p) = y p) :

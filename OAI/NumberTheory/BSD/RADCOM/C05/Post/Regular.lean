@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Action
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Room
@@ -79,23 +80,9 @@ theorem cuts (ht : W.Above s t) : (c.grid W t).Cuts (W.fresh s t) :=
 section
 omit [T.BasicLaws] [C.Compatible KB] [C.Biexact]
 
-theorem stacked (ht : W.Above s t) :
-    (c.grid W t).Stacked (W.fresh s t) (fun i => (c.lane i).grid W t) (c.stack W t) :=
-  Grid.stack_stacked c.shape fun i => (hc.lane i).typed ht
-
-
 theorem d_on (h : W.Test s t F A) {p : Wall ℤ} (hp : W.Step t p) :
     (c.grid W t).d F p A :ₒ c.X W t F A ⟶ c.X W t F (A + p.wt) :=
   hc.arrow_on (h.wall hp)
-
-theorem mark_on (h : W.Test s t F A) (hb : W.k.Allows t B) {z} (hz : z ∈ T.H B) :
-    (c.grid W t).mark F B A z :ₒ c.X W t F A ⟶ c.X W t F (A + B) :=
-  hc.arrow_on (h.mark hb hz)
-
-theorem res_on (h : W.Test s t F A)
-    (hg : W.IsFace (t \ s) G) (hr : G.Refines F) :
-    (c.grid W t).res F G A :ₒ c.X W t F A ⟶ c.X W t G A :=
-  hc.arrow_on (h.res hg hr)
 
 end
 

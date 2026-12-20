@@ -83,9 +83,6 @@ def Hom.comp (g : Hom V W) (f : Hom U V) : Hom U W where
   app φ := (g.app φ).comp (f.app φ)
   comm φ x := by rw [LinearMap.comp_apply, f.comm, g.comm]; rfl
 
-lemma Good.zeroAll (h : U.Good) (hU : Subsingleton U.root) : U.ZeroAll :=
-  fun φ => (h.bc φ).subsingleton_target hU
-
 lemma ZeroAll.good (h : U.ZeroAll) : U.Good :=
   have := h (.id A)
   ⟨inferInstance, inferInstance, fun φ => IsBC.trivial_bc this (h φ)⟩
@@ -205,15 +202,6 @@ def tensor (U V : Web A) : Web A where
     induction x using TensorProduct.inductionOn with
     | add _ _ h k => rw [map_add,h,k]
     | tmul => rw [IsBC.tensorSL_tmul,U.send_id,V.send_id]
-
-lemma Good.tensor {U V : Web A} (h : U.Good) (k : V.Good) : (U.tensor V).Good :=
-  have := h.finite
-  have := h.projective
-  have := k.finite
-  have := k.projective
-  ⟨inferInstanceAs (Module.Finite A (U.root ⊗[A] V.root)),
-    inferInstanceAs (Module.Projective A (U.root ⊗[A] V.root)),
-    fun φ => (h.bc φ).tensorSL_bc (k.bc φ)⟩
 
 end Web
 end OAI.NumberTheory.BSD.RADCOM.AG

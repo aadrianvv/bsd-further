@@ -285,9 +285,6 @@ theorem pull_test (d : Deg L (Form v)) (X : Form w) :
 
 variable [RankLat L] {x : F L} [Fintype ι] {f : ι → F L}
 
-theorem Adm.pull (hx : d.Adm x) : (d.map S.pull).Adm x :=
-  hx.map S.pull.toContinuousLinearMap
-
 theorem Adm.fd_pull (hx : d.Adm x) :
     (d.map S.pull).fd x = S.pull (d.fd x) :=
   hx.fd_map S.pull.toContinuousLinearMap
@@ -305,10 +302,6 @@ theorem pull_adjust (e : Euler v) (hf : ∀ i, d.Adm (f i)) (a b z : Side w ι) 
     (d.map S.pull).adjust (S.euler e) f a b z k =
       d.adjust e f (S.pushSide a) (S.pushSide b) (S.pushSide z) k := by
   rw [adjust, adjust, pull_cross S e hf, ← pull_cross S 0 hf, map_zero]
-
-theorem EBase.pull (h : d.EBase) :
-    (d.map S.pull).EBase :=
-  h.map _ (map_zero S.pull) (map_add S.pull) S.pull_mono
 
 theorem EBound.pull {c : ℝ} (h : d.EBound c) :
     (d.map S.pull).EBound (c * ‖S‖^2) :=

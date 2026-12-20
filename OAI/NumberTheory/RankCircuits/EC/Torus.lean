@@ -121,9 +121,6 @@ lemma pr_eq_zero_iff (z : Z) :
   · rintro ⟨i, j, rfl⟩
     exact ⟨⟨i, rfl⟩, ⟨j, rfl⟩⟩
 
-lemma half_lt_norm {z : Z} (hz : pr z = 0) (hne : z ≠ 0) : 1 / 2 < ‖z‖ :=
-  lt_of_not_ge fun h ↦ hne <| norm_eq_zero.mp <| by rw [← norm_pr h, hz, norm_zero]
-
 /-- Lifting to a shortest vector. -/
 def Pt.up (x : Pt) : Z :=
   let f := AddCircle.equivIco (1 : ℝ) (- (1 / 2))

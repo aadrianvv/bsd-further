@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Harbor
@@ -78,14 +79,6 @@ theorem Aboard.pass (ps : Aboard k x s) (pt : Aboard k y t) (ok : RetireOK k)
   rw [← hoist_dil,← hoist_mul,← hoist_mul,
     show a⁻¹*g*dil d*((g*dil d)⁻¹*b) = a⁻¹*b by rw [mul_assoc a⁻¹,mul_assoc,mul_inv_cancel_left],
     hoist_mul,hoist_inv,wide_mul,wide_inv]
-  exact ra.inv.mul rb
-theorem Aboard.zero_pass (ps : Aboard k x s) (pt : Aboard k x t) (ok : RetireOK k) :
-    Passage k s t 0 := by
-  obtain ⟨a,ea,ra⟩ := ps
-  obtain ⟨b,eb,rb⟩ := pt
-  refine ⟨score_zero k (by trop),_,1,turn_hoist E k (arrive_turn E (ea.trans eb.symm)),
-    fixedOff_pool E k ok _,turn_one,fixedOff_one _,?_⟩
-  rw [dil_zero,mul_one,mul_one,hoist_mul,hoist_inv,wide_mul,wide_inv]
   exact ra.inv.mul rb
 
 end OAI.NumberTheory.RankCircuits.Igneous.Freeze

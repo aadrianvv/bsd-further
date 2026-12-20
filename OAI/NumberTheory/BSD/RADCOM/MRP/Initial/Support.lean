@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Initial.Layout
 import OAI.NumberTheory.BSD.RADCOM.C05.Post.WorldBasic
@@ -79,9 +80,6 @@ include h
 theorem cells (σ w m p) : Cell.Frame W (L.cells σ w m p) where
   ok i := (h.matched σ i).cell ..
   apart _i _j := L.matched_sep σ
-
-theorem base (σ w) : Cell.Frame W (fun i => (L.matched σ i).base w) :=
-  h.cells _ _ (fun _ => false) (fun _ => false)
 
 theorem lane (σ m p) (A : C.Ob) : (L.lane σ m p A).Valid W L.axes := by
   have d := (h.cells σ 0 m p).sum Finset.univ

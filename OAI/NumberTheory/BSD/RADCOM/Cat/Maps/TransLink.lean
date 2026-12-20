@@ -39,10 +39,6 @@ theorem cmp_eq {a : D.Arr} (t : a.src = l.tgt)
   apply l.isIso.epi.cancel (by wt) (by wt)
   rw [cmp_iso, e]
 
-@[wt] theorem iso_cmp (h : l.src = m.src) (i : (η.app l.src).Iso) : (η.cmp l m).Iso := by
-  rw [cmp]
-  wt
-
 theorem cmp_natural (h : l.src = m.src) (_h' : l'.src = m'.src)
     (t : f :ₒ l.src ⟶ l'.src) :
     m.arr m' f ⊚ η.cmp l m = η.cmp l' m' ⊚ l.arr l' f := by
@@ -51,11 +47,6 @@ theorem cmp_natural (h : l.src = m.src) (_h' : l'.src = m'.src)
     η.natural_on t l.dom l'.dom,
     comp_assoc (η.cmp l' m'), Link.arr_iso, ← comp_assoc (η.cmp l' m'),
     cmp_iso, comp_assoc]
-
-theorem cmp_link {X} (d : F.Dom X) : η.cmp (F.link X) (G.link X) = η.app X := by
-  have := η.dom d
-  apply cmp_eq _ (by wt)
-  rwₒ [iso_link, comp_id, iso_link, id_comp, src_link]
 
 theorem cmp_plus (h : l.src = m.src) (h' : l'.src = m'.src) :
     η.cmp (l ⊞ l') (m ⊞ m') = η.cmp l m ⊞ η.cmp l' m' := by
@@ -67,11 +58,6 @@ theorem cmp_plus (h : l.src = m.src) (h' : l'.src = m'.src) :
       Link.arr_snd_of]
 
 end
-
-theorem comp_cmp (θ : G.Trans H) (η : F.Trans G) (h : l.src = m.src) (n : H.Link) :
-    (θ.comp η).cmp l n = θ.cmp m n ⊚ η.cmp l m := by
-  apply cmp_eq _ (by wt)
-  rw [comp_assoc, cmp_iso, ← comp_assoc, cmp_iso, comp_app, h, comp_assoc]
 
 section
 variable [C.Tensor] [D.Tensor] [F.Sym] [G.Sym]
@@ -90,11 +76,6 @@ end
 
 section
 variable [F.PP] [G.PP]
-
-theorem Pres.cmp_cut (p : η.Pres) (h : l.src = m.src) (U : C.Cut) :
-    (η.cmp l m).map (l.cut U) ≤ m.cut U := by
-  rw [Link.cut, Link.cut, ← map_comp, cmp_iso, map_comp, ← h]
-  exact m.iso.map_mono (p _ l.dom _ inf_le_right)
 
 theorem Respects.cmp_cut (p : η.Respects) (h : l.src = m.src) (U : C.Cut) :
     (η.cmp l m).map (l.cut U) = m.cut U := by
@@ -147,24 +128,6 @@ theorem cmp : η.cmp l m = l.tgt.id := by
   apply cmp_eq _ (by wt)
   rwₒ [id_comp]
   exact p.iso
-
-theorem app : η.app l.src = m.iso.inv ⊚ l.iso := by
-  have := p.src
-  rwₒ [p.iso, ← comp_assoc, Iso.inv_comp, id_comp]
-
-theorem iso_app : (η.app l.src).Iso := by
-  have := p.tgt
-  rw [p.app]
-  wt
-
-theorem left (p' : η.Rel l' m) : l = l' :=
-  Link.ext (p.src.trans p'.src.symm) (by rw [p.iso, p'.iso, p.src, p'.src])
-
-theorem right (p' : η.Rel l m') : m = m' := by
-  apply Link.ext (p.src.symm.trans p'.src)
-  exact p.iso_app.epi.cancel (by rw [tgt_app, Link.src_iso, p.src])
-    (by rw [tgt_app, Link.src_iso, p'.src])
-    (p.iso.symm.trans p'.iso)
 
 theorem arr (p' : η.Rel l' m') (t : f :ₒ l.src ⟶ l'.src) :
     l.arr l' f = m.arr m' f := by
@@ -222,9 +185,6 @@ theorem quot [C.Coker] [D.Coker] (k : η.Respects) (d : F.Dom (l.src.quot U)) :
   rwₒ [cmp_quot, p.cmp, ← p.cut k, quotMap_id, Link.tgt_quot]
 end
 
-theorem comp (q : θ.Rel m n) (p : η.Rel l m) : (θ.comp η).Rel l n :=
-  ⟨p.src.trans q.src, by rw [p.iso, q.iso, comp_app, comp_assoc, p.src]⟩
-
 theorem zero (η : F.Trans G) : η.Rel 0 0 :=
   ⟨by wt, by rwₒ [Link.iso_zero, Link.iso_zero, zero_comp, src_app, Link.src_zero]⟩
 
@@ -246,8 +206,6 @@ include d i
 theorem rel_pull : η.Rel (η.pull m) m :=
   ⟨src_pull d i, by rwₒ [src_pull, pull, iso_linkOf]⟩
 
-@[wt] theorem tgt_pull : (η.pull m).tgt = m.tgt := (rel_pull d i).tgt
-
 end
 
 theorem IsIso.rel_pull (k : η.IsIso) (d : F.Dom m.src) : η.Rel (η.pull m) m :=
@@ -268,17 +226,10 @@ theorem rel_send : η.Rel l (η.send l) := by
   refine ⟨(src_send i).symm, ?_⟩
   rwₒ [send, iso_linkOf _ (η.dom l.dom), comp_assoc, Iso.inv_comp, comp_id]
 
-@[wt] theorem tgt_send : (η.send l).tgt = l.tgt := (rel_send i).tgt.symm
 end
 
 theorem IsIso.rel_send (k : η.IsIso) (l : F.Link) : η.Rel l (η.send l) :=
   Trans.rel_send (k _ l.dom)
-
-theorem Rel.send (p : η.Rel l m) : η.send l = m :=
-  (rel_send p.iso_app).right p
-
-theorem Rel.pull (p : η.Rel l m) : η.pull m = l :=
-  (rel_pull (p.src ▸ l.dom) (p.src ▸ p.iso_app)).left p
 
 /-- F-model on G's output at X, if in domain and component is iso. -/
 def link (η : F.Trans G) (X : C.Ob) : F.Link :=

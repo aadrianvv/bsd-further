@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Basket
@@ -45,8 +46,6 @@ variable {p : ★(Stage)} {V : C.Obj} (a : Console p V)
 
 /-- Seat subobject for a node mask. -/
 def seats (M : Masks p) := a.view ★(Seat M)
-
-@[legal] theorem legal_seats : Legal a.seats := by unfold seats; legal
 
 private def hubDim (s : Baskets p) := (a.view ★(Basket.roof s)).dim
 

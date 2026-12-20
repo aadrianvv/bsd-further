@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Deck
 public import OAI.NumberTheory.EllipticRank.SAM.Clock
@@ -91,8 +92,6 @@ variable {c : Clock G}
 abbrev Slim (c : Clock G) (I : Obj.{0}) := Budget I ((c.q : ℝˢ)^4)
 abbrev Tiny (c : Clock G) (I : Obj.{0}) := Budget I (c.q : ℝˢ)
 
-theorem slim_of (x : Budget I R) (h : R ≼ (c.q:ℝˢ)^4) : Slim c I := x.mono h
-
 theorem Tiny.slim (x : Tiny c I) : Slim c I := x.mono (by trop)
 
 theorem Slim.testable (x : Slim c I) : Testable I := x.test c (by trop)
@@ -113,7 +112,6 @@ theorem tiny_of_poly (x : ∃ n, Bits I n) (y : (hcard I:ℝˢ) ≼ₐ[(c.q : �
 
 variable (c)
 theorem tiny_bit : Tiny c Bit := Budget.bit (by trop)
-theorem tiny_q : Tiny c (HFin c.q) := ⟨_,Bits.fin _,by trop⟩
 theorem tiny_N : Tiny c (HFin c.N) := ⟨_,Bits.fin _,by xrtrop +cash⟩
 
 end OAI.NumberTheory.EllipticRank.SAM

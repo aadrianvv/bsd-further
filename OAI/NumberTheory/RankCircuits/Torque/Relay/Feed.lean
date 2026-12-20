@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -24,11 +25,6 @@ variable (p : Bit S)
 @[internal] def leg (i j : Bool) : zMat S := ★(cross p i j)
 
 @[internal] def take (i : Bool) (f : S ⟶ᵢ A) : S ⟶ᵢ A := ★(fun s => f (p.put s i))
-
-lemma take_free (i) (f : S ⟶ᵢ A) : hpFree p (p.take i f) := by
-  standardize
-  intro s j
-  simp
 
 @[internal] def tint (i : Bool) : Swatch S := ★(fun s => p.get s == i)
 

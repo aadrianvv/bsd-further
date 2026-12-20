@@ -64,15 +64,6 @@ variable {z} {r : z.Resonates g P X} {x y : ℝˢ}
 
 open Classical
 
-theorem ray_nonneg (r : z.Resonates g P X) (v : Tile → I → ℝˢ)
-    (m : ∀ b i, g.Mod (v b i)) (l : Legal v := by legal) :
-    ∃ x, 0 ≤ x ∧ r.Costs x (fun b i j => v b i * v b j) := by
-  obtain ⟨q,_,e⟩ := r.ready.label
-  obtain ⟨a,f⟩ := e v l m
-  refine ⟨(z.plunk P (q v) X).val, by rtrop only [(z.plunk P (q v)).nonneg X],
-    (r.costs_plunk a).atMatrix fun b i j => ?_⟩
-  exact (f b i).mul (f b j) (m _ _) (m _ _)
-
 /-- Price arbitrary PSD grams of legal columns. -/
 theorem rays (r : z.Resonates g P X) [HFinite A] [g.Small A] :
     ∃ val : (A → Tile → I → ℝˢ) → topS.R, Legal val ∧

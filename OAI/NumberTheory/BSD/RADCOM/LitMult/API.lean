@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Basic
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Wall
@@ -118,16 +119,12 @@ lemma standard_baseWidth (i) : (d.baseWidth i).Standard True color := by
   rw [baseWidth, QMat.sq_unitRow]
   exact (HMat.Standard.diagId _).nsmul _
 
-@[simp] lemma ell_zero (i a) : d.ell E i a 0 = 1 := bake_zero_exp _
-
 lemma ell_add (i a) (hr : 0 ≤ r) (hs : 0 ≤ s) :
     d.ell E i a (r+s) =ᶠ[divFilter] d.ell E i a r * d.ell E i a s :=
   bake_add_exp hr hs _
 
 lemma width_add (i r s) : d.width i (r+s) = d.width i r + d.width i s := by
   simp [width_eq, add_smul]
-
-@[simp] lemma width_zero (i) : d.width i 0 = 0 := by simp [width_eq]
 
 export Arithmetic (nice_un nice_form pencil_good_unit)
 variable [Arithmetic]

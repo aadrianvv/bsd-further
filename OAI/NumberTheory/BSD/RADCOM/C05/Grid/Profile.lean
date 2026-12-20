@@ -252,11 +252,6 @@ theorem IsFace.mono_tle_of_steps (hf : s.IsFace F) (ha : s.Valid rw A) (hb : s.V
   obtain ⟨n, hn⟩ := hf.steps_of_tle ha hb hle ht
   exact (step hn).trans_eq (inv (hb.add ((s.valid_self rw).rat_smul t)) n)
 
-theorem Profile.mono (h : s.Profile rw f) (ha : s.Valid rw A) (hb : s.Valid rw B)
-    (hle : A ≤ B) : f A ≤ f B :=
-  (s.face_empty).mono_tle_of_steps ha hb (.of_le hle) (h.continuousOn _ hb)
-    (h.mono_steps ha) (by simp)
-
 /-- The profile is bounded on negative cones for the tangent order. -/
 def TBounded (s : Shape k) (rw : Bool) (f : HMat ℕ → ℝ) (F : Face) : Prop :=
   ∀ ⦃A⦄, s.Valid rw A → ∃ K, ∀ ⦃B⦄, s.Valid rw B → F.cost.TLe B A → f B ≤ K
@@ -335,10 +330,6 @@ theorem tBounded (h : s.CapProfile rw f m F) : s.TBounded rw f F := by
     mul_le_mul_of_nonneg_left (h.face.cap_mono_tle tle) h.mass⟩
 
 theorem profile (h : s.CapProfile rw f m F) : s.Profile rw f := h.tBounded.profile h.mid
-
-theorem mono (h : s.CapProfile rw f m F)
-    (ha : s.Valid rw A) (hb : s.Valid rw B) (le : F.cost.TLe A B) : f A ≤ f B :=
-  h.tBounded.mono_tle h.mid h.face ha hb le
 
 theorem congr (h : s.CapProfile rw f m F)
     (ha : s.Valid rw A) (hb : s.Valid rw B) (e : F.cost.TEq A B) : f A = f B :=

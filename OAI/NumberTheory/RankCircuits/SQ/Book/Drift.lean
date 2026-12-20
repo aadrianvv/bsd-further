@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -24,9 +25,6 @@ theorem delta_formula (U V : X.Sub) :
   constructor
   · rw [Sub.delta,Sub.leak_eq,Sub.leak_eq,sup_comm V]; ring
   · rfl
-
-theorem delta_sym (U V : X.Sub) : |U.dim - V.dim| ≤ U.delta V := by
-  xrtrop only [delta_formula U V]
 
 theorem delta_comparison (U V U' V' : X.Sub) :
     |U.leak V - U'.leak V'| ≤ U.delta U' + V.delta V' := by

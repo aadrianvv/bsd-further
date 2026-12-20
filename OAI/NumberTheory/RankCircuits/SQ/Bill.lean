@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -36,12 +37,6 @@ theorem slot_price_width (hs : s.Mod z.u) (hx : z.u.Mod x) (hy : z.u.Mod y)
     (k.slot s x M).Budget z.u (k.slot s y M) (Hom.id _) (max 0 (x-y) * s.nu) :=
   k.copy_bill (k.compatible_id (by trop) x y hm hm)
     (z.slot_price_width (by trop) hx hy hm.worn) (by trop)
-
-theorem slot_width (hs : s.Mod z.u) (hx : z.u.Mod x) (hy : z.u.Mod y)
-    (hm : k.Ready M) (h : x ≤ₐ[z.u.v] y) :
-    (k.slot s x M).Budget z.u (k.slot s y M) (Hom.id _) 0 :=
-  k.copy_bill (k.compatible_id (by trop) x y hm hm)
-    (z.slot_width hs hx hy hm.worn h) (by trop)
 
 theorem slot_ver (hs : s.Mod z.u) (hx : z.u.Mod x) (hy : z.u.Mod y)
     (hm : k.Ready M) (hn : k.Ready N) {A} (ha : z.OK A)

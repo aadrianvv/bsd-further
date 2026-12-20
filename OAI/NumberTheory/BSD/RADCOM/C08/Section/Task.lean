@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Section.GammaDefs
 public import OAI.NumberTheory.BSD.RADCOM.C08.Section.ScalingDefs
@@ -153,11 +154,6 @@ theorem map_Γ_le (hT : T.Input R) (hX : R.action.Core A X)
     (hY : R.action.Core B Y) (hf : W.Integral A B f) (h : f.map X ≤ Y) :
     ((W.η.ob T.obj).id * f).map (T.Γ R A X) ≤ T.Γ R B Y :=
   (C08.SectionTheory.sectionFun R).map_Γ_le hT hX hY hf h
-
-theorem Γ_amplify (hT : T.Input R) (hX : R.action.Core A X)
-    (hB : W.Neutral B) (hBr : 0 < W.r B) :
-    (T.amplify B).Γ R A X = (W.η.ob B).full * T.Γ R A X :=
-  (C08.SectionTheory.sectionFun R).Γ_amplify hT hX hB hBr
 
 theorem map_kernel_Γ_le (hT : T.Input R) (hS : S.Input R) (hX : R.action.Core A X)
     (hf : f :ₒ W.η.ob T.obj ⟶ W.η.ob S.obj) {δ : ℝ} (hδ : 0 < δ)

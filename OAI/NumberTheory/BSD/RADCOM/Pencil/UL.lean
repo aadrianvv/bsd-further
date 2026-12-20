@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Extras
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Basic
@@ -112,11 +113,6 @@ theorem lexAt (h : ULFits U F D) (hu : u ∈ D) (hv : u+d ∈ D) (hw : u+d+d ∈
   exact ⟨UP.arr_mono (h.col hu hv s t) (hl.mono fun _ => LexAt.mono),
     UP.arr_exact (h.col hu hv s t) (h.row hv hw s t) (hl.mono fun _ => LexAt.exact)⟩
 
-theorem exAt (h : ULFits U F D) (hu : u ∈ D) (hv : u+d ∈ D) (hw : u+d+d ∈ D)
-    (hl : ∀ᶠ i in (U : Filter ι), (F i).ExAt u d s t) : (ul U F S D).ExAt u d s t := by
-  rw [ExAt, h.ul_col hu hv, h.ul_row hv hw]
-  exact UP.arr_shortExact (h.col hu hv s t) (h.row hv hw s t) hl
-
 omit [Small.{1} ι] [UPTheory] in
 private theorem diff_supp {D : Set (HMat ℕ)} {u d : HMat ℕ} (hw : Widths S D)
     (hu : u ∈ D) (hv : u+d ∈ D) : d.On S := by
@@ -149,26 +145,6 @@ private theorem axis (hd : Grid S D) {i} (hi : i ∈ S) (hu : u ∈ D) :
     u + HMat.diagId {i} ∈ D := by
   simpa using hd.step hu hi (show (0:ℚ) ≤ 1 by simp)
 
-theorem rawLex (h : ULFits U F D) (hd : Grid S D)
-    (hl : ∀ᶠ i in (U : Filter ι), (F i).RawLex) : (ul U F S D).RawLex := by
-  apply RawLex.of_axis hd (h.act hd.toWidths (hl.mono fun _ => RawLex.toAct))
-  intro i hi u hu s t hp
-  have hv := axis hd hi hu
-  have hw := axis hd hi hv
-  apply h.lexAt hu hv hw
-  filter_upwards [hl, h.mem hu, h.mem hv, h.mem hw] with j hl hu hv hw
-  exact hl.lexAt hu hv hw (diff_supp hl.toWidths hu hv) (.axis i) hp
-
-theorem rawEx (h : ULFits U F D) (hd : Grid S D)
-    (hl : ∀ᶠ i in (U : Filter ι), (F i).RawEx) : (ul U F S D).RawEx := by
-  apply RawEx.of_axis hd (h.act hd.toWidths (hl.mono fun _ => RawEx.toAct))
-  intro i hi u hu s t hp
-  have hv := axis hd hi hu
-  have hw := axis hd hi hv
-  apply h.exAt hu hv hw
-  filter_upwards [hl, h.mem hu, h.mem hv, h.mem hw] with j hl hu hv hw
-  exact hl.exAt hu hv hw (diff_supp hl.toWidths hu hv) (.axis i) hp
-
 end
 
 variable {a : ∀ i, HMat ℕ → (C i).Arr}
@@ -188,26 +164,10 @@ theorem homOn (hf : ULFits U F R) (hg : ULFits U G R)
   filter_upwards [ha, hr u hu, hr v hv] with i ha hu hv
   exact ha.natural hu hv hs
 
-theorem isoOn (hf : ULFits U F R) (hg : ULFits U G R)
-    (hr : ∀ u ∈ R, ∀ᶠ i in (U : Filter ι), u ∈ R' i)
-    (ha : ∀ᶠ i in (U : Filter ι), (F i).IsoOn (G i) (a i) (R' i)) :
-    (ul U F S D).IsoOn (ul U G S' E) (fun u => UP.arr U (fun i => a i u)) R :=
-  { hf.homOn hg hr (ha.mono fun _ => IsoOn.toHomOn) with
-    isIso {u} hu := by
-      have h := ha.and (hr u hu)
-      exact UP.arr_iso (.of_on (hf.obj hu) (hg.obj hu) (h.mono fun _ ⟨ha, hu⟩ => ha.on hu))
-        (h.mono fun _ ⟨ha, hu⟩ => ha.isIso hu) }
-
 theorem hom (hf : ULFits U F D) (hg : ULFits U G E)
     (ha : ∀ᶠ i in (U : Filter ι), (F i).Hom (G i) (a i)) :
     (ul U F S D).Hom (ul U G S' E) (fun u => UP.arr U (fun i => a i u)) :=
   (hf.mono Set.inter_subset_left).homOn (hg.mono Set.inter_subset_right)
-    (fun _ hu => (hf.mem hu.1).and (hg.mem hu.2)) ha
-
-theorem iso (hf : ULFits U F D) (hg : ULFits U G E)
-    (ha : ∀ᶠ i in (U : Filter ι), (F i).Iso (G i) (a i)) :
-    (ul U F S D).Iso (ul U G S' E) (fun u => UP.arr U (fun i => a i u)) :=
-  (hf.mono Set.inter_subset_left).isoOn (hg.mono Set.inter_subset_right)
     (fun _ hu => (hf.mem hu.1).and (hg.mem hu.2)) ha
 
 end ULFits

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Geode
@@ -59,12 +60,6 @@ theorem mirror (h : HMirror Y) : Mirror fun p => Y (std p) := by
 
 theorem near (h : HMirror Y) {p a} (hp : Near p a) :
     (Y p).d (Y (std a)) ≺ 1 := by rtrop [hp.hdist,h hp.ns (ns_std a)]
-
-theorem ui (h : HMirror Y) (u : ∀ a b, (Y (std a)).UI (Y (std b)))
-    {p q} (hp : NS p) (hq : NS q) : (Y p).UI (Y q) := by
-  obtain ⟨a,ha⟩ := hp
-  obtain ⟨b,hb⟩ := hq
-  exact (Pt.UI.of_tiny (h.near ha)).trans ((u a b).trans (Pt.UI.of_tiny (h.near hb)).symm)
 
 /-- Isometry from standard parameters plus continuity. -/
 theorem mk (h : Mirror fun p => Y (std p))

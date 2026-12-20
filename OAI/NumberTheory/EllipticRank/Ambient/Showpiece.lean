@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Rack
@@ -62,12 +63,6 @@ structure Ready : Prop where
   canopy v r : Canopy (b.grid v r) StageSize.rolls
   sale v r : (b.plates v r).Sale
   watered : Watered (b.plates .mid .big)
-
-example : Legal (b.plates v r).v := by legal
-example : Legal (b.plates .mid .big).v := by legal
-example : Pages (b.plates v r) := inferInstance
-example : Pages (b.plates .high .solo) := inferInstance
-example : Legal (@Plates.bill _ (b.plates .high .big) Quota inferInstance) := by legal
 
 end Showpiece
 end OAI.NumberTheory.EllipticRank.Casting

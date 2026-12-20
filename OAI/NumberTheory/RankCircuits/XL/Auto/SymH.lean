@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Localized
@@ -127,12 +128,6 @@ lemma localized : Localized p t x :=
 
 @[simp] lemma val_Hec (q : Primes) : val (Hec q x) = Hec q x.val :=
   map_Hec _ val val_shift x
-
-@[simp] lemma val_Up (q : Primes) : val (Up q x) = Up q x.val :=
-  map_Up _ val val_shift x
-
-@[simp] lemma val_Lower (q : Primes) (n : ℕ) : val (Lower q n x) = Lower q n x.val :=
-  map_Lower _ _ val val_shift x
 
 end SymH
 

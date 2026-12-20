@@ -51,9 +51,6 @@ theorem dot_nonneg {A B : SymMat ι} (h : 0 ≤ A) (h' : 0 ≤ B) : 0 ≤ A.dot 
   rw [map_sum]
   exact Finset.sum_nonneg fun _ _ => by rw [dot_sq]; exact nonneg_iff.mp h _
 
-theorem monotone_dot {A : SymMat ι} (h : 0 ≤ A) : Monotone (A.dot) :=
-  fun _ _ h' => sub_nonneg.mp (by rw [← map_sub]; exact dot_nonneg h (sub_nonneg.mpr h'))
-
 end OAI.NumberTheory.BSD.RADCOM.Energy.SymMat
 
 namespace OAI.NumberTheory.BSD.RADCOM.Energy
@@ -111,13 +108,6 @@ theorem le_norm_one [DecidableEq ι] (A : SymMat ι) :
   rw [map_smul, LinearMap.smul_apply, LinearMap.smul_apply, ev_one, ← dot_sq, ← norm_sq]
   exact (le_abs_self _).trans (abs_dot_le _ _)
 
-theorem norm_le_dot_one [DecidableEq ι] {A : SymMat ι} (h : 0 ≤ A) :
-    ‖A‖ ≤ A.dot 1 := by
-  obtain ⟨x, rfl⟩ := exists_sum_sq h
-  rw [dot_comm, map_sum]
-  simpa only [norm_sq, dot_sq, ev_one] using
-    norm_sum_le Finset.univ (fun i => sq (x i))
-
 theorem norm_le_of_sandwich {A B : SymMat ι} (l : -B ≤ A) (u : A ≤ B) :
     ‖A‖ ≤ ‖B‖ := by
   apply le_of_sq_le_sq _ (norm_nonneg _)
@@ -140,9 +130,6 @@ theorem PD.smul {A : SymMat ι} (h : A.PD) {c : ℝ} (hc : 0 < c) : (c • A).PD
   fun x hx => by
     rw [map_smul, LinearMap.smul_apply, LinearMap.smul_apply]
     exact mul_pos hc (h x hx)
-
-theorem PD.add {A B : SymMat ι} (h : A.PD) (h' : 0 ≤ B) : (A+B).PD :=
-  h.mono (le_add_of_nonneg_right h')
 
 theorem PD.dot_pos {A B : SymMat ι} (h : A.PD) (hb : 0 < B) : 0 < A.dot B := by
   obtain ⟨x, rfl⟩ := exists_sum_sq hb.le
@@ -175,10 +162,6 @@ theorem PD.boundary [DecidableEq ι] {A : SymMat ι} (h : A.PD) :
         inv_mul_cancel₀ hp.ne']
     , smul_nonneg (inv_nonneg.mpr hp.le) (sq_nonneg x)⟩
   rwa [map_smul, smul_eq_mul, inv_mul_eq_div, le_div_iff₀ hp] at t
-
-@[fun_prop]
-theorem continuous_mat : Continuous (mat (ι := ι)) :=
-  matL.continuous_of_finiteDimensional
 
 end SymMat
 end OAI.NumberTheory.BSD.RADCOM.Energy

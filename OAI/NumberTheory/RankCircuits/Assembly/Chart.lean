@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -203,20 +204,3 @@ lemma low_unique (e e' : E)
   refine ⟨rfl,?_⟩
   by_contra ne
   trop only [h₁,h₂,(L.chart D e).lo_separate _ _ ne]
-
-lemma high_unique (e e' : E)
-    (hp : (L.step e).q.1 = (L.step e').q.1)
-    (i i' : D.Arc) (ha : (L.chart D e).Hit i) (ha' : (L.chart D e').Hit i')
-    (x : ℝˢ)
-    (h₁ : (L.chart D e).hi i < x ∧ x ≤ (L.chart D e).hi i + (L.chart D e).mesh.ℓ)
-    (h₂ : (L.chart D e').hi i' < x ∧ x ≤ (L.chart D e').hi i' + (L.chart D e').mesh.ℓ) :
-    e = e' ∧ i = i' := by
-  have a := ((L.chart D e).contain _ ha).2
-  have a' := ((L.chart D e').contain _ ha').2
-  have u : (L.step e).high = (L.step e').high :=
-    L.slot_unique h _ _ x ⟨a.1.trans_lt h₁.1, h₁.2.trans a.2⟩ ⟨a'.1.trans_lt h₂.1,h₂.2.trans a'.2⟩
-  have p : (L.chart D e).p = (L.chart D e').p := (h.route e e' hp).2 (.inr u)
-  unfold Chart.hi at h₁ h₂
-  apply L.low_unique h e e' hp _ _ ha ha' (x - std (shift (L.chart D e).p))
-  · trop only [h₁]
-  · rw [p]; trop only [h₂]

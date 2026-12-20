@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Fees
 
@@ -40,9 +41,6 @@ def pare (A : Page q) (l : j ≤ A.n) : Page q :=
 variable {A : Page q}
 
 lemma pare_n (l : j ≤ A.n) : (A.pare l).n = j := rfl
-
-lemma pare_le (l : j ≤ A.n) : A.pare l ≤ A :=
-  ⟨mul_dvd_mul dvd_rfl (pow_dvd_pow _ l),le_rfl⟩
 
 /-- Norm at spin depth j. -/
 def convoy (A : Page q) (j : ℕ) (f : X) :=

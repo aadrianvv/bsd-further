@@ -65,10 +65,6 @@ theorem Split.le_iff (hv : s.Split V) (hu : U ≤ s.total.full) :
     U ≤ V ↔ ∀ i, (s.pr i).map U ≤ (s.pr i).map V := by
   rw [← s.le_box_iff hu, hv.box_eq]
 
-theorem Split.eq_iff (hu : s.Split U) (hv : s.Split V) :
-    U = V ↔ ∀ i, (s.pr i).map U = (s.pr i).map V :=
-  ⟨by rintro rfl; intro; rfl, fun h => by rw [← hu.box_eq, ← hv.box_eq]; simp only [h]⟩
-
 theorem Split.map_diag (hu : s.Split U) (t : C.Stack ι)
     {f : ι → C.Arr} (hf : ∀ i, f i :ₒ s.part i ⟶ t.part i) :
     t.Split ((s.diag t f).map U) := by

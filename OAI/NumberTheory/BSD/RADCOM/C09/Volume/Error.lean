@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Volume.Budget
@@ -38,14 +39,6 @@ lemma fee_nonneg [Finite ι] (B : Edges ι Packet) (i : ι) : 0 ≤ B.fee i := b
   let := Fintype.ofFinite ι
   funext
   simp [fee_eq, Finset.sum_add_distrib]
-
-lemma fee_reindex [Finite ι] [Finite κ] (B : Edges ι Packet) (f : κ ≃ ι) :
-    (B.submatrix f).fee = B.fee ∘ f := by
-  let := Fintype.ofFinite ι
-  let := Fintype.ofFinite κ
-  funext i
-  simp only [Function.comp_apply, fee_eq]
-  exact f.sum_comp fun j => (B j (f i)).mass
 
 lemma fee_erase [Finite ι] (B : Edges ι Packet) (x : ι) (i : {j // j ≠ x}) :
     (B.erase x).fee i = B.fee i - (B x i).mass := by

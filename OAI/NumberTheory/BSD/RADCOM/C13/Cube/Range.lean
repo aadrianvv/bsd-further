@@ -124,9 +124,6 @@ lemma valid (d : ℕ) : (Event.coneConst (Y d) e L).Valid B (Y d) := by
   unfold Event.coneConst Event.cone Event.Valid
   simpa [Atom.Valid] using Test.valid_const (e := e) (subset_rfl (a := Y d)) h.slope
 
-lemma small' : e < cap ta tw B.lo :=
-  lt_of_le_of_lt (by linarith only [h.pos]) h.small
-
 lemma small_mono {x y t : ℝ} (hx : ta ≤ x) (hy : tw ≤ y) (ht : B.lo ≤ t) :
     4*e < cap x y t :=
   h.small.trans_le (cap_mono (Rat.cast_pos.mpr h.ta_pos) (Rat.cast_pos.mpr h.tw_pos)

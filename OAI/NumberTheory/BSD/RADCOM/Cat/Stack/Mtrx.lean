@@ -38,15 +38,6 @@ theorem mtrx_zero : X.mtrx (0 : Matrix ι κ K) = (X.cols κ).zero (X.cols ι) :
 theorem mtrx_smul (x : K) (a : Matrix ι κ K) : X.mtrx (x • a) = x • X.mtrx a := by
   simp only [mtrx, Matrix.smul_apply, smul_eq_mul, ← smul_sca, Stack.mat_smul]
 
-theorem row_zero : X.row (0 : ι → K) = (X.cols ι).zero X := by
-  simp only [row, Pi.zero_apply, sca_zero]
-  exact Stack.desc_zero ..
-
-theorem row_add (a b : ι → K) : X.row (a+b) = X.row a + X.row b := by
-  simp only [row, Pi.add_apply, sca_add]
-  rw [Stack.desc_add]
-  simp
-
 variable {f : C.Arr}
 
 theorem mtrx_natural (M : Matrix ι κ K) (h : f :ₒ X ⟶ Y) :
@@ -89,13 +80,6 @@ theorem mtrx_mul (M : Matrix ι κ K) (N : Matrix κ τ K) :
   rw [Stack.mat_comp_mat]
   · simp only [Matrix.mul_apply, sca_sumAll, sca_mul, colsStack_part]
   · exact fun i j => X.sca_on _
-
-theorem row_col (a b : κ → K) :
-    X.row a ⊚ X.col b = X.sca (a ⬝ᵥ b) := by
-  unfold row col
-  rw [Stack.desc_lift]
-  · simp only [dotProduct, sca_sumAll, sca_mul]
-  · exact fun _ => X.sca_on _
 
 theorem mono_mtrx [DecidableEq ι] (M : Matrix κ ι K) (N : Matrix ι κ K) (h : N * M = 1) :
     (X.mtrx M).Mono := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -80,8 +81,5 @@ theorem plunk_literal (P : Pool z.E I) (l : Literal z.E u.rate) :
 /-- Cost of a linear combination of queries. -/
 def yieldSum [topS.Small A] (P : Pool z.E I) (X) (a : QPack z.E I A) (c : A ⟶ᵢ ℝˢ) :=
   Scale.sum (fun i => tuning (c i) * z.plunk P (a i) X)
-
-@[legal] theorem legal_yieldSum [topS.Small A] : Legal (z.yieldSum (I:=I) (A:=A)) := by
-  unfold yieldSum; legal
 
 end OAI.NumberTheory.RankCircuits.Archive

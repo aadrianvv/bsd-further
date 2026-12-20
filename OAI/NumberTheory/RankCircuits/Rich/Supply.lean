@@ -46,15 +46,6 @@ theorem TokenRack.legal_get (a : TokenRack α) : Legal a.get := by
   legal_intro P r hr t ht
   exact plot_iff_legal.mpr (a.rich _ _ hr.internal ht.internal).legal
 
-theorem Stocked.nonempty (s : Stocked α) (i : I) : Nonempty (α i) :=
-  let ⟨a⟩ := s; a.ne.map (a.get i)
-
-theorem Stocked.of_probe [Testable I] (h : ∀ (P : Probe) (r : P ⟶ᵢ I),
-    Stocked (fun i => α (r i))) : Stocked α := by
-  obtain ⟨P,r,s,e⟩ := Testable.exists_retract (A := I)
-  exact Eq.mp (congrArg (fun g : I → I => Stocked (fun i => α (g i))) (funext e))
-    ((h P r).pull s)
-
 @[rich_reduce] def SendsRich (f : ∀ i, α i → β i) :=
   ∀ (J : Obj.{3}) (r : J → I), IsInternal r → ∀ x : ∀ j, α (r j), Richly x →
     Richly (fun j => f (r j) (x j))
@@ -66,10 +57,6 @@ def TokenRack.image (a : TokenRack α) (f : ∀ i, α i → β i) (hf : SendsRic
   get i t := f i (a.get i t)
   rich _ _ hr ht := hf _ _ hr _ (a.rich _ _ hr ht)
   surj i := (s i).comp (a.surj i)
-
-theorem Stocked.image (a : Stocked α) (f : ∀ i, α i → β i) (hf : SendsRich f)
-    (s : ∀ i, Function.Surjective (f i)) : Stocked β :=
-  Nonempty.map (fun t => t.image f hf s) a
 
 theorem Minted.image (a : Minted α) (f : ∀ i, α i → β i) (hf : SendsRich f)
     (s : ∀ i, Function.Surjective (f i))
@@ -102,15 +89,5 @@ def TokenRack.prod (a : TokenRack α) (b : TokenRack β) : TokenRack (fun i => �
 
 theorem Stocked.prod (a : Stocked α) (b : Stocked β) : Stocked (fun i => α i × β i) :=
   let ⟨a⟩ := a; let ⟨b⟩ := b; ⟨a.prod b⟩
-
-theorem Minted.prod (a : Minted α) (b : Minted β) : Minted (fun i => α i × β i) := by
-  obtain ⟨a⟩ := a; obtain ⟨b⟩ := b
-  refine ⟨a.prod b.toTokenRack, ?_⟩
-  intro J r x hr hx
-  obtain ⟨s,hs,es⟩ := a.lift _ _ hr hx.fst
-  obtain ⟨t,ht,et⟩ := b.lift _ _ hr hx.snd
-  refine ⟨fun j => ipair (s j) (t j),?_,?_⟩
-  · change IsInternal (fun j => ipair (s j) (t j)); rich
-  · exact funext fun j => by simp [TokenRack.prod,←congrFun es j,←congrFun et j]
 
 end OAI.NumberTheory.RankCircuits.NSA

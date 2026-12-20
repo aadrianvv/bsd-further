@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Notes
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Score
@@ -99,10 +100,6 @@ theorem WeakMod.twist (ha : A.WeakMod)
         rw [det, det, ite_eq_left hg, ite_eq_left hg', he, ← mul_assoc (χ q.val), ← sq, hχ]
         ring
     · rw [mul_zero]
-
-theorem WeakMod.agree (ha : A.WeakMod)
-    (h : ∀ᶠ q in cofinite, A.trace q = D.trace q) : D.WeakMod :=
-  ha.twist (1 : ZMod 1 →* ℤ) (h.mono fun q hq => by simp [hq])
 
 end Atlas
 end OAI.NumberTheory.RankCircuits.XL.Classic

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Mat
@@ -49,10 +50,6 @@ theorem design_vec (w : Col r m) (u v : Half m) :
   dsimp only
   rw [map_sum f, LinearMap.sum_apply]
   simp [Matrix.vecMulVec_apply, smul_smul, mul_comm]
-
-theorem design_one (w : Col r m) :
-    design f w 1 = ∑ i, f (w.1 i) (w.2 i) := by
-  simp [design_apply, Matrix.one_apply, ite_smul]
 
 private theorem design_replace (p : Half m) {H : Mat m}
     (hs : H.IsSymm) (h : H *ᵥ p = 0)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Reserve
 public import OAI.NumberTheory.RankCircuits.EC.Height
@@ -80,16 +81,5 @@ variable {J} {t} {x : J.K}
 
 lemma Stamp.mono (h : J.Stamp t x) {s} (e : t ≤ s) : J.Stamp s x :=
   ⟨h.cost.mono (J.postage_mono e), h.ne, h.unit⟩
-
-lemma Stamp.ht_le (h : J.Stamp t x) (e : 0 ≤ t) : ht x ≤ t + (J.k:ℝ)^7 :=
-  (h.cost.ht_le (J.postage_nonneg e)).trans (J.postage_deg t)
-
-lemma Stamp.gal (h : J.Stamp t x) (g : J.Gal) : J.Stamp t (g x) := by
-  refine ⟨?_,(map_ne_zero g).mpr h.ne,fun hp e ↦ h.unit hp (e.comp g.toRingHom)⟩
-  rintro (e|⟨p,e⟩)
-  · rw [J.postage_arch, ← J.postage_arch t (e.comp g.toRingHom)]
-    exact h.cost (.arch (e.comp g.toRingHom))
-  · rw [J.postage_fin, ← J.postage_fin t (e.comp g.toRingHom)]
-    exact h.cost (.fin ⟨_,e.comp g.toRingHom⟩)
 
 end OAI.NumberTheory.RankCircuits.EC.Job

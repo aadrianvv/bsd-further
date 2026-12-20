@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Point
@@ -22,8 +23,6 @@ lemma ep_add (x y : ℝ) : ep (x+y) = ep x * ep y := by
   rw [ep, exp_add, ENNReal.ofReal_mul (exp_pos _).le]; rfl
 
 lemma ep_lt_top (x : ℝ) : ep x < ⊤ := ENNReal.ofReal_lt_top
-
-lemma ep_pos (x : ℝ) : 0 < ep x := ENNReal.ofReal_pos.mpr (exp_pos _)
 
 lemma ep_mono : Monotone ep :=
   fun _ _ h ↦ ENNReal.ofReal_le_ofReal (exp_le_exp.mpr h)

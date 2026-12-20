@@ -134,10 +134,4 @@ structure Deep (c V : ℝ) (θ : ℂ) (P : p.ArrayCoeff) : Prop where
 
 end Param
 
-/-- Propagation objective. For a target ratio θ, no nonzero certificate
-can have all of its tests small even on this restricted chart. -/
-def Obstruction (θ : ℂ) : Prop :=
-  ∃ c : ℝ, 0 < c ∧ ∃ V : ℕ → ℝ,
-    ∀ᶠ p : Param in large, ∀ P : p.ArrayCoeff, ¬ p.Deep c (V p.1) θ P
-
 end OAI.NumberTheory.Transcendence.Exponential.ME

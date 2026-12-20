@@ -60,8 +60,6 @@ lemma gate_pos : 0 < gate p := Real.rpow_pos_of_pos p.P_pos _
 
 lemma gate_small : gate p ≤ A p / 1e6 := by money
 
-lemma base_pos : 0 < baseD p := by money
-
 lemma base_small : baseD p ≤ gate p / 1000 := by money
 
 lemma err : p.P ^ (-0.1 : ℝ) ≤ 1 / p.L ^ 5 := by money

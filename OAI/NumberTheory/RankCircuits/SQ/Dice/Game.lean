@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Dice.Dial
@@ -43,8 +44,6 @@ theorem prob (i) : 0 < a.p i ∧ a.p i ≤ 1/3 ∧ k.W.Mod (a.p i).val⁻¹ := b
 
 /-- Offset domain. -/
 abbrev O (i) := (a.off i).D
-
-@[legal] theorem legal_O : Legal a.O := legal_all _
 
 /-- Offset expectation. -/
 abbrev mean (i) := (a.off i).avg

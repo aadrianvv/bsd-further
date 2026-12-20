@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Defs
 
@@ -37,14 +38,6 @@ lemma generate_iff :
   · intro h z hz
     obtain ⟨x, hx, y, hy, rfl⟩ := h z hz
     exact Cut.add_mem_sup (mem_map_of_mem _ hx) (mem_map_of_mem _ hy)
-
-lemma Detect.mem_iff (h : F.Detect X u v s t) (hX : F.Stable X)
-    (hu : u ∈ F.dom) (hv : v ∈ F.dom)
-    (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (v-u))
-    {x} (hx : x ∈ (F.obj u).full) :
-    x ∈ X u ↔ F.map u v s x ∈ X v ∧ F.map u v t x ∈ X v :=
-  ⟨fun hz => ⟨hX.maps hu hv hs hz, hX.maps hu hv ht hz⟩,
-    fun hz => detect_iff.mp h x hx hz.1 hz.2⟩
 
 lemma stable_bot (F : Pen T C) : F.Stable ⊥ where
   le _ := bot_le

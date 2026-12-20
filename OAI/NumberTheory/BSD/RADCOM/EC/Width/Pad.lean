@@ -122,11 +122,6 @@ theorem pad_axes (hf : Function.Injective f) :
     E.pad A c f ≫ E.axes A c f = 𝟙 _ :=
   axes_ext fun j => E.pad_axis A c hf j
 
-theorem axes_pad (hf : Function.Bijective f) :
-    E.axes A c f ≫ E.pad A c f = 𝟙 _ := by
-  apply axes_ext; intro i; obtain ⟨j,rfl⟩ := hf.2 i
-  rw [Category.assoc, E.pad_axis A c hf.1]; rfl
-
 theorem pad_apply (hf : Function.Injective f)
     {R} (x : E.powX A (c ∘ f) R) (j : κ) :
     E.pad A c f x (f j) = x j :=

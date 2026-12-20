@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Sys.Dress
@@ -28,8 +29,6 @@ namespace Shore
 
 variable {S R : Finset Primes} {L : Level} (s : Shore p S R L)
 include s
-
-lemma far {U : Finset Primes} (u : U ⊆ R) : p ∉ U := fun h => s.away (u h)
 
 lemma ne {q} (hq : q ∈ R) : q ≠ p := fun h => s.away (h ▸ hq)
 

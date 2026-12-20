@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Pile
@@ -20,9 +21,6 @@ def bag : Pile α P →+ Multiset W where
   map_add' x y := induction x fun A => induction y fun B => SlotList.bag_prod A.slots B.slots
 
 @[simp] theorem bag_pile (A : Block α P) : bag A.pile = A.slots.bag := rfl
-
-@[simp] theorem bag_out (x : Pile α P) : x.out.slots.bag = bag x := by
-  rw [← bag_pile,pile_out]
 
 end Pile
 

@@ -24,10 +24,6 @@ include g
 theorem includes {i} (hi : i ∈ s) : v.Includes (w i) :=
   fun _ => g.below hi
 
-theorem nonempty : s.Nonempty := by
-  by_contra! e
-  exact v.pos.ne' (by rw [g.weight, e, Finset.sum_empty])
-
 /-! ## Reduction charges -/
 
 variable (p : 0 ≤ h)
@@ -47,11 +43,6 @@ theorem gap_reduce (a : W.Bundle A) (u : U ≤ A.full) (y : V ≤ A.full) :
 theorem charge_reduce (a : W.Bundle A) (u : U ≤ A.full) :
     W.charge ((v.reduce h A).map U) = ∑ i ∈ s, W.charge (((w i).reduce h A).map U) := by
   simpa [Charge.gap] using g.gap_reduce p a u bot_le
-
-theorem charge_spec (a : W.Reg A X) :
-    W.charge (v.spec h A X) = ∑ i ∈ s, W.charge ((w i).spec h A X) := by
-  simp_rw [a.spec_eq_reduce _ p]
-  exact g.charge_reduce p a.bundle a.sat_le
 
 theorem charge_spec_sup (a : W.Reg A X) (b : W.Reg A Y) :
     W.charge (v.spec h A X ⊔ v.spec h A Y) =
@@ -75,30 +66,7 @@ theorem spec_le_iff (a : W.Reg A X) (b : W.Reg A Y) :
 
 /-! ## Canonicity and coprimality -/
 
-theorem le_power_iff (a : W.Bundle A) (u : U ≤ A.full) :
-    U ≤ v.power h A ↔ ∀ i ∈ s, U ≤ (w i).power h A := by
-  have e (z : W.Place) :
-      U ≤ z.power h A ↔ (z.reduce h A).map U ≤ (z.reduce h A).map ⊥ := by
-    rwₒ [map_bot, le_bot_iff, map_eq_bot_iff, ker_reduce]
-  simp_rw [e]; exact g.map_reduce_le_iff p a u bot_le
-
-theorem sup_power_iff (a : W.Bundle A) (u : U ≤ A.full) :
-    v.power h A ⊔ U = A.full ↔ ∀ i ∈ s, (w i).power h A ⊔ U = A.full := by
-  have e (z : W.Place) :
-      z.power h A ⊔ U = A.full ↔ (z.reduce h A).map A.full ≤ (z.reduce h A).map U := by
-    rwₒ [map_le_iff_le_comap, comap_map, ker_reduce, src_reduce, inf_of_le_left u]
-    exact ⟨fun e => e.ge, le_antisymm (sup_le (z.power_le ..) u)⟩
-  simp_rw [e]; exact g.map_reduce_le_iff p a le_rfl u
-
 omit p
-
-theorem includes_iff : z.Includes v ↔ ∀ i ∈ s, z.Includes (w i) := by
-  refine ⟨fun j _ hi => j.trans (g.includes hi), fun j _ p => ?_⟩
-  rw [below_neg_iff_power p p, g.le_power_iff p W.bundle_one (z.power_le ..)]
-  exact fun i hi => (j i hi).power_le p _
-
-theorem line_eq (e : z.Groups s w) : v.line = z.line :=
-  funext ((e.includes_iff.mpr fun _ hi => g.includes hi).line_eq (g.weight.trans e.weight.symm).le)
 
 end Groups
 

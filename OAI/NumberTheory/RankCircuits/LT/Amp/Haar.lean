@@ -95,11 +95,6 @@ lemma sub_bound (K : Subgroup G) : (sub K).Bound 1 K := by
 
 lemma sub_within (K : Subgroup G) : (sub K).Within K := (sub_bound K).within
 
-@[simp] lemma sub_star_eq (K : Subgroup G) : star (sub K) = sub K := by
-  by_cases h : IsCompact (K : Set G)
-  · exact (avg_sub h).star_eq
-  rw [sub_of_not_compact h,star_zero]
-
 lemma sub_left {x : G} (hx : x ∈ K) : point x * sub K = sub K := by
   by_cases h : IsCompact (K : Set G)
   · exact (avg_sub h).left x hx
@@ -120,9 +115,6 @@ lemma mass_sub_of_compact (h : IsCompact (K : Set G)) : (sub K).mass = 1 :=
 
 @[simp] lemma sub_bot_eq : sub (⊥ : Subgroup G) = 1 :=
   (avg_sub (by simp)).unique avg_one
-
-@[simp] lemma sub_top_eq [CompactSpace G] : sub (⊤ : Subgroup G) = haar G :=
-  (avg_sub isCompact_univ).unique avg_haar
 
 lemma sub_push_map (h : IsCompact (K : Set G)) {p : G →* H} (c : Continuous p) :
     (sub K).push p = sub (K.map p) :=

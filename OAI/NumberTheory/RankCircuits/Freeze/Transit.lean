@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -29,9 +30,6 @@ def inbound (s : Slot) (U : z.main.branch) : (z.Pool s).Aut :=
 def outbound (s : Slot) (U : z.main.branch) : (z.Pool s).Aut :=
   z.poolDrive s (Cab.branch U).hiToLo
 
-omit [PlaceAPI] in
-@[legal] theorem legal_atSlot : Legal (atSlot (z:=z)) := by unfold atSlot; legal
-@[legal] theorem legal_inbound : Legal (inbound (z:=z)) := by unfold inbound; legal
 @[legal] theorem legal_outbound : Legal (outbound (z:=z)) := by unfold outbound; legal
 
 namespace Clearance
@@ -56,13 +54,6 @@ theorem outbound_projects {X y}
     (z.Pool s).Projects ((z.main.poolHigh s hiSlot).map ((z.main.pilot hiSlot U).move X))
       (outbound s U y) := by
   rw [z.main.poolHigh_tether (z.stop_unram l) (h.tether l (by trop))]
-  exact p.act _
-
-theorem inbound_projects {X y}
-    (p : (z.Pool s).Projects ((z.main.poolLow s hiSlot).map X) y) :
-    (z.Pool s).Projects ((z.main.poolLow s hiSlot).map ((z.main.pilot s U).move X))
-      (inbound s U y) := by
-  rw [z.main.poolLow_tether (z.stop_unram l) (h.tether l (by trop [l.good]))]
   exact p.act _
 
 end Clearance
@@ -92,9 +83,6 @@ def insert (s : Slot) := outbound s C.packet
 
 omit [PlaceAPI] in
 @[legal] theorem legal_pilot : Legal (pilot (z:=z)) := by unfold pilot; legal
-
-omit [PlaceAPI] in
-@[legal] theorem legal_high : Legal (high (z:=z)) := by unfold high; legal
 
 @[legal] theorem legal_insert : Legal (insert (z:=z)) := by unfold insert; legal
 

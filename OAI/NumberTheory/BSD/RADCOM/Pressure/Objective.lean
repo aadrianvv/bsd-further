@@ -102,10 +102,6 @@ lemma pObj_empty (t : ℝ) (x : L) :
 
 @[simp] lemma P_empty (t : ℝ) : D.P .empty t = D.H (-t) := by simp [P]
 
-lemma pObj_append (t : ℝ) (x : L) :
-    D.pObj (p.append q) t x = D.pObj p t x - q.loss x := by
-  simp [pObj, sub_add_eq_sub_sub]
-
 lemma pObj_push (w : ℝ) (y : L) (t : ℝ) (x : L) :
     D.pObj (p.push w y) t x = D.pObj p t x - w * gap x y := by
   simp [pObj, sub_add_eq_sub_sub]
@@ -165,17 +161,6 @@ lemma Law.supermod_pObj (h : D.Law) (hp : p.Nonneg)
   simp only [pObj]
   linarith only [h.supermod hx hy, hp.loss_submod x y, congrArg (t * ·) (len_val x y)]
 
-omit [OrderBot L] in
-lemma penalize_increment (D : Deg L ℝ) (hp : p.Nonneg) :
-    D.Increment (D.penalize p) (-p.mass) 0 where
-  iff _ := .rfl
-  lower {x y} _ _ h := by
-    rw [deg_penalize, deg_penalize, ← gap_of_ge h]
-    linarith only [hp.loss_sub_le y x]
-  upper _ _ h := by
-    rw [deg_penalize, deg_penalize]
-    linarith only [hp.loss_mono h]
-
 variable [TopologicalSpace L] [ContinuousInf L] [ContinuousLen L]
 
 lemma Good.penalize (h : D.Good) (hp : p.Nonneg) : (D.penalize p).Good where
@@ -193,24 +178,6 @@ lemma FullOn.penalize {x : L} (h : D.FullOn x) (hp : p.Nonneg) :
   toGood := h.toGood.penalize hp
   top := h.top
   le := h.le
-
-lemma Weak.penalize (h : D.Weak) (hp : p.Nonneg) : (D.penalize p).Weak where
-  toLaw := h.toLaw.penalize hp
-  bdd := h.bdd.imp fun _ hc _ hx ↦ (sub_le_self _ (hp.loss_nonneg _)).trans (hc hx)
-  host := h.host
-  usc := by
-    have hf : Continuous (fun x ↦ -p.loss x) := (Pens.continuous_loss continuous_const continuous_id).neg
-    show UpperSemicontinuousOn (fun x ↦ D.deg x - p.loss x) {x | D.Reg x}
-    simpa only [sub_eq_add_neg] using h.usc.add hf.continuousOn.upperSemicontinuousOn
-
-lemma Weak.usc_pObj (h : D.Weak) (p : Pens ι L) (t : ℝ) :
-    UpperSemicontinuousOn (D.pObj p t) {x | D.Reg x} := by
-  have hl : Continuous (fun x : L ↦ t * len x) := continuous_const.mul continuous_len
-  have hf : Continuous (fun x ↦ -p.loss x) := (Pens.continuous_loss continuous_const continuous_id).neg
-  unfold pObj
-  simp only [sub_eq_add_neg]
-  exact (h.usc.add hl.continuousOn.upperSemicontinuousOn).add
-    hf.continuousOn.upperSemicontinuousOn
 
 end Law
 

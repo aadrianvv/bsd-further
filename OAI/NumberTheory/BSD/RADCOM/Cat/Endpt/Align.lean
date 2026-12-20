@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Lane
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkArr
@@ -40,10 +41,6 @@ theorem Compat.on (h : Compat l s) (k : Compat m t)
     ∀ᶠ i in (U : Filter ι), f i :ₒ l.src i ⟶ m.src i := by
   filter_upwards [q,h.eq,k.eq] with i qi hi ki
   rwa [hi, ki]
-
-theorem Lane.arr_self (d : Lane U s t) (h : Compat l s) (k : Compat m t) :
-    l.Arr m (via s t) (l.arr m (via s t)) :=
-  l.arr_self m (h.on k d.on)
 
 theorem Lane.exists_right (d : Lane U s t) (h : Compat l s) :
     ∃ m : F.UPLink, m.src = (fun i => (t i).obj) ∧ Under l s m t := by
@@ -152,10 +149,6 @@ end
 
 theorem refl (h : Compat l s) : Align l s l s := (Under.refl h).align
 
-theorem same (h : Compat l s) (e : ∀ᶠ i in (U : Filter ι), (s i).Same (t i)) :
-    Align l s l t :=
-  (Under.same h e).align
-
 theorem same_link (h : Align l s m s) : l.Same m :=
   (Under.refl h.src).unique_right (h.under (.refl h.src.valid))
 
@@ -167,9 +160,6 @@ theorem trans (h : Align l s m t) (k : Align m t n u) : Align l s n u := by
   have r := b.near.trans c.near.symm
   obtain ⟨p, _, j⟩ := r.meet_left.exists_left b.src
   exact ⟨_, _, j.trans a, ((j.trans b).cancel_right c r.meet_right).trans d⟩
-
-theorem unique (h : Align l s m t) (k : Align l s n t) : m.Same n :=
-  (h.symm.trans k).same_link
 
 theorem lower (h : Align l s m t) (d : Lane U u s) (e : Lane U u t) :
     ∃ n : F.UPLink, n.src = (fun i => (u i).obj) ∧ Under n u l s ∧ Under n u m t := by
@@ -277,11 +267,6 @@ theorem cut_eq (h : Align l s m t) (ha : l.Cut A x) (hb : m.Cut B y)
     (e : Close U (fun i => (s i).pull (A i)) (fun i => (t i).pull (B i))) :
     x = y :=
   dist_eq_zero.mp (tendsto_nhds_unique (h.dist_pull ha hb) e)
-
-theorem cut_le (h : Align l s m t) (ha : l.Cut A x) (hb : m.Cut B y)
-    (e : Tendsto (fun i => gap ((s i).pull (A i)) ((t i).pull (B i))) U (𝓝 0)) :
-    x ≤ y :=
-  gap_eq_zero.mp (tendsto_nhds_unique (h.gap_pull ha hb) e)
 
 theorem cut (h : Align l s m t) (ha : l.Cut A x)
     (hb : ∀ᶠ i in (U : Filter ι), B i ≤ (t i).obj.full)

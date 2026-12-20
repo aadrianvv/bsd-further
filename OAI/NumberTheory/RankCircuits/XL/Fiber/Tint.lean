@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Heart
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Recover
@@ -81,9 +82,6 @@ lemma pow (h : Tint m a b) (n : ℕ) : Tint m (a^n) (b^n) := by
 lemma cancel (h : Tint m (a * b) (a * c)) : Tint m b c := by
   have ne : a ≠ 0 := left_ne_zero_of_mul h.left
   simpa only [mul_div_cancel_left₀ _ ne] using h.div (refl ne)
-
-lemma ratio (h : Tint m a b) : Tint m (a/b) 1 := by
-  simpa only [div_self h.right] using h.div (refl h.right)
 
 lemma mono {m'} (h : Tint m a b) (le : m ≤ m') : Tint m' a b := by
   induction h with

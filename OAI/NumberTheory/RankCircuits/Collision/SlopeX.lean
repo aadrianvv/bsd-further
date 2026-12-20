@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -36,10 +37,6 @@ def slopeX (h : Sector ξ ε s) : Slope (z.main.X s) where
   legal := by legal
   nested := z.main.suffixX_nested (R.live h)
   fair := z.main.suffixX_dim (R.live h)
-
-lemma slopeX_flag (h : Sector ξ ε s) :
-    (R.slopeX h).flag = z.main.rampX s := rfl
-
 
 lemma tickX (h : Sector ξ ε s) (k : Sector ξ ε (s.thin x)) :
     (R.slopeX h).Tick (R.car h) x (R.car k) (z.main.res s (s.thin x)) where

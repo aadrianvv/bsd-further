@@ -88,7 +88,6 @@ lemma bundle (x : Expr I) : W.Bundle (A.bun x) := by
   | mul x y hx hy => simpa [bun] using hx.mul hy
 
 lemma bun_atom (i : I) : A.bun (.atom i) = A.val i := rfl
-lemma bun_zero : A.bun 0 = 0 := rfl
 lemma bun_one : A.bun 1 = 1 := rfl
 lemma bun_plus (x y) : A.bun (x ⊞ y) = A.bun x ⊞ A.bun y := Expr.eval_plus ..
 lemma bun_mul (x y) : A.bun (x * y) = A.bun x * A.bun y := Expr.eval_mul ..
@@ -182,29 +181,13 @@ lemma link_iso (x) : (v.link x).iso = V.η.arr (v.iso x) := rfl
 
 open Sheet.Map
 
-lemma link_zero : v.link 0 = 0 :=
-  Link.eq_zero A.host_zero B.host_zero
-lemma link_one : v.link 1 = 1 := by
-  apply Link.ext A.host_one
-  rw [link_iso, v.one, V.η.arr_one, Link.iso_one, F.g.unit_eq_one]
-lemma link_plus (x y) : v.link (x ⊞ y) = v.link x ⊞ v.link y := by
-  apply Link.ext (A.host_plus x y)
-  rwₒ [Link.plus_iso_strict, link_iso, link_iso, link_iso, v.plus, V.η.arr_plus]
 lemma link_mul (x y) : v.link (x * y) = v.link x * v.link y := by
   apply Link.ext (A.host_mul x y)
   rwₒ [Link.mul_iso_strict, link_iso, link_iso, link_iso, v.mul, V.η.arr_mul]
 
-lemma link_eval (x) : v.link x = x.eval (v.link ∘ Expr.atom) := by
-  induction x <;> simp [*, link_zero, link_one, link_plus, link_mul]
-
 lemma link_cut {U} (h : U ≤ A.top x) : (v.link x).cut U = P.cut x U := by
   rw [(v.link x).cut_eq h]
   exact v.cut h
-
-lemma link_arr (f : OAI.NumberTheory.BSD.RADCOM.Log.Hom x y) :
-    (v.link x).arr (v.link y) (A.arr f) = B.arr f := by
-  rw [v.link_eval, v.link_eval y, A.arr_eq, B.arr_eq]
-  exact Link.arr_eval _ (fun _ => rfl) (fun _ => rfl) f
 
 end Via
 
@@ -222,30 +205,12 @@ lemma inj (h : U ≤ A.top x) (h' : U' ≤ A.top x) :
     P.cut x U = P.cut x U' ↔ U = U' := by
   rw [← dist_eq_zero, P.dist_cut h h', dist_eq_zero]
 
-lemma cut_le_cut (h : U ≤ A.top x) (h' : U' ≤ A.top x) :
-    P.cut x U ≤ P.cut x U' ↔ U ≤ U' := by
-  rw [← sup_eq_right, ← P.sup h h', P.inj (sup_le h h') h', sup_eq_right]
-
 include P in
 lemma rk (x) : (B.host x).rk = (A.host x).rk := by
   change len (B.top x) = len (A.top x)
   rw [← P.top, P.len_cut le_rfl]
 
 variable [W.Strict] [V.Strict]
-
-lemma left (x) (h : U ≤ A.top y) :
-    P.cut (x*y) (A.top x * U) = B.top x * P.cut y U := by
-  have a := P.map (.swap y x) (A.mul_le h le_rfl)
-  have ea : A.arr (.swap y x) = (A.host y).swap (A.host x) := by
-    simp [A.arr_eq, A.host_eq]
-  have eb : B.arr (.swap y x) = (B.host y).swap (B.host x) := by
-    simp [B.arr_eq, B.host_eq]
-  rwa [P.right x h, ea, eb, Ob.map_swap_mul h le_rfl, Ob.map_swap_mul (P.le h) le_rfl] at a
-
-lemma tensor (h : U ≤ A.top x) (h' : U' ≤ A.top y) :
-    P.cut (x*y) (U * U') = P.cut x U * P.cut y U' := by
-  have a := P.inf (A.mul_le (y:=y) h le_rfl) (A.mul_le le_rfl h')
-  rwa [P.right y h, P.left x h', Cut.exchange h h', Cut.exchange (P.le h) (P.le h')] at a
 
 end Coh.Comparison
 end OAI.NumberTheory.BSD.RADCOM

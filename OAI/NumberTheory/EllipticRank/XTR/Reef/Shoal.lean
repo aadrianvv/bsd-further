@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Reef.Surf
 public import OAI.NumberTheory.EllipticRank.XTR.Reef.Two
@@ -129,17 +130,9 @@ def emit (m : G.R) (a : I → V.Sub) (la : Legal a := by legal) : Shoal V I m :=
   toAntisymmetrization (· ≤ ·) ⟨a,la⟩
 
 variable {a b : I → V.Sub} {la : Legal a} {lb : Legal b}
-theorem pair_le :
-    emit m a la ≤ emit m b lb ↔ Small pebble m (ravg fun i => (a i).leak (b i)) := Iff.rfl
 
 theorem emit_mono (h : ∀ i, a i ≤ b i) : emit m a la ≤ emit m b lb :=
   mono ⟨a,la⟩ ⟨b,lb⟩ h
-
-theorem emit_sup : emit m a la ⊔ emit m b lb = emit m (fun i => a i ⊔ b i) := rfl
-theorem emit_inf : emit m a la ⊓ emit m b lb = emit m (fun i => a i ⊓ b i) := rfl
-
-theorem bot : (⊥ : QF) = emit m (fun _ => ⊥) := rfl
-theorem top : (⊤ : QF) = emit m (fun _ => ⊤) := rfl
 
 
 instance : IsModularLattice (QF × OrderDual QF) :=

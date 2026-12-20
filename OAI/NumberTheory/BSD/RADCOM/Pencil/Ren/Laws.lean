@@ -13,12 +13,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Pen
 variable {T : Tower} {C : Sheet} (F : Pen T C)
 variable {s t : Finset ℕ} {f g : ℕ → ℕ}
 
-lemma ren_dom_congr (e : Set.EqOn f g s) :
-    (F.ren s f).dom = (F.ren s g).dom := by
-  ext u
-  rw [mem_ren_dom,mem_ren_dom]
-  exact and_congr_right fun hu => by rw [hu.on.ren_congr e]
-
 variable [T.BasicLaws] {D : Set (HMat ℕ)}
 
 lemma ren_congr (e : Set.EqOn f g s) (h : Widths s D) :

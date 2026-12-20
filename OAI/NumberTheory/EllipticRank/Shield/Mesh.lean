@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Shield.Stencil
@@ -103,11 +104,6 @@ lemma above (i) : p.target i ≤ (p.high hn).depth i := by
     omega
   standardize with hn
   exact aux _ _ _ hn
-
-lemma cross (i j) :
-    (p.low hn).depth i ≤ (p.high hn).depth j + (i-j) :=
-  (p.below hn i).trans ((p.slope i j).trans
-    (by have h := p.above hn j; standardize with h; omega))
 
 lemma width (i : HFin n) :
     ((p.high hn).atTime i : ℝˢ) ≤ ((p.low hn).atTime i : ℝˢ) + ((m : ℝˢ)+1) / n := by

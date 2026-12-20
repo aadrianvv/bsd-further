@@ -196,9 +196,6 @@ lemma faithful (g h : Gate A B)
 @[simp] lemma box_row (A B : Reg F D) :
     (box A B).row = A.row ▣ B.row := rfl
 
-omit [Copies F] in
-lemma plain_lay (A : F) : (Reg.plain D A).lay = empty := rfl
-
 /-- Expanded frame. -/
 @[instance_reducible] def frame (F : Frame) [Copies F] (D : τ → Slots) : Frame where
   Reg := Reg F D

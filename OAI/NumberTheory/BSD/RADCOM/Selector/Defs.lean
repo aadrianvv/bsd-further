@@ -116,7 +116,6 @@ def post (φ : F) : Selector S α where
   event_compl s := by rw [P.event_compl, map_sub, map_one]
   event_inter s t := by rw [P.event_inter, map_mul]
 
-theorem post_event (φ : F) (s) : P.post φ s = φ (P s) := rfl
 end
 
 /-- Assertion that every event projector commutes with x. -/

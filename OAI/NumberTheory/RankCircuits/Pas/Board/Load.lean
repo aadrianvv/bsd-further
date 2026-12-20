@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Numbers
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Matrix
@@ -35,17 +36,11 @@ lemma add (hz : LoadsOn r z) (hw : LoadsOn r w) : LoadsOn r (z+w) := by
 lemma neg (hz : LoadsOn r z) : LoadsOn r (-z) := by
   intro s; rw [Arr.neg_apply]; push_cast; trop only [hz s]
 
-lemma sub (hz : LoadsOn r z) (hw : LoadsOn r w) : LoadsOn r (z-w) :=
-  sub_eq_add_neg z w ▸ hz.add hw.neg
-
 lemma smul (hz : LoadsOn r z) (ha : (a : ℝˢ) ≼ₐ[pasFuel] 1) : LoadsOn r (a • z) := by
   intro s; rw [Arr.smul_apply]; push_cast; trop only [hz s,ha]
 
 lemma const (ha : (a : ℝˢ) ≼ₐ[pasFuel] r) : LoadsOn r (iconst S a) := by
   intro s; rw [iconst_apply]; exact ha
-
-lemma comp (hz : LoadsOn r z) (f : A ⟶ᵢ S) : LoadsOn r (icomp z f) := by
-  intro s; rw [icomp_apply]; exact hz _
 
 lemma raw (hz : Loads z) : LoadsRaw z := by intro s; trop only [hz s]
 
@@ -64,9 +59,6 @@ lemma Vol.node (hm : Vol m) (x : HP S (HFin m)) : Loads (hpNode x) := by
 lemma loads_tickMany {z : S ⟶ᵢ fixed ℝ} (hz : ∀ s, z s ≼ₐ[pasFuel] 1) :
     Loads (tickMany z) := by
   intro s; rw [tickMany_apply]; trop only [hz s]
-
-example {z : S ⟶ᵢ fixed ℤ} (hz : Loads z) : LoadsRaw (-(drive • z)) := hz.driven.neg
-
 
 lemma zHt_inf [hs : HFinite S] [ha : HFinite A] (x : HP S A) (P : zMat A) :
     zHt (hpInf x P) ≤ zHt P := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -88,17 +89,11 @@ lemma symm (h : Audible X Y) : Audible Y X := by unfold Audible; rwa [Y.nd_comm]
 lemma trans (h : Audible X Y) (k : Audible Y Z) : Audible X Z := by
   trop [X.nd_triangle Y Z, X.nd_nonneg Z]
 
-lemma move (h : Audible X Y) (i : V ≃ₕ W) : Audible (i.move X) (i.move Y) := by
-  unfold Audible; rwa [i.nd_move]
-
 lemma shift (h : Audible X Y) (a : ℝˢ) (m : G.Mod a := by trop) :
     Audible (X.shift a m) (Y.shift a m) := by
   unfold Audible Flag.nd
   rw [Flag.unitPt_shift,Flag.unitPt_shift, Pt.d_shift_shift]
   exact h
-
-lemma add (h : Audible X Y) (k : Audible Z T) : Audible (X + Z) (Y + T) := by
-  trop [nd_add X Y Z T, Flag.nd_nonneg (X+Z) (Y+T)]
 
 lemma seg (h : Audible X Y) (k : Audible Z T) {p : ℝˢ} (hp : 0 ≤ p ∧ p ≤ 1) :
     Audible (X.seg Z p) (Y.seg T p) := by

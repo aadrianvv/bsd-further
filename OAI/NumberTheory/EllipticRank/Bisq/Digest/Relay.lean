@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Paint
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Screen
@@ -83,7 +84,5 @@ scoped instance printer : z.Printer where
     rw [veil_eq,dress_eval,dress_eval,s.rebake_bin b]
   ignition_eq b h t i := by
     rw [spark_eq,fuse_eval,fuse_eval,s.rebake_bin b,s.refill_bin _ b h]
-
-theorem pigment (u) : z.pigment u = s.pad.value u := rfl
 
 theorem print (x) : z.enact x = s.pad.showreel (printFilm x) := rfl

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Pad
 
@@ -195,8 +196,5 @@ instance : MetricSpace (Point W A) where
 
 lemma Rep.size (hx : Rep x a) : size a = size x :=
   hx.dist rep_zero
-
-lemma Rep.pair (hx : Rep x a) (hy : Rep y b) : pair a b = pair x y := by
-  rw [AR.pair, AR.pair, hx.size, hy.size, hx.dist hy]
 
 end OAI.NumberTheory.HeckeWeil.G.Dup

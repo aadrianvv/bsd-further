@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Leaf.RV
 
@@ -19,9 +20,6 @@ namespace Cover
 
 theorem equiv (e : P ≃ A) : Cover (e : P → A) :=
   ⟨Unit,inferInstance,inferInstance,e.trans (Equiv.prodPUnit _).symm,fun _ => rfl⟩
-
-theorem bijective {x : P → A} (h : Function.Bijective x) : Cover x :=
-  equiv (Equiv.ofBijective x h)
 
 theorem fst [Finite B] [Nonempty B] : Cover (@Prod.fst A B) :=
   ⟨B,inferInstance,inferInstance,Equiv.refl _,fun _ => rfl⟩

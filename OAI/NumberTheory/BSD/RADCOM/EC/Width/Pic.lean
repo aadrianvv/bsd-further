@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Basic
 
@@ -45,9 +46,6 @@ theorem pairing_fintype [Fintype ι] :
 
 @[simp] theorem pairing_zero_right : E.pairing c x 0 = 0 := by
   simp [pairing, (E.axis_additive ..).zero_comp]
-
-@[simp] theorem pairing_zero_left : E.pairing c 0 y = 0 :=
-  (E.pairing_comm ..).trans (E.pairing_zero_right ..)
 
 end
 

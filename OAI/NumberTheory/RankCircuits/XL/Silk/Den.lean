@@ -135,10 +135,6 @@ lemma mem_loc : x ∈ loc R P ↔ ∃ a ∈ R, a ∉ P ∧ a*x ∈ R :=
 lemma loc_mul_eq_den (m : Over R M) : loc R P * M = den M (Silk.surround R P) :=
   (p.surround.den_eq_mul m).symm
 
-lemma mem_loc_mul (m : Over R M) : x ∈ loc R P * M ↔ ∃ a ∈ R, a ∉ P ∧ a*x ∈ M := by
-  rw [p.loc_mul_eq_den m, p.surround.den_mem_iff m]
-  exact exists_congr fun _ => and_assoc
-
 lemma loc_contract : R ⊓ (loc R P * P) = P := by
   rw [p.loc_mul_eq_den p.pocket.over]
   exact (p.surround.prime p (fun _ h => h.2)).2
@@ -168,17 +164,6 @@ lemma loc_le_local (l : Local S m) : loc R P ≤ S ↔ R ≤ S ∧ R ⊓ m ≤ P
 
 end PrimeAt
 
-lemma Box.mem_of_local (r : Box R) (m : Over R M)
-    (h : ∀ Q, MaxAt R Q → x ∈ loc R Q * M) : x ∈ M := by
-  by_contra g
-  have pk : Pocket R (R ⊓ (M / ⌜x⌝)) := by silk
-  obtain ⟨Q,q,le⟩ := r.maxAt pk (by silk)
-  obtain ⟨a,ha,ga,w⟩ := (q.prime.mem_loc_mul m).mp (h Q q)
-  silk
-
-lemma Box.mem_of_loc (r : Box R) (h : ∀ Q, MaxAt R Q → x ∈ loc R Q) : x ∈ R :=
-  r.mem_of_local r.over fun Q q => by silk [h Q q]
-
 lemma Box.le_frac (r : Box R) : R ≤ frac R := r.zero_prime.le_loc
 
 lemma Box.safe_frac (r : Box R) : Safe (frac R) := by
@@ -191,9 +176,6 @@ lemma Box.mem_frac (r : Box R) : x ∈ frac R ↔ ∃ a ∈ R, a ≠ 0 ∧ a*x �
 
 lemma Box.frac_le (r : Box R) (b : Safe K) : frac R ≤ K ↔ R ≤ K :=
   ⟨fun h => r.le_frac.trans h, fun h => r.zero_prime.surround.den_le_safe b h⟩
-
-lemma Safe.frac_eq (b : Safe K) : frac K = K :=
-  le_antisymm ((b.box.frac_le b).mpr le_rfl) b.box.le_frac
 
 lemma Box.frac_mono (r : Box R) (b : Box S) (h : R ≤ S) : frac R ≤ frac S :=
   (r.frac_le b.safe_frac).mpr (h.trans b.le_frac)

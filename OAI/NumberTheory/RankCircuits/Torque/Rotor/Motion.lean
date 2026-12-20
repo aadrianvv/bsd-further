@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Rotor.Core
@@ -29,9 +30,6 @@ variable {S : Obj.{0}} {m : ℕˢ} {D : Rotor S m} {t : ℝˢ}
 
 abbrev span : ℕˢ := pencilWidthN*pencilWidthN
 @[internal] def weight : ℤˢ := ★[k := span](denom k)
-
-lemma weight_pos : 0 < weight := by
-  unfold weight; standardize; exact denom_pos _
 
 @[internal] def decode (D : Rotor S m) : zMat S :=
   ★[k := span](D.rail.decode k)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Atlas
 import OAI.NumberTheory.BSD.RADCOM.EC.AG.AffineOps
@@ -22,10 +23,6 @@ namespace Space
 
 lemma ChartAffine.base (X : Space A) (φ : A →+* B) : ChartAffine (𝟙 (X.base φ)) :=
   fun _ h => h.affine.base φ
-
-lemma Sub.IsChart.base {U : X.Sub} (h : U.IsChart) (φ : A →+* B) :
-    (U.base φ).IsChart :=
-  ⟨h.basic.base φ, h.affine.base φ⟩
 
 lemma Atlas.base {T : ι → X.Sub} (h : Atlas T) (φ : A →+* B) :
     Atlas (fun i => (T i).base φ) :=

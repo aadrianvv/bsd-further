@@ -177,16 +177,6 @@ lemma h_line (A : S.F) (u : ℝ) : (f.stage hd).h (f.gx.glide (f.X.o A) u) = 0 :
   rw [Horizon.project_zero, S.h_zero] at h
   exact h.antisymm ((f.stage hd).h_nonneg _)
 
-lemma h_glide (a : f.X A) (u : ℝ) :
-    (f.stage hd).h (f.gx.glide a u) = (f.stage hd).h a := by
-  have aux (a : f.X A) (u : ℝ) : (f.stage hd).h (f.gx.glide a u) ≤ (f.stage hd).h a := by
-    have h := (f.stage hd).h_cadd a (f.gx.glide (f.X.o A) u)
-    rw [f.h_line hd, add_zero] at h
-    rw [Horizon.glide, slide_eq_cadd]
-    exact h
-  exact (aux a u).antisymm (by
-    simpa [Horizon.glide, slide_slide] using aux (f.gx.glide a u) (-u))
-
 end Focus
 
 lemma _root_.OAI.NumberTheory.HeckeWeil.AR.Tra.dense {X : Type*} [Cat X] {d : Tits X}
@@ -212,34 +202,5 @@ lemma stage_trimmed : (f.stage hd).Trimmed := by
   exact Tra.dense (hd A) fun x hx t => ne_top_of_le_ne_top hx (f.h_glide_project hd x t)
 
 variable {A : S.F} {x : ℝ → S.X A} {a : f.X A}
-
-lemma h_lim_le {r : WithTop ℝ} (hx : Lim x a)
-    (h : ∀ᶠ t in atTop, S.h (x t) ≤ r) : (f.stage hd).h a ≤ r :=
-  ((f.stage hd).arith.lsc.isClosed_preimage r).mem_of_tendsto hx.tendsto_slide_proj
-    (h.mono fun _ ht => (f.h_glide_project hd ..).trans ht)
-
-lemma clean_lim (hx : Lim x a)
-    (h : ∀ᶠ t in atTop, S.h (x t) = 0) : (f.stage hd).h a = 0 :=
-  (f.h_lim_le hd hx (h.mono fun _ ht => ht.le)).antisymm ((f.stage hd).h_nonneg _)
-
-include hd in
-omit [ResetAPI] in
-lemma clean_lim_R (hx : Lim x a)
-    (h : ∀ᶠ t in atTop, S.h (x t) = 0) (v : P) : Lim (fun t => S.R v (x t)) (f.R v a) := by
-  have hg : Good ((f.ly v).D A) (fun t => S.R v (x t)) := by
-    intro ε hε
-    filter_upwards [h, hx.good _ hε] with s hs hgs t ht
-    change dist (flow (S.dir v (f.d A)) _ _) _ < _
-    rw [← S.R_flow v (f.cost A) hs]
-    exact ((S.solar v).dist_le ..).trans_lt (hgs t ht)
-  obtain ⟨b, hb⟩ := hg.lim
-  have e : f.R v a = b := by
-    refine tendsto_nhds_unique_of_eventuallyEq
-      (f.tendsto_R v hd hx.tendsto_slide_proj) hb.tendsto_slide_proj ?_
-    filter_upwards [h] with t ht
-    exact (f.R_glide v hd (f.gx.project _) _).trans
-      (congrArg (fun z => (f.ly v).glide z _) (f.R_project hd v ht))
-  rw [e]
-  exact hb
 
 end OAI.NumberTheory.HeckeWeil.G.Focus

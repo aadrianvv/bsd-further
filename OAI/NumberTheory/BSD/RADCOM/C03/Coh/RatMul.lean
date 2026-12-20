@@ -78,10 +78,5 @@ theorem integral_mul_id (ne : W.r C ≠ 0) :
   rw [← (h.mul (W.integral_id c).rational).pole_zero_iff, h.pole_mul_id c,
     mul_eq_zero, or_iff_left ne, h.pole_zero_iff]
 
-theorem integral_id_mul (ne : W.r C ≠ 0) :
-    W.Integral (C * A) (C * B) ((W.η.ob C).id * f) ↔ W.Integral A B f := by
-  rw [← ((W.integral_id c).rational.mul h).pole_zero_iff, h.pole_id_mul c,
-    mul_eq_zero, or_iff_right ne, h.pole_zero_iff]
-
 end Rational
 end OAI.NumberTheory.BSD.RADCOM.Coh

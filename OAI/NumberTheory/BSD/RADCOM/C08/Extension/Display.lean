@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Extension.Lift
 import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Align
@@ -63,9 +64,6 @@ end Displays
 namespace Spool
 variable {p : Spool L.toUltra} {t : ι → W.C.Slice} {x : L.BLink} {X : D.C.Ob}
 variable {S : D.C.Ob} {ρ : ℝ} {P : Profile G}
-
-theorem Runs.lifts (h : p.Runs s Φ c A B t x X) :
-    p.Lifts Φ c A B X := ⟨_, _, _, h⟩
 
 namespace Lifts
 variable (h : p.Lifts Φ c A B X)

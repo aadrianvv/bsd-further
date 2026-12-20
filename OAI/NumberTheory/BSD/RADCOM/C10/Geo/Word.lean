@@ -153,8 +153,6 @@ abbrev word : Geo (Ω.power C) (a : D → C) where
       exact continuous_const
   legal := Pins.Legal.repeat (fun _ : C => G.legal)
 
-theorem word_P : (G.word a).P = G.P.repeat C := rfl
-theorem word_c : (G.word a).c = Prod.fst := rfl
 theorem word_pos : (G.word a).pos = (Embedding.refl C).prodMap G.pos := rfl
 theorem word_X : (G.word a).X = HMat.blockDiag (fun _ => G.X) := rfl
 theorem word_noise (ω) : (G.word a).noise ω = HMat.blockDiag (fun c => G.noise (ω c)) := rfl
@@ -186,13 +184,7 @@ def Ext.word (e : Ext G H) (a : D ↪ C) : Ext (G.word a) (H.word a) where
     rw [word_noise, word_noise, PinEmb.repeat_anc, select_prod, ← HMat.blockDiag_pull]
     simp only [e.noise_eq]
 
-theorem Ext.word_pe (e : Ext G H) :
-    (e.word a).pe = e.pe.repeat C := rfl
-
 @[simp] theorem word_refl : (Ext.refl G).word a = .refl _ := rfl
-
-theorem word_trans (e : Ext G H) (f : Ext H I) :
-    (e.trans f).word a = (e.word a).trans (f.word a) := rfl
 
 end Word
 

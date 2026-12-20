@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Stacks
@@ -45,14 +46,6 @@ theorem word_one [Finite I] (a : I → X → K) (i : I) :
   let := Fintype.ofFinite I
   simp only [word,finprod_eq_prod_of_fintype]
   rw [Finset.prod_eq_single_of_mem i (Finset.mem_univ _) (fun j _ ne => ite_eq_right ne), ite_eq_left rfl]
-
-theorem word_insert [Finite I] (a : I → X → K) (s : I → Prop) (i : I) (hi : ¬s i) :
-    word a (fun j => j = i ∨ s j) = a i * word a s := by
-  classical
-  let := Fintype.ofFinite I
-  rw [← word_one a i]
-  simp only [word,finprod_eq_prod_of_fintype,← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl fun j _ => by by_cases h : j = i <;> simp [h,hi]
 
 open Classical in
 theorem cells_prop (u : X → ℂ) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oracle.Base
 public import OAI.NumberTheory.RankCircuits.NSA.RSum
@@ -136,15 +137,5 @@ theorem Reward.of_max (hf : Reward f) (p : J → I → Prop)
   obtain ⟨q,rfl⟩ := curry_pred hp
   obtain ⟨S,m,o⟩ := hf
   exact of_menus S (fun j => pool m (q j)) (fun j => offers_pool o (le j) (eq j))
-
-theorem Global.of_max (hf : Global f) (p : J → I → Prop)
-    (le : ∀ j i, p j i → f i ≤ g j)
-    (eq : ∀ j, ∃ i, p j i ∧ f i = g j)
-    (hp : IsPredicate (fun z : J ×ᵢ I => p (ifst z) (isnd z)) := by is_internal) :
-    Global g := by
-  obtain ⟨s,h⟩ := hf.maximize p (fun j => (eq j).imp (fun _ => And.left)) hp
-  refine (hf.pull s).congr fun j => le_antisymm (le j _ (h j).1) ?_
-  obtain ⟨i,hi,e⟩ := eq j
-  exact e ▸ (h j).2 i hi
 
 end OAI.NumberTheory.RankCircuits.NSA

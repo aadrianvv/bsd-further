@@ -185,15 +185,6 @@ theorem map_rmul_le {f g : C.Back.Arr} (hu : U ≤ f.src.full) (hv : V ≤ g.src
   exact sup_le_sup (mul_le_mul' inf_le_right (map_le_full ..))
     (mul_le_mul' (map_le_full ..) inf_le_right)
 
-theorem comap_rmul_le {f g : C.Back.Arr} (U V : C.Back.Cut) :
-    f.comap U ⊛ g.comap V ≤ (f*g).comap (U ⊛ V) := by
-  rw [← map_le_iff_le_comap]
-  · apply (map_rmul_le (comap_le_full ..) (comap_le_full ..)).trans
-    rw [map_comap, map_comap]
-    exact rmul_mono inf_le_right inf_le_right
-  rw [src_mul]
-  exact rmul_le_full (comap_le_full ..) (comap_le_full ..)
-
 theorem Mono.comap_rmul_full {g : C.Back.Arr} (hg : g.Mono) {f : C.Back.Arr}
     (hu : U ≤ f.tgt.full) :
     (f*g).comap (U ⊛ g.tgt.full) = f.comap U ⊛ g.src.full := by
@@ -241,14 +232,6 @@ theorem ker_rmul_full (f : C.Back.Arr) (B : C.Back.Ob) :
 theorem ker_full_rmul (A : C.Back.Ob) (g : C.Back.Arr) :
     (A.id * g).ker = A.full ⊛ g.ker := by
   simpa only [Cut.rmul_bot, comap_bot] using comap_full_rmul A (g := g) bot_le
-
-theorem comap_rmul {f : C.Back.Arr} (hu : U ≤ f.tgt.full) (hv : V ≤ B.full) :
-    f.comap U ⊛ V = f.src.full ⊛ V ⊓ (f * B.id).comap (U ⊛ V) := by
-  apply le_antisymm
-  · refine le_inf (rmul_mono (comap_le_full ..) le_rfl) ?_
-    simpa only [comap_id, inf_of_le_left hv] using comap_rmul_le (f := f) (g := B.id) U V
-  rw [← exchange_rmul (comap_le_full ..) hv, ← comap_rmul_full hu B]
-  exact le_inf (inf_le_of_right_le (comap_mono _ (rmul_mono le_rfl hv))) inf_le_left
 
 theorem Iso.map_rmul {f g : C.Back.Arr} (hf : f.Iso) (hg : g.Iso)
     (hu : U ≤ f.src.full) (hv : V ≤ g.src.full) :
@@ -316,13 +299,6 @@ theorem im_rmul (hf : f.Mono) (hg : g.Mono) :
     exact g.im_le_full
   rw [mul_eq_comp, im_comp, hg.im_full_rmul, ← e, map_comap,
     hf.im_rmul_full, exchange_rmul f.im_le_full g.im_le_full]
-
-theorem map_rmul (hf : f.Mono) (hg : g.Mono)
-    (hu : U ≤ f.src.full) (hv : V ≤ g.src.full) :
-    (f*g).map (U ⊛ V) = f.map U ⊛ g.map V := by
-  rwₒ [← im_incl hu, ← im_incl hv,
-    ← (mono_incl ..).im_rmul (mono_incl ..), ← im_comp, ← comp_mul_comp,
-    Mono.im_rmul, im_comp, im_comp]
 
 end Arr.Mono
 end RightExact

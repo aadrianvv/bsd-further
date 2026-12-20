@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Unary
@@ -22,9 +23,6 @@ open Crystal.Deck
 /-- Vertical activation+probe suffix. -/
 def probeAfter (S : V.Pt) (h : Hist) (d : Duet) (c : Clocks) :=
   D.pulse (duetRow d 1) (isnd c) (wick h.retire) (D.twin S h d c)
-
-@[legal] theorem legal_probeAfter : Legal (@probeAfter A _ E V) := by
-  unfold probeAfter; legal
 
 namespace Anchor
 

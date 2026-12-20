@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.RollOps
@@ -48,9 +49,6 @@ namespace Sub.Free
 
 theorem dim (h : U.Free B m) : U.dim = B * m := by
   simpa [max_eq_left h.nonneg] using h.dim_roll 0
-
-theorem mass_nonneg (h : U.Free B m) (b : 0 < B) : 0 ≤ m := by
-  cash [h.dim,U.dim_nonneg]
 
 theorem depth (h : U.Free B m) (t : G.R) :
     U.depth t = min (max t 0) B * m := by

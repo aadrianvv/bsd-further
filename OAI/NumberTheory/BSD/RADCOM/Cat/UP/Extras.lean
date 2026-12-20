@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Tensor
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Basic
@@ -28,10 +29,6 @@ theorem Fits.center (hx : Fits U X) (z : ∀ i, (C i).Center) :
 theorem Fits.sca [∀ i, (C i).Linear K] (hx : Fits U X) (a : K) :
     FitsArr U (fun i => (X i).sca a) :=
   hx.center (fun i => (C i).scalar K a)
-
-theorem FitsArr.smul [∀ i, (C i).Linear K] (hf : FitsArr U f) (a : K) :
-    FitsArr U (fun i => a • f i) :=
-  (hf.tgt.sca a).comp hf
 
 section
 variable [∀ i, (C i).Tensor] [∀ i, (C i).Tag]

@@ -25,12 +25,6 @@ variable {ι κ : Type*}
 
 /-! ## Forms -/
 
-@[wt] theorem form_iff :
-    W.Form A X ↔ W.Bundle A ∧ W.η.ob A = X :=
-  ⟨fun h => ⟨h.bundle, h.eta⟩, fun h => ⟨h.1, h.2⟩⟩
-
-theorem form_zero : W.Form 0 0 := ⟨W.bundle_zero, W.tor_zero.eta⟩
-
 theorem form_one [W.Strict] : W.Form 1 1 :=
   ⟨W.bundle_one, W.η.ob_one⟩
 
@@ -45,11 +39,6 @@ theorem isom_id (h : W.Form A X) : W.Isom A A X.id := by
 
 theorem integral_id (h : W.Form A X) : W.Integral A A X.id :=
   h.isom_id.toIntegral
-
-theorem integral_zero (h : W.Form A X) (k : W.Form B Y) :
-    W.Integral A B (X.zero Y) := by
-  rw [← h.eta, ← k.eta]
-  exact W.integral_zero h.bundle k.bundle
 
 theorem below_iff (h : W.Form A X) :
     W.Below A B ↔ W.Integral A B X.id := by
@@ -69,12 +58,6 @@ theorem transport_isom (h : W.Form A X)
     (s : f.src = X) (i : f.Iso) :
     W.Isom A (W.transport A f) f :=
   W.transport_isom h.bundle (s.trans h.eta.symm) i
-
-theorem transport (h : W.Form A X)
-    (hf : f :ₒ X ⟶ Y) (i : f.Iso) :
-    W.Form (W.transport A f) Y :=
-  let h' := h.transport_isom hf.src i
-  ⟨h'.right, h'.on.tgt.symm.trans hf.tgt⟩
 
 end Form
 
@@ -179,12 +162,6 @@ theorem integral_iff_pr (h : W.Stable s a A) (k : W.Form B X)
   rw [← s.lift_pr_comp hf]
   exact h.integral_lift k m
 
-theorem integral_iff (h : W.Stable s a A) (k : W.Stable u c B)
-    (hf : f :ₒ s.total ⟶ u.total) :
-    W.Integral A B f ↔ ∀ i j, W.Integral (a i) (c j) (u.pr j ⊚ f ⊚ s.inc i) := by
-  rw [h.integral_iff_inc k.toForm hf]
-  exact forall_congr' fun i => k.integral_iff_pr (h.part i) (by wt)
-
 /-! ## Comparison -/
 
 theorem isom_diag (h : W.Stable s a A) (k : W.Stable t b B)
@@ -213,19 +190,6 @@ theorem compare (h : W.Stable s a A) (hp : s.part = t.part)
     rw [← s.pr_compare t hp i] at v
     rwₒ [Arr.comp_assoc, k.iso.comp_inv, Arr.comp_id] at v
     exact v
-
-theorem below_iff (h : W.Stable s a A) (k : W.Stable s b B) :
-    W.Below A B ↔ ∀ i, W.Below (a i) (b i) := by
-  rw [h.toForm.below_iff]
-  constructor
-  · intro h1 i
-    rw [(h.part i).below_iff]
-    have v := (k.pr i).comp (h1.comp (h.inc i))
-    rwₒ [Arr.id_comp, s.pr_inc] at v
-    exact v
-  · intro e
-    rw [← s.diag_id]
-    exact h.integral_diag k fun i => (h.part i).below_iff.mp (e i)
 
 theorem unique [W.Strict] (h : W.Stable s a A) (k : W.Stable s a B) :
     A = B :=

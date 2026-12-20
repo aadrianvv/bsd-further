@@ -46,8 +46,6 @@ structure Allows (A : Court a) (k : Key E) : Prop where
 
 variable {k l : Key E}
 
-lemma Allows.ok (h : A.Allows k) : A.OK := h.fits.ok
-
 lemma Allows.mul (h : A.Allows k) (g : B.Allows l) (ab : A.Apart B) :
     (A+B).Allows (k*l) := ⟨h.fits.add g.fits ab, h.adm.mul g.adm⟩
 
@@ -56,9 +54,6 @@ lemma Allows.left (h : A.Allows k) (ab : A.Apart B) (g : B.OK) :
 
 lemma Allows.right (h : B.Allows k) (ab : A.Apart B) (g : A.OK) :
     (A+B).Allows k := add_comm B A ▸ h.left ab.symm g
-
-lemma OK.plus (g : A.OK) (h : B.OK) (ab : A.Apart B) : (A+B).OK :=
-  g.add h ab
 
 lemma Apart.plus (ab : A.Apart B) (ac : A.Apart C) (bc : B.Apart C) : (A+B).Apart C :=
   ab.sup_left ac bc
@@ -264,8 +259,5 @@ abbrev Post.deck (p : Post a) (c n : ℚ) := p.court (n • p.ray c)
 
 lemma Post.deck_ok (p : Post a) (c : ℚ) {n} (h : 0 < n) :
     (p.deck c n).OK := (p.ok_ray c h).ok
-
-lemma Post.Apart.deck {p q : Post a} (h : p.Apart q) (c m n : ℚ) :
-    (p.deck c m).Apart (q.deck c n) := h.fr
 
 end OAI.NumberTheory.BSD.RADCOM.Mix

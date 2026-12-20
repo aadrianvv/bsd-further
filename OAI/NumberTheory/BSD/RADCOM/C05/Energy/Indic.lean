@@ -31,8 +31,6 @@ lemma indic_bot : indic (⊥ : L) = 0 := ind_bot
 
 lemma indic_top : indic (⊤ : L) = anchor 1 := ind_top
 
-lemma indic_inj : indic U = indic V ↔ U = V := ind_inj
-
 lemma indic_mono : Monotone (indic (L := L)) := ind_mono
 
 lemma len_indic : len (indic U) = len U := len_ind _
@@ -49,8 +47,6 @@ lemma size_indic_le : size (indic U) ≤ √(total L) := by
 lemma dist_sq_indic : dist (indic U) (indic V) ^ 2 = dist U V := dist_sq_ind ..
 
 lemma pair_indic : pair (indic U) (indic V) = len (U ⊓ V) := pair_ind ..
-
-lemma gap_indic : gap (indic U) (indic V) = gap U V := gap_ind ..
 
 @[fun_prop] lemma continuous_indic : Continuous (indic (L := L)) := continuous_ind
 

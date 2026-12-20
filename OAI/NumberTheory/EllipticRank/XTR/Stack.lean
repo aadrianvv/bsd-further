@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.Biprod
 public import OAI.NumberTheory.EllipticRank.XTR.BaseSpec
@@ -91,8 +92,6 @@ theorem epi (v : Stack O V) {f : V ⟶ₕ W} (h : f.Surjective) : Stack O W := b
 
 theorem refl (O : C.Obj) : Stack O O :=
   ⟨fixed Unit,inferInstance,inferInstance,.full _,⟨O.powUnit⟩⟩
-
-theorem iso (v : Stack O V) (e : V ≃ₕ W) : Stack O W := v.epi e.surjective
 
 theorem sector (v : Stack O V) (s : V.Sector) : Stack O s.obj :=
   (v.mono s.hi.inc_injective).epi s.proj_surjective

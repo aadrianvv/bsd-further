@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
 
@@ -62,11 +63,6 @@ theorem ae_iff_legal {p : I → Prop} (lp : Legal p) :
   focus_sum +full
   exact h.mono fun i hi => (ite_eq_left hi).le
 
-theorem Scale.ae_supp (G : Scale) (μ : HMeasure I) [G.ModMass μ] :
-    ∀ᶠ i in G.ae μ, i ∈ supp μ := by
-  rw [ae_iff_legal (by legal)]
-  focus_sum +ae; intro i h; simp [h]
-
 theorem ae_neBot_iff : (G.ae μ).NeBot ↔ 0 < G.res (mass μ) := by
   rw [← frequently_true_iff_neBot]
   change (¬∀ᶠ _ in G.ae μ, ¬True) ↔ _
@@ -122,20 +118,5 @@ theorem ae_eq_of_reval_ge {f g : I → G.R} (lf : Legal f) (lg : Legal g)
   exact ((reval_eq_zero_iff (f := fun i => g i - f i) (by legal)
     (h.mono fun _ hi => sub_nonneg.mpr hi)).mp (by rw [reval_sub _ lg lf,e.antisymm b,sub_self])).mono
     fun _ hi => (sub_eq_zero.mp hi).symm
-
-theorem ae_iff_tiny {p : I → Prop} (lp : Legal p) :
-    (∀ᶠ i in G.ae μ, p i) ↔ G.Tiny (heval μ (fun i => if p i then 0 else 1)) := by
-  rw [ae_iff_legal lp]
-  have n : 0 ≤ reval μ (fun i => if p i then 0 else (1 : G.R)) := by
-    focus_sum; intro; split <;> norm_num
-  have k := reval_approx μ (f := fun i => if p i then 0 else (1 : G.R))
-    (g := fun i => if p i then 0 else 1) (by legal) (by intro; split <;> rtrop only)
-  constructor <;> intro h <;> rtrop only [n,k,h]
-
-theorem ae_mono {g : Scale} [g.ModMass μ] (h : g ≤ G) :
-    g.ae μ ≤ G.ae μ := by
-  rintro s ⟨q,l,e,r⟩
-  have m := (ae_iff_tiny l).mp ((ae_iff_legal l).mpr e)
-  exact ((ae_iff_tiny (G := g) (μ := μ) l).mpr (by trop only [m,h])).mono r
 
 end OAI.NumberTheory.RankCircuits.NSA

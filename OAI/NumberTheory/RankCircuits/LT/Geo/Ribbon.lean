@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Geo.Pulse
@@ -40,12 +41,6 @@ include a
 theorem on_orbit (x) : χ (orbit x) = r 1 := (a.cast _).mpr ⟨x,rfl⟩
 
 theorem act (t x) : orbit (i t * x) = orbit x := ((a.stabilizer ..).mpr ⟨t,rfl⟩).symm
-
-theorem injective : Function.Injective i := by
-  obtain ⟨e,_,d,one,_⟩ := a.charts 1
-  intro x y h
-  simpa only [e.q_mul _ _ d, one, mul_one (M := L)] using
-    congrArg e.q (show i x * 1 = i y * 1 by rw [h])
 
 theorem compact_preimage [T2Space H] {K} (h : IsCompact K) : IsCompact (i ⁻¹' K) := by
   obtain ⟨e,_,d,one,_⟩ := a.charts 1

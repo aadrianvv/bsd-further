@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Dispatch
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Group
@@ -68,12 +69,7 @@ lemma zero (S : Set (Place K)) : (0 : Amp (GL2 (Ade K))).Local S := within_zero 
 
 lemma one (S : Set (Place K)) : (1 : Amp (GL2 (Ade K))).Local S := point (Rooted.one S)
 
-lemma univ (A : Amp (GL2 (Ade K))) : A.Local Set.univ :=
-  A.within_univ.mono fun _ _ v hv => (hv (Set.mem_univ v)).elim
-
 lemma add (h : A.Local S) (h' : B.Local S) : (A+B).Local S := h.within.add h'
-
-lemma neg (h : A.Local S) : (-A).Local S := h.within.neg
 
 lemma sub (h : A.Local S) (h' : B.Local S) : (A-B).Local S := h.within.sub h'
 

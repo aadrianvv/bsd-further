@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Harp.Clock
@@ -32,9 +33,6 @@ theorem pitchAt_nonneg (x Y) : 0 ≤ D.pitchAt r t x Y :=
   (Loss.nonneg ..)
 
 @[scoped trop_trigger rateAt] theorem rateAt_nonneg (Y : V.Pt) : 0 ≤ D.rateAt r t Y :=
-  (Loss.nonneg ..)
-
-@[scoped trop_trigger penAt] theorem penAt_nonneg (Y : V.Pt) : 0 ≤ D.penAt r Y :=
   (Loss.nonneg ..)
 
 def chime (Y : V.Pt) (i : Col) : topS.R := D.dense (axial E r t (hsingle i 1)) Y

@@ -161,14 +161,7 @@ lemma send_mul (x : t.J v) (y : Ade L) :
   · rw [map_mul,t.ear_send_ne (v':=w.spot) h,t.ear_send_ne (v':=w.spot) h,zero_mul]
 
 abbrev ιU := Units.map (t.ι v).toMonoidHom
-abbrev earU := Units.map (t.ear v).toMonoidHom
 abbrev postU := Units.map (t.post v)
-
-@[fun_prop] lemma continuous_ιU : Continuous (t.ιU v) :=
-  Units.continuous_map (t.continuous_ι v)
-
-@[fun_prop] lemma continuous_earU : Continuous (t.earU v) :=
-  Units.continuous_map (t.continuous_ear v)
 
 @[fun_prop] lemma continuous_postU : Continuous (t.postU v) :=
   Units.continuous_map (t.continuous_post v)

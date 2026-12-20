@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -111,16 +112,6 @@ def Commutes (M : Label R β) : Prop :=
 @[symm] lemma Commutes.symm {L : Label R α} {M : Label R β}
     (h : L.Commutes M) : M.Commutes L := fun _ _ ↦ (h _ _).symm
 
-lemma mkCommutes {L : Label R α} {M : Label R β}
-    (h : ∀ s t, MeasurableSet s → MeasurableSet t → Commute (L.event s) (M.event t)) :
-    L.Commutes M := by
-  intro s t
-  by_cases hs : MeasurableSet s
-  · by_cases ht : MeasurableSet t
-    · exact h s t hs ht
-    · rw [M.event_nonmeas ht]; exact .zero_right _
-  · rw [L.event_nonmeas hs]; exact .zero_left _
-
 /-- Construct from Projector/Law data on measurable sets only. -/
 def ofEvent (e : Set α → R) (μ : Measure α) (h1 : e univ = 1)
     (hc : ∀ {s}, MeasurableSet s → e sᶜ = 1 - e s)
@@ -204,9 +195,6 @@ lemma event_prod {s : Set α} {t : Set β} (hs : MeasurableSet s) (ht : Measurab
     J.event (s ×ˢ t) = J.fst.event s * J.snd.event t := by
   rw [J.event_fst hs, J.event_snd ht]
   exact J.event_inter (measurable_fst hs) (measurable_snd ht)
-
-@[simp] lemma law_fst : J.fst.law = J.law.map Prod.fst := J.law_map measurable_fst
-@[simp] lemma law_snd : J.snd.law = J.law.map Prod.snd := J.law_map measurable_snd
 
 end Prod
 

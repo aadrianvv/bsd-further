@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Manifest
@@ -14,8 +15,6 @@ variable (z : Archive)
 
 /-- Ports for the transfer spectator. -/
 abbrev Air := Pas.Air z.Spect pencilWidthN (Freeze.KeysPad z.E)
-
-example (a : z.Air) : hpOrth a.tank a.home := a.orth_tank_wing ..
 
 def hawser : Hawser z.main z.Spect := ⟨strandProduct z.k z.Spect _⟩
 

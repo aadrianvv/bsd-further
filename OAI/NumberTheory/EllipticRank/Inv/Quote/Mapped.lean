@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Fog
@@ -33,9 +34,6 @@ theorem map_minusK (a : Bundle P.C.tokens (K.prod I)) (b : Bundle P.C.tokens K) 
 theorem map_minusI (a : Bundle P.C.tokens I) (b : Bundle P.C.tokens (K.prod I)) :
     ((a.minusI (P := R) b).map μ.play).Same ((μ.portfolio a).minusI (μ.portfolio b)) :=
   μ.map_prod a b _
-
-theorem map_proj (a : Bundle P.C.tokens (K.prod I)) (s t) :
-    (a.proj (P := R) s t).map μ.play = (μ.portfolio a).proj s t := rfl
 
 theorem offer (u : P.C.Slot) :
     μ.play.slot (P.C.offer.slot u) = P.supply.slot u := by

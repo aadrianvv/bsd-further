@@ -153,12 +153,6 @@ lemma im_comp (f : Mat B C) (g : Mat A B) (P : Form X A L) :
   refine eq_of_forall_ge_iff fun _ => ?_
   rw [im_le, im_le, im_le, pre_comp]
 
-lemma im_pre_le_pre_im {i : Mat A B} {j : Mat C D} {p : Mat A C} {q : Mat B D}
-    (h : j ⋄ p = q ⋄ i) (P : Form X B L) :
-    im p (pre i P) ≤ pre j (im q P) := by
-  rw [← im_le, ← im_comp, h, im_comp]
-  exact im_mono q (im_le.mpr le_rfl)
-
 lemma im_sup (f : Mat A B) (P Q : Form X A L) :
     im f (P ⊔ Q) = im f P ⊔ im f Q :=
   (gc f).l_sup
@@ -327,20 +321,11 @@ lemma rel_trans (r : L.Hom M) (s : M.Hom N) (P : Form X A L) :
     rel (r.trans s) P = rel s (rel r P) :=
   ext fun _ => by simp only [rel_eval, Model.along_trans]
 
-lemma lift_atom (x : X A L) (t) :
-    lift (atom x) t = atom (X.lift x t) := rfl
-
 lemma lift_sup (P Q : Form X A L) (t) :
     lift (P ⊔ Q) t = lift P t ⊔ lift Q t := rfl
 
-lemma lift_inf (P Q : Form X A L) (t) :
-    lift (P ⊓ Q) t = lift P t ⊓ lift Q t := rfl
-
 lemma lift_im (f : Mat A B) (P : Form X A L) (t) :
     lift (im f P) t = im f (lift P t) := rfl
-
-lemma lift_pre (f : Mat A B) (P : Form X B L) (t) :
-    lift (pre f P) t = pre f (lift P t) := rfl
 
 lemma rel_atom (r : L.Hom M) (x : X A L) :
     rel r (atom x) = atom (X.rel r x) := rfl

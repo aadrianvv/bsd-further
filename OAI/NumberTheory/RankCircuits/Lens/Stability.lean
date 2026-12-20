@@ -100,7 +100,6 @@ end ScalarStableFor
 namespace StableFor
 variable {P : RadialView X} {Q : RadialView Y}
 
-theorem bot : StableFor z P v g ⊥ := ⟨.bot,.bot⟩
 theorem top : StableFor z P v g ⊤ := ⟨.top,.top⟩
 
 theorem weaken (s : StableFor z P v g U) (e : h ≤ g) : StableFor z P v h U :=
@@ -108,10 +107,6 @@ theorem weaken (s : StableFor z P v g U) (e : h ≤ g) : StableFor z P v h U :=
 
 theorem congr (s : StableFor z P v g U) (e : U ≡ₐ[g] V) : StableFor z P v g V :=
   ⟨s.split.congr e,s.scalar.congr e⟩
-
-theorem inf (s : StableFor z P v g U) (t : StableFor z P v g V) :
-    StableFor z P v g (U ⊓ V) :=
-  ⟨s.split.inf t.split,s.scalar.inf t.scalar⟩
 
 theorem sup (s : StableFor z P v g U) (t : StableFor z P v g V) :
     StableFor z P v g (U ⊔ V) :=
@@ -123,13 +118,6 @@ theorem image (s : StableFor z P v g U) {f : X ⟶ₕ Y}
       (w (z.scalar c)).comp f = f.comp (v (z.scalar c))) :
     StableFor z Q w g (f.image U) :=
   ⟨s.split.image radial,s.scalar.image comm⟩
-
-theorem preimage (s : StableFor z Q w g T) {f : X ⟶ₕ Y}
-    (radial : ∀ x, (Q x).comp f = f.comp (P x))
-    (comm : ∀ c : z.k.K, g.Mod (z.price (z.scalar c)) →
-      (w (z.scalar c)).comp f = f.comp (v (z.scalar c))) :
-    StableFor z P v g (f.preimage T) :=
-  ⟨s.split.preimage radial,s.scalar.preimage comm⟩
 
 end StableFor
 end OAI.NumberTheory.RankCircuits.Square

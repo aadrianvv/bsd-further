@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Period
@@ -31,11 +32,6 @@ include h
 section
 variable {p : Nat.Primes} (hp : p ∈ P)
 include hp
-
-theorem epi_period {t : ℝ} {A : ι → Box} (part : Box.Period p t A)
-    {w : ℝ} (hw : t * logPrime p ≤ w) :
-    (W.η.arr (F.joint A w)).Epi :=
-  (h.localEpi_joint hp part hw).generic (F.tgt_joint ..) (h.bundle_slots ..)
 
 theorem epi_eval {B : Box} {w : ℝ} (hw : B.h * logPrime p ≤ w) :
     (W.η.arr (F.eval B w)).Epi :=

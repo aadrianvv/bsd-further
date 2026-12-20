@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Basic
 import OAI.NumberTheory.BSD.RADCOM.Cat.ImageAdd
@@ -70,10 +71,6 @@ theorem arr_add_le (hf : ℓ.Local f.im) (hg : ℓ.Local g.im) :
     ℓ.arr (f + g) ≤ ℓ.arr f + ℓ.arr g :=
   (ℓ.mono (hf.sup hg) (f.im_add_le g)).trans (ℓ.sup_le_sum hf hg)
 
-theorem arr_sub_le (hf : ℓ.Local f.im) (hg : ℓ.Local g.im) :
-    ℓ.arr (f - g) ≤ ℓ.arr f + ℓ.arr g :=
-  (ℓ.mono (hf.sup hg) (f.im_sub_le g)).trans (ℓ.sup_le_sum hf hg)
-
 theorem arr_neg (f : C.Arr) : ℓ.arr (-f) = ℓ.arr f := by rw [arr, Arr.im_neg, arr]
 
 namespace Local
@@ -141,13 +138,6 @@ theorem of_comp_epi (h : ℓ.ArrNull (f ⊚ g)) (hm : g.tgt = f.src) (hg : g.Epi
   rw [Arr.im_comp, hg, hm] at a
   exact ⟨a,b⟩
 
-theorem of_mono_comp (h : ℓ.ArrNull (f ⊚ g)) (hm : g.tgt = f.src) (hf : f.Mono) :
-    ℓ.ArrNull g := by
-  obtain ⟨a,b⟩ := h
-  rw [Arr.im_comp, ℓ.local_map_iff hf (by rw [← hm]; exact g.im_le_full)] at a
-  rw [ℓ.arr_mono_comp hm hf a] at b
-  exact ⟨a,b⟩
-
 end ArrNull
 
 namespace Congr
@@ -178,25 +168,9 @@ theorem comp_left (h : ℓ.Congr f g) (k) : ℓ.Congr (k ⊚ f) (k ⊚ g) :=
 theorem comp_right (h : ℓ.Congr f g) (k) : ℓ.Congr (f ⊚ k) (g ⊚ k) :=
   ⟨⟨rfl,h.par.2⟩, by rw [← Arr.sub_comp h.par]; exact h.null.comp_right k⟩
 
-theorem comp (a : ℓ.Congr f g) (b : ℓ.Congr h k) : ℓ.Congr (f ⊚ h) (g ⊚ k) :=
-  (a.comp_right h).trans (b.comp_left g)
-
 theorem of_comp_epi (h : ℓ.Congr (f ⊚ k) (g ⊚ k)) (p : f.Par g)
     (hm : k.tgt = f.src) (hk : k.Epi) : ℓ.Congr f g :=
   ⟨p, ArrNull.of_comp_epi (by rw [Arr.sub_comp p]; exact h.null) hm hk⟩
-
-theorem of_mono_comp (h : ℓ.Congr (k ⊚ f) (k ⊚ g)) (p : f.Par g)
-    (hm : f.tgt = k.src) (hk : k.Mono) : ℓ.Congr f g :=
-  ⟨p, ArrNull.of_mono_comp (by rw [Arr.comp_sub k p]; exact h.null) hm hk⟩
-
-theorem add (a : ℓ.Congr f g) (b : ℓ.Congr h k) (p : f.Par h) : ℓ.Congr (f+h) (g+k) :=
-  ⟨⟨a.par.1,a.par.2⟩, by rw [Arr.sub_sum_par a.par b.par p]; exact a.null.add b.null⟩
-
-theorem neg (a : ℓ.Congr f g) : ℓ.Congr (-f) (-g) :=
-  ⟨⟨a.par.1,a.par.2⟩, by rw [Arr.neg_pair_sub a.par]; exact a.symm.null⟩
-
-theorem sub (a : ℓ.Congr f g) (b : ℓ.Congr h k) (p : f.Par h) : ℓ.Congr (f-h) (g-k) :=
-  a.add b.neg ⟨p.1,p.2⟩
 
 theorem local_of (a : ℓ.Congr f g) (hg : ℓ.Local g.im) : ℓ.Local f.im := by
   rw [← Arr.add_to_sub a.par]

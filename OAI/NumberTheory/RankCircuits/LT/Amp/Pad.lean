@@ -50,7 +50,6 @@ lemma pad_within (s) : (b.pad s).Within (b.zone s) :=
   (b.avg_pad s).within.mono (b.patch_le_zone _)
 
 @[simp] lemma pad_empty : b.pad ∅ = 1 := by simp [pad]
-@[simp] lemma pad_mass (s) : (b.pad s).mass = 1 := (b.avg_pad s).mass
 @[simp] lemma pad_star (s) : star (b.pad s) = b.pad s := (b.avg_pad s).star_eq
 
 lemma pad_singleton (i) [IsTopologicalGroup (X i)] :
@@ -64,9 +63,6 @@ lemma pad_union (s t) : b.pad (s ∪ t) = b.pad s * b.pad t := by
   refine ⟨_, ?_, _, ?_, b.clip_mul_compl s x⟩
   · exact b.patch_mono Set.inter_subset_left (b.clip_patch _ hx)
   · exact b.patch_mono (fun _ h => h.2.resolve_left h.1) (b.clip_patch _ hx)
-
-lemma pad_commute (s t) : Commute (b.pad s) (b.pad t) := by
-  unfold Commute SemiconjBy; rw [← pad_union, ← pad_union, Set.union_comm]
 
 lemma push_clip_pad (s t) : (b.pad t).push (b.clip s) = b.pad (s ∩ t) := by
   rw [pad, sub_push_map (b.compact_patch _) (b.continuous_clip _), map_clip_patch, pad]

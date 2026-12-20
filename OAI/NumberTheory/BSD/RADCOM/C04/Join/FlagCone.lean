@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.FlagCone
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.StrictCut
@@ -55,10 +56,6 @@ lemma Uniform.dil (hx : Uniform l x) (s : ℝ) :
   · simpa only [dil_nonpos h] using (uniform_zero (l := l) (L := L))
   · obtain ⟨_,_,g⟩ := hx
     exact ⟨_, _, g.mono fun _ hi => hi.dil h⟩
-
-lemma Uniform.clip (hx : Uniform l x) (a b : ℝ) :
-    Uniform l (fun i => clip (x i) a b) :=
-  (hx.inf (uniform_anchor b)).sup (uniform_anchor a)
 
 lemma uniform_clip (x : ∀ i, F (L i)) (h : a ≤ b) :
     Uniform l (fun i => clip (x i) a b) :=
@@ -184,10 +181,6 @@ lemma inCap_limF (h : ∀ᶠ i in l, InCap a b (x i)) : InCap a b (c.limF x) := 
   · rw [← c.limF_anchor]
     exact c.limF_mono ⟨_,_,h⟩ (uniform_anchor _) (h.mono fun _ hi => hi.2)
 
-lemma capped_limF (hx : Uniform l x) : Capped (c.limF x) :=
-  let ⟨_,_,h⟩ := hx
-  ⟨_,_,c.inCap_limF h⟩
-
 local instance cutTheoryCone {N : Type*} [RankLat N] [FTh N] : CutTheory (F N) :=
   (FTh.theory N).cuts _
 
@@ -210,12 +203,6 @@ lemma limF_inf (hx : Uniform l x) (hy : Uniform l y) :
   · intro s t h
     simp_rw [cut_inf, c.lim_inf]
     exact inf_le_inf (c.cut_limF_le hx h) (c.cut_limF_le hy h)
-
-lemma limF_clip (hx : Uniform l x) (a b : ℝ) :
-    c.limF (fun i => clip (x i) a b) = clip (c.limF x) a b := by
-  rw [clip, ← c.limF_anchor a, ← c.limF_anchor b, ← c.limF_inf hx (uniform_anchor _),
-    ← c.limF_sup (hx.inf (uniform_anchor _)) (uniform_anchor _)]
-  rfl
 
 lemma limF_shift (hx : Uniform l x) (u : ℝ) :
     c.limF (fun i => shift (x i) u) = shift (c.limF x) u := by

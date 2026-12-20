@@ -64,10 +64,6 @@ lemma Heads.shift {x : ℝ → X} {a} (hx : Heads x a) (r : ℝ) :
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
   rw [Tits.shift_apply _ _ ht, dist_shift]
 
-lemma Rayed.shift {x : ℝ → X} (hx : Rayed x) (r : ℝ) :
-    Rayed (fun t => shift (x t) (t * r)) :=
-  (hx.heading.shift r).rayed
-
 namespace Tits
 
 instance : Axial (Tits X) where

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.IndexLaw
 public import OAI.NumberTheory.EllipticRank.FQ.Mill
@@ -58,11 +59,6 @@ abbrev upFamily (a : I → z.Reg) := fun i => r.up (a i)
 
 instance [h : z.G.Small I] : r.high.G.Small I := h.mono r.le
 
-@[legal] theorem legal_fold :
-    Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => @fold _ r I) := by legal
-@[legal] theorem legal_spread :
-    Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => @spread _ r I) := by legal
-
 variable [z.G.Small I]
 
 theorem many_val {a : I → z.Reg} (ha : Legal a) :
@@ -71,13 +67,6 @@ theorem many_val {a : I → z.Reg} (ha : Legal a) :
   rfl
 
 abbrev upMap {a b : z.Reg} (f : z.Map a b) : r.high.Map (r.up a) (r.up b) := f
-
-@[legal] theorem legal_upMap : Legal (@upMap z r) := by legal
-
-theorem fold_spread {a : I → z.Reg} (ha : Legal a := by legal) :
-    @Knobs.Arr.comp r.high.knobs _ _ _ (r.fold a) (r.spread a) = Knobs.id _ := by
-  std_named [e := r.many_val ha]
-  cases e; simp
 
 theorem spread_fold {a : I → z.Reg} (ha : Legal a := by legal) :
     @Knobs.Arr.comp r.high.knobs _ _ _ (r.spread a) (r.fold a) = Knobs.id _ := by

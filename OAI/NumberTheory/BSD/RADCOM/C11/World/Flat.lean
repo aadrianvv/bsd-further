@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Ready
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Flat
@@ -30,8 +31,6 @@ variable (m : WaveMode G Ω P) (f : ι → Ω)
 
 @[simp] theorem comp_V (p : P) (t : ZSeq G Ω) :
     (V p t).comp f = V p (t.comp f) := rfl
-
-@[simp] theorem isV_comp : (m.comp f).IsV ↔ m.IsV := isV_map ..
 
 @[simp] theorem isH_comp : (m.comp f).IsH ↔ m.IsH := isH_map ..
 

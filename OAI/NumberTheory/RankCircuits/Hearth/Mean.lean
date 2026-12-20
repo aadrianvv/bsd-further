@@ -51,7 +51,6 @@ def penalty (f : Fuel) := D.dense (f.total (fun r _ => pen E r))
 
 @[legal] theorem legal_fire : Legal (@fire A E V) := by unfold fire dense; legal
 @[legal] theorem legal_rate : Legal (@rate A E V) := by unfold rate Fuel.total dense; legal
-@[legal] theorem legal_penalty : Legal (@penalty A E V) := by unfold penalty Fuel.total dense; legal
 theorem cost_eq (d : Tag) : D.cost d = D.dense (d.score E) := rfl
 
 variable (r : Row) (t : ℝˢ) (s : Row) (u : ℝˢ)
@@ -81,9 +80,6 @@ theorem fire_apply (f : Fuel) (X) : D.fire f X = D.rate f X + D.penalty f X := b
 theorem rate_apply (f : Fuel) (X) :
     D.rate f X = f.total (fun i a => D.dense (j E i a) X) :=
   D.band_total_apply ..
-
-@[simp] theorem penalty_shift (f : Fuel) (a) :
-    D.penalty (f.shift a) = D.penalty f := by cases f using Fuel.cases <;> simp [penalty_one,penalty_pair]
 
 @[simp] theorem cost_idle : D.cost .idle = 0 := by simp [cost_eq,dense,Tag.score_idle]
 

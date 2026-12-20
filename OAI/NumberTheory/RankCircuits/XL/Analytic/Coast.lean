@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Companion
@@ -140,16 +141,6 @@ lemma Xcyc_smooth (hx : x ∈ Xcyc) :
     exact fiber_fixed ⟨he,hx⟩ ha (fixed_closure h)
   obtain ⟨m,hm,h⟩ := (Level.full_basis_ga.comap Duo.ga).eventually_iff.mp ht
   exact ⟨m, Nat.pos_of_ne_zero hm, fun _ ha => h ha⟩
-
-lemma Xcyc_fixed (hx : x ∈ Xcyc) (ha : a.ga = 1) : a • x = x :=
-  let ⟨_,_,h⟩ := Xcyc_smooth hx; h a (ha ▸ one_mem _)
-
-lemma Xcyc_iff : x ∈ Xcyc ↔ ∀ a : CX, a.ga = 1 → a • x = x := by
-  refine ⟨fun hx _ => Xcyc_fixed hx, fun h => based_iff.mpr fun σ hσ => h _ ?_⟩
-  have : cyclC σ = 1 := UnitHat.ext_res fun n _ => by
-    rw [map_one, cyclC_res]
-    exact cyc_fixed (fun _ => mem_cyc_of_pow_eq_one (NeZero.ne n)) hσ
-  simp [this]
 
 /-- Change of absolute value along the coupled action. -/
 def ride (v : AbsoluteValue X ℝ) (a : CX) : AbsoluteValue X ℝ :=

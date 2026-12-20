@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
@@ -39,9 +40,6 @@ theorem ts : p.Tight 1 p.s := (zpow_one _).symm
 theorem t1 : p.Tight 0 1 := by unfold Tight; rw [map_one,r_zero]
 theorem b0 (i) : p.B i 0 := by unfold B; rw [map_zero]; exact (p.rpos i).le
 theorem b1 : p.B 0 1 := le_of_eq p.t1
-theorem bnat (n : ℕ) : p.B 0 n := by
-  unfold B; rw [r_zero]
-  exact p.nonarch.apply_natCast_le_one (by simp) (map_one _)
 theorem ble {a} : p.B 0 a ↔ p.v a ≤ 1 := by rw [B,r_zero]
 theorem teq {a} : p.Tight 0 a ↔ p.v a = 1 := by rw [Tight,r_zero]
 
@@ -52,8 +50,6 @@ theorem Tight.ne (ha : p.Tight i a) : a ≠ 0 := by
   intro e
   unfold Tight at ha; rw [e,map_zero] at ha
   exact (p.rpos i).ne ha
-theorem Tight.neg (ha : p.Tight i a) : p.Tight i (-a) := by rw [Tight,p.v.map_neg]; exact ha
-
 theorem Tight.mul (ha : p.Tight i a) (hb : p.Tight j b) : p.Tight (i+j) (a*b) := by
   rw [Tight,map_mul,ha,hb,p.r_add]
 theorem Tight.mul₀ (ha : p.Tight 0 a) (hb : p.Tight i b) : p.Tight i (a*b) :=
@@ -64,8 +60,6 @@ theorem Tight.div (ha : p.Tight i a) (hb : p.Tight j b) : p.Tight (i-j) (a/b) :=
 theorem Tight.pow (ha : p.Tight i a) (n : ℕ) : p.Tight (i*n) (a^n) := by
   rw [Tight,map_pow,ha,p.r_mul]
 theorem Tight.pow₀ (ha : p.Tight 0 a) (n : ℕ) : p.Tight 0 (a^n) := zero_mul (n : ℤ) ▸ ha.pow n
-theorem Tight.zpow (ha : p.Tight i a) (n : ℤ) : p.Tight (i*n) (a^n) := by
-  rw [Tight,map_zpow₀,ha]; exact (zpow_mul _ i n).symm
 
 theorem B.mono (ha : p.B i a) (h : j ≤ i) : p.B j a := le_trans ha (p.anti.antitone h)
 theorem B.add (ha : p.B i a) (hb : p.B i b) : p.B i (a+b) :=
@@ -137,10 +131,6 @@ theorem Same.prod (h : p.Same i a b) (k : p.Same i c d)
     (hb : p.B 0 b) (hc : p.B 0 c) :
     p.Same i (a*c) (b*d) :=
   (h.mul hc).trans (hb.same k)
-
-theorem sameSum {ι : Type*} {s : Finset ι} {f g : ι → ℂ} (h : ∀ x ∈ s, p.Same i (f x) (g x)) :
-    p.Same i (∑ x ∈ s, f x) (∑ x ∈ s, g x) := by
-  rw [Same, ← Finset.sum_sub_distrib]; exact bsum h
 
 theorem Same.pow (h : p.Same i a b) (ha : p.B 0 a) (hb : p.B 0 b) (n : ℕ) :
     p.Same i (a^n) (b^n) := by

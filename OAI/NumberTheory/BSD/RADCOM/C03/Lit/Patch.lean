@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.PatchDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Glue
@@ -30,9 +31,6 @@ lemma Local.masked (ha : A.Local S c) (p : 0 ≤ h) :
   refine ⟨_, (m.shrink le_top).congr s.low, fun v hv => ?_⟩
   simpa using ent_sub (t.low v hv) (m.err v (by simp))
 
-lemma Masked.down (m : Masked S h c A B) (le : k ≤ h) : Masked S k c A B :=
-  ⟨m.toModels.down le, fun v hv => (m.away v hv).mono (by gcongr)⟩
-
 lemma Masked.mono (m : Masked S h c A B) (le : c ≤ d) : Masked S h d A B :=
   ⟨m.toModels.mono le, fun v hv => (m.away v hv).mono (by gcongr)⟩
 
@@ -45,12 +43,6 @@ lemma Masked.comp {C D : Z.Mat X} (m : Masked S h c A B) (n : Masked S h d C D) 
   refine ⟨m.toModels.comp n.toModels p, fun v hv => ?_⟩
   rw [add_sub_assoc]
   exact ent_comp (m.loc.low_all v) (n.away v hv) m.gl.src
-
-lemma Masked.ten {C D : Z.Mat T} (m : Masked S h c A B) (n : Masked S h d C D) (p : 0 ≤ h) :
-    Masked S h (c+d) (A.ten C) (B.ten D) := by
-  refine ⟨m.toModels.ten n.toModels p, fun v hv => ?_⟩
-  rw [add_sub_assoc]
-  exact ent_ten (m.loc.low_all v) (n.away v hv)
 
 end Mold.Mat
 

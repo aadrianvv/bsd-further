@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Core
@@ -260,25 +261,6 @@ lemma vanish_of_sep [Finite α] (hw : w.Forward) {f : α → β}
     ⟨hw.up_dc F _, fun U c p => w.vanishA_int F c g (h U c p)⟩,
     fun e => ne (Int.cast_injective e)⟩
 
-theorem vanish_int_iff [Finite α] (hw : w.Forward) (f : α → ℤ) :
-    w.Vanish f ↔ ∀ F U, IsCell U → PosBand U →
-      w.proj F U (fun a => (f a : Ainf p)) = 0 :=
-  ⟨fun h F U c p => h F U c p Int.cast,
-    fun h => vanish_of_sep hw (fun F _ _ ne => ⟨_, ne, h F⟩)⟩
-
-lemma vanish_proj_of_slabs (F : Frame S) {g : α → Ainf p}
-    (h : ∀ b, w.proj F (F.slab b) g = 0)
-    (G : Frame S) {U} (c : IsCell U) (hp : PosBand U) :
-    w.proj G U g = 0 := by
-  obtain ⟨a,b,ha,hb⟩ := hp
-  let k : Band := ⟨a,max b (a+1),ha,lt_max_of_lt_right (by linarith)⟩
-  have sub : U ⊆ G.slab k := fun _ hx => ⟨(hb hx).1, (hb hx).2.trans_le (le_max_left ..)⟩
-  have h0 : w.M.wact.e G (G.slab k) (w.x.wval g) = 0 :=
-    (w.M.wact.cross_eq (G.slab_tandem F k) _).trans (h k)
-  have := congrArg (w.M.wact.e G U) h0
-  rw [w.M.wact.inter G c (G.slab_cell k), inter_eq_left.mpr sub, map_zero] at this
-  exact this
-
 lemma Vanish.separate {f : α → β} (h : w.Vanish f)
     (F : Frame S) {a b} (ne : f a ≠ f b) :
     ∃ g : α → ℤ, g a ≠ g b ∧
@@ -334,12 +316,6 @@ lemma vanish_const (x : Desk P α) (a : A) : x.Vanish (fun _ => a) :=
   fun _ => World.vanish_const _
 
 variable [Probing P]
-
-lemma vanish_int_iff (x : Desk P α) (f : α → ℤ) :
-    x.Vanish f ↔ ∀ v F U, IsCell U → PosBand U →
-      (x.world v).proj F U (fun a => (f a : Ainf v.1)) = 0 :=
-  have := x.finite
-  forall_congr' fun v => World.vanish_int_iff (x.forward v) f
 
 lemma Vanish.prod {f : α → A} {g : α → B}
     (hf : x.Vanish f) (hg : x.Vanish g) :

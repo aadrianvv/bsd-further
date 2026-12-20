@@ -86,9 +86,6 @@ lemma proj_map_cut_le (s t) : (L.proj s).map (L.cut t) ≤ L.cut t := by
   rw [mem_cut] at *
   simpa [hx] using Arr.congr_apply (L.proj_comm t s) x
 
-lemma proj_map_cut (s t) : (L.proj s).map (L.cut t) = L.cut t ⊓ L.cut s :=
-  (L.isProj s).map_eq_inf (L.proj_map_cut_le s t)
-
 @[simp] lemma len_cut (s) : len (L.cut s) = len (L.proj s) := rfl
 
 lemma rr_event (s) : rr (L.event s) = len (L.proj s) := Ob.Hom.rr_eq _
@@ -185,18 +182,6 @@ lemma gap_cut (hs : MeasurableSet s) (ht : MeasurableSet t) :
   unfold Measure.real
   rw [measure_sdiff inter_subset_left (hs.inter ht).nullMeasurableSet (measure_ne_top _ _),
     ENNReal.toReal_sub_of_le (measure_mono inter_subset_left) (measure_ne_top _ _)]
-
-lemma dist_cut (hs : MeasurableSet s) (ht : MeasurableSet t) :
-    dist (L.cut s) (L.cut t) = L.law.real (s ∆ t) := by
-  change gap _ _ + gap _ _ = L.law.real ((s \ t) ∪ (t \ s))
-  have hd : Disjoint (s \ t) (t \ s) :=
-    disjoint_left.mpr fun _ hs ht ↦ hs.2 ht.1
-  rw [gap_cut _ hs ht, gap_cut _ ht hs]
-  unfold Measure.real
-  rw [measure_union hd (ht.diff hs), ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)]
-
-lemma dist_proj (hs : MeasurableSet s) (ht : MeasurableSet t) :
-    dist (L.proj s) (L.proj t) = L.law.real (s ∆ t) := L.dist_event hs ht
 
 lemma ext_cut_le {L M : Label X.End α} (h : ∀ s, MeasurableSet s → L.cut s ≤ M.cut s) :
     L = M := by

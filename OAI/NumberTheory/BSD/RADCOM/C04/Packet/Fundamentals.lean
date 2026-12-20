@@ -169,23 +169,6 @@ lemma spec_fam :
     (((W.place p).tor_red hd _).strict.isStrictOn bot_le) (h.fam B w)
     (fun _ hi => (h.packet hi).spec_fan hp hd ..) (fun _ _ _ _ => rfl)
 
-lemma spec_packetRect {I : Finset ι} (hi : ↑I ⊆ t) (g b) :
-    (W.place p).spec d (F.S B w) (packetRect ⊥ (fun i => σ i B w) I g b) =
-      packetRect ⊥ (fun i => F.specPacket p d (σ i) B w) I g b := by
-  have m := W.monoScaleOn_spec p hd bundle
-  simpa only [m.lo] using m.map_packetRect (.ofLen bot_le)
-    (((W.place p).tor_red hd _).strict.isStrictOn bot_le) (h.fam B w)
-    (fun _ hi => (h.packet hi).spec_fan hp hd ..) (fun _ _ _ _ => rfl)
-    (h.fam B w).stable_lo hi g b
-
-lemma spec_sup {i j} (hi : i ∈ t) (hj : j ∈ t) (ne : i ≠ j) (g b g' b') :
-    (W.place p).spec d (F.S B w) (σ i B w g b ⊔ σ j B w g' b') =
-      F.specPacket p d (σ i) B w g b ⊔ F.specPacket p d (σ j) B w g' b' :=
-  (W.monoScaleOn_spec p hd bundle).sup_packet (.ofLen bot_le)
-    (((W.place p).tor_red hd _).strict.isStrictOn bot_le)
-    ((h.fam B w).fan hj) ((h.packet hj).spec_fan hp hd ..)
-    (fun _ _ => rfl) ((h.fam B w).stable hj hi ne.symm g b) g' b'
-
 end Sheet.Table.IsRFPacketFam
 
 namespace PacketRF.Laws
@@ -198,11 +181,6 @@ lemma spec_fam (B w) :
     IsFanFam ⊥ ((W.place p).red d (q.S A B w)).full s A.diagonal
       (fun i => q.spec p d A B w (QMat.unitRow i)) :=
   (h.axes a pd diag).spec_fam hp hd (q.bundle_S ..)
-
-lemma spec_packetRect (B w) {I : Finset ℕ} (hi : I ⊆ s) (g b) :
-    (W.place p).spec d (q.S A B w) (packetRect ⊥ (fun i => q.axes A i B w) I g b) =
-      packetRect ⊥ (fun i => q.spec p d A B w (QMat.unitRow i)) I g b :=
-  (h.axes a pd diag).spec_packetRect hp hd (q.bundle_S ..) hi g b
 
 end PacketRF.Laws
 end OAI.NumberTheory.BSD.RADCOM

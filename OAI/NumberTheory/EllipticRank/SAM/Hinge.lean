@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Mix
 
@@ -24,8 +25,6 @@ def move {I W : Type} (c d : W → Equiv.Perm W) (e : Equiv.Perm (I × W))
 end Std
 
 abbrev Ticket (W : NSA.Obj.{0}) := (Bit ×ᵢ Bit) ×ᵢ W
-
-def side (s : Ticket W) := ifst (ifst s)
 
 variable (c d : Net W W) (e : HPerm (I ×ᵢ W))
 

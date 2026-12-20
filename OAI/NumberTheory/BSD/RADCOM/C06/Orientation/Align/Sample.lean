@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Frame.Action
 public import OAI.NumberTheory.BSD.RADCOM.C06.Orientation.Single
@@ -227,11 +228,6 @@ lemma view_into_recopy (s : Sample) (h : Set.MapsTo σ c d) :
     View s (s.recopy σ.symm) c d σ where
   maps := h
   val _ := by rw [v_recopy,HMat.ren_ren,recopyAxes_symm_comp,HMat.ren_id]
-
-lemma view_recopied (s : Sample) {w : Set ℕ} (h : Set.MapsTo σ c w) (e : w ⊆ d) :
-    View ((s.trim (cloud w)).recopy σ) s c d σ where
-  maps := h.mono_right e
-  val hu := by rw [v_recopy,v_trim,ite_eq_left (hu.recopy (fun _ hx => h hx))]
 
 end Sample
 end OAI.NumberTheory.BSD.RADCOM.SF

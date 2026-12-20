@@ -53,10 +53,6 @@ theorem Fits.inr (hx : Fits U X) (hy : Fits U Y) :
     FitsArr U (fun i => (X i).inr (Y i)) :=
   ⟨hy, hx.plus hy⟩
 
-theorem FitsArr.plus (hf : FitsArr U f) (hg : FitsArr U g) :
-    FitsArr U (fun i => f i ⊞ g i) :=
-  ⟨hf.src.plus hg.src, hf.tgt.plus hg.tgt⟩
-
 theorem FitsArr.pair (hf : FitsArr U f) (hg : FitsArr U g) :
     FitsArr U (fun i => (f i).pair (g i)) :=
   ⟨hf.src, hf.tgt.plus hg.tgt⟩
@@ -68,10 +64,6 @@ theorem FitsArr.copair (hf : FitsArr U f) (hg : FitsArr U g) :
 theorem FitsArr.graph (hf : FitsArr U f) :
     FitsCut U (fun i => (f i).graph) :=
   (hf.src.id.pair hf).im
-
-theorem Fits.box (hx : Fits U X) (hy : Fits U Y) :
-    FitsCut U (fun i => (X i).box (Y i) (A i) (B i)) :=
-  ((hx.inl hy).map (A := A)).sup ((hx.inr hy).map (A := B))
 
 theorem FitsArr.inv (hf : FitsArr U f) :
     FitsArr U (fun i => (f i).inv) :=
@@ -90,10 +82,6 @@ theorem Fits.proj [∀ i, (C i).Coker] (hx : Fits U X) :
     FitsArr U (fun i => (X i).proj (A i)) := by
   have hs : Fits U (fun i => ((X i).proj (A i)).src) := by simpa only [Ob.src_proj]
   exact ⟨hs, hs.of_epi (.of_forall fun _ => Ob.epi_proj ..)⟩
-
-theorem Fits.quot [∀ i, (C i).Coker] (hx : Fits U X) :
-    Fits U (fun i => (X i).quot (A i)) :=
-  (hx.proj (A := A)).tgt
 
 variable [Small.{1} ι] [UPTheory]
 

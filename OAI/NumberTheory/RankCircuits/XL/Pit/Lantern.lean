@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Spark
 
@@ -14,21 +15,11 @@ open Filter Topology
 def Glow {H : Subgroup (G p)} (c : H → F p) (r : QL p) : Prop :=
   r ≠ 0 ∧ ∀ h : H, h.val r = μ (c h) * r
 
-lemma Glow.multiply {H : Subgroup (G p)} {c d e : H → F p} {r s : QL p}
-    (hr : Glow c r) (hs : Glow d s) (he : ∀ h, e h = c h + d h) :
-    Glow e (r*s) := by
-  refine ⟨mul_ne_zero hr.1 hs.1, fun h => ?_⟩
-  rw [map_mul, hr.2, hs.2, he, μ_add, mul_mul_mul_comm]
-
 lemma Glow.scale {H : Subgroup (G p)} {c : H → F p} {r s : QL p}
     (hr : Glow c r) (hs : s ≠ 0) (hf : ∀ h : H, h.val s = s) :
     Glow c (s*r) := by
   refine ⟨mul_ne_zero hs hr.1, fun h => ?_⟩
   rw [map_mul, hf, hr.2, mul_left_comm]
-
-lemma Glow.ratio {H : Subgroup (G p)} {c : H → F p} {r s : QL p}
-    (hr : Glow c r) (hs : Glow c s) (h : H) : h.val (r / s) = r / s := by
-  rw [map_div₀, hr.2, hs.2, mul_div_mul_left _ _ (μ_ne _)]
 
 variable {H : Subgroup (G p)} {c : H → F p}
 

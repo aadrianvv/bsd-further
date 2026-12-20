@@ -74,10 +74,6 @@ variable (X Y Z : C.Ob)
   simp only [box, map_sup, ← map_comp, plusSwap_inl, plusSwap_inr]
   exact sup_comm ..
 
-@[simp] theorem comap_plusSwap_box (U V : C.Cut) :
-    (X.plusSwap Y).comap (Y.box X V U) = X.box Y U V := by
-  rw [← (iso_plusSwap ..).map_inv, inv_plusSwap, map_plusSwap_box]
-
 @[simp, wt] theorem src_plusAssoc : (X.plusAssoc Y Z).src = (X ⊞ Y) ⊞ Z := rfl
 @[simp, wt] theorem tgt_plusAssoc : (X.plusAssoc Y Z).tgt = X ⊞ Y ⊞ Z := rfl
 
@@ -118,13 +114,6 @@ variable (X Y Z : C.Ob)
     obtain ⟨x,hx,b,hb,rfl⟩ := mem_box_iff_exists.mp ha
     obtain ⟨y,hy,z,hz,rfl⟩ := mem_box_iff_exists.mp hb
     exact ⟨_, zip_mem_box_of_mem _ _ (zip_mem_box_of_mem _ _ hx hy) hz, plusAssoc_zip ..⟩
-
-@[simp] theorem comap_plusAssoc_box (U V W : C.Cut) :
-    (X.plusAssoc Y Z).comap (X.box (Y ⊞ Z) U (Y.box Z V W)) =
-      (X ⊞ Y).box Z (X.box Y U V) W := by
-  rw [← map_plusAssoc_box, comap_map_of_le]
-  · rw [(iso_plusAssoc ..).mono.ker]; exact bot_le
-  · exact box_le_full ..
 
 end Ob
 

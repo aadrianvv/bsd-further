@@ -99,8 +99,6 @@ lemma det_rho (g : GQ) : (r.rho g).det = (cycl₁ p g : ZMod p) :=
   (r.det g).trans (cycl₁_val p g).symm
 
 lemma here_rho (g : GLoc q) : (r.here q).rho g = r.rho (loc q g) := rfl
-lemma here_tr (g : GLoc q) : (r.here q).tr g = r.tr (loc q g) := rfl
-
 def trFr (q : Nat.Primes) : ZMod p := r.tr (loc q (frob q))
 
 /-- Full span on the kernel of the mod-p cyclotomic character. -/
@@ -170,13 +168,6 @@ lemma Ur.bar (h : V.Ur q) : V.bar.Ur q := by
 lemma Tame.bar (h : V.Tame q) : V.bar.Tame q := by
   intro g hg
   rw [GRes.here_rho, bar_rho, h g hg, map_one]
-
-lemma Ur.tame (h : V.Ur q) : V.Tame q :=
-  fun g hg => h g (wild_le_inertia q hg)
-
-lemma Ur.finiteAt (h : V.Ur q) : V.FiniteAt q :=
-  (Set.finite_singleton 1).subset (Set.range_subset_iff.mpr fun g =>
-    Set.mem_singleton_iff.mpr (h _ g.property))
 
 lemma Ur.hasInv (h : V.Ur q) : V.HasInv q := by
   refine ⟨1, one_ne_zero, fun g hg => ?_⟩

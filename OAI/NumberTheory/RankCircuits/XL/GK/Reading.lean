@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.GK.Canvas
@@ -97,12 +98,6 @@ lemma Reading.cut (h : Reading N n w b) {m} (hm : 0 < m) (hlt : m < n) :
 
 lemma Hidden.cut (h : Hidden N n w) {m} (hm : 0 < m) (hlt : m < n) :
     Reading N m w 0 := let ⟨_,hb⟩ := h; hb.cut hm hlt
-
-lemma Hidden.mono (h : Hidden N n w) {m} (hm : 0 < m) (hle : m ≤ n) :
-    Hidden N m w := by
-  rcases hle.eq_or_lt with rfl | hlt
-  · exact h
-  · exact (h.cut hm hlt).hidden
 
 lemma Reading.low [Canvas] (h : Reading N n w b) (hn : 0 < n)
     (h0 : Reading N n w 0) : b / p.val ∈ atP p := by

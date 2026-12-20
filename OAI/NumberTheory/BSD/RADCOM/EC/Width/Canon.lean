@@ -102,25 +102,6 @@ theorem inv {u : X.Fnˣ} (h : L.Rigid o u) : (-L).Rigid o ↑(u⁻¹) :=
 theorem pow (h : L.Rigid o s) (n : ℕ) : (n • L).Rigid o (s ^ n) :=
   ⟨pow_mem h.mem n, h.isUnit.pow n, by rw [map_pow, h.comap_eq, one_pow]⟩
 
-theorem zpow {u : X.Fnˣ} (h : L.Rigid o u) (n : ℤ) : (n • L).Rigid o ↑(u ^ n) := by
-  cases n with
-  | ofNat n => simpa using h.pow n
-  | negSucc n =>
-    rw [show Int.negSucc n = -(↑(n+1 : ℕ) : ℤ) from rfl, neg_smul, zpow_neg]
-    apply inv
-    simpa only [natCast_zsmul, zpow_natCast, Units.val_pow_eq_pow_val] using h.pow (n+1)
-
-theorem prod {S : Finset ι} {L : ι → Line X} {s : ι → X.Fn}
-    (h : ∀ i ∈ S, (L i).Rigid o (s i)) :
-    (∑ i ∈ S, L i).Rigid o (∏ i ∈ S, s i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty, Finset.prod_empty] using (one (o := o))
-  | @insert i S hi ih =>
-    rw [Finset.sum_insert hi, Finset.prod_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).mul
-      (ih fun _ hx => h _ (Finset.mem_insert_of_mem hx))
-
 theorem comap (h : L.Rigid o s) (f : Y ⟶ X) (hf : y ≫ f = o) :
     (L.pull f).Rigid y (f.comap s) :=
   ⟨L.comap_mem f h.mem, h.isUnit.map _, by rw [← comp_comap, hf, h.comap_eq]⟩
@@ -187,9 +168,6 @@ theorem Ready.rigid (h : L.Ready o) : L.Rigid o (L.canon o) := by
   · exact h.rigid.isUnit
   simp [canon_of_not_ready h]
 
-@[simp] theorem canon_isUnit_apply (L : Line X) (o : pt A ⟶ X) {R} (x : X R) :
-    IsUnit (L.canon o x) := (L.canon_isUnit o).map (Fn.eval x)
-
 @[simp] theorem canon_comap_basepoint (L : Line X) (o : pt A ⟶ X) :
     o.comap (L.canon o) = 1 := by
   by_cases h : L.Ready o
@@ -221,21 +199,12 @@ theorem add (h : L.Ready o) (k : M.Ready o) : (L+M).Ready o :=
 
 theorem neg (h : L.Ready o) : (-L).Ready o := h.rigid_unit.inv.ready
 
-theorem sub (h : L.Ready o) (k : M.Ready o) : (L-M).Ready o := by
-  rw [sub_eq_add_neg]; exact h.add k.neg
-
 theorem nsmul (h : L.Ready o) (n : ℕ) : (n • L).Ready o := (h.rigid.pow n).ready
-
-theorem zsmul (h : L.Ready o) (n : ℤ) : (n • L).Ready o := (h.rigid_unit.zpow n).ready
 
 theorem symm (h : (M-L).Ready o) : (L-M).Ready o := neg_sub M L ▸ h.neg
 
 theorem trans (h : (M-L).Ready o) (k : (N-M).Ready o) : (N-L).Ready o :=
   (h.rigid.trans k.rigid).ready
-
-theorem sum {S : Finset ι} {L : ι → Line X}
-    (h : ∀ i ∈ S, (L i).Ready o) : (∑ i ∈ S, L i).Ready o :=
-  (Rigid.prod fun i hi => (h i hi).rigid).ready
 
 theorem pull (h : L.Ready o) (f : Y ⟶ X) (hf : y ≫ f = o) :
     (L.pull f).Ready y := (h.rigid.comap f hf).ready
@@ -252,10 +221,6 @@ theorem comap_canon [Y.ProperConnected] (h : L.Ready o) (f : Y ⟶ X) (hf : y �
   (h.rigid.comap f hf).eq_canon
 
 variable [X.ProperConnected]
-
-theorem extend_canon (h : L.Ready o) (φ : A →+* B) :
-    X.extend φ (L.canon o) = (L.base φ).canon (o.base φ) :=
-  (h.rigid.extend φ).eq_canon
 
 theorem canon_add (h : L.Ready o) (k : M.Ready o) :
     (L+M).canon o = L.canon o * M.canon o :=
@@ -305,12 +270,6 @@ theorem cpull_apply {R} (u : Y R) :
 @[simp] theorem cpull_pull : L.cpull f (L.pull f) y s = f.comap s := by
   rw [cpull_def, sub_self, canon_zero, one_mul]
 
-@[simp] theorem cpull_id (o : pt A ⟶ X) : L.cpull (𝟙 X) L o s = s := by
-  rw [cpull_def, pull_id, sub_self, canon_zero, one_mul, id_comap]
-
-@[simp] theorem cpull_zero_line : (0 : Line X).cpull f 0 y s = f.comap s := by
-  rw [cpull_def, pull_zero, sub_self, canon_zero, one_mul]
-
 end
 
 namespace Ready
@@ -323,14 +282,6 @@ theorem cpull_mem (h : (P - L.pull f).Ready y) (hs : s ∈ L.sects) :
     L.cpull f P y s ∈ P.sects := h.cpull_mem_iff.mpr (L.comap_mem f hs)
 
 variable {g : Z ⟶ Y} {U : Line Z}
-
-theorem comp (h : (P - L.pull f).Ready y) (k : (U - P.pull g).Ready z)
-    (hg : z ≫ g = y) :
-    (U - L.pull (g ≫ f)).Ready z := by
-  have e := h.pull g hg
-  rw [pull_sub] at e
-  rw [pull_comp]
-  exact e.trans k
 
 theorem cpull_cpull [Z.ProperConnected]
     (h : (P - L.pull f).Ready y) (k : (U - P.pull g).Ready z)
@@ -347,11 +298,6 @@ theorem cpull_mul (h : (P - L.pull f).Ready y) (k : (Q - M.pull f).Ready y) (s t
     (L + M).cpull f (P + Q) y (s*t) = L.cpull f P y s * M.cpull f Q y t := by
   rw [cpull_def, cpull_def, cpull_def, map_mul, pull_add, add_sub_add_comm,
       h.canon_add k, mul_mul_mul_comm]
-
-theorem extend_cpull (h : (P - L.pull f).Ready y) (φ : A →+* B) (s : X.Fn) :
-    Y.extend φ (L.cpull f P y s) =
-      (L.base φ).cpull (f.base φ) (P.base φ) (y.base φ) (X.extend φ s) := by
-  rw [cpull_def, cpull_def, map_mul, h.extend_canon, base_sub, base_pull, extend_comap]
 
 end Ready
 end Line

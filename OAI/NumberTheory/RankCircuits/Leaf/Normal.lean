@@ -125,10 +125,6 @@ private theorem scale {t : ℝ} (p : 0 ≤ t) (x : ℝ) :
     max (t*σ*x+t*a) 0 = t * max (σ*x+a) 0 := by
   rw [mul_max_of_nonneg _ _ p, mul_zero, mul_add, mul_assoc]
 
-theorem owe_scale {t : ℝ} (p : 0 ≤ t) : owe (t*σ) (t*a) = t * owe σ a := by
-  simp_rw [owe, scale _ _ p]
-  exact integral_const_mul _ _
-
 theorem tail_scale {t : ℝ} (p : 0 ≤ t) : tail (t*σ) (t*a) = t * tail σ a := by
   apply (sq_eq_sq₀ (tail_nonneg ..) (mul_nonneg p (tail_nonneg ..))).mp
   rw [tail_sq,mul_pow,tail_sq]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -76,7 +77,6 @@ structure Ready (x : C.Loop) (F : S.V.Flag) : Prop where
 
 @[legal] theorem legal_charge : Legal R.charge := by unfold charge; legal
 @[legal] theorem legal_energy : Legal R.energy := by unfold energy; legal
-@[legal] theorem legal_pulse (x b) : Legal (R.pulse x b) := by unfold pulse; legal
 
 theorem high : 0 < R.p ∧ 1 ≺ₐ[R.B] R.p ∧ R.p ≼ₐ[S.D.r] 1 := by rtrop
 theorem pos : 0 < R.p := R.high.1

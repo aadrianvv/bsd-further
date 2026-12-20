@@ -101,8 +101,6 @@ theorem vol_adj [Finite κ] (X : QMat ι κ)
   change (X.adj.adj * X.adj).gdet = _
   rw [adj_adj, gdet_mul_comm X X.adj h]; rfl
 
-@[simp] theorem vol_one : (1 : QMat ι ι).vol = 1 := by simp [vol_eq]
-
 end QMat
 
 namespace HMat
@@ -165,18 +163,6 @@ theorem detP_smul {t : ℝ} (ht : 0 ≤ t) (A : HMat ι) :
 
 @[simp] theorem det_inv (A : HMat ι) : A⁻¹.det = A.det⁻¹ := QMat.gdet_inv _
 
-theorem posDef_inv : A⁻¹.PosDef ↔ A.PosDef := by
-  refine ⟨fun h => ?_, PosDef.inv⟩
-  have hu : IsUnit A.mat := det_pos.mp (by simpa using h.det_pos)
-  have he : A⁻¹⁻¹ = A := ext (QMat.inv_inv hu)
-  rw [← he]
-  exact h.inv
-
-@[simp] theorem detP_inv (A : HMat ι) : A⁻¹.detP = A.detP⁻¹ := by
-  by_cases h : A.PosDef
-  · rw [h.inv.detP_eq, h.detP_eq, det_inv]
-  · rw [detP_of_not_posDef (posDef_inv.not.mpr h), detP_of_not_posDef h, inv_zero]
-
 variable [Finite κ]
 
 theorem posDef_pull_iff_of_card {X : QMat ι κ} (h : Nat.card ι = Nat.card κ) :
@@ -223,17 +209,5 @@ theorem detP_pull_square (A : HMat ι) (X : QMat ι ι) :
     (A.pull X).detP = A.detP * X.gdet ^ 2 := by rw [detP_pull _ _ rfl, QMat.vol_eq]
 
 end HMat
-
-namespace QMat
-
-variable [Finite ι]
-
-@[fun_prop] theorem continuous_vol : Continuous (vol (κ := κ) (ι := ι)) := by
-  unfold vol; fun_prop
-
-@[simp] theorem detP_sq (X : QMat κ ι) : X.sq.detP = X.vol :=
-  HMat.detP_of_nonneg X.sq_nonneg
-
-end QMat
 
 end OAI.NumberTheory.BSD.RADCOM

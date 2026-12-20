@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Defs
@@ -112,14 +113,6 @@ theorem blockDiag_mul [Finite ν] (f : C → QMat ι κ) (g : C → QMat κ ν) 
 theorem blockDiag_select (f : C → ι → κ) :
     blockDiag (fun c => select (f c)) = select (fun p => (p.1, f p.1 p.2)) :=
   ext_slot fun c => by rw [slot_mul_blockDiag, slot, slot, select_mul, select_mul]; rfl
-theorem blockDiag_blockDiag {D : Type} [Finite D] (f : C → D → QMat ι κ) :
-    blockDiag (fun c => blockDiag (f c)) =
-      select (Equiv.prodAssoc C D ι).symm * blockDiag (Function.uncurry f) *
-      (select (Equiv.prodAssoc C D κ).symm).adj := by
-  classical
-  apply ext
-  rintro ⟨c,d,i⟩ ⟨c',d',j⟩
-  simp [blockDiag_apply, ← ite_and, Function.uncurry]
 
 end Blocks
 
@@ -169,10 +162,6 @@ theorem blockDiag_add (f g : C → HMat ι) :
 theorem blockDiag_sub (f g : C → HMat ι) :
     blockDiag (fun c => f c - g c) = blockDiag f - blockDiag g :=
   ext (QMat.blockDiag_sub (fun c => (f c).mat) (fun c => (g c).mat))
-theorem blockDiag_neg (f : C → HMat ι) :
-    blockDiag (fun c => -f c) = -blockDiag f :=
-  ext (QMat.blockDiag_neg (fun c => (f c).mat))
-
 theorem blockDiag_smul (r : ℝ) (f : C → HMat ι) :
     blockDiag (fun c => r • f c) = r • blockDiag f :=
   ext (QMat.blockDiag_smul r (fun c => (f c).mat))
@@ -206,11 +195,6 @@ theorem blockDiag_select (f : C → HMat ι) (g : C → κ → ι) :
     blockDiag (fun c => (f c).select (g c)) =
       (blockDiag f).select (fun p => (p.1, g p.1 p.2)) := by
   simp [select, blockDiag_push, QMat.blockDiag_select]
-
-theorem blockDiag_blockDiag {D : Type} [Finite D] (f : C → D → HMat ι) :
-    blockDiag (fun c => blockDiag (f c)) =
-      (blockDiag (Function.uncurry f)).select (Equiv.prodAssoc C D ι).symm :=
-  ext (QMat.blockDiag_blockDiag (fun c d => (f c d).mat))
 
 end Blocks
 

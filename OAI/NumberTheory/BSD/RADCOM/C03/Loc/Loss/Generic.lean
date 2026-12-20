@@ -83,34 +83,11 @@ theorem cutLoss_le_of_split (hf : f :ₒ A ⟶ B)
   rw [W.cutLoss_split h h']
   exact le_add_of_nonneg_left (W.cutLoss_nonneg hf (hx.inf (hy'.comap hx.bundle hf)) hy)
 
-theorem cutLoss_le_of_split' (hf : f :ₒ A ⟶ B)
-    (hx : W.Reg A X) (hx' : W.Reg A X') (hy : W.Reg B Y)
-    (h : X' ≤ X) (h' : X ⊓ (W.η.arr f).comap Y ≤ X') :
-    W.cutLoss f X' Y ≤ W.cutLoss f X Y := by
-  rw [W.cutLoss_split' h h' (hf.src.symm ▸ hx'.le)]
-  exact le_add_of_nonneg_right (W.cutLoss_nonneg hf hx ((hx'.map hy.bundle hf).sup hy))
-
-theorem loss_comp_eq_add (hf : f :ₒ A ⟶ B) (hg : g :ₒ B ⟶ D)
-    (hb : W.Bundle B) (hd : W.Bundle D)
-    (he : (W.η.arr f).Epi) (hm : (W.η.arr g).Mono) :
-    W.loss (g ⊚ f) = W.loss f + W.loss g := by
-  rw [← W.cutLoss_full_bot (hg.comp hf) hd, W.cutLoss_comp (hf.tgt.trans hg.src.symm),
-    Arr.comap_bot, hm.ker, sup_bot_eq, Arr.map_full (W.η.arr_on hf).src, he.im,
-    (W.η.arr_on hf).tgt, W.cutLoss_full_bot hf hb, W.cutLoss_full_bot hg hd]
-
 namespace Isogeny
 variable {W}
 
 theorem loss (h : W.Isogeny A B f) : W.loss f = W.d B - W.d A := by
   rw [W.loss_of_mono h.on h.target h.mono, h.generic.epi.im, (W.η.arr_on h.on).tgt, deg_full]
-
-theorem loss_eq_zero (h : W.Isogeny A B f) : W.loss f = 0 ↔ f.Iso := by
-  rw [W.loss_eq_zero_iff_epi h.on h.target h.generic.epi]
-  exact ⟨fun e => ⟨h.mono, e⟩, Arr.Iso.epi⟩
-
-theorem loss_comp (hg : W.Isogeny B D g) (hf : W.Isogeny A B f) :
-    W.loss (g ⊚ f) = W.loss f + W.loss g :=
-  W.loss_comp_eq_add hf.on hg.on hf.target hg.target hf.generic.epi hg.generic.mono
 
 end Isogeny
 end OAI.NumberTheory.BSD.RADCOM.Coh

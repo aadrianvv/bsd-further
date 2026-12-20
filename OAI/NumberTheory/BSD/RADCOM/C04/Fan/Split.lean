@@ -61,10 +61,6 @@ theorem of_le_left (hl : x ⊓ y ≤ u) (hx : u ≤ x) : SplitsAt x y u :=
 theorem of_le_right (hl : x ⊓ y ≤ u) (hy : u ≤ y) : SplitsAt x y u :=
   mk' hl ((le_inf le_rfl hy).trans le_sup_right)
 
-theorem left (x y : L) : SplitsAt x y x := of_le_left inf_le_left le_rfl
-
-theorem right (x y : L) : SplitsAt x y y := of_le_right inf_le_right le_rfl
-
 section
 variable (h : SplitsAt x y u)
 include h

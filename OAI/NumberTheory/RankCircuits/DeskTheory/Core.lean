@@ -63,9 +63,6 @@ lemma H_inj {f : α → A} (h : Function.Injective f) : x.H f = x.e :=
 
 lemma H_le (f : α → A) : x.H f ≤ Config.rangeLog f := Flow.Laws.size x.ctx f
 
-lemma e_le : x.e ≤ Real.log (Nat.card α) := by
-  simpa [Config.rangeLog] using x.H_le id
-
 end
 
 section
@@ -76,9 +73,6 @@ lemma liquid_mono : Monotone x.liquid :=
 
 lemma ht_le (t : Ticket K α) : x.ht ≤ x.liquid t :=
   x.liquid_mono (show 0 ≤ t from fun _ => Test.nonneg)
-
-lemma liquid_nonneg (t) : 0 ≤ x.liquid t :=
-  x.ht_nonneg.trans (x.ht_le t)
 
 end
 
@@ -100,17 +94,9 @@ lemma Vanish.carry (h : x.Vanish f) (hc : x.Carries f y g) : y.Vanish g :=
 lemma Wall.carry (h : x.Wall F n f) (hc : x.Carries f y g) : y.Wall F n g :=
   fun v U i j k a => (hc v).zero F U i j a (h v U i j k a)
 
-lemma Confinement.carry (h : x.Confinement F n f) (hc : x.Carries f y g) :
-    y.Confinement F n g :=
-  fun v U i j k a => (hc v).zero F U i j.hBd a (h v U i j k a)
-
 lemma Vanish.comp (h : x.Vanish f) (a : A → B) : x.Vanish (a ∘ f) :=
   fun v F U i j b => h v F U i j (b ∘ a)
 lemma Wall.comp (h : x.Wall F n f) (a : A → B) : x.Wall F n (a ∘ f) :=
-  fun v U i j k b => h v U i j k (b ∘ a)
-
-lemma Confinement.comp (h : x.Confinement F n f) (a : A → B) :
-    x.Confinement F n (a ∘ f) :=
   fun v U i j k b => h v U i j k (b ∘ a)
 
 lemma forward (x : Desk P α) [Probing P] (v) : (x.world v).Forward :=
@@ -133,9 +119,6 @@ lemma joint_H (h : Merge c x) (z : Ctx P.flow) (f : c.Ω × z.Ω → A) :
 
 lemma dom (h : Merge c x) (f : c.Ω → A) : x.ctx.Dom f c f :=
   ⟨subset_rfl, fun z _ _ => (h.joint_H z _).le⟩
-
-lemma dom' (h : Merge c x) (f : c.Ω → A) : c.Dom f x.ctx f :=
-  ⟨subset_rfl, fun z _ _ => (h.joint_H z _).ge⟩
 
 end Merge
 
@@ -160,53 +143,6 @@ lemma liquid' (h : Kernel x f k r) (t : Ticket K α) :
 lemma ht' (h : Kernel x f k r) : k.ht + r ≤ x.ht := h.liquid' 0
 
 end Kernel
-
-/-- Relabeling on an alphabet equivalence (new-to-old direction). -/
-abbrev relabelCtx (x : Desk P α) (e : β ≃ α) : Ctx P.flow :=
-  { x.ctx with Ω := β, symbols := e.trans x.ctx.symbols }
-
-namespace Desk
-
-variable [Grading P] (x : Desk P α) (e : β ≃ α)
-
-def relabel : Desk P β :=
-  (Grading.merge (relabelCtx x e)).choose
-
-lemma relabel_merge : Merge (relabelCtx x e) (x.relabel e) :=
-  (Grading.merge _).choose_spec
-
-lemma carry_relabel : x.Carries id (x.relabel e) e :=
-  (x.relabel_merge e).carry ()
-
-lemma liquid_relabel (t : Ticket K α) :
-    (x.relabel e).liquid (fun w => (t w).pull e) ≤ x.liquid t := by
-  simpa only [Fintype.sum_unique] using! (x.relabel_merge e).liquid (fun _ => t)
-
-lemma ht_relabel : (x.relabel e).ht ≤ x.ht := x.liquid_relabel e 0
-
-lemma H_relabel (f : α → A) : (x.relabel e).H (f ∘ e) = x.H f :=
-  ((x.relabel_merge e).H _).trans
-    (Flow.Laws.reindex (relabelCtx x e) x.ctx (Equiv.refl _) e
-      (fun _ => rfl) (fun _ _ => rfl) none 0 (.exact 1 f))
-
-lemma e_relabel : (x.relabel e).e = x.e :=
-  ((x.relabel e).H_inj e.injective).symm.trans (x.H_relabel e id)
-
-lemma relabel_joint (z : Ctx P.flow) (f : α → z.Ω → A) :
-    ((x.relabel e).ctx.prod z).ent (fun p => f (e p.1) p.2) =
-      (x.ctx.prod z).ent (fun p => f p.1 p.2) := by
-  refine ((x.relabel_merge e).joint_H z _).trans ?_
-  exact Flow.Laws.reindex ((relabelCtx x e).prod z) (x.ctx.prod z)
-    (Equiv.refl _) (e.prodCongr (.refl _)) (fun _ => rfl)
-    (by rintro (_|_) _ <;> rfl) none 0 (.exact 1 (fun p => f p.1 p.2))
-
-lemma relabel_dom : (x.relabel e).Dom e x id :=
-  ⟨by simp, fun z _ f => (x.relabel_joint e z f).le⟩
-
-lemma dom_relabel : x.Dom id (x.relabel e) e :=
-  ⟨by simp, fun z _ f => (x.relabel_joint e z f).ge⟩
-
-end Desk
 
 end DeskTheory
 end OAI.NumberTheory.RankCircuits

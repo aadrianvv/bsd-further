@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Rix
 public import Mathlib.RingTheory.Ideal.Span
@@ -49,10 +50,6 @@ structure Bi (x y : R) : Prop where
   rintro z ⟨a,e⟩
   obtain ⟨b,rfl⟩ := h.cancel (show x ∣ y*a from e ▸ dvd_mul_right ..)
   exact ⟨b, h.left.left (by linear_combination e)⟩
-
-lemma Bi.dvd (h : Bi x y) (hx : x ∣ z) (hy : y ∣ z) : x*y ∣ z := by
-  obtain ⟨a,rfl⟩ := hx
-  exact mul_dvd_mul dvd_rfl (h.symm.cancel hy)
 
 lemma Bi.box_cancel (h : Bi x y) : y*z ∈ box x (y*a) ↔ z ∈ box x a := by
   refine ⟨fun H => ?_, mul_box y⟩

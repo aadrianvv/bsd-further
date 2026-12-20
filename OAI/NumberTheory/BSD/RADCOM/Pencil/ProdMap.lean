@@ -38,8 +38,6 @@ theorem Fine.board [C.Linear KB] (hf : F.Fine) : Board F.supp F.dom :=
 
 namespace Board
 
-theorem nonempty (h : Board S D) : D.Nonempty := h.cofinal.nonempty
-
 theorem boxDom (h : Board S D) (h' : Board U E) (hd : Disjoint S U) :
     Board (S ∪ U) (Pen.boxDom D E) :=
   ⟨h.toWidths.boxDom h'.toWidths, h.cofinal.boxDom h'.cofinal hd⟩
@@ -47,9 +45,6 @@ theorem boxDom (h : Board S D) (h' : Board U E) (hd : Disjoint S U) :
 theorem inter (h : Board S D) (h' : Domain S E) (n : E.Nonempty) :
     Board S (D ∩ E) :=
   ⟨h.toWidths.of_subset Set.inter_subset_left, h.cofinal.inter_domain h' n⟩
-
-theorem mono (h : Board S D) (h' : Widths S E) (sub : D ⊆ E) : Board S E :=
-  ⟨h', h.cofinal.mono sub⟩
 
 end Board
 
@@ -84,11 +79,6 @@ theorem inter (j : H.Joint F G) (k : K.Joint F' G') :
     boxDom (F.dom ∩ F'.dom) (G.dom ∩ G'.dom) ⊆ H.dom ∩ K.dom := by
   rintro _ ⟨u,hu,v,hv,rfl⟩
   exact ⟨j.mem hu.1 hv.1, k.mem hu.2 hv.2⟩
-
-theorem located (j : H.Joint F G) (k : K.Joint F' G')
-    (hk : Widths K.supp K.dom) (hf : F.Located F') (hg : G.Located G') :
-    H.Located K :=
-  (k.board hf hg).mono (hk.of_subset Set.inter_subset_right) (j.inter k)
 
 end Joint
 
@@ -135,13 +125,6 @@ theorem prodIso (j : H.Joint F G) (k : K.Joint F' G')
       H.jointMap K F G F' G' a b (u+v) = a u * b v :=
   (j.mulIsoBox k ha hb).extend hf.toWidths hg.toWidths k.disjoint hh hk
     (j.inter k) (k.board hf hg).cofinal
-
-theorem eq (j : H.Joint F G) (k : K.Joint F' G')
-    (hk : K.Lex) (hf : F.Located F') (hg : G.Located G')
-    (ha : H.Hom K a) (hb : H.Hom K b)
-    (he : ∀ ⦃u v⦄, u ∈ F.dom ∩ F'.dom → v ∈ G.dom ∩ G'.dom → a (u+v) = b (u+v)) :
-    Set.EqOn a b (H.dom ∩ K.dom) :=
-  ha.eq_of_box hb hk (j.inter k) (k.board hf hg).cofinal fun _ hu _ => he hu
 
 /-- Comparison iso between two joints, trivial on split widths. -/
 theorem compare (j : H.Joint F G) (k : K.Joint F G)
@@ -194,13 +177,6 @@ theorem prodIso (hh : H.Lex) (hk : K.Lex) (ha : F.Iso F' a) (hb : G.Iso G' b) :
     exact p.toJoint.prodIso q.toJoint hh hk lf lg ha hb
   · exact ⟨IsoOn.of_vacuous n, fun _ _ hu hv =>
       (n ⟨_,p.inter q.toJoint (mem_boxDom hu hv)⟩).elim⟩
-
-theorem eq (hk : K.Lex) (ha : H.Hom K a) (hb : H.Hom K b)
-    (he : ∀ ⦃u v⦄, u ∈ F.dom ∩ F'.dom → v ∈ G.dom ∩ G'.dom → a (u+v) = b (u+v)) :
-    Set.EqOn a b (H.dom ∩ K.dom) := by
-  intro u hu
-  obtain ⟨lf,lg⟩ := p.factors_located q hf hg hf' hg' sf sg ⟨_,hu⟩
-  exact p.toJoint.eq q.toJoint hk lf lg ha hb he hu
 
 end Product
 
@@ -273,17 +249,6 @@ theorem Joint.swap (j : H.Joint F G) (k : K.Joint G F)
   exact i.extend hf.toWidths hg.toWidths j.disjoint hh hk
     (Set.subset_inter j.subset (by rw [boxDom_comm]; exact k.subset))
     (by rw [boxDom_comm]; exact (k.board hg hf).cofinal)
-
-theorem Product.swap (p : H.Product F G) (k : K.Joint G F)
-    (hh : H.Lex) (hk : K.Lex) (hf : Domain F.supp F.dom) (hg : Domain G.supp G.dom) :
-    H.Iso K (H.jointSwap K F G) ∧
-      ∀ ⦃u v⦄, u ∈ F.dom → v ∈ G.dom →
-      H.jointSwap K F G (u+v) = (F.obj u).swap (G.obj v) := by
-  by_cases n : H.dom.Nonempty
-  · obtain ⟨nf,ng⟩ := p.nonempty_iff.mp n
-    exact p.toJoint.swap k hh hk (hf.board nf) (hg.board ng)
-  · exact ⟨IsoOn.of_vacuous (fun h => n (h.mono Set.inter_subset_left)),
-      fun _ _ hu hv => (n ⟨_,p.mem hu hv⟩).elim⟩
 
 end
 

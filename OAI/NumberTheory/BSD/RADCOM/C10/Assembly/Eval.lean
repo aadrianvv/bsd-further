@@ -81,9 +81,6 @@ theorem shows_bot : g.Shows C y ⊥ := ⟨⊥, g.eval_bot _⟩
 namespace Shows
 variable {g y} {A B : G.Cut}
 
-theorem le (h : g.Shows C y A) : A ≤ (g.host C y).full := by
-  obtain ⟨_, rfl⟩ := h; exact g.eval_le ..
-
 theorem inf (h : g.Shows C y A) (h' : g.Shows C y B) : g.Shows C y (A ⊓ B) := by
   obtain ⟨_, rfl⟩ := h; obtain ⟨_, rfl⟩ := h'
   exact ⟨_, g.eval_inf ..⟩

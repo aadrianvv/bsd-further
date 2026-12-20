@@ -49,14 +49,6 @@ theorem volume_subset {T : HFinset hPrimes} [z.G.Light T] (sub : T ⊆ S) :
 
 variable [z.G.Light S]
 
-theorem volume_inside {l r} (c : (n.wide L H).Cell l r) :
-    (Scale.sumOn (n.inside L H S l r)
-      fun p => (z.Lens (n.low L H p) (n.high L H p) p).dim).val -
-      L.nuOn (n.pick L.a l) (n.pick L.b r) * H.muOn (n.pick l H.a) (n.pick r H.b)
-    ≼ hitVolume L H * n.error L H := by
-  have sub : n.inside L H S l r ⊆ S := fun _ hp => (HitSide.mem_inside.mp hp).1
-  trop [lc.volume_subset sub,lc.toStencil.dim_inside c,lc.vol_regular,lc.err_regular]
-
 theorem volume_total :
     (Scale.sumOn S fun p => (z.Lens (n.low L H p) (n.high L H p) p).dim).val -
         hitVolume L H ≼ hitVolume L H * n.error L H := by

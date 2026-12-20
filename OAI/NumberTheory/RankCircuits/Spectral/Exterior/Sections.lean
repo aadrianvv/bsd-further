@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Pencil
@@ -54,8 +55,6 @@ def space (T : Theta) (D : Matrix ι ι ℤ) (z : ι → Z) :
   add_mem' := Sec.add
   zero_mem' := sec_zero
   smul_mem' _ _ h := Sec.smul h _
-
-theorem mem_space : f ∈ space T D z ↔ Sec T D z f := Iff.rfl
 
 theorem space_mul : space T D z * space T E w ≤ space T (D+E) (z+w) :=
   Submodule.mul_le.mpr fun _ hf _ hg => Sec.mul hf hg

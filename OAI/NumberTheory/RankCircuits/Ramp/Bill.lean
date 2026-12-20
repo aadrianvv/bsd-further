@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.UI
@@ -45,15 +46,6 @@ theorem trans (hx : Bill X Y c) (hy : Bill Y Z c) : Bill X Z c := by
 theorem weaken {d : ℝˢ} (h : Bill X Y c) (w : c ≼ d) : Bill X Y d := by
   intro a p q
   trop [h p]
-
-theorem right (h : Bill X Y c) (Z : V.Pt) : Bill (X+Z) (Y+Z) c := by
-  intro a p q
-  have k : Z.tail Z 0 = 0 := by
-    rw [tail_eq_zero, shift_zero]
-  have r := X.tail_add Y Z Z (-a) 0
-  have s := Y.tail_add X Z Z (-a) 0
-  rw [k,add_zero,add_zero] at r s
-  rtrop [h p q]
 
 theorem chord {t : g.R} {d : ℝˢ}
     (h : Bill X Y c) (p : 0 ≤ t) (u : t ≤ 1)

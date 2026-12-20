@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Win.Potential
 
@@ -70,10 +71,6 @@ variable {W : Ballot σ}
 /-- Orthogonality through a ticket (inclusive). -/
 def Silent (W : Ballot σ) (i : Ticket P) (x : W.Q.Cut A) : Prop :=
   ∀ j ≤ i, W.err j x = 0
-
-lemma Silent.mono {i} {x : W.Q.Cut A} (hx : W.Silent i x) {j} (le : j ≤ i) :
-    W.Silent j x :=
-  fun k hk => hx k (hk.trans le)
 
 lemma silent_cut (W : Ballot σ) (i) (x : P.Cut A) : W.Silent i (W.e.cut x) := by
   intro j _

@@ -49,9 +49,6 @@ lemma sum_mass_of [Nonempty A] (f : A → α) {s : Finset α} (hs : ∀ a, f a �
   let := Fintype.ofFinite A
   simpa using (expect_of_mass f (fun _ => 1) hs).symm
 
-lemma sum_mass [Nonempty A] [Fintype α] (f : A → α) : ∑ i, mass f i = 1 :=
-  sum_mass_of f (fun _ => mem_univ _)
-
 lemma prob_or (p q : A → Prop) :
     prob (fun a => p a ∨ q a) ≤ prob p + prob q := by
   let := Fintype.ofFinite A
@@ -176,13 +173,6 @@ lemma Uniform.comp {g : α → β} (hg : Uniform g) (hf : Uniform f) :
   have := hg.finite
   exact uniform_iff_mass.mpr fun i => (hf.mass_comp g i).trans (hg.mass_eq i)
 
-lemma Uniform.of_comp {g : α → β} (hg : Uniform (fun a => g (f a))) (hf : Uniform f) :
-    Uniform g := by
-  have := hf.finite
-  have := hf.nonempty
-  have := hg.finite
-  exact uniform_iff_mass.mpr fun i => (hf.mass_comp g i).symm.trans (hg.mass_eq i)
-
 /-- Uniform input change preserves entropy. -/
 lemma Uniform.info_comp (h : Uniform f) (g : α → β) :
     info (fun a => g (f a)) = info g := by
@@ -192,11 +182,6 @@ lemma Uniform.info_comp (h : Uniform f) (g : α → β) :
   rw [info_eq_expect, info_eq_expect]
   simp_rw [h.mass_comp g]
   exact h.expect (fun a => -log (mass g (g a)))
-
-lemma Uniform.info_eq (h : Uniform f) : info f = log (Nat.card α) := by
-  have := h.finite
-  let := Fintype.ofFinite A
-  simp [info_eq_expect, h.mass_eq]
 
 end
 
@@ -273,9 +258,6 @@ def chart : A ≃ α × Slack A α :=
     (Equiv.sigmaCongrRight h.fiberChart).trans (Equiv.sigmaEquivProd _ _)
 
 @[simp] lemma chart_fst (x : A) : (h.chart x).1 = f x := rfl
-
-lemma apply_chart_symm (x : α × Slack A α) : f (h.chart.symm x) = x.1 := by
-  rw [← h.chart_fst, Equiv.apply_symm_apply]
 
 end Uniform
 

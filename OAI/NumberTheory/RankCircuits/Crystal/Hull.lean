@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import OAI.NumberTheory.RankCircuits.Crystal.Series
@@ -28,14 +29,6 @@ theorem trans (hf : Hull p D f) (step : ∀ {a}, D a → Hull p E a) : Hull p E 
 theorem mono (hf : Hull p D f) (step : ∀ {a}, D a → E a) : Hull p E f :=
   hf.trans fun h => .basic (step h)
 
-theorem neg (hf : Hull p D f) : Hull p D (-f) := by simpa using hf.smul p.b1.neg
-theorem sub (hf : Hull p D f) (hg : Hull p D g) : Hull p D (f-g) := by
-  rw [sub_eq_add_neg]; exact hf.add hg.neg
-
-theorem sum {ι : Type*} {s : Finset ι} {u : ι → X → ℂ} (h : ∀ i ∈ s, Hull p D (u i)) :
-    Hull p D (∑ i ∈ s, u i) :=
-  Finset.sum_induction _ _ (fun _ _ => Hull.add) .zero h
-
 theorem mul_left (hf : Hull p D f) (step : ∀ {a}, D a → Hull p E (a*g)) :
     Hull p E (f*g) := by
   induction hf with
@@ -63,22 +56,6 @@ theorem bound {i} (hf : Hull p D f) {x} (step : ∀ {a}, D a → p.B i (a x)) : 
   | smul _ h j => exact h.lmul j
 
 variable {R : Type*} [AddCommMonoid R] [Preorder R] [CanonicallyOrderedAdd R] [IsOrderedAddMonoid R]
-
-theorem series (hf : Hull p D f) {S : Series p X R} {d}
-    (step : ∀ {a}, D a → S.At d a) : S.At d f := by
-  induction hf with
-  | zero => exact Series.at_zero
-  | basic h => exact step h
-  | add _ _ j k => exact j.add k
-  | smul _ h j => exact j.smul h
-
-theorem pack (hf : Hull p D f) {S : Series p X R} {d b}
-    (h₀ : S.Pack d b 1) (step : ∀ {a}, D a → S.Pack d b a) : S.Pack d b f := by
-  induction hf with
-  | zero => simpa using h₀.smul (p.b0 _)
-  | basic h => exact step h
-  | add _ _ j k => exact j.add k
-  | smul _ h j => exact j.smul h
 
 theorem pull (hf : Hull p D f) (k : Y → X) {U}
     (step : ∀ {a}, D a → Hull p U (a ∘ k)) : Hull p U (f ∘ k) := by
@@ -126,14 +103,6 @@ theorem Hull.through (hf : Hull p D f) : Through p i D f := ⟨_, hf, fun _ => .
 
 namespace Through
 
-theorem mono (hf : Through p i D f) (step : ∀ {a}, D a → E a) : Through p i E f :=
-  let ⟨_,h,hf⟩ := hf
-  ⟨_, h.mono step,hf⟩
-
-theorem haze (hf : Through p i D f) (h : j ≤ i) : Through p j D f :=
-  let ⟨_,k,hf⟩ := hf
-  ⟨_, k,fun x => (hf x).mono h⟩
-
 theorem zero : Through p i D 0 := Hull.zero.through
 
 theorem tiny (h : ∀ x, p.B i (f x)) : Through p i D f :=
@@ -162,24 +131,6 @@ theorem trans (hf : Through p i D f) (step : ∀ {a}, D a → Through p i E a) :
   | basic h => exact step h
   | add _ _ u v => exact u.add v
   | smul _ h u => exact u.smul h
-
-theorem pull_mul (hf : Through p i D f) (k : Y → X) {U} {g : Y → ℂ}
-    (hg : ∀ y, p.B 0 (g y))
-    (step : ∀ {a}, D a → Through p i U ((a ∘ k) * g)) : Through p i U ((f ∘ k) * g) := by
-  obtain ⟨u,h,v⟩ := hf
-  refine near (f:= (u ∘ k)*g) ?_ (fun y => (v _).mul (hg y))
-  clear v
-  induction h with
-  | zero =>
-    change Through p i U (0*g)
-    rw [zero_mul]; exact zero
-  | basic h => exact step h
-  | @add u v _ _ j l =>
-    change Through p i U (((u ∘ k)+(v ∘ k))*g)
-    rw [add_mul]; exact j.add l
-  | @smul u a _ h j =>
-    change Through p i U ((a • (u ∘ k))*g)
-    rw [smul_mul_assoc]; exact j.smul h
 
 end Through
 end OAI.NumberTheory.RankCircuits.Crystal

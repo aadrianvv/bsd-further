@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Mask
 
@@ -171,9 +172,6 @@ lemma Entails.push (h : u.Entails P x) (e : u.Extends v φ) :
   intro w ψ g hp
   rw [issue_issue]
   exact h (e.trans g) hp
-
-lemma Entails.free (h : u.Entails P x) (hp : P u) : Free x u.r := by
-  simpa using h (.refl _) hp
 
 
 namespace Seal

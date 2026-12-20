@@ -24,8 +24,6 @@ variable (p q : HPanel (Dot E))
 
 theorem inset_zero : inset (E:=E) 0 = 0 := by standardize; simp; rfl
 
-theorem inset_swap : inset p.swap = (inset p).swap := by standardize; rfl
-
 theorem inset_d : hdist (inset p) (inset q) = hdist p q := by
   standardize; simp [Panel.dist_eq,Panel.dsq,dsq_block]
 

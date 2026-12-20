@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Overlap
 public import OAI.NumberTheory.EllipticRank.SAM.Walls
@@ -60,8 +61,6 @@ theorem split (p q) : s.mass F (p ∩ₚ q) + s.mass F (p ∩ₚ ¬ₚq) ≤ s.m
 
 /-- Mass loss splitting the full domain in two. -/
 def crossing (p : IPred A) := F.tr - s.mass F p - s.mass F (¬ₚp)
-
-@[legal] theorem legal_crossing : Legal s.crossing := by unfold crossing; legal
 
 /-- Local split costs no more, by supermodularity. -/
 theorem split_fee (p q) :

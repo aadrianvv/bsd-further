@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
@@ -121,9 +122,6 @@ theorem lift_pi (h : (Obj.pi A).Sub → G.R) (f : ∀ i, (A i).Sub → G.R)
     · rw [← Sub.pi_top l,e _ (by legal)]
     · rw [← Sub.pi_bot (A:=A),e _ (by legal)]
   all_goals legal
-
-theorem tr_pi : (pi x l lx).tr = Scale.sum fun i => (x i).tr :=
-  lift_pi _ _ fun u _ => Sub.dim_pi u
 
 theorem moment_pi (u : ∀ i, (A i).Sub) (lu : Legal u := by legal) :
     (pi x l lx).moment (Sub.pi u) = Scale.sum fun i => (x i).moment (u i) := by

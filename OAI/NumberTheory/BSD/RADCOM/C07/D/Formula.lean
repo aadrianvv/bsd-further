@@ -59,11 +59,6 @@ lemma mem_vars_bind (f : α → PosExpr β) (e : PosExpr α) (b : β) :
   ext
   simp [map, mem_vars_bind, eq_comm]
 
-@[simp] lemma bind_id (e : PosExpr α) : e.bind var = e := by induction e <;> simp [*]
-
-lemma bind_bind (f : α → PosExpr β) (g : β → PosExpr γ) (e : PosExpr α) :
-    (e.bind f).bind g = e.bind (fun a => (f a).bind g) := by induction e <;> simp [*]
-
 section Eval
 
 variable {X : Type*} [Max X] [Min X]
@@ -99,11 +94,6 @@ lemma eval_rel {Y : Type*} [Max Y] [Min Y] (R : X → Y → Prop) (e : PosExpr �
     exact hsup (he fun a ha => hp a (.inl ha)) (hf fun a ha => hp a (.inr ha))
   | inf _ _ he hf =>
     exact hinf (he fun a ha => hp a (.inl ha)) (hf fun a ha => hp a (.inr ha))
-
-lemma eval_congr (e : PosExpr α) {one zero : X} {p p' : α → X}
-    (hp : Set.EqOn p p' e.vars) :
-    e.eval one zero p = e.eval one zero p' := by
-  refine e.eval_rel Eq rfl rfl ?_ ?_ (fun _ h => hp h) <;> rintro _ _ _ _ rfl rfl <;> rfl
 
 /-- Evaluate as vanishing conditions in primal. The first argument
 `hi` is the largest permitted primal kernel, the second the smallest. -/
@@ -144,7 +134,6 @@ variable (p : α → Prop)
 
 @[simp] lemma interpret_var (a : α) : (var a).interpret p ↔ p a := .rfl
 @[simp] lemma interpret_top : interpret p top := trivial
-@[simp] lemma interpret_bot : ¬ interpret p bot := id
 @[simp] lemma interpret_sup (e f : PosExpr α) :
     (sup e f).interpret p ↔ e.interpret p ∨ f.interpret p := .rfl
 @[simp] lemma interpret_inf (e f : PosExpr α) :

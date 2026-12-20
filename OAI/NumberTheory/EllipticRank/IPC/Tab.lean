@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Slide
@@ -25,12 +26,6 @@ structure Tab (τ : E.Trace) (G X : Exact E.Ω) (x : ℝ) : Prop where
 namespace Tab
 
 variable {τ : E.Trace} {G X Y Z : Exact E.Ω} {x y : ℝ} {F : Type} {f : E.Ω → F}
-
-lemma mono (h : Tab τ G X x) (l : x ≤ y) : Tab τ G X y :=
-  ⟨h.good,h.bid.mono l,h.known⟩
-
-lemma down (h : Tab τ G X x) (l : Y ≤ X) : Tab τ G Y x :=
-  ⟨h.good,h.bid.down l,h.known.down l⟩
 
 lemma append (h : Tab τ G X x) (m : τ.May Y Z y) (l : Z ≤ X)
     (k : τ.Knows Y G) : Tab τ G (X + Y) (x+y) :=

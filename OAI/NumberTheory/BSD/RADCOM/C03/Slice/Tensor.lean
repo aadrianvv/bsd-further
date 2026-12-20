@@ -73,16 +73,6 @@ variable (x : W.Reg A X) (x' : W.Reg A X') (y : W.Reg B Y) (y' : W.Reg B Y')
   (a : X ≤ X') (b : Y ≤ Y')
 include x x' y y' a b
 
-theorem sat_ells :
-    W.sat (A*B) (X*Y' ⊔ X'*Y) = W.sat A X * W.sat B Y' ⊔ W.sat A X' * W.sat B Y := by
-  have p := x.slice x' a
-  have q := y.slice y' b
-  have h := (p.mul q).sat_lo
-  rw [p.eta_mul q,p.eta.lo_mul q.eta,p.valid.lo_mul q.valid,
-    x.eta_lo_slice x' a,x.eta_hi_slice x' a,y.eta_lo_slice y' b,y.eta_hi_slice y' b,
-    x.lo_slice x' a,x'.hi_slice,y.lo_slice y' b,y'.hi_slice] at h
-  exact h
-
 theorem deg_ells :
     W.deg (A*B) (X*Y' ⊔ X'*Y) =
       W.deg (A*B) (X*Y') + W.deg (A*B) (X'*Y) - W.deg (A*B) (X*Y) := by
@@ -98,11 +88,6 @@ omit [W.Strict] in
 theorem inf_ells : X*Y' ⊓ X'*Y = X*Y := by
   rw [Cut.mul_inf_mul_cut x.le x'.le y'.le y.le, inf_eq_left.mpr a, inf_eq_right.mpr b]
 
-theorem inf_ells_sat :
-    W.sat A X * W.sat B Y' ⊓ W.sat A X' * W.sat B Y = W.sat A X * W.sat B Y := by
-  rw [← x.sat_mul y', ← x'.sat_mul y, ← x.sat_mul y,
-    ← (x.mul y').sat_inf (x'.mul y), x.inf_ells x' y y' a b]
-
 end Reg
 
 namespace Saturated
@@ -111,20 +96,6 @@ variable [W.Strict] {X X' Y Y' : W.C.Cut}
   (y : W.Saturated B Y) (y' : W.Saturated B Y')
   (a : X ≤ X') (b : Y ≤ Y') (ha : W.Bundle A) (hb : W.Bundle B)
 include x x' y y' a b ha hb
-
-theorem ells : W.Saturated (A*B) (X*Y' ⊔ X'*Y) := by
-  have p := ha.reg x.le
-  have p' := ha.reg x'.le
-  have q := hb.reg y.le
-  have q' := hb.reg y'.le
-  have h := ((p.mul q').sup (p'.mul q)).saturated
-  rwa [p.sat_ells p' q q' (W.η.cut_mono a) (W.η.cut_mono b), x.sat_eq rfl,
-    x'.sat_eq rfl, y.sat_eq rfl, y'.sat_eq rfl] at h
-
-theorem inf_ells : X*Y' ⊓ X'*Y = X*Y := by
-  have h := (ha.reg x.le).inf_ells_sat (ha.reg x'.le) (hb.reg y.le) (hb.reg y'.le)
-    (W.η.cut_mono a) (W.η.cut_mono b)
-  rwa [x.sat_eq rfl, x'.sat_eq rfl, y.sat_eq rfl, y'.sat_eq rfl] at h
 
 end Saturated
 end OAI.NumberTheory.BSD.RADCOM.Coh

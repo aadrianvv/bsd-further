@@ -68,9 +68,6 @@ variable [CommRing R] [Fintype n]
 lemma srow_mul (x : Matrix n p R) (i) : srow (f*x) i = srow f i * x := rfl
 lemma scol_mul (x : Matrix p n R) (i) : scol (x*g) i = x * scol g i := rfl
 
-lemma srows_mul (x : Matrix n p R) : srows u * x = srows (fun i => u i * x) := rfl
-lemma mul_scols (x : Matrix p n R) : x * scols v = scols (fun i => x * v i) := rfl
-
 end
 
 variable [CommRing R] [Fintype ι] [∀ i, Fintype (m i)]
@@ -168,12 +165,6 @@ lemma scols_mem {f : ∀ i, Matrix n (m i) X.Fn} (hf : ∀ i, f i ∈ (V i).hom 
 lemma srows_mem {f : ∀ i, Matrix (m i) n X.Fn} (hf : ∀ i, f i ∈ W.hom (V i)) :
     Mat.srows f ∈ W.hom (sigma V) := mem_sigma_right.mpr hf
 
-lemma scol_one_mem (V : ∀ i, Bundle X (m i)) (i) :
-    Mat.scol 1 i ∈ (V i).hom (sigma V) := mem_sigma_left.mp (one_mem _) i
-
-lemma srow_one_mem (V : ∀ i, Bundle X (m i)) (i) :
-    Mat.srow 1 i ∈ (sigma V).hom (V i) := mem_sigma_right.mp (one_mem _) i
-
 lemma blockDiagonal_mem [∀ i, Fintype (l i)] [∀ i, DecidableEq (l i)]
     {U : ∀ i, Bundle X (l i)} {f : ∀ i, Matrix (l i) (m i) X.Fn}
     (hf : ∀ i, f i ∈ (V i).hom (U i)) :
@@ -190,14 +181,6 @@ lemma Frame.sigma {e : ∀ i, Matrix (m i) (m i) X.Fn} (h : ∀ i, (V i).Frame (
   unit := Mat.blockDiagonal_unit _ (fun i => (h i).unit)
 
 variable (V W)
-
-def sigmaLeftEquiv : (sigma V).hom W ≃ₗ[X.Reg] (∀ i, (V i).hom W) where
-  toFun f i := ⟨_, mem_sigma_left.mp f.property i⟩
-  invFun f := ⟨_, scols_mem (fun i => (f i).property)⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
 
 def sigmaRightEquiv : W.hom (sigma V) ≃ₗ[X.Reg] (∀ i, W.hom (V i)) where
   toFun f i := ⟨_, mem_sigma_right.mp f.property i⟩
@@ -245,9 +228,6 @@ lemma lines_act {S} (t : X.Test S) :
 
 lemma pull_lines (u : Y ⟶ X) :
     (lines L).pull u = lines (fun i => (L i).pull u) := rfl
-
-lemma base_lines (φ : A →+* B) :
-    (lines L).base φ = lines (fun i => (L i).base φ) := rfl
 
 lemma lines_zero : lines (fun _ : ι => (0 : Line X)) = free X ι := by
   simp only [lines, Line.bundle_zero, sigma_free, reindex_free]

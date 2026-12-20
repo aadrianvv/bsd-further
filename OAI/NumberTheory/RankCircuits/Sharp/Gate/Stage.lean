@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Planes
@@ -68,9 +69,6 @@ variable {K : Type} [Field K] {R : Stage K} {x y : R.A} {f g : R.I → R.A}
 def Regular (R : Stage K) (j : R.A → R.A) : Prop :=
   ∀ ⦃f x⦄, R.Tot f x → R.Tot (fun i => j (f i)) (j x)
 
-lemma Tot.map (h : R.Tot f x) {j} (hj : R.Regular j) : R.Tot (fun i => j (f i)) (j x) :=
-  hj h
-
 namespace Tot
 
 lemma eq_of (h : R.Tot f x) (h' : R.Tot g y) (e : ∀ i, f i = g i) : x = y :=
@@ -84,17 +82,11 @@ lemma add (h : R.Tot f x) (h' : R.Tot g y) : R.Tot (fun i => f i + g i) (x+y) :=
 
 lemma right (h : R.Tot f x) (y) : R.Tot (fun i => f i*y) (x*y) := R.right h y
 
-lemma left (h : R.Tot f x) (y) : R.Tot (fun i => y*f i) (y*x) := by
-  simpa only [mul_comm _ y] using R.right h y
-
 lemma neg (h : R.Tot f x) : R.Tot (fun i => -f i) (-x) := by
   simpa only [mul_neg_one] using R.right h (-1)
 
 lemma sub (h : R.Tot f x) (h' : R.Tot g y) : R.Tot (fun i => f i - g i) (x-y) := by
   simpa only [sub_eq_add_neg] using h.add h'.neg
-
-lemma smul (h : R.Tot f x) (c : K) : R.Tot (fun i => c • f i) (c • x) := by
-  simpa only [Algebra.smul_def] using h.left (algebraMap K R.A c)
 
 lemma slice (h : R.Tot f x) (j) :
     R.Tot (fun i => R.slice j (f i)) (R.slice j x) :=
@@ -188,12 +180,6 @@ lemma sum (P : R.Port) {J : Type*} {f : J → R.A} {s : Finset J}
 lemma of_slice (P : R.Port) {x : R.A} (h : ∀ i, P (R.slice i x)) : P x :=
   P.total (R.slices x) h
 
-lemma Safe.neg {l} (h : P.Safe l) : P.Safe (-l) := by
-  intro x hx t
-  have e : R.high l (-t) x + R.high (-l) t x = x := by simpa using R.high_split l (-t) x
-  rw [eq_sub_of_add_eq' e]
-  exact hx.sub (h hx _)
-
 lemma Product.symm (h : P.Product Q V) : Q.Product P V := by
   intro x y hx hy
   rw [mul_comm]
@@ -209,8 +195,6 @@ instance : Preorder R.Port where
   le_refl _ := fun _ => id
   le_trans _ _ _ h g := fun _ hx => g (h hx)
 
-lemma le_def : P ≤ Q ↔ ∀ ⦃x⦄, P x → Q x := Iff.rfl
-
 instance : OrderTop R.Port where
   top :=
     ⟨fun _ => True, trivial, by intros; trivial, by intros; trivial,
@@ -218,8 +202,6 @@ instance : OrderTop R.Port where
   le_top _ := fun _ _ => trivial
 
 lemma top_all : (⊤ : R.Port).All := fun _ _ _ _ => trivial
-
-lemma top_ideal : (⊤ : R.Port).Ideal := fun _ _ _ => trivial
 
 lemma Ideal.product_top (h : P.Ideal) : P.Product ⊤ P := fun _ y hx _ => h hx y
 
@@ -283,10 +265,6 @@ lemma under_prod (hc : c ≠ 0) (hd : d ≠ 0) :
     (R.under n c).Product (R.under n d) (R.under n (c+d)) :=
   fun _ _ h g h0 =>
     (((under_iff hc).mp h).mul ((under_iff hd).mp g) le_rfl h0).eq
-
-lemma under_scalar : (R.under n c).Scalar := by
-  intro x h t hc
-  rw [map_smul,h hc]
 
 lemma under_safe (hm : ∀ t, (m.tilt R.T t).Compatible n) : (R.under n c).Safe m := by
   intro x h t hc

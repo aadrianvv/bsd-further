@@ -38,9 +38,6 @@ theorem Shift.trans {D'' : WallDom} (s : D.Shift D' A) (t : D'.Shift D'' B) :
 theorem Closed.shift (dc : D.Closed) (hp : D.Step p) : D.Shift D p.wt :=
   ⟨fun h => by rw [add_comm]; exact dc.step h hp, id, id⟩
 
-theorem Closed.neg_shift (dc : D.Closed) (hp : D.Step p) : D.Shift D (-p.wt) :=
-  ⟨fun h => by rw [add_comm, ← sub_eq_add_neg]; exact dc.back h hp, id, id⟩
-
 theorem MarkClosed.shift (pc : D.MarkClosed P) (h : P B) : D.Shift D B :=
   ⟨fun a => by rw [add_comm]; exact pc.valid a h, id, id⟩
 
@@ -62,9 +59,6 @@ namespace MarkMap
 
 @[simp] theorem shift_zero (m : MarkMap T C) : m.shift 0 = m := by
   funext; simp
-
-theorem shift_shift (m : MarkMap T C) (B A : HMat ℕ) : (m.shift B).shift A = m.shift (B + A) := by
-  funext; simp [add_assoc]
 
 theorem Lex.shift (h : m.Lex D' P) (s : D.Shift D' B) : (m.shift B).Lex D P := by
   intro A H x y hA hH hS hp
@@ -190,11 +184,6 @@ theorem Laws.dHom (h : W.Laws D) (hp : D.Step p) :
     W.Hom D (W.shift p.wt) (W.d p) where
   on {A} hA := by rw [shift_X, add_comm]; exact h.on hA hp
   comm hA hq := by rw [shift_d, add_comm p.wt]; exact h.comm hA hq hp
-
-theorem MarkLaws.dIntertwine (h : W.MarkLaws D P m) (hp : D.Step p) :
-    m.Intertwine D P (m.shift p.wt) (W.d p) := by
-  intro A H s hA hH hs
-  rw [MarkMap.shift_apply, add_comm p.wt, h.comm hA hH hs hp]
 
 theorem MarkLaws.markHom (h : W.MarkLaws D P m) {s : T.A} (hb : P B) (hs : s ∈ T.H B) :
     W.Hom D (W.shift B) (fun A => m B A s) where

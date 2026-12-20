@@ -96,10 +96,6 @@ lemma span_lt [Finite σ] (x : σ → ℕ) (s : σ) : x s < 2 ^ span x := by
     exact .inl ⟨i - n, rfl⟩
   · exact .inr ⟨false, funext (fun _ => by simp [Nat.testBit_two_pow_mul, h])⟩
 
-@[wire_rule 10000] lemma Gates.mulTwo (n : ℕ) :
-    Gates (fun x : ℕ => x * 2 ^ n) 0 :=
-  (Gates.twoMul n).congr (fun _ => mul_comm ..)
-
 @[wire_rule 10000] lemma Gates.half : Gates (fun x : ℕ => x / 2) 0 :=
   divTwo 1
 
@@ -295,19 +291,7 @@ variable [Finite σ]
   · wire; oom
   · intro; split <;> omega
 
-@[wire_rule] lemma maxNat (hx : Cost D x k) (hy : Cost D y l) :
-    Cost D (fun s => max (x s) (y s)) (k + l + 32 * max (span x) (span y)) := by
-  apply hx.bind₂ hy
-  refine Cost.congr (x := fun s => if x s < y s then y s else x s) ?_ ?_
-  · wire; oom
-  · intro; split <;> omega
-
 attribute [wire_rule] GE.ge GT.gt
-
-@[wire_rule] lemma succNat (hx : Cost D x k) :
-    Cost D (fun s => Nat.succ (x s)) (k + 16 * max (span x) 1) := by
-  apply addN (x := x) (y := fun _ => 1) _ (fun s => by oom [span_lt x s])
-    (fun s => by oom) hx (const _ _)
 
 end Cost
 

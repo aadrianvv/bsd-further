@@ -12,7 +12,6 @@ import OAI.NumberTheory.BSD.RADCOM.HMat.Tactic
 namespace OAI.NumberTheory.BSD.RADCOM
 open scoped Quaternion
 
-
 namespace HMat
 
 open scoped RealInnerProductSpace
@@ -55,27 +54,6 @@ theorem norm_mono (ha : 0 ≤ A) (h : A ≤ B) : ‖A‖ ≤ ‖B‖ := by
   rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)]
   simp only [← real_inner_self_eq_norm_sq]
   exact (inner_mono_right ha h).trans (inner_mono_left (ha.trans h) h)
-
-theorem On.inner_diagId (ha : A.On s) : ⟪A, diagId s⟫ = A.tr := by
-  rw [inner_eq_tr, mat_diagId, ha.cols.mul_diagId]; rfl
-
-theorem sq_le_diagId_of_mul_adj [Finite κ] {X : QMat κ ι} (hx : X * X.adj = 1)
-    (hs : X.Cols s) : X.sq ≤ diagId s := by
-  rw [← sub_nonneg]
-  have e : diagId s - X.sq = (QMat.diagId s - X.adj * X).sq := by
-    hmat [QMat.adj_diagId s, (QMat.cols_diagId s).mul_diagId, hx, hs.mul_diagId]
-  rw [e]
-  exact QMat.sq_nonneg _
-
-theorem tr_push_le [Finite κ] (ha : 0 ≤ A) {X : QMat κ ι} (hx : X * X.adj = 1) :
-    (A.push X).tr ≤ A.tr := by
-  obtain ⟨s, ha', hx'⟩ := (A.eventually_on.and X.eventually_cols).exists
-  rw [tr_push, ← ha'.inner_diagId]
-  exact inner_mono_right ha (sq_le_diagId_of_mul_adj hx hx')
-
-theorem tr_select_le [Finite κ] (ha : 0 ≤ A) {f : κ → ι} (hf : Function.Injective f) :
-    (A.select f).tr ≤ A.tr :=
-  tr_push_le ha (QMat.select_mul_adj hf)
 
 end Trace
 

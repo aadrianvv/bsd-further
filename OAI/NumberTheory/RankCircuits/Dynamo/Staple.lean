@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Half
 
@@ -24,13 +25,6 @@ include h
 
 theorem sum : a+b = 1 :=
   let ⟨_,_,⟨_,_,_,g,_⟩,_⟩ := h; g.sum
-
-theorem rev : Staple G F b a X R L :=
-  let ⟨_,_,u,v⟩ := h; ⟨_,_,v,u⟩
-
-theorem left : X.d L ≼ₐ[report] 1 := by
-  obtain ⟨_,_,⟨l,x,r,g,c,d,_⟩,_⟩ := h
-  trop [c.d d,g.left.symm.bound,l.2.d_comm x.1]
 
 theorem joint [A.BoxCompact] (m : Y.d X ≼ₐ[report] 1) :
     (F+G) X ≤ₐ[report] (F+G) Y + a*work X Y L + b*work X Y R := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSum
@@ -227,22 +228,6 @@ instance : G.Small (ISigma B) := by
       rfl
     rw [e]
     exact heval_mod _ (by legal) (fun i _ => G.small_mod _)
-
-theorem sum_sigma
-    {f : ISigma B → G.R} (hf : Legal f) :
-    sum f = sum (fun i => sum (fun j => f (ISigma.mk i j))) := by
-  have := G.small_hFinite I
-  have : ∀ i, HFinite (B i) := fun i => G.small_hFinite _
-  have := G.small_hFinite (ISigma B)
-  obtain ⟨a,h⟩ := hf.approxRes
-  have e : hsum a = hsum (fun i => hsum (fun j => a (ISigma.mk i j))) := by
-    standardize
-    simp only [FMeasure.eval_count]
-    rw [Finset.sum_sigma' (f:=fun i j => a ⟨i,j⟩)]
-    congr 1
-    ext; simp
-  rtrop only [e,sum_approx (by legal) h,
-    sum_approx (by legal) (fun i => sum_approx (by legal) (fun j => h (ISigma.mk i j)))]
 
 end
 

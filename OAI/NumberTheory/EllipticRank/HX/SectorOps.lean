@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Sector
 public import OAI.NumberTheory.EllipticRank.HX.Tail
@@ -38,7 +39,6 @@ def fragment (a : (Πₕ i, A i).Sector) (i : I) : (A i).Sector :=
   ⟨_,_,Sub.fragment_mono a.le i⟩
 
 @[legal] theorem legal_image : Legal (@image G kx C) := by unfold image; legal
-@[legal] theorem legal_preimage : Legal (@preimage G kx C) := by unfold preimage; legal
 @[legal] theorem legal_pi : Legal (@pi G kx C) := by unfold pi; legal
 @[legal] theorem legal_pow : Legal (@pow G kx C) := by unfold pow; legal
 @[legal] theorem legal_fragment : Legal (@fragment G kx C) := by unfold fragment; legal
@@ -59,13 +59,6 @@ def fragment (a : (Πₕ i, A i).Sector) (i : I) : (A i).Sector :=
 @[simp] theorem hi_pow (a : X.Sector) :
     (a.pow I).hi = a.hi.pow I := rfl
 
-theorem image_mono (f : X ⟶ₕ Y) : Monotone (image f) :=
-  fun _ _ h => ⟨f.image_mono h.1,f.image_mono h.2⟩
-
-theorem image_le {f : X ⟶ₕ Y} {a : X.Sector} {b : Y.Sector} :
-    image f a ≤ b ↔ a ≤ preimage f b :=
-  and_congr Hom.image_le Hom.image_le
-
 theorem pi_mono {u v : ∀ i, (A i).Sector} (h : ∀ i, u i ≤ v i)
     (hA : Legal A := by legal) (hu : Legal u := by legal) (hv : Legal v := by legal) :
     pi u hA hu ≤ pi v hA hv :=
@@ -81,11 +74,9 @@ def mass (a : X.Sector) : G.R := a.lo.dim + a.hi.dim
 def totalLeak (a b : X.Sector) : G.R := a.lo.leak b.lo + a.hi.leak b.hi
 
 @[legal] theorem legal_mass : Legal (@mass G kx C) := by unfold mass; legal
-@[legal] theorem legal_totalLeak : Legal (@totalLeak G kx C) := by unfold totalLeak; legal
 
 variable (a b c : X.Sector)
 
-@[simp] theorem mass_bot : (⊥ : X.Sector).mass = 0 := by simp [mass]
 @[simp] theorem mass_top : (⊤ : X.Sector).mass = 2 * X.dim := by simp [mass,two_mul]
 
 theorem mass_nonneg : 0 ≤ a.mass := add_nonneg a.lo.dim_nonneg a.hi.dim_nonneg

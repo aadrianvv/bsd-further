@@ -84,30 +84,9 @@ lemma Stable.lower_W (h : Stable q (flag q (n+2)) x) :
 lemma New.up_succ_succ (h : New q (n+2) x) : Up q x = 0 := by
   simpa [h.stable.lower_W,smul_eq_zero_iff_eq] using h.right
 
-lemma stable_center_shift_iff {U : Subgroup (Kq q)} {z : GA}
-    (m : z ∈ Subgroup.center GA) :
-    Stable q U (z • x) ↔ Stable q U x := by
-  unfold Stable
-  simp_rw [← mul_smul, Subgroup.mem_center_iff.mp m, mul_smul,
-    (MulAction.injective z).eq_iff]
-
-lemma stable_W_iff :
-    Stable q (flag q n) (Wq q n • x) ↔ Stable q (flag q n) x :=
-  ⟨fun h => (stable_center_shift_iff (Wq_sq_center q n)).mp (by rw [mul_smul]; exact h.W),
-   Stable.W⟩
-
-lemma Stable.upper_lower (h : Stable q (flag q (n+2)) x) :
-    Stable q (flag q (n+1)) (Up q x) :=
-  stable_W_iff.mp (by rw [← h.lower_W]; exact h.W.lower)
-
 lemma Fixed.lower {L : Level} (h : Fixed L x)
     (v : Stable q (flag q (n+1)) x) :
     Fixed (L.set q (flag q n)) (Lower q (n+1) x) :=
   fixed_set_iff.mpr ⟨v.lower, fun l ne => (h l).Lower_away _ ne⟩
-
-lemma Fixed.upper_lower {L : Level} (h : Fixed L x)
-    (v : Stable q (flag q (n+2)) x) :
-    Fixed (L.set q (flag q (n+1))) (Up q x) :=
-  fixed_set_iff.mpr ⟨v.upper_lower, fun l ne => (h l).Up_away ne⟩
 
 end OAI.NumberTheory.RankCircuits.XL.Auto

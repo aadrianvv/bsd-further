@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -143,17 +144,6 @@ lemma price_raw {f A B} (a : (b.car h).Seen f A) (s : (b.car h).Seen 0 B) :
     rw [Flag.ntr_eq,Flag.ntr_eq,← b.volume]
     field_simp [X.volumeUnit_pos.ne']]
   exact b.mass_st.mul q
-
-include h in
-lemma mean_lin (v) : b.mean (lin v) = 0 := by
-  obtain ⟨k,rfl⟩ := P.onto v
-  have t := b.trace h (b.motion h k)
-  rw [Flag.ntr_eq, b.tr_run k, Flag.ntr_eq, sub_self] at t
-  exact t.unique HasSt.zero
-
-lemma direction (v) : tr ((b.plane h).base v) = 0 := by
-  rw [← render_lin,← b.mean_eq h (pl_lin _), b.mean_lin h]
-
 
 inductive Generated : X.Sub → Prop
   | cut (k t) : Generated ((b.run k).cut t)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Scroll
@@ -33,12 +34,6 @@ theorem restart (i) (h : k.Fixed U) :
     u.draw i U ≡ₐ[k.J] k.source (u.v i) U := by
   rw [draw_apply,embed,k.source_preimage (u.pass i)]
   exact (u.fixedTurn i h).pre _
-
-theorem land [Soundness] [Tight] (i) (h : k.Clean C U)
-    {s : Slot} (hs : s.Good k.f) {V} (v : k.Depicts s U V) :
-    (z.ev s (u.v i)).image (u.draw i U) ⊆ₐ[k.f] V :=
-  (((u.restart i h.fixed).1.weaken_eye (by trop)).im _).trans
-    (v.ev_source hs h (u.filament i).1 (u.filament i).2)
 
 
 open Curve.Bundle in

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.DES.Hue
@@ -34,8 +35,6 @@ lemma shift_comp (A : Band) (i j : ℝ) :
   rw [exp_add, A.scale_mul (exp_pos _) (exp_pos _)]
 
 lemma shift_zero (A : Band) : shift A 0 = A := by simp [shift]
-
-lemma shift_ell (A : Band) (i : ℝ) : (shift A i).ell = A.ell := A.ell_scale (exp_pos i)
 
 lemma shift_mu (A : Band) (i : ℝ) : (shift A i).mu = A.mu / exp i := A.mu_scale (exp_pos i)
 
@@ -143,8 +142,6 @@ structure Stock (M : ℝ) (t : Finset ℝ) (m : ℝ → ℕ) : Prop where
 
 lemma amp_nn (m : ℝ → ℕ) (i) : 0 ≤ amp m i :=
   div_nonneg (Nat.cast_nonneg _) (exp_pos _).le
-
-lemma amp_low (m : ℝ → ℕ) : amp m 0 = m 0 := by simp [amp]
 
 lemma amp_sq (m : ℝ → ℕ) (i) : amp m i ^ 2 = (m i : ℝ)^2 * exp (-i) := by
   rw [amp, div_pow, sq (exp _), ← exp_add, add_halves, exp_neg, div_eq_mul_inv]

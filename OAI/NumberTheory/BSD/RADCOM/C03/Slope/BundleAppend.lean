@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.BundleSplit
 import OAI.NumberTheory.BSD.RADCOM.C03.Slice.Tensor
@@ -89,11 +90,6 @@ lemma seg_mul_append_aux {Z} (z : W.Reg B Z) (c : Y' ≤ Z) :
   simp only [meet, join, D_deg]
   rw [x.deg_ells x' y z a (b.trans c), x.deg_ells x' y' z a c, x.deg_ells x' y y' a b]
   ring
-
-lemma seg_mul_append :
-    (W.D (A*B)).seg (X*(W.η.ob B).full ⊔ X'*Y) (X*(W.η.ob B).full ⊔ X'*Y') =
-      (W.D A).seg X X' * (W.D B).seg Y Y' :=
-  x.seg_mul_append_aux x' y y' a b y.bundle.reg_full y'.le
 
 end Reg
 end Coh

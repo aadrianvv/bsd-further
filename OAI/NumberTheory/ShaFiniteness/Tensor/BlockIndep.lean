@@ -40,10 +40,6 @@ lemma measurable_score {x : F L} (xf : x ∈ X) (xa : S.On A x) :
   rw [measurable_iff_comap_le]
   exact le_iSup_of_le x (le_iSup_of_le xf (le_iSup_of_le xa le_rfl))
 
-lemma info_le : S.info X A ≤ (inferInstance : MeasurableSpace (F L → ℝ)) := by
-  refine iSup_le fun x => iSup_le fun _ => iSup_le fun _ => ?_
-  exact (measurable_pi_apply x).comap_le
-
 lemma indep_info {μ} (hX : MaxFlat X) (law : ScoreLaw X μ) (h : Disjoint A B) :
     Indep (S.info X A) (S.info X B) μ := by
   let := S.probability law

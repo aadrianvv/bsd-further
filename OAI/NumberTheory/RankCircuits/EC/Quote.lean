@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Postage
 public import OAI.NumberTheory.RankCircuits.EC.Guard
@@ -61,9 +62,6 @@ lemma quote_unit (J : Job E) (m : x ∈ J.S) (u : ∀ w : World, w.v x = 1) :
     J.Quote 0 0 x :=
   ⟨m,by intro e; simpa [e] using u (.inf 1),
    fun _ _ ↦ u _,fun w ↦ by rw [u]; mist only⟩
-
-lemma Test.coin {p : Nat.Primes} (h : J.Test p) (e : ℂ ≃+* Cp p) : J.coin (.fin e) = 1 := by
-  rw [Job.coin,E.allow_fin,ite_eq_right h.1]
 
 variable {z u : Z}
 

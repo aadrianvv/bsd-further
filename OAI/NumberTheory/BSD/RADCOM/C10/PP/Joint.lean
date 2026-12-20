@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Split
@@ -60,12 +61,6 @@ def glue (l : PinEmb L P) (r : PinEmb R P) (h : Split l.pin r.pin)
 variable (l : PinEmb L P) (r : PinEmb R P) (h : Split l.pin r.pin)
     (l' : PinEmb L P') (r' : PinEmb R P') (hs : Sep l'.pin r'.pin)
     (g : I ↪ I') (hl : l.anc.trans g = l'.anc) (hr : r.anc.trans g = r'.anc)
-
-theorem trans_glue_left : l.trans (glue l r h l' r' hs g hl hr) = l' :=
-  PinEmb.ext hl (by ext j; exact h.glue_left _ _ hs j)
-
-theorem trans_glue_right : r.trans (glue l r h l' r' hs g hl hr) = r' :=
-  PinEmb.ext hr (by ext j; exact h.glue_right _ _ hs j)
 
 end PinEmb
 

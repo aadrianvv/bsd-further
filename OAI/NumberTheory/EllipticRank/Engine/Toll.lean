@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Card
 public import OAI.NumberTheory.EllipticRank.Engine.EntailLinear
@@ -104,16 +105,3 @@ theorem toll_shrink (hr : B.sense r) {E E' : Card B a} (p : M.Knows o E.g E'.g)
     rw [M.chain] at d
     linarith [M.shrink (k.left.sup k.right) ok le_sup_right]
   rtrop only [M.toll_nonneg hr E F,l,z,k.bill]
-
-theorem legal_width :
-    Legal (fun a (r : Sensor a) (_ : B.sense r) (E : Card B a) => M.width r E) := by
-  change Legal (fun a (r : Sensor a) (hr : B.sense r) (E : Card B a) =>
-    M.pay _ (E.ok_full hr) - M.pay _ E.ok)
-  legal
-
-theorem legal_toll :
-    Legal (fun a (r : Sensor a) (_ : B.sense r) (E F : Card B a) => M.toll r E F) := by
-  change Legal (fun a (r : Sensor a) (hr : B.sense r) (E F : Card B a) =>
-    M.pay _ ((E.into (L s)).ok.sup ((F.into (R s)).ok_lock hr (E.into (L s)).good)) -
-    M.pay _ E.ok - M.pay _ (F.ok_full hr))
-  legal

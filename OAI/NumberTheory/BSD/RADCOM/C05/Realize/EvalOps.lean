@@ -46,9 +46,6 @@ namespace Patch
 lemma Valid.mono (h : P.Valid s) (hst : W.Above s t) : P.Valid t :=
   ⟨h.lower.mono hst, h.upper.mono hst, fun k => h.le (k.weaken hst.sub)⟩
 
-lemma Sub.mono (h : P.Sub s u) (hst : W.Above s t) : P.Sub t u :=
-  ⟨h.term.mono hst, fun k => h.low (k.weaken hst.sub), fun k => h.high (k.weaken hst.sub)⟩
-
 lemma Map.mono (h : P.Map s f Q) (hst : W.Above s t) : P.Map t f Q :=
   ⟨h.src.mono hst, h.tgt.mono hst, h.mat.mono hst,
     fun k => h.low (k.weaken hst.sub), fun k => h.high (k.weaken hst.sub)⟩

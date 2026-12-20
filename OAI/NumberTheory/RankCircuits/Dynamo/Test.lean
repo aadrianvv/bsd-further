@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Ledger
 public import OAI.NumberTheory.RankCircuits.Dynamo.Deficit
@@ -20,8 +21,6 @@ variable {g : Scale} {A : Arena g} {V : A.Obj}
 def need (e : Template) (r : ℝˢ) (X : Site → V.Pt) (C : Site → g.R)
     (v : Site) (Y : V.Pt) (b : g.R) :=
   deficit (e.dist r v) (fun i => X (e.wire v i)) (X v) Y (C v) b
-
-@[legal] theorem legal_need : Legal (@need g A) := by unfold need; legal
 
 theorem need_step (e : Template) (r : ℝˢ) (X Y : Site → V.Pt)
     (C F : Site → g.R) (v) :

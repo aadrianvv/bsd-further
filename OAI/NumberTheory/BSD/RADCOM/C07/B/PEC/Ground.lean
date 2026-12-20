@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.PEC.Plot
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.PEC
@@ -74,9 +75,6 @@ theorem joint : v.JointLaw y z :=
   h₀.valid.jointLaw h₀.dis
 
 theorem pd (B w) : (v.slot z B w).PD (y ∪ z) := h₀.joint.slot_pd B w
-
-theorem mem {D : HMat ℕ} (hd : D.DP (y ∪ z)) (B w) : D ∈ (v.slot z B w).dom :=
-  (h₀.pd B w).mem hd.toPD
 
 theorem mem_left (ha : A.DP y) (B w) : A ∈ (v.vertical B w).dom :=
   h₀.valid.pd.mem ha.toPD

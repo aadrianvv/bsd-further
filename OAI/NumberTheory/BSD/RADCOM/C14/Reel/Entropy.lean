@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Reel.Language
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -116,9 +117,6 @@ theorem keep_pass {τ} (h : τ ∈ s) :
 
 theorem keep_anti : Antitone (R.keep H J m w) :=
   fun _ _ h => le_keep_iff.mpr ⟨R.keep_bound .., fun _ hτ => R.keep_pass _ _ _ _ (h hτ)⟩
-
-@[wt] theorem alive_bound (s t) : R.alive H J m w s t ≤ R.full w :=
-  R.keep_bound ..
 
 theorem alive_anti (s) : Antitone (R.alive H J m w s) :=
   fun _ _ h => R.keep_anti H J m w (fun _ hτ => ⟨hτ.1,hτ.2.trans_le h⟩)

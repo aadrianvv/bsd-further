@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flow.Deck
@@ -47,11 +48,6 @@ theorem FullAt.retime {x : Deck F A} (h : x.FullAt d) (g) :
   obtain ⟨c, f, hi, rfl⟩ := h
   exact ⟨c, f, hi, rfl⟩
 
-theorem StartsGE.mono {x : Deck F A} (h : x.StartsGE d) (l : r ≤ d) :
-    x.StartsGE r := by
-  obtain ⟨c, s, f, hi, rfl⟩ := h
-  exact ⟨c, s, f, fun i ↦ l.trans (hi i), rfl⟩
-
 theorem startsGE_reset (x : Deck F A) (d) :
     (x.retime (fun _ ↦ d)).StartsGE d := by
   induction x using induction with
@@ -82,8 +78,6 @@ theorem ent_mk (c : F.Ctx) (s) (f : c.Ω → A) :
 
 theorem rank_nonneg (t) : 0 ≤ x.rank v t := Ctx.Q_nonneg ..
 
-@[simp] theorem rank_empty : x.rank v 0 = 0 := Ctx.Q_zero ..
-
 theorem rank_mono {t u} (h : t ≤ u) : x.rank v t ≤ x.rank v u :=
   Ctx.Q_mono _ _ _ (Test.pull_mono h _)
 
@@ -95,35 +89,6 @@ theorem rank_mono {t u} (h : t ≤ u) : x.rank v t ≤ x.rank v u :=
     (point a : Deck F A).rank v t = 0 := by
   rw [point, rank_mk]
   exact Ctx.Q_eq_zero _ _ _ (Test.pull_const ..)
-
-theorem rank_shift (t) (d) :
-    (x.retime (· + d)).rank v (t.shift d) = x.rank v t := by
-  induction x using induction with
-  | mk c s f =>
-    rw [retime_mk, rank_mk, rank_mk, ← Test.pull_shift]
-    exact c.Q_shift v s _ d
-
-theorem rank_prod (t : Test (F.ports v) A) (u : Test (F.ports v) B) :
-    (x.prod y).rank v (t.pull Prod.fst + u.pull Prod.snd) =
-      x.rank v t + y.rank v u := by
-  obtain ⟨c, s, f, rfl⟩ := x.exists_mk
-  obtain ⟨c', s', g, rfl⟩ := y.exists_mk
-  rw [prod_mk, rank_mk, rank_mk, rank_mk, ← Laws.prod]
-  rw [Test.add_pull, Test.pull_pull, Test.pull_pull, Test.pull_pull, Test.pull_pull]
-  rfl
-
-theorem FullAt.rank_exact {x : Deck F A} (h : x.FullAt d) (l : d ≤ r) :
-    x.rank v (.exact r id) = (r - d) * x.ent := by
-  obtain ⟨c, f, hi, rfl⟩ := h
-  rw [rank_mk, ent_mk, c.ent_inj hi, Finset.mul_sum]
-  exact c.Q_exact_inj v (fun _ ↦ d) (fun _ ↦ l) hi
-
-theorem StartsGE.rank_zero {x : Deck F A} (h : x.StartsGE d)
-    {t : Test (F.ports v) A} (b : t.Bounded d) :
-    x.rank v t = 0 := by
-  obtain ⟨c, s, f, hi, rfl⟩ := h
-  rw [rank_mk]
-  exact c.Q_eq_zero _ _ (c.le_reveals hi (Test.bounded_pull.mpr b))
 
 theorem StartsGE.rank_le {x : Deck F A} (h : x.StartsGE d)
     {t : Test (F.ports v) A} (l : d ≤ r) (b : t.Bounded r) :
@@ -179,20 +144,6 @@ theorem rank_map (f : A →+ B) (t) :
     (x.map f).rank v t = x.rank v (t.pull f) :=
   x.rank_push v f t
 
-@[simp] theorem rank_zero (t) : (0 : Deck F A).rank v t = 0 := rank_point ..
-
-theorem rank_triangular (z : Deck F (A × B))
-    {t : Test (F.ports v) A} (h : t.Additive) (u : Test (F.ports v) B) :
-    x.rank v t + (z.map (.snd ..)).rank v u ≤
-    (x.map (.inl ..) + z).rank v (t.pull Prod.fst + u.pull Prod.snd) := by
-  obtain ⟨c, s, f, rfl⟩ := x.exists_mk
-  obtain ⟨c', s', g, rfl⟩ := z.exists_mk
-  rw [map_mk, map_mk, add_mk, rank_mk, rank_mk, rank_mk,
-    Test.add_pull, Test.pull_pull, Test.pull_pull]
-  have l := c.Q_triangular c' v s s' h f (Prod.fst ∘ g) (u.pull (Prod.snd ∘ g))
-  rw [Test.pull_pull] at l
-  simpa [Function.comp_def] using l
-
 theorem rank_le_add (z : Deck F A) {t : Test (F.ports v) A} (h : t.Additive) :
     x.rank v t ≤ (x + z).rank v t := by
   obtain ⟨c, s, f, rfl⟩ := x.exists_mk
@@ -227,12 +178,6 @@ omit [Laws F] [AddCommGroup A] in
 theorem FullAt.full {x : Deck F A} (h : x.FullAt d) : x.Full :=
   h.retime _
 
-omit [Laws F] [AddCommGroup A] in
-theorem Full.reset {x : Deck F A} (h : x.Full) (d) : (x.retime (fun _ ↦ d)).FullAt d := by
-  have k := FullAt.retime h (fun _ ↦ d)
-  rw [retime_retime] at k
-  exact k
-
 omit [Laws F] [AddCommGroup A] [AddCommGroup B] in
 theorem Full.prod {x : Deck F A} {y : Deck F B} (h : x.Full) (k : y.Full) :
     (x.prod y).Full := by
@@ -266,16 +211,6 @@ theorem ent_le_add (z : Deck F A) : x.ent ≤ (x + z).ent := by
 theorem ent_le_add' (z : Deck F A) : z.ent ≤ (x + z).ent := by
   rw [add_comm]
   exact z.ent_le_add x
-
-theorem ent_add_le (z : Deck F A) : (x + z).ent ≤ x.ent + z.ent :=
-  ((x.prod z).ent_push_le (fun p ↦ p.1 + p.2)).trans (ent_prod ..).le
-
-theorem ent_nsmul_le (n : ℕ) : (n • x).ent ≤ n * x.ent := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [succ_nsmul, Nat.cast_succ, add_mul, one_mul]
-    exact (ent_add_le ..).trans (add_le_add_left ih _)
 
 theorem ent_fst_snd (z : Deck F (A × B)) :
     z.ent ≤ (z.map (.fst ..)).ent + (z.map (.snd ..)).ent :=
@@ -346,57 +281,11 @@ theorem ruzsa (x z w : Deck F A) :
 def defect (x : Deck F A) : ℝ := (x + x).ent - x.ent
 
 theorem defect_nonneg : 0 ≤ x.defect := sub_nonneg.mpr (x.ent_le_add x)
-theorem defect_le : x.defect ≤ x.ent := sub_le_comm.mpr (by linarith [x.ent_add_le x])
-
-theorem ent_add_flip : (x + x.flip).ent ≤ x.ent + 2 * x.defect := by
-  have h := ruzsa x x x.flip
-  rw [← flip_add, ent_flip] at h
-  unfold defect
-  linarith
-
-@[simp] theorem defect_prod : (x.prod y).defect = x.defect + y.defect := by
-  unfold defect
-  rw [← add_prod, ent_prod, ent_prod]
-  ring
 
 omit [Laws F] in
 theorem StartsGE.map {x : Deck F A} (h : x.StartsGE d) (f : A →+ B) :
     (x.map f).StartsGE d := by
   obtain ⟨c, s, g, hs, rfl⟩ := h
   exact ⟨c, s, f ∘ g, hs, rfl⟩
-
-omit [Laws F] in
-theorem prod_coprod [AddCommGroup C] (f : A →+ C) (g : B →+ C) :
-    (x.prod y).map (f.coprod g) = x.map f + y.map g := by
-  rw [prod_eq, add_map, map_map, map_map,
-    AddMonoidHom.coprod_comp_inl, AddMonoidHom.coprod_comp_inr]
-
-def antidiag (A : Type) [AddCommGroup A] : A →+ A × A :=
-  (AddMonoidHom.id _).prod (-AddMonoidHom.id _)
-
-omit [Laws F] in
-theorem coprod_antidiag (f g : A →+ B) :
-    (f.coprod g).comp (antidiag A) = f - g := by
-  ext; simp [antidiag, sub_eq_add_neg]
-
-theorem fusion_excess :
-    ((x.prod x) + x.map (antidiag A)).ent - (x.prod x).ent ≤ 3 * x.defect := by
-  have h := ((x.prod x) + x.map (antidiag A)).ent_fst_snd
-  rw [add_map, map_fst, map_map, add_map, map_snd, map_map] at h
-  change _ ≤ (x + x.map (.id A)).ent + (x + x.flip).ent at h
-  rw [map_id] at h
-  rw [ent_prod]
-  linarith [x.ent_add_flip, show x.defect = (x + x).ent - x.ent from rfl]
-
-/-- Fusion: a third copy through the difference of the first two arrows
-is absorbed up to a defect toll, even for probe tests. -/
-theorem FullAt.rank_fusion {x : Deck F A} (h : x.FullAt d) (b : Deck F B)
-    (f g : A →+ B) {t : Test (F.ports v) B} (add : t.Additive)
-    {w : ℝ} (hw : 0 ≤ w) (bound : t.Bounded (d + w)) :
-    (b + (x.map f + x.map g) + x.map (f - g)).rank v t ≤
-      (b + (x.map f + x.map g)).rank v t + w * (3 * x.defect) := by
-  have l := dpi v (h.prod h) (h.startsGE.map (antidiag A)) b (f.coprod g) add hw bound
-  rw [prod_coprod, map_map, coprod_antidiag] at l
-  exact l.trans (add_le_add_right (mul_le_mul_of_nonneg_left x.fusion_excess hw) _)
 
 end OAI.NumberTheory.RankCircuits.Flow.Deck

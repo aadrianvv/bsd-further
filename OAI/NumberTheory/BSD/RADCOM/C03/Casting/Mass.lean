@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Chip
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Dye
@@ -92,8 +93,6 @@ lemma deg_nonpos (x : Chip S A ι) : deg 0 x ≤ 0 := by
   · exact le_rfl
 
 @[simp] lemma deg_bot (d : Dye S A ι) : deg d ⊥ = 0 := by simp [deg]
-
-@[simp] lemma deg_zero_top : deg (0 : Dye S A ι) ⊤ = 0 := clean_top.deg
 
 lemma deg_mono {d e : Dye S A ι} (h : d ≤ e) (x : Chip S A ι) :
     deg d x ≤ deg e x := by

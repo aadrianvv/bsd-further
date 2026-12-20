@@ -31,8 +31,6 @@ variable [C.Tensor] (F : Pen T C) (Y : Tests T C) (ν : C.Ob → ℝ)
 
 lemma gram_on (W) : (F.gram Y ν W).On F.supp := Eul.gram_on ..
 
-lemma continuous_gram : Continuous (F.gram Y ν) := Eul.continuous_gram ..
-
 end Pen
 
 namespace Tests.Tuned

@@ -124,22 +124,11 @@ end
 /-- Additive-noise kernel. -/
 def noise [Add A] (q : Prob A) (x : A) : Prob A := q.map (x+·)
 
-def Channel.noisy [Finite A] [Add A] (q : Prob A) (X : P → A) : Channel P :=
-  ⟨A, fun p => noise q (X p)⟩
-
 theorem noise_gibbs [AddCommGroup A] [Finite A] (c : A → ℝ) (x : A) :
     noise (gibbs c) x = gibbs (fun y => c (y-x)) := by
   simpa [noise, sub_eq_add_neg, add_comm] using map_gibbs c (Equiv.addLeft x)
 
 def torLift {n : ℕ} (z : ZMod n) : ℝ :=
   z.valMinAbs
-
-/-- Multivariate Gibbs noise on a discrete torus. Typically q is quadratic. -/
-def gaussian (n : ℕ) [NeZero n] {ι : Type} [Finite ι]
-    (q : (ι → ℝ) → ℝ) : Prob (ι → ZMod n) :=
-  gibbs (fun z => q (fun i => torLift (z i)))
-
-def gaussian1 (n : ℕ) [NeZero n] (σ : ℝ) : Prob (ZMod n) :=
-  gibbs (fun z => (torLift z / σ)^2)
 
 end OAI.NumberTheory.RankCircuits.Leaf

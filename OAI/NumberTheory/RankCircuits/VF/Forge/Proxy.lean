@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Forge.GlazeCost
@@ -34,9 +35,6 @@ by traces and squared trace. -/
 def proxy (s : Slot) (X : Wind z) (Y : Snow z s) :=
   outlook z s X Y +
     2 * rc z * (((rise z s).map Y).ntr - Y.ntr) - rwk z * Y.ntr ^ 2
-
-@[legal] theorem legal_proxy (z : Archive) (s) : Legal (proxy (z:=z) s) := by
-  unfold proxy; legal
 
 theorem proxy_eq (X : Wind z) (Y : Snow z s) :
     proxy s X Y = lowCost z s Y +

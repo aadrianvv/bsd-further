@@ -45,14 +45,6 @@ theorem hi (k : γ) : g.hi k = a.box (fun i => (f i).hi k) := by
   · exact (a.le_box_iff (hb.base ▸ hb.total.hi_le k)).mpr fun i => (hb.pr i).hi k
   · exact a.box_le_iff.mpr fun i => (hb.inc i).hi k
 
-theorem cut_box (U : ι → C.Cut) :
-    g.cut (a.box U) = b.box (fun i => (f i).cut (U i)) := by
-  apply le_antisymm
-  · refine (b.le_box_iff (hb.gr ▸ g.cut_le _)).mpr fun i => (hb.pr i).map_cut_le ?_
-    rw [Stack.map_pr_box']
-    exact inf_le_left
-  · exact b.box_le_iff.mpr fun i => (hb.inc i).map_cut_le (a.map_inc_le_box U i)
-
 theorem pull_box (U : ι → C.Cut) (k : γ) :
     g.pull k (b.box U) = a.box (fun i => (f i).pull k (U i)) := by
   apply le_antisymm
@@ -150,17 +142,6 @@ theorem over_compare {a' b' : C.Stack ι} (hb' : Bundle f h a' b') :
   rw [Stack.compare_eq_lift, Stack.compare_eq_lift, hb.base, hb.gr]
   exact hb'.over_lift hb.total hb.pr
 
-theorem reindex {κ : Type*} [Finite κ] (e : κ ≃ ι) :
-    Bundle (fun i => f (e i)) g (a.reindex e) (b.reindex e) where
-  valid i := hb.valid (e i)
-  total := hb.total
-  base := hb.base
-  gr := hb.gr
-  base_part i := hb.base_part (e i)
-  gr_part i := hb.gr_part (e i)
-  inc i := hb.inc (e i)
-  pr i := hb.pr (e i)
-
 end Bundle
 
 namespace Amp
@@ -169,9 +150,6 @@ include ha
 
 theorem chain [LinearOrder γ] (hg : g.Chain) : h.Chain :=
   ha.toBundle.chain fun _ => hg
-
-theorem reindex {κ : Type*} [Finite κ] (e : κ ≃ ι) :
-    Amp g h (a.reindex e) (b.reindex e) := ⟨ha.toBundle.reindex e, ha.src⟩
 
 end Amp
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Fil

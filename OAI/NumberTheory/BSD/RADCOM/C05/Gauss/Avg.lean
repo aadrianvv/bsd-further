@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Pleasant
@@ -138,22 +139,11 @@ const + id, const • id, etc. occurs. -/
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [MeasurableSpace E]
   [AddCommGroup F] [Module ℝ F] (μ : Measure E)
 
-@[avg_pull] theorem avg_smul_id (c : ℝ) :
-    avg μ (fun x ↦ c • x) = c • avg μ (fun x ↦ x) := avg_smul μ c _
-
 @[avg_pull] theorem avg_mul_id (μ : Measure ℝ) (c : ℝ) :
     avg μ (fun x ↦ c * x) = c * avg μ (fun x ↦ x) := avg_const_mul μ c _
 
 @[avg_pull] theorem avg_neg_id :
     avg μ (fun x ↦ -x) = -avg μ (fun x ↦ x) := avg_neg μ _
-
-@[avg_pull] theorem avg_add_id (c : E) :
-    avg μ (fun x ↦ c + x) = avg μ (fun _ ↦ c) + avg μ (fun x ↦ x) :=
-  avg_add μ _ _
-
-@[avg_pull] theorem avg_sub_id (c : E) :
-    avg μ (fun x ↦ c - x) = avg μ (fun _ ↦ c) - avg μ (fun x ↦ x) :=
-  avg_sub μ _ _
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
@@ -167,27 +157,7 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
 variable [MeasurableSpace F]
 
-@[avg_pull] theorem avg_fst_id (μ : Measure (E × F)) :
-    avg μ (fun x ↦ x.1) = (avg μ (fun x ↦ x)).1 := avg_fst μ _
-
-@[avg_pull] theorem avg_snd_id (μ : Measure (E × F)) :
-    avg μ (fun x ↦ x.2) = (avg μ (fun x ↦ x)).2 := avg_snd μ _
-
 end eta
-
-section
-variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
-  [MeasurableSpace E] (μ : Measure E)
-
-@[avg_pull] theorem avg_clm_id [NormedSpace ℝ E] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (L : E →L[ℝ] F) :
-    avg μ (fun x ↦ L x) = L (avg μ (fun x ↦ x)) := avg_clm μ L _
-
-@[avg_pull] theorem avg_inner_id [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (c : E) :
-    avg μ (fun x ↦ ⟪c,x⟫) = ⟪c,avg μ (fun x ↦ x)⟫ := avg_const_inner μ c _
-
-end
 
 section maps
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Padded
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.KindsBasic
@@ -19,24 +20,6 @@ variable {C : Sheet} {Y W : TensorWalls C} {pool pool' : Set ℕ}
 theorem Triangle.mono (h : Y.Triangle pool) (hsub : pool' ⊆ pool) :
     Y.Triangle pool' :=
   fun _ _ hi hj => h (hsub hi) (hsub hj)
-
-theorem Triangle.triangle (h : Y.Triangle pool) {s : Finset ℕ}
-    (hs : ↑s ⊆ pool) (hcard : s.card ≤ 2) : (Y.wall s).Triangle s := by
-  intro i j hi hj hij
-  have e : ({i,j} : Finset ℕ) = s := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro x hx
-      simp at hx
-      rcases hx with rfl | rfl <;> assumption
-    · simpa [hij]
-  rw [← e]
-  exact h (hs hi) (hs hj) hij
-
-theorem Triangle.pair (h : Y.Triangle pool) {i j} (hi : i ∈ pool) (hj : j ∈ pool) :
-    (Y.wall {i,j}).Triangle {i,j} := by
-  apply h.triangle
-  · simpa using Set.pair_subset_iff.mpr ⟨hi, hj⟩
-  · exact Finset.card_le_two
 
 variable [C.Tensor] {D D' E E' : Finset ℕ → WallDom}
 
@@ -73,10 +56,6 @@ theorem Coherent.restrict (h : Y.Coherent pool D) (hsub : pool' ⊆ pool)
 private theorem dom_refl (d : WallDom) : d ≤ d :=
   ⟨fun h => h, fun h => h, fun h => h⟩
 
-theorem RightAction.mono (h : W.RightAction pool D E Y) (hsub : pool' ⊆ pool) :
-    W.RightAction pool' D E Y :=
-  h.restrict hsub (fun _ _ => dom_refl _) (fun _ _ => dom_refl _)
-
 theorem Coherent.mono (h : Y.Coherent pool D) (hsub : pool' ⊆ pool) :
     Y.Coherent pool' D :=
   h.restrict hsub (fun _ _ => dom_refl _)
@@ -94,12 +73,6 @@ namespace Padded
 
 variable {T : Tower} {C : Sheet} [C.Tensor] [C.Linear KB] [C.Length]
 variable {W : Padded T C} {Y : TensorWalls C}
-
-theorem IsExtension.isRat {z p s} (h : W.IsExtension z p Y) (hs : s ⊆ p) :
-    (W.wall s).IsRat (z ∪ s) 1 where
-  laws := h.laws hs
-  cover := h.cover hs
-  rk ha := (h.rk hs ha).trans (one_mul _).symm
 
 variable {k : Kinds} {pool : Set ℕ} {rw : Bool}
 

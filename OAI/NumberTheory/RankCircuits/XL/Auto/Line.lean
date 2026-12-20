@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.QGroup
@@ -101,8 +102,6 @@ namespace QG
 instance : MulAction QG P := MulAction.compHom _ toGL2
 
 variable (g : QG)
-
-lemma smul_def (x : P) : g • x = g.m • x := rfl
 
 lemma smul_infty : g • (∞ : P) = ratio g.m.a g.m.c := GL2.smul_infty _
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
 
@@ -73,8 +74,6 @@ theorem mono_iff (h : Conj a b f f') : f.Mono ↔ f'.Mono := by
 
 theorem epi_iff (h : Conj a b f f') : f.Epi ↔ f'.Epi := by
   rwₒ [← h.rightIso.epi_comp_iff_right, h.eq, h.leftIso.epi_comp_iff_left]
-
-theorem iso_iff (h : Conj a b f f') : f.Iso ↔ f'.Iso := and_congr h.mono_iff h.epi_iff
 
 theorem im (h : Conj a b f f') : b.map f.im = f'.im := by
   rwₒ [← im_comp, h.eq, h.leftIso.epi.im_comp]

@@ -84,28 +84,12 @@ theorem box_full_left (V : C.Cut) : X.box Y X.full V = (X.snd Y).comap V := by
   · exact comap_le_full (X.snd Y) _
   · rfl
 
-theorem box_inf_full_left (U V : C.Cut) :
-    X.box Y (U ⊓ X.full) V = X.box Y U V := by
-  erw [box, box, map_inf_src (X.inl Y)]
-
 theorem map_fst_box (U V : C.Cut) :
     (X.fst Y).map (X.box Y U V) = U ⊓ X.full := by
   simp [box, map_sup, ← map_comp, map_id]
 
-theorem comap_inl_box (U V : C.Cut) :
-    (X.inl Y).comap (X.box Y U V) = U ⊓ X.full := by
-  rw [box_eq, comap_inf, ← comap_comp, ← comap_comp, fst_inl, snd_inl,
-    comap_id, comap_zero_arr, inf_eq_left.mpr inf_le_right] <;> rfl
-
 @[simp] theorem mono_inl : (X.inl Y).Mono := mono_of_left_inv (fst_inl ..)
 @[simp] theorem epi_fst : (X.fst Y).Epi := epi_of_right_inv (fst_inl ..)
-
-@[simp] theorem ker_inl : (X.inl Y).ker = ⊥ := mono_inl X Y
-@[simp] theorem im_fst : (X.fst Y).im = X.full := epi_fst X Y
-
-theorem box_inf_full_right (U V : C.Cut) :
-    X.box Y U (V ⊓ Y.full) = X.box Y U V := by
-  erw [box, box, map_inf_src (X.inr Y)]
 
 theorem map_snd_box (U V : C.Cut) :
     (X.snd Y).map (X.box Y U V) = V ⊓ Y.full := by
@@ -120,7 +104,6 @@ theorem comap_inr_box (U V : C.Cut) :
 @[simp] theorem epi_snd : (X.snd Y).Epi := epi_of_right_inv (snd_inr ..)
 
 @[simp] theorem ker_inr : (X.inr Y).ker = ⊥ := mono_inr X Y
-@[simp] theorem im_snd : (X.snd Y).im = Y.full := epi_snd X Y
 
 theorem im_inl : (X.inl Y).im = X.box Y X.full ⊥ := (box_bot_right ..).symm
 theorem ker_snd : (X.snd Y).ker = X.box Y X.full ⊥ := (box_full_left ..).symm
@@ -152,12 +135,6 @@ variable {X Y}
 theorem le_box_iff {W : C.Cut} (hw : W ≤ (X ⊞ Y).full) :
     W ≤ X.box Y U V ↔ (X.fst Y).map W ≤ U ∧ (X.snd Y).map W ≤ V := by
   rw [box_eq, le_inf_iff, map_le_iff_le_comap, map_le_iff_le_comap] <;> exact hw
-
-theorem box_le_iff {W : C.Cut} (hu : U ≤ X.full) (hv : V ≤ Y.full) :
-    X.box Y U V ≤ W ↔ U ≤ (X.inl Y).comap W ∧ V ≤ (X.inr Y).comap W := by
-  rw [box, sup_le_iff, map_le_iff_le_comap, map_le_iff_le_comap]
-  · exact hv
-  · exact hu
 
 theorem box_le_box_iff {W T : C.Cut} (hu : U ≤ X.full) (hv : V ≤ Y.full) :
     X.box Y U V ≤ X.box Y W T ↔ U ≤ W ∧ V ≤ T := by
@@ -240,9 +217,6 @@ theorem Iso.plus (hf : f.Iso) (hg : g.Iso) : (f ⊞ g).Iso := iso_plus.mpr ⟨hf
 
 theorem Mono.pair_left (hf : f.Mono) (g : C.Arr) : (f.pair g).Mono :=
   Mono.of_comp (g := f.tgt.fst g.tgt) (by simpa)
-
-theorem Mono.pair_right (hg : g.Mono) (h : f.src = g.src) : (f.pair g).Mono := by
-  rw [Mono, ker_pair h, hg.ker, inf_bot_eq]
 
 theorem Epi.copair_left (hf : f.Epi) (g : C.Arr) : (f.copair g).Epi :=
   Epi.of_comp (f := f.src.inl g.src) (by simpa)

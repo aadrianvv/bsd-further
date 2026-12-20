@@ -46,10 +46,6 @@ theorem lamp_apart (U : Term s P A) (h : A.Apart B) :
     U.lamp B = (U.amp B).cast h.eq := by
   rw [lamp, h.swap, map_id_cast _ h.eq]
 
-theorem lamp_one (U : Term s P A) :
-    U.lamp 1 = U.cast (one_mul _).symm := by
-  rw [lamp_apart _ (by wt), amp_one, cast_cast]
-
 section Map
 
 theorem comap_swap (U : Term s P (B * A)) :
@@ -60,11 +56,6 @@ theorem comap_swap (U : Term s P (B * A)) :
 theorem lamp_eq_comap (U : Term s P A) (B : s.N.Ob) :
     U.lamp B = (U.amp B).comap (B * A) (B.swap A) := by
   rw [lamp, comap_swap]
-
-theorem lamp_comap (U : Term s P B) (hf : f :ₒ A ⟶ B) (C : s.N.Ob) :
-    (U.comap A f).lamp C = (U.lamp C).comap (C * A) (C.id * f) := by
-  rwₒ [lamp_eq_comap, lamp_eq_comap, amp_comap _ hf, comap_comap (Y := A * C),
-    comap_comap (Y := C * B), swap_nat_on (show C.id :ₒ C ⟶ C by wt) hf]
 
 theorem map_id_mul_amp_le (U : Term s P C) (hf : f :ₒ A ⟶ B) :
     (U.amp A).map (C * B) (C.id * f) ≤ U.amp B := by
@@ -130,20 +121,11 @@ theorem inf_zip (U' : Term s P A) :
     (U ⊓ U').zip V = U.zip V ⊓ U'.zip V := by
   rw [← zip_inf_inf, inf_idem V]
 
-theorem zip_inf (V' : Term s P B) :
-    U.zip (V ⊓ V') = U.zip V ⊓ U.zip V' := by
-  rw [← zip_inf_inf, inf_idem U]
-
 theorem zip_assoc (W : Term s P C) :
     (U.zip V).zip W = (U.zip (V.zip W)).cast (mul_assoc ..).symm := by
   unfold zip
   rw [amp_inf, lamp_inf, amp_amp, amp_lamp, lamp_lamp,
     cast_inf, cast_inf, cast_cast, cast_refl, inf_assoc]
-
-theorem map_swap_zip :
-    (U.zip V).map (B * A) (A.swap B) = V.zip U := by
-  unfold zip lamp
-  rwₒ [map_inf_of_mono, map_map (Y := A * B), swap_swap, map_id, inf_comm]
 
 theorem map_left_zip_le (hf : f :ₒ A ⟶ C) :
     (U.zip V).map (C * B) (f * B.id) ≤ (U.map C f).zip V := by
@@ -159,26 +141,9 @@ theorem map_left_zip_of_mono (hf : f :ₒ A ⟶ C) (hm : f.Mono) :
     (U.zip V).map (C * B) (f * B.id) = (U.map C f).zip V := by
   rw [zip, zip, amp_map _ hf, ← map_inf_comap, comap_mul_id_lamp _ hf hm]
 
-theorem map_right_zip_of_mono (hf : f :ₒ B ⟶ C) (hm : f.Mono) :
-    (U.zip V).map (A * C) (A.id * f) = U.zip (V.map C f) := by
-  rw [zip, zip, lamp_map _ hf, inf_comm (U.amp C), ← map_inf_comap,
-    comap_id_mul_amp _ hf hm, inf_comm (U.amp B)]
-
-
-theorem comap_left_zip (hf : f :ₒ C ⟶ A) (hm : f.Mono) :
-    (U.zip V).comap (C * B) (f * B.id) = (U.comap C f).zip V := by
-  rw [zip, zip, comap_inf, amp_comap _ hf, comap_mul_id_lamp _ hf hm]
-
-theorem comap_right_zip (hf : f :ₒ C ⟶ B) (hm : f.Mono) :
-    (U.zip V).comap (A * C) (A.id * f) = U.zip (V.comap C f) := by
-  rw [zip, zip, comap_inf, lamp_comap _ hf, comap_id_mul_amp _ hf hm]
-
 /-- Part killed by an external map. -/
 def lost (U : Term s P A) (B : s.N.Ob) (f : s.N.Arr) : Term s P A :=
   U ⊓ (⊥ : Term s P B).comap A f
-
-theorem lost_le (B : s.N.Ob) (f : s.N.Arr) : U.lost B f ≤ U :=
-  inf_le_left
 
 theorem lost_mono {U U' : Term s P A} (hu : U ≤ U') (B : s.N.Ob) (f : s.N.Arr) :
     U.lost B f ≤ U'.lost B f :=
@@ -197,34 +162,13 @@ theorem amp_lost (hf : f :ₒ A ⟶ B) (C : s.N.Ob) :
     (U.lost B f).amp C = (U.amp C).lost (B * C) (f * C.id) := by
   rw [lost, amp_inf, amp_comap _ hf, amp_bot]; rfl
 
-theorem lamp_lost (hf : f :ₒ A ⟶ B) (C : s.N.Ob) :
-    (U.lost B f).lamp C = (U.lamp C).lost (C * B) (C.id * f) := by
-  rw [lost, lamp_inf, lamp_comap _ hf, lamp_bot]; rfl
-
 theorem lost_left_zip (hf : f :ₒ A ⟶ C) :
     (U.zip V).lost (C * B) (f * B.id) = (U.lost C f).zip V := by
   rw [zip, zip, amp_lost _ hf, lost_inf]
-
-theorem lost_right_zip (hf : f :ₒ B ⟶ C) :
-    (U.zip V).lost (A * C) (A.id * f) = U.zip (V.lost C f) := by
-  rw [zip, zip, lamp_lost _ hf, inf_lost]
-
-theorem cast_lost (h : A = B) (C : s.N.Ob) (f : s.N.Arr) :
-    (U.lost C f).cast h = (U.cast h).lost C f := by cases h; rfl
-
 
 theorem map_comap_exact {g : s.N.Arr} (hg : g :ₒ C ⟶ A)
     (hf : f :ₒ A ⟶ B) (he : Exact g f) :
     (U.comap C g).map A g = U.lost B f := by
   rw [map_comap, map_top hg, he.eq, lost, comap_bot hf, inf_comm]
-
-theorem map_lost_comp {g : s.N.Arr} (hf : f :ₒ A ⟶ B) (hg : g :ₒ B ⟶ C) :
-    (U.lost C (g ⊚ f)).map B f = (U.map B f).lost C g := by
-  rw [lost, ← comap_comap _ hf hg, map_inf_comap]; rfl
-
-theorem lost_lost_comp {g : s.N.Arr} (hf : f :ₒ A ⟶ B) (hg : g :ₒ B ⟶ C) :
-    (U.lost C (g ⊚ f)).lost B f = U.lost B f := by
-  rw [lost, lost, lost, ← comap_comap _ hf hg, inf_assoc,
-    inf_eq_right.mpr (comap_mono bot_le _ f)]
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Term

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Grading
 public import OAI.NumberTheory.HeckeWeil.EN.Lattice
@@ -24,10 +25,6 @@ namespace Em
 def ofState (x : G A) : Em G A := by
   classical
   exact if h : x ∈ closure {y | IsEmitter y} then ⟨x, h⟩ else 0
-
-@[simp] lemma ofState_val (x : Em G A) : ofState x.val = x := by
-  unfold ofState
-  rw [dite_eq_left x.mem]
 
 lemma val_ofState {x : G A} (h : x ∈ closure {y | IsEmitter y}) :
     (ofState x).val = x := by

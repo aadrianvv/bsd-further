@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Pith
 public import OAI.NumberTheory.HeckeWeil.EN.TailRoll
@@ -189,8 +190,5 @@ def coreTail : Tail (p).geo where
       ← act_seq, ← act_seq, Gate.up_inter, part_mix, act_seq, act_seq, Web.act_par])
   dense A := (tailDense D K A).mono (fun _ h => h.mono fun _ hn => (p).ext hn)
   factor h := tailFactor D K _ (h.mono fun _ hn => congrArg (p).val hn)
-
-lemma val_part (n) (x : (p).geo (A ×ₑ B)) :
-    (p).val ((coreTail D K).part n x) = (fl).part n A B ▷ᵍ (p).val x := rfl
 
 end OAI.NumberTheory.HeckeWeil.Ent.Extract

@@ -42,10 +42,6 @@ theorem piece_union (S R : Set c.idx) :
   exact (c.stack W t F A).mask_union S R
 
 
-theorem piece_singleton (i : c.idx) (t F A) :
-    c.piece W {i} t F A = (c.inc W i t F A).im :=
-  (c.stack W t F A).mask_singleton i
-
 theorem len_piece [C.Length] (S : Set c.idx) [DecidablePred (· ∈ S)] (t F A) :
     len (c.piece W S t F A) = ∑ i, if i ∈ S then ((c.lane i).X W t F A).rk else 0 :=
   (c.stack W t F A).len_mask S
@@ -73,12 +69,6 @@ variable {W : World T C} {s : Finset ℕ} {c : Carrier C}
 
 variable [C.Linear KB] [C.Length] [hW : W.Good]
 include hW
-
-theorem stack (hc : c.Valid W s) {u : c.idx → Ev C.Cut}
-    (hu : ∀ i, Term W s (c.lane i).single (u i)) :
-    Term W s c (fun t F A => (c.stack W t F A).box (u · t F A)) :=
-  (sup_finset (a := Finset.univ) hc (fun i _ => (hu i).map (Mat.inc hc i))).congr
-    fun t F A _ => ((c.stack W t F A).box_eq (u · t F A)).symm
 
 theorem piece (hc : c.Valid W s) (S : Set c.idx) :
     Term W s c (c.piece W S) :=

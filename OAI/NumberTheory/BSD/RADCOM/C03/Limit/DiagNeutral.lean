@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.NeutralSquare
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Diag
@@ -60,21 +61,6 @@ theorem nlink_arr {X Y f} (hf : f :ₒ X ⟶ Y) :
   apply L.nSquare.injective_on (funext fun i => (F i).n.ob_mulT X Y) (D.n.ob_mulT ..)
   simp [Z.νη.ob_mulT]
 
-theorem nlink_cut {X : Z.N.Ob} {A} (h : A ≤ X.full) :
-    (D.nlink X).Cut (fun i => (F i).n.cut A) (D.n.cut A) := by
-  rw [← Ob.im_incl h]
-  simp only [Sheet.Map.cut_imT]
-  exact (D.nlink_arr (f := X.incl A) (X := X.sub A) (Y := X) (by wt)).im
-
-@[simp] theorem nlink_zero : D.nlink 0 = 0 := by
-  apply L.nSquare.injective_on (funext fun i => (F i).n.ob_zero) D.n.ob_zero
-  simp [Z.νη.ob_zero]
-
-@[simp] theorem nlink_plus (X Y) :
-    D.nlink (X ⊞ Y) = (D.nlink X).plus (D.nlink Y) := by
-  apply L.nSquare.injective_on (funext fun i => (F i).n.ob_plusT X Y) (D.n.ob_plusT ..)
-  simp [Z.νη.ob_plusT]
-
 def nViaIso (K : Z.N.Map (UP U (fun i => (W i).N))) [K.Total] [K.Sym] [K.StrictMul]
     (o : ∀ X, K.ob X = UP.ob U (fun i => (F i).n.ob X))
     (a : ∀ f, K.arr f = UP.arr U (fun i => (F i).n.arr f)) :
@@ -103,10 +89,6 @@ def nViaIso (K : Z.N.Map (UP U (fun i => (W i).N))) [K.Total] [K.Sym] [K.StrictM
         Sheet.Arr.id_comp t, L.neutral.arr_idT, Sheet.Arr.comp_id, o, o]
       rw [← Sheet.Map.UPLink.iso_toLink, Sheet.Map.UPLink.toLink_mul, Sheet.Map.Link.iso_mul]
       rfl
-
-/-- Diagonal comparison. -/
-def nIso : (L.neutral.comp ((UP.map U (fun i => (F i).n)).comp (UP.diag U Z.N))).MonIso D.n :=
-  D.nViaIso _ (fun _ => UP.map_ob _ (.const ..)) (fun _ => UP.map_arr _ (.const ..))
 
 end Diag
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Raster.Query
@@ -72,10 +73,6 @@ def emit : Query g (E.Point KB) → Finset (Mask g (E.Point KB))
 def rows (J : AdjRows E) (s : Slot (Fin g)) (q : Query g (E.Point KB)) (t : ℝ) :
     Submodule KB (s.idx → KB) :=
   ⨆ a ∈ sp.emit q, Mask.rows a J s t
-
-@[simp]
-lemma rows_axis (J : AdjRows E) (s : Slot (Fin g)) (a) (t) :
-    sp.rows J s (.axis a) t = Mask.rows a J s t := by simp [rows, emit]
 
 /-- Labels of emitted masks stay in subgroups containing dyadic torsion. -/
 def Closed : Prop :=

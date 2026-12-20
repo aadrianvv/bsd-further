@@ -64,11 +64,6 @@ theorem r_quot (h : U ≤ A.full) :
   unfold Tor
   rw [r_plus, add_eq_zero_iff_of_nonneg (W.r_nonneg A) (W.r_nonneg B)]
 
-theorem tor_shortExact (h : ShortExact f g) :
-    W.Tor f.tgt ↔ W.Tor f.src ∧ W.Tor g.tgt := by
-  unfold Tor
-  rw [W.r_shortExact h, add_eq_zero_iff_of_nonneg (W.r_nonneg _) (W.r_nonneg _)]
-
 theorem tor_sub (h : U ≤ A.full) : W.Tor (A.sub U) ↔ W.η.cut U = ⊥ := by
   rw [Tor, W.r_sub h, Cut.len_eq_zero]
 
@@ -204,10 +199,6 @@ theorem charge_nonneg (h : U ≤ A.full) (e : W.η.cut U = ⊥) : 0 ≤ W.charge
   rw [← W.charge.zero]
   exact W.charge_le bot_le h ((W.η.cut_bot).trans e.symm)
 
-theorem d_epi (hf : f :ₒ A ⟶ B) (e : f.Epi) (m : (W.η.arr f).Mono) : W.d B ≤ W.d A := by
-  rw [W.d_epi_eq hf e, le_add_iff_nonneg_right]
-  exact W.charge_nonneg f.ker_le_full ((W.η.cut_kerT f).trans m.ker)
-
 theorem iso_of_epi (hf : f :ₒ A ⟶ B) (e : f.Epi) (m : (W.η.arr f).Mono)
     (h : W.d A ≤ W.d B) : f.Iso := by
   refine ⟨?_, e⟩
@@ -315,11 +306,6 @@ theorem bundle_exact (ex : Exact f g) (m : f.Mono) (l : W.Bundle f.src) (r : W.B
 theorem bundle_shortExact (ex : ShortExact f g) (l : W.Bundle f.src) (r : W.Bundle g.tgt) :
     W.Bundle f.tgt :=
   W.bundle_exact ex.toExact ex.mono l r
-
-theorem bundle_of_sub_quot (h : W.Bundle (A.sub U)) (k : W.Bundle (A.quot U)) :
-    W.Bundle A := by
-  simpa only [Ob.tgt_incl] using W.bundle_shortExact (A.shortExact U)
-    (by rwa [Ob.src_incl]) (by rwa [Ob.tgt_proj])
 
 @[simp] theorem bundle_plus : W.Bundle (A ⊞ B) ↔ W.Bundle A ∧ W.Bundle B := by
   constructor

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Bose.Row
@@ -52,11 +53,6 @@ lemma model_scalar (r : Pair S) (F : Finset (Pair S)) :
 lemma model_mono (r : Pair S) {F G : Finset (Pair S)} (h : F ⊆ G) :
     model P r F ≤ model P r G :=
   ((bundle_mono h).row r).price
-
-lemma model_fit (r : Pair S) {F G : Finset (Pair S)}
-    (h : ∀ p ∈ F, ∃ q ∈ G, Pair.Fits p q) :
-    model P r F ≤ model P r G :=
-  ((bundle_fit h).row r).price
 
 lemma model_insert (r : Pair S) (F : Finset (Pair S)) :
     model P r (insert r F) = model P r F := by

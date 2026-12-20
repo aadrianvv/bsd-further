@@ -189,8 +189,5 @@ theorem graph_ofGraph (h : X.IsGraph Y U) : (X.ofGraph Y U).graph = U := by
   rw [ofGraph, dite_eq_left h]
   exact h.exists_arr.choose_spec.2
 
-@[simp] theorem ofGraph_graph (hf : f :ₒ X ⟶ Y) : X.ofGraph Y f.graph = f :=
-  (graph_inj ((on_ofGraph ..).par hf)).mp (graph_ofGraph hf.isGraph)
-
 end Ob
 end OAI.NumberTheory.BSD.RADCOM.Sheet

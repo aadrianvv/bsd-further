@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -49,9 +50,6 @@ def shade (c : r.Tile → j.K) : r.Line j :=
 def hum (x : r.Stroke j) : r.Line j :=
   fun p => r.pitch j p.2 (x p.1)
 
-theorem hum_ne (x : r.Stroke j) (p : r.ToneSpace j) : hum x p ≠ 0 :=
-  (r.pitch j).ne_zero _ _
-
 theorem recall_bow (v : r.Cord) (p : r.ToneSpace j) (z) :
     j.bow (recall v p) z = hum (strikeCord v z) p := by
   simp only [recall,hum,pitch,strikeCord,Bichar.pi_apply,Bichar.sum_left,
@@ -81,17 +79,6 @@ theorem strum_eq (a b : r.Actor j) (x : r.Stroke j) :
     change a.1 = b.1 at e
     rwa [e] at h
   · rintro rfl; rfl
-
-theorem play_const (x : j.K) :
-    play (r := r) (j := j) (fun _ => x) = x • (1 : r.Stage j) :=
-  (play_shade (fun _ => x)).trans (by
-    ext; rw [Matrix.diagonal_apply,Matrix.smul_apply,Matrix.one_apply]
-    split <;> simp)
-
-theorem play_hum (x : r.Stroke j) (a b : r.Actor j) :
-    play (hum x) a b = if a = actorShift x b then 1 else 0 := by
-  simp only [play_eq, ← strum_eq]
-  simpa only [one_mul] using! (r.strum j).mode (r.pitch_perfect j) (fun _ => 1) x a b
 
 variable [Fintype (r.Actor j)]
 

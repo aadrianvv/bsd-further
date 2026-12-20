@@ -74,10 +74,6 @@ lemma rep_tray (A : Atom I) :
     Rob (fun x => (r.kit x).tray A) (r.limit.tray A) :=
   r.rep_trayOn A _
 
-lemma rep_trayWindows (A : Atom I) (l u) :
-    Rob (fun x => (r.kit x).trayWindows A l u) (r.limit.trayWindows A l u) :=
-  .ten fun _ _ => r.rep_window ..
-
 lemma rep_plateOn (P : Pins I) (c S) :
     Rob (fun x => (r.kit x).plateOn P c S) (r.limit.plateOn P c S) :=
   .ten fun i _ => r.rep_plug _ (r.fees.sprPlug P i 1)
@@ -85,10 +81,6 @@ lemma rep_plateOn (P : Pins I) (c S) :
 lemma rep_plate (P : Pins I) (c) :
     Rob (fun x => (r.kit x).plate P c) (r.limit.plate P c) :=
   r.rep_plateOn P c _
-
-lemma rep_pinWindows (P : Pins I) (c u) :
-    Rob (fun x => (r.kit x).pinWindows P c u) (r.limit.pinWindows P c u) :=
-  .ten fun i _ => r.rep_plug _ (r.fees.sprPlug P i (u i))
 
 lemma rep_panel (A : Atom I) :
     Rob (fun x => (r.kit x).panel A) (r.limit.panel A) :=
@@ -157,14 +149,6 @@ lemma rep_boardMap {A : Atom I} {B : Atom I'} {f : I ↪ I'}
     (t : I ↪ ℕ) (t' : I' ↪ ℕ) (e : AtomEmb f A B) :
     Rarr (fun x => (r.kit x).boardMap t t' e) (r.limit.boardMap t t' e) :=
   (r.rep_ancRetag ..).mul (r.rep_panelMap e)
-
-lemma rep_trayWindowsRetag (A : Atom I) (d l u) :
-    Rarr (fun x => (r.kit x).trayWindowsRetag A d l u) (r.limit.trayWindowsRetag A d l u) :=
-  .ten fun i _ => r.rep_retag _ _ (r.fees.indPlug (A.ind i) (l i) (u i))
-
-lemma rep_pinWindowsRetag (P : Pins I) (c d u) :
-    Rarr (fun x => (r.kit x).pinWindowsRetag P c d u) (r.limit.pinWindowsRetag P c d u) :=
-  .ten fun i _ => r.rep_retag _ _ (r.fees.sprPlug P i (u i))
 
 lemma rep_atom (t : I ↪ ℕ) (A : Atom I) :
     Rcut (fun x => (r.kit x).atom t A) (r.limit.atom t A) :=

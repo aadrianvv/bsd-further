@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -81,12 +82,6 @@ def left := (leftMap V W).map Z
 /-- Grade by the left summand; second piece, the quotient part. -/
 def right := (rightMap V W).map Z
 
-@[legal] theorem legal_prod : Legal (@prod G _ C) := by unfold prod; legal
-@[legal] theorem legal_leftMap : Legal (@leftMap G _ C) := by unfold leftMap; legal
-@[legal] theorem legal_rightMap : Legal (@rightMap G _ C) := by unfold rightMap; legal
-@[legal] theorem legal_left : Legal (@left G _ C) := by unfold left; legal
-@[legal] theorem legal_right : Legal (@right G _ C) := by unfold right; legal
-
 @[simp] theorem cut_prod (t) : (X.prod Y).cut t = (X.cut t).prod (Y.cut t) := rfl
 
 @[simp] theorem cut_left (t) : Z.left.cut t = (Hom.inl V W).preimage (Z.cut t) := rfl
@@ -111,31 +106,12 @@ theorem prod_const (a ma) :
 @[simp] theorem left_shift (a ma) :
     (Z.shift a ma).left = Z.left.shift a ma := (leftMap V W).map_shift ..
 
-@[simp] theorem left_const (a ma) :
-    ((V ×ₕ W).const a ma).left = V.const a ma := (leftMap V W).map_const ..
-
 @[simp] theorem left_zero : (0 : (V ×ₕ W).Flag).left = 0 := (leftMap V W).map_zero
-
-@[simp] theorem left_scale (a ma) :
-    (Z.scale a ma).left = Z.left.scale a ma := (leftMap V W).map_scale ..
-
-
-@[simp] theorem right_shift (a ma) :
-    (Z.shift a ma).right = Z.right.shift a ma := (rightMap V W).map_shift ..
-
-@[simp] theorem right_const (a ma) :
-    ((V ×ₕ W).const a ma).right = W.const a ma := (rightMap V W).map_const ..
 
 @[simp] theorem right_zero : (0 : (V ×ₕ W).Flag).right = 0 := (rightMap V W).map_zero
 
-@[simp] theorem right_scale (a ma) :
-    (Z.scale a ma).right = Z.right.scale a ma := (rightMap V W).map_scale ..
-
 section
 variable {X X' Y Y' Z Z'} {s : Grain G} {a b : ℝˢ}
-
-theorem prod_mono (hx : X ≤ X') (hy : Y ≤ Y') : X.prod Y ≤ X'.prod Y' :=
-  fun t => Duo.mono (hx t) (hy t)
 
 theorem On.prod (hx : X.On s) (hy : Y.On s) : (X.prod Y).On s := hx.zip hy
 
@@ -147,18 +123,10 @@ theorem left_mono (h : Z ≤ Z') : Z.left ≤ Z'.left := (leftMap V W).map_mono 
 
 theorem On.left (h : Z.On s) : Z.left.On s := h.map (leftMap ..)
 
-theorem Within.left (h : Z.Within a b) : Z.left.Within a b := h.map (leftMap ..)
-
-theorem box.left (h : Z.box b) : Z.left.box b := Within.left h
-
 
 theorem right_mono (h : Z ≤ Z') : Z.right ≤ Z'.right := (rightMap V W).map_mono h
 
 theorem On.right (h : Z.On s) : Z.right.On s := h.map (rightMap ..)
-
-theorem Within.right (h : Z.Within a b) : Z.right.Within a b := h.map (rightMap ..)
-
-theorem box.right (h : Z.box b) : Z.right.box b := Within.right h
 
 end
 

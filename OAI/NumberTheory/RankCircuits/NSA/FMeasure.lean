@@ -217,13 +217,6 @@ def density (μ : FMeasure I) (w : I → ℝ) (h : ∀ i ∈ μ.supp, 0 ≤ w i)
 @[simp] theorem mass_density (μ : FMeasure I) (w) (h) :
     (μ.density w h).mass = μ.eval w := by simp [mass]
 
-theorem weight_density (μ : FMeasure I) (w) (h) (i) :
-    (μ.density w h).weight i = μ.weight i * w i := by
-  rw [← spike, weight, eval_density]
-  refine congrArg _ (funext fun j => ?_)
-  by_cases e : i = j <;> simp [e]
-
-
 end FMeasure
 
 /-- Finite-support probability. -/

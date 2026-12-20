@@ -47,9 +47,6 @@ include h
 lemma congr (he : F.dom.EqOn X Y) : F.Submodel Y G a :=
   { h with im := fun hu => (h.im hu).trans (he hu) }
 
-lemma stable : F.Stable X :=
-  h.stable_im.congr (fun _ hu => h.im hu)
-
 lemma lexCut (hf : F.Lex) (hg : G.Lex) : F.LexCut X :=
   (h.lexCut_im_of_mono (fun _ => h.monic) hg hf h.dom.subset).congr
     (fun _ hu => h.im hu)
@@ -57,16 +54,6 @@ lemma lexCut (hf : F.Lex) (hg : G.Lex) : F.LexCut X :=
 lemma flatCut (hf : F.Lex) (hg : G.Ex) : F.FlatCut X :=
   (h.flatCut_im_of_mono (fun _ => h.monic) hg hf h.dom.subset).congr
     (fun _ hu => h.im hu)
-
-lemma compare (k : F.Submodel X H b) :
-    ∃ f, G.IsoOn H f F.dom ∧ ∀ u ∈ F.dom, b u ⊚ f u = a u := by
-  refine ⟨_, h.iso_into k.toHomOn (fun _ => h.monic) (fun _ => k.monic)
-    (fun _ hu => (h.im hu).trans (k.im hu).symm), fun _ hu => ?_⟩
-  exact comp_into (k.monic hu) (by rw [h.tgt hu, k.tgt hu]) (by rw [h.im hu, k.im hu])
-
-lemma iso_sub [C.Reg] :
-    ∃ f, G.IsoOn (F.sub X) f F.dom ∧ ∀ u ∈ F.dom, F.incl X u ⊚ f u = a u :=
-  h.compare h.stable.submodel
 
 end Submodel
 

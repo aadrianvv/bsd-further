@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Ops.Map
 public import OAI.NumberTheory.BSD.RADCOM.C03.Strong.Defs
@@ -48,25 +49,10 @@ end Coh.Strong
 
 namespace Sheet.Table
 
-theorem Bound.map (h : Y.Bound K) : (F.c.table Y).Bound K :=
-  F.bound_table_iff.mpr h
-
 theorem Bound.of_map (h : (F.c.table Y).Bound K) : Y.Bound K :=
   F.bound_table_iff.mp h
 
 variable [F.Here]
-
-theorem IsTape.map (h : X.IsTape P) : (F.c.table X).IsTape P :=
-  F.preservesRF.isTape h
-
-theorem BaseRF.map (h : Y.BaseRF P) : (F.c.table Y).BaseRF P :=
-  F.preservesRF.baseRF h
-
-theorem PeriodRF.map (h : Y.PeriodRF P) : (F.c.table Y).PeriodRF P :=
-  F.preservesRF.periodRF h
-
-theorem SharpRF.map (h : Y.SharpRF P) : (F.c.table Y).SharpRF P :=
-  F.preservesRF.sharpRF h
 
 theorem WeakRF.map (h : Y.WeakRF P) : (F.c.table Y).WeakRF P :=
   F.preservesRF.weakRF h

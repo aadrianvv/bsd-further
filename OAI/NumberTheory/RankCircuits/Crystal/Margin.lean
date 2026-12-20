@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Iso
 
@@ -12,15 +13,6 @@ variable {g : Scale} {A : Arena g} {V : A.Obj}
 
 namespace Margin
 variable {d b r q X : V.Pt}
-
-private lemma add_left (T X Y : V.Pt) : (T+X).d (T+Y) ≤ X.d Y := by
-  simpa using T.d_add T X Y
-
-/-- Through a common independent ray. Entropy cost upper bound before passive prox. -/
-lemma swap_cost (m c : V.Pt) (h : 0 ≤ d.pair r) :
-    (m + (c + d)).d (m + (c + r)) ^ 2 ≤ d.norm^2 + r.norm^2 :=
-  (pow_le_pow_left₀ (d_nonneg ..) ((add_left ..).trans (add_left ..)) _).trans
-    (by rw [d_sq]; cash)
 
 lemma pair_nonpos (opp : d + b = 0) (h : 0 ≤ X.pair b) : X.pair d ≤ 0 := by
   have k := pair_superadd d b X

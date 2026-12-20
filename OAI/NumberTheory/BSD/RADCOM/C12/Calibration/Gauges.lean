@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Calibration.Fine
@@ -92,12 +93,6 @@ lemma mass_pos (hJ : g.Thick J) (hK : g.Thick K) : 0 < g.mass (J ×ˢ K) := by
 
 lemma mass_empty : g.mass ∅ = 0 := by
   simpa using (hg.mass_add .empty .empty (by simp)).symm
-
-lemma nonempty (hJ : g.Thick J) : J.Nonempty := by
-  by_contra! he
-  have h := hg.mass_pos hJ hJ
-  rw [he, Set.empty_prod, hg.mass_empty] at h
-  exact lt_irrefl _ h
 
 end Sound
 end Gauges

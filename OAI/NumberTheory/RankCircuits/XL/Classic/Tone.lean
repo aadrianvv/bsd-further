@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Stages
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurveWeak
@@ -95,7 +96,6 @@ theorem level (f : Tone) : ∃ N : ℕ, NeZero N ∧ f.At Γ(N) := f.tuned.level
 
 theorem at_zero : (0 : Tone).At Γ := InvAt.zero
 theorem At.add (hf : f.At Γ) (hg : g.At Γ) : (f+g).At Γ := InvAt.add hf hg
-theorem At.sub (hf : f.At Γ) (hg : g.At Γ) : (f-g).At Γ := InvAt.sub hf hg
 theorem At.smul (hf : f.At Γ) (c : ℂ) : (c • f).At Γ := InvAt.smul hf c
 
 def ofGamma [NeZero N] (f : ModularForm Γ(N) 2) : Tone := ⟨_, InTune.of_gamma f⟩

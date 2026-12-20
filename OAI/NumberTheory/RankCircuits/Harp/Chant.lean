@@ -105,30 +105,5 @@ theorem Mellow.transmits (h : z.Mellow c X) {u} (k : Dyed c u) (a : Soft u) :
   exact ((z.transmits_sound b X X).mpr (h v b l).le).add
     ((z.transmits_sound d X X).mpr (h w d m).le)
 
-theorem Mellow.patch (h : z.Mellow c X) (t) : z.Transmits (patchBook c t) X X :=
-  h.transmits (dyed_patch _ _) (cheap_patchBook c t)
-
-theorem Mellow.written (h : z.Mellow c X) {d : Book z.E J}
-    (n : topS.Small J) (t : ∀ j, z.Transmits (d j) X Y)
-    {u} (w : Written d u) : z.Transmits u X Y := by
-  obtain ⟨b,f,rfl⟩ := w
-  let e : Book z.E J := opack fun j => iconst _ (b j) * d j
-  have r : blend d b = chant e := by unfold e; standardize; rfl
-  rw [r]
-  apply Transmits.chant
-  intro j
-  rw [show e j = iconst _ (b j) * d j by unfold e; standardize; rfl]
-  exact (h.transmits (dyed_const _ _) (soft_const (f j))).mul (t j)
-
-theorem Mellow.buys (h : z.Mellow c X) {A B : NSA.Obj.{0}}
-    {a : Book z.E A} {d : Book z.E J} {n : Book z.E B}
-    (p : Portable a) (q : topS.Small J) (r : topS.Small B) (buy : Buys a d n)
-    {W} (td : ∀ j, z.Transmits (d j) X Y) (tn : ∀ j, z.Transmits (n j) X W) :
-    ∃ k, Vivid k ∧ z.sound k X ≤ Y ∧ ∀ i, z.Transmits (k*a i) X W := by
-  obtain ⟨k,u,m,g⟩ := buy.fund p ⟨q.mono (by trop),fun j => (td j).soft⟩ ⟨r.mono (by trop),fun j => (tn j).soft⟩
-  have t := h.written q td m
-  have b : Vivid k := ⟨t.soft,u⟩
-  exact ⟨k,b,(z.transmits_sound b X Y).mp t,fun i => h.written r tn (g i)⟩
-
 end Archive
 end OAI.NumberTheory.RankCircuits

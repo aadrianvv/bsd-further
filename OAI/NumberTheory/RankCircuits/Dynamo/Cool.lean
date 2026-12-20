@@ -33,9 +33,6 @@ inductive Cooler (a : ℝˢ) : Fuel → Fuel → Prop where
 
 variable {f g : Fuel} {a : ℝˢ}
 
-@[simp] theorem deep_shift (f u) : deep (f.shift u) = deep f := by
-  cases f using Fuel.cases <;> simp
-
 theorem deep_ok (b : f.OK) : (deep f).OK := by
   have m : |-clockCap| ≤ clockCap := by trop
   cases f using Fuel.cases <;> simp only [Fuel.ok_one,Fuel.ok_pair,deep_one,deep_pair] at *
@@ -73,8 +70,6 @@ namespace Cooler
 
 variable (h : Cooler a f g)
 include h
-
-theorem freeze : deep f = deep g := by cases h <;> simp
 
 theorem base (E) : f.base E = g.base E := by cases h <;> simp [Fuel.base]
 

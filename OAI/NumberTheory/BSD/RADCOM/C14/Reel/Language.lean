@@ -56,9 +56,6 @@ theorem Book.read_le (h : R.Book H) (ha : 0 ≤ a) (hu : 0 ≤ u) (haw : a+u ≤
   exact (Arr.map_mono _ (h.pre_le (add_nonneg ha hu) haw)).trans
     (h.suf_le hu (le_add_of_nonneg_left ha))
 
-theorem Book.rev (h : R.Book H) : R.rev.Book H :=
-  ⟨h.bound, h.suf_le, h.pre_le⟩
-
 theorem Book.sup (h : R.Book H) (h' : R.Book J) : R.Book (H ⊔ J) where
   bound hw := sup_le (h.bound hw) (h'.bound hw)
   pre_le hu huw := by
@@ -87,10 +84,6 @@ theorem Good.last_suf_le (h : R.Good) (hd : 0 ≤ d) (hdw : d ≤ w) (U : C.Cut)
   have := (R.suf w d).map_mono hle
   rw [← Arr.map_comp, h.suf_put hd hdw, Ob.map_id, inf_eq_left.mpr (by wt)] at this
   exact this
-
-theorem Book.last_le (h : R.Book H) (hh : R.Good) (hd : 0 ≤ d) (hdw : d ≤ w) :
-    R.last d w (H w) ≤ H d :=
-  (hh.last_suf_le hd hdw _).trans (h.suf_le hd hdw)
 
 theorem Book.last_anti (h : R.Book H) (hh : R.Good)
     (hd : 0 ≤ d) (hdu : d ≤ u) (huw : u ≤ w) :
@@ -139,11 +132,6 @@ theorem Stops.len_eq (h : R.Stops H N) (ht : R.Tree H) (hh : R.Good)
   have e := ht.len_last hh hd hdw
   rw [h.last hh hd hdw (by linarith), Cut.len_bot, sub_sub_cancel] at e
   linarith
-
-theorem Calibrated.rev (h : R.Calibrated) : R.rev.Calibrated where
-  toGood := h.toGood.rev
-  pos := h.pos
-  len_full := h.len_full
 
 theorem Book.len_le (h : R.Book H) (hh : R.Calibrated) (hw : 0 ≤ w) :
     len (H w) ≤ R.ρ * w :=

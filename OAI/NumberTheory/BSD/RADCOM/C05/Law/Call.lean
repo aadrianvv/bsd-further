@@ -56,10 +56,6 @@ theorem Interval.zero_mem (h : O.Interval i A B) :
     0 ∈ O.profits i A B z t :=
   ⟨i, le_rfl, A, h.lower, le_rfl, h.le, pay_self.symm⟩
 
-theorem Interval.isLUB (h : O.Interval i A B) (hb : BddAbove (O.profits i A B z t)) :
-    IsLUB (O.profits i A B z t) (O.call i A B z t) :=
-  isLUB_csSup ⟨_, h.zero_mem⟩ hb
-
 theorem pay_eq_slope (m : 0 < O.r i B - O.r i A) :
     O.pay i A B z t = (O.r i B - O.r i A) * (t + z.sq.dot (O.slope i A B)) := by
   rw [pay, slope, map_smul, smul_eq_mul, mul_add, mul_inv_cancel_left₀ m.ne']

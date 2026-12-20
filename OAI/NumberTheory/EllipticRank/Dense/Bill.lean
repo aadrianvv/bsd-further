@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Plates
 public import OAI.NumberTheory.RankCircuits.HX.SumHom
@@ -30,9 +31,5 @@ def bill (s : Slot) (x y : ℝˢ) (c : I → z.branch) (U : (z.X s).Sub) : z.G.R
   z.height (z.maskCols s x y c U).zone
 
 @[legal] theorem legal_emitCols : Legal (@emitCols _ z) := by unfold emitCols; legal
-
-@[legal] theorem legal_maskCols : Legal (@maskCols _ z) := by unfold maskCols; legal
-
-@[legal] theorem legal_bill : Legal (@bill _ z) := by unfold bill; legal
 
 end OAI.NumberTheory.RankCircuits.Square.Plates

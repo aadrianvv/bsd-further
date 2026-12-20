@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.CohLaw
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Core
@@ -31,12 +32,6 @@ theorem Bun.stable_hi (b : F.Bun) (t) :
     F.gen.Stable (fun u => W.hi (F.obj u) t) where
   le hu := (b hu).hi_le_full t
   action hu hv _ := (W.integral_eta (b hu) (b hv) (F.map_on ..)).map_hi t
-
-omit [T.Laws] in
-theorem Bun.stable_lo (b : F.Bun) (t) :
-    F.gen.Stable (fun u => W.lo (F.obj u) t) where
-  le hu := (b hu).lo_le_full t
-  action hu hv _ := (W.integral_eta (b hu) (b hv) (F.map_on ..)).map_lo t
 
 namespace Separated
 

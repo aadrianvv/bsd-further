@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.DegDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
@@ -122,9 +123,6 @@ include h
 
 lemma score_le_H (t : ℝ) (hx : D.Reg x) : D.score t x ≤ D.H t := h.feasible.score_le_H t hx
 lemma H_le_iff : D.H t ≤ c ↔ ∀ x, D.Reg x → D.score t x ≤ c := h.feasible.H_le_iff
-lemma lt_H_iff : c < D.H t ↔ ∃ x, D.Reg x ∧ c < D.score t x := h.feasible.lt_H_iff
-lemma antitone_H : Antitone D.H := h.feasible.antitone_H
-lemma continuous_H : Continuous D.H := h.feasible.continuous_H
 lemma convexOn_H : ConvexOn ℝ univ D.H := h.feasible.convexOn_H
 lemma opt_iff : D.Opt t x ↔ D.Reg x ∧ ∀ y, D.Reg y → D.score t y ≤ D.score t x :=
   h.feasible.opt_iff
@@ -161,25 +159,10 @@ lemma gap_le (hx : D.Reg x) (hy : D.Reg y) (s t : ℝ) :
     (t-s) * gap y x ≤ (D.H s - D.score s x) + (D.H t - D.score t y) := by
   linarith [h.sort hx hy s t, h.score_le_H s (h.sup hx hy), h.score_le_H t (h.inf hx hy)]
 
-lemma opt_sup (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊔ y) := by
-  refine ⟨h.sup hx.1 hy.1, (h.score_le_H t (h.sup hx.1 hy.1)).antisymm ?_⟩
-  linarith [hx.2, hy.2, h.score_supermod hx.1 hy.1 t, h.score_le_H t (h.inf hx.1 hy.1)]
-
-lemma opt_inf (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊓ y) := by
-  refine ⟨h.inf hx.1 hy.1, (h.score_le_H t (h.inf hx.1 hy.1)).antisymm ?_⟩
-  linarith [hx.2, hy.2, h.score_supermod hx.1 hy.1 t, h.score_le_H t (h.sup hx.1 hy.1)]
-
 lemma opt_le [Strict L] (hx : D.Opt s x) (hy : D.Opt t y) (hst : s < t) : y ≤ x := by
   by_contra hn
   have := mul_pos (sub_pos.mpr hst) ((gap_nonneg y x).lt_of_ne (Ne.symm (mt gap_eq_zero.mp hn)))
   linarith [hx.2, hy.2, h.gap_le hx.1 hy.1 s t]
-
-lemma tangent_H (hx : D.Opt s x) (t : ℝ) :
-    D.H s + (s-t) * len x ≤ D.H t := by
-  rw [← hx.2]
-  convert h.score_le_H t hx.1 using 1
-  unfold score
-  ring
 
 /-- A horizontal bound for a regular comparison point via the transform. -/
 lemma score_le (hx : D.Opt t x) (hy : D.Reg y) :
@@ -187,14 +170,6 @@ lemma score_le (hx : D.Opt t x) (hy : D.Reg y) :
   hx.2.symm ▸ h.score_le_H t hy
 
 variable [ContinuousLen L]
-
-lemma isClosed_opt : IsClosed {p : ℝ × L | D.Opt p.1 p.2} := by
-  have ch := h.continuous_H
-  have cf : Continuous (fun p : ℝ × L => (p.2, D.H p.1 + p.1 * len p.2)) := by fun_prop
-  convert h.closed.preimage cf using 1
-  ext p
-  change _ ∧ _ ↔ _ ∧ _
-  exact and_congr_right fun hx => (h.score_le_H p.1 hx).ge_iff_eq.symm.trans le_sub_iff_add_le
 
 open Filter in
 omit [LenZero L] in
@@ -243,9 +218,6 @@ lemma score_shift (D : Deg L ℝ) (c t : ℝ) (x : L) :
 
 @[simp] lemma hi_shift [Nonempty L] (D : Deg L ℝ) (c t : ℝ) :
     (D.shift c).hi t = D.hi (t-c) := by simp only [hi, opt_shift]
-
-@[simp] lemma lo_shift [Nonempty L] (D : Deg L ℝ) (c t : ℝ) :
-    (D.shift c).lo t = D.lo (t-c) := by simp only [lo, opt_shift]
 
 theorem H_eq_of_scores {M : Type*} [Len M] {E : Deg M ℝ} {s t : ℝ}
     (f : ∀ x, D.Reg x → ∃ y, E.Reg y ∧ D.score s x = E.score t y)

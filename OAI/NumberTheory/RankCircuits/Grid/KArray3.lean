@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Grid.KArray
@@ -28,14 +29,8 @@ instance : Inv (I ⟶ᵢ J ⟶ᵢ L ⟶ᵢ k.K) := ⟨fun x => ★(x⁻¹)⟩
 
 variable (x y : I ⟶ᵢ J ⟶ᵢ L ⟶ᵢ k.K) (a : I)
 
-theorem stack_zero : (0 : I ⟶ᵢ J ⟶ᵢ L ⟶ᵢ k.K) a = 0 := by standardize; rfl
 theorem stack_one : (1 : I ⟶ᵢ J ⟶ᵢ L ⟶ᵢ k.K) a = 1 := by standardize; rfl
-theorem stack_add : (x+y) a = x a+y a := by standardize; rfl
-theorem stack_sub : (x-y) a = x a-y a := by standardize; rfl
-theorem stack_neg : (-x) a = -x a := by standardize; rfl
 theorem stack_mul : (x*y) a = x a*y a := by standardize; rfl
-theorem stack_div : (x/y) a = x a/y a := by standardize; rfl
-theorem stack_inv : (x⁻¹) a = (x a)⁻¹ := by standardize; rfl
 
 end NF
 end OAI.NumberTheory.RankCircuits.Square

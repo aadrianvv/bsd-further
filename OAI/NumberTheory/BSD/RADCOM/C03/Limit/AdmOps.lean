@@ -121,12 +121,6 @@ theorem Pieces.congr {Y} (h : Pieces U W A X) (e : ∀ᶠ i in U, X i = Y i) :
   pre := h.pre.congr (e.mono fun _ hi => congrArg _ hi)
   post := h.post.congr (e.mono fun _ hi => congrArg _ hi)
 
-theorem Pieces.adm (h : Pieces U W A X) : Adm U W A where
-  bundle := h.reg.mono fun _ k => k.bundle
-  ui := (h.pre.ui.add h.post.ui).of_dom <| h.reg.mono fun _ k =>
-    ⟨fun t => by rw [SLaw.call_add]; exact k.call_subadd t,
-     fun t => by rw [SLaw.put_add]; exact k.put_subadd t⟩
-
 section
 variable {f g : ∀ i, (W i).C.Arr}
   (a : Adm U W A) (c : Adm U W C)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Box
 
@@ -20,11 +21,6 @@ variable {F : Frame} {A B : F} {W : Web F} {x x' : W A}
 def drift (x x' : W A) : ℝ := √(coupling x x' x x' / 2)
 
 lemma drift_nonneg (x x' : W A) : 0 ≤ drift x x' := Real.sqrt_nonneg _
-
-lemma drift_le (x x' : W A) : drift x x' ≤ dist x x' := by
-  rw [drift, Real.sqrt_le_iff]
-  refine ⟨dist_nonneg, ?_⟩
-  linarith [coupling_le x x' x x']
 
 lemma drift_comm (x x' : W A) : drift x x' = drift x' x := by
   unfold drift coupling
@@ -81,10 +77,6 @@ lemma Short.center (h : Short x 0) (hd : drift x 0 = 0) : Center x := by
   rw [center_iff_coupling]
   linarith [h.drift_sq, congrArg (· ^ 2) hd]
 
-lemma Short.tendsto_size (h : Short x 0) :
-    Tendsto (fun n => size (powPt x n) / n) atTop (𝓝 (drift x 0)) := by
-  simpa [dist_origin] using h.tendsto_drift
-
 lemma Short.drift_triangle {y : W A} (h : Short x x') (h₁ : Short x y) (h₂ : Short y x') :
     drift x x' ≤ drift x y + drift y x' := by
   refine le_of_tendsto_of_tendsto' h.tendsto_drift (h₁.tendsto_drift.add h₂.tendsto_drift) ?_
@@ -131,15 +123,6 @@ lemma drift_eq_zero (hx : Radial x) (hx' : Radial x') (h : Short x x') :
 lemma dist_sq_ten (hx : Radial x) (hx' : Radial x') (h : Short x x') (y y' : W B) :
     dist (x ⊗ᵍ y) (x' ⊗ᵍ y') ^ 2 = dist x x' ^ 2 + dist y y' ^ 2 :=
   h.dist_sq_ten_of_drift (hx.drift_eq_zero hx' h) y y'
-
-/-- Does not require the move between x and x' to be short. -/
-lemma dist_le_ten (hx : Radial x) (hx' : Radial x') (y y' : W B) :
-    dist y y' ≤ dist (x ⊗ᵍ y) (x' ⊗ᵍ y') := by
-  have h := Curved.cross_le (x ⊗ᵍ y) (x' ⊗ᵍ y') (W.o A ⊗ᵍ y) (W.o A ⊗ᵍ y')
-  rw [cross, hx.short.dist_sq_ten_of_drift hx.center.drift_zero,
-    hx'.short.dist_sq_ten_of_drift hx'.center.drift_zero,
-    dist_ten_l, dist_ten_r, dist_ten_r, dist_comm y' y] at h
-  nlinarith [dist_nonneg (x := x ⊗ᵍ y) (y := x' ⊗ᵍ y')]
 
 end Radial
 

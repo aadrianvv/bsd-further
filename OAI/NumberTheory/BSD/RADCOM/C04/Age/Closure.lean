@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Age.Defs
@@ -146,9 +147,6 @@ lemma hasEvent_univ (C : Prechart L μ) : C.HasEvent Set.univ :=
 lemma HasEvent.nullMeasurable (h : C.HasEvent e) : NullMeasurableSet e μ :=
   h.choose_spec.nullMeasurable
 
-lemma HasEvent.union (h : C.HasEvent e) (g : C.HasEvent f) : C.HasEvent (e ∪ f) :=
-  (h.choose_spec.union g.choose_spec).hasEvent
-
 lemma HasEvent.inter (h : C.HasEvent e) (g : C.HasEvent f) : C.HasEvent (e ∩ f) :=
   (h.choose_spec.inter g.choose_spec).hasEvent
 
@@ -247,15 +245,6 @@ lemma iInter {e : ι → Set Ω} (h : ∀ i, C.HasEvent (e i)) : C.HasEvent (⋂
   cases isEmpty_or_nonempty ι
   · simpa using C.hasEvent_univ
   · exact (C.has_iInter fun i => (h i).choose_spec).hasEvent
-
-lemma limit {e : ℕ → Set Ω} (h : ∀ n, C.HasEvent (e n))
-    (hae : ∀ᵐ r ∂μ, ∀ᶠ n in atTop, r ∈ e n ↔ r ∈ f) : C.HasEvent f := by
-  have g : C.HasEvent (⋃ n, ⋂ m ≥ n, e m) :=
-    .iUnion fun _ => .iInter fun m => .iInter fun _ => h m
-  refine g.congr ?_
-  filter_upwards [hae] with r hr
-  simp only [mem_iUnion, mem_iInter, ← eventually_atTop]
-  exact (eventually_congr hr).trans eventually_const
 
 end Prechart.HasEvent
 

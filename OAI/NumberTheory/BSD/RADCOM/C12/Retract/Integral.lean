@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Retract.Tensor
@@ -74,11 +75,6 @@ theorem sq_slice (S : W.IRetract C D j q)
     R.gen.Sq S.gen (W.η.arr (W.lift D C q ⊚ f ⊚ W.lift A B i)) (W.η.arr f) := by
   rwₒ [W.η.arr_compT, W.η.arr_compT, S.proj.eta_lift, R.inc.eta_lift]
   exact R.gen.sq_slice S.gen (by wt) e
-
-theorem sub (S : W.IRetract C D j q) {f g : W.G.Arr}
-    (hg : W.Integral B D g)
-    (h : R.gen.Sq S.gen f g) : W.Integral A C f :=
-  h.eq_slice.symm ▸ S.proj.comp (hg.comp R.inc)
 
 theorem below (S : W.IRetract C B i p) : W.Below A C :=
   ⟨R.comp ▸ S.proj.comp R.inc⟩

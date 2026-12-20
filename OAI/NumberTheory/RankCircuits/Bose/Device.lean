@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.ScoreSector
@@ -248,16 +249,6 @@ lemma prod_one (D : Device S A) : Same P (D.prod (pure 1)) D :=
 
 lemma one_prod (D : Device S A) : Same P ((pure 1).prod D) D :=
   (prod_comm ..).trans (prod_one ..)
-
-lemma prod_bonus (D E : Device S A) (c : ℝ) :
-    Same P (D.prod (E.bonus c)) ((D.prod E).bonus c) :=
-  same_equiv (.refl _) (fun _ _ _ h => h)
-    (fun _ => rfl) (fun _ => (add_assoc ..).symm)
-
-lemma bonus_prod (D E : Device S A) (c : ℝ) :
-    Same P ((D.bonus c).prod E) ((D.prod E).bonus c) :=
-  same_equiv (.refl _) (fun _ _ _ h => h)
-    (fun _ => rfl) (fun _ => add_right_comm ..)
 
 variable {P} {D E D' E' : Device S A}
 

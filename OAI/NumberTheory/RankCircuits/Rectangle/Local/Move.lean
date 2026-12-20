@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Principal
 
@@ -80,12 +81,6 @@ lemma scale_shift (a : P.F) (u : P.Fˣ) (X : P.Lattice) :
 lemma shift_le_shift (u : P.Fˣ) : u ◉ X ≤ u ◉ Y ↔ X ≤ Y :=
   ⟨fun h => by simpa only [shift_inv] using shift_mono u⁻¹ h, shift_mono _⟩
 
-lemma shift_inf (u : P.Fˣ) (X Y : P.Lattice) :
-    u ◉ (X ⊓ Y) = u ◉ X ⊓ u ◉ Y := by
-  let e : P.Lattice ≃o P.Lattice :=
-    ⟨MulAction.toPerm u, shift_le_shift _⟩
-  exact e.map_inf X Y
-
 lemma scale_sup (a : P.F) (X Y : P.Lattice) :
     a ⊡ (X ⊔ Y) = a ⊡ X ⊔ a ⊡ Y :=
   Submodule.smul_sup' _ _ _
@@ -102,8 +97,6 @@ lemma cancel_shift (u : P.Fˣ) : (u:P.F)*z ∈ u ◉ X ↔ z ∈ X := by
   refine ⟨fun h => ?_, in_shift _⟩
   obtain ⟨x,k,e⟩ := mem_shift.mp h
   exact u.isRegular.left e ▸ k
-
-lemma scale_one (X : P.Lattice) : (1:P.F) ⊡ X = X := one_smul P.F X
 
 lemma rix_shift (u : P.Fˣ) (X Y : P.Lattice) :
     rix (u ◉ X) (u ◉ Y) = rix X Y :=

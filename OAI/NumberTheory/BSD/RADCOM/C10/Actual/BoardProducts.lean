@@ -112,17 +112,9 @@ lemma board_full (t : I ↪ ℕ) (hf : Function.Surjective f₁)
   rw [board, s.anc_surj t f₁ hf, s.panel_full h p]
   rfl
 
-lemma panel_full_colored (h : e₁.Full) : s.panel e₁.colored = s.panel A :=
-  (s.panel_full h.colored e₁.colored_preserving).symm
-
 lemma board_full_colored (t : I ↪ ℕ) (hf : Function.Surjective f₁) (h : e₁.Full) :
     s.board (f₁.trans t) e₁.colored = s.board t A :=
   (s.board_full t hf h.colored e₁.colored_preserving).symm
-
-lemma panelMap_full (h : e₁.Full) : s.panelMap e₁ :ₒ s.panel A₁ ⟶ s.panel A := by
-  have hm := s.panelMap_on e₁
-  rw [s.panel_full_colored h] at hm
-  exact hm
 
 lemma boardMap_full (t₁ : I₁ ↪ ℕ) (t : I ↪ ℕ) (hf : Function.Surjective f₁)
     (h : e₁.Full) :
@@ -135,11 +127,6 @@ omit [Fintype I] in
 lemma panelMap_preserving (p : e₁.Preserving) :
     s.panelMap e₁ = (s.panel A₁).id := by
   rw [panelMap, p.tintEq, p.inkEq, s.panelRetag_self]
-
-omit [Fintype I] in
-lemma boardMap_preserving (t : I ↪ ℕ) (p : e₁.Preserving) :
-    s.boardMap (f₁.trans t) t e₁ = (s.board (f₁.trans t) A₁).id := by
-  rw [boardMap, s.ancRetag_self, s.panelMap_preserving p, board, Ob.id_mul]
 
 /-! ## Splits -/
 
@@ -202,44 +189,7 @@ lemma panelRetag_split (c d) (h : AuxSplit e₁ e₂)
 
 /-! ## Retagging along chains -/
 
-lemma panelRetag_full (c d) (h : e₁.Full) (p : e₁.Preserving) :
-    s.panelRetag A c d =
-      s.panelRetag A₁ (e₁.spr.trans c) (e₁.ind.trans d) := by
-  have hp := s.plateRetag_surj A.tint c e₁.pins h.spr
-  change _ = s.plateRetag _ (e₁.spr.trans A.tint) (e₁.spr.trans c) at hp
-  rw [p.tintEq] at hp
-  unfold panelRetag
-  rw [hp, s.trayRetag_surj d e₁ h.ind p.ink]
-
-lemma boardRetag_full (t t' c d) (ha : Function.Surjective f₁)
-    (h : e₁.Full) (p : e₁.Preserving) :
-    s.boardRetag t t' A c d =
-      s.boardRetag (f₁.trans t) (f₁.trans t') A₁ (e₁.spr.trans c) (e₁.ind.trans d) := by
-  unfold boardRetag
-  rw [s.ancRetag_surj t t' f₁ ha, s.panelRetag_full c d h p]
-
-lemma panelRetag_map (c d) (h : e₁.Full) :
-    s.panelRetag A c d ⊚ s.panelMap e₁ =
-      s.panelRetag A₁ (e₁.spr.trans c) (e₁.ind.trans d) := by
-  rw [s.panelRetag_full c d h.colored e₁.colored_preserving]
-  exact s.panelRetag_comp ..
-
-lemma boardRetag_map (t₁ t t' c d) (ha : Function.Surjective f₁) (h : e₁.Full) :
-    s.boardRetag t t' A c d ⊚ s.boardMap t₁ t e₁ =
-      s.boardRetag t₁ (f₁.trans t') A₁ (e₁.spr.trans c) (e₁.ind.trans d) := by
-  rw [s.boardRetag_full t t' c d ha h.colored e₁.colored_preserving]
-  exact s.boardRetag_comp ..
-
 variable {J : Type} {B : Atom J} {g : I ↪ J}
-
-lemma panelMap_comp (e : AtomEmb g A B) (h : e₁.Full) :
-    s.panelMap e ⊚ s.panelMap e₁ = s.panelMap (e₁.trans e) :=
-  s.panelRetag_map (e.spr.trans B.tint) (e.ind.trans B.ink) h
-
-lemma boardMap_comp (t₁ t t') (e : AtomEmb g A B) (ha : Function.Surjective f₁)
-    (h : e₁.Full) :
-    s.boardMap t t' e ⊚ s.boardMap t₁ t e₁ = s.boardMap t₁ t' (e₁.trans e) :=
-  s.boardRetag_map t₁ t (g.trans t') (e.spr.trans B.tint) (e.ind.trans B.ink) ha h
 
 lemma panelMap_split (e : AtomEmb g A B) (h : AuxSplit e₁ e₂)
     (p₁ : e₁.Preserving) (p₂ : e₂.Preserving) :

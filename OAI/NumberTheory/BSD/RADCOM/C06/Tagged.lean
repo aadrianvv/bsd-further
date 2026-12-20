@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Word
@@ -15,10 +16,6 @@ def Tagged (Y : Tests T C) : Prop :=
   ∀ ⦃S⦄, Batch S → (Y S).Colors (⋃ e ∈ S, {(e.a : ℝ)})
 
 variable {Y : Tests T C}
-
-theorem Tagged.singleton (h : Y.Tagged) (e : Edge) :
-    (Y {e}).Colors {(e.a : ℝ)} := by
-  simpa using h (Batch.singleton e)
 
 theorem Tagged.footprint (h : Y.Tagged) {S} (hs : Batch S) :
     (Y S).Colors ((fun n : ℕ => (n : ℝ)) '' (footprint S : Set ℕ)) := by

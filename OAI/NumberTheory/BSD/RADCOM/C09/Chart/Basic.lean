@@ -106,10 +106,6 @@ theorem Integral.deg_graph (hf : c.Integral A B f) :
     c.deg (S.plus A B) f.graph = c.d A := by
   rw [c.deg_graph, hf.pole_eq, sub_zero]
 
-theorem Rational.integral_iff (hf : c.Rational A B f) :
-    c.Integral A B f ↔ c.pole A B f = 0 :=
-  ⟨Integral.pole_eq, (⟨hf, ·⟩)⟩
-
 namespace Rational
 
 variable (hf : c.Rational A B f) (hc : c.Law)
@@ -220,11 +216,6 @@ namespace Integral
 
 variable (hf : c.Integral A B f) (hc : c.Law)
 include hf hc
-
-theorem deg_le (hx : c.Reg A X) (hy : c.Reg B Y) :
-    c.deg A X + c.deg B Y ≤
-      c.deg A (X ⊓ f.comap Y) + c.deg B (f.map X ⊔ Y) := by
-  simpa only [hf.pole_eq, sub_zero] using hf.toRational.deg_le hc hx hy
 
 theorem deg_map (hx : c.Reg A X) :
     c.deg A X ≤ c.deg A (X ⊓ f.ker) + c.deg B (f.map X) := by
@@ -411,20 +402,6 @@ theorem Law.isom_id (hc : c.Law) (a : S.Ok A) : c.Isom A A (S.η A).id :=
 section Id
 
 variable {T : Shell G} {e : Chart T ℝ} {D : T.F} {Z : G.Ob}
-
-/-- Matching by a generic identity: equivalent to degree data being the same. -/
-theorem Law.corr_id (hc : c.Law) (a : S.Ok A) (d : T.Ok D)
-    (hz : S.η A = Z) (hz' : T.η D = Z)
-    (hs : (c.D A).Same (e.D D)) :
-    c.Corr e A D Z.id := by
-  subst Z
-  refine ⟨a, d, by wt, iso_id _, ?_, ?_⟩
-  · intro X hx
-    rw [map_id, inf_eq_left.mpr hx]
-    exact hs.iff _
-  · intro X hx
-    rw [map_id, inf_eq_left.mpr (hc.le hx)]
-    exact (hs.eq hx).symm
 
 theorem Corr.same (h : c.Corr e A D Z.id) (hc : c.Law) (he : e.Law) :
     (c.D A).Same (e.D D) := by

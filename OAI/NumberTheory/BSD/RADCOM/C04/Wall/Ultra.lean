@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Eventual
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Extras
@@ -191,11 +192,6 @@ theorem markLex (g : MarkMap.ELex U D P m) :
     (h.fits_mark ab b e.right) (h.fits_mark ab b e.left) (g a b k e)
 
 end UAdd
-
-theorem ULaws.markLaws (h : ULaws U W D) (c : D.MarkClosed P)
-    (g : EMarkLaws U W D P m) :
-    (ultra U W).MarkLaws D P (MarkMap.ultra U m) :=
-  UAdd.markLaws ⟨h, c, g.toEMarkAdd⟩ g.markMulAtLimit
 
 end WallRep
 end OAI.NumberTheory.BSD.RADCOM

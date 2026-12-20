@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Geom.Chain
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
@@ -82,13 +83,6 @@ theorem append_lo (e : w.Epi) (k : Σₗ i, (b i).ι) :
 theorem append_hi (e : w.Epi) (k : Σₗ i, (b i).ι) :
     ((a.append b Z w hw e).hi k).val =
       w.map ((a.lo k.1).val * Y.full ⊔ (a.hi k.1).val * ((b k.1).hi k.2).val) := rfl
-
-/-- Sum as iterated sum (avoids elaboration issues rewriting through the index type). -/
-theorem append_sum (e : w.Epi) {M : Type*} [AddCommMonoid M]
-    (f : (a.append b Z w hw e).ι → M) : ∑ k, f k = ∑ i, ∑ j, f ⟨i,j⟩ := by
-  change ∑ k : Σₗ i, (b i).ι, f k = _
-  rw [← Equiv.sum_comp toLex, Fintype.sum_sigma]
-  rfl
 
 open OAI.NumberTheory.HeckeWeil.AR
 variable [C.PureRects] [C.Length] [C.ProductLength]

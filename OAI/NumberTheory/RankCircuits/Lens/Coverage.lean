@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Tiles
 public import OAI.NumberTheory.RankCircuits.Lens.Weight
@@ -57,14 +58,6 @@ private theorem send_width (p : HPrime)
     exact gen H L _ (by trop) h
 
 variable {n L H} {S : HFinset hPrimes} {p : HPrime}
-
-theorem Eligible.tile_width (e : n.Eligible L H p) :
-    (n.tile L H p).b - (n.tile L H p).a ≤ n.rim L H := by
-  rw [e.tile.2,e.tile.1]
-  apply send_width
-  rw [← e.tile.1]
-  exact le_trans (Slot.lt _).le (n.tile_sub ..).2.1
-
 
 namespace Stencil
 variable (st : n.Stencil L H S)

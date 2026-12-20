@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.TraCore
@@ -121,13 +122,6 @@ lemma Lim.tendsto_slide_proj (hp : Lim p a) :
 lemma induction {P : Tra D → Prop} (a : Tra D) (h : IsClosed {a | P a})
     (base : ∀ x s, P (slide (proj D x) s)) : P a :=
   h.mem_of_tendsto a.lim_rep.tendsto_slide_proj (.of_forall fun _ => base ..)
-
-lemma induction₂ {P : Tra D → Tra D → Prop} (a b : Tra D)
-    (h : IsClosed {p : Tra D × Tra D | P p.1 p.2})
-    (base : ∀ x y s, P (slide (proj D x) s) (slide (proj D y) s)) : P a b :=
-  h.mem_of_tendsto
-    (a.lim_rep.tendsto_slide_proj.prodMk_nhds b.lim_rep.tendsto_slide_proj)
-    (.of_forall fun _ => base ..)
 
 /-- Coordinate in slide direction (scaled using time-one displacement). -/
 def longitude (a : Tra D) : ℝ := pair a (slide 0 1)

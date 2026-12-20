@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Test
@@ -91,11 +92,6 @@ private theorem tight :
 theorem diag :
     x.1.d y.2 ^ 2 + x.2.d y.1 ^ 2 =ₐ[fine] 2*x.1.d y.1 ^ 2 + 2*x.1.d x.2 ^ 2 :=
   h.tight.1
-
-theorem skew : cross x y =ₐ[fine] -cross y x := by
-  unfold cross
-  rw [Pt.d_comm y.2,Pt.d_comm y.1 x.1]
-  trop [h.diag,h.len_sq]
 
 theorem cn_tight :
     2*(center x).d y.1 ^ 2 =ₐ[fine] x.1.d y.1 ^ 2 + x.2.d y.1 ^ 2 - x.1.d x.2 ^ 2/2 :=

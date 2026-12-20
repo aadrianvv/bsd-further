@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Hand
@@ -109,7 +110,3 @@ lemma raw_cost_nn (hx : x.Valid) : 0 ≤ cost (d.raw i x) :=
 lemma raw_hand {p : S.Site} {B : Type} {f : α → B} (h : x.Holds p f) :
     Hand (d.raw i x) (stamp (d.market i) p f) :=
   (stock_notes x).hand.more.free (stock_stamp ..).pos (held h)
-
-lemma raw_held (hz : 0 ≤ z.size) (h : x.Holds (S.core z.plus) z.read) :
-    Hand (d.raw i x) (d.lens i z) :=
-  (d.raw_hand i h).free (d.lens_nn i hz) (d.lens_le i hz)

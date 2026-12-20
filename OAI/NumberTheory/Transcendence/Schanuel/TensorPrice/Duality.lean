@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Basic
@@ -110,10 +111,6 @@ lemma Tests.ticket [Fintype X] {L : Layout S X} {t : X → K}
     rw [← e.sum_comp]
     simpa using g _ hwi
 
-lemma ticket_obj [Fintype X] (L : Layout S X) (t : X → K) :
-    DualBound A c b (Raw.of L t).obj ↔ Tests A c b L t :=
-  ⟨fun h => h _ _ _ rfl, Tests.ticket⟩
-
 lemma DualBound.refl (h : x ∈ A) (c : ℝ) : DualBound A c 0 x :=
   fun _ _ _ t e => ⟨{t},by simp,by simpa [e],fun _ _ g => g _ (by simp)⟩
 
@@ -190,15 +187,6 @@ lemma Tests.of_sum {I : Type*} [Fintype X] (L : Layout S X) (t : X → K)
   simp_rw [mul_left_comm (f _) (d j)]
   rw [← Finset.mul_sum,g _ hj,mul_zero]
 
-lemma DualBound.map (h : DualBound A c b x) (f : S → S') :
-    DualBound (Obj.map f '' A) c b (Obj.map f x) := by
-  obtain ⟨r,rfl⟩ := x.exists_rep
-  let := Fintype.ofFinite r.X
-  change DualBound _ _ _ (Raw.of (r.lay.map f) r.val).obj
-  refine Tests.ticket ?_
-  obtain ⟨W,hw,hA,hg⟩ := h.tests r rfl
-  exact ⟨W,hw,fun w hm => ⟨_,hA w hm,rfl⟩,hg⟩
-
 end DualBound
 
 /-! ### Alphabet combinatorics -/
@@ -220,11 +208,6 @@ lemma word_mul (h : x ∈ Words A m) (g : y ∈ Words A n) :
 lemma word_one : (1 : Obj K S) ∈ Words A 0 :=
   ⟨Empty,inferInstance,Empty.elim,Empty.elim,fun i => i.elim,fun i => i.elim,by simp,by simp⟩
 
-lemma word_pow (h : x ∈ Words A m) (n : ℕ) : x^n ∈ Words A (m*n) := by
-  induction n with
-  | zero => rw [pow_zero,mul_zero]; exact word_one
-  | succ n ih => rw [pow_succ, Nat.mul_succ]; exact word_mul ih h
-
 lemma words_mul (A : Alpha K S) (m n : ℕ) :
     Words A m * Words A n ⊆ Words A (m+n) := by
   rintro _ ⟨_,h,_,g,rfl⟩; exact word_mul h g
@@ -245,16 +228,6 @@ lemma word_induction {p : ℕ → Obj K S → Prop} (h : x ∈ Words A n)
   | insert i s hi ih =>
     rw [Finset.sum_insert hi,Finset.prod_insert hi]
     exact mul _ _ _ _ (atom _ _ (hl i) (hw i)) ih
-
-lemma word_prod {J : Type*} (s : Finset J) (l : J → ℕ) (w : J → Obj K S)
-    (h : ∀ i ∈ s, w i ∈ Words A (l i)) :
-    (∏ i ∈ s, w i) ∈ Words A (∑ i ∈ s, l i) := by
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty,Finset.prod_empty]; exact word_one
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi,Finset.prod_insert hi]
-    simp only [Finset.forall_mem_insert] at h
-    exact word_mul h.1 (ih h.2)
 
 /-- The positive part as generators for the word monoid. -/
 def Alpha.generators (A : Alpha K S) : Set (Multiplicative ℕ × Obj K S) :=
@@ -313,12 +286,6 @@ lemma word_singleton (h : x ∈ Words {(n,y)} m) :
   · rintro _ _ _ _ ⟨i,hi,rfl,rfl⟩ ⟨j,hj,rfl,rfl⟩
     exact ⟨i+j, Nat.add_le_add hi hj,(mul_add ..).symm,(pow_add ..).symm⟩
 
-lemma goods_of_word {U : Set (Obj K S)} (h : x ∈ Words (Packets U) m) : (m,x) ∈ Packets U := by
-  refine word_induction h ?_ (fun _ _ _ h => h) ?_
-  · exact ⟨1,by simp,.refl _⟩
-  · rintro m x n y ⟨a,ha,g⟩ ⟨b,hb,j⟩
-    exact ⟨_,pow_add U m n ▸ Set.mul_mem_mul ha hb,g.mul j⟩
-
 lemma Packets.mono {U V : Set (Obj K S)} (h : U ⊆ V) : Packets U ⊆ Packets V :=
   fun _ ⟨x,hx,g⟩ => ⟨x, Set.pow_subset_pow_left h hx,g⟩
 
@@ -350,9 +317,6 @@ lemma Obj.light_obj {r : Raw K S} : r.obj.Light c ↔ r.Light c := by
 lemma Obj.Light.mono (h : x.Light a) (hab : a ≤ b) : x.Light b :=
   let ⟨r,e,d,hd,g⟩ := h
   ⟨r,e,d,hd,fun i => (g i).mono (by gcongr)⟩
-
-lemma Obj.Light.zero (a : ℝ) : (0 : Obj K S).Light a :=
-  ⟨Raw.zero K S,rfl,1,one_ne_zero,fun i => by rw [one_mul]; exact ShortEntry.zero _⟩
 
 lemma Obj.Light.one : (1 : Obj K S).Light 0 :=
   ⟨Raw.one K S,rfl,1,one_ne_zero,fun _ => by
@@ -489,39 +453,12 @@ lemma mono (h : Single A m x p) (g : A ⊆ B) (l : p ≤ q) : Single B m x q :=
   let ⟨D,f,s,t⟩ := h
   ⟨D,f,s.trans g,fun c => (t c).mono (by rfl) le_rfl l⟩
 
-lemma one (A : Alpha K S) : Single A 0 1 0 :=
-  ⟨∅,Set.finite_empty,Set.empty_subset _,DualBound.refl word_one⟩
-
 lemma zero (A : Alpha K S) (m : ℕ) (p : ℝ) : Single A m 0 p :=
   ⟨∅,Set.finite_empty,Set.empty_subset _, fun _ => DualBound.zero _ _ _⟩
 
 lemma atom (h : (m,x) ∈ A) (hm : 0 < m) : Single A m x 0 :=
   ⟨{(m,x)},Set.finite_singleton _,Set.singleton_subset_iff.mpr h,
     DualBound.refl (word_single rfl hm)⟩
-
-lemma mul (h : Single A m x p) (g : Single A n y q) :
-    Single A (m+n) (x*y) (p+q) := by
-  obtain ⟨D,f,s,t⟩ := h
-  obtain ⟨E,f',s',t'⟩ := g
-  obtain ⟨_,_,ha⟩ := y.exists_light
-  obtain ⟨_,_,hb⟩ := words_light f
-  refine ⟨D ∪ E,f.union f',Set.union_subset s s',fun c =>
-    ((t _).mul (c := c) (t' _) ha (hb m)).mono ?_ le_rfl le_rfl⟩
-  rintro _ ⟨_,a,_,b,rfl⟩
-  exact word_mul (words_mono Set.subset_union_left a)
-    (words_mono Set.subset_union_right b)
-
-lemma word (h : x ∈ Words A m) : Single A m x 0 := by
-  refine word_induction h (one _) (fun _ _ hm h => atom h hm)
-    (fun _ _ _ _ h g => ?_)
-  simpa using h.mul g
-
-lemma pow (h : Single A m x p) (n : ℕ) : Single A (m*n) (x^n) (p*n) := by
-  induction n with
-  | zero => simpa using one A
-  | succ n ih =>
-    rw [Nat.mul_succ,pow_succ,Nat.cast_succ,mul_add,mul_one]
-    exact ih.mul h
 
 lemma powers (h : Single A m x p) :
     ∃ D : Alpha K S, D.Finite ∧ D ⊆ A ∧

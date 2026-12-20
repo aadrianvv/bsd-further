@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Tunnel.Toll
@@ -55,17 +56,6 @@ theorem localTube_couples (i : (z.main.X s).Aut) (w : z.main.Cabs)
   have a := (z.lReg l).bar.cost_of i free h
   rw [Region.bar_charge,Region.bar_charge] at a
   exact a
-
-omit [PlaceAPI] [Rails] in
-theorem tune_hear {P} (h : z.Tune P) :
-    z.main.OK (z.k.strand _ P) ∧ z.main.ht (z.k.strand _ P) ≤ 1 ∧
-      z.main.Cheap (z.k.strand _ P) := by
-  let M : z.main.mat := z.k.strand _ P
-  have ok : z.main.OK M := (z.k.clones_strand ..).ok h.1
-  have e : NF.ht M ≤ NF.ht P := (z.k.clones_strand ..).ht P
-  have ht : z.main.ht M ≤ 1 := by
-    unfold Params.ht; exact (div_le_div_of_nonneg_right e (by trop)).trans h.2
-  exact ⟨ok,ht,by change z.main.Cheap M; trop [z.main.price_le ok]⟩
 
 variable {A : ActorMat z.E} (h : Varnish z.E A)
 include h

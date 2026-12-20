@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Rectangle
 public import OAI.NumberTheory.BSD.RADCOM.C11.Pad.Shadow
@@ -25,10 +26,6 @@ structure ShadowPair (D : Coh) (S : D.G.Ob) (A B : D.C.Ob)
 
 namespace Shadowing
 variable {D : Coh} {S : D.G.Ob} {A B : D.C.Ob} {R : D.G.Cut → Prop} {x y : D.G.Cut}
-
-theorem cut (h : D.Shadowing S A B R) (hx : R x) :
-    D.ShadowCut S A B x :=
-  ⟨h.left hx, h.right hx, h.deg hx⟩
 
 variable [D.Metric]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.SpliceSig
 public import OAI.NumberTheory.RankCircuits.HX.Sum
@@ -115,8 +116,6 @@ def shift (f : r.sig.Arr a b) : h.box a ⟶ₕ h.box b := Hom.block (h.step f)
 /-- Packed action. Useful in cost calculations. -/
 def boost (f : r.sig.Arr a b) : r.K.Arr (h.box a).wire (h.box b).wire :=
   Knobs.block (fun _ : h.J => up f)
-
-@[legal] theorem legal_boost : Legal (@boost r h) := by unfold boost; legal
 
 theorem packs (f : r.sig.Arr a b) : Descends (h.box a) (h.box b) (h.boost f) :=
   Descends.block (h.desc f)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Oom.Rules
@@ -49,9 +50,6 @@ attribute [oom_hint] Finite.card_option Finite.card_subtype_le
 
 @[oom_hint] theorem ite_up (p : Prop) [Decidable p] (x y : ℕ) :
     (if p then x else y) ≤ max x y := by split <;> omega
-
-@[oom_hint] theorem ite_lower (p : Prop) [Decidable p] (x y : ℕ) :
-    (if p then x else y) ≥ min x y := by split <;> omega
 
 namespace Push
 

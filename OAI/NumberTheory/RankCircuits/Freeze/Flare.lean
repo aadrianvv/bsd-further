@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -19,10 +20,6 @@ variable {g : Scale} {z : Archive} {s : Slot}
 normalized by volume. -/
 abbrev display (s : Slot) (o : Output z) : (wharf z s).Pt :=
   (wharf z s).project (o.Y s) (o.Y s).fits_same
-
-@[legal] theorem legal_display : Legal (display (z := z)) := by
-  unfold display
-  legal
 
 variable [PlaceAPI]
 
@@ -46,8 +43,6 @@ variable (f : Flare z)
 
 /-- Slot family. -/
 abbrev pt (s : Slot) (p : Dome z.E) := display s (f.Y p)
-
-@[legal] theorem legal_pt : Legal f.pt := by unfold pt; legal
 
 theorem beacon (hs : s.Good gS) : Beacon f.torch (f.pt s) := f.shines hs
 

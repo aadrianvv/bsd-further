@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Worst
 
@@ -44,8 +45,3 @@ theorem bake_pad (a : d ≤ full) (b : m ≤ d) {f : ℕˢ → V.Pt} (lf : Legal
   obtain ⟨n,rfl⟩ : ∃ n, d = m+n := by standardize with b; exact ⟨d-m,by omega⟩
   have h : n ≤ full := by standardize with a; omega
   simpa only [bake_const h] using bake_zip a (fun i _ => f i) (by legal)
-
-theorem bake_stutter (a : m+n ≤ full) {f : ℕˢ → V.Pt} (lf : Legal f) :
-    bake (m+n) (fun j => f (hi m j)) = bake n f :=
-  (bake_zip a (fun _ j => f j) (by legal)).trans
-    (bake_const (by standardize with a; omega) _)

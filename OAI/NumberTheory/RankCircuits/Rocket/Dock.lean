@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Reel.Into
 public import OAI.NumberTheory.RankCircuits.Glaze.Congruence
@@ -23,8 +24,6 @@ def atop (A : ActiveMat z.E) : z.High.Aut := z.High.act (z.pilotZ A)
 
 def beneath (A : ActiveMat z.E) : z.Zg.Aut :=
   z.Zg.act (z.pilotZ A)
-
-@[legal] theorem legal_beneath : Legal z.beneath := by unfold beneath; legal
 
 variable {A : ActiveMat z.E}
 

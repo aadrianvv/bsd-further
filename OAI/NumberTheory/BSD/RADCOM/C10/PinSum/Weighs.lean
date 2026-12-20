@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PinSum.Defs
@@ -302,19 +303,6 @@ theorem right_glue : f.trans (s.glue u v ha hp) = v :=
     (Function.Embedding.ext (s.pin.glue_right u.pin v.pin hp))
 
 end
-
-include s in
-theorem emb_ext {u v : PinEmb R S} (hl : e.trans u = e.trans v) (hr : f.trans u = f.trans v) :
-    u = v := by
-  apply PinEmb.ext
-  · ext k
-    exact s.anc.eliminate k
-      (fun i => congrArg (fun m => m.anc i) hl)
-      (fun j => congrArg (fun m => m.anc j) hr)
-  · ext k
-    exact s.pin.eliminate k
-      (fun i => congrArg (fun m => m.pin i) hl)
-      (fun j => congrArg (fun m => m.pin j) hr)
 
 section
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Horn
 
@@ -54,9 +55,6 @@ def neg (X : Source E ⟶ᵢ B) := g.rear (kernelOf X)
 
 @[legal] theorem legal_pos : Legal (fun (B : Obj.{0}) (X : Source E ⟶ᵢ B) => g.pos X) := by
   unfold pos; legal
-
-@[legal] theorem legal_neg : Legal (fun (B : Obj.{0}) (X : Source E ⟶ᵢ B) => g.neg X) := by
-  unfold neg; legal
 
 end Gourd
 

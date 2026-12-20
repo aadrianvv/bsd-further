@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C03.Clear.Defs
@@ -78,13 +79,6 @@ lemma comap (h : W.Clear B Y) (i : W.Integral A B f) (a : W.Neutral A) :
   (i.reg_comap h.reg).clear_of_nonneg a (h.eq.ge.trans (a.le_deg_comap h.neutral h.reg i))
 
 variable [W.Metric] {ι : Sort*} [Nonempty ι] {u : ι → W.G.Cut}
-
-lemma iInf (h : ∀ i, W.Clear A (u i)) : W.Clear A (⨅ i, u i) :=
-  closed_ciInf (W.isClosed_clear A) (fun _ _ => Clear.inf) (OrderBot.bddBelow _) h
-
-lemma iSup (h : ∀ i, W.Clear A (u i)) : W.Clear A (⨆ i, u i) :=
-  closed_ciSup (W.isClosed_clear A) (fun _ _ => Clear.sup)
-    ⟨_, Set.forall_mem_range.mpr (fun i => (h i).le)⟩ h
 
 end Clear
 

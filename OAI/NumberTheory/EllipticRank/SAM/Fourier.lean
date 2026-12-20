@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Tone
 public import OAI.NumberTheory.RankCircuits.HX.DimPi
@@ -137,7 +138,6 @@ def conv : Stage X c.T ⟶ₕ Stage Z c.N :=
   Hom.copi (ray c d f)
 
 @[legal] theorem legal_ray : Legal (ray (X:=X) (Z:=Z) (I:=I) c) := by unfold ray; legal
-@[legal] theorem legal_conv : Legal (conv (X:=X) (Z:=Z) (I:=I) c) := by unfold conv; legal
 
 /-- Frequency response. -/
 def tuned (v : Beat c Z) (d : I → ℕˢ) (f : I → (X ⟶ₕ Z)) (z : c.Time) : X ⟶ₕ Z :=

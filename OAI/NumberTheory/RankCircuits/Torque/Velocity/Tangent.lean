@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Velocity.Kit
@@ -68,7 +69,6 @@ lemma eq (h : x.Seen X) (k : y.Seen Y) : x = y ↔ X.d Y ≺ 1 :=
 lemma of_tiny (h : x.Seen X) (e : Y.d X ≺ 1) : x.Seen Y := (x.seen_iff h).mpr e
 lemma tiny (h : x.Seen X) (k : x.Seen Y) : X.d Y ≺ 1 := (h.eq k).mp rfl
 lemma to_out (h : x.Seen X) : X.d x.out ≺ 1 := h.tiny x.rep
-lemma from_out (h : x.Seen X) : x.out.d X ≺ 1 := x.rep.tiny h
 
 lemma ui (h : x.Seen X) : X.UI C.center := x.ui h
 lemma ui₂ (h : x.Seen X) (k : y.Seen Y) : X.UI Y := h.ui.trans k.ui.symm

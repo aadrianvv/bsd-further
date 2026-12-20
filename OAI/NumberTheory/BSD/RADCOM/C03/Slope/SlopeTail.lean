@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Optimizer
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Slope
@@ -30,14 +31,5 @@ theorem lower_iff_hi {t} : D.slope.Lower t ↔ D.hi t = u := by
   rw [SLaw.lower_iff, h.put, sub_eq_zero, h.H_eq_score_iff]
 
 end FullOn
-
-theorem Increment.tail {a b : ℝ} (i : D.Increment E a b)
-    (h : D.FullOn u) (k : E.FullOn v) :
-    (D.slope.shift a).TailLE E.slope ∧ E.slope.TailLE (D.slope.shift b) := by
-  constructor
-  · intro t; rw [SLaw.Ici_shift, h.Ici, k.Ici]
-    exact len_mono (by simpa using (i.hi h.toGood k.toGood (t - a)).1)
-  · intro t; rw [SLaw.Ici_shift, h.Ici, k.Ici]
-    exact len_mono (by simpa using (i.hi h.toGood k.toGood (t - b)).2)
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

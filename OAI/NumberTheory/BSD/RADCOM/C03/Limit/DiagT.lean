@@ -51,15 +51,6 @@ theorem isB_blink (h : Z.Bundle A) : D.IsB (D.blink h) A :=
 variable {D}
 namespace IsB
 
-theorem arr (ha : D.IsB a A) (hb : D.IsB b B) (hf : f :ₒ A ⟶ B) :
-    a.Arr b (fun i => (F i).c.arr f) (D.c.arr f) where
-  host := by
-    filter_upwards [ha.src,hb.src] with i h k
-    rw [h,k]
-    exact (F i).c.arr_on hf
-  on := by rw [ha.tgt,hb.tgt]; exact D.c.arr_on hf
-  eta := by rw [ha.g,hb.g]; exact (D.blink_arr ha.bundle hb.bundle hf).eta
-
 theorem plus (ha : D.IsB a A) (hb : D.IsB b B) :
     D.IsB (a.plus b) (A ⊞ B) where
   bundle := ha.bundle.plus hb.bundle
@@ -170,22 +161,11 @@ def tlink (hx : Z.Tor X) : L.TLink :=
   ⟨_,_,_,_,_, D.fraction (Strict.roof_src X)
     ⟨rfl, Strict.roof_tgt X⟩ (Strict.roof_epi X) hx⟩
 
-theorem isT_tlink (hx : Z.Tor X) : D.IsT (D.tlink hx) X where
-  tor := hx
-  src := .of_forall fun _ => rfl
-  tgt := rfl
-  pres := ⟨_, Z.roof X, ⟨rfl, Strict.roof_tgt X⟩, D.isB_blink (Strict.roof_src X),
-    .of_forall fun _ => rfl, rfl⟩
-
 @[simp] theorem src_tlink (hx : Z.Tor X) :
     (D.tlink hx).src = fun i => (F i).c.ob X := rfl
 
 @[simp] theorem tgt_tlink (hx : Z.Tor X) :
     (D.tlink hx).tgt = D.c.ob X := rfl
-
-theorem tlink_arr [L.FractionLaws] (hx : Z.Tor X) (hy : Z.Tor Y) (hf : f :ₒ X ⟶ Y) :
-    (D.tlink hx).Arr (D.tlink hy) (fun i => (F i).c.arr f) (D.c.arr f) :=
-  (D.isT_tlink hx).arr (D.isT_tlink hy) hf
 
 variable {v : ∀ i, (W i).Place} {w : V.Place} {z : Z.Place}
 
@@ -195,19 +175,6 @@ theorem places (p : L.Lines v w) (h : ∀ᶠ i in U, (F i).Places z (v i)) :
     apply BLink.tgt_eq (a := D.blink (z.isLine t).bundle) (b := p.line t)
     · exact h.mono fun _ hi => hi.line t
     · simp [(z.isLine t).eta]
-
-theorem isB_line (p : L.Lines v w) (h : ∀ᶠ i in U, (F i).Places z (v i)) (t : ℝ) :
-    D.IsB (p.line t) (z.line t) where
-  bundle := (z.isLine t).bundle
-  src := h.mono fun _ hi => (hi.line t).symm
-  tgt := ((D.places p h).line t).symm
-  g := by simp [(z.isLine t).eta]
-
-variable {D} in
-theorem IsB.shift (ha : D.IsB a A) (p : L.Lines v w)
-    (h : ∀ᶠ i in U, (F i).Places z (v i)) (t : ℝ) :
-    D.IsB (p.shift t a) (z.shift t A) :=
-  (D.isB_line p h t).mul ha
 
 end Diag
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

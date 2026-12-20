@@ -104,8 +104,6 @@ lemma put_page (s : S) (i) : R.page.put s i = R.strip.put s (R.bit.get s, i) := 
 
 @[simp] lemma gap_put_bit (s b) : R.gap (R.bit.put s b) = R.gap s := R.gap_put ..
 
-@[simp] lemma gap_put_page (s i) : R.gap (R.page.put s i) = R.gap s := R.gap_put ..
-
 /-- Disjointness and size control. -/
 def Fits (k : ℕ) : Prop :=
   ∀ s, m ≤ (R.gap s).natAbs ∧ (R.gap s).natAbs + 2*m ≤ k

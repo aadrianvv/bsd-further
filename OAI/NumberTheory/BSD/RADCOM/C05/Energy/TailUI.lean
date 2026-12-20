@@ -199,9 +199,6 @@ lemma of_dom (h : UI2 g l) (he : ∀ᶠ i in l, (f i).CallLE (g i) ∧ (f i).Put
   filter_upwards [he, hr] with i hi hi'
   exact (tail_mono_fee (fun t _ => add_le_add (hi.1 t) (hi.2 (-t)))).trans hi'
 
-lemma congr (h : UI2 f l) (he : f =ᶠ[l] g) : UI2 g l :=
-  h.of_dom (he.mono fun i hi => by rw [hi]; exact ⟨fun _ => le_rfl, fun _ => le_rfl⟩)
-
 variable {u : Ultrafilter ι}
 
 lemma ultralimit (h : UI2 f u) :
@@ -249,15 +246,6 @@ lemma mul (hf : UI2 f l) (hg : UI2 g l) : UI2 (fun i => f i * g i) l := by
     ((hta.slMoment.const_mul 2).mul htb.slMoment)).congr'
   exact hs.mono fun i hi => (ms_mul hi.1 hi.2).symm
 
-lemma sum {κ : Type*} {F : κ → ι → SLaw} {s : Finset κ} (h : ∀ j ∈ s, UI2 (F j) l) :
-    UI2 (fun i => ∑ j ∈ s, F j i) l := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using const (l := l) square_zero
-  | @insert a s ha ih =>
-    simp only [Finset.sum_insert ha]
-    exact (h _ (by simp)).add (ih (fun j hj => h j (by simp [hj])))
-
 variable {x : ι → ℝ} {C : ℝ}
 
 lemma scale (hf : UI2 f l) (h : ∀ᶠ i in l, x i ≤ C) :
@@ -290,18 +278,6 @@ lemma dilate (hf : UI2 f l) (h : ∀ᶠ i in l, |x i| ≤ C) :
     ((hf.mono hu).square.mono fun _ hi => hi.dilate _) ?_
   simp_rw [ms_dilate]
   exact (ht.pow 2).mul hma
-
-lemma dirac (h : ∀ᶠ i in l, |x i| ≤ C) : UI2 (fun i => SLaw.dirac (x i)) l := by
-  apply of_ultra
-  intro u hu
-  obtain ⟨b, -, ht⟩ := extract (h.filter_mono hu)
-  refine of_tendsto (a := SLaw.dirac b) (continuous_dirac.continuousAt.tendsto.comp ht)
-    (.of_forall fun _ => square_dirac _) ?_
-  simp_rw [ms_dirac]
-  exact ht.pow 2
-
-lemma shift (hf : UI2 f l) (h : ∀ᶠ i in l, |x i| ≤ C) :
-    UI2 (fun i => (f i).shift (x i)) l := hf.mul (dirac h)
 
 end UI2
 end SLaw

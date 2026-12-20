@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Base
@@ -47,10 +48,6 @@ theorem congr {f g f' g'} (hf : a.Arrow b f f')
     (h : f = g) (h' : ∀ p, f' p = g' p) : a.Arrow b g g' := by
   rwa [← h, ← funext h']
 
-theorem sub {f g f' g'} (hf : a.Arrow b f f') (hg : a.Arrow b g g') :
-    a.Arrow b (f-g) (fun p => f' p - g' p) := by
-  simpa only [sub_eq_add_neg] using hf.add hg.neg
-
 theorem pair {f g f' g'} (hf : a.Arrow b f f') (hg : a.Arrow c g g') :
     a.Arrow (b ×ᵥ c) (f.pair g) (fun p => (f' p).pair (g' p)) := by
   refine (((b.arrow_inl c).comp hf).add ((b.arrow_inr c).comp hg)).congr ?_ ?_
@@ -60,10 +57,6 @@ theorem pair {f g f' g'} (hf : a.Arrow b f f') (hg : a.Arrow c g g') :
 theorem prod {f g f' g'} (hf : a.Arrow b f f') (hg : c.Arrow d g g') :
     (a ×ᵥ c).Arrow (b ×ᵥ d) (f.prod g) (fun p => (f' p).prod (g' p)) :=
   (hf.comp (arrow_fst a c)).pair (hg.comp (arrow_snd a c))
-
-theorem copair {f g f' g'} (hf : a.Arrow c f f') (hg : b.Arrow c g g') :
-    (a ×ᵥ b).Arrow c (f.copair g) (fun p => (f' p).copair (g' p)) :=
-  (hf.comp (arrow_fst a b)).add (hg.comp (arrow_snd a b))
 
 theorem red_maps {f f'} (hf : a.Arrow b f f') (hp : p ∈ t.primes)
     {U : X.Sub} {V : Y.Sub} (h : f.image U ≤ V) :

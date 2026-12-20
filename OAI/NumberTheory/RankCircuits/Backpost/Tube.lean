@@ -197,19 +197,6 @@ theorem link_iff (y) : t.Link x y ↔ t.envelope.D x = 0 ∧ t.ship x = y := by
 theorem link (e : t.envelope.D x = 0) : t.Link x (t.ship x) :=
   (t.link_iff ..).mpr ⟨e,rfl⟩
 
-@[simp] theorem ship_const (a) : t.ship (V.const a) = W.const a :=
-  ((t.link_iff ..).mp (t.const a)).2
-
-@[simp] theorem ship_zero : t.ship 0 = 0 := t.ship_const 0
-
-@[simp] theorem ship_shift (a) : t.ship (x.shift a) = (t.ship x).shift a :=
-  ((t.ticket _).eq_iff ((t.ticket x).shift a)).mp (t.envelope.P_shift x a)
-
-@[simp] theorem ship_tr : (t.ship x).tr = x.tr := by rw [← (t.ticket x).tr,t.envelope.tr]
-
-theorem ship_box {x : V.Pt} {a} (h : x.box a) : (t.ship x).box a :=
-  ((t.ticket x).box_iff _).mp (t.envelope.box h)
-
 theorem ship_d : (t.ship x).d (t.ship z) ≤ x.d z := by
   rw [← (t.ticket x).d (t.ticket z)]
   exact t.envelope.d ..

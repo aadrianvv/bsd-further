@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.Data
@@ -15,14 +16,6 @@ open scoped ENNReal Topology
 universe u v
 
 namespace OAI.NumberTheory.HeckeWeil.AR.Arith
-
-theorem goodCost [CutAPI.{u}] [AngleAPI.{u,v}]
-    {P : Type v} {ν : P → ℝ} (A : Arith.{u} ν) :
-    GoodCost A.eht where
-  lsc := A.lowerSemicontinuous_eht
-  submod := A.eht_submod
-  bot := A.eht_bot
-  top := A.eht_top
 
 end OAI.NumberTheory.HeckeWeil.AR.Arith
 

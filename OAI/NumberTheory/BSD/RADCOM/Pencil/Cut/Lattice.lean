@@ -53,43 +53,11 @@ lemma LexCut.map_of_epi (hx : F.LexCut X) (ha : F.HomOn G a G.dom)
     exact Arr.mem_map_of_mem _ ((detect_iff.mp (hx.detect (hd hu) (hd hv) hs hp))
       _ hx' (lift (hp.left_at _) hs') (lift (hp.right_at _) ht'))
 
-lemma FlatCut.map_of_epi (hx : F.FlatCut X) (ha : F.HomOn G a G.dom)
-    (hd : G.dom ⊆ F.dom) (he : ∀ u ∈ G.dom, (a u).Epi)
-    (hle : ∀ u ∈ G.dom, (a u).ker ≤ X u) :
-    G.FlatCut (fun u => (a u).map (X u)) :=
-  hx.map_of_lex ha hd (hx.toLexCut.map_of_epi ha hd he hle)
-
 lemma LexCut.map_proj [C.Coker] (hx : F.LexCut X) (hy : F.Stable Y)
     (hle : ∀ u ∈ F.dom, Y u ≤ X u) :
     (F.quot Y).LexCut (fun u => (F.proj Y u).map (X u)) :=
   hx.map_of_epi hy.proj (fun _ hu => hu) (fun _ _ => F.epi_proj ..)
     (fun _ hu => by rw [hy.ker_proj hu]; exact hle _ hu)
-
-lemma FlatCut.map_proj [C.Coker] (hx : F.FlatCut X) (hy : F.Stable Y)
-    (hle : ∀ u ∈ F.dom, Y u ≤ X u) :
-    (F.quot Y).FlatCut (fun u => (F.proj Y u).map (X u)) :=
-  hx.map_of_lex hy.proj (fun _ hu => hu) (hx.toLexCut.map_proj hy hle)
-
-lemma FlatCut.comap_of_epi (hy : G.FlatCut Y) (ha : F.HomOn G a F.dom)
-    (hd : F.dom ⊆ G.dom) (he : ∀ u ∈ F.dom, (a u).Epi)
-    (hk : F.FlatCut (fun u => (a u).ker)) :
-    F.FlatCut (fun u => (a u).comap (Y u)) where
-  toLexCut := hy.toLexCut.comap hd ha
-  generate {u d s t} hu hv hw hs hp := by
-    let Z := (a (u+d)).comap (Y (u+d))
-    let V := (F.map (u+d) (u+d+d) s).map Z ⊔ (F.map (u+d) (u+d+d) t).map Z
-    have him : Y (u+d+d) ≤ (a (u+d+d)).map V := by
-      unfold V Z
-      rw [Arr.map_sup, ← Arr.map_comp, ← Arr.map_comp,
-        ← ha.natural hv hw (hp.left_at _), ← ha.natural hv hw (hp.right_at _),
-        Arr.map_comp, Arr.map_comp, (he _ hv).map_comap]
-      · exact hy.generate (hd hu) (hd hv) (hd hw) hs hp
-      · rw [ha.tgt hv]; exact hy.le (hd hv)
-    have hker : (a (u+d+d)).ker ≤ V := (hk.generate hu hv hw hs hp).trans
-      (sup_le_sup (Arr.map_mono _ (Arr.comap_mono _ bot_le)) (Arr.map_mono _ (Arr.comap_mono _ bot_le)))
-    apply le_trans (Arr.comap_mono _ him)
-    rw [Arr.comap_map]
-    exact sup_le hker inf_le_left
 
 /-! ## Images into a lex module -/
 
@@ -110,10 +78,6 @@ lemma FlatCut.map_of_mono (hx : F.FlatCut X) (ha : F.HomOn G a G.dom)
     (hf : F.Lex) (hg : G.Lex) (hd : G.dom ⊆ F.dom) (hm : ∀ u ∈ G.dom, (a u).Mono) :
     G.FlatCut (fun u => (a u).map (X u)) :=
   hx.map_of_lex ha hd (hx.toLexCut.map_of_mono ha hf hg hd hm)
-
-lemma LexCut.map_incl (hx : (F.sub Y).LexCut X) (hy : F.LexCut Y) (hf : F.Lex) :
-    F.LexCut (fun u => (F.incl Y u).map (X u)) :=
-  hx.map_of_mono hy.incl (hy.sub hf) hf (fun _ hu => hu) (fun _ _ => F.mono_incl ..)
 
 lemma FlatCut.map_incl (hx : (F.sub Y).FlatCut X) (hy : F.LexCut Y) (hf : F.Lex) :
     F.FlatCut (fun u => (F.incl Y u).map (X u)) :=
@@ -142,12 +106,6 @@ lemma LexCut.map_of_inf_ker (hx : F.LexCut X) (ha : F.HomOn G a G.dom)
   dsimp only
   rw [Arr.ker_comp (by rw [tgt_incl, ha.src hu]), Arr.comap_inf,
     ← hx.im_incl (hd hu), Arr.comap_im, inf_eq_right.mpr (Arr.comap_le_full ..)]
-
-lemma FlatCut.map_of_inf_ker (hx : F.FlatCut X) (ha : F.HomOn G a G.dom)
-    (hf : F.Lex) (hg : G.Lex) (hd : G.dom ⊆ F.dom)
-    (hk : (F.over G.dom).FlatCut (fun u => X u ⊓ (a u).ker)) :
-    G.FlatCut (fun u => (a u).map (X u)) :=
-  hx.map_of_lex ha hd (hx.toLexCut.map_of_inf_ker ha hf hg hd hk)
 
 end
 
@@ -246,8 +204,6 @@ variable (F X Y)
 
 @[expose] def subTo (u) := (F.incl X u).into (F.incl Y u)
 
-@[expose] def quotTo (u) := (F.proj Y u).outOf (F.proj X u)
-
 @[expose] def cellIncl (u) := (F.proj X u ⊚ F.incl Y u).outOf (F.cls X Y u)
 
 end
@@ -270,16 +226,8 @@ private lemma iLe (hu : u ∈ F.dom) : (F.incl X u).im ≤ (F.incl Y u).im := by
   rw [hx.im_incl hu, hy.im_incl hu]
   exact hle _ hu
 
-private lemma pLe (hu : u ∈ F.dom) : (F.proj X u).ker ≤ (F.proj Y u).ker := by
-  rw [hx.ker_proj hu, hy.ker_proj hu]
-  exact hle _ hu
-
 lemma subTo : (F.sub X).HomOn (F.sub Y) (F.subTo X Y) F.dom :=
   hx.incl.into hy.incl (fun _ _ => F.mono_incl ..) (fun _ hu => hx.iLe hy hle hu)
-
-lemma incl_subTo (hu : u ∈ F.dom) :
-    F.incl Y u ⊚ F.subTo X Y u = F.incl X u :=
-  Arr.comp_into (F.mono_incl ..) (by simp) (hx.iLe hy hle hu)
 
 lemma mono_subTo (hu : u ∈ F.dom) : (F.subTo X Y u).Mono :=
   Arr.mono_into (F.mono_incl ..) (F.mono_incl ..) (by simp) (hx.iLe hy hle hu)
@@ -288,21 +236,6 @@ lemma im_subTo (hu : u ∈ F.dom) :
     (F.subTo X Y u).im = (F.incl Y u).comap (X u) := by
   rw [← hx.im_incl hu]
   exact Arr.im_into (F.mono_incl ..) (by simp) (hx.iLe hy hle hu)
-
-lemma quotTo : (F.quot X).HomOn (F.quot Y) (F.quotTo X Y) F.dom :=
-  hy.proj.outOf hx.proj (fun _ _ => F.epi_proj ..) (fun _ hu => hx.pLe hy hle hu)
-
-lemma quotTo_proj (hu : u ∈ F.dom) :
-    F.quotTo X Y u ⊚ F.proj X u = F.proj Y u :=
-  Arr.outOf_comp (F.epi_proj ..) (by simp) (hx.pLe hy hle hu)
-
-lemma epi_quotTo (hu : u ∈ F.dom) : (F.quotTo X Y u).Epi :=
-  Arr.epi_outOf (F.epi_proj ..) (F.epi_proj ..) (by simp) (hx.pLe hy hle hu)
-
-lemma ker_quotTo (hu : u ∈ F.dom) :
-    (F.quotTo X Y u).ker = (F.proj X u).map (Y u) := by
-  rw [← hy.ker_proj hu]
-  exact Arr.ker_outOf (F.epi_proj ..) (by simp) (hx.pLe hy hle hu)
 
 end
 
@@ -314,11 +247,6 @@ private lemma cellIncl_aux (hu : u ∈ F.dom) :
 lemma cellIncl : (F.cell X Y).HomOn (F.quot X) (F.cellIncl X Y) F.dom :=
   ((hx.proj.comp hy.incl).outOf (hx.cls hy))
     (fun _ _ => F.epi_cls ..) (fun _ hu => (hx.cellIncl_aux hu).ge)
-
-omit hy in
-lemma cellIncl_cls (Y) (hu : u ∈ F.dom) :
-    F.cellIncl X Y u ⊚ F.cls X Y u = F.proj X u ⊚ F.incl Y u :=
-  Arr.outOf_comp (F.epi_cls ..) (by simp) (hx.cellIncl_aux hu).ge
 
 omit hy in
 lemma mono_cellIncl (Y) (hu : u ∈ F.dom) : (F.cellIncl X Y u).Mono :=
@@ -338,25 +266,10 @@ lemma ses_cls (hu : u ∈ F.dom) :
   · rw [hk.im_subTo hy hle hu, ker_cls, Pi.inf_apply, Arr.comap_inf,
       ← hy.im_incl hu, Arr.comap_im, inf_eq_left.mpr (Arr.comap_le_full ..)]
 
-lemma ses_cellIncl (hu : u ∈ F.dom) :
-    ShortExact (F.cellIncl X Y u) (F.quotTo X (X ⊔ Y) u) := by
-  have hk := hx.sup hy
-  have hle : ∀ u ∈ F.dom, X u ≤ (X ⊔ Y) u := fun _ _ => le_sup_left
-  refine ⟨⟨?_,?_⟩, hx.mono_cellIncl Y hu, hx.epi_quotTo hk hle hu⟩
-  · rw [(hx.cellIncl hy).tgt hu, (hx.quotTo hk hle).src hu]
-  · rw [hx.im_cellIncl hy hu, hx.ker_quotTo hk hle hu, Pi.sup_apply,
-      Arr.map_sup, ← hx.ker_proj hu, Arr.map_ker, bot_sup_eq]
-
 lemma ses_cls_of_le (hle : ∀ u ∈ F.dom, X u ≤ Y u) (hu : u ∈ F.dom) :
     ShortExact (F.subTo X Y u) (F.cls X Y u) :=
   ⟨⟨by rw [(hx.subTo hy hle).tgt hu, src_cls], by rw [hx.im_subTo hy hle hu, ker_cls]⟩,
     hx.mono_subTo hy hle hu, F.epi_cls ..⟩
-
-lemma ses_cellIncl_of_le (hle : ∀ u ∈ F.dom, X u ≤ Y u) (hu : u ∈ F.dom) :
-    ShortExact (F.cellIncl X Y u) (F.quotTo X Y u) :=
-  ⟨⟨by rw [(hx.cellIncl hy).tgt hu, (hx.quotTo hy hle).src hu],
-    by rw [hx.im_cellIncl hy hu, hx.ker_quotTo hy hle hu]⟩,
-    hx.mono_cellIncl Y hu, hx.epi_quotTo hy hle hu⟩
 
 omit hx in
 lemma cell_inf (X : HMat ℕ → C.Cut) : (F.cell (X ⊓ Y) Y).EqOn (F.cell X Y) F.dom :=

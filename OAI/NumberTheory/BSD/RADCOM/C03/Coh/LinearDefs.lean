@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.MapDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Tower
@@ -48,12 +49,6 @@ def restrictLinear : W.Linear K :=
     g_compatible := Sheet.Tower.compatible _ _ L
     η_linear := Sheet.Tower.mapLinear _ L _ }
 
-lemma tower_restrictLinear :
-    letI := W.restrictLinear K L
-    W.Tower K L := by
-  let := W.restrictLinear K L
-  exact ⟨W.C.tower_restrictLinear K L, W.G.tower_restrictLinear K L⟩
-
 variable {W} {V : Coh} [W.Strict] [V.Strict]
 
 class Map.Linear (F : Map W V) (k : Type*) [Field k] [W.Linear k] [V.Linear k] : Prop where
@@ -61,10 +56,5 @@ class Map.Linear (F : Map W V) (k : Type*) [Field k] [W.Linear k] [V.Linear k] :
   g : F.g.Linear k
 
 attribute [instance] Map.Linear.c Map.Linear.g
-
-lemma Tower.mapLinear [V.Linear L] [V.Linear K] [W.Linear K] [W.Tower K L] [V.Tower K L]
-    (F : Map W V) [F.Linear L] : F.Linear K where
-  c := Sheet.Tower.mapLinear K L _
-  g := Sheet.Tower.mapLinear K L _
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

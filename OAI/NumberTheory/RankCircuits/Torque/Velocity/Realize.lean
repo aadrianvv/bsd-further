@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Velocity.Tangent
@@ -173,10 +174,6 @@ lemma Seen.D (h : x.Seen X) (k : y.Seen Y) :
 
 lemma Seen.tr (h : x.Seen X) :
     HasSt (X.tr - C.center.tr) (Kit.tr x) := h.trace
-
-lemma Seen.owe (h : x.Seen X) (k : y.Seen Y) (c : ℝ) :
-    HasSt (X.owe Y (g.ofReal c)) (Kit.tr (Kit.shift x c ⊔ y) - Kit.tr y) :=
-  ((h.shift c).sup k).diff k
 
 lemma Seen.tail (h : x.Seen X) (k : y.Seen Y) (c : ℝ) :
     HasSt (X.tail Y (g.ofReal c) ^ 2) (Kit.D (Kit.shift x c ⊔ y) y) :=

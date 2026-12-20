@@ -242,24 +242,6 @@ lemma Shape.Valid.tendsto_count (hs : s.Valid) {i : κ} {d : ℝ} (hd : d ∈ Ic
     abs_of_pos (n_pos_real k)]
   exact div_le_div_of_nonneg_right ((s.slot k).count_close (hs.pos i) hd) (n_pos_real k).le
 
-lemma Shape.Valid.eventually_pos (hs : s.Valid) (i : κ) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ k in limFilter, ∀ j, |(s.slot k).pos i j - j.val / (n k : ℝ)| < ε := by
-  have h := ((tendsto_const_nhds (x := s.span i)).sub (hs.tendsto i)).abs.add
-    ((tendsto_const_nhds (x := (1/2 : ℝ))).div_atTop tendsto_n_real)
-  rw [sub_self, abs_zero, add_zero] at h
-  filter_upwards [h.eventually (gt_mem_nhds hε)] with k hk j
-  have hn : 0 < (s.deg k i : ℝ) := Nat.cast_pos.mpr j.pos
-  have hc := Slot.mid_mem zero_lt_one j
-  have e : (s.slot k).pos i j - j.val / (n k : ℝ) =
-      (s.span i - s.deg k i / (n k : ℝ)) * Slot.mid 1 j + (1/2 : ℝ) / n k := by
-    simp only [Slot.pos, Shape.slot, Slot.mid]
-    field_simp
-    ring
-  rw [e]
-  apply (abs_add_le ..).trans_lt
-  rw [abs_mul, abs_of_pos hc.1, abs_of_pos (div_pos (by norm_num) (n_pos_real k))]
-  exact (add_le_add (mul_le_of_le_one_right (abs_nonneg _) hc.2.le) le_rfl).trans_lt hk
-
 end
 
 end OAI.NumberTheory.BSD.RADCOM.Jet

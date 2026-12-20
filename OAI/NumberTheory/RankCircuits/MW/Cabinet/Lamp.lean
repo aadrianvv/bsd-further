@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Cabinet.Ratio
 public import OAI.NumberTheory.RankCircuits.EC.Paint
@@ -63,21 +64,11 @@ theorem Seed.add (a : Seed E z) (b : Seed E w) : Seed E (z+w) := by
   standardize with a b; rw [map_add]; exact add_mem a b
 theorem Seed.neg (a : Seed E z) : Seed E (-z) := by
   standardize with a; rw [map_neg]; exact neg_mem a
-theorem Seed.sub (a : Seed E z) (b : Seed E w) : Seed E (z-w) := by
-  standardize with a b; rw [map_sub]; exact sub_mem a b
-
 theorem Paint.add (a : Paint E z) (b : Paint E w) : Paint E (z+w) := by
   standardize with a b; rw [map_add]; exact add_mem a b
 theorem Paint.neg (a : Paint E z) : Paint E (-z) := by
   standardize with a; rw [map_neg]; exact neg_mem a
 theorem Paint.sub (a : Paint E z) (b : Paint E w) : Paint E (z-w) := by
-  standardize with a b; rw [map_sub]; exact sub_mem a b
-
-theorem Main.add (a : Main E z) (b : Main E w) : Main E (z+w) := by
-  standardize with a b; rw [map_add]; exact add_mem a b
-theorem Main.neg (a : Main E z) : Main E (-z) := by
-  standardize with a; rw [map_neg]; exact neg_mem a
-theorem Main.sub (a : Main E z) (b : Main E w) : Main E (z-w) := by
   standardize with a b; rw [map_sub]; exact sub_mem a b
 
 theorem Main.ratio (h : Main E z) : Ratio 1 z (dye E z) := by

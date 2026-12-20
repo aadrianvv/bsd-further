@@ -204,11 +204,7 @@ products in a bounded range of arities. -/
 @[legal] theorem legal_inr : Legal (@inr) := by legal
 @[legal] theorem legal_add : Legal (@add) := by legal
 @[legal] theorem legal_sub : Legal (@sub) := by legal
-@[legal] theorem legal_swap : Legal (@swap) := by legal
-@[legal] theorem legal_Arr_apply : Legal (@Arr.apply) := by legal
 @[legal] theorem legal_Arr_comp : Legal (@Arr.comp) := by legal
-@[legal] theorem legal_Arr_pair : Legal (@Arr.pair) := by legal
-@[legal] theorem legal_Arr_prod : Legal (@Arr.prod) := by legal
 @[simp] theorem eval_diag (A : Wire) (i : I) :
     (eval (fun _ => A) i).comp (diag _ _) = id A := by
   standardize
@@ -254,11 +250,6 @@ theorem eval_tuple [Testable I] {f : ∀ i, A ⇾ₕ W i} {i : I}
   standardize
   simp; rfl
 
-
-theorem eval_block [Testable I] {f : ∀ i, W i ⇾ₕ Z i} {i : I}
-    (hW : Legal W := by legal) (hZ : Legal Z := by legal) (hf : Legal f := by legal) :
-    (eval Z i).comp (block f) = (f i).comp (eval W i) := by
-  exact eval_tuple hZ (show Legal (fun i => (f i).comp (eval W i)) from by legal)
 
 @[legal] theorem legal_single : Legal (fun (I : NSA.Obj) [Testable I] => @single I) := by legal
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Housing.MCash
@@ -58,7 +59,6 @@ attribute [scoped lcash_rule lhs] half_le
 
 theorem N_pos : 0 < p.N := by mcash only
 theorem L_pos : 0 < p.L := by mcash only
-theorem A_pos : 0 < p.A := by mcash only
 theorem A_pos' : 0 < (p.A : ℝ) := by mcash only
 
 /-- Also positivity in variable exponent rules. -/

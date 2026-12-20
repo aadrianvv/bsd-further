@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Turn
 
@@ -107,9 +108,6 @@ theorem sub : pay F.dom p.d ⊆ F.dom := pay_sub hf.toDomain k.width k.step.nonn
 theorem undo (hu : u-p.d ∈ F.dom) : u ∈ F.dom := k.sub hf hu
 
 theorem safe_full : p.Safe F F.full := ⟨hf.flatCut_full, k.full⟩
-
-omit k in
-theorem safe_bot : p.Safe F ⊥ := ⟨hf.toSeparated.flatCut_bot, fun _ _ => .bot⟩
 
 theorem fixed (h : p.Safe F X) : p.Blend F X X X where
   le _ := le_rfl

@@ -91,10 +91,6 @@ theorem map_dil (s : ℝ) (x : U.Flag) : F (dil s x) = dil s (F x) := by
   rw [h.function_eq]
   apply h.push.pushF_dil
 
-theorem gap_map_le (x y : U.Flag) : gap (F x) (F y) ≤ c * gap x y := by
-  rw [h.function_eq]
-  apply h.push.gap_pushF_le
-
 theorem d1_map_le (x y : U.Flag) : d1 (F x) (F y) ≤ c * d1 x y := by
   rw [h.function_eq]
   apply h.push.d1_pushF_le
@@ -106,18 +102,6 @@ theorem dist_map_sq_le (x y : U.Flag) : dist (F x) (F y) ^ 2 ≤ c * dist x y ^ 
 theorem continuous_map : Continuous F := by
   rw [h.function_eq]
   apply h.push.continuous_pushF
-
-theorem map_chord {x y : U.Flag}
-    (e : dist (F x) (F y) ^ 2 = c * dist x y ^ 2) (t : I) :
-    F (chord x y t) = chord (F x) (F y) t := by
-  rw [h.function_eq] at e ⊢
-  apply h.push.pushF_chord e
-
-theorem map_cadd {x y : U.Flag}
-    (e : dist (F x) (F y) ^ 2 = c * dist x y ^ 2) :
-    F (cadd x y) = cadd (F x) (F y) := by
-  rw [h.function_eq] at e ⊢
-  apply h.push.pushF_cadd e
 
 theorem simple {x : U.Flag} (hx : Simple x) : Simple (F x) := by
   rw [h.function_eq]; exact hx.pushF h.push
@@ -168,11 +152,6 @@ theorem embed : Embed c h.cutMap where
   toGrade := h.grade
   inf A B := Subtype.ext (h.inf_f A.2 B.2)
 
-theorem gap_map (x y : U.Flag) :
-    gap (F x) (F y) = c * gap x y := by
-  rw [h.function_eq]
-  apply h.embed.gap_pushF
-
 theorem displ_map (x y : U.Flag) :
     displ (F x) (F y) = ENNReal.ofReal c • displ x y := by
   rw [h.function_eq]
@@ -216,9 +195,6 @@ theorem Via.dist_map_le (h : Via 1 f F) (x y : U.Flag) : dist (F x) (F y) ≤ di
 theorem ViaEmbed.dist_map (h : ViaEmbed 1 f F) (x y : U.Flag) : dist (F x) (F y) = dist x y :=
   (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ((h.dist_map_sq x y).trans (one_mul _))
 
-theorem ViaEmbed.isometry (h : ViaEmbed 1 f F) : Isometry F :=
-  Isometry.of_dist_eq h.dist_map
-
 variable {E : Sheet} [E.Length] [E.Complete] {W : E.Cut}
 variable {d : ℝ} {g : D.Cut → E.Cut} {G : V.Flag → W.Flag}
 
@@ -238,19 +214,5 @@ theorem ViaGrade.comp (hg : ViaGrade d g G) (hf : ViaGrade c f F) :
     ViaGrade (d * c) (g ∘ f) (G ∘ F) where
   toVia := hg.toVia.comp hf.toVia
   len_f a := by rw [Function.comp_apply, hg.len_f (hf.le a), hf.len_f a, mul_assoc]
-
-theorem ViaEmbed.comp (hg : ViaEmbed d g G) (hf : ViaEmbed c f F) :
-    ViaEmbed (d * c) (g ∘ f) (G ∘ F) where
-  toViaGrade := hg.toViaGrade.comp hf.toViaGrade
-  inf_f a b := (congrArg g (hf.inf_f a b)).trans (hg.inf_f (hf.le a) (hf.le b))
-
-theorem viaEmbed_id (U : C.Cut) : ViaEmbed 1 id (id : U.Flag → U.Flag) where
-  nonneg := zero_le_one
-  bot := rfl
-  top := rfl
-  gap_f _ _ := by simp
-  eq x := (Cut.ofCuts_atCut x).symm
-  len_f _ := by simp
-  inf_f _ _ := rfl
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet

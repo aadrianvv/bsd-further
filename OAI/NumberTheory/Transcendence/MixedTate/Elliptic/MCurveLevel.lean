@@ -31,9 +31,6 @@ lemma over_iff : Over R s ↔ s ∈ (mapHom R.subtype).range := by
   rw [mem_range_mapHom]
   simp [Over]
 
-lemma Over.add (hs : Over R s) (ht : Over R t) : Over R (s + t) :=
-  over_iff.mpr (add_mem (over_iff.mp hs) (over_iff.mp ht))
-
 lemma Over.mul (hs : Over R s) (ht : Over R t) : Over R (s * t) :=
   over_iff.mpr (mul_mem (over_iff.mp hs) (over_iff.mp ht))
 

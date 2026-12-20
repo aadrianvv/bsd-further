@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Shuffle
@@ -81,9 +82,6 @@ def perm (π : E.Perm) : E.Seat d := ⟨(π.root x.root).index⟩
 lemma perm_of_root (π : E.Perm) (y : E.Seat d) (h : π.root x.root = y.root) :
     x.perm π = y := root_injective h
 
-lemma sym_of_root (π : E.Perm) (y : E.Seat d) (h : π.root x.root = y.root) :
-    x.sym ∘ π.act = y.sym := congrArg sym (x.perm_of_root π y h)
-
 end Seat
 
 theorem Perm.exists_map {ι : Type*} [Finite ι] (x y : ι → E.Root) (hx : Injective x)
@@ -165,14 +163,6 @@ lemma exists_fresh (d : (i : I) → Station E.C (α i)) (s : Finset E.Root) :
   obtain ⟨i,rfl⟩ := y.coe_roots ▸ (show r ∈ (y.roots : Set _) from t)
   exact Nat.not_lt_of_le (show (y.root i).index ≤ m from Finset.le_sup hr)
     (show m < _ + (m+1) from Nat.le_add_left ..)
-
-lemma exists_perm {s : Finset E.Root} (y : E.Batch d)
-    (hx : Disjoint s x.roots) (hy : Disjoint s y.roots) :
-    ∃ π : E.Perm, x.perm π = y ∧ Set.EqOn π.root id s := by
-  obtain ⟨π,h,w⟩ := Perm.exists_map_avoiding s x.root y.root x.inj y.inj
-    (fun i => Finset.disjoint_right.mp hx (x.mem i))
-    (fun i => Finset.disjoint_right.mp hy (y.mem i)) (fun _ => rfl)
-  exact ⟨π, Batch.ext (funext fun i => Seat.root_injective (h i)),w⟩
 
 end Batch
 end Env

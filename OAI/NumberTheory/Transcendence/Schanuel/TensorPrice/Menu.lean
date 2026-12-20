@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Composition
@@ -91,8 +92,6 @@ instance : CommMonoid (Menu K S) :=
 instance : Tropical.SupDistrib (Menu K S) :=
   ⟨fun _ _ _ => SetLike.coe_injective Set.union_mul⟩
 
-def coeHom : Menu K S →* Set (Obj K S) := ⟨⟨SetLike.coe,rfl⟩,fun _ _ => rfl⟩
-
 @[simp] lemma coe_one : (↑(1 : Menu K S) : Set (Obj K S)) = 1 := rfl
 @[simp] lemma mem_one : x ∈ (1 : Menu K S) ↔ x = 1 := Iff.rfl
 @[simp] lemma coe_mul (m n : Menu K S) : ↑(m*n) = (m : Set (Obj K S)) * (n : Set (Obj K S)) := rfl
@@ -102,10 +101,6 @@ lemma mul_mem {m n : Menu K S} (hx : x ∈ m) (hy : y ∈ n) : x*y ∈ m*n :=
   Set.mul_mem_mul hx hy
 lemma pow_mem {m : Menu K S} (hx : x ∈ m) (n : ℕ) : x^n ∈ m^n :=
   Set.pow_mem_pow hx
-
-@[simp] lemma coe_prod {J : Type*} (s : Finset J) (f : J → Menu K S) :
-    (↑(∏ i ∈ s, f i) : Set (Obj K S)) = ∏ i ∈ s, (f i : Set (Obj K S)) :=
-  map_prod coeHom _ _
 
 lemma single_mul (hx : x ≠ 0) (hy : y ≠ 0) :
     single (x*y) (mul_ne_zero hx hy) = single x hx * single y hy :=
@@ -125,13 +120,6 @@ def map (f : S → S') : Menu K S →* Menu K S' where
 
 lemma mem_map {f : S → S'} {m : Menu K S} {y : Obj K S'} :
     y ∈ map f m ↔ ∃ x ∈ m, Obj.map f x = y := Iff.rfl
-
-lemma map_sup (f : S → S') (m n : Menu K S) : map f (m ⊔ n) = map f m ⊔ map f n :=
-  SetLike.coe_injective (Set.image_union ..)
-
-lemma map_single (f : S → S') (hx : x ≠ 0) :
-    map f (single x hx) = single (Obj.map f x) (by simpa using hx) :=
-  SetLike.coe_injective Set.image_singleton
 
 /-- Bundled-menu transactions. -/
 def R (m n : Menu K S) := AsymptoticOrder (m : Set (Obj K S)) n
@@ -220,10 +208,6 @@ lemma tropical : Tropical.IsPrice Menu.R p.pay := ⟨p.pay_tx, p.pay_mul, p.pay_
 
 @[simp] lemma pay_pow (m : Menu K S) (n : ℕ) : p.pay (m^n) = n * p.pay m :=
   p.tropical.pow _ _
-
-lemma pay_prod {J : Type*} (s : Finset J) (f : J → Menu K S) :
-    p.pay (∏ i ∈ s, f i) = ∑ i ∈ s, p.pay (f i) :=
-  p.tropical.prod _ _
 
 @[simp]
 lemma pay_pull (f : S' → S) (m : Menu K S') :
@@ -344,18 +328,6 @@ lemma Menu.compare_of_unit {g : Obj K S} (hg : g ≠ 0)
     obtain ⟨p,rfl⟩ := Price.of_tropical hv
     exact h p) d
 
-/-- High-level API when the power order unit is available (finite sites). -/
-lemma Menu.tx_iff [Laws] [Finite S] [Nonempty S] (m n : Menu K S) :
-    AsymptoticOrder (m : Set (Obj K S)) n ↔ ∀ p : Price K S, p.pay m ≤ p.pay n :=
-  ⟨fun h p => p.pay_tx h, fun h =>
-    Laws.compare _ _ m.finite m.live n.finite n.live
-      (fun p => p.pay_le_pay.mp (h p))⟩
-
-lemma Price.pay_sup' {J : Type*} (p : Price K S) {s : Finset J} (hs : s.Nonempty)
-    (f : J → Menu K S) :
-    p.pay (s.sup' hs f) = s.sup' hs (p.pay ∘ f) :=
-  Finset.apply_sup'_eq_sup'_comp _ _ p.pay_sup
-
 lemma Menu.mem_sup' {J : Type*} {s : Finset J} (hs : s.Nonempty)
     {f : J → Menu K S} {x : Obj K S} :
     x ∈ s.sup' hs f ↔ ∃ i ∈ s, x ∈ f i := by
@@ -365,18 +337,5 @@ lemma Menu.mem_sup' {J : Type*} {s : Finset J} (hs : s.Nonempty)
     · exact fun i hi hx => ⟨i,hi,hx⟩
   · rintro ⟨i,hi,hx⟩
     exact (Menu.le_iff.mp (Finset.le_sup' f hi)) hx
-
-/-- Site motion for a menu. Absolute value / reverse bounds may require
-distance symmetry. -/
-lemma Menu.motion [Laws] [Fintype S] (m : Menu K S) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {T} (p : Price K T) (f g : S → T),
-      p.pay (Menu.map f m) ≤ p.pay (Menu.map g m) + (∑ i, p.d (f i) (g i)) * C := by
-  choose C nn h using fun x : m => obj_motion (x : Obj K S)
-  obtain ⟨x,hx⟩ := Finite.exists_max C
-  refine ⟨_,nn x,fun p f g => p.pay_le.mpr ?_⟩
-  rintro _ ⟨y,hy,rfl⟩
-  exact (h ⟨y,hy⟩ p f g).trans (add_le_add
-    (p.le_pay (mem_map.mpr ⟨_,hy,rfl⟩))
-    (mul_le_mul_of_nonneg_left (hx _) (Finset.sum_nonneg (fun _ _ => p.d_nonneg ..))))
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice

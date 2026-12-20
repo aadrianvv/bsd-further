@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.LambertData
@@ -43,8 +44,6 @@ lemma C {c : ι → ℂ} (hc : c ∈ T) : TaylorOver T (fun i _ => c i) where
     · exact T.zero_mem
 
 lemma one : TaylorOver T 1 := C T.one_mem
-
-lemma zero : TaylorOver T 0 := C T.zero_mem
 
 lemma nat (n : ℕ) : TaylorOver T (fun _ _ => n) :=
   C (show (fun _ => (n : ℂ)) ∈ T from natCast_mem T n)

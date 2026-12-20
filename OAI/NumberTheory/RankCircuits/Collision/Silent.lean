@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -24,12 +25,6 @@ lemma ui : S.flag.unitPt.UI 0 :=
 def Silent := ∀ {f}, PL f → c.focus.beta S.flag.unitPt (c.plane.render f) = 0
 
 variable {S c} {f g : Label}
-
-lemma Silent.neutral (b : S.Silent c) {X Y} (a : c.Seen f X) (d : c.Seen g Y) :
-    Y.npair S.flag - X.npair S.flag ≺ 1 := by
-  have z := d.seen.betaDiff a.seen (c.focus.norm_bdd S.ui)
-  rw [b a.pl,b d.pl,sub_self] at z
-  trop only [(z.eq HasSt.zero).mp rfl]
 
 lemma Silent.active (b : S.Silent c) :
     c.plane.Active (c.focus.beta S.flag.unitPt) := by

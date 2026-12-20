@@ -22,10 +22,7 @@ variable {I J K : Band} {x : ℝ}
 lemma mem_carrier : x ∈ I.carrier ↔ I.lo < x ∧ x < I.hi := Iff.rfl
 lemma mem_oc : x ∈ I.oc ↔ I.lo < x ∧ x ≤ I.hi := Iff.rfl
 
-lemma carrier_subset : I.carrier ⊆ I.oc := Set.Ioo_subset_Ioc_self
 lemma hi_mem_oc (I : Band) : I.hi ∈ I.oc := ⟨I.lo_lt_hi, le_rfl⟩
-lemma carrier_nonempty (I : Band) : I.carrier.Nonempty := Set.nonempty_Ioo.mpr I.lo_lt_hi
-lemma oc_nonempty (I : Band) : I.oc.Nonempty := ⟨_, I.hi_mem_oc⟩
 
 lemma carrier_subset_carrier : I.carrier ⊆ J.carrier ↔ I ≤ J :=
   Set.Ioo_subset_Ioo_iff I.lo_lt_hi
@@ -59,8 +56,6 @@ lemma not_disj : ¬ I.Disj J ↔ J.lo < I.hi ∧ I.lo < J.hi := by
 @[simp] lemma not_disj_self (I : Band) : ¬ I.Disj I := not_disj.mpr ⟨I.lo_lt_hi, I.lo_lt_hi⟩
 
 lemma Disj.not_le (h : I.Disj J) : ¬ I ≤ J := fun g ↦ not_disj_self I (h.mono_right g)
-lemma Disj.ne (h : I.Disj J) : I ≠ J := fun e ↦ h.not_le e.le
-
 /-- A band avoiding two endpoints is either contained in their interval or outside it. -/
 lemma le_or_disj (lo : J.lo ∉ I.carrier) (hi : J.hi ∉ I.carrier) :
     I ≤ J ∨ I.Disj J := by
@@ -92,9 +87,6 @@ lemma le_inter : K ≤ I.inter J h ↔ K ≤ I ∧ K ≤ J := by
 lemma carrier_inter : (I.inter J h).carrier = I.carrier ∩ J.carrier :=
   Set.Ioo_inter_Ioo.symm
 
-lemma oc_inter : (I.inter J h).oc = I.oc ∩ J.oc :=
-  Set.Ioc_inter_Ioc.symm
-
 end
 
 @[simp] lemma translate_le_translate_iff (t : ℝ) :
@@ -112,43 +104,16 @@ lemma Disj.translate (h : I.Disj J) (t : ℝ) :
 @[simp] lemma translate_neg_translate (I : Band) (t : ℝ) :
     (I.translate t).translate (-t) = I := by simp [translate_translate]
 
-@[simp] lemma translate_translate_neg (I : Band) (t : ℝ) :
-    (I.translate (-t)).translate t = I := by simp [translate_translate]
-
-lemma translate_le_iff (t : ℝ) : I.translate t ≤ J ↔ I ≤ J.translate (-t) := by
-  rw [← translate_le_translate_iff (-t), translate_neg_translate]
-
-lemma le_translate_iff (t : ℝ) : I ≤ J.translate t ↔ I.translate (-t) ≤ J := by
-  rw [translate_le_iff, neg_neg]
-
-@[simp] lemma add_mem_translate_carrier (t : ℝ) :
-    x+t ∈ (I.translate t).carrier ↔ x ∈ I.carrier := by simp [mem_carrier]
-
 @[simp] lemma add_mem_translate_oc (t : ℝ) :
     x+t ∈ (I.translate t).oc ↔ x ∈ I.oc := by simp [mem_oc]
-
-lemma mem_translate_carrier (t : ℝ) : x ∈ (I.translate t).carrier ↔ x-t ∈ I.carrier := by
-  rw [← add_mem_translate_carrier (I := I) t, sub_add_cancel]
 
 lemma mem_translate_oc (t : ℝ) : x ∈ (I.translate t).oc ↔ x-t ∈ I.oc := by
   rw [← add_mem_translate_oc (I := I) t, sub_add_cancel]
 
-@[gcongr] lemma lo_le_lo (h : I ≤ J) : J.lo ≤ I.lo := h.1
-@[gcongr] lemma hi_le_hi (h : I ≤ J) : I.hi ≤ J.hi := h.2
-
 @[gcongr] lemma ell_le_ell (h : I ≤ J) : I.ell ≤ J.ell := sub_le_sub h.2 h.1
-
-lemma eq_of_le_of_ell_ge (h : I ≤ J) (g : J.ell ≤ I.ell) : I = J := by
-  ext <;> grind only [ell, le_def]
-
-@[gcongr] lemma ell_lt_ell (h : I < J) : I.ell < J.ell :=
-  lt_of_not_ge (fun g ↦ h.ne (eq_of_le_of_ell_ge h.le g))
 
 @[gcongr] lemma nuLo_le_nuLo (h : I ≤ J) : J.nuLo ≤ I.nuLo := Real.exp_le_exp.mpr h.1
 @[gcongr] lemma nuHi_le_nuHi (h : I ≤ J) : I.nuHi ≤ J.nuHi := Real.exp_le_exp.mpr h.2
-
-@[gcongr] lemma dNu_le_dNu (h : I ≤ J) : I.dNu ≤ J.dNu :=
-  sub_le_sub (nuHi_le_nuHi h) (nuLo_le_nuLo h)
 
 variable (I)
 
@@ -231,9 +196,6 @@ variable {A B : Box} {I : Band} {t : ℝ}
 @[gcongr] lemma mass_le_mass (h : A ≤ B) : A.mass ≤ B.mass :=
   mul_le_mul h.2 (Band.ell_le_ell h.1) A.ell_pos.le B.h_nonneg
 
-@[gcongr] lemma vol_le_vol (h : A ≤ B) : A.vol ≤ B.vol :=
-  mul_le_mul h.2 (Band.dNu_le_dNu h.1) A.dNu_pos.le B.h_nonneg
-
 lemma mass_eq_zero : A.mass = 0 ↔ A.h = 0 :=
   mul_eq_zero.trans (or_iff_left A.ell_pos.ne')
 
@@ -245,15 +207,6 @@ lemma mass_eq_zero : A.mass = 0 ↔ A.h = 0 :=
 
 @[simp] lemma translate_neg_translate (A : Box) (t : ℝ) :
     (A.translate t).translate (-t) = A := by simp [translate_translate]
-
-@[simp] lemma translate_translate_neg (A : Box) (t : ℝ) :
-    (A.translate (-t)).translate t = A := by simp [translate_translate]
-
-lemma translate_le_iff (t : ℝ) : A.translate t ≤ B ↔ A ≤ B.translate (-t) := by
-  rw [← translate_le_translate_iff (-t), translate_neg_translate]
-
-lemma le_translate_iff (t : ℝ) : A ≤ B.translate t ↔ A.translate (-t) ≤ B := by
-  rw [translate_le_iff, neg_neg]
 
 lemma box_le : I.box t ≤ B ↔ I ≤ B.band ∧ t ≤ B.h := by
   simp only [le_def, Band.band_box, Band.h_box, max_le_iff, and_iff_left B.h_nonneg]
@@ -273,10 +226,6 @@ lemma vol_translate (t : ℝ) : (B.translate t).vol = B.vol * Real.exp t := by
 
 lemma avgNu_mul_mass : B.avgNu * B.mass = B.vol := by
   rw [mass, vol, mul_left_comm, Band.avgNu_mul_ell]
-
-lemma le_vol : B.nuLo * B.mass ≤ B.vol := by
-  rw [← avgNu_mul_mass]
-  exact mul_le_mul_of_nonneg_right B.nuLo_lt_avgNu.le B.mass_nonneg
 
 lemma vol_le : B.vol ≤ B.nuHi * B.mass := by
   rw [← avgNu_mul_mass]

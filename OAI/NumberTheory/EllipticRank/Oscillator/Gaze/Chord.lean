@@ -23,10 +23,6 @@ abbrev Tone := HZMod (masterN E)
 @[internal] def note (j : Marker) : Packet E ⟶ᵢ Tone E :=
   opack fun p => marks p j
 
-theorem note_val (j : Marker) (p : Packet E) :
-    note E j p = marks p j :=
-  opack_apply (by legal) p
-
 theorem tone_log : hlog (masterN E) ≤ Q 600 := by rw [master_cast]; trop
 
 theorem tone_info : info (Tone E) ≤ Q 600 := by
@@ -48,16 +44,6 @@ theorem bow_val (x : Packet E ⟶ᵢ Tone E) (t z i) :
 
 theorem bow_end (x : Packet E ⟶ᵢ Tone E) (z i) :
     bow x endTime z i = salt x (markSD (z+stamp i)) := by rw [bow_val,packet_final]
-
-theorem playable_bow {x : Packet E ⟶ᵢ Tone E} (h : Briefly x) {t z}
-    (a : Briefly t) (b : Briefly z) : Playable (bow x t z) := by
-  apply playable; intro j hj; rw [bow_val]
-  exact salt_tuneful (by brief) (tone_log E) h (by brief [terse_tick hj])
-
-theorem terse_bow_time {t} (h : t ≤ endTime) : Terse t :=
-  terse_small_nat (by
-    have : (t:ℝˢ) ≤ Qbits 820 := by exact_mod_cast (h.trans tick_rounds_bound)
-    trop)
 
 namespace Console
 

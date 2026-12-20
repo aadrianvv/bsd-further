@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Voice
 
@@ -13,8 +14,6 @@ variable {t : Script} {r : Shard} (x : Cast t r)
 /-- Additional commitments for Inventory. -/
 def extra (m : x.Meets) : (x.palette m).Extra :=
   fun _ => {p | x.Direct p ∧ t.Voice r p}
-
-abbrev keySlot (k : t.Key) : (t.cat r).Slot := .key k
 
 /-- Cast requirements, including sector typing, mask tags, rates and
 costs. -/

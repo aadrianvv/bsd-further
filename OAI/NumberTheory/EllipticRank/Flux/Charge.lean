@@ -151,12 +151,6 @@ theorem Clean.washed_graph (h : Clean f) : Washed f.graph := h
 namespace Washed
 variable {U : X.Sub} {V : Y.Sub}
 
-theorem image (hu : Washed U) (h : Clean f) : Washed (f.image U) :=
-  le_antisymm ((h.charge_image_le U).trans_eq hu) (charge_nonneg _)
-
-theorem preimage (hv : Washed V) (h : Clean f) : Washed (f.preimage V) :=
-  le_antisymm ((h.charge_preimage_le V).trans_eq hv) (charge_nonneg _)
-
 theorem viaImage (hu : Washed U) (p : Spell f) (y : Bare Y) : Washed (f.image U) := by
   have s := charge_spell p U ⊥
   rw [sup_bot_eq,y.charge_bot,hu,add_zero] at s
@@ -167,14 +161,8 @@ theorem viaPre (hv : Washed V) (p : Spell f) (x : Bare X) : Washed (f.preimage V
   rw [top_inf_eq,x.charge_top,hv,add_zero] at s
   exact le_antisymm ((le_add_of_nonneg_right (charge_nonneg _)).trans s) (charge_nonneg _)
 
-theorem prod (hu : Washed U) (hv : Washed V) : Washed (U.prod V) :=
-  m.ht_isWeight.prod_zero hu hv
-
 theorem inf {T : X.Sub} (hu : Washed U) (ht : Washed T) : Washed (U ⊓ T) :=
   m.ht_isWeight.inf_zero hu ht
-
-theorem sup {T : X.Sub} (hu : Washed U) (ht : Washed T) : Washed (U ⊔ T) :=
-  m.ht_isWeight.sup_zero hu ht
 
 theorem pi {T : ∀ i, (A i).Sub} (h : ∀ i, Washed (T i))
     (hA : Legal A := by legal) (hT : Legal T := by legal) : Washed (HX.Obj.Sub.pi T) := by

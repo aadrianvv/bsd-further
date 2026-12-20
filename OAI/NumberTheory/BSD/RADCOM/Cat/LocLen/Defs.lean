@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Strict
@@ -122,8 +123,6 @@ instance [ℓ.Strict] : MetricSpace ℓ.Dom where
 instance [ℓ.Strict] : SortMetric ℓ.Dom := rankSortMetric _ (fun _ _ => rfl)
 instance [ℓ.Strict] : OrderClosedTopology ℓ.Dom := SortMetric.closed
 
-theorem len_eq (x : ℓ.Dom) : len x = ℓ x.val := rfl
-theorem gap_eq (x y : ℓ.Dom) : OAI.NumberTheory.HeckeWeil.AR.gap x y = ℓ.gap x.val y.val := rfl
 theorem dist_eq (x y : ℓ.Dom) : dist x y = ℓ.d1 x.val y.val := rfl
 @[simp] theorem len_bot : len (⊥ : ℓ.Dom) = 0 := ℓ.zero
 

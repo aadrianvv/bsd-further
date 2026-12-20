@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -82,17 +83,6 @@ lemma parcel_stripe {f : Paint S} (h : Printable G f)
 
 lemma focus (x : HP S T) : Stacks z (b.focus x) :=
   ⟨st.log.focus x, (st.covers.focus x).slim⟩
-
-lemma parcel_mix (x : HP S T) {f : Paint T} (h : Printable G f)
-    {r : ℝˢ} (bd : ∀ i, |f i| ≤ r)
-    (m : G.Mod r) (mz : G.res r ≼ₐ[z] 1) :
-    Parcel z (b.focus x) (b.stripe (icomp f (hpGet x))).unitPt
-      (fun i => V.unitView.const (G.res (f i))) := by
-  have := hp_nonempty x
-  have e := (st.covers.stripe (h.comp (hpGet x))).eq
-    ((Board.striped_focus x f _).mp ((st.focus x).covers.stripe h))
-  rw [e]
-  exact (st.focus x).parcel_stripe h bd m mz
 
 end Stacks
 end OAI.NumberTheory.RankCircuits.Pas

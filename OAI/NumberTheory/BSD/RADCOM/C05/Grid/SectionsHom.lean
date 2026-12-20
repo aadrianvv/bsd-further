@@ -155,15 +155,6 @@ theorem vol_eq (hf : s.IsFace F) (ha : s.Valid rw A) :
     (i.toHom.vol_le w z (fun _ _ hn hb => (i.iso hn hb).mono) hf ha)
     (j.toHom.vol_le z w (fun _ _ hn hb => (j.iso hn hb).mono) hf ha)
 
-theorem sections :
-    (W.sections s).Iso (s.all rw) (Z.sections s) (W.sectionsMap s Z f) where
-  toHom := i.toHom.sections w z
-  iso hf ha := by
-    have on := (i.toHom.sections w z).on hf ha
-    apply (i.toHom.sections_mono w z (fun _ _ hn hb => (i.iso hn hb).mono) hf ha).iso_of_le
-    rw [on.src, on.tgt]
-    exact (i.vol_eq w z hf ha).ge
-
 end Iso
 
 namespace Hom

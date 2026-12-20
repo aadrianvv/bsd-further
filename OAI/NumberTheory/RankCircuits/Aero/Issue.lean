@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Asset
@@ -105,8 +106,6 @@ structure Stock (x : Asset P A) : Prop where
   clone : x + x ≤ x
 
 variable {x y z : Asset P A}
-
-lemma stock_zero : Stock (0 : Asset P A) := ⟨le_rfl,(zero_add _).le⟩
 
 lemma Stock.add (hx : Stock x) (hy : Stock y) : Stock (x+y) :=
   ⟨add_nonneg hx.pos hy.pos, by rw [add_add_add_comm]; exact add_le_add hx.clone hy.clone⟩

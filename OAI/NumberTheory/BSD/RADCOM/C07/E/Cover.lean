@@ -40,9 +40,6 @@ lemma δ_inf_left : i.δ (P ⊓ Q) (P ⊓ R) ≤ i.δ Q R := by
 lemma δ_eq_zero : i.δ P Q = 0 ↔ P.hypo =ᵐ[i.μ] Q.hypo := by
   rw [δ, measureReal_eq_zero_iff (i.finite_symmDiff _ _), measure_symmDiff_eq_zero_iff]
 
-lemma m_congr {P Q} (h : i.δ P Q = 0) : i.m P = i.m Q :=
-  measureReal_congr ((i.δ_eq_zero ..).mp h)
-
 lemma M_congr {P Q} (h : i.δ P Q = 0) : i.M P = i.M Q :=
   setIntegral_congr_set ((i.δ_eq_zero ..).mp h)
 

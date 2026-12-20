@@ -38,9 +38,6 @@ lemma numberField_adjoin {s : Set ℂ} (hs : s.Finite) (h : ∀ x ∈ s, x ∈ a
 lemma exists_numberField {x} (hx : x ∈ alg) : ∃ K : Amb, NumberField K ∧ x ∈ K :=
   ⟨_,numberField_adjoin (Set.finite_singleton x) (by simpa),mem_adjoin_simple_self _ _⟩
 
-lemma le_alg (K : Amb) [NumberField K] : K ≤ alg :=
-  le_algebraicClosure _ _ K
-
 lemma mem_alg_of_finite_orbit {x} {s : Set ℂ} (hs : s.Finite)
     (h : ∀ g : AutC, Fixes g alg → g x ∈ s) : x ∈ alg := by
   have := isAlgebraic_of_finite_orbit hs h

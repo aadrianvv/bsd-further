@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Good
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Eval
@@ -193,32 +194,6 @@ theorem arr_inc_sigma [DecidableEq κ]
 
 variable [C.Ab] {S : Shell C} {c : Chart S ℝ} {q : S.Shapes} {F : S.F}
 variable {P}
-
-/-- Stability in an arbitrary sum. -/
-theorem Good.stable_sigma (h : P.Good c q F)
-    (hs : ∀ i, s.part i = (r i).total) (hr : ∀ i j, (r i).part j = W)
-    {U : ∀ i, Bundle X (τ i)} {e : ∀ i, Matrix (τ i) (τ i) P.aff.Fn}
-    (he : ∀ i, P.Frame (U i) (e i)) :
-    c.Stable s (fun i => P.obj q F (r i) (U i) (e i))
-      (P.obj q F (s.sigma r hs) (.sigma U) (blockDiagonal' e)) where
-  ok := h.ok_obj (fun _ => hr _ _) (P.frame_sigma he)
-  total := (h.eta_obj (s := s.sigma r hs)).symm
-  inc i := by
-    have p := P.arr_inc_sigma hs hr (t := s.sigma r hs)
-      (fun _ => hr _ _) e (blockDiagonal' e) 1 i
-    rw [P.arr_one (s := s.sigma r hs) (fun _ => hr _ _) (P.frame_sigma he)] at p
-    simp at p
-    rw [p]
-    exact h.integral (hr _) (fun _ => hr _ _) (he i) (P.frame_sigma he)
-      (Bundle.scol_one_mem U i)
-  pr i := by
-    have p := P.pr_arr_sigma hs hr (t := s.sigma r hs)
-      (fun _ => hr _ _) (fun j => (he j).unit) (blockDiagonal' e) 1 i
-    rw [P.arr_one (s := s.sigma r hs) (fun _ => hr _ _) (P.frame_sigma he)] at p
-    simp at p
-    rw [p]
-    exact h.integral (fun _ => hr _ _) (hr _) (P.frame_sigma he) (he i)
-      (Bundle.srow_one_mem U i)
 
 end Op
 end C11

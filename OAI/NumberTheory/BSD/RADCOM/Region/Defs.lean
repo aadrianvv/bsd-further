@@ -97,10 +97,6 @@ theorem Strict.tstrict (h : I.Strict W) (C : HMat ι) : I.TStrict C W :=
 
 theorem tstrict_zero : I.TStrict 0 W ↔ I.Strict W := by simp [TStrict]
 
-theorem TStrict.mono (h : I.TStrict C W) (hle : W ≤ Z) : I.TStrict C Z := by
-  obtain ⟨s, h⟩ := h
-  exact ⟨s, h.mono (add_le_add hle le_rfl)⟩
-
 theorem TStrict.eventually_strict (h : I.TStrict C W) (hC : 0 ≤ C) :
     ∀ᶠ s : ℝ in atTop, I.Strict (W + s • C) := by
   obtain ⟨s, h⟩ := h
@@ -108,12 +104,6 @@ theorem TStrict.eventually_strict (h : I.TStrict C W) (hC : 0 ≤ C) :
   refine h.mono (add_le_add le_rfl ?_)
   rw [← sub_nonneg, ← sub_smul]
   exact smul_nonneg (sub_nonneg.mpr hs) hC
-
-theorem TStrict.smul (h : I.TStrict C W) {r : ℝ} (hr : 0 < r) : I.TStrict C (r • W) := by
-  obtain ⟨s, h⟩ := h
-  refine ⟨r * s, ?_⟩
-  rw [mul_smul, ← smul_add]
-  exact h.smul hr
 
 theorem TLe.of_le (hle : W ≤ Z) : C.TLe W Z := fun _ _ => quad_le hle _
 
@@ -141,9 +131,6 @@ theorem TLe.add {V : HMat ι} (h : C.TLe W Z) (h' : C.TLe U V) : C.TLe (W + U) (
 
 theorem TEq.add {V : HMat ι} (h : C.TEq W Z) (h' : C.TEq U V) : C.TEq (W + U) (Z + V) :=
   fun _ hx => by rw [add_quad, add_quad, h hx, h' hx]
-
-theorem TEq.sub {V : HMat ι} (h : C.TEq W Z) (h' : C.TEq U V) : C.TEq (W - U) (Z - V) :=
-  fun _ hx => by rw [sub_quad, sub_quad, h hx, h' hx]
 
 theorem TLe.smul (h : C.TLe W Z) {r : ℝ} (hr : 0 ≤ r) : C.TLe (r • W) (r • Z) :=
   fun _ hx => by

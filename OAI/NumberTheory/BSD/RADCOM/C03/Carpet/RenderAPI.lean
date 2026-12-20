@@ -40,9 +40,6 @@ def arrRun (x : G.El) : S.Hom A B →+ G.El :=
 lemma arr_zero : R.arr l m 0 = (R.ob l).zero (R.ob m) :=
   Arr.ext (R.src ..) (R.tgt ..) fun x => map_zero (R.arrRun l m x)
 
-lemma arr_neg (f) : R.arr l m (-f) = - R.arr l m f :=
-  Arr.ext (by simp) (by simp) fun x => map_neg (R.arrRun l m x) f
-
 lemma arr_fst : R.arr (R.plus l m) l (S.fst A B) = (R.ob l).fst (R.ob m) := by
   apply Arr.src_plus_ext ((R.src ..).trans (R.ob_plus ..)) rfl
   · rw [Ob.fst_inl, ← R.arr_inl, ← R.arr_comp, S.fst_inl, R.arr_id]
@@ -59,11 +56,6 @@ lemma arr_pair (f g) :
     R.arr n (R.plus l m) (S.pair f g) = (R.arr n l f).pair (R.arr n m g) := by
   rw [Builder.Preadd.pair, arr_add, R.arr_comp l, R.arr_comp m, arr_inl, arr_inr,
     Arr.pair, tgt, tgt]
-
-lemma arr_copair (f g) :
-    R.arr (R.plus l m) n (S.copair f g) = (R.arr l n f).copair (R.arr m n g) := by
-  rw [Builder.Preadd.copair, arr_add, R.arr_comp l, R.arr_comp m, arr_fst, arr_snd,
-    Arr.copair, src, src]
 
 lemma arr_plusMap (f g) :
     R.arr (R.plus l m) (R.plus n p) (S.plusMap f g) = R.arr l n f ⊞ R.arr m p g := by

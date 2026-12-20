@@ -121,31 +121,4 @@ theorem IsSharp.d_square (hf : v.IsSharp A B f) (hg : v.IsSharp C D g)
 
 /-! ## Single-duration test -/
 
-theorem LocalEpi.of_red (p : 0 < d) (h : (v.redArr d f).Epi) : v.LocalEpi f := by
-  rw [v.epi_redArr_criterion d rfl] at h
-  have all (n : ℕ) : f.tgt.full ≤ v.power (n • d) f.tgt ⊔ f.im := by
-    induction n with
-    | zero => rw [zero_smul, power_zero]; exact le_sup_left
-    | succ n ih =>
-      rw [succ_nsmul, v.power_add (smul_nonneg (Nat.zero_le n) p.le) p.le]
-      refine ih.trans (sup_le ?_ le_sup_right)
-      calc
-        v.power (n • d) f.tgt = v.power (n • d) 1 * f.tgt.full := (v.power_one_mul ..).symm
-        _ = _ := congrArg _ h.symm
-        _ ≤ _ := by
-          rw [Cut.mul_sup_cut]
-          exact sup_le_sup le_rfl (v.power_one_mul_le ..)
-  intro k nk
-  obtain ⟨n,hn⟩ := Archimedean.arch k p
-  rw [v.epi_redArr_criterion k rfl]
-  exact le_antisymm (sup_le (by wt) (by wt))
-    ((all n).trans (sup_le_sup (v.power_anti nk hn _) le_rfl))
-
-theorem LocalIso.of_red (on : f :ₒ A ⟶ B) (a : W.Bundle A) (b : W.Bundle B)
-    (p : 0 < d) (h : (v.redArr d f).Iso) : v.LocalIso f := by
-  refine (LocalEpi.of_red p h.epi).localIso on a b ?_
-  have := (mono_generic_of_red on a b p h.mono).rk_le
-  rw [(W.η.arr_on on).src, (W.η.arr_on on).tgt] at this
-  exact this
-
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.LineCore
@@ -128,9 +129,6 @@ def sqrt (x : u.K) : u.K :=
   u.eq_iff.mpr ((u.eq_iff.mp (u.surj (u.g f)).choose_spec.symm).mono
     fun _ => congrArg Real.sqrt)
 
-@[g_pull] theorem c_sqrt (x : ℝ) : u.c (√x) = u.sqrt (u.c x) :=
-  u.g_sqrt (fun _ => x)
-
 @[trop_trigger sqrt]
 theorem sqrt_nonneg (x : u.K) : 0 ≤ u.sqrt x := by
   rw [← u.c_zero]
@@ -157,8 +155,6 @@ variable {x y : u.K} {f h : ℕ → ℝ} {a b : ℝ}
 theorem nonneg (p : ∀ n, 0 ≤ f n) : 0 ≤ u.g f := by
   rw [← u.c_zero]
   exact u.le p
-
-theorem c_nonneg : 0 ≤ u.c a ↔ 0 ≤ a := by rw [← u.c_zero, u.c_le_iff]
 
 theorem c_pos : 0 < u.c a ↔ 0 < a := by rw [← u.c_zero, u.c_lt_iff]
 
@@ -218,12 +214,6 @@ theorem c_ale : u.c a ≤ᵢ u.c b ↔ a ≤ b := by
   rw [c_sub] at h
   trop
 
-theorem c_aeq : u.c a ≈ᵢ u.c b ↔ a = b := by
-  rw [← u.c_eq_iff]
-  have h := u.c_regular (a - b)
-  rw [c_sub] at h
-  trop
-
 theorem much_iff :
     u.g f ≺ 1 ↔ Tendsto f u.l (𝓝 0) := by
   rw [much, Metric.tendsto_nhds]
@@ -246,17 +236,6 @@ theorem exists_limit (hx : x ≼ 1) : ∃ a, x ≈ᵢ u.c a := by
   obtain ⟨a,_,ha⟩ := u.compact (isCompact_Icc (a := -C) (b := C)) f
     (hC.mono fun _ h => abs_le.mp h)
   exact ⟨a,u.limit_iff.mpr ha⟩
-
-theorem dist_iff {X : Type*} [PseudoMetricSpace X] {g : ℕ → X} {t : X} :
-    u.g (fun n => dist (g n) t) ≺ 1 ↔ Tendsto g u.l (𝓝 t) := by
-  rw [much_iff, tendsto_iff_dist_tendsto_zero (a := t)]
-
-theorem proper {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
-    (g : ℕ → X) (t : X) (h : u.g (fun n => dist (g n) t) ≼ 1) :
-    ∃ x, Tendsto g u.l (𝓝 x) := by
-  obtain ⟨C,hC⟩ := u.upper h
-  obtain ⟨x,_,hx⟩ := u.compact (isCompact_closedBall t C) g hC
-  exact ⟨x,hx⟩
 
 /-- Standard part, meaningful at bounded values. -/
 def st (x : u.K) : ℝ :=
@@ -304,16 +283,6 @@ theorem sum_much (h : ∀ i ∈ s, x i ≺ 1) : (∑ i ∈ s, x i) ≺ 1 :=
 
 theorem sum_ale (h : ∀ i ∈ s, x i ≤ᵢ y i) :
     (∑ i ∈ s, x i) ≤ᵢ ∑ i ∈ s, y i :=
-  by
-    classical
-    induction s using Finset.induction_on with
-    | empty => simp only [Finset.sum_empty]; exact .refl _
-    | @insert i s hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi]
-      exact (h i (Finset.mem_insert_self ..)).add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
-theorem sum_aeq (h : ∀ i ∈ s, x i ≈ᵢ y i) :
-    (∑ i ∈ s, x i) ≈ᵢ ∑ i ∈ s, y i :=
   by
     classical
     induction s using Finset.induction_on with

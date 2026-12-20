@@ -32,13 +32,6 @@ lemma cover {x : ℝ} (h : x ∈ Set.Ioc a b) : ∃ i, x ∈ (f i).oc := p.mem_i
 lemma subset (i : ι) : (f i).oc ⊆ Set.Ioc a b :=
   fun _ h ↦ p.mem_iff.mpr ⟨i, h⟩
 
-lemma unique {i j : ι} {x : ℝ} (hi : x ∈ (f i).oc) (hj : x ∈ (f j).oc) :
-    i = j :=
-  by_contra fun h ↦ Set.disjoint_left.mp (p.disj h).oc hi hj
-
-lemma injective : Function.Injective f :=
-  fun _ _ e ↦ by_contra fun h ↦ (p.disj h).ne e
-
 lemma nonempty (hab : a < b) : Nonempty ι :=
   let ⟨i, _⟩ := p.cover (x := b) ⟨hab, le_rfl⟩
   ⟨i⟩
@@ -54,9 +47,6 @@ lemma translate (t : ℝ) : Partition (a+t) (b+t) (fun i ↦ (f i).translate t) 
   ext x
   simp only [Set.mem_iUnion, mem_translate_oc, ← p.mem_iff,
     Set.mem_Ioc, lt_sub_iff_add_lt, sub_le_iff_le_add]
-
-lemma reindex (e : κ ≃ ι) : Partition a b (fun i ↦ f (e i)) :=
-  ⟨fun _ _ h ↦ p.disj (e.injective.ne h), (e.surjective.iUnion_comp _).trans p.union_oc⟩
 
 lemma append (q : Partition b c g) (hab : a ≤ b) (hbc : b ≤ c) :
     Partition a c (Sum.elim f g) := by
@@ -87,23 +77,7 @@ include p
 
 lemma le (i : ι) : f i ≤ I := ⟨p.lo_ge i, p.hi_le i⟩
 
-lemma nonempty_index : Nonempty ι := p.nonempty I.lo_lt_hi
-
-lemma translated (t : ℝ) :
-    (I.translate t).Subdivision (fun i ↦ (f i).translate t) := p.translate t
-
 end Subdivision
-
-lemma Partition.sigma (p : Partition a b f) {κ : ι → Type*} {g : ∀ i, κ i → Band}
-    (q : ∀ i, (f i).Subdivision (g i)) :
-    Partition a b (fun x : Sigma κ ↦ g x.1 x.2) := by
-  constructor
-  · rintro ⟨i,j⟩ ⟨k,l⟩ h
-    rcases eq_or_ne i k with rfl|h'
-    · exact (q i).disj (ne_of_apply_ne _ h)
-    · exact (p.disj h').mono ((q i).le j) ((q k).le l)
-  · rw [Set.iUnion_sigma]
-    exact (Set.iUnion_congr fun i ↦ (q i).union_oc).trans p.union_oc
 
 /-- Extract subdivision on one band by any selection function. -/
 lemma Partition.extract (p : Partition a b f) (lo : a ≤ I.lo) (hi : I.hi ≤ b)
@@ -121,13 +95,6 @@ lemma Partition.restrict (p : Partition a b f) (lo : a ≤ I.lo) (hi : I.hi ≤ 
     (h : ∀ i, f i ≤ I ∨ (f i).Disj I) :
     I.Subdivision (fun i : {i // f i ≤ I} ↦ f i) :=
   p.extract lo hi (fun _ ↦ id) (fun i ↦ (h i).resolve_left)
-
-lemma Partition.fiber (p : Partition a b f) (q : Partition a b g) {π : ι → κ}
-    (h : ∀ i, f i ≤ g (π i)) (j : κ) :
-    (g j).Subdivision (fun i : {i // π i = j} ↦ f i) :=
-  p.extract (q.lo_ge j) (q.hi_le j)
-    (fun i e ↦ e ▸ h i)
-    (fun i ne ↦ (q.disj ne).mono_left (h i))
 
 lemma Partition.exists_sub (p : Partition a b f) (lo : a ≤ I.lo) (hi : I.hi ≤ b)
     (h : ∀ i, I ≤ f i ∨ I.Disj (f i)) : ∃ i, I ≤ f i := by
@@ -205,12 +172,6 @@ include p
 lemma sum_ell : ∑ i, (f i).ell = I.ell := Partition.sum_ell p I.lo_lt_hi.le
 lemma sum_dNu : ∑ i, (f i).dNu = I.dNu := Partition.sum_dNu p I.lo_lt_hi.le
 
-lemma sum_mass (h : ℝ) : ∑ i, ((f i).box h).mass = (I.box h).mass := by
-  simp only [Box.mass, h_box, band_box, ← Finset.mul_sum, p.sum_ell]
-
-lemma sum_vol (h : ℝ) : ∑ i, ((f i).box h).vol = (I.box h).vol := by
-  simp only [Box.vol, h_box, band_box, ← Finset.mul_sum, p.sum_dNu]
-
 omit p
 
 lemma sum_withBand_mass {B : Box} (q : B.band.Subdivision f) :
@@ -285,11 +246,6 @@ lemma exists_partition_fine (a b : ℝ) (d : 0 < δ) :
       (min_le_of_left_le (min_le_right ..))
   exact ⟨_, inferInstance, f, p, fun i ↦
     (fe i).trans_le (ehi.trans (min_le_of_left_le (min_le_left ..)))⟩
-
-lemma exists_partition (a b : ℝ) :
-    ∃ (ι : Type) (_ : Fintype ι) (f : ι → Band), Partition a b f :=
-  let ⟨_,inst,_,p,_⟩ := exists_partition_fine a b zero_lt_one
-  ⟨_,inst,_,p⟩
 
 lemma exists_subdivision_fine (I : Band) (d : 0 < δ) :
     ∃ (ι : Type) (_ : Fintype ι) (f : ι → Band), I.Subdivision f ∧ ∀ i, (f i).ell ≤ δ :=

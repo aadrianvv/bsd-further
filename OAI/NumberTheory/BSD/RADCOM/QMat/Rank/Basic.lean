@@ -262,11 +262,6 @@ theorem mul_pinv_self : A * A.pinv = A.colProj := rfl
 @[simp] theorem rowProj_rowProj : A.rowProj.rowProj = A.rowProj := by
   rw [rowProj, pinv_rowProj, rowProj_mul_self]
 
-@[simp] theorem colProj_rowProj : A.rowProj.colProj = A.rowProj := by
-  rw [colProj, pinv_rowProj, rowProj_mul_self]
-
-@[simp] theorem colProj_zero : (0 : QMat ι κ).colProj = 0 := by simp [colProj]
-
 @[simp] theorem colProj_one [Finite ι] : (1 : QMat ι ι).colProj = 1 := by simp [colProj]
 
 @[simp] theorem colProj_diagId (s : Finset ι) : (diagId s).colProj = diagId s := by simp [colProj]
@@ -279,9 +274,6 @@ theorem mul_pinv_self : A * A.pinv = A.colProj := rfl
 
 @[simp] theorem colProj_colProj : A.colProj.colProj = A.colProj := by
   rw [colProj, pinv_colProj, colProj_mul_self]
-
-@[simp] theorem rowProj_colProj : A.colProj.rowProj = A.colProj := by
-  rw [rowProj, pinv_colProj, colProj_mul_self]
 
 end Pinv
 
@@ -311,9 +303,6 @@ theorem EntriesIn.pinv (h : A.EntriesIn s) : A.pinv.EntriesIn s := by
 theorem EntriesIn.rowProj (h : A.EntriesIn s) : A.rowProj.EntriesIn s :=
   h.pinv.mul h
 
-theorem EntriesIn.colProj (h : A.EntriesIn s) : A.colProj.EntriesIn s :=
-  h.mul h.pinv
-
 end Entries
 
 section Full
@@ -334,17 +323,8 @@ theorem IsFullRow.mul_eq_iff (h : A.IsFullRow) {B C : QMat η ι} : B * A = C * 
 theorem IsFullCol.mul_eq_iff (h : A.IsFullCol) {B C : QMat κ η} : A * B = A * C ↔ B = C :=
   ⟨h.cancel, fun e => by rw [e]⟩
 
-theorem IsFullRow.mul_eq_zero_iff (h : A.IsFullRow) {B : QMat η ι} : B * A = 0 ↔ B = 0 := by
-  rw [← zero_mul (ι := η) A, h.mul_eq_iff]
-
-theorem IsFullCol.mul_eq_zero_iff (h : A.IsFullCol) {B : QMat κ η} : A * B = 0 ↔ B = 0 := by
-  rw [← mul_zero (γ := η) A, h.mul_eq_iff]
-
 theorem IsFullRow.row_ne_zero (h : A.IsFullRow) (i : ι) : unitRow i * A ≠ 0 :=
   fun he => one_ne_zero (single_eq_zero.mp (show single () i 1 = 0 from h _ he))
-
-theorem IsFullCol.col_ne_zero (h : A.IsFullCol) (j : κ) : A * unitCol j ≠ 0 :=
-  fun he => one_ne_zero (single_eq_zero.mp (show single j () 1 = 0 from h _ he))
 
 theorem IsFullRow.finite (h : A.IsFullRow) : Finite ι := by
   obtain ⟨s, hs⟩ := A.exists_rows
@@ -395,20 +375,6 @@ theorem IsFullCol.pinv_mul_self [Finite κ] (h : A.IsFullCol) : A.pinv * A = 1 :
 @[simp] theorem rowProj_eq_one [Finite κ] : A.rowProj = 1 ↔ A.IsFullCol :=
   ⟨fun he => isFullCol_of_mul_eq_one (X := A.pinv) he, IsFullCol.pinv_mul_self⟩
 
-theorem IsFullRow.pinv (h : A.IsFullRow) : A.pinv.IsFullCol :=
-  have := h.finite
-  isFullCol_of_mul_eq_one h.mul_pinv_self
-
-theorem IsFullCol.pinv (h : A.IsFullCol) : A.pinv.IsFullRow :=
-  have := h.finite
-  isFullRow_of_mul_eq_one h.pinv_mul_self
-
-@[simp] theorem isFullRow_pinv : A.pinv.IsFullRow ↔ A.IsFullCol :=
-  ⟨fun h => by simpa only [pinv_pinv] using h.pinv, IsFullCol.pinv⟩
-
-@[simp] theorem isFullCol_pinv : A.pinv.IsFullCol ↔ A.IsFullRow :=
-  ⟨fun h => by simpa only [pinv_pinv] using h.pinv, IsFullRow.pinv⟩
-
 theorem isFullRow_select [Finite ι] {f : ι → κ} (hf : Function.Injective f) :
     (select f).IsFullRow :=
   isFullRow_of_mul_eq_one (select_mul_adj hf)
@@ -416,17 +382,8 @@ theorem isFullRow_select [Finite ι] {f : ι → κ} (hf : Function.Injective f)
 @[simp] theorem isFullRow_pick (s : Finset ι) : (pick s).IsFullRow :=
   isFullRow_of_mul_eq_one (pick_mul_adj s)
 
-@[simp] theorem isFullRow_unitRow (i : ι) : (unitRow i).IsFullRow :=
-  isFullRow_of_mul_eq_one (unitRow_mul_unitCol_self i)
-
-@[simp] theorem isFullCol_unitCol (i : ι) : (unitCol i).IsFullCol :=
-  isFullCol_of_mul_eq_one (unitRow_mul_unitCol_self i)
-
 theorem IsFullRow.ne_zero [Nonempty ι] (h : A.IsFullRow) : A ≠ 0 :=
   fun he => h.row_ne_zero (Classical.arbitrary _) (by rw [he, mul_zero])
-
-theorem IsFullCol.ne_zero [Nonempty κ] (h : A.IsFullCol) : A ≠ 0 :=
-  fun he => h.col_ne_zero (Classical.arbitrary _) (by rw [he, zero_mul])
 
 theorem scalar_mul_eq_zero {q : ℍ} {v : QRow κ} :
     scalar q * v = 0 ↔ q = 0 ∨ v = 0 := by

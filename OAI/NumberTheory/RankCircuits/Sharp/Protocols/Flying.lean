@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Shift
@@ -67,16 +68,6 @@ theorem fuel_bounds (w : ℝ) :
   have j : (t.m * t.b.ell / dimℚ K)/t.L ≤ 1 := by lcash only [l]
   constructor <;> lcash only [i,j,e]
 
-theorem fuel_upper (w : ℝ) :
-    t.fuel K w ≤ (w - rdLog K / 2) / t.L :=
-  div_le_div_of_nonneg_right (sub_le_self _ (by lcash)) (by positivity)
-
-theorem fuel_gap (w : ℝ) :
-    (w - rdLog K / 2) / t.L ≤ t.fuel K w + t.b.ell := by
-  unfold fuel
-  rw [sub_div (w - _)]
-  lcash only [show t.m * t.b.ell / dimℚ K / t.L ≤ t.b.ell by lcash]
-
 theorem cost_eq (x : Batch P K) :
     t.cost x = t.a * x.excess t.high t.m / t.L := by
   rw [cost,e,h,←t.payment,Batch.excess]
@@ -89,12 +80,6 @@ theorem copy {x y : Batch P K} (c : x.Copy y) :
     rw [Wing.h,Wing.h]
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left c.h (by lcash)) (by positivity)
   exact ⟨e,h,sub_le_sub h (by rw [e])⟩
-
-theorem units : t.hu N / t.a = t.eu K N * dimℚ K := by
-  unfold eu hu
-  have p : 0 < t.a := by lcash
-  have d : 0 < dimℚ K := by lcash
-  field_simp
 
 variable [Nonempty N]
 

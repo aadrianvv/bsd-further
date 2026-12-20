@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.Algebra.Order.MultiplicationBounds
@@ -38,8 +39,6 @@ theorem eta : ofEntries U.a U.b U.x = U := by
 theorem ext {U V : Block} (a : U.a = V.a) (b : U.b = V.b) (x : U.x = V.x) : U = V := by
   rw [← U.eta, a, b, x, V.eta]
 
-@[simp] theorem zero_a : (0 : Block).a = 0 := add_zero _
-@[simp] theorem zero_b : (0 : Block).b = 0 := add_zero _
 @[simp] theorem zero_x : (0 : Block).x = 0 := rfl
 
 @[simp] theorem add_a : (U + V).a = U.a + V.a := add_add_add_comm ..
@@ -57,7 +56,6 @@ theorem det_smul (t : ℝ) : (t • U).det = t ^ 2 * U.det := by
 variable {U V} {m n : ℝ}
 
 theorem In.a (h : U.In S) : U.a ∈ S := S.add_mem (h _) (h _)
-theorem In.b (h : U.In S) : U.b ∈ S := S.add_mem (h _) (h _)
 theorem In.x (h : U.In S) : U.x ∈ S := h _
 
 theorem In.add (h : U.In S) (k : V.In S) : (U + V).In S :=
@@ -70,9 +68,6 @@ theorem Small.mono (h : U.Small n) (le : m ≤ n) : U.Small m :=
   ⟨h.toPSD,
     (by linarith [h.left, mul_le_mul_of_nonneg_right le (abs_nonneg U.x)]),
     (by linarith [h.right, mul_le_mul_of_nonneg_right le (abs_nonneg U.x)])⟩
-
-theorem Small.flat (h : U.Small m) (x : U.x = 0) (n : ℝ) : U.Small n :=
-  ⟨h.toPSD, by simpa [x] using h.left, by simpa [x] using h.right⟩
 
 theorem Small.le_a (h : U.Small 1) : U.a ≤ 1 := by linarith [h.left, abs_nonneg U.x]
 theorem Small.le_b (h : U.Small 1) : U.b ≤ 1 := by linarith [h.right, abs_nonneg U.x]

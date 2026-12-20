@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Bounds
@@ -83,11 +84,6 @@ theorem step_range (c : Ctx P.W.Sym) (h : w.Has c.toSlotList) (a : ℝ) :
   rw [abs_neg] at lo
   cash only [t,lo,hw.step_upper c h a]
 
-theorem tap_nn (c : Ctx P.W.Sym) (h : w.Has c.toSlotList) (v)
-    {X : Type} (f : c.Ω → X) (a : ℝ) :
-    0 ≤ w.q.fare v (.tap c a f) :=
-  (hw.core _ h).fare_zero v ▸ hw.invariant.fare_mono (Tape.zero_le_tap c a f)
-
 /-- Hot price no greater than cold for a tap. -/
 theorem tap_cool (c : Ctx P.W.Sym) (h : w.Has c.toSlotList) (v)
     {X : Type} (f : c.Ω → X) (a : ℝ) :
@@ -105,11 +101,6 @@ theorem tap_upper (c : Ctx P.W.Sym) (h : w.Has c.toSlotList)
   rw [Tape.tap_scene]
   exact Test.add_le.mpr ⟨(Tape.step_le c 0).trans
     ((Test.exact_mono ha).trans (Tape.step_read ..)),Tape.step_read ..⟩
-
-theorem ent_nn (c : Ctx P.W.Sym) (h : w.Has c.toSlotList)
-    {X : Type} (f : c.Ω → X) :
-    0 ≤ w.q.ent c f :=
-  hw.tap_nn c h none f 1
 
 theorem ent_upper (c : Ctx P.W.Sym) (h : w.Has c.toSlotList)
     {X : Type} (f : c.Ω → X) :
@@ -138,10 +129,6 @@ theorem rate_range (s : P.W.Slot) (h : w.Has (.single s)) :
   have t := hw.ent_full (.single _ s) h
   rw [Ctx.slots_single,SlotList.total_single,SlotList.total_single] at t
   exact t
-
-theorem rate_nn (s : P.W.Slot) (h : w.Has (.single s)) :
-    0 ≤ w.q.rate s :=
-  hw.ent_nn _ h id
 
 end Sound
 

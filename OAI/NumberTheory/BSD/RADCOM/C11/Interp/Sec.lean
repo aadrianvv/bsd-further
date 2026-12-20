@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Gauge
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Probe
@@ -55,8 +56,6 @@ def secMat : Matrix Γ (Fin q.toNat) W.End :=
 
 theorem secArr_eq :
     P.secArr a w L q S = W.opMat ((P.secMat a w L q).submatrix (fun x : S => x.val) id) := rfl
-
-theorem secArr_on : P.secArr a w L q S :ₒ W.cols (Fin q.toNat) ⟶ W.cols S := ⟨rfl,rfl⟩
 
 @[simp] theorem src_secArr : (P.secArr a w L q S).src = W.cols (Fin q.toNat) := rfl
 @[simp] theorem tgt_secArr : (P.secArr a w L q S).tgt = W.cols S := rfl

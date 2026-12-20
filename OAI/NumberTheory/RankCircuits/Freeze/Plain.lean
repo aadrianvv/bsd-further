@@ -24,7 +24,6 @@ variable {u v : Wave z.E}
 theorem steady_apply (i) : steady z u i = u := iconst_apply ..
 
 theorem plain_one : plain z 1 = 1 := by standardize; rfl
-theorem plain_mul : plain z (u*v) = plain z u * plain z v := by standardize; rfl
 
 theorem plain_signal {r} (h : Watch r u) : Signal r (plain z u) :=
   signal_uniform fun i => by rw [steady_apply]; exact h

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Signal
 public import OAI.NumberTheory.BSD.RADCOM.ST.ZFacts
@@ -31,9 +32,5 @@ lemma make_eq (p : Pulse) : make p.q p.offset = p := by
   ext <;> simp [offset_make h]
 
 @[simp] lemma rt_one (p : Pulse) : p.rt (1 : Z G) = p := by simp [rt, make_eq]
-
-lemma rt_rt (p : Pulse) (z z' : Z G) : (p.rt z).rt z' = p.rt (z*z') := by
-  rw [← make_eq p, make_rt, make_rt, make_rt]
-  simp [mul_assoc, add_assoc]
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Pulse

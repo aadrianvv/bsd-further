@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: payload action.
 public import OAI.NumberTheory.RankCircuits.Marker.Packet
@@ -78,9 +79,6 @@ theorem moveTile_mul : moveTile (s*t) = moveTile s * moveTile t := by standardiz
 theorem moveMat_mul : moveMat (s*t) b = moveMat s (moveTile t b) * moveMat t b := by
   standardize; rw [PaintedPerm.paint_mul,Payload.mat_mul]
 
-theorem moveMat_inv : moveMat (s⁻¹) b = (moveMat s ((moveTile s)⁻¹ b))⁻¹ := by
-  standardize; exact Payload.mat_inv _
-
 /-- Build a move. -/
 @[internal] def move (p : HPerm Tile) (a : Tile ⟶ᵢ HGL Marker ℤ)
     (d : Tile ⟶ᵢ HMatrix Marker Bit ℤ) : Move :=
@@ -100,38 +98,7 @@ end
 @[internal] def movePacket : HPerm (Packet E) :=
   ★[u := job E](Rack.paintPacket u (s.paint b))
 
-@[simp] theorem moveCell_one : moveCell E 1 b = 1 := by
-  standardize; exact Rack.paintCell_one _
-
-theorem moveCell_mul :
-    moveCell E (s*t) b = moveCell E s (moveTile t b) * moveCell E t b := by
-  standardize; rw [PaintedPerm.paint_mul,Rack.paintCell_mul]; rfl
-
 variable {E}
-
-/-- Register pullback (contravariant). -/
-@[internal] def moveTug (ρ : Registry E) : Registry E :=
-  ★(Rack.tug (s.paint b) ρ)
-
-theorem moveCell_shift (ρ : Registry E) (v : Cell E) :
-    moveCell E s b (cellShift (moveTug s b ρ) v) = cellShift ρ (moveCell E s b v) := by
-  standardize; exact Rack.paintCell_shift ..
-
-theorem observe_moveCell (v : Cell E) :
-    observe (moveCell E s b v) = hearPod (movePacket E s b) (observe v) := by
-  standardize; exact Rack.observe_paintCell ..
-
-theorem moveTug_apply (ρ : Registry E) (a : Row) (c : Col) :
-    moveTug s b ρ (ipair a c) =
-    (★[M := hm (moveMat s b)](∑ k, M k c • ρ (a,k)) : GridM E) := by
-  standardize; exact Rack.tug_apply ..
-
-theorem marks_movePacket (v : Packet E) :
-    marks (movePacket E s b v) =
-      (★[A := hm (moveBend s b), D := moveDelta s b, x := marks v, z := bits v,
-        n := masterN E](stir A x + stir D (fun j => ((z j).val : ZMod n))) : Marks E) := by
-  standardize
-  exact Rack.repaint_eq (s.paint b) v.1 v.2.1
 
 @[simp] theorem bits_movePacket (v : Packet E) :
     bits (movePacket E s b v) = bits v := by standardize; rfl

@@ -73,12 +73,6 @@ def paint (s : Slot) (p : HPrime) (m : Mode) : (z.X s).Sub → (z.Y s p m).Sub :
 @[legal] theorem legal_home : Legal z.home := by unfold home; legal
 @[legal] theorem legal_paint : Legal z.paint := by unfold paint; legal
 
-theorem spec_to_home (hs : z.Live s) (hp : z.Has p) (x : ℝˢ)
-    (hm : z.Valid (M p)) :
-    (z.slot s x M).Spec (z.home s (M p)) p (Hom.id _) (Hom.id _) := by
-  rw [← z.changeY_self hs hp hm]
-  exact z.slot_spec_change (N := .const (M p)) hs hp x 0 hm hm (z.sub_refl ..)
-
 theorem spec_from_home (hs : z.Live s) (hp : z.Has p) (x : ℝˢ)
     (hm : z.Valid (M p)) :
     (z.home s (M p)).Spec (z.slot s x M) p (Hom.id _) (Hom.id _) := by

@@ -70,8 +70,6 @@ section
 variable {c : Chart S (Form v)} (h : c.MatrixLaw)
 include h
 
-theorem probe (p) : (c.probe p).Law := h p
-
 variable {X : Form v}
 
 theorem blend {ι : Type*} [Fintype ι] {p : ι → Probe v}
@@ -104,11 +102,6 @@ theorem tight (hx : 0 ≤ X) (hf : ∀ p, (c.probe p).Tight A B f) :
   let ⟨_, _, _, _, b⟩ := h.exists_blend hx
   b.tight fun _ => hf _
 
-theorem isom (hx : 0 ≤ X) (hf : ∀ p, (c.probe p).Isom A B f) :
-    (c.test X).Isom A B f :=
-  let ⟨_, _, _, _, b⟩ := h.exists_blend hx
-  b.isom fun _ => hf _
-
 theorem test_sq (p : Probe v) : (c.test p.sq).Law := by
   rw [Chart.test_sq]
   exact h _
@@ -116,8 +109,6 @@ theorem test_sq (p : Probe v) : (c.test p.sq).Law := by
 theorem test_zero : (c.test 0).Law := h.test le_rfl
 
 variable {x y : C.Cut}
-
-theorem ok (hx : c.Reg A x) : S.Ok A := h.test_zero.ok hx
 
 theorem le (hx : c.Reg A x) : x ≤ (S.η A).full := h.test_zero.le hx
 
@@ -145,22 +136,6 @@ theorem supermod (hx : c.Reg A x) (hy : c.Reg A y) :
 
 theorem law (a : S.Ok A) : (c.D A).Law :=
   ⟨h.sup, h.inf, h.bot a, h.deg_bot a, h.supermod⟩
-
-theorem box (hx : c.Reg A x) (hy : c.Reg B y) :
-    c.Reg (S.plus A B) ((S.η A).box (S.η B) x y) :=
-  h.test_zero.box hx hy
-
-theorem deg_box (hx : c.Reg A x) (hy : c.Reg B y) :
-    c.deg (S.plus A B) ((S.η A).box (S.η B) x y) = c.deg A x + c.deg B y := by
-  refine Form.ext_probe fun p => ?_
-  rw [map_add]
-  exact (h.test_sq p).deg_box hx hy
-
-theorem d_plus (a : S.Ok A) (b : S.Ok B) :
-    c.d (S.plus A B) = c.d A + c.d B := by
-  refine Form.ext_probe fun p => ?_
-  rw [map_add]
-  exact (h.test_sq p).d_plus a b
 
 end
 

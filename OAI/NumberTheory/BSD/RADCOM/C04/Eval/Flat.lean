@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Eval.Defs
 
@@ -61,10 +62,6 @@ theorem flat_red (v : W.Place) {d A} (h : 0 ≤ d) (ha : W.Bundle A) :
 
 namespace Flat
 variable {v : W.Place}
-
-theorem iso {d X Y} {f : W.C.Arr} (h : v.Flat d X) (hf : f :ₒ X ⟶ Y) (hi : f.Iso) :
-    v.Flat d Y :=
-  (v.flatOps).iso h hf hi
 
 theorem mul {d X Y} (h : v.Flat d X) (hy : v.Flat d Y) :
     v.Flat d (X*Y) :=

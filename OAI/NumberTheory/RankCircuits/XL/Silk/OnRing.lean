@@ -59,15 +59,6 @@ lemma nat (k : ℕ) : u k = k := by
   rw [hom_apply] at h
   simpa using h
 
-lemma prod {ι : Type*} {s : Finset ι} {f : ι → F} (h : ∀ i ∈ s, f i ∈ R) :
-    u (∏ i ∈ s, f i) = ∏ i ∈ s, u (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using a.one
-  | @insert i s hi ih =>
-    rw [Finset.forall_mem_insert] at h
-    rw [Finset.prod_insert hi,Finset.prod_insert hi,a.mul h.1 (a.box.prod_mem h.2),ih h.2]
-
 lemma post (g : A →+* B) : OnRing R (fun x => g (u x)) where
   box := a.box
   one := by rw [a.one,map_one]

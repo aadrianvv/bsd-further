@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Batch
@@ -197,8 +198,6 @@ theorem I_mod : G.res (hcard z.I) ≼ₐ[B.r] 1 := z.n_mod
 theorem J_mod : G.res (hcard z.J) ≼ₐ[B.r] 1 := by
   have h := z.w_mod; unfold w at h; trop only [h]
 
-theorem n_w : z.n / z.w = z.M / z.p := by cash unfold [M,p]
-
 namespace Bounds
 attribute [scoped trop_trigger n] n_mod
 attribute [scoped trop_trigger w] w_mod
@@ -217,9 +216,6 @@ theorem label_A (i) : (z.label i).Cheap (z.A i) :=
 include z
 theorem len_bounds (U : X.Sub) : 0 ≤ B.len U ∧ B.len U ≤ 1 :=
   ⟨B.len_nn U, (B.len_mono le_top).trans_eq (Good.len z)⟩
-
-theorem leak_bounds (U V : X.Sub) : 0 ≤ B.leak U V ∧ B.leak U V ≤ 1 := by
-  constructor <;> cash [B.leak_nn U V,B.leak_inf U V,z.len_bounds U,B.len_nn (U ⊓ V)]
 
 theorem kol_bounds (U V : X.Sub) : 0 ≤ B.kol U V ∧ B.kol U V ≤ 1 := by
   constructor <;> cash [z.len_bounds (U ⊔ V)] unfold [kol]

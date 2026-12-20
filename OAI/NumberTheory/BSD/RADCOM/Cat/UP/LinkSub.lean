@@ -89,18 +89,6 @@ theorem Arr.incl (l : F.UPLink) (A) :
     (l.sub A).Arr l (fun i => (l.src i).incl (A i)) (l.tgt.incl (l.cut A)) :=
   select_spec (exists_sub l A)
 
-theorem eq_sub (h : m.src = fun i => (l.src i).sub (A i))
-    (e : m.Arr l (fun i => (l.src i).incl (A i)) (l.tgt.incl (l.cut A))) :
-    m = l.sub A :=
-  eq_of_mono h e (Arr.incl ..) (by wt)
-
-@[simp] theorem sub_inf (l : F.UPLink) (A : ∀ i, (C i).Cut) :
-    l.sub (fun i => A i ⊓ (l.src i).full) = l.sub A := by
-  apply eq_sub
-  · simp
-  · simpa only [incl_inf, cut_inf, cut_full] using
-      (Arr.incl l (fun i => A i ⊓ (l.src i).full))
-
 end
 
 section
@@ -127,41 +115,7 @@ theorem Arr.proj (l : F.UPLink) (A : ∀ i, (C i).Cut) :
     l.Arr (l.quot A) (fun i => (l.src i).proj (A i)) (l.tgt.proj (l.cut A)) :=
   select_spec (exists_quot l A)
 
-theorem eq_quot (h : m.src = fun i => (l.src i).quot (A i))
-    (e : l.Arr m (fun i => (l.src i).proj (A i)) (l.tgt.proj (l.cut A))) :
-    m = l.quot A :=
-  eq_of_epi h e (Arr.proj ..) (by wt)
-
-@[simp] theorem quot_inf (l : F.UPLink) (A : ∀ i, (C i).Cut) :
-    l.quot (fun i => A i ⊓ (l.src i).full) = l.quot A := by
-  apply eq_quot
-  · simp
-  · simpa only [proj_inf, cut_inf, cut_full] using
-      (Arr.proj l (fun i => A i ⊓ (l.src i).full))
-
 end
-
-theorem Arr.subMap [∀ i, (C i).Reg] [D.Reg] (h : l.Arr m f a)
-    (e : ∀ᶠ i in (U : Filter _), (f i).map (A i) ≤ B i) :
-    (l.sub A).Arr (m.sub B) (fun i => (f i).subMap (A i) (B i)) (a.subMap (l.cut A) (m.cut B)) := by
-  have t := arr_self (l.sub A) (m.sub B) (f := fun i => (f i).subMap (A i) (B i))
-    (h.host.mono fun i hi => by simp only [src_sub]; wt)
-  have ha := h.on
-  refine ⟨t.host, (subMap_eq (by wt) ?_).symm⟩
-  rw [ha.src, ha.tgt]
-  exact (((Arr.incl m B).comp t).congr ((h.host.and e).mono fun _ r =>
-    r.1.incl_subMap r.2)).unique (h.comp (Arr.incl l A))
-
-theorem Arr.quotMap [∀ i, (C i).Coker] [D.Coker] (h : l.Arr m f a)
-    (e : ∀ᶠ i in (U : Filter _), (f i).map (A i) ≤ B i) :
-    (l.quot A).Arr (m.quot B) (fun i => (f i).quotMap (A i) (B i)) (a.quotMap (l.cut A) (m.cut B)) := by
-  have t := arr_self (l.quot A) (m.quot B) (f := fun i => (f i).quotMap (A i) (B i))
-    (h.host.mono fun i hi => by simp only [src_quot]; wt)
-  have ha := h.on
-  refine ⟨t.host, (quotMap_eq (by wt) ?_).symm⟩
-  rw [ha.src, ha.tgt]
-  exact ((t.comp (Arr.proj l A)).congr ((h.host.and e).mono fun _ r =>
-    r.1.quotMap_proj r.2)).unique ((Arr.proj m B).comp h)
 
 variable [∀ i, (C i).Ab] [D.Ab]
 

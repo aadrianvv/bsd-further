@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Profile.Defs
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
@@ -56,13 +57,5 @@ theorem continuous_rt {P : X → Profile G} {y : X → Z G}
   continuous_pull hP (fun x => Homeomorph.mulRight (y x)⁻¹)
     (continuous_snd.mul (hy.inv.comp continuous_fst))
     (fun _ => measurePreserving_mul_right _ _)
-
-@[fun_prop]
-theorem continuous_ltv {P : X → Profile G} {y : X → Z G}
-    (hP : Continuous P) (hy : Continuous y) :
-    Continuous fun x => (P x).ltv (y x) :=
-  continuous_pull hP (fun x => Homeomorph.mulLeft (y x)⁻¹)
-    ((hy.inv.comp continuous_fst).mul continuous_snd)
-    (fun _ => measurePreserving_mul_left _ _)
 
 end OAI.NumberTheory.BSD.RADCOM.Profile

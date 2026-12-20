@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Wave
@@ -116,33 +117,6 @@ lemma gain_div : w.gain n / (w.shrink n).L = trimFactor n / w.L := by
   rw [gain, ← L_shrink]
   have := (w.shrink n).L_pos.ne'
   field_simp
-
-lemma b_div_shrink_le : (w.shrink n).b / (w.shrink n).L ≤ w.b / w.L := by
-  rw [b_shrink, mul_comm, mul_div_assoc, gain_div, ← mul_div_assoc]
-  exact div_le_div_of_nonneg_right
-    (mul_le_of_le_one_right w.b_nonneg (trimFactor_lt_one n).le) w.L_pos.le
-
-lemma δ_shrink_le : (w.shrink n).δ ≤ w.δ := by
-  have h (v : Wave) : v.δ = (v.b / v.L) * Real.sqrt v.L := by
-    rw [δ, div_mul_eq_mul_div, div_eq_div_iff (Real.sqrt_pos.mpr v.L_pos).ne'
-      v.L_pos.ne', mul_assoc, Real.mul_self_sqrt v.L_pos.le]
-  rw [h, h]
-  exact mul_le_mul (w.b_div_shrink_le n)
-    (Real.sqrt_le_sqrt (by rw [L_shrink]; linarith [w.margin_pos n]))
-    (Real.sqrt_nonneg _) (div_nonneg w.b_nonneg w.L_pos.le)
-
-lemma mass_shrink_le : (w.shrink n).mass ≤ w.mass := by
-  simp only [mass, mul_div_assoc]
-  refine mul_le_mul ?_ (w.b_div_shrink_le n)
-    (div_nonneg (b_nonneg _) (L_pos _).le) ?_
-  · rw [left_shrink, right_shrink]
-    gcongr <;> linarith [w.margin_pos n]
-  · exact mul_nonneg (by norm_num) (sub_nonneg.mpr (Real.exp_le_exp.mpr
-      (by linarith [w.left_lt_right])))
-
-lemma comass_shrink_le : (w.shrink n).comass ≤ w.comass := by
-  rw [comass, star_shrink]
-  exact mass_shrink_le _ _
 
 end
 
@@ -268,50 +242,11 @@ variable (p : Packet)
 lemma star_shrink (n : ℕ) : star (p.shrink n) = (star p).shrink n := by
   induction p <;> simp [Wave.star_shrink, *]
 
-lemma b_shrink_le (n : ℕ) : (p.shrink n).b ≤ p.b := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.b_shrink_le]
-  | add _ _ ih jh =>
-    rw [shrink_add, b_add, b_add]
-    exact add_le_add ih jh
-
-lemma δ_shrink_le (n : ℕ) : (p.shrink n).δ ≤ p.δ := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.δ_shrink_le]
-  | add _ _ ih jh =>
-    rw [shrink_add, δ_add, δ_add]
-    exact add_le_add ih jh
-
-lemma mass_shrink_le (n : ℕ) : (p.shrink n).mass ≤ p.mass := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.mass_shrink_le]
-  | add _ _ ih jh =>
-    rw [shrink_add, mass_add, mass_add]
-    exact add_le_add ih jh
-
-lemma comass_shrink_le (n : ℕ) : (p.shrink n).comass ≤ p.comass := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.comass_shrink_le]
-  | add _ _ ih jh =>
-    rw [shrink_add, comass_add, comass_add]
-    exact add_le_add ih jh
-
 lemma tendsto_q_shrink :
     Tendsto (fun n => (p.shrink n).q) atTop (𝓝 p.q) := by
   induction p with
   | zero => simp
   | wave w => simp [w.tendsto_q_shrink]
-  | add _ _ ih jh => simpa using ih.add jh
-
-lemma tendsto_b_shrink :
-    Tendsto (fun n => (p.shrink n).b) atTop (𝓝 p.b) := by
-  induction p with
-  | zero => simp
-  | wave w => simp [w.tendsto_b_shrink]
   | add _ _ ih jh => simpa using ih.add jh
 
 lemma tendsto_δ_shrink :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.ScoreSector.Finite
@@ -108,13 +109,6 @@ lemma sector_map_le_of_fiber (hN : N.supp.Finite) (f : S' → S)
   rw [P.val_eq_real _ (fun e => ha (congrFun e a)), WithBot.coe_le_coe] at hp
   refine le_trans (EReal.coe_le_coe_iff.mpr ?_) (h _ x (read_ne_zero_iff.mp ha))
   exact div_le_div_of_nonneg_right (add_le_add hp le_rfl) t.cast_len_pos.le
-
-lemma sector_le_of_fiber (hL : L.supp.Finite)
-    (h : ∀ (I : Type) [Fintype I] [Nonempty I] (x : I → X), (∀ i, T (x i) ≠ 0) →
-      ↑((fiber hL x).payoff P w T (fiberCenter hL x)) ≤ z) :
-    P.sector L w T ≤ z := by
-  rw [← L.map_id]
-  exact P.sector_map_le_of_fiber hL id fun I _ _ x hx => by rw [mPay_id]; exact h I x hx
 
 lemma sector_map_le_of_hist (hN : N.supp.Finite) (f : S' → S)
     (h : ∀ t : Trial N, t.Hist → Function.Injective t.word → ∀ a, t.read T a ≠ 0 →

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.ZFacts
 public import Mathlib.Topology.Semicontinuity.Basic
@@ -242,8 +243,6 @@ instance : StarAddMonoid (Profile G) where
 
 @[simp low] theorem star_eq_rev : star P = P.rev := rfl
 @[simp] theorem rev_zero : (0 : Profile G).rev = 0 := star_zero _
-
-@[simp] theorem rev_nsmul (n : ℕ) : (n • P).rev = n • P.rev := star_nsmul _ _
 
 open Classical in
 /-- Restrict to a measurable piece. Reduced to zero if not measurable. -/

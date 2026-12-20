@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Grid.Real
 public import OAI.NumberTheory.RankCircuits.NSA.Scale
@@ -38,12 +39,6 @@ theorem hfrob_onegl : hfrob (hm (1 : HGL I ℝ)) = hsqrt (hcard I) := by
 theorem hfrob_mulgl (g k : HGL I ℝ) :
     hfrob (hm (g*k)) ≤ hfrob (hm g) * hfrob (hm k) := by
   rw [hm_mul]; exact hfrob_mul ..
-
-@[scoped trop_trigger hfrob]
-theorem hfrob_sub (A B : HMatrix I J ℝ) :
-    hfrob (A-B) ≤ hfrob A + hfrob B := by
-  rw [sub_eq_add_neg]
-  exact (hfrob_add ..).trans_eq (by rw [hfrob_neg])
 
 @[scoped trop_trigger hvnorm]
 theorem hvnorm_sub (x y : I ⟶ᵢ ℝˢ) : hvnorm (x-y) ≤ hvnorm x + hvnorm y := by

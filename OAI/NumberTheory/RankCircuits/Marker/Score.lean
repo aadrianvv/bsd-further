@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Marker.Live
 public import OAI.NumberTheory.RankCircuits.Marker.Dilation
@@ -77,9 +78,6 @@ theorem ScoreOK.add (hx : ScoreOK k a x) (hy : ScoreOK k b y) (d : Apart x y)
 theorem ScoreOK.sub (hx : ScoreOK k a x) (hy : ScoreOK k b y) (d : Apart x y)
     (le : voice x + voice y ≤ c) : ScoreOK k c (x-y) := by
   rw [sub_eq_add_neg]; exact hx.add hy.neg d.neg (by simpa using le)
-
-theorem ScoreOK.dil_off (hx : ScoreOK k a x) : FixedOff (pool k) (dil x) :=
-  NSA.dil_off _ _ hx.2.2.1
 
 private theorem pitch {t : ℝˢ} (h : |t| ≤ noteCap) :
     0 ≤ hexp (t / 2) ∧ hexp (t / 2) ≤ Q 100 := by

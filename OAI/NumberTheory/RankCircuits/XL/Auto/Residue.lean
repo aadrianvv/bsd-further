@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.North.Prime
@@ -84,12 +85,5 @@ lemma isUnit_residue (h : n ≠ 0) (x : ℤ_[p]) :
   refine ⟨fun u => ?_, fun u => u.map _⟩
   rw [padic_isUnit, ← castHom_residue_prime p n h]
   exact (u.map _).ne_zero
-
-lemma continuous_toZMod :
-    Continuous (PadicInt.toZMod : ℤ_[p] →+* ZMod p.val) := by
-  simp_rw [show ⇑PadicInt.toZMod = fun x : ℤ_[p] =>
-    ZMod.castHom (dvd_pow_self p.val (one_ne_zero (α := ℕ))) (ZMod p.val) (residue p 1 x)
-    from funext fun x => (castHom_residue_prime p 1 one_ne_zero x).symm]
-  exact Continuous.comp continuous_of_discreteTopology (continuous_residue p 1)
 
 end OAI.NumberTheory.RankCircuits.XL.Auto

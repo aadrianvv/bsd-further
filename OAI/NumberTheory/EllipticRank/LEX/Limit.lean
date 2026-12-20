@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Prefix
@@ -130,7 +131,6 @@ lemma retime (V : τ.Valid v T) (f) : τ.Valid v (T.retime f) where
   solid := by simpa using V.solid
 
 lemma dil (V : τ.Valid v T) (r) : τ.Valid v (T.dil r) := V.retime _
-lemma shift (V : τ.Valid v T) (r) : τ.Valid v (T.shift r) := V.retime _
 lemma stamp (V : τ.Valid v T) (r) : τ.Valid v (T.stamp r) := V.retime _
 
 lemma at_zero (V : τ.Valid v T) : τ.q v (T.stamp 0) = 0 := V.base.q_eq
@@ -163,7 +163,6 @@ lemma retime (g : τ.Good X) (f) : τ.Good (X.retime f) where
   base v := by simpa using g.base v
 
 lemma dil (g : τ.Good X) (r) : τ.Good (X.dil r) := g.retime _
-lemma shift (g : τ.Good X) (r) : τ.Good (X.shift r) := g.retime _
 lemma stamp (g : τ.Good X) (r) : τ.Good (X.stamp r) := g.retime _
 
 lemma at_zero (g : τ.Good X) (v) : τ.q v (widen (X.stamp 0)) = 0 :=

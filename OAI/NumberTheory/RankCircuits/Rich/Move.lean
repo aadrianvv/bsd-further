@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Zip
 public import OAI.NumberTheory.RankCircuits.Rich.Image
@@ -21,12 +22,5 @@ variable {v : I → C.Obj} {x y : ∀ i, (v i).Flag}
   rich
 
 variable {a : ∀ i, (v i).Aut}
-
-@[rich] theorem rich_smul (ha : Richly (fun i => (a i).hom.graph)) (hx : Richly x) :
-    Richly (fun i => a i • x i) := rich_move (petit_ambient hx) ha hx
-
-@[rich] theorem rich_sub_smul {p : ∀ i, (v i).Sub} (hv : Petit v)
-    (ha : Richly (fun i => (a i).hom.graph)) (hp : Richly p) :
-    Richly (fun i => a i • p i) := Hom.rich_image hv hv hp ha
 
 end OAI.NumberTheory.RankCircuits.HX.Obj.Flag

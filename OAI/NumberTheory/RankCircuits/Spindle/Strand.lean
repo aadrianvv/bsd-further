@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spindle.Surface
@@ -45,8 +46,6 @@ lemma regular : IsRegular ξ := by
   rintro rfl
   obtain ⟨a,u,e⟩ := H.pivot
   exact mul_ne_zero Base.p_prime.ne_zero u.ne_zero (by rw [← e,map_zero])
-
-lemma nonunit : ¬ IsUnit ξ := fun h => (h.map ζ).ne_zero H.zero
 
 lemma peel (x : R) (hx : ¬ IsUnit x) : ∃ a b, x = u * a + ξ * b := by
   obtain ⟨y,hy,e⟩ := H.pivot

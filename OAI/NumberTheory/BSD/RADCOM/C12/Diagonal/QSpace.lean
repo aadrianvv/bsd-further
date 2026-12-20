@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Analysis.Quaternion
 
@@ -65,11 +66,7 @@ def bil : L →ₗ[ℝ] L →ₗ[ℝ] ℍ where
 
 @[simp] lemma H_zero (y : L) : L.H 0 y = 0 := map_zero (L.left y)
 @[simp] lemma H_zero_right (x : L) : L.H x 0 = 0 := map_zero (L.bil x)
-@[simp] lemma H_neg (x y : L) : L.H (-x) y = -L.H x y := map_neg (L.left y) x
-@[simp] lemma H_neg_right (x y : L) : L.H x (-y) = -L.H x y := map_neg (L.bil x) y
 @[simp] lemma H_sub (x y z : L) : L.H (x - y) z = L.H x z - L.H y z := map_sub (L.left z) x y
-@[simp] lemma H_sub_right (x y z : L) : L.H x (y - z) = L.H x y - L.H x z :=
-  map_sub (L.bil x) y z
 
 lemma H_sum {ι : Type*} (s : Finset ι) (f : ι → L) (y : L) :
     L.H (∑ i ∈ s, f i) y = ∑ i ∈ s, L.H (f i) y := map_sum (L.left y) f s

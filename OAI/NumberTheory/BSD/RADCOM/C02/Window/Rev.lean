@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.AR.Cost
 
@@ -22,7 +23,6 @@ theorem val_injective : Function.Injective (val : Rev X → X) :=
   equiv.injective
 
 def map (f : X → Y) (x : Rev X) : Rev Y := ⟨f x.val⟩
-theorem val_map (f : X → Y) (x : Rev X) : (map f x).val = f x.val := rfl
 
 instance [Zero X] : Zero (Rev X) := ⟨⟨0⟩⟩
 instance [Len X] : Len (Rev X) := ⟨fun x => -len x.val⟩
@@ -47,7 +47,6 @@ instance [Lattice X] : Lattice (Rev X) where
 
 theorem val_zero [Zero X] : (0 : Rev X).val = 0 := rfl
 theorem val_shift [Shift X] (x : Rev X) (s : ℝ) : (shift x s).val = shift x.val (-s) := rfl
-theorem val_dil [Dil X] (s : ℝ) (x : Rev X) : (dil s x).val = dil s x.val := rfl
 theorem val_inf [Lattice X] (x y : Rev X) : (x ⊓ y).val = x.val ⊔ y.val := rfl
 theorem val_sup [Lattice X] (x y : Rev X) : (x ⊔ y).val = x.val ⊓ y.val := rfl
 theorem le_iff [Lattice X] {x y : Rev X} : x ≤ y ↔ y.val ≤ x.val := .rfl
@@ -72,8 +71,6 @@ instance [Axis X] : Axis (Rev X) where
   len_zero := by rw [len_eq, val_zero, len_zero, neg_zero]
   len_shift x s := by rw [len_eq, len_eq, val_shift, rate_eq, len_shift]; ring
 
-theorem val_anchor [Axis X] (s : ℝ) : (anchor s : Rev X).val = anchor (-s) := rfl
-
 instance [ShiftLat X] : ShiftLat (Rev X) where
   shift_mono s _ _ h := le_iff.mpr (shift_mono (-s) (le_iff.mp h))
   monotone_shift x _ _ h := le_iff.mpr (monotone_shift x.val (neg_le_neg h))
@@ -84,7 +81,6 @@ variable [MetricSpace X]
 instance : MetricSpace (Rev X) := MetricSpace.induced val val_injective inferInstance
 
 theorem dist_eq (x y : Rev X) : dist x y = dist x.val y.val := rfl
-theorem size_eq [Zero X] (x : Rev X) : size x = size x.val := rfl
 
 theorem isometry_val : Isometry (val : Rev X → X) := fun _ _ => rfl
 theorem isometry_mk : Isometry (mk : X → Rev X) := fun _ _ => rfl
@@ -152,9 +148,6 @@ instance [BT X] : BT (Rev X) where
   tight x := tight_iff.mpr (BT.tight x.val)
 
 instance [BTCone X] : BTCone (Rev X) where
-
-theorem charge_eq [Cone X] [Cat Y] (R : X → Y) (x : Rev X) (z : Rev Y) :
-    charge (map R) x z = charge R x.val z.val := rfl
 
 end Rev
 

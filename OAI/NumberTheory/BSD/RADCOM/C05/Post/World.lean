@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Kinds
@@ -88,8 +89,6 @@ theorem Has.union (h : W.Has s) (h' : W.Has t) : W.Has (s ∪ t) :=
 
 theorem Has.subset (h : W.Has t) (hs : s ⊆ t) : W.Has s :=
   Set.Subset.trans (by simpa using hs) h
-
-theorem Above.base (h : W.Above s t) : W.Has s := h.has.subset h.sub
 
 variable {u : Finset ℕ}
 

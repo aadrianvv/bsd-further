@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Norm.Op
 
@@ -34,11 +35,6 @@ lemma mv_kron_tmul (A : Matrix Y X K) (B : Matrix Y' X' K) (T) (T') :
   rw [mv_kron]
   simp_rw [tmul, mv_apply, Finset.sum_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
-
-lemma mv_kron_one [DecidableEq X'] (A : Matrix Y X K) (T : X × X' → K) :
-    mv (A ⊗ₖ (1 : Matrix X' X' K)) T = (fun i => mv A (fun x => T (x, i.2)) i.1) := by
-  ext
-  simp [mv_kron]
 
 /-- Sum of scores, on product. -/
 def pairScore {X Y : Type} (s : X → ℝ) (t : Y → ℝ) : X × Y → ℝ :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Tariff
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
@@ -36,9 +37,6 @@ variable {g : Scale} {A : Arena g} {V : A.Obj}
 with inputs X, output Y at cost a; testing Z at cost b. -/
 def deficit (w : Weights) (X : Pin → V.Pt) (Y Z : V.Pt) (a b : g.R) :=
   a + fid w X Y + Y.d Z ^ 2 / 2 - (b + fid w X Z)
-
-@[legal] theorem legal_deficit : Legal (@deficit g A) := by unfold deficit; legal
-
 
 theorem deficit_step (w : Weights) (X X' : Pin → V.Pt) (Y Z : V.Pt) (a b : g.R) :
     Y.d Z ^ 2 ≤ w.E (fun i => (X i).d (X' i) ^ 2) +

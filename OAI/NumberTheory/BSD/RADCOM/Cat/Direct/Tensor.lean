@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Data.Fintype.Prod
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Direct.Basic
@@ -55,16 +56,6 @@ lemma tensorLeft (h : Direct X U) (Y : C.Ob) :
     Direct (Y * X) (fun i => Y.full * U i) :=
   ⟨h.indep.tensorLeft (fun i _ => h.le i) (fun _ _ => le_rfl), by
     rw [← mul_finset_sup, h.sup_eq, full_mul]⟩
-
-lemma tensor [Fintype κ] {V : κ → C.Cut}
-    (h : Direct X U) (k : Direct Y V) :
-    Direct (X * Y) (fun p : ι × κ => U p.1 * V p.2) := by
-  constructor
-  · simpa using h.indep.tensor k.indep (fun i _ => h.le i) (fun j _ => k.le j)
-  · change (univ ×ˢ univ).sup _ = _
-    rw [Finset.sup_product_left]
-    simp only [← mul_finset_sup]
-    rw [k.sup_eq, ← finset_sup_mul, h.sup_eq, full_mul]
 
 end Direct
 end OAI.NumberTheory.BSD.RADCOM.Sheet

@@ -21,8 +21,6 @@ variable {T : Tower} {C : Sheet} {R : ℕ}
 
 theorem scale_nonneg (R : ℕ) : 0 ≤ scale R := inv_nonneg.mpr (Real.sqrt_nonneg _)
 
-theorem scale_pos (h : 0 < R) : 0 < scale R := by unfold scale; positivity
-
 theorem atFour : (2 : ℝ) < 4 := by norm_num
 
 namespace Plot.Valid
@@ -218,9 +216,6 @@ def changeRate (r : Record (Pos R)) (U : C.Cut) : ℝ :=
 /-- Unnormalized trace of degree. -/
 def trace (r : Record (Pos R)) (U : C.Cut) : ℝ :=
   (scale R * count R - correction r) * a.length r U 4 + a.changeRate r U
-
-omit [C.Rectangle] in
-theorem weight_nonneg (r) : 0 ≤ a.weight r := Ob.rk_nonneg _
 
 structure Ready : Prop where
   plot : M.Valid W

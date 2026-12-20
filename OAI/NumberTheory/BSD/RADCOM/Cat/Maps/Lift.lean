@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Transfer
 
@@ -66,9 +67,6 @@ end
 @[simp, wt] theorem dom_lift (X) : s.lift.Dom X ↔ F.Dom X := Iff.rfl
 @[wt] theorem src_l (X) : (s.l X).src = s.lift.ob X := rfl
 @[wt] theorem dom_lift_ob (X) : J.Dom (s.lift.ob X) := (s.l X).dom
-
-theorem dom_comp (X) : (J.comp s.lift).Dom X ↔ F.Dom X :=
-  ⟨fun d => d.1, fun d => ⟨d, by wt⟩⟩
 
 theorem l_arr (t : f :ₒ X ⟶ Y) (d : F.Dom X) (e : F.Dom Y) :
     (s.l X).arr (s.l Y) (s.lift.arr f) = F.arr f := s.l_arr_aux t d e

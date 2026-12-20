@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Builder.Seed
 public import Mathlib.Algebra.Group.Hom.Instances
@@ -41,9 +42,6 @@ theorem comp_sub (h : Hom B C) (f g : Hom A B) :
 
 theorem sub_comp (f g : Hom B C) (h : Hom A B) :
     P.comp (f - g) h = P.comp f h - P.comp g h := map_sub (P.compR h) f g
-
-theorem comp_neg (h : Hom B C) (f : Hom A B) :
-    P.comp h (-f) = -P.comp h f := map_neg (P.compL h) f
 
 theorem neg_comp (f : Hom B C) (h : Hom A B) :
     P.comp (-f) h = -P.comp f h := map_neg (P.compR h) f

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Cols
@@ -149,10 +150,6 @@ def spanRow : C.Arr :=
 
 @[simp, wt] theorem src_spanRow : (F.spanRow u v c).src = (F.obj u).cols ι := rfl
 @[simp, wt] theorem tgt_spanRow : (F.spanRow u v c).tgt = F.obj v := rfl
-
-theorem spanRow_inc (i) :
-    F.spanRow u v c ⊚ ((F.obj u).colsStack ι).inc i = F.map u v (c i) :=
-  Stack.desc_inc _ (fun _ => F.map_on ..) _
 
 end
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Ext
 public import OAI.NumberTheory.BSD.RADCOM.C06.PP.Raw
@@ -32,7 +33,6 @@ namespace Fun
 
 lemma comp_ob (G : Fun D E) (F : Fun C D) (X) : (G.comp F).ob X = G.ob (F.ob X) := rfl
 lemma comp_arr (G : Fun D E) (F : Fun C D) (f) : (G.comp F).arr f = G.arr (F.arr f) := rfl
-lemma comp_cut (G : Fun D E) (F : Fun C D) (U) : (G.comp F).cut U = G.cut (F.cut U) := rfl
 
 abbrev Strict (F : Fun C D) := Two F.toMap
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Rise
@@ -48,15 +49,6 @@ theorem band_close : Close (2*p.cut) p.band 1 :=
 theorem retained_close : Close (1/(p.A : ℝ)^195) p.retained 1 := by
   simpa only [retained,one_pow] using
     (p.band_close.pow p.e.d).widen (b := 1/(p.A : ℝ)^195) (by grows)
-
-theorem retained_ge : 1 - 1/(p.A : ℝ)^195 ≤ p.retained := by
-  simpa using p.retained_close.down.lower
-
-@[scoped lcash_rule] theorem retained_rule : 1/2 ≤ p.retained ∧ p.retained ≤ 1 := by
-  constructor
-  · have : 1/(p.A : ℝ)^195 ≤ 1/2 := by grows
-    cash only [this,p.retained_ge]
-  · exact pow_le_one₀ (by grows) p.band_rule.2
 
 end Stage
 
@@ -124,9 +116,6 @@ theorem field_width : |p.band*r.u-r.field| ≤ r.span ∧ r.field ≤ p.band*r.u
   have a := (le_div_iff₀ sp).mp r.T_le
   have b := (div_lt_iff₀ sp).mp r.T_gt
   constructor <;> cash only [a,b,sp] unfold [field]
-
-theorem joint_width : r.zone + r.field ≤ p.band := by
-  cash only [r.field_width.2] unfold [zone,h]
 
 theorem nominal_rate : p.K / r.target = (r.t/r.u) * (r.h / (1+r.t)) := by
   unfold target span

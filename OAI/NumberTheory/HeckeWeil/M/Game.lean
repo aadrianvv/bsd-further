@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.M.Gauss.Reader
 
@@ -213,45 +214,6 @@ lemma gets_zero : g.Gets Q (fun _ => 0) := fun _ _ => g.nonneg _
 lemma Gets.restrict (hp : g.Gets Q p) (ha : MeasurableSet[fields Q] a) (cp : Charge p) :
     g.Gets Q (fun s => p (s ∩ a)) := by
   simpa using fork ha cp .zero hp gets_zero
-
-/-- Adaptive stops indexed by a finite ordered set. At increasing key sets,
-use payoffs `r i` on disjoint stop events; otherwise terminal payoff `p`
-itself supported off those stops. Paste backwards. -/
-lemma stops {J : Type*} [LinearOrder J] (s : Finset J)
-    {K : J → Set ι} {E : J → Set (Sample ι)} {r : J → Set (Sample ι) → ℝ}
-    (hp : g.Gets R p) (cp : Charge p)
-    (hm : ∀ i ∈ s, MeasurableSet[fields (K i)] (E i))
-    (hd : (s : Set J).PairwiseDisjoint E)
-    (hr : ∀ i ∈ s, g.Gets (K i) (r i))
-    (cr : ∀ i ∈ s, Charge (r i))
-    (term : ∀ i ∈ s, ∀ t, p (t \ E i) = p t)
-    (hK : MonotoneOn K s)
-    (hR : ∀ i ∈ s, K i ⊆ R)
-    (sub : Q ⊆ R)
-    (sub' : ∀ i ∈ s, Q ⊆ K i) :
-    g.Gets Q (fun t => p t + ∑ i ∈ s, r i (t ∩ E i)) := by
-  induction s using Finset.induction_on_min generalizing Q with
-  | empty => simpa using hp.mono sub
-  | insert i s hi ih =>
-    have ii : i ∈ insert i s := Finset.mem_insert_self ..
-    have hs : (s : Set J) ⊆ (insert i s : Finset J) := Finset.subset_insert ..
-    let q (t) := p t + ∑ j ∈ s, r j (t ∩ E j)
-    have hq : g.Gets (K i) q :=
-      ih (fun _ h => hm _ (hs h)) (hd.subset hs) (fun _ h => hr _ (hs h))
-        (fun _ h => cr _ (hs h)) (fun _ h => term _ (hs h))
-        (hK.mono hs) (fun _ h => hR _ (hs h)) (hR _ ii)
-        (fun _ h => hK ii (hs h) (hi _ h).le)
-    have cq : Charge q := cp.add
-      (Charge.sum (fun j hj => (cr _ (hs hj)).restrict (E j)))
-    have h := (fork (hm _ ii) (cr _ ii) cq (hr _ ii) hq).mono (sub' _ ii)
-    convert! h using 1
-    funext t
-    unfold q
-    rw [Finset.sum_insert (fun e => lt_irrefl i (hi i e)), term i ii, add_left_comm]
-    congr 2
-    refine Finset.sum_congr rfl (fun j hj => ?_)
-    have : Disjoint (E i) (E j) := hd ii (hs hj) (hi j hj).ne
-    rw [show (t \ E i) ∩ E j = t ∩ E j by grind]
 
 end Game
 end OAI.NumberTheory.HeckeWeil.M

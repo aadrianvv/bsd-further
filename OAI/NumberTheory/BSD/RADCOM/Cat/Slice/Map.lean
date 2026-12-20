@@ -19,8 +19,6 @@ attribute [wt] host_slice mid_slice obj_slice
 @[wt] theorem sliceDom_iff : F.SliceDom s ↔ F.Dom s.host ∧ F.Dom s.mid ∧ F.Dom s.obj := by
   constructor <;> exact fun ⟨a,b,c⟩ => ⟨a,b,c⟩
 
-@[simp] theorem sliceDom [F.Total] (s : C.Slice) : F.SliceDom s := by wt
-
 theorem slice_whole (h : F.Dom X) : F.slice X.whole = (F.ob X).whole := by
   unfold Ob.whole slice
   simp only [F.arr_id h]
@@ -164,18 +162,6 @@ theorem slice_quotSlice [F.StrictQuot] (hu : U ≤ X.full) :
   have et := congrArg Arr.tgt e
   rw [tgt_arr,Ob.tgt_proj,Ob.tgt_proj] at et
   exact Slice.ext rfl rfl et (F.arr_id (by wt)) e
-
-theorem slice_slice [F.StrictSub] [F.StrictQuot] (hu : U ≤ X.full) (hv : V ≤ X.full) :
-    F.slice (X.slice U V) = (F.ob X).slice (F.cut U) (F.cut V) := by
-  have e := StrictSub.incl (F := F) X V (by wt) (by wt) hv
-  have es := congrArg Arr.src e
-  rw [src_arr,Ob.src_incl,Ob.src_incl] at es
-  have e' : F.arr (X.cls U V) = (F.ob X).cls (F.cut U) (F.cut V) := by
-    rwₒ [Ob.cls, StrictQuot.proj, es, cut_comap, e]
-    rfl
-  have et := congrArg Arr.tgt e'
-  rw [tgt_arr,Ob.tgt_cls,Ob.tgt_cls] at et
-  exact Slice.ext rfl es et e e'
 
 end
 end Map

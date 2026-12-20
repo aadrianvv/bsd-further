@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.ScoreSector.Slice
@@ -138,22 +139,5 @@ lemma sector_le_of_pull_contract {Z : Type} [Fintype Z]
   (P.sector_le_of_contract M N u (D := fun i => T (f i) * g i) he).trans
     (P.sector_le_of_pull_mul hw hf hg (fun _ => rfl) (fun i h =>
       hi i (left_ne_zero_of_mul h) (right_ne_zero_of_mul h)))
-
-lemma sector_le_of_pull_contract' {Z : Type} [Fintype Z]
-    (N : Layout S Z) (f : Y × Z → X) (g : Y × Z → K) (c : ℝ)
-    (hw : L.IsScore w) (hf : (M.prod N).Local L f) (hg : (M.prod N).Pure g)
-    (he : ∀ y, U y = ∑ z, T (f (y,z)) * g (y,z))
-    (hi : ∀ i, T (f i) ≠ 0 → g i ≠ 0 → u i.1 + Real.log (v (g i)) ≤ w (f i) + c) :
-    P.sector M u U ≤ P.sector L w T + c := by
-  rw [← P.sector_add_const]
-  exact P.sector_le_of_pull_contract N f g (hw.add (.const L c)) hf hg he hi
-
-lemma sector_mono_kernel [Fintype X] {g : X × Y → K}
-    (hw : L.IsScore w) (hg : (L.prod M).Pure g)
-    (he : ∀ y, U y = ∑ x, T x * g (x,y))
-    (hi : ∀ x y, T x ≠ 0 → g (x,y) ≠ 0 → u y + Real.log (v (g (x,y))) ≤ w x) :
-    P.sector M u U ≤ P.sector L w T :=
-  P.sector_le_of_pull_contract L Prod.snd (fun z => g (z.2,z.1)) hw (M.local_snd L)
-    (hg.pull ((M.local_snd L).prod (M.local_fst L))) he (fun _ => hi _ _)
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Price

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Matrix
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Regular
@@ -85,11 +86,6 @@ theorem wall_shift (hc : c.Valid W s) (hp : W.Step s p) (hb : W.Valid s B) :
       (fun t F A => (c.grid W t).d F p (B + A)) := by
   simpa only [Carrier.shift_shift, Carrier.grid_shift, Grid.shift_d] using
     wall (hc.shift hb) hp
-
-theorem mark (hc : c.Valid W s) (hb : W.k.Allows s B) {z} (hz : z ∈ T.H B) :
-    Mat W s c (c.shift B) (fun t F A => (c.grid W t).mark F B A z) := by
-  have h : W.Test s s ∅ 0 := .zero hc.has.refl
-  simpa using cross hc (h.mark hb hz)
 
 
 theorem lane_wall (X : C.Ob) (h : W.At s F A) (hp : W.Step s p) :

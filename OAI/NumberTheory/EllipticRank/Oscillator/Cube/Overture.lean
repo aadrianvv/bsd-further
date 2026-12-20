@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Score
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Register
@@ -41,26 +42,3 @@ theorem bake_stamp (s : Score E) (b : n < breaths) (a : d ≤ full) (t : Tune E)
     (value : ∀ j < 2^d, h.chip (t j) = f j) :
     h.coat (tagSheet s n d t) = update d f (h.run s n) :=
   (run_finale h s b a t).trans (update_congr (by legal) lf value _)
-
-/-- Clean sheet -/
-@[internal] def wiped (E : EC.Env) : Sheet E :=
-  ★[g := blank E](fun _ _ _ => g)
-
-theorem coat_wiped : h.coat (wiped E) = 0 := by
-  let s : Score E := ★[g := blank E](fun _ _ _ => g)
-  rw [show wiped E = sheet s 0 by standardize; simp]
-  exact (h.runs s).1
-
-@[internal] def sign (x : Sheet E) (y : SongChip E) : OnEar E (Ink E) :=
-  ★(fun i => (x i,y i))
-
-omit [Oven V] in
-theorem voice_sign (x y) : h.voice (sign x y) = h.coat x + h.chip y := by
-  rw [Horn.voice]; congr 2 <;> standardize <;> rfl
-
-@[internal] def muted (E : EC.Env) : SongChip E :=
-  ★[g := blank E](fun _ => g)
-
-omit [Oven V] in
-theorem chip_muted : h.chip (muted E) = 0 := by
-  rw [show muted E = opack (fun _ => blank E) by standardize; rfl,h.blank_chip]

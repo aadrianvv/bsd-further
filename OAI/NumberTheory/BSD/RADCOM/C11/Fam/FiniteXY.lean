@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Manifold
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Frame
@@ -122,9 +123,5 @@ theorem finiteXY_affXY : FiniteXY (affXY x y h) := by
   change p (ycoord _) = p y
   rw [(finiteXY_affXY x y h).eval_y, affXY_apply]
   rfl
-
-theorem FiniteXY.affXY {u : Spec KB A ⟶ M} (hu : FiniteXY u) :
-    affXY (xcoord u) (ycoord u) hu.on = u :=
-  (finiteXY_affXY ..).ext hu (xcoord_affXY ..) (ycoord_affXY ..)
 
 end OAI.NumberTheory.BSD.RADCOM.C11

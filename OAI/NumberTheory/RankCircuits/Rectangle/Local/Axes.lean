@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Gap
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Coat
@@ -76,9 +77,6 @@ lemma box_beta {i k} (ne : i ≠ k) :
 lemma mult_beta_U (i) : mult (P.β i) P.U = P.q := by
   rw [mult, rix_top]
   exact P.beta_card i
-
-lemma mult_beta_pi (i) : mult (P.β i) P.pi = P.q^(P.e i.1) := by
-  rw [mult, P.box_switch (P.beta_dvd_X i), ← mult, (P.beta_U i).mult_pow, P.mult_beta_U]
 
 lemma mult_beta_beta {i k} (ne : i ≠ k) :
     mult (P.β i) (P.β k) = P.q^(P.c i k) := by

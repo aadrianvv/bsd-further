@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.FrameBridge.Grade
@@ -27,8 +28,6 @@ variable (A : Data.{u})
 
 private def q (i : Bool) : QuadraticMap ℝ (Param A.r) (Form A.v) :=
   (LinearMap.BilinMap.toQuadraticMap (Form.xy A.v (A.idx i))).comp (A.vec i)
-
-private theorem q_apply (i z) : A.q i z = A.test i z := rfl
 
 private theorem associated_q (i z u) :
     (A.q i).associated z u = Form.xy A.v (A.idx i) (A.vec i z) (A.vec i u) := by

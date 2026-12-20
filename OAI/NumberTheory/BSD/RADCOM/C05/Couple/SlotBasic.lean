@@ -88,14 +88,6 @@ theorem point (h : L.Independent) : L.shape.Point L.anchor := h.critical.point
 
 theorem node (h : L.Independent) : L.shape.Node L.anchor := h.point.node
 
-theorem face (h : L.Independent) : L.shape.IsFace L.anchor := h.point.face
-
-theorem ortho (h : L.Independent) : L.anchor.Ortho L.pair :=
-  h.node.ortho L.pairing
-
-theorem cost (h : L.Independent) : L.anchor.cost = L.width :=
-  (Shape.critical_empty.mp h.critical).2
-
 theorem cap (h : L.Independent) (A) :
     L.shape.cap L.anchor A = 1 := by
   rw [← h.critical.cap_eq]
@@ -103,21 +95,11 @@ theorem cap (h : L.Independent) (A) :
 
 end Independent
 
-theorem size_eq_zero : L.size = 0 ↔ L = 0 := by
-  refine ⟨fun h => ?_, fun h => h.symm ▸ size_zero⟩
-  have hd : L.shape.dim = 0 := Nat.eq_zero_of_le_zero (L.dim_le.trans_eq h)
-  have hi : L.Independent := hd.trans h.symm
-  have hs : L.shape = 0 := Shape.dim_eq_zero.mp hd
-  refine Slot.ext hs ?_ (Finset.card_eq_zero.mp (hi.point.card.trans hd)) h
-  exact (show L.shape.Mono false by rw [hs]; exact Shape.mono_zero _).pairing_zero L.pairing
-
 /-! ## Same slot -/
 
 namespace Same
 
 @[refl, simp] theorem refl (L : Slot k) : L.Same L := ⟨.refl _, rfl, rfl⟩
-
-theorem of_eq (h : L = R) : L.Same R := h ▸ refl _
 
 @[symm] theorem symm (h : L.Same R) : R.Same L :=
   ⟨h.shape.symm,h.pair.symm,h.size.symm⟩
@@ -203,9 +185,6 @@ theorem exists_change (ha : L.shape.Valid false A)
 @[simp] theorem shape_bare (s : Shape k) : (bare s).shape = s :=
   (pick_good .zero le_rfl).1
 
-@[simp] theorem width_bare (s : Shape k) : (bare s).width = s.I :=
-  congrArg Shape.I (shape_bare s)
-
 @[simp] theorem pair_bare (s : Shape k) : (bare s).pair = 0 :=
   (pick_good .zero le_rfl).2.1
 
@@ -214,9 +193,6 @@ theorem exists_change (ha : L.shape.Valid false A)
 
 @[simp] theorem independent_bare (s : Shape k) : (bare s).Independent := by
   rw [Independent, shape_bare, size_bare]
-
-@[simp] theorem bare_zero : bare (0 : Shape k) = 0 := by
-  rw [← size_eq_zero, size_bare, Shape.dim_zero]
 
 theorem independent_add_bare (hi : L.Independent) (ha : L.shape.Apart s) :
     (L + bare s).Independent :=
@@ -231,21 +207,9 @@ theorem subset (hi : (∑ i ∈ I, a i).Independent) (h : J ⊆ I) :
   rw [← Finset.sum_sdiff h] at hi
   exact hi.right
 
-theorem subset_add (hi : ((∑ i ∈ I, a i) + R).Independent) (h : J ⊆ I) :
-    ((∑ i ∈ J, a i) + R).Independent := by
-  rw [← Finset.sum_sdiff h, add_assoc] at hi
-  exact hi.right
-
 theorem of_mem (hi : (∑ i ∈ I, a i).Independent) {i} (h : i ∈ I) :
     (a i).Independent := by
   simpa only [Finset.sum_singleton] using hi.subset (Finset.singleton_subset_iff.mpr h)
-
-theorem pairwise (hi : (∑ i ∈ I, a i).Independent) :
-    (I : Set ι).Pairwise (fun i j => (a i).shape.Apart (a j).shape) := by
-  intro i hi' j hj hne
-  have := hi.subset (show {i,j} ⊆ I from Finset.insert_subset hi' (Finset.singleton_subset_iff.mpr hj))
-  rw [Finset.sum_pair hne] at this
-  exact this.apart
 
 end Independent
 

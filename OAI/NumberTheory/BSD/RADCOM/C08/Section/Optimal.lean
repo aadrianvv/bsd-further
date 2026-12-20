@@ -14,10 +14,9 @@ have already been provided. All instances here are `Prop`-valued.
 
 Dot notation on the code endpoint(s):
 * `code_PHi_Icc`, `tr_PHi_Icc`.
-* `code_PHi_le`, `tr_PHi_le`.
-* `code_hi_Icc`, `tr_hi_Icc` etc without penalties.
+* `code_PHi_le`.
 
-On the whole, `Neutral.code_PHi` etc.
+On the whole, `Neutral.code_PHi`.
 -/
 
 public section
@@ -127,45 +126,7 @@ lemma tr_PHi_Icc (z : Z G) (t : ℝ) :
 
 end
 
-lemma tr_PHi_le (hb : Φ.Code A b) (hp : p.Nonneg) (hc : ∀ i, Φ.Code A (p.tgt i))
-    (z : Z G) (t : ℝ) :
-    Φ.tr A (((W.D A).restrict (· ≤ b)).PHi p t) z =
-      ((W.D A).restrict (· ≤ Φ.tr A b z)).PHi (Φ.trPens A p z) (z.R * t) := by
-  simpa [hb.neutral.tr_bot Φ] using
-    (hb.neutral.code_bot Φ).tr_PHi_Icc hb bot_le hp hc z t
-
-section
-variable (ha : Φ.Code A a) (hb : Φ.Code A b) (hab : a ≤ b)
-include ha hb hab
-
-omit [W.Metric] in
-lemma code_hi_Icc (t : ℝ) : Φ.Code A (((W.D A).restrict (· ∈ Icc a b)).hi t) := by
-  simpa using ha.code_PHi_Icc hb hab Pens.empty_nonneg (by simp) (-t)
-
-lemma tr_hi_Icc (z : Z G) (t : ℝ) :
-    Φ.tr A (((W.D A).restrict (· ∈ Icc a b)).hi t) z =
-      ((W.D A).restrict (· ∈ Icc (Φ.tr A a z) (Φ.tr A b z))).hi (z.R * t) := by
-  simpa [Φ.trPens_empty] using ha.tr_PHi_Icc hb hab Pens.empty_nonneg (by simp) z (-t)
-
-end
-
-omit [W.Metric] in
-lemma code_hi_le (hb : Φ.Code A b) (t : ℝ) :
-    Φ.Code A (((W.D A).restrict (· ≤ b)).hi t) := by
-  simpa using hb.code_PHi_le Pens.empty_nonneg (by simp) (-t)
-
 end Code
 end CoreAction
 
-namespace Coh.Neutral
-variable (Φ : CoreAction W G) [Φ.Optimal] (h : W.Neutral A)
-  (hp : p.Nonneg) (hc : ∀ i, Φ.Code A (p.tgt i))
-include h hp hc
-
-lemma tr_PHi (z : Z G) (t : ℝ) :
-    Φ.tr A ((W.D A).PHi p t) z = (W.D A).PHi (Φ.trPens A p z) (z.R * t) := by
-  simpa only [h.tr_full Φ,Coh.restrict_le_full] using
-    (h.code_full Φ).tr_PHi_le hp hc z t
-
-end Coh.Neutral
 end OAI.NumberTheory.BSD.RADCOM

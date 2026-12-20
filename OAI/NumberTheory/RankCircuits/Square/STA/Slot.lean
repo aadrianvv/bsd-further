@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Plateau
@@ -33,7 +34,6 @@ def intercept (s : Slot) : z.G.R :=
   if hs : z.Live s then ((here_peak z s).ticket hs).rent else 0
 
 @[legal] theorem legal_slot : Legal z.slot := by unfold slot; legal
-@[legal] theorem legal_intercept : Legal z.intercept := by unfold intercept; legal
 
 theorem slot_eq (hs : z.Live s) (x : ℝˢ) (M : Swatch) :
     z.slot s x M = (view z hs x).deck M := dite_eq_left hs

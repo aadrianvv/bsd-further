@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Factor
@@ -40,11 +41,6 @@ namespace Obj.Sub
 @[legal] theorem legal_quo : Legal (@quo G kx C) := by unfold quo; legal
 
 @[simp] theorem dim_obj (U : X.Sub) : U.obj.dim = U.dim := rfl
-
-@[simp] theorem dim_quo (U : X.Sub) : U.quo.dim = X.dim - U.dim := by
-  change X.num.dim - U.zone.dim =
-    (X.num.dim - X.den.dim) - (U.zone.dim - X.den.dim)
-  simp
 
 theorem desc_inc (U : X.Sub) : Descends U.obj X (Knobs.id _) := by
   apply Descends.mk'
@@ -121,24 +117,12 @@ theorem exists_inc {U : X.Sub} {x : X.El s} (h : x ∈ₕ U) :
 theorem proj_eq {x y : X.El s} : U.proj x = U.proj y ↔ x - y ∈ₕ U := by
   rw [← sub_eq_zero, ← Hom.apply_sub, proj_eq_zero]
 
-@[simp] theorem proj_inc (x : U.obj.El s) : U.proj (U.inc x) = 0 := by simp
-
-
 /-- Bundle an element. -/
 def inObj {U : X.Sub} (x : X.El s) (h : x ∈ₕ U) : U.obj.El s :=
   (exists_inc h).choose
 
 @[simp] theorem inc_inObj (x : X.El s) (h : x ∈ₕ U) : U.inc (inObj x h) = x :=
   (exists_inc h).choose_spec
-
-@[legal] theorem legal_inObj :
-    Legal (fun (X : C.Obj) (U : X.Sub) (x : X.El s) (h : x ∈ₕ U) => inObj x h) := by
-  legal_intro I X hX U hU x hx h hh
-  obtain ⟨p,hp,e⟩ := Hom.lift_range (fun i => (U i).inc) x (by simpa)
-  have : (fun i => inObj (x i) (h i)) = p :=
-    funext fun i => (U i).inc_injective (by rw [inc_inObj,e])
-  rw [this]
-  exact plot_iff_legal.mpr hp
 
 end Obj.Sub
 

@@ -84,12 +84,6 @@ lemma factor_upper_sg (x : QG) :
   refine ⟨x * sgQ γ, ?_, γ⁻¹, by simp⟩
   rw [← smul_infty_eq, mul_smul, e, smul_inv_smul]
 
-lemma factor_sg_upper (x : QG) :
-    ∃ b : QG, b.m.c = 0 ∧ ∃ γ, sgQ γ * b = x := by
-  obtain ⟨γ,e⟩ := exists_sgQ_infty (x • (∞ : P))
-  refine ⟨(sgQ γ)⁻¹ * x, ?_, γ, by simp⟩
-  rw [← smul_infty_eq, mul_smul, ← e, inv_smul_smul]
-
 end QG
 
 lemma factor_upper_ig (g : GA) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Manifold
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Biprod
@@ -59,13 +60,6 @@ def enlarge (A : Embed U) {f : Matrix κ ι X.Fn} (hf : f ∈ U.hom (.free X κ)
     obtain ⟨r,hr⟩ := A.mono
     use r.fromCols 0
     rw [Matrix.fromCols_mul_fromRows, hr, Matrix.zero_mul, add_zero]
-
-/-- Change of equal bundle (coord data definally unchanged). -/
-def conv (A : Embed U) {V : Bundle X ι} (h : U = V) : Embed V where
-  α := A.α
-  j := A.j
-  mem := by rw [← h]; exact A.mem
-  mono := A.mono
 
 end Embed
 

@@ -30,18 +30,8 @@ end
 
 variable [FlagTheory.{u}]
 
-lemma simple_mix {x : ι → F L} (hx : ∀ i, Simple (x i)) : Simple (b.mix x) := by
-  refine ((Set.Finite.pi' fun i => (hx i).finite).image b.glue).subset ?_
-  rintro _ ⟨t, rfl⟩
-  exact ⟨_, fun i => ⟨t, rfl⟩, (cut_mix ..).symm⟩
-
 variable {D : Set L} (hD : IsBasisLattice D) (hb : ∀ i, b.block i ∈ D)
 include hD hb
-
-lemma simpleOn_mix {x : ι → F L} (hx : ∀ i, SimpleOn D (x i)) : SimpleOn D (b.mix x) := by
-  refine ⟨b.simple_mix fun i => (hx i).simple, fun t => ?_⟩
-  rw [cut_mix]
-  exact b.glue_mem hD hb fun i => (hx i).mem t
 
 variable [LinearOrder ι]
 

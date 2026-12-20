@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Query
@@ -16,8 +17,6 @@ variable {E : Env}
 
 @[internal] def slat (c : ℕˢ) (i : Pixel E) (y : Hy Z) : Wave E :=
   ★[j := job E](fun p => j.gate c y (p (.inl i)))
-
-theorem slat_zero (c : ℕˢ) (i : Pixel E) : slat c i 0 = 1 := by standardize; funext; simp
 
 private def course (c : ℕˢ) (y : Strings E) (s : Finset (Dot E)) : Wave E :=
   ★[j := job E](fun p => ∏ i ∈ s, j.gate c (y i) (p (.inl i)))

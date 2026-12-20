@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.MixedDefs
 
@@ -41,15 +42,6 @@ theorem mem_refs {x} : x ∈ M.refs ↔ ∃ i k, M.mu i k = x := by
 
 @[simp] theorem markers_subset_all : M.markers ⊆ M.all :=
   subset_union_left
-
-@[simp] theorem refs_subset_all : M.refs ⊆ M.all :=
-  M.refs_subset_free.trans M.free_subset_all
-
-@[simp] theorem Zs_subset_all : M.Zs ⊆ M.all :=
-  M.Zs_subset_markers.trans M.markers_subset_all
-
-@[simp] theorem Ys_subset_all : M.Ys ⊆ M.all :=
-  M.Ys_subset_markers.trans M.markers_subset_all
 
 @[simp] theorem Y_mem_Ys : M.Y i ∈ M.Ys :=
   (M.mem_Ys).mpr ⟨i, rfl⟩
@@ -130,50 +122,14 @@ include h
 @[simp] theorem markers_disjoint_refs : Disjoint M.markers M.refs :=
   h.refs_disjoint_markers.symm
 
-@[simp] theorem Zs_disjoint_free : Disjoint M.Zs M.free :=
-  h.markers_disjoint_free.mono_left M.Zs_subset_markers
-
-@[simp] theorem free_disjoint_Zs : Disjoint M.free M.Zs :=
-  h.Zs_disjoint_free.symm
-
-@[simp] theorem Zs_disjoint_refs : Disjoint M.Zs M.refs :=
-  h.markers_disjoint_refs.mono_left M.Zs_subset_markers
-
-@[simp] theorem refs_disjoint_Zs : Disjoint M.refs M.Zs :=
-  h.Zs_disjoint_refs.symm
-
-@[simp] theorem Ys_disjoint_free : Disjoint M.Ys M.free :=
-  h.markers_disjoint_free.mono_left M.Ys_subset_markers
-
-@[simp] theorem free_disjoint_Ys : Disjoint M.free M.Ys :=
-  h.Ys_disjoint_free.symm
-
-@[simp] theorem Ys_disjoint_refs : Disjoint M.Ys M.refs :=
-  h.markers_disjoint_refs.mono_left M.Ys_subset_markers
-
-@[simp] theorem refs_disjoint_Ys : Disjoint M.refs M.Ys :=
-  h.Ys_disjoint_refs.symm
-
 @[simp] theorem Ys_disjoint_Zs : Disjoint M.Ys M.Zs :=
   h.yz
 
 @[simp] theorem Zs_disjoint_Ys : Disjoint M.Zs M.Ys :=
   h.Ys_disjoint_Zs.symm
 
-@[simp] theorem Y_notMem_free : M.Y i ∉ M.free :=
-  disjoint_left.mp h.Ys_disjoint_free (M.Y_mem_Ys i)
-
-@[simp] theorem Y_notMem_refs : M.Y i ∉ M.refs :=
-  disjoint_left.mp h.Ys_disjoint_refs (M.Y_mem_Ys i)
-
 @[simp] theorem Y_notMem_Zs : M.Y i ∉ M.Zs :=
   disjoint_left.mp h.Ys_disjoint_Zs (M.Y_mem_Ys i)
-
-@[simp] theorem Z_notMem_free : M.Z i ∉ M.free :=
-  disjoint_left.mp h.Zs_disjoint_free (M.Z_mem_Zs i)
-
-@[simp] theorem Z_notMem_refs : M.Z i ∉ M.refs :=
-  disjoint_left.mp h.Zs_disjoint_refs (M.Z_mem_Zs i)
 
 @[simp] theorem Z_notMem_Ys : M.Z i ∉ M.Ys :=
   disjoint_left.mp h.Zs_disjoint_Ys (M.Z_mem_Zs i)
@@ -181,101 +137,8 @@ include h
 @[simp] theorem vl_notMem_markers : M.vl ∉ M.markers :=
   disjoint_left.mp h.free_disjoint_markers (M.vl_mem_free)
 
-@[simp] theorem vl_notMem_Zs : M.vl ∉ M.Zs :=
-  disjoint_left.mp h.free_disjoint_Zs (M.vl_mem_free)
-
-@[simp] theorem vl_notMem_Ys : M.vl ∉ M.Ys :=
-  disjoint_left.mp h.free_disjoint_Ys (M.vl_mem_free)
-
-@[simp] theorem mu_notMem_markers : M.mu i k ∉ M.markers :=
-  disjoint_left.mp h.refs_disjoint_markers (M.mu_mem_refs i k)
-
-@[simp] theorem mu_notMem_Zs : M.mu i k ∉ M.Zs :=
-  disjoint_left.mp h.refs_disjoint_Zs (M.mu_mem_refs i k)
-
-@[simp] theorem mu_notMem_Ys : M.mu i k ∉ M.Ys :=
-  disjoint_left.mp h.refs_disjoint_Ys (M.mu_mem_refs i k)
-
 @[simp] theorem vr_notMem_markers : M.vr i ∉ M.markers :=
   disjoint_left.mp h.refs_disjoint_markers (M.vr_mem_refs i)
-
-@[simp] theorem vr_notMem_Zs : M.vr i ∉ M.Zs :=
-  disjoint_left.mp h.refs_disjoint_Zs (M.vr_mem_refs i)
-
-@[simp] theorem vr_notMem_Ys : M.vr i ∉ M.Ys :=
-  disjoint_left.mp h.refs_disjoint_Ys (M.vr_mem_refs i)
-
-@[simp] theorem Y_ne_Z : M.Y i ≠ M.Z j :=
-  fun e => h.Y_notMem_Zs i (e.symm ▸ M.Z_mem_Zs j)
-
-@[simp] theorem Y_ne_vl : M.Y i ≠ M.vl :=
-  fun e => h.Y_notMem_free i (e.symm ▸ M.vl_mem_free)
-
-@[simp] theorem Y_ne_mu : M.Y i ≠ M.mu j l :=
-  fun e => h.Y_notMem_refs i (e.symm ▸ M.mu_mem_refs j l)
-
-@[simp] theorem Y_ne_vr : M.Y i ≠ M.vr j :=
-  fun e => h.Y_notMem_refs i (e.symm ▸ M.vr_mem_refs j)
-
-@[simp] theorem Z_ne_Y : M.Z i ≠ M.Y j :=
-  fun e => h.Z_notMem_Ys i (e.symm ▸ M.Y_mem_Ys j)
-
-@[simp] theorem Z_ne_vl : M.Z i ≠ M.vl :=
-  fun e => h.Z_notMem_free i (e.symm ▸ M.vl_mem_free)
-
-@[simp] theorem Z_ne_mu : M.Z i ≠ M.mu j l :=
-  fun e => h.Z_notMem_refs i (e.symm ▸ M.mu_mem_refs j l)
-
-@[simp] theorem Z_ne_vr : M.Z i ≠ M.vr j :=
-  fun e => h.Z_notMem_refs i (e.symm ▸ M.vr_mem_refs j)
-
-@[simp] theorem vl_ne_Y : M.vl ≠ M.Y j :=
-  fun e => h.vl_notMem_Ys (e.symm ▸ M.Y_mem_Ys j)
-
-@[simp] theorem vl_ne_Z : M.vl ≠ M.Z j :=
-  fun e => h.vl_notMem_Zs (e.symm ▸ M.Z_mem_Zs j)
-
-@[simp] theorem vl_ne_mu : M.vl ≠ M.mu j l :=
-  fun e => h.vl_notMem_refs (e.symm ▸ M.mu_mem_refs j l)
-
-@[simp] theorem vl_ne_vr : M.vl ≠ M.vr j :=
-  fun e => h.vl_notMem_refs (e.symm ▸ M.vr_mem_refs j)
-
-@[simp] theorem mu_ne_Y : M.mu i k ≠ M.Y j :=
-  fun e => h.mu_notMem_Ys i k (e.symm ▸ M.Y_mem_Ys j)
-
-@[simp] theorem mu_ne_Z : M.mu i k ≠ M.Z j :=
-  fun e => h.mu_notMem_Zs i k (e.symm ▸ M.Z_mem_Zs j)
-
-@[simp] theorem mu_ne_vl : M.mu i k ≠ M.vl :=
-  fun e => h.vl_notMem_refs (e ▸ M.mu_mem_refs i k)
-
-@[simp] theorem vr_ne_Y : M.vr i ≠ M.Y j :=
-  fun e => h.vr_notMem_Ys i (e.symm ▸ M.Y_mem_Ys j)
-
-@[simp] theorem vr_ne_Z : M.vr i ≠ M.Z j :=
-  fun e => h.vr_notMem_Zs i (e.symm ▸ M.Z_mem_Zs j)
-
-@[simp] theorem vr_ne_vl : M.vr i ≠ M.vl :=
-  fun e => h.vl_notMem_refs (e ▸ M.vr_mem_refs i)
-
-@[simp] theorem Y_inj : M.Y i = M.Y j ↔ i = j :=
-  h.y.eq_iff
-
-@[simp] theorem Z_inj : M.Z i = M.Z j ↔ i = j :=
-  h.z.eq_iff
-
-@[simp] theorem mu_inj : M.mu i k = M.mu j l ↔ i = j ∧ k = l :=
-  (h.mu.eq_iff (a := (i,k)) (b := (j,l))).trans (by simp)
-
-@[simp] theorem vr_inj : M.vr i = M.vr j ↔ i = j :=
-  by simp [vr, h]
-
-@[simp] theorem vr_eq_mu : M.vr i = M.mu j k ↔ i = j ∧ 0 = k :=
-  by simp [vr, h]
-
-@[simp] theorem mu_eq_vr : M.mu i k = M.vr j ↔ i = j ∧ k = 0 :=
-  by simp [vr, h]
 
 end Valid
 end OAI.NumberTheory.BSD.RADCOM.C13.Marks

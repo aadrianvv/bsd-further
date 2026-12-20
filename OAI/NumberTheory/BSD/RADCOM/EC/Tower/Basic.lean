@@ -30,44 +30,16 @@ lemma scalar_mem (x : KB) : algebraMap KB T.A x ∈ T.H 0 :=
 
 lemma one_mem : (1 : T.A) ∈ T.H 0 := by simpa using T.scalar_mem 1
 
-lemma H_mul_le (W V : HMat ℕ) : T.H W * T.H V ≤ T.H (W+V) :=
-  Submodule.mul_le.mpr fun _ hs _ ht => T.mul_mem hs ht
-
 lemma pow_mem (hs : s ∈ T.H W) (n : ℕ) : s ^ n ∈ T.H (n • W) := by
   induction n with
   | zero => simpa using T.one_mem
   | succ n ih => rw [pow_succ, succ_nsmul]; exact T.mul_mem ih hs
-
-lemma prod_mem {ι : Type*} {I : Finset ι} {s : ι → T.A} {W : ι → HMat ℕ}
-    (h : ∀ i ∈ I, s i ∈ T.H (W i)) :
-    ∏ i ∈ I, s i ∈ T.H (∑ i ∈ I, W i) := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simpa using T.one_mem
-  | @insert i I hi ih =>
-      rw [Finset.prod_insert hi, Finset.sum_insert hi]
-      exact T.mul_mem (h i (Finset.mem_insert_self ..))
-        (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
-lemma allowed_of_ne_bot (h : T.H W ≠ ⊥) : W.Allowed :=
-  let ⟨_,hs,nz⟩ := (Submodule.exists_mem_ne_zero_of_ne_bot h)
-  T.allowed hs nz
-
-lemma H_eq_bot (h : ¬W.Allowed) : T.H W = ⊥ :=
-  not_ne_iff.mp (mt T.allowed_of_ne_bot h)
 
 lemma pts_nonempty : T.pts.Nonempty := by
   by_contra! h
   exact (one_ne_zero : (1:T.A) ≠ 0) (T.pts_ext (by simp [h]))
 
 end Basic
-
-lemma nonneg_of_ne_bot [T.Laws] (h : T.H W ≠ ⊥) : 0 ≤ W :=
-  let ⟨_,hs,nz⟩ := (Submodule.exists_mem_ne_zero_of_ne_bot h)
-  T.nonneg hs nz
-
-lemma H_eq_bot_of_not_nonneg [T.Laws] (h : ¬0 ≤ W) : T.H W = ⊥ :=
-  not_ne_iff.mp (mt T.nonneg_of_ne_bot h)
 
 section Kunneth
 
@@ -99,13 +71,6 @@ lemma kunneth_induction (hW : W.Width I) (hV : V.Width J) (h : Disjoint I J)
   | tmul s t => simpa [e] using mul s t s.property t.property
   | add a b ha hb => simpa using add _ _ _ _ ha hb
 
-lemma H_add (hW : W.Width I) (hV : V.Width J) (h : Disjoint I J) :
-    T.H (W+V) = T.H W * T.H V := by
-  refine le_antisymm (fun x hx => ?_) (T.H_mul_le ..)
-  refine T.kunneth_induction hW hV h hx ?_ ?_
-  · exact fun _ _ hs ht => Submodule.mul_mem_mul hs ht
-  · exact fun _ _ _ _ a b => add_mem a b
-
 /-- Extend a balanced additive pairing to an additive map. Only values on
 `T.H (W+V)` are determined. -/
 lemma kunneth_lift (hW : W.Width I) (hV : V.Width J) (h : Disjoint I J)
@@ -135,20 +100,6 @@ end Kunneth
 namespace Bpf
 
 lemma symm (h : T.Bpf s t) : T.Bpf t s := fun p hp => (h p hp).symm
-
-lemma one_right : T.Bpf s 1 := fun _ _ => Or.inr (by simp)
-lemma one_left : T.Bpf 1 t := one_right.symm
-
-lemma mul_left {u : T.A} (hs : T.Bpf s u) (ht : T.Bpf t u) : T.Bpf (s*t) u := by
-  intro p hp
-  by_cases h : p u ≠ 0
-  · exact Or.inr h
-  · left
-    rw [map_mul]
-    exact mul_ne_zero ((hs p hp).resolve_right h) ((ht p hp).resolve_right h)
-
-lemma mul_right {u : T.A} (hs : T.Bpf u s) (ht : T.Bpf u t) : T.Bpf u (s*t) :=
-  (hs.symm.mul_left ht.symm).symm
 
 lemma pow_left (h : T.Bpf s t) (n : ℕ) : T.Bpf (s ^ n) t := by
   intro p hp
@@ -202,9 +153,6 @@ lemma pull {P : QMat ℕ ℕ} (h : T.Pencil W s t) (hP : P.Allowed) :
     T.Pencil (W.pull P) (T.pull P s) (T.pull P t) :=
   ⟨T.pull_mem hP h.left, T.pull_mem hP h.right, h.bpf.pull hP⟩
 
-lemma zero : T.Pencil 0 1 0 :=
-  ⟨T.one_mem, zero_mem _, .one_left⟩
-
 end Basic
 
 variable [T.Laws]
@@ -215,11 +163,6 @@ lemma nonneg (h : T.Pencil W s t) : 0 ≤ W :=
 lemma kernel {a b : T.A} (h : T.Pencil W s t) (ha : a ∈ T.H V) (hb : b ∈ T.H V)
     (he : s*b = t*a) : ∃ u ∈ T.H (V-W), a = s*u ∧ b = t*u :=
   T.pencil_kernel h ha hb he
-
-lemma lift {a : T.A} (h : T.Pencil W s t) (hw : W.Step) (ha : a ∈ T.H V)
-    (hr : ∃ r : ℝ, 2 < r ∧ r • W ≤ V) :
-    ∃ u ∈ T.H (V-W), ∃ v ∈ T.H (V-W), a = s*u + t*v :=
-  T.pencil_lift h hw ha hr
 
 end Pencil
 

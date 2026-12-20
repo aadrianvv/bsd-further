@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Simple
@@ -101,9 +102,6 @@ def extend {L : Type*} [CompleteLattice L] (f : Fin g.n → L) (t : ℝ) : L :=
 
 /-- Make a step flag from an antitone list of cuts. -/
 def flag (f : Fin g.n → Obj X) : X := assemble X (g.extend f)
-
-abbrev flagF {L : Type*} [RankLat L] [FTh L] (f : Fin g.n → L) : F L :=
-  g.flag f
 
 /-- List of cuts at the right endpoints. -/
 def sample (x : X) (i : Fin g.n) : Obj X := cut x (g i.succ)

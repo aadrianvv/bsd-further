@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Canon
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.CRT
@@ -15,10 +16,6 @@ def double (x y : P.T) := P.lat x ⊓ P.lat y
 
 lemma lat_double (x y : P.T) : P.lat (x*y) ≤ P.double x y :=
   le_inf (P.lat_mono (dvd_mul_right ..)) (P.lat_mono (dvd_mul_left ..))
-
-lemma on_double (x y : P.T) : P.On (x*y) (P.double x y) :=
-  (P.on_lat _).mono (P.lat_double x y)
-
 
 variable {P} {x y : P.T} {a b : P.F} {L M : P.Lattice}
 namespace Fork

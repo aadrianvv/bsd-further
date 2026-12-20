@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Assembly.Sector
@@ -20,8 +21,3 @@ theorem Strip.sector_I (q : Strip) (D : Dial) (ε : ℝˢ) (a : D.Arc) :
     show hlog (std q.s) = std q.x by standardize; exact Real.log_exp _,
     add_comm]
   rfl
-
-theorem Strip.sector_eq (q : Strip) (D : Dial) (ε : ℝˢ) (a : D.Arc)
-    (s : Slot) (h : s.I = q.arc D a) (w : s.t = (q.slot ε).t) :
-    s = (q.slot ε).sector a :=
-  Slot.ext (h.trans (q.sector_I D ε a).symm) (w.trans (Slot.sector_t ..).symm)

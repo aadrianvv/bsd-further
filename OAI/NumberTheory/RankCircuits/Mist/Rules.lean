@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Mist.Tactic
 
@@ -40,7 +41,6 @@ variable (x y : ℤ)
 @[mist_rule] lemma iadd : ((x+y : ℤ):ℝ) = x+y := Int.cast_add _ _
 @[mist_rule] lemma imul : ((x*y : ℤ):ℝ) = x*y := Int.cast_mul _ _
 @[mist_rule] lemma ipow (n : ℕ) : ((x^n : ℤ):ℝ) = (x:ℝ)^n := Int.cast_pow _ _
-@[mist_rule] lemma ineg : ((-x : ℤ):ℝ) = -(x:ℝ) := Int.cast_neg _
 @[mist_rule] lemma isub : ((x-y : ℤ):ℝ) = x-y := Int.cast_sub _ _
 
 end Int

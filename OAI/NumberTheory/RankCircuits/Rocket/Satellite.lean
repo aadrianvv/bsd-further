@@ -44,6 +44,4 @@ class Lacquer where
 
 export Lacquer (satellite gala stats_seed satFits sat_leak sat_cost sat_d sat_tail)
 
-example [z.Lacquer] (f) : (z.satellite f).Fits gS := z.satFits f
-
 end OAI.NumberTheory.RankCircuits.Archive

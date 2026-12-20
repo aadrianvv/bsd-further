@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Pool
@@ -109,12 +110,6 @@ def charge (X) := -r.body.dg X / r.base
   unfold expense
   simp only [div_eq_mul_inv]
   change Legal (fun r : Region z a => fun X => -r.body.d X * Scale.invNZ r.base r.base_pos.ne')
-  legal
-
-@[legal] theorem legal_charge : Legal (fun r : Region z a => r.charge) := by
-  unfold charge
-  simp only [div_eq_mul_inv]
-  change Legal (fun r : Region z a => fun X => -r.body.dg X * Scale.invNZ r.base r.base_pos.ne')
   legal
 
 theorem charge_eq (X) : r.charge X = X.lift r.expense := by

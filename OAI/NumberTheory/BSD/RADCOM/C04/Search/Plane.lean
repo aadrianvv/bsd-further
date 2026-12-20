@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Gauss
 public import OAI.NumberTheory.HeckeWeil.M.Gauss.Reader
@@ -148,13 +149,6 @@ lemma Plane.gap_mass {U V s t} (a : Reads G W.keys U s) (b : Reads G W.keys V t)
 /-- Variance uses square norm. -/
 lemma Plane.var {x} (hx : x ∈ W.keys) :
     W.c (coord x) (coord x) = size (G x) ^ 2 := by rw [W.cov hx hx, pair_self]
-
-lemma Plane.dist_sq {x y} (hx : x ∈ W.keys) (hy : y ∈ W.keys) :
-    W.c (coord x - coord y) (coord x - coord y) = dist (G x) (G y) ^ 2 := by
-  rw [Model.c_sub_left, Model.c_sub_right, Model.c_sub_right, W.cov hx hx,
-    W.cov hx hy, W.cov hy hx, W.cov hy hy, OAI.NumberTheory.HeckeWeil.AR.pair_comm (G y) (G x),
-    pair_self, pair_self, dist_sq_eq]
-  ring
 
 variable {ι : Type*} [Finite ι]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Transfer
 
@@ -54,13 +55,6 @@ theorem Respects.lift (h : η.Respects) : (η.lift w).Respects := by
   have := w _ d
   have e := η.dom ⟨d, w _ d⟩
   rwₒ [← J.cut_inj e.2, cut_map, arr_lift]
-  exact h X (by wt) U u
-
-theorem Pres.lift (h : η.Pres) : (η.lift w).Pres := by
-  intro X d U u
-  have := w _ d
-  have e := η.dom ⟨d, w _ d⟩
-  rwₒ [← J.cut_le_cut e.2, cut_map, arr_lift]
   exact h X (by wt) U u
 
 end

@@ -204,9 +204,6 @@ theorem sub [Sub α] {g : ℝ → α} (hf : Stepped f) (hg : Stepped g) :
 theorem mul [Mul α] {g : ℝ → α} (hf : Stepped f) (hg : Stepped g) :
     Stepped (fun x => f x * g x) := hf.zip hg (· * ·)
 
-theorem inf [Min α] {g : ℝ → α} (hf : Stepped f) (hg : Stepped g) :
-    Stepped (fun x => f x ⊓ g x) := hf.zip hg (· ⊓ ·)
-
 theorem sup [Max α] {g : ℝ → α} (hf : Stepped f) (hg : Stepped g) :
     Stepped (fun x => f x ⊔ g x) := hf.zip hg (· ⊔ ·)
 

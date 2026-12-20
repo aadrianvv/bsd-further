@@ -48,12 +48,6 @@ theorem diagWidth_mono (y : ι → ℕ) : Monotone (diagWidth y) :=
   fun _ _ hab => sum_le_sum fun i _ =>
     smul_le_smul_of_nonneg_right (hab i) (sq_nonneg _)
 
-theorem diagWidth_le_iff (hy : Injective y) {a b : ι → ℚ} :
-    diagWidth y a ≤ diagWidth y b ↔ a ≤ b := by
-  refine ⟨fun h i => ?_, fun hab => diagWidth_mono _ hab⟩
-  have := diagonal_mono h (y i)
-  rwa [diagonal_diagWidth hy, diagonal_diagWidth hy, Rat.cast_le] at this
-
 private theorem exists_lower {a : ι → ℚ} (ha : ∀ i, 0 < a i) :
     ∃ q : ℚ, 0 < q ∧ ∀ i, q ≤ a i := by
   cases isEmpty_or_nonempty ι
@@ -170,16 +164,6 @@ namespace Valid
 variable {M} (h : M.Valid)
 include h
 
-theorem onSet_diag_Ys (a w) :
-    (M.diag a w).onSet M.Ys = diagWidth M.Y a := by
-  erw [diag, onSet_add, (diagWidth_width ..).on.onSet_eq,
-    (diagWidth_width ..).on.onSet_eq_zero h.yz.symm, add_zero]
-
-theorem onSet_diag_Zs (a w) :
-    (M.diag a w).onSet M.Zs = diagWidth M.Z w := by
-  erw [diag, onSet_add, (diagWidth_width ..).on.onSet_eq_zero h.yz,
-    (diagWidth_width ..).on.onSet_eq, zero_add]
-
 theorem diagonal_diag_Y (a w) (i) :
     (M.diag a w).diagonal (M.Y i) = a i := by
   rw [diag, diagonal_add, diagonal_diagWidth h.y,
@@ -189,17 +173,6 @@ theorem diagonal_diag_Z (a w) (i) :
     (M.diag a w).diagonal (M.Z i) = w i := by
   rw [diag, diagonal_add, diagonal_diagWidth h.z,
     (diagWidth_width ..).on.diagonal_eq_zero (h.Z_notMem_Ys i), zero_add]
-
-theorem diag_le_iff {a w a' w'} :
-    M.diag a w ≤ M.diag a' w' ↔ a ≤ a' ∧ w ≤ w' := by
-  constructor
-  · intro hle
-    constructor
-    · exact (diagWidth_le_iff h.y).mp (by
-        simpa only [h.onSet_diag_Ys] using onSet_mono M.Ys hle)
-    · exact (diagWidth_le_iff h.z).mp (by
-        simpa only [h.onSet_diag_Zs] using onSet_mono M.Zs hle)
-  · exact fun ⟨ha, hw⟩ => M.diag_mono ha hw
 
 theorem tail_eq (ta tw : ℚ) :
     M.tail ta tw = ta • HMat.diagId M.Ys + tw • HMat.diagId M.Zs := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Console
@@ -39,8 +40,6 @@ theorem labelCost_nonneg (l : Level) (c : ℕˢ) : 0 ≤ labelCost E l c := by
   unfold labelCost; trop
 
 attribute [scoped trop_trigger labelCost] labelCost_ver labelCost_hor
-
-example (l : Level) : labelCost E l (levelC E l ver) ≺ 1 := by trop
 
 variable {E}
 

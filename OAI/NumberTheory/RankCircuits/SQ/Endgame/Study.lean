@@ -68,8 +68,6 @@ theorem AP (j) : k.Portrait t.a s.Z (s.Pa j) :=
 theorem C_move (i) : (s.C i).Nudged (s.T i) (t.r i) := s.u.reply_nudged (main i) _
 
 theorem Z_fits : s.Z.Fits t.m := ⟨_,by xtrop,s.Z_box⟩
-theorem P_fits (i) : (s.P i).Fits t.m := ⟨_,by xtrop,s.P_box i⟩
-theorem Pa_fits (j) : (s.Pa j).Fits t.m := ⟨_,by xtrop,s.Pa_box j⟩
 theorem C_fits (i) : (s.C i).Fits t.m := ⟨_,by xtrop,(s.C_move i).box (s.target i).box⟩
 
 def ρ := (s.Z.nd t.Y).val

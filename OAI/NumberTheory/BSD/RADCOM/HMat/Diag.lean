@@ -32,16 +32,6 @@ namespace QMat
   classical
   exact ext (by simp [diag_apply, one_apply])
 
-theorem diag_add (d e : ι → ℍ) : diag (d+e) = diag d + diag e := by
-  classical
-  apply ext; intro i j
-  by_cases h : i = j <;> simp [diag_apply, h]
-
-theorem diag_smul (t : ℝ) (d : ι → ℍ) : diag (t • d) = t • diag d := by
-  classical
-  apply ext; intro i j
-  by_cases h : i = j <;> simp [diag_apply, h]
-
 theorem diag_mul_apply (d : ι → ℍ) (M : QMat ι κ) (i j) :
     (diag d * M) i j = d i * M i j := by
   classical
@@ -136,9 +126,6 @@ def diagL : (ι → ℝ) →L[ℝ] HMat ι where
 
 @[simp] theorem diag_add (A B : (ι → ℝ)) :
     diag (A+B) = diag A + diag B := map_add diagL A B
-
-@[simp] theorem diag_neg (A : (ι → ℝ)) :
-    diag (-A) = -diag A := map_neg diagL A
 
 @[simp] theorem diag_sub (A B : (ι → ℝ)) :
     diag (A-B) = diag A - diag B := map_sub diagL A B
@@ -260,25 +247,7 @@ def diagOnL : (ι → ℝ) →L[ℝ] HMat ι where
 @[simp] theorem diagOnL_apply (A : (ι → ℝ)) :
     diagOnL s A = diagOn s A := rfl
 
-@[simp] theorem diagOn_zero :
-    diagOn s (0 : (ι → ℝ)) = 0 := map_zero (diagOnL s)
-
-@[simp] theorem diagOn_add (A B : (ι → ℝ)) :
-    diagOn s (A+B) = diagOn s A + diagOn s B := map_add (diagOnL s) A B
-
-@[simp] theorem diagOn_neg (A : (ι → ℝ)) :
-    diagOn s (-A) = -diagOn s A := map_neg (diagOnL s) A
-
-@[simp] theorem diagOn_sub (A B : (ι → ℝ)) :
-    diagOn s (A-B) = diagOn s A - diagOn s B := map_sub (diagOnL s) A B
-
-@[simp] theorem diagOn_smul (t : ℝ) (A : (ι → ℝ)) :
-    diagOn s (t • A) = t • diagOn s A := map_smul (diagOnL s) t A
-
 end
-
-@[fun_prop] theorem continuous_diagOn (s : Finset ι) : Continuous (diagOn s) :=
-  (diagOnL s).continuous
 
 theorem posDefOn_diagOn {s : Finset ι} {d : ι → ℝ} :
     (diagOn s d).PosDefOn s ↔ ∀ i ∈ s, 0 < d i := by

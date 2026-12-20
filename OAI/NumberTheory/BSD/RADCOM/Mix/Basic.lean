@@ -81,8 +81,6 @@ def fr := Frame.unary p.idx p.lane
 @[simp] lemma mark : p.fr.mark = {p.z} := rfl
 @[simp] lemma slots : p.fr.slots = {p.lane} := rfl
 
-lemma fr_mk (n) (l : Lane a) : (mk n l).fr = Frame.unary n l := rfl
-
 @[simp] lemma valid : p.fr.Valid := Frame.valid_unary ..
 
 lemma z_mem : p.z ∈ p.fr.mark := Finset.mem_singleton_self _

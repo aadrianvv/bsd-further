@@ -68,88 +68,10 @@ lemma height_nonneg (hp : P ∈ Algebraic E) : 0 ≤ height E P := by
 @[simp] lemma height_neg (E : Geo) (P) : height E (-P) = height E P := by
   simp [height]
 
-lemma height_nsmul (n : ℕ) (hp : P ∈ Algebraic E) :
-    height E (n • P) = n ^ 2 * height E P :=
-  (quadratic_height E).nsmul n ⟨P,hp⟩
-
-lemma height_zsmul (n : ℤ) (hp : P ∈ Algebraic E) :
-    height E (n • P) = n ^ 2 * height E P :=
-  (quadratic_height E).zsmul n ⟨P,hp⟩
-
 lemma height_auto (g : AutC) (hp : P ∈ Algebraic E) :
     height E (E.auto g P) = height E P := by
   unfold height
   simp_rw [← green_wact]
   rw [asum_wact (.log_green hp) g]
-
-lemma height_add_grid {n} [NeZero n] (hp : P ∈ Algebraic E) (hq : Q ∈ grid n) :
-    height E (P+Q) = height E P := by
-  have := Nat.pos_of_neZero n
-  apply mul_left_cancel₀ (show (n:ℝ)^2 ≠ 0 by positivity)
-  rw [← height_nsmul n ((Algebraic E).add_mem hp (grid_algebraic E n hq)),
-    ← height_nsmul n hp, smul_add, mem_grid.mp hq, add_zero]
-
-lemma height_add_tors (hp : P ∈ Algebraic E) (hq : IsOfFinAddOrder Q) :
-    height E (P+Q) = height E P := by
-  obtain ⟨n,hn,h⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp hq
-  have : NeZero n := ⟨hn.ne'⟩
-  exact height_add_grid hp (mem_grid.mpr h)
-
-lemma height_tors (E : Geo) (hp : IsOfFinAddOrder P) :
-    height E P = 0 := by simpa using height_add_tors (Algebraic E).zero_mem hp
-
-lemma quadratic_cauchy {A : Type*} [AddCommGroup A] {f : A → ℝ}
-    (h : Quadratic f) (hn : ∀ x, 0 ≤ f x) (x y) :
-    h.diff x y ^ 2 ≤ 4 * f x * f y := by
-  apply sub_nonpos.mp
-  apply discrim_le_zero
-  intro z
-  refine Rat.denseRange_cast.induction_on z (isClosed_le (by fun_prop) (by fun_prop)) ?_
-  intro q
-  have eq := h.diff_apply (q.num • x) (q.den • y)
-  rw [map_nsmul,h.symm,map_zsmul,h.symm y x,h.zsmul,h.nsmul,zsmul_eq_mul,nsmul_eq_mul] at eq
-  rw [Rat.cast_def]
-  have := q.den_pos
-  field_simp
-  linarith [hn (q.num • x + q.den • y)]
-
-lemma sqrt_height_add (hp : P ∈ Algebraic E) (hq : Q ∈ Algebraic E) :
-    √(height E (P+Q)) ≤ √(height E P) + √(height E Q) := by
-  have h : height E (P+Q) - height E P - height E Q ≤
-      2 * √(height E P) * √(height E Q) := by
-    apply le_of_sq_le_sq _ (by positivity)
-    rw [mul_pow,mul_pow,sq_sqrt (height_nonneg hp),sq_sqrt (height_nonneg hq),show (2:ℝ)^2=4 by norm_num]
-    exact quadratic_cauchy (quadratic_height E) (fun x => height_nonneg x.property) ⟨P,hp⟩ ⟨Q,hq⟩
-  rw [sqrt_le_iff]
-  constructor
-  · positivity
-  · rw [add_sq,sq_sqrt (height_nonneg hp),sq_sqrt (height_nonneg hq)]
-    linarith
-
-lemma height_add_le (hp : P ∈ Algebraic E) (hq : Q ∈ Algebraic E) :
-    height E (P+Q) ≤ 2 * (height E P + height E Q) := by
-  linarith [height_parallelogram hp hq,height_nonneg ((Algebraic E).sub_mem hp hq)]
-
-lemma sqrt_height_sum {ι : Type*} {f : ι → Pt} {s : Finset ι}
-    (h : ∀ i ∈ s, f i ∈ Algebraic E) :
-    √(height E (∑ i ∈ s, f i)) ≤ ∑ i ∈ s, √(height E (f i)) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi,Finset.sum_insert hi]
-    rw [Finset.forall_mem_insert] at h
-    obtain ⟨h1,h2⟩ := h
-    exact (sqrt_height_add h1 ((Algebraic E).sum_mem h2)).trans (by gcongr; exact ih h2)
-
-lemma height_sum_le {ι : Type*} {f : ι → Pt} {s : Finset ι}
-    (h : ∀ i ∈ s, f i ∈ Algebraic E) :
-    height E (∑ i ∈ s, f i) ≤ s.card * ∑ i ∈ s, height E (f i) := by
-  rw [← sq_sqrt (height_nonneg ((Algebraic E).sum_mem h))]
-  refine (pow_le_pow_left₀ (sqrt_nonneg _) (sqrt_height_sum h) 2).trans ?_
-  have eq : ∑ i ∈ s, √(height E (f i))^2 = ∑ i ∈ s, height E (f i) :=
-    Finset.sum_congr rfl (fun i hi => sq_sqrt (height_nonneg (h i hi)))
-  simpa [eq] using Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1:ℝ))
-    (fun i => √(height E (f i)))
 
 end OAI.NumberTheory.ShaFiniteness

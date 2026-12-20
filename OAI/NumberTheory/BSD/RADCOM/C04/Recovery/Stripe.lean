@@ -104,10 +104,6 @@ lemma pref_pair_codim (hs : s ≤ B.h) (hP : P ∈ E.labels) (d w : ℝ) :
 
 include hz
 
-lemma stripe_le (p : Nat.Primes) (B : Box) (s w : ℝ) :
-    D.stripe p z B s w ≤ (D.window p z B w).full :=
-  ((h.pref_reg B s w).dom _).spec_le hz
-
 lemma stripe_zero (p : Nat.Primes) (B : Box) (w : ℝ) :
     D.stripe p z B 0 w = (D.window p z B w).full := by
   rw [stripe, h.pref_zero]

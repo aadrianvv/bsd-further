@@ -33,9 +33,6 @@ theorem σz_cast (b) : (σz d q b : ℝ) = eSig d q b := by
 
 lemma beat_diff (hj : 0 < j) : beat j - beat 0 = j+2 := by simp [beat,hj.ne']
 
-lemma beat_main_bound (hj : 0 < j) : |(beat j : ℝ)| ≤ j+2 := by
-  simp [beat,hj.ne', abs_of_nonneg (by positivity : (0:ℝ) ≤ j + 2)]
-
 def micro {n} (i : Fin n × Bool) : ℝ :=
   (beat j : ℝ) * eSig d q i.2 + d.η * ((i.1.val*2 + 1) / n - 1)
 

@@ -130,11 +130,6 @@ lemma tendsto_call_limF (hx : Uniform l x) (hy : Uniform l y) (t : ℝ) :
   rw [← c.limF_shift hx]
   exact c.tendsto_gap_limF hy (hx.shift _)
 
-lemma tendsto_d1_limF (hx : Uniform l x) (hy : Uniform l y) :
-    Tendsto (fun i => r i * d1 (x i) (y i)) l (𝓝 (d1 (c.limF x) (c.limF y))) := by
-  simp_rw [d1, mul_add]
-  exact (c.tendsto_gap_limF hx hy).add (c.tendsto_gap_limF hy hx)
-
 lemma tendsto_dist_sq_limF (hx : Uniform l x) (hy : Uniform l y) :
     Tendsto (fun i => r i * dist (x i) (y i)^2) l (𝓝 (dist (c.limF x) (c.limF y)^2)) := by
   obtain ⟨a,b,hab,h,g⟩ := hx.common hy
@@ -197,11 +192,6 @@ lemma limF_le_iff (hx : Uniform l x) (hy : Uniform l y) :
     c.limF x ≤ c.limF y ↔ Tendsto (fun i => r i * gap (x i) (y i)) l (𝓝 0) := by
   rw [← gap_eq_zero]
   exact ⟨fun h => h ▸ c.tendsto_gap_limF hx hy, tendsto_nhds_unique (c.tendsto_gap_limF hx hy)⟩
-
-lemma limF_eq_iff (hx : Uniform l x) (hy : Uniform l y) :
-    c.limF x = c.limF y ↔ Tendsto (fun i => r i * d1 (x i) (y i)) l (𝓝 0) := by
-  rw [← d1_eq_zero]
-  exact ⟨fun h => h ▸ c.tendsto_d1_limF hx hy, tendsto_nhds_unique (c.tendsto_d1_limF hx hy)⟩
 
 section Unit
 variable (c : RankCone l L M)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Basic
@@ -33,10 +34,6 @@ theorem map_zero : F.map u v 0 = (F.obj u).zero (F.obj v) :=
 
 theorem map_neg (hs : s ∈ T.H (v-u)) : F.map u v (-s) = -F.map u v s :=
   congrArg Ob.Hom.arr ((h.addHom hu hv).map_neg ⟨s, hs⟩)
-
-theorem map_sub (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (v-u)) :
-    F.map u v (s-t) = F.map u v s - F.map u v t :=
-  congrArg Ob.Hom.arr ((h.addHom hu hv).map_sub ⟨s, hs⟩ ⟨t, ht⟩)
 
 end Add
 

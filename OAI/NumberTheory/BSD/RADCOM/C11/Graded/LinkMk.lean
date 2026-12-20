@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.ColAmp
 import OAI.NumberTheory.BSD.RADCOM.C09.Chart.ColumnMaps
@@ -106,12 +107,6 @@ theorem GradeLink.of_map {ι : Type*} [Nonempty ι] (l : ι → A →ₗ[ℝ] R)
     rw [Deg.map_gradeFil]
     exact (h j).same ha
   exact ⟨(H i).iff, fun hu => sep _ _ (fun j => (H j).eq hu)⟩
-
-theorem gradeLink_grade {d : Chart f.base.columnShell ℝ}
-    (hd : d.Law) (hc : d.Columns) (hf : d.row.Filters f) (s : γ → ℝ) :
-    GradeLink f d s (d.grade f s) := by
-  rw [← gradeAt_eq]
-  exact gradeLink_gradeAt hd hc hf rfl rfl s
 
 theorem gradeLink_gradeAt_of_map {d : Chart W.columnShell A}
     {ι : Type*} [Nonempty ι] (l : ι → A →ₗ[ℝ] ℝ)

@@ -88,23 +88,9 @@ end Sw
 section Algebra
 variable (f g : HMat ℕ → ℝ)
 
-lemma diff_add (A B) :
-    diff (fun u => f u + g u) A B = diff f A B + diff g A B := by
-  unfold diff; ring
-
-lemma diff_sub (A B) :
-    diff (fun u => f u - g u) A B = diff f A B - diff g A B := by
-  unfold diff; ring
-
 lemma diff_mul (c : ℝ) (A B) :
     diff (fun u => c * f u) A B = c * diff f A B := by
   unfold diff; ring
-
-lemma gap_sub (i j m n q) :
-    gap (fun u => f u - g u) i j m n q = gap f i j m n q - gap g i j m n q := by
-  unfold gap
-  rw [diff_sub, diff_sub]
-  ring
 
 lemma gap_mul (c : ℝ) (i j m n q) :
     gap (fun u => c * f u) i j m n q = c * gap f i j m n q := by
@@ -139,11 +125,6 @@ lemma gap_congr_nonneg (hs : Sw p x y) (hq : q ∈ x.src.coeff)
       e 0 .zero le_rfl, e _ hb (step_nonneg _ _ _), e _ ha (step_nonneg _ _ _), diff]
   rw [gap, gap, h q hq, h _ (neg_mem hq)]
 
-lemma gap_congr (hs : Sw p x y) (hq : q ∈ x.src.coeff)
-    (e : ∀ u, Ok p u → f u = g u) :
-    gap f x.b y.b x.a y.a q = gap g x.b y.b x.a y.a q :=
-  gap_congr_nonneg hs hq fun u hu hn => e u (Ok.zero.of_le hu hn)
-
 section Limits
 
 variable {ι : Type*} {l : Filter ι} {F : ι → HMat ℕ → ℝ}
@@ -161,12 +142,6 @@ lemma tendsto_gap_nonneg (hs : Sw p x y) (hq : q ∈ x.src.coeff)
     exact (((hsum.add (h _ .zero le_rfl)).sub (h _ hb (step_nonneg _ _ _))).sub
       (h _ ha (step_nonneg _ _ _)))
   exact (hd hq).add (hd (neg_mem hq))
-
-lemma tendsto_gap (hs : Sw p x y) (hq : q ∈ x.src.coeff)
-    (h : ∀ u, Ok p u → Tendsto (fun i => F i u) l (𝓝 (f u))) :
-    Tendsto (fun i => gap (F i) x.b y.b x.a y.a q) l
-      (𝓝 (gap f x.b y.b x.a y.a q)) :=
-  tendsto_gap_nonneg hs hq fun u hu hn => h u (Ok.zero.of_le hu hn)
 
 lemma Gaps.of_tendsto_nonneg {δ : ℝ} [l.NeBot]
     (h : ∀ u, u.Width (marks p) → 0 ≤ u → Tendsto (fun i => F i u) l (𝓝 (f u)))

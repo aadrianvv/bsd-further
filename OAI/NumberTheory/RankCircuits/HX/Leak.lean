@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Quotient
@@ -33,9 +34,6 @@ theorem leak_mono_left (h : U ≤ V) (W : C.Zone A) : U.leak W ≤ V.leak W := b
 
 theorem leak_anti_right (U : C.Zone A) (h : V ≤ W) : U.leak W ≤ U.leak V :=
   sub_le_sub le_rfl (dim_mono (inf_le_inf le_rfl h))
-
-theorem leak_le_dim (U V : C.Zone A) : U.leak V ≤ U.dim := by
-  simpa using leak_anti_right U (bot_le (a := V))
 
 theorem dim_le_add_leak (U V : C.Zone A) : U.dim ≤ V.dim + U.leak V := by
   rw [leak_eq, add_sub_cancel]

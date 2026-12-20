@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.ShapeColor
 
@@ -69,9 +70,6 @@ instance : AddCommMonoid (Slot k) where
 
 section
 variable {ι : Type*} (s : Finset ι) (L : ι → Slot k)
-
-@[simp] theorem shape_sum : (∑ i ∈ s, L i).shape = ∑ i ∈ s, (L i).shape := by
-  induction s using Finset.induction_on <;> simp_all
 
 @[simp] theorem pair_sum : (∑ i ∈ s, L i).pair = ∑ i ∈ s, (L i).pair := by
   induction s using Finset.induction_on <;> simp_all

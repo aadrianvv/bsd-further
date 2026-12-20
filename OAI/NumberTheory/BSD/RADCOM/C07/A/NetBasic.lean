@@ -69,14 +69,6 @@ theorem cone_singleton (n : Net Λ L) (p : Pairing Λ) (i : ℕ)
     exact ⟨⟨b, fun _ => g, fun _ => y, fun _ => z⟩,
       (Test.allows_singleton hp).mpr ⟨hb,hpaid⟩, rect_frame⟩
 
-theorem cone_congr
-    (hj : ∀ i ∈ t.s, p.j i = p'.j i) (hg : ∀ i ∈ t.s, p.tag i = p'.tag i) :
-    n.cone B p t = n.cone B p' t := by
-  have hr : n.rect p t.s = n.rect p' t.s := by
-    funext r
-    exact fjoin_congr fun i hi => by rw [hj i hi, hg i hi]
-  simp only [cone, span, hr]
-
 variable [SupSet L] {sh : Shape} {rank : L → ℝ} {m : ℝ}
 
 theorem Uniform.regular_of_pair (h : n.Uniform B sh rank m)
@@ -100,7 +92,6 @@ theorem regular (hi : i ∈ p.s) :
   h.regular_of_pair (h.pairing.left hi) (h.pairing.right _ hi) (h.bij i hi).1
 
 theorem hi_mem : n.hi ∈ Icc n.lo n.hi := ⟨h.le, le_rfl⟩
-theorem lo_mem : n.lo ∈ Icc n.lo n.hi := ⟨le_rfl, h.le⟩
 
 variable {ok : Grant Λ → Prop} {u : L}
 
@@ -146,14 +137,6 @@ theorem le_cone (hu : u ≤ n.hi) (hle : ∀ r : Grant Λ,
     r.Valid A t.s → t.Allows r → u ≤ n.rect p t.s r) :
     u ≤ n.cone A p t :=
   h.le_span ht (fun _ hr => hr.1.mono_box hA) hu (fun r hr => hle r hr.1 hr.2)
-
-theorem box_le_cone : n.box A ≤ n.cone A p t :=
-  h.le_cone hA ht (h.grid.bound hA).2
-    fun _ hr _ => (h.grid.anti hr.sub hA).trans box_le_rect
-
-theorem cone_anti_box {C : Box} (hC : C ≤ A) : n.cone A p t ≤ n.cone C p t :=
-  h.le_cone (hC.trans hA) ht (h.cone_mem hA ht).2
-    fun _ hr => h.cone_le_rect hA ht (hr.mono_box hC)
 
 theorem cone_mono {t' : Test}
     (hs : t'.s ⊆ t.s)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Radio
@@ -83,23 +84,12 @@ def hear : (α → 𝓞 K) →+* u.R.A :=
   u.tune.toRingHom.comp
     (RingHom.pi fun a => (algebraMap (𝓞 K) K).comp (Pi.evalRingHom _ a))
 
-lemma tune_eq (x : α → 𝓞 K) : u.tune (fun a => x a) = u.hear x := rfl
-
 lemma hear_eq (x : α → 𝓞 K) : u.hear x = u.embed (u.w.signal x) :=
   u.has_tuner.choose_spec x
 
 lemma e_hear (F : Frame S) (U : Set F.M) (x : α → 𝓞 K) :
     u.R.p.e F U (u.hear x) = u.embed (u.w.M.oe F U (u.w.signal x)) := by
   rw [hear_eq,embed_e]
-
-lemma hear_const (x : 𝓞 K) :
-    u.hear (fun _ => x) = algebraMap K u.R.A (x : K) :=
-  (u.tune.commutes (x : K))
-
-lemma hear_smul (c : 𝓞 K) (x : α → 𝓞 K) :
-    u.hear (fun a => c * x a) = (c : K) • u.hear x := by
-  rw [Algebra.smul_def, ← hear_const, ← map_mul]
-  rfl
 
 /-- Linear induction for any fixed finite symbol readout. -/
 lemma tune_rec {β : Type} [Finite β] (f : α → β) (P : u.R.A → Prop)
@@ -154,17 +144,6 @@ lemma ehear_zero (x : α → 𝓞 K) :
   simp only [← coord_recd,e_hear, map_eq_zero_iff _ u.embed_inj, recd]
   exact ⟨fun h i => h ▸ map_zero _, fun h =>
     Over.ext _ fun i => (h i).trans (map_zero _).symm⟩
-
-lemma ehear_int (x : α → ℤ)
-    (h : u.w.proj F U (fun a => x a) = 0) :
-    u.R.p.e F U (u.hear (fun a => x a)) = 0 := by
-  rw [ehear_zero]
-  intro i
-  have e (n : ℤ) : coeff i (n : 𝓞 K) = coeff i 1 * n := by
-    simpa [mul_comm n] using map_zsmul (coeff i) n 1
-  simp only [e,Int.cast_mul]
-  change u.w.proj F U ((coeff i 1 : Ainf p) • (fun a => (x a : Ainf p))) = _
-  rw [map_smul, h, smul_zero]
 
 lemma hear_pos (x : α → 𝓞 K) : u.R.Pos (u.hear x) := by
   intro d hd hd'

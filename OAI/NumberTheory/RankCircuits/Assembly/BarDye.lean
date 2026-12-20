@@ -27,10 +27,6 @@ variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G 
 def barRed (p : HPrime) (h : G.R) (U : X.Sub) :=
   ((X' p).toBar h).image (a.red p U)
 
-@[legal] theorem legal_barRed : Legal (@barRed G _ C _ H t w _) := by
-  unfold barRed; legal
-
-
 variable [w.Sound]
 def barDy (p : HPrime) (h : G.R) (F : X.Flag) :=
   ((X' p).toBar_surjective h).push (a.dy p F)
@@ -40,9 +36,6 @@ def barDye (hp : p ∈ t.primes) (h : G.R) : CutMap X ((X' p).bar h) :=
 
 omit [w.Sound] in
 @[legal] theorem legal_barDy : Legal (@barDy G _ C _ H t w _) := by unfold barDy; legal
-omit [w.Sound] in
-@[legal] theorem legal_barDye : Legal (@barDye G _ C _ H t w _) := by unfold barDye; legal
-
 
 variable (h : G.R) (F : X.Flag)
 
@@ -98,12 +91,6 @@ theorem Spec.barRed_leak (s : a.Spec b p f f') (l : 0 ≤ h) (u : h ≤ G.res t.
       ≤ h * (f.image U).leak V :=
   (Sub.leak_mono_left (s.barRed_maps h (le_refl (f.image U))) _).trans
     ((b.barDye_homothetic s.mem l u).leak (f.image U) V)
-
-theorem Spec.barDy_leak (s : a.Spec b p f f') (l : 0 ≤ h) (u : h ≤ G.res t.bar) (F L) :
-    (a.barDy p h F).leak (f'.bar h) (b.barDy p h L) ≤ h * F.leak f L := by
-  layer x
-  rw [a.cut_barDy _ _ s.mem, b.cut_barDy _ _ s.mem]
-  exact s.barRed_leak l u ..
 
 omit [w.IsFree] in
 theorem Spec.barDy_move {u : X ≃ₕ Y} {v : X' p ≃ₕ Y' p}

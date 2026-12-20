@@ -46,12 +46,6 @@ lemma pushF_indic (U : L) : pushF f (indic U) = indic (f U) :=
 lemma pushF_dil (s : ℝ) (x : F L) : pushF f (dil s x) = dil s (pushF f x) :=
   p.push_dil (X := F L) (Y := F M) s x
 
-lemma pushF_clip (x : F L) (a b : ℝ) : pushF f (clip x a b) = clip (pushF f x) a b :=
-  p.push_clip (X := F L) (Y := F M) x a b
-
-lemma gap_pushF_le (x y : F L) : gap (pushF f x) (pushF f y) ≤ c * gap x y :=
-  p.gap_push_le (X := F L) (Y := F M) x y
-
 lemma d1_pushF_le (x y : F L) : d1 (pushF f x) (pushF f y) ≤ c * d1 x y :=
   p.d1_push_le (X := F L) (Y := F M) x y
 
@@ -64,25 +58,11 @@ lemma lipschitz_pushF : LipschitzWith (Real.sqrt c).toNNReal (pushF f) :=
 lemma continuous_pushF : Continuous (pushF f) :=
   p.continuous_push (X := F L) (Y := F M)
 
-lemma pushF_chord {x y : F L}
-    (h : dist (pushF f x) (pushF f y) ^ 2 = c * dist x y ^ 2) (t : I) :
-    pushF f (chord x y t) = chord (pushF f x) (pushF f y) t :=
-  p.push_chord (X := F L) (Y := F M) h t
-
-lemma pushF_cadd {x y : F L}
-    (h : dist (pushF f x) (pushF f y) ^ 2 = c * dist x y ^ 2) :
-    pushF f (cadd x y) = cadd (pushF f x) (pushF f y) :=
-  p.push_cadd (X := F L) (Y := F M) h
-
 end Push
 
 namespace Grade
 variable (p : Grade c f)
 include p
-
-lemma marginal_pushF (x : F L) :
-    displ 0 (pushF f x) = ENNReal.ofReal c • displ 0 x :=
-  p.marginal_push (X := F L) (Y := F M) x
 
 lemma len_pushF (x : F L) : len (pushF f x) = c * len x :=
   p.len_push (X := F L) (Y := F M) x
@@ -103,10 +83,6 @@ include p
 lemma gap_pushF (x y : F L) :
     gap (pushF f x) (pushF f y) = c * gap x y :=
   p.gap_push (X := F L) (Y := F M) x y
-
-lemma call_pushF (x y : F L) (s : ℝ) :
-    call (pushF f x) (pushF f y) s = c * call x y s :=
-  p.call_push (X := F L) (Y := F M) x y s
 
 lemma displ_pushF (x y : F L) :
     displ (pushF f x) (pushF f y) = ENNReal.ofReal c • displ x y :=

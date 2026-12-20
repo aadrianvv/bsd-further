@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Arch.Entry
@@ -64,12 +65,6 @@ lemma right (g : GL2 𝕜) (k : rots 𝕜) :
     s.α (g * (k:GL2 𝕜)) = (s.χ k)⁻¹ * s.α g := by
   rw [← inv_inv (g * (k:GL2 𝕜)), s.inv, mul_inv_rev, s.left, map_mul, s.conj_χ,
     ← s.inv, inv_inv]
-
-lemma continuous_χ : Continuous s.χ := by
-  have e : s.χ = fun k : rots 𝕜 ↦ s.α ((k:GL2 𝕜)⁻¹ * 1) / s.α 1 :=
-    funext fun k ↦ (eq_div_iff (s.ne (one_mem _))).mpr (s.left k 1).symm
-  rw [e]
-  exact (s.glossy.continuous.comp (by fun_prop)).div_const _
 
 /-- Unscaled kernel in one type. -/
 def kernel (h : Knob) : GL2 𝕜 → ℂ := recipe h (s.profile h) s.α

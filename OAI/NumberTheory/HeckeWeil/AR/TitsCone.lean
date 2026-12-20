@@ -64,16 +64,6 @@ instance : Cat (Tits X) where
 
 end Tits
 
-lemma Heads.chord {x y : ℝ → X} {a b} (hx : Heads x a) (hy : Heads y b) (u : I) :
-    Heads (fun t => chord (x t) (y t) u) (chord a b u) := by
-  obtain ⟨c, hc⟩ := hx.rayed.chord hy.rayed u
-  suffices c = AR.chord a b u by rwa [← this]
-  apply eq_chord
-  · exact le_of_tendsto_of_tendsto' (hc.dist hx) ((hx.dist hy).const_mul _) (fun t => by
-      rw [dist_chord_left, mul_div_assoc])
-  · exact le_of_tendsto_of_tendsto' (hc.dist hy) ((hx.dist hy).const_mul _) (fun t => by
-      rw [dist_chord_right, mul_div_assoc])
-
 namespace Tits
 
 instance : Dil (Tits X) where
@@ -128,22 +118,5 @@ lemma isSolar_evalOne : IsSolar (evalOne : Tits X → X) where
   dist_le x y := by simpa [evalOne] using apply_dist x y zero_le_one
 
 end Tits
-
-lemma Heads.scale {x : ℝ → X} {a} (hx : Heads x a) {r : ℝ} (hr : 0 ≤ r) :
-    Heads (fun t => x (r * t)) (dil r a) := by
-  rcases hr.eq_or_lt with rfl | hr
-  · simp only [zero_mul, dil_nonpos (show (0 : ℝ) ≤ 0 from le_rfl)]; exact heads_const _
-  unfold Heads at hx
-  have h := (hx.comp (tendsto_id.const_mul_atTop hr)).const_mul r
-  rw [mul_zero] at h
-  refine h.congr' ?_
-  filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
-  rw [Tits.dil_apply hr.le]
-  dsimp
-  field_simp
-
-lemma Rayed.scale {x : ℝ → X} (hx : Rayed x) {r : ℝ} (hr : 0 ≤ r) :
-    Rayed (fun t => x (r * t)) :=
-  (hx.heading.scale hr).rayed
 
 end OAI.NumberTheory.HeckeWeil.AR

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Wire.Tactic
@@ -141,14 +142,6 @@ end
     Gates (fun p : Bool × Bool => xor p.1 p.2) 1 :=
   Gates.binary (fun x y => xor x y)
 
-@[wire_rule 100] lemma Gates.beqBool :
-    Gates (fun p : Bool × Bool => (p.1 == p.2)) 1 :=
-  Gates.binary (fun x y => (x == y))
-
-@[wire_rule 100] lemma Gates.bneBool :
-    Gates (fun p : Bool × Bool => (p.1 != p.2)) 1 :=
-  Gates.binary (fun x y => (x != y))
-
 @[wire_rule 100] lemma Gates.andProp :
     Gates (fun p : Prop × Prop => (p.1 ∧ p.2)) 1 :=
   Gates.binProp (fun x y => (x ∧ y))
@@ -156,10 +149,6 @@ end
 @[wire_rule 100] lemma Gates.orProp :
     Gates (fun p : Prop × Prop => (p.1 ∨ p.2)) 1 :=
   Gates.binProp (fun x y => (x ∨ y))
-
-@[wire_rule 100] lemma Gates.iffProp :
-    Gates (fun p : Prop × Prop => (p.1 ↔ p.2)) 1 :=
-  Gates.binProp (fun x y => (x ↔ y))
 
 @[wire_rule 100] lemma Gates.impProp :
     Gates (fun p : Prop × Prop => (p.1 → p.2)) 1 :=

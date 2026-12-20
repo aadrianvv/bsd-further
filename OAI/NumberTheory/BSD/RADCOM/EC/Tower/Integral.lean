@@ -62,9 +62,6 @@ section
 
 variable {A : QMat ι κ}
 
-lemma QMat.Graded.int_mono {g h : Prop} (hA : A.Integral g c d) (gh : g → h) :
-    A.Integral h c d := hA.mono (Color.intCoeff_mono gh)
-
 lemma QMat.Graded.int_re (hA : A.Integral g c d) (i j) :
     ∃ b : ℤ, (b:ℝ) = (A i j).re :=
   (mem_qIntI_iff.mp (Color.intCoeff_le _ (hA.mem i j))).1
@@ -74,9 +71,6 @@ lemma QMat.Graded.rat_re (hA : A.Graded Color.coeff c d) (i j) :
   (mem_qRatI_iff.mp (Color.coeff_le_qRatI _ (hA.mem i j))).1
 
 variable {W : HMat ι}
-
-lemma HMat.Graded.int_mono {g h : Prop} (hW : W.Integral g c) (gh : g → h) :
-    W.Integral h c := hW.mat.int_mono gh
 
 lemma HMat.Graded.int_diagonal (hW : W.Integral g c) (i) :
     ∃ b : ℤ, (b:ℝ) = W.diagonal i := hW.mat.int_re i i
@@ -195,10 +189,6 @@ lemma graded_qRat (h : A.Graded Color.coeff c d) (hr : A.EntriesIn qReal) :
   rw [eq_qRatH_inf]
   exact ⟨qRatI_le_qRatH (Color.coeff_le_qRatI _ (h.mem i j)), hr i j⟩
 
-lemma eventually_integral_real (h : A.Graded Color.coeff c d) (hr : A.EntriesIn qReal) :
-    ∀ᶠ n in divFilter, (n • A).Integral False c d :=
-  eventually_clear ((h.graded_qRat hr).mono fun _ => QSubring.qRat_subset_denom _)
-
 end QMat.Graded
 
 namespace HMat.Graded
@@ -210,9 +200,6 @@ lemma graded_qRat (h : A.Graded Color.coeff c) (hr : A.EntriesIn qReal) :
 
 lemma eventually_integral (h : A.Graded Color.coeff c) :
     ∀ᶠ n in divFilter, (n • A).Integral True c := h.mat.eventually_integral
-
-lemma eventually_integral_real (h : A.Graded Color.coeff c) (hr : A.EntriesIn qReal) :
-    ∀ᶠ n in divFilter, (n • A).Integral False c := h.mat.eventually_integral_real hr
 
 end HMat.Graded
 end OAI.NumberTheory.BSD.RADCOM

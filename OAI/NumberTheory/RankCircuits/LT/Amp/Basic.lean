@@ -25,9 +25,6 @@ lemma point_mul_apply_act (x : G) (A : Amp G) (hf : Continuous f) :
     (point x * A) f = A.act f x :=
   point_mul_apply _ _ hf
 
-@[simp] lemma act_eval_one (A : Amp G) (f : G → ℂ) : A.act f 1 = A f := by
-  simp only [act,one_mul]
-
 lemma act_eq (A : Amp G) (f : G → ℂ) (x : G) :
     A.act f x = A (fun y => f (x*y)) := rfl
 
@@ -47,13 +44,6 @@ lemma mul_act (A B : Amp G) (hf : Continuous f) :
   funext x
   rw [act_eq, mul_apply _ _ (by fun_prop), act_eq]
   simp only [act_eq, mul_assoc]
-
-@[fun_prop] lemma continuous_act_comp (A : Amp G) {X : Type*} [TopologicalSpace X]
-    {F : X → G → ℂ} {p : X → G}
-    (h : Continuous fun z : X × G => F z.1 z.2)
-    (hp : Continuous p) :
-    Continuous fun x => A.act (F x) (p x) :=
-  A.continuous (h.comp (continuous_fst.prodMk ((hp.comp continuous_fst).mul continuous_snd)))
 
 @[fun_prop] lemma continuous_act (A : Amp G) (hf : Continuous f) : Continuous (A.act f) :=
   A.continuous (hf.comp continuous_mul)
@@ -81,19 +71,5 @@ lemma act_sub (A : Amp G) (hf : Continuous f) (hg : Continuous g) :
     A.act (f-g) = A.act f - A.act g := funext fun _ =>
   A.eval_sub (hf.comp (continuous_const.mul continuous_id))
     (hg.comp (continuous_const.mul continuous_id))
-
-/-- Action on continuous functions. -/
-def action : Amp G →ₐ[ℂ] Module.End ℂ C(G,ℂ) where
-  toFun A :=
-    { toFun := fun f => ⟨A.act f, A.continuous_act f.continuous⟩
-      map_add' := fun f g => DFunLike.coe_injective (A.act_add f.continuous g.continuous)
-      map_smul' := fun c f => DFunLike.coe_injective (A.act_smul c f.continuous) }
-  map_add' _ _ := rfl
-  map_zero' := rfl
-  map_mul' A B := LinearMap.ext fun f => DFunLike.coe_injective (mul_act A B f.continuous)
-  map_one' := LinearMap.ext fun f => DFunLike.coe_injective (one_act f.continuous)
-  commutes' c := LinearMap.ext fun f => DFunLike.coe_injective (by
-    change (algebraMap ℂ (Amp G) c).act f = c • (f : G → ℂ)
-    rw [Algebra.algebraMap_eq_smul_one, smul_act, one_act f.continuous])
 
 end OAI.NumberTheory.RankCircuits.LT.Amp

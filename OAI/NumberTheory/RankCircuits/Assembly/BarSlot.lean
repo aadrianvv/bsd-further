@@ -31,9 +31,7 @@ abbrev barDy (s : Slot) (p : HPrime) (m : Mode) :=
 abbrev barDye (s : Slot) {p : HPrime} (hp : z.Has p) (m : Mode) :=
   (z.home s m).barDye hp
 
-@[legal] theorem legal_barRed : Legal z.barRed := by unfold barRed; legal
 @[legal] theorem legal_barDy : Legal z.barDy := by unfold barDy; legal
-@[legal] theorem legal_barDye : Legal z.barDye := by unfold barDye; legal
 
 variable {s : Slot} {p : HPrime} {h : z.G.R}
 
@@ -45,18 +43,3 @@ theorem cut_barDy (hp : z.Has p) (m : Mode) (F : (z.X s).Flag) (r) :
 theorem barDye_homothetic (hp : z.Has p) (l : 0 ≤ h) (u : h ≤ z.G.res z.bar) (m : Mode) :
     (z.barDye s hp m h).Homothetic h :=
   (z.home s m).barDye_homothetic hp l u
-
-theorem slot_barRed {M : Swatch} (hs : z.Live s) (hp : z.Has p) (hm : z.Valid (M p)) (x) :
-    (z.slot s x M).barRed p h = z.barRed s p (M p) h := by
-  funext U
-  rw [Curve.Bundle.barRed, z.slot_red hs hp x hm]; rfl
-
-theorem slot_barDy {M : Swatch} (hs : z.Live s) (hp : z.Has p) (hm : z.Valid (M p)) (x) :
-    (z.slot s x M).barDy p h = z.barDy s p (M p) h := by
-  funext F
-  rw [Curve.Bundle.barDy, z.slot_dy hs hp hm x]; rfl
-
-theorem slot_barDye {M : Swatch} (hs : z.Live s) (hp : z.Has p) (hm : z.Valid (M p)) (x) :
-    (z.slot s x M).barDye hp h = z.barDye s hp (M p) h := by
-  ext1 U
-  exact congrFun (z.slot_barRed hs hp hm x) U

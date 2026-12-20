@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: pointed observation in Pod.
 public import OAI.NumberTheory.RankCircuits.Crystal.Spin
@@ -15,7 +16,6 @@ open Equiv (Perm)
 open Igneous.Rack (advance observe packCell cellShift)
 
 abbrev Header (r : Rack) (u : Job E) := Deck.Header (r.step u)
-abbrev Tail (r : Rack) (u : Job E) := Deck.Tail (r.step u)
 abbrev Resid (r : Rack) (u : Job E) := Deck.Resid (r.step u)
 
 lemma residual_card (r : Rack) (u : Job E) :

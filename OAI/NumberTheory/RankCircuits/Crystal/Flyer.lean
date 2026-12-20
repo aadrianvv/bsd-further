@@ -33,12 +33,6 @@ theorem info_couple : info (Couple E) ≺ Q 502 := by
   norm_num
   trop
 
-@[brief] theorem terse_cord (x : Cord E) : Terse x := by
-  apply terse_info (by brief)
-  rw [Cord,info_array]
-  have h : 0 ≤ (hcard Col : ℝˢ) := by standardize; positivity
-  trop [col_card_bound,info_couple (E:=E)]
-
 namespace Wire
 open EC
 

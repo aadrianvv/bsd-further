@@ -185,9 +185,5 @@ theorem erode_map [s.N.Biexact] (U : Term s P Y) (η : ℝ)
   rwₒ [eval_erode, eval_map, ← Arr.map_inf_comap, ← Arr.ker_comp, hc,
     Mono.ker_comp, eval_map, eval_erode]
 
-omit [s.PlugLaw] [s.PPLaw] in
-theorem erode_cast (U : Term s P Y) (η : ℝ) (h : Y = Z) :
-    (U.cast h).erode η = (U.erode η).cast h := by cases h; rfl
-
 end Term
 end OAI.NumberTheory.BSD.RADCOM.C10

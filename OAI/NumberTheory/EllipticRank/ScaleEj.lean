@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.ScaleSeq
 
@@ -97,8 +98,5 @@ theorem Ej_below (j : ℕ) : BelowHorizon (Ej j) := by trop [Q_below 510000001]
 theorem EjS_cmp (j : ℕ) :
     ((EjS j).v ≼ₐ[Ej j] 1) ∧ (Ej j ≼ₐ[(EjS j).v] 1) :=
   Scale.v_of _ _
-
-example : EjS 10 < EjS 20 := by trop
-example : hlog (Ej 40) ≺ hlog (Ej 41) := by trop
 
 end OAI.NumberTheory.RankCircuits.ScaleSeq

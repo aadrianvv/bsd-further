@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C08.Profile.Defs
@@ -38,8 +39,6 @@ def I : Set ℝ := Ioo w.left w.right
 lemma isOpen_I : IsOpen w.I := isOpen_Ioo
 
 lemma measurableSet_I : MeasurableSet w.I := w.isOpen_I.measurableSet
-
-lemma nonempty_I : w.I.Nonempty := nonempty_Ioo.mpr w.left_lt_right
 
 variable {G : QGroup}
 
@@ -88,9 +87,6 @@ def profile (H : QGroup) (u : Wave) : Profile H where
         (preimage_mono (show u.I ⊆ Icc _ _ from Ioo_subset_Icc_self)))
 
 
-lemma profile_apply (z : Z G) :
-    w.profile G z = (Z.t ⁻¹' w.I).indicator w.density z := rfl
-
 lemma profile_of_mem {z : Z G} (h : z.t ∈ w.I) : w.profile G z = w.density z :=
   indicator_of_mem (show z ∈ Z.t ⁻¹' w.I from h) _
 
@@ -130,23 +126,6 @@ lemma density_star (z : Z G) :
   by_cases hm : z.t ∈ (star w).I
   · rw [profile_of_mem _ hm, profile_of_mem _ (h.mp hm), density_star]
   · rw [profile_of_notMem _ hm, profile_of_notMem _ (h.not.mp hm), mul_zero]
-
-lemma harmonic_scale (c : ℝ) (x : G) :
-    (w.scale c).harmonic x = max 0 c * w.harmonic x := by
-  rw [harmonic, harmonic, b_scale, q_scale, inner_smul_right]
-  ring
-
-lemma density_scale (c : ℝ) (z : Z G) :
-    (w.scale c).density z = max 0 c * w.density z := by
-  rw [density, density, harmonic_scale, L_scale]; ring
-
-@[simp] lemma profile_scale (H : QGroup) (c : ℝ) :
-    (w.scale c).profile H = (w.profile H).scale c := by
-  ext z
-  rw [Profile.scale_apply]
-  by_cases h : z.t ∈ (w.scale c).I
-  · rw [profile_of_mem _ h, profile_of_mem w h, density_scale]
-  · rw [profile_of_notMem _ h, profile_of_notMem w h, mul_zero]
 
 lemma harmonic_rt (y : Z G) (x : G) :
     (w.rt y).harmonic x = Real.exp (y.t/2) * w.harmonic (x * y.g⁻¹) := by
@@ -202,19 +181,8 @@ lemma lsc_profile (p : Packet) : (p.profile G).Lsc := by
     rw [profile_add]
     exact LowerSemicontinuous.add ih jh
 
-@[simp] lemma profile_sum {ι : Type*} (s : Finset ι) (f : ι → Packet) :
-    (∑ i ∈ s, f i).profile G = ∑ i ∈ s, (f i).profile G :=
-  map_sum (show Packet →+ Profile G from ⟨⟨profile G, profile_zero G⟩, profile_add G⟩) f s
-
 @[simp] lemma profile_star (p : Packet) : (star p).profile G = (p.profile G).rev := by
   induction p <;> simp [*]
-
-@[simp] lemma profile_scale (p : Packet) (c : ℝ) :
-    (p.scale c).profile G = (p.profile G).scale c := by
-  induction p with
-  | zero => ext; simp [Profile.scale_apply]
-  | wave w => simp
-  | add p q ih jh => ext; simp [ih, jh, Profile.scale_apply, mul_add]
 
 @[simp] lemma profile_rt (p : Packet) (y : Z G) :
     (p.rt y).profile G = (p.profile G).rt y := by

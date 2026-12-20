@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Issue
@@ -52,10 +53,6 @@ lemma Hand.pay (h : Hand x y) {c} (g : z ≤ y + c) : x + z ≤ x + c :=
 
 lemma Hand.free (h : Hand x y) (hz : 0 ≤ z) (g : z ≤ y) : Hand x z :=
   le_antisymm (h.take g) (le_add_of_nonneg_right hz)
-
-lemma Hand.use (h : Hand x y) (hz : 0 ≤ x) : y ≤ x := by
-  nth_rw 1 [← h.eq]
-  exact le_add_of_nonneg_left hz
 
 variable {S K A : Type} [Field K] {P : Market S K} [CommSemiring A] [Algebra K A]
 

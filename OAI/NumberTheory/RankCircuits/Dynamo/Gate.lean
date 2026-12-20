@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Weights
 
@@ -41,17 +42,6 @@ structure OK (B : ℕ) (w C : ℝ) (g : Gate) : Prop where
   leaf : g.mode = .ignite → g.k = 2
 
 variable {B : ℕ} {w C C' : ℝ} {g : Gate}
-
-theorem OK.first (h : g.OK B w C) :
-    w ≤ g.edge 0 ∧ g.edge 0 ≤ 1 := by
-  obtain ⟨a,b,c,_⟩ := h.bounds 1 le_rfl (h.lo.trans_lt h.hi)
-  exact ⟨a.trans b, c⟩
-
-theorem OK.last (h : g.OK B w C) :
-    w ≤ g.edge (g.k-1) ∧ g.edge (g.k-1) ≤ 1 := by
-  have := h.lo.trans_lt h.hi
-  obtain ⟨a,b,c,_⟩ := h.bounds (g.k-1) (by omega) (by omega)
-  exact ⟨a,b.trans c⟩
 
 theorem OK.mono (h : g.OK B w C) (le : C ≤ C') : g.OK B w C' :=
   { h with

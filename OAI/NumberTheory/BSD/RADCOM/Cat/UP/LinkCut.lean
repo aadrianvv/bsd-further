@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkOps
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Map
@@ -213,13 +214,6 @@ theorem Cut.box (h : l.Cut A u) (k : m.Cut B v) :
   · rw [toLink_plus, UP.cut_box l.fits m.fits h.fits k.fits,
       Link.cut_box _ _ _ _ (src_toLink _).symm (src_toLink _).symm, h.transport, k.transport,
       tgt_toLink, tgt_toLink]
-
-theorem cut_box (l m : F.UPLink) (A B : ∀ i, (C i).Cut) :
-    (l.plus m).cut (fun i => (l.src i).box (m.src i) (A i) (B i)) =
-      l.tgt.box m.tgt (l.cut A) (m.cut B) := by
-  have h := (l.cut_restrict A).box (m.cut_restrict B)
-  simp only [Ob.box_inf_full_left, Ob.box_inf_full_right] at h
-  exact h.eq
 
 theorem Arr.graph (p : l.Arr m f a) :
     (l.plus m).Cut (fun i => (f i).graph) a.graph := by

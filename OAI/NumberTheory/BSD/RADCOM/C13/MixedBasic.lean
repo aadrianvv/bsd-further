@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.MixedDefs
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Mask
@@ -12,10 +13,6 @@ public section
 
 namespace OAI.NumberTheory.BSD.RADCOM
 
-theorem QMat.Graded.colsScale {X : QRow ℕ} {c : Color} (h : X.Ray c) (s : Set ℕ) (r : ℚ) :
-    (X.colsScale s r).Ray c :=
-  (h.colsOn _).add ((h.colsOn _).rat_smul r)
-
 namespace HMat
 variable {A : HMat ℕ} {s : Finset ℕ}
 
@@ -29,18 +26,6 @@ theorem Step.onSet (h : A.Step) (t : Set ℕ) : (A.onSet t).Step := by
   obtain ⟨_, _, _, hu, hq, rfl⟩ := h
   rw [onSet_rat_smul, onSet_sq]
   exact (hu.colsOn t).step.rat_smul hq.le
-
-theorem Graded.scale (h : A.Allowed) (u : Set ℕ) (r : ℚ) : (A.scale u r).Allowed :=
-  ((h.onSet _).add (((h.sub (h.onSet _)).sub (h.onSet _)).rat_smul _)).add
-    ((h.onSet _).rat_smul _)
-
-theorem Width.scale (h : A.Width s) (u : Set ℕ) (r : ℚ) : (A.scale u r).Width s :=
-  ⟨h.allowed.scale u r, h.on.scale u r⟩
-
-theorem Step.scale (h : A.Step) (u : Set ℕ) (r : ℚ) : (A.scale u r).Step := by
-  obtain ⟨_, _, _, hu, hq, rfl⟩ := h
-  rw [scale_smul, scale_sq]
-  exact (hu.colsScale u r).step.rat_smul hq.le
 
 end HMat
 
@@ -88,10 +73,6 @@ theorem add_free (ha : A ∈ mixedDom m u T) (h : Disjoint m u)
     (hb : B.Width u) : A + B ∈ mixedDom m u T :=
   twist ha (hb.mono subset_union_right) (hb.on.onSet_eq_zero h.symm)
 
-theorem scale (ha : A ∈ mixedDom m u T) (h : Disjoint m u) (r : ℚ) :
-    A.scale u r ∈ mixedDom m u T :=
-  change ha (ha.1.scale u r) (onSet_scale_disjoint _ h _)
-
 theorem antitone_block (h : T.onSet m ≤ T'.onSet m) :
     mixedDom m u T' ⊆ mixedDom m u T :=
   fun _ ha => ⟨ha.1, ha.2.of_onSet_le (by rw [onSet_sub, onSet_sub]; exact sub_le_sub le_rfl h)⟩
@@ -111,12 +92,6 @@ theorem onSet_markers (ha : A ∈ mixedDom m u T) (s : Finset ℕ) :
     A.onSet m ∈ mixedDom m s T :=
   ⟨(ha.1.allowed.onSet_width _).mono subset_union_left,
     ha.2.of_onSet_eq (by simp)⟩
-
-theorem onSet (ha : A ∈ mixedDom m u T) {n v : Finset ℕ} (hn : n ⊆ m) :
-    A.onSet (n ∪ v : Finset ℕ) ∈ mixedDom n v T := by
-  refine ⟨ha.1.allowed.onSet_width _, (ha.2.mono hn).of_onSet_eq ?_⟩
-  rw [onSet_sub, onSet_sub, onSet_onSet, Set.inter_eq_right.mpr
-    (Finset.coe_subset.mpr subset_union_left)]
 
 theorem lower_along (ha : A ∈ mixedDom m u T) (hb : B.Width (m ∪ u)) :
     ∃ q : ℚ, 0 < q ∧ A - q • B ∈ mixedDom m u T := by
@@ -177,18 +152,6 @@ section Products
 
 variable {n v : Finset ℕ}
 
-theorem project_left (hd : Disjoint (m ∪ u) (n ∪ v)) (ht' : T'.On (n ∪ v))
-    (ha : A ∈ mixedDom (m ∪ n) (u ∪ v) (T+T')) :
-    A.onSet (m ∪ u : Finset ℕ) ∈ mixedDom m u T := by
-  refine antitone_block ?_ (onSet ha subset_union_left)
-  rw [onSet_add, ht'.onSet_eq_zero ((hd.mono_left subset_union_left).symm), add_zero]
-
-theorem project_right (hd : Disjoint (m ∪ u) (n ∪ v)) (ht : T.On (m ∪ u))
-    (ha : A ∈ mixedDom (m ∪ n) (u ∪ v) (T+T')) :
-    A.onSet (n ∪ v : Finset ℕ) ∈ mixedDom n v T' := by
-  refine antitone_block ?_ (onSet ha subset_union_right)
-  rw [onSet_add, ht.onSet_eq_zero (hd.mono_right subset_union_left), zero_add]
-
 theorem _root_.OAI.NumberTheory.BSD.RADCOM.HMat.On.onSet_union_left {ι : Type} [DecidableEq ι]
     {A : HMat ι} {s n : Finset ι} (ha : A.On s) (hd : Disjoint s n) (m) :
     A.onSet (m ∪ n : Finset ι) = A.onSet m := by
@@ -207,19 +170,6 @@ theorem add_union (hd : Disjoint (m ∪ u) (n ∪ v))
       show (B-T').onSet (m ∪ n : Finset ℕ) = (B-T').onSet n from by rw [Finset.union_comm,
         (hb.1.on.sub ht').onSet_union_left (hd.symm.mono_right subset_union_left)]]
     exact ha.2.onSet_self.add_union hb.2.onSet_self (on_onSet_coe ..) (on_onSet_coe ..)
-
-theorem add_union_iff (hd : Disjoint (m ∪ u) (n ∪ v))
-    (ht : T.On (m ∪ u)) (ht' : T'.On (n ∪ v))
-    (ha : A.On (m ∪ u)) (hb : B.On (n ∪ v)) :
-    A+B ∈ mixedDom (m ∪ n) (u ∪ v) (T+T') ↔ A ∈ mixedDom m u T ∧ B ∈ mixedDom n v T' := by
-  constructor
-  · intro h
-    have hl := project_left hd ht' h
-    have hr := project_right hd ht h
-    rw [onSet_add, ha.onSet_eq, hb.onSet_eq_zero hd.symm, add_zero] at hl
-    rw [onSet_add, hb.onSet_eq, ha.onSet_eq_zero hd, zero_add] at hr
-    exact ⟨hl, hr⟩
-  · exact fun h => add_union hd ht ht' h.1 h.2
 
 theorem exists_add_union_le (hd : Disjoint (m ∪ u) (n ∪ v))
     (hmu : Disjoint m u) (hnv : Disjoint n v)
@@ -257,16 +207,6 @@ theorem eventually_mem (ha : A ∈ mixedDom m u T) :
   have he : Tendsto (fun B => B-T) (nhds A) (nhds (A-T)) :=
     tendsto_id.sub tendsto_const_nhds
   exact (he.eventually ha.2.eventually).mono fun _ hp hw => ⟨hw,hp⟩
-
-theorem convex (m u) (T) : Convex ℚ (mixedDom m u T) := by
-  intro A ha B hb a b ha0 hb0 h
-  refine ⟨(ha.1.rat_smul a).add (hb.1.rat_smul b), ?_⟩
-  have he : a • A + b • B - T = a • (A-T) + b • (B-T) := by
-    rw [smul_sub, smul_sub, sub_add_sub_comm, ← add_smul, h, one_smul]
-  rw [he, ← Rat.cast_smul_eq_qsmul ℝ, ← Rat.cast_smul_eq_qsmul ℝ,
-    ← posDef_restr_iff, add_restr, smul_restr, smul_restr]
-  exact convex_posDef ha.2.restr hb.2.restr (by exact_mod_cast ha0)
-    (by exact_mod_cast hb0) (by exact_mod_cast h)
 
 end mixedDom
 end OAI.NumberTheory.BSD.RADCOM

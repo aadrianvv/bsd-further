@@ -40,10 +40,6 @@ instance :
   · exact inferInstanceAs (z.box v).Whole
   · exact inferInstanceAs (z.tower v).Whole
 
-example : (z.home v r).Whole := inferInstance
-example : (z.home .mid .solo).Whole := inferInstance
-example : (z.box .high).Whole := inferInstance
-
 abbrev roofZone := (z.home v r).num
 
 theorem roof_top (U : (z.gauge v).C.Zone (z.wire v r)) :

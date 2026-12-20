@@ -135,18 +135,9 @@ theorem inCap_flag {a b : ℝ} (hs : Antitone s) (lo : ∀ i, a ≤ s i) (hi : �
   ⟨(c.flag_const a).symm.trans_le (flag_le_flag antitone_const hs lo),
    (flag_le_flag hs antitone_const hi).trans_eq (c.flag_const b)⟩
 
-theorem len_flag (hs : Antitone s) : len (c.flag s) = ∑ i, c.mass i * s i := by
-  rw [← c.len_gradeF, gradeF_flag hs, len_center]
-
 theorem pair_flag_gradeF (hs : Antitone s) (x : F L) :
     pair x (c.flag s) = pair (c.gradeF x) (c.center s) := by
   rw [pair_comm, ← (alignedF_flag hs).pair_gradeF, gradeF_flag hs, pair_comm]
-
-theorem pair_flag (hs : Antitone s) (x : F L) :
-    pair x (c.flag s) =
-      ∑ i, s i * (pair x (indic (c.hi i)) - pair x (indic (c.lo i))) := by
-  rw [pair_flag_gradeF hs, pair_center]
-  simp only [len_get_gradeF]
 
 theorem Refine.flag {d : FChain L} (r : c.Refine d) (hs : Antitone s) :
     d.flag (s ∘ r.parent) = c.flag s := by
@@ -250,20 +241,6 @@ theorem Edge.exists_gap (ha : c.Edge U) (hs : Antitone s) {δ : ℝ}
     rcases le_or_gt i j with l|g
     · exact .inl ⟨c.mono_hi l, by rw [sub_add_cancel]; exact hs l⟩
     · exact .inr ⟨c.disjoint g, by linarith [sep g]⟩
-
-open Filter Topology in
-theorem exists_uniform_gap (hs : StrictAnti s) :
-    ∃ δ > (0 : ℝ), ∀ ⦃i j⦄, i < j → s j + 2 * δ ≤ s i := by
-  have ev : ∀ᶠ δ : ℝ in 𝓝[>] 0, ∀ i j, i < j → s j + 2 * δ ≤ s i := by
-    refine eventually_all.mpr fun i => eventually_all.mpr fun j => ?_
-    by_cases h : i < j
-    · have p : 0 < (s i - s j) / 2 := by linarith [hs h]
-      filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds p)] with δ hδ _
-      have : δ < (s i - s j) / 2 := hδ
-      linarith
-    · exact .of_forall (fun _ h' => (h h').elim)
-  obtain ⟨δ,h,k⟩ := (eventually_mem_nhdsWithin.and ev).exists
-  exact ⟨δ,h,k⟩
 
 /-! ## Representing arbitrary simple flags -/
 

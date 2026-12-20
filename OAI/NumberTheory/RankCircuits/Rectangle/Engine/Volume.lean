@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Mass
@@ -75,16 +76,6 @@ lemma vol_zero (h : Y ≤ X) : z.vol X Y = 0 := by
 
 variable {z}
 
-lemma Link.mono {W : z.Land p I} (h : z.Link W Z) (l : W ≤ X) (u : Y ≤ Z) :
-    z.vol X Y ≤ z.vol W Z := by
-  unfold vol
-  refine eval_monoNative (f := z.density X Y) (g := z.density W Z)
-    _ (by standardize; exact ⟨_,fun _ => rfl⟩) (by standardize; exact ⟨_,fun _ => rfl⟩) (fun c => ?_)
-  unfold density
-  rw [div_le_div_iff_of_pos_right (by trop),div_le_div_iff_of_pos_right (by trop)]
-  standardize with h l u
-  exact c.P.len_le (h c).1 (l c) (u c)
-
 variable [fin : HFinite I]
 
 lemma link_ground (h : z.sea ≤ X) (l : X ≤ Y) (k : Y ≤ X ⊔ z.earth) : z.Link X Y := by
@@ -98,15 +89,6 @@ lemma link_ground (h : z.sea ≤ X) (l : X ≤ Y) (k : Y ≤ X ⊔ z.earth) : z.
 
 lemma link_rect : z.Link (p := p) (I := I) z.sea z.earth :=
   link_ground le_rfl Land.sea_earth le_sup_right
-
-lemma vol_le (h : z.sea ≤ X) (k : Y ≤ X ⊔ z.earth) :
-    z.vol X Y ≤ z.vol (I := I) (p := p) z.sea z.earth :=
-  ((link_ground h le_sup_left le_rfl).mono le_rfl k).trans <|
-    (z.vol_sup ..).le.trans (link_rect.mono h le_rfl)
-
-lemma mod_vol (hp : z.Has p) (mi : z.G.Mod (z.multiple I))
-    (h : z.sea ≤ X) (k : Y ≤ X ⊔ z.earth) : z.G.Mod (z.vol X Y) := by
-  trop [vol_le h k, z.vol_all hp mi, z.vol_nonneg X Y]
 
 omit [HFinite I] in
 lemma vol_trim (l : X ≤ Y) (k : Y ≤ X ⊔ z.earth) :

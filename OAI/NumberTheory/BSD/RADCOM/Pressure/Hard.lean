@@ -205,10 +205,6 @@ private lemma upper (t : ℝ) :
     (ge_of_tendsto tf ((eventually_ge_atTop (0 : ℝ)).mono fun _ hw => h.hard_le_PHi hp ne t hw))
   exact ⟨e ▸ tf,tp⟩
 
-lemma tendsto_PHi_push (t : ℝ) :
-    Tendsto (fun w => D.PHi (p.push w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).PHi p t)) :=
-  (h.upper hp ne t).1
-
 lemma tendsto_P_push (t : ℝ) :
     Tendsto (fun w => D.P (p.push w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).P p t)) :=
   (h.upper hp ne t).2
@@ -249,11 +245,6 @@ lemma tendsto_PLo_push (t : ℝ) :
     Tendsto (fun w => D.PLo (p.push w a) (t+w)) atTop (𝓝 ((D.restrict (a ≤ ·)).PLo p t)) :=
   (h.lower hp ne t).1
 
-lemma tendsto_P_push' (t : ℝ) :
-    Tendsto (fun w => D.P (p.push w a) (t+w) - w * len a) atTop
-      (𝓝 ((D.restrict (a ≤ ·)).P p t)) :=
-  (h.lower hp ne t).2
-
 end
 
 omit hp
@@ -261,10 +252,6 @@ omit hp
 lemma tendsto_P_single (ne : ∃ x, D.Reg x ∧ x ≤ a) (t : ℝ) :
     Tendsto (fun w => D.P (.single w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).H (-t))) := by
   simpa [Pens.push,P_append] using h.tendsto_P_push Pens.empty_nonneg ne t
-
-lemma tendsto_PHi_single (ne : ∃ x, D.Reg x ∧ x ≤ a) (t : ℝ) :
-    Tendsto (fun w => D.PHi (.single w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).hi (-t))) := by
-  simpa [Pens.push,PHi,penalize_append] using h.tendsto_PHi_push Pens.empty_nonneg ne t
 
 /-! ### Upper semicontinuity -/
 
@@ -286,21 +273,9 @@ namespace Good
 variable [IicComplete L] (h : D.Good)
 include h
 
-lemma tendsto_P_push (hp : p.Nonneg) (a : L) (t : ℝ) :
-    Tendsto (fun w => D.P (p.push w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).P p t)) :=
-  h.closedLaw.tendsto_P_push hp ⟨_,h.bot,bot_le⟩ t
-
-lemma tendsto_PHi_push (hp : p.Nonneg) (a : L) (t : ℝ) :
-    Tendsto (fun w => D.PHi (p.push w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).PHi p t)) :=
-  h.closedLaw.tendsto_PHi_push hp ⟨_,h.bot,bot_le⟩ t
-
 lemma tendsto_P_single (a : L) (t : ℝ) :
     Tendsto (fun w => D.P (.single w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).H (-t))) :=
   h.closedLaw.tendsto_P_single ⟨_,h.bot,bot_le⟩ t
-
-lemma tendsto_PHi_single (a : L) (t : ℝ) :
-    Tendsto (fun w => D.PHi (.single w a) t) atTop (𝓝 ((D.restrict (· ≤ a)).hi (-t))) :=
-  h.closedLaw.tendsto_PHi_single ⟨_,h.bot,bot_le⟩ t
 
 end Good
 end OAI.NumberTheory.BSD.RADCOM.Deg

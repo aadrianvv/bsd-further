@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Body.Split
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Overture
@@ -24,11 +25,6 @@ theorem warm_bake (a : d ≤ full) (lf : Legal f)
   intro t p
   obtain ⟨j,hj,b⟩ := worse_pair a lf t
   exact (h j hj t p).trans b
-
-theorem Warm.update (a : d ≤ full) (lf : Legal f)
-    {x : V.Pt} (w : q.Warm Y x) (h : ∀ j < 2^d, q.Warm Y (f j)) :
-    q.Warm Y (update d f x) :=
-  warm_bake a (by legal) (fun j hj => w.add (h j hj))
 
 theorem warm_run {n : ℕˢ} (n' : n ≤ breaths) (s : Score E)
     (h : ∀ i < n, ∀ j < 2^full, q.Warm Y (q.chip (s i j))) :

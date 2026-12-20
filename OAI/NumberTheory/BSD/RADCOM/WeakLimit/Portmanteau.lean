@@ -30,10 +30,6 @@ variable {μ : Measure α} {s : Set α}
 lemma piSystem (μ : Measure α) : IsPiSystem {s | ContinuitySet μ s} :=
   fun _ hs _ ht _ ↦ inter hs ht
 
-lemma of_ac (h : ContinuitySet μ s) {ν : Measure α} (hac : ν ≪ μ) :
-    ContinuitySet ν s :=
-  ⟨h.measurableSet, hac h.null⟩
-
 lemma preimage_ae [OpensMeasurableSpace β] {f : α → β} {t : Set β}
     (h : ContinuitySet (μ.map f) t) (hm : Measurable f) (hc : ∀ᵐ x ∂μ, ContinuousAt f x) :
     ContinuitySet μ (f ⁻¹' t) := by
@@ -48,11 +44,6 @@ lemma preimage_ae [OpensMeasurableSpace β] {f : α → β} {t : Set β}
   rw [frontier, Set.mem_sdiff, mem_closure_iff_frequently,
     mem_interior_iff_mem_nhds] at hx' ⊢
   exact ⟨fun hn ↦ hx'.1 (hx.eventually hn), fun hi ↦ hx'.2 (hx hi)⟩
-
-lemma preimage [OpensMeasurableSpace α] [BorelSpace β] {f : α → β} {t : Set β}
-    (h : ContinuitySet (μ.map f) t) (hf : Continuous f) :
-    ContinuitySet μ (f ⁻¹' t) :=
-  h.preimage_ae hf.measurable (Eventually.of_forall fun _ ↦ hf.continuousAt)
 
 variable [PseudoMetrizableSpace α] [BorelSpace α]
 

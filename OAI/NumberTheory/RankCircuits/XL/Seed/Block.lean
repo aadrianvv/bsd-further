@@ -32,12 +32,6 @@ lemma inv {g} (hg : g ∈ H) : ν.val g⁻¹ = -ν.val g :=
 lemma conjugate {g h} (hg : g ∈ H) (hh : h ∈ H) : ν.val (h⁻¹*g*h) = ν.val g := by
   rw [ν.mul (H.mul_mem (H.inv_mem hh) hg) hh, ν.mul (H.inv_mem hh) hg,ν.inv hh]; abel
 
-def ofHom (f : H →* Multiplicative Phase) : Cant H where
-  val g := if hg : g ∈ H then (f ⟨g,hg⟩).toAdd else 0
-  mul {g h} hg hh := by
-    rw [dite_eq_left hg,dite_eq_left hh,dite_eq_left (H.mul_mem hg hh)]
-    exact congrArg Multiplicative.toAdd (map_mul f ⟨g,hg⟩ ⟨h,hh⟩)
-
 def pulse {A : Type*} [Zero A] (u : Phase → A) (g : G) : A :=
   if g ∈ H then u (ν.val g) else 0
 
@@ -113,17 +107,6 @@ lemma hum (lc : IsLocallyConstant π) (ν : Cant H) :
   · filter_upwards [(lc {π 1}).eventually_mem (Set.mem_preimage.mpr (Set.mem_singleton (π 1)))] with g e _
     change π g = π 1 at e
     simp [e]
-
-lemma pure {p} (g : ∀ u ∈ inertia p, π (loc p u) = 1)
-    (ν : Cant H) {χ : Hum K}
-    (hev : ∀ u ∈ a.den, χ.val a u = ν.val (x⁻¹ * π u * x)) :
-    χ.Pure p := by
-  intro u m b
-  obtain ⟨t,rfl⟩ := a.trans b
-  rw [χ.hush_smul]
-  have e : x⁻¹ * π (t⁻¹ * loc p u * t) * x = 1 := by simp [g u m]
-  have k := (h _).mpr (e.symm ▸ one_mem _)
-  exact ⟨k,by rw [hev _ k,e,ν.one]⟩
 
 lemma sum [Fintype G] {A : Type*} [AddCommMonoid A] (ν : Cant H) (u : Phase → A)
     {χ : Hum K} (ev : ∀ g ∈ a.den, χ.val a g = ν.val (x⁻¹ * π g * x))

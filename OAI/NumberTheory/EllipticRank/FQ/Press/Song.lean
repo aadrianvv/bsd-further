@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Press.Sink
 
@@ -89,10 +90,6 @@ theorem Good.mono (h : t.Good) (k : u.Good) (l : t ≤ u) :
   standardize with l
   rw [Slab.scene_play,Slab.scene_play]
   exact add_le_add le_rfl (Test.pull_mono l _)
-
-theorem Good.nn (h : t.Good) : 0 ≤ t.price ω := by
-  rw [← price_zero (x:=x) (v:=v) ω]
-  exact (good_zero h.ready _).mono ω h (by standardize; simp)
 
 @[internal] def prod (t : Song x v) (s : Song y v) : Song (x.prod y) v :=
   t.pull (.fst x y) + s.pull (.snd x y)

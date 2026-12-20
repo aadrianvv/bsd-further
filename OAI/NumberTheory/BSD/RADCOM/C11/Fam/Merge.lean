@@ -38,18 +38,6 @@ theorem merge_lframe (hs : P.LFrame L s) (ht : Q.LFrame M t) :
   rw [Line.pull_add]
   exact (j.left.lframe hs).mul (j.right.lframe ht)
 
-theorem mergeLine_on :
-    j.mergeLine s t u :ₒ W * V ⟶ T :=
-  (R.val ..).on.comp j.on
-
-@[simp] theorem src_mergeLine : (j.mergeLine s t u).src = W * V := j.mergeLine_on.src
-@[simp] theorem tgt_mergeLine : (j.mergeLine s t u).tgt = T := j.mergeLine_on.tgt
-
-theorem mergeLine_of_eq (hu : R.LFrame (L.pull l + M.pull r) u)
-    (he : j.left.comap s * j.right.comap t = u) :
-    j.mergeLine s t u = f := by
-  rw [mergeLine, he, R.val_one hu, Ob.Hom.arr_one, id_comp j.on.tgt]
-
 theorem natural (a : P.A) (b : Q.A) :
     f ⊚ ((P.act a).arr * (Q.act b).arr) =
       (R.act (j.left.φ a * j.right.φ b)).arr ⊚ f := by

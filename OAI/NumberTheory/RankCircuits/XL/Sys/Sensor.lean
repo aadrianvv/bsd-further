@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Sys.Wave
@@ -70,12 +71,6 @@ def strokes (x : Wave R L M) (hx : x ∈ Wave.over L S) :
   toFun f := Wave.send L S.subtype (Wave.act L f (Wave.restr x hx))
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-omit [TopologicalSpace R] [TopologicalSpace L] [CompactSpace R] [ContinuousSMul R L]
-  [ContinuousAdd L] in
-lemma strokes_apply (x : Wave R L M) (hx : x ∈ Wave.over L S) (f : End R M)
-    (hf : ∀ v ∈ S, f v ∈ S) :
-    strokes x hx (f.restrict hf) = Wave.act L f x := rfl
 
 lemma Sense.listen (hS : Sense S) {x : Wave R L M} (hx : x ∈ Wave.over L S)
     (l : Wave R L M →ₗ[L] L) {U : Set L} (hU : U ∈ 𝓝 0) :

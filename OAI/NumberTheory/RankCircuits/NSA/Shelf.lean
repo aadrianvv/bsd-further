@@ -136,9 +136,6 @@ theorem total (s t : Stage) : s ≤ t ∨ t ≤ s :=
 
 def first : Stage := fun _ => 0
 
-theorem first_le (s : Stage) : first ≤ s :=
-  Filter.Eventually.of_forall fun _ => Nat.zero_le _
-
 def joint (s t : Stage) : Stage := fun n => max (s.at n) (t.at n)
 
 theorem le_joint_left (s t : Stage) : s ≤ s.joint t :=

@@ -32,8 +32,6 @@ lemma base_union (d : Disjoint p q) : base (p ∪ q) = base p + base q := by
   unfold base
   rw [marks_union, HMat.diagId_union (disjoint_marks d), smul_add]
 
-@[simp] lemma base_empty : base ∅ = 0 := by simp [base]
-
 lemma ren_base (h : Set.InjOn f p) : (base p).ren (axisMap f) = base (p.image f) := by
   unfold base
   rw [HMat.ren_rat_smul, HMat.ren_diagId (axisMap_injOn h), marks_image]
@@ -47,8 +45,6 @@ lemma scale_union (d : Disjoint p q) (u v t) :
 
 @[simp] lemma scale_one (p u) : scale p u 1 = u := by simp [scale]
 
-@[simp] lemma radial_one (p) : radial p 1 = 0 := by simp [radial]
-
 lemma radial_union (d : Disjoint p q) (t) :
     radial (p ∪ q) t = radial p t + radial q t := by simpa using scale_union d 0 0 t
 
@@ -59,8 +55,6 @@ lemma mem_box : u ∈ box p ↔ Ok p u := Iff.rfl
 
 lemma ok_iff : Ok p u ↔ (u + base p).PD (marks p) :=
   ⟨Ok.pdf, fun h => ⟨by simpa using h.width.sub (pd_base p).width, h⟩⟩
-
-@[simp] lemma ok_empty : Ok ∅ u ↔ u = 0 := by simp [ok_iff]
 
 @[simp] lemma ok_sub_base : Ok p (u - base p) ↔ u.PD (marks p) := by simp [ok_iff]
 
@@ -201,14 +195,6 @@ lemma Pure.r_add (h : F.Pure Ω) (hp : (↑p : Set Pos) ⊆ Ω) (hq : (↑q : Se
   rw [← F.v_sample ((hu.add hv d).good (union_sub hp hq)),
       ← F.v_sample (hu.good hp), ← F.v_sample (hv.good hq)]
   exact h.mult hp hq d hu hv
-
-lemma Pure.mono (h : F.Pure Ω) (e : Ω' ⊆ Ω) : F.Pure Ω' where
-  toReady := h.ready.mono e
-  one := h.one
-  mult _ _ hp hq d _ _ hu hv := by
-    rw [F.v_sample ((hu.add hv d).good (union_sub hp hq)),
-        F.v_sample (hu.good hp), F.v_sample (hv.good hq)]
-    exact h.r_add (hp.trans e) (hq.trans e) d hu hv
 
 end Frame
 end OAI.NumberTheory.BSD.RADCOM.SF

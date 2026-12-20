@@ -99,14 +99,6 @@ theorem retag_trans (f : b.Iso c) :
     ← comp_mul_comp, Kit.ancRetag_comp, Kit.plateRetag_comp]
   rfl
 
-@[simp] theorem symm_comp_retag :
-    e.symm.retag s ⊚ e.retag s = (a.board s).id := by
-  rw [← retag_trans, trans_symm, retag_refl]
-
-@[simp] theorem comp_symm_retag :
-    e.retag s ⊚ e.symm.retag s = (b.board s).id := by
-  rw [← retag_trans, symm_trans, retag_refl]
-
 omit [s.PlugLaw] in
 theorem map_core [s.AtomLaw] : (e.retag s).map (a.core s) = b.core s := by
   rw [retag_boardMap, a.core_eq, b.core_eq]

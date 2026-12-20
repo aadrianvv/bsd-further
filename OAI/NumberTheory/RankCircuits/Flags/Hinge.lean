@@ -157,18 +157,6 @@ theorem d₁_triangle : X.d₁ Z ≤ X.d₁ Y + Y.d₁ Z := by
   simp only [add_zero] at h k
   cash
 
-theorem d₁_sort :
-    (X ⊓ Y).d₁ (Z ⊓ W) + (X ⊔ Y).d₁ (Z ⊔ W) ≤ X.d₁ Z + Y.d₁ W := by
-  unfold d₁
-  cash [X.owe_sort Y Z W 0,Z.owe_sort W X Y 0]
-
-theorem d₁_add : (X+Z).d₁ (Y+W) ≤ X.d₁ Y + Z.d₁ W := by
-  unfold d₁
-  have h := X.owe_add Y Z W 0 0
-  have k := Y.owe_add X W Z 0 0
-  simp only [add_zero] at h k
-  cash
-
 theorem d₁_seg {t : g.R} (h : 0 ≤ t) (k : t ≤ 1) :
     (X.seg Z t).d₁ (Y.seg W t) ≤ (1-t)*X.d₁ Y + t*Z.d₁ W := by
   unfold d₁
@@ -239,20 +227,6 @@ theorem owe_clip (b : g.R) {a : g.R} (ha : a ≤ 0) :
     (X.clip b).owe (Y.clip b) a ≤ X.owe Y a :=
   (owe_inf _ _ _ ha).trans (owe_sup _ _ _ ha)
 
-
-theorem tail_sup {a : g.R} (ha : a ≤ 0) :
-    (X ⊔ Z).tail (Y ⊔ Z) a ≤ X.tail Y a := by
-  have e : Z.tail Z a = 0 := by rw [tail_eq_zero]; flat Z; cash
-  have h := X.tail_sort Z Y Z a
-  rw [e] at h
-  cash
-
-theorem tail_inf {a : g.R} (ha : a ≤ 0) :
-    (X ⊓ Z).tail (Y ⊓ Z) a ≤ X.tail Y a := by
-  have e : Z.tail Z a = 0 := by rw [tail_eq_zero]; flat Z; cash
-  have h := X.tail_sort Z Y Z a
-  rw [e] at h
-  cash
 
 theorem d₁_clip (b : g.R) : (X.clip b).d₁ (Y.clip b) ≤ X.d₁ Y :=
   add_le_add (X.owe_clip Y b le_rfl) (Y.owe_clip X b le_rfl)

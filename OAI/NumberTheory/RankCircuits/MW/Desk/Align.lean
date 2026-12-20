@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Desk.Balance
@@ -115,10 +116,6 @@ structure Tint (A B : D.Label X) (p : G.R) : Prop where
 
 def Still (A : D.Label X) (i : X.Aut) : Prop :=
   ∀ U, A.raw U ≼ₐ[D.r] 1 → D.slope * D.delta U (i.image U) =ₐ[D.r] 0
-
-theorem still_refl (A : D.Label X) : A.Still (.refl X) := by
-  intro U _
-  rw [Iso.image_refl,delta_self,mul_zero]; trop only
 
 theorem Still.symm (s : A.Still i) (h : A.Balanced c) (a : A.Align B i p) :
     B.Still i.symm := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.EllipticRank.Down.Lit
@@ -65,9 +66,6 @@ lemma lamp_ok_of_ignites {w : z.Cabs} {p} (hw : w.Ignites p) : z.OkLocal (w.lamp
 
 lemma lamp_branch (A : z.branch) (p) :
     (Cab.branch A).lamp p = z.atPrime p A := by standardize; rfl
-
-lemma lamp_vert (A : z.mat) (p) :
-    (Cab.vert A).lamp p = z.vertical p A := by standardize; rfl
 
 variable [PlaceAPI]
 variable {p : HPrime} {w : z.Cabs}

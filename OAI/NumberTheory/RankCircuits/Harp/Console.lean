@@ -39,9 +39,6 @@ structure Venue (g : Scale) (Z : Pin → z.Z.Pt) : Prop where
 def poolLoad [topS.Small I] (P : Pool z.E I) : Loss z.Z :=
   Loss.rsum (fun i => z.plunk P (P.pegs i))
 
-@[legal] theorem legal_poolLoad [topS.Small I] : Legal (z.poolLoad (I:=I)) := by
-  unfold poolLoad; legal
-
 -- Even before readiness axes are priced.
 theorem mute_pegs (P : Pool z.E I) (i) :
     Loss.Mute z.sounds (z.plunk P (P.pegs i)) := by

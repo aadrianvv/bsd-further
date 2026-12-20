@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Atlas
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.AffineOps
@@ -146,13 +147,6 @@ lemma IsAffine.of_basic (h : X.IsAffine) {U : X.Sub} (hu : U.Basic) : U.space.Is
   obtain ⟨_,_,_,rfl⟩ := hu
   exact h.D _
 
-lemma ChartAffine.of_affine {φ : A →+* B} {Y' : Space B} (h : Y'.IsAffine)
-    (f : Y' ⟶ X.base φ) : ChartAffine f :=
-  fun _ hu => h.of_basic ((hu.basic.base φ).pull f)
-
-lemma ChartAffine'.of_affine (h : Y.IsAffine) (f : Y ⟶ X) : ChartAffine' f :=
-  ChartAffine.of_affine h _
-
 lemma ChartAffine'.V (hs : s ∈ L.sects) : ChartAffine' (L.V hs).ι :=
   fun U hu => (hu.affine.V (L.comap_mem U.ι hs)).of_iso (U.swapIso (L.V hs))
 
@@ -175,9 +169,6 @@ lemma Sub.IsChart.inf {U V : X.Sub} (h : U.IsChart) (k : V.Basic) : (U ⊓ V).Is
   ⟨h.basic.inf k,(h.affine.of_basic (k.pull U.ι)).of_iso (U.infIso V).symm⟩
 
 variable {T : ι → X.Sub} {S : κ → X.Sub}
-
-lemma BasicCover.atlas (h : BasicCover T) (k : X.IsAffine) : Atlas T :=
-  ⟨h,fun i => k.of_basic (h.basic i)⟩
 
 lemma Atlas.inf (h : Atlas T) (k : BasicCover S) :
     Atlas (fun ij : ι × κ => T ij.1 ⊓ S ij.2) :=

@@ -56,22 +56,8 @@ lemma iff (h : ReadsOnly U I) {u : ℝ} {y z : ι → ℝ} (e : EqOn y z I) :
     (u, y) ∈ U ↔ (u, z) ∈ U :=
   ⟨h e, h e.symm⟩
 
-lemma mono (h : ReadsOnly U I) (hI : I ⊆ J) : ReadsOnly U J :=
-  fun _ _ _ e => h (e.mono hI)
-
 lemma univ (I : Set ι) : ReadsOnly univ I :=
   fun _ _ _ _ _ => trivial
-
-lemma empty (I : Set ι) : ReadsOnly ∅ I :=
-  fun _ _ _ _ => False.elim
-
-lemma inter (h : ReadsOnly U I) (h' : ReadsOnly V I) :
-    ReadsOnly (U ∩ V) I :=
-  fun _ _ _ e m => ⟨h e m.1, h' e m.2⟩
-
-lemma union (h : ReadsOnly U I) (h' : ReadsOnly V I) :
-    ReadsOnly (U ∪ V) I :=
-  fun _ _ _ e => Or.imp (h e) (h' e)
 
 end ReadsOnly
 

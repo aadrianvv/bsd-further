@@ -97,11 +97,6 @@ lemma Occurs.mono (h : b.Occurs S V) (l : S ≤ S') : b.Occurs S' V :=
   have ⟨x,hx,hn,he⟩ := h
   ⟨x, Wave.over_mono l hx, hn, he⟩
 
-lemma Eigen.zero : b.Eigen V 0 := (b.deck V).zero_mem
-
-lemma Eigen.add (hx : b.Eigen V x) (hy : b.Eigen V y) : b.Eigen V (x+y) :=
-  (b.deck V).add_mem hx hy
-
 lemma Eigen.sub (hx : b.Eigen V x) (hy : b.Eigen V y) : b.Eigen V (x-y) :=
   (b.deck V).sub_mem hx hy
 

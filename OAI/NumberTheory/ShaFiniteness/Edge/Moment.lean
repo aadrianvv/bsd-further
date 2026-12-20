@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
@@ -85,11 +86,6 @@ lemma conv [SFinite μ] [SFinite ν] {t} (h : Moment μ t a) (k : Moment ν t b)
     simp only [mul_add, exp_add]
     rw [integral_prod_mul (fun x => exp (t*x)) (fun x => exp (t*x))]
     exact mul_le_mul h.bound k.bound (integral_nonneg fun _ => (exp_pos _).le) (exp_pos _).le
-
-lemma gaussian (v : NNReal) (t : ℝ) : Moment (gaussianReal 0 v) t (v * t^2/2) := by
-  refine ⟨integrable_exp_mul_gaussianReal t, le_of_eq ?_⟩
-  rw [← show (0*t+v*t^2/2) = (v*t^2/2) by ring]
-  exact congrFun mgf_fun_id_gaussianReal t
 
 lemma spread {t s} (h : Moment μ (t*s) a) : Moment (μ.map (s * ·)) t a where
   int := by

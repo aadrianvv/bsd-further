@@ -23,19 +23,9 @@ def upper (x : Obj X) (p : X) (t : ℝ) := len (x ⊓ cut p t)
 def density (x : Obj X) (p : X) (t : ℝ) :=
   upper x p t - if t ≤ 0 then len x else 0
 
-theorem upper_anti (x : Obj X) (p : X) : Antitone (upper x p) :=
-  fun _ _ h => len_mono (inf_le_inf_left _ (antitone_cut p h))
-
 variable [CutTheory X]
 
-omit [CutTheory X] in
-theorem value_top (p : X) : value ⊤ p = len p := by simp [value]
-
 theorem value_anchor (x : Obj X) (t : ℝ) : value x (anchor t) = t * len x := by simp [value]
-
-theorem value_shift (x : Obj X) (p : X) (t : ℝ) :
-    value x (shift p t) = value x p + t * len x := by
-  simp [value, pair_shift_right]
 
 private theorem density_eq (x : Obj X) (p : X) :
     density x p = layer (fun u => pair (ind u) (ind x)) p := by
@@ -54,11 +44,6 @@ theorem value_integral (x : Obj X) (p : X) : value x p = ∫ t, density x p t :=
 
 variable {p q : X} {x y : Obj X}
 
-theorem value_mono (x : Obj X) (h : p ≤ q) : value x p ≤ value x q := by
-  rw [value_integral, value_integral]
-  exact integral_mono (integrable_density ..) (integrable_density ..)
-    (fun t => sub_le_sub (len_mono (inf_le_inf_left _ (cut_mono h t))) le_rfl)
-
 private theorem subId (x y z w : Obj X) (p q r s : X)
     (rank : len x - len y = len z - len w)
     (h : ∀ t, len (x ⊓ cut p t) - len (y ⊓ cut q t) =
@@ -70,20 +55,6 @@ private theorem subId (x y z w : Obj X) (p q r s : X)
   refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
   simp only [density, upper]
   split <;> linarith [h t]
-
-theorem meetBill (x : Obj X) (p : X) (t : ℝ) :
-    value (x ⊓ cut p t) p - t * len (x ⊓ cut p t) =
-      value x (p ⊔ anchor t) - t * len x := by
-  rw [← value_anchor, ← value_anchor x]
-  refine subId _ _ _ _ _ _ _ _ (by simp) (fun s => ?_)
-  rw [cut_anchor, cut_sup, cut_anchor]
-  split
-  next h =>
-    rw [inf_eq_left.mpr ((inf_le_right (a := x)).trans (antitone_cut p h))]
-    simp
-  next h =>
-    rw [inf_assoc, inf_eq_right.mpr (antitone_cut p (le_of_not_ge h))]
-    simp
 
 theorem joinBill (x : Obj X) (p : X) (t : ℝ) :
     value (cut p t ⊔ x) p - value (cut p t) p =
@@ -100,35 +71,6 @@ theorem joinBill (x : Obj X) (p : X) (t : ℝ) :
     have le := antitone_cut p (le_of_not_ge h)
     rw [inf_eq_right.mpr (le.trans le_sup_left), inf_eq_right.mpr le]
     simp
-
-theorem cap_formula (x : Obj X) (p : X) {a b : ℝ} (hab : a ≤ b) :
-    value x (clip p a b) = a * len x + ∫ t in a..b, upper x p t := by
-  rw [← value_anchor, ← sub_eq_iff_eq_add', value_integral, value_integral,
-    ← integral_sub (integrable_density ..) (integrable_density ..),
-    intervalIntegral.integral_of_le hab, ← setIntegral_eq_integral_of_forall_compl_eq_zero
-    (s := Set.Ioc a b)]
-  · refine setIntegral_congr_fun measurableSet_Ioc (fun t ht => ?_)
-    simp [density, upper, cut_clip, cut_anchor, ht.1.not_ge, ht.2]
-  · intro t ht
-    rcases le_or_gt t a with l | l
-    · simp [density, upper, cut_clip, cut_anchor, l]
-    · have ne : ¬ t ≤ b := fun h => ht ⟨l, h⟩
-      simp [density, upper, cut_clip, cut_anchor, l.not_ge, ne]
-
-/-- Off mass above threshold `t`: integral of the gap of the upper level modulo `x`. -/
-def outside (x : Obj X) (p : X) (t : ℝ) :=
-  let q := (shift p (-t)) ⊔ 0
-  len q - value x q
-
-theorem outside_eq (x : Obj X) (p : X) (t : ℝ) :
-    outside x p t =
-      value (cut p t) p - value (x ⊓ cut p t) p - t * gap (cut p t) x := by
-  unfold outside; dsimp only
-  have h := meetBill ⊤ p t
-  rw [top_inf_eq] at h
-  rw [← value_top, show shift p (-t) ⊔ 0 = shift (p ⊔ anchor t) (-t) by simp [shift_sup, shift_anchor],
-    value_shift, value_shift, gap_eq, inf_comm (cut p t)]
-  linear_combination meetBill x p t - h
 
 /-- Scope of the supporting property (used with augmented costs). -/
 structure Supports (g : Obj X → WithTop ℝ) (p : X) : Prop where
@@ -149,14 +91,6 @@ theorem drop (x : Obj X) (t : ℝ) :
   refine (WithTop.add_le_add_iff_right WithTop.coe_ne_top).mp (ineq.trans ?_)
   rw [← joinBill, add_assoc, ← WithTop.coe_add, sub_add_eq_add_sub, add_neg_cancel,
     zero_sub, add_comm]
-
-theorem raise (x : Obj X) (t : ℝ) :
-    g (cut p t ⊔ x) ≤ g x + ↑(-outside x p t - t * gap (cut p t) x : ℝ) := by
-  have ineq := (add_le_add_left (h.support (cut p t ⊓ x)) _).trans (h.submod (cut p t) x)
-  rw [inf_comm, h.equal, add_comm] at ineq
-  refine (WithTop.add_le_add_iff_right WithTop.coe_ne_top).mp (ineq.trans ?_)
-  rw [add_assoc, ← WithTop.coe_add, add_comm _ (g x)]
-  exact add_le_add le_rfl (WithTop.coe_le_coe.mpr (by rw [outside_eq]; linarith))
 
 end Supports
 

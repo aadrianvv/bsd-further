@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Weight
@@ -73,10 +74,6 @@ theorem leak_meet (W : X.Sub) (U : I → X.Sub) (hU : Legal U := by legal) :
 theorem join_leak (U : I → X.Sub) (W : X.Sub) (hU : Legal U := by legal) :
     (⋁ₕ i, U i).leak W ≤ Scale.sum (fun i => (U i).leak W) :=
   (leak_anti_right _ (join_le (fun _ => le_refl W))).trans (leak_join_le U (fun _ => W))
-
-theorem dim_join_le (U : I → X.Sub) (hU : Legal U := by legal) :
-    (⋁ₕ i, U i).dim ≤ Scale.sum (fun i => (U i).dim) := by
-  simpa using join_leak U ⊥
 
 end Sub
 

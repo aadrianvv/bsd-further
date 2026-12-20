@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Adds
@@ -140,13 +141,6 @@ theorem Weighs.posDef (w : c.Weighs X) : X.PosDef := by
   rw [← w.seen]
   exact Desk.seen_pos w.pos _
 
-theorem Weighs.floor_le (w : c.Weighs X) : P.floor ≤ X := by
-  rw [← w.seen]
-  exact c.incl.floor_le w.pos
-
-theorem Weighs.unique (w : c.Weighs X) (v : c.Weighs Y) : X = Y :=
-  w.seen.symm.trans v.seen
-
 theorem weighs_iff :
     c.Weighs X ↔ c.P.base.PosDef ∧ c.incl.Free ∧ c.seen c.incl.anc = X :=
   ⟨fun w => ⟨w.pos,w.free,w.seen⟩,
@@ -163,9 +157,6 @@ theorem Weighs.iso (w : c.Weighs X) (e : c.Iso c') : c'.Weighs X := by
   rw [← e.comm]
   exact w.free.trans e.free
 
-theorem Iso.weighs_iff (e : c.Iso c') : c.Weighs X ↔ c'.Weighs X :=
-  ⟨fun w => w.iso e, fun w => w.iso e.symm⟩
-
 end Ctx
 
 namespace PinSplit.Pair
@@ -175,10 +166,6 @@ include j
 
 theorem pos_iff (w : c.Weighs X) : d.P.base.PosDef ↔ (R.res X).PosDef := by
   rw [j.adds.pos_iff, w.seen, and_iff_right w.pos]
-
-theorem det_base (w : c.Weighs X) :
-    d.P.base.det = c.P.base.det * (R.res X).det := by
-  rw [j.adds.det_base w.pos, w.seen]
 
 theorem seen_after (h : d.P.base.PosDef) :
     d.seen d.incl.anc = R.after (c.seen c.incl.anc) := by

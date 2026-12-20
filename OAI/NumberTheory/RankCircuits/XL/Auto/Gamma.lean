@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Principal
@@ -62,11 +63,6 @@ lemma GammaQ.conj_sgQ (γ : SG) {x : QG} {N : ℕ} (h : x ∈ GammaQ N) :
     sgQ γ * x * (sgQ γ)⁻¹ ∈ GammaQ N := by
   rw [mem_GammaQ, map_mul, map_mul, map_inv, irat_sgQ]
   exact Level.full_conj _ _ h
-
-lemma exists_GammaQ {P : GA → Prop} (h : ∀ᶠ g in 𝓝 1, P g) :
-    ∃ N, N ≠ 0 ∧ ∀ x ∈ GammaQ N, P (irat x) := by
-  obtain ⟨N,hN,e⟩ := Level.full_basis_ga.mem_iff.mp h
-  exact ⟨N,hN,fun _ hx => e hx⟩
 
 /-- Neighborhoods for the congruence topology at the identity matrix. -/
 def congrFilter : Filter QG :=

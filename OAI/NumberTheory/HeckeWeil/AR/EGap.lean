@@ -52,9 +52,6 @@ lemma eD1_comm (x y : X) : eD1 x y = eD1 y x := add_comm ..
 
 @[simp] lemma eD1_self (x : X) : eD1 x x = 0 := by simp [eD1]
 
-@[simp] lemma eD1_zero {x y : X} : eD1 x y = 0 ↔ x = y := by
-  simp [eD1, eGap_zero, ← le_antisymm_iff]
-
 lemma eGap_le_eD1 (x y : X) : eGap x y ≤ eD1 x y := le_self_add
 
 @[simp] lemma move_le_move_iff {x y : X} {s : ℝ} : move x s ≤ move y s ↔ x ≤ y := by

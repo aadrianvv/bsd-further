@@ -111,11 +111,6 @@ lemma map_tensorRight [Nonempty β] (Y : C.Ob) {f : α → β} (hf : Measurable 
   rw [tensorRight_eq_post, tensorRight_eq_post,
     post_map _ (Ob.continuous_whiskerEndRight _ _) hf]
 
-lemma const_tensorRight (X Y : C.Ob) (x : α) :
-    (const X.End x).tensorRight Y = const (X * Y).End x := by
-  rw [tensorRight_eq_post, post_const]
-
-
 lemma law_tensorLeft (Y : C.Ob) :
     (L.tensorLeft Y).law = ENNReal.ofReal Y.rk • L.law :=
   law_smul_of_rr _ (fun s ↦ by simp [rr_event, Arr.len_mul])
@@ -127,12 +122,6 @@ lemma map_tensorLeft [Nonempty β] (Y : C.Ob) {f : α → β} (hf : Measurable f
 
 variable {L} {f g : C.Arr} {U V : C.Cut}
 open Arr
-
-lemma Commutes.tensorRight [Nonempty β] {M : Label X.End β}
-    (h : L.Commutes M) (Y : C.Ob) :
-    (L.tensorRight Y).Commutes (M.tensorRight Y) := by
-  rw [tensorRight_eq_post, tensorRight_eq_post]
-  exact h.post (Ob.continuous_whiskerEndRight _ _)
 
 lemma Intertwines.tensorRight {M : Label Z.End α} (h : L.Intertwines M f)
     (hg : g :ₒ Y ⟶ W) :
@@ -208,40 +197,7 @@ lemma swap_tensorLeft (Y : C.Ob) :
     rw [proj_tensorRight, proj_tensorLeft]
     exact Ob.swap_nat_on (by wt) (L.on_proj _)⟩
 
-lemma tensor_same_apart (h : X.Apart Y) :
-    (L.tensorRight Y).Same (L.tensorLeft Y) := by
-  refine Same.mk' fun s _ ↦ ?_
-  have hc := (L.swap_tensorRight Y).comm s
-  rw [h.swap] at hc
-  rwa [id_comp (by wt), comp_id (by simp [h.eq])] at hc
 variable {L}
-
-lemma tensorRight_injective (hy : Y.rk ≠ 0) :
-    Function.Injective (fun L : Label X.End α ↦ L.tensorRight Y) := by
-  intro L M h
-  apply ext_proj'
-  intro s
-  have hh : L.proj s * Y.id = M.proj s * Y.id := by
-    rw [← proj_tensorRight, ← proj_tensorRight]
-    exact congrArg (fun J ↦ J.proj s) h
-  have p : (L.proj s).Par (M.proj s) := by wt
-  have := dist_eq_zero.mpr hh
-  rw [Arr.dist_mul_right p] at this
-  simpa [hy] using this
-
-
-lemma tensorLeft_injective (hy : Y.rk ≠ 0) :
-    Function.Injective (fun L : Label X.End α ↦ L.tensorLeft Y) := by
-  intro L M h
-  apply ext_proj'
-  intro s
-  have hh : Y.id * L.proj s = Y.id * M.proj s := by
-    rw [← proj_tensorLeft, ← proj_tensorLeft]
-    exact congrArg (fun J ↦ J.proj s) h
-  have p : (L.proj s).Par (M.proj s) := by wt
-  have := dist_eq_zero.mpr hh
-  rw [Arr.dist_mul_left _ p] at this
-  simpa [hy] using this
 
 end Label
 end OAI.NumberTheory.BSD.RADCOM

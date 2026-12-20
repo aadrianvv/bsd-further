@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Domain
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Koszul
@@ -29,10 +30,6 @@ lemma scalar_at (u : HMat ℕ) (a : KB) : algebraMap KB T.A a ∈ T.H (u-u) := b
 lemma comp_mem {u v w s t} (ht : t ∈ T.H (w-v)) (hs : s ∈ T.H (v-u)) :
     t*s ∈ T.H (w-u) := by
   simpa using T.mul_mem ht hs
-
-lemma mul_at {u v w s t} (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (w-v)) :
-    s*t ∈ T.H (w-u) := by
-  rw [mul_comm]; exact T.comp_mem ht hs
 
 end Tower
 
@@ -241,9 +238,6 @@ theorem RawEx.up_ex (h : F.RawEx) : F.up.Ex := h.rawLex.fills.ex h
 
 theorem RawLex.up_eqOn (h : F.RawLex) : F.up.EqOn F F.dom :=
   (F.fill.eqOn_over _).trans h.fill_eqOn
-
-theorem RawLex.lex (h : F.RawLex) (hd : Domain F.supp F.dom) : F.Lex :=
-  h.up_eqOn.symm.lex h.up_lex (Finset.Subset.refl _) h.subset_up hd
 
 theorem RawEx.ex (h : F.RawEx) (hd : Domain F.supp F.dom) : F.Ex :=
   h.rawLex.up_eqOn.symm.ex h.up_ex (Finset.Subset.refl _) h.subset_up hd

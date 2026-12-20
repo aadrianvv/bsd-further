@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: RMS recodings.
 public import OAI.NumberTheory.RankCircuits.Lantern.Reecho
@@ -51,11 +52,6 @@ lemma permActor_mt {f} (h : KeepsMT f) :
   have a (w) := e (satActor t r d w) (tile_satActor ..) (row_satActor ..)
   simp only [mtCast_apply,h.1,tile_satActor,a,seen_satActor]
   exact z.songbook.mt t s (tp.mono z.songbook.includes)
-
-lemma permActor_seed {f} (h : Keeps f) :
-    (z.permActor f z.seed).Near pressS z.seed := by
-  rw [z.seed_eq,Arena.Obj.Iso.map_add]
-  exact (z.permActor_mt h.1).add (z.permActor_ray h.2 (by brief) (by brief))
 
 variable {a b : Duet} (h : Adjacent a b)
 

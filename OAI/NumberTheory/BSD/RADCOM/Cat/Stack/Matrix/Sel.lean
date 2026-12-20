@@ -27,19 +27,9 @@ variable (f : ι → κ) (g : κ → η)
     (W.colsStack ι).pr i (W.sel f x) = (W.colsStack κ).pr (f i) x :=
   congr_apply (W.pr_sel f i) x
 
-@[simp] theorem scatter_inc_apply (i : ι) (x : C.El) :
-    W.scatter f ((W.colsStack ι).inc i x) = (W.colsStack κ).inc (f i) x :=
-  congr_apply (W.scatter_inc f i) x
-
 theorem pr_sel_assoc (i : ι) (a : C.Arr) :
     (W.colsStack ι).pr i ⊚ W.sel f ⊚ a = (W.colsStack κ).pr (f i) ⊚ a := by
   rw [← comp_assoc, pr_sel]
-
-@[simp] theorem sel_id : W.sel (_root_.id : ι → ι) = (W.cols ι).id :=
-  (W.colsStack ι).lift_pr
-
-@[simp] theorem scatter_id : W.scatter (_root_.id : ι → ι) = (W.cols ι).id :=
-  (W.colsStack ι).desc_inc_id
 
 @[simp] theorem sel_pack (x : κ → C.El) :
     W.sel f ((W.colsStack κ).pack x) = (W.colsStack ι).pack (fun i => x (f i)) := by
@@ -52,13 +42,6 @@ theorem sel_lift (X : C.Ob) (a : κ → C.Arr) :
   refine (W.colsStack ι).pr_ext ((W.sel_on f).comp ((W.colsStack κ).lift_on X a))
     ((W.colsStack ι).lift_on X _) (fun i => ?_)
   rw [pr_sel_assoc, Stack.pr_lift', Stack.pr_lift']
-  rfl
-
-theorem desc_scatter (X : C.Ob) (a : κ → C.Arr) :
-    (W.colsStack κ).desc X a ⊚ W.scatter f = (W.colsStack ι).desc X (fun i => a (f i)) := by
-  refine (W.colsStack ι).inc_ext (((W.colsStack κ).desc_on X a).comp (W.scatter_on f))
-    ((W.colsStack ι).desc_on X _) (fun i => ?_)
-  rw [comp_assoc, scatter_inc, Stack.desc_inc', Stack.desc_inc']
   rfl
 
 theorem sel_diag (X : C.Ob) (a : κ → C.Arr) :

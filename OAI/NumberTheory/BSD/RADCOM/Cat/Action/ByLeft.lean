@@ -42,10 +42,4 @@ instance : (F.byLeft A h).PP := by
   have := (F.byLeft A h).midExact_of_exactOn
   exact regPP _
 
-theorem cut_byLeft [D.Rectangle] (U) :
-    (F.byLeft A h).cut U = A.full * F.cut U := by
-  induction U using Cut.induction_sup with
-  | sup _ _ i j => rw [cut_sup, cut_sup, i, j, Cut.mul_sup_cut]
-  | single X U u => rwₒ [← Ob.im_incl u, cut_im, cut_im, arr_byLeft, Arr.im_mul, Ob.im_id]
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map

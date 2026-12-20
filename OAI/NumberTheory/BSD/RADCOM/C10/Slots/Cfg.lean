@@ -78,9 +78,5 @@ theorem actual_eq_zero (i : ι) : x.actual i = 0 ↔ x.value U = 0 := by
     (x.comp f).actual j = x.actual (f j) := by
   cases x <;> rfl
 
-@[simp] theorem isV_comp (f : κ → ι) : (x.comp f).IsV ↔ x.IsV := x.isV_map _ _
-
-@[simp] theorem isH_comp (f : κ → ι) : (x.comp f).IsH ↔ x.IsH := x.isH_map _ _
-
 end Cfg
 end OAI.NumberTheory.BSD.RADCOM.C10

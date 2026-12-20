@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Tripods
@@ -32,9 +33,6 @@ def site (n : Normal S) := n.f.site n.v
 
 /-- Agreement of both sites permits changing frames to take a cut. -/
 def Same (n m : Normal S) := n.site = m.site ∧ (-n).site = (-m).site
-
-lemma Same.symm {n m : Normal S} (h : Same n m) : Same m n :=
-  ⟨h.1.symm,h.2.symm⟩
 
 lemma Same.neg {n m : Normal S} (h : Same n m) : Same (-n) (-m) :=
   ⟨h.2, by simpa only [neg_neg] using h.1⟩

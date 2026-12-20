@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.Centering
@@ -34,9 +35,6 @@ def recover (x : ℍ) (n : ℕ) : Packet :=
 
 @[simp] lemma q_recover (x : ℍ) (n : ℕ) : (recover x n).q = x :=
   (exists_recover x n).choose_spec.1
-
-@[simp] lemma b_recover (x : ℍ) (n : ℕ) : (recover x n).b = 8 * ‖x‖ :=
-  (exists_recover x n).choose_spec.2.1
 
 lemma δ_recover_le (x : ℍ) (n : ℕ) : (recover x n).δ ≤ 1 / (n+1 : ℝ) :=
   (exists_recover x n).choose_spec.2.2.1

@@ -30,10 +30,6 @@ variable (N : ℕ) [NeZero N]
     res N (diagD u) = GL2.diagD (UnitHat.res N u) :=
   GL2.map_diagD (ZHat.res N) (UnitHat.val.toHomUnits u)
 
-@[simp] lemma res_scalar (u : UnitHat) :
-    res N (scalar u) = GL2.scalar (UnitHat.res N u) :=
-  GL2.map_scalar (ZHat.res N) (UnitHat.val.toHomUnits u)
-
 @[simp] lemma res_upper (u : ZHat) :
     res N (upper u) = GL2.upper (ZHat.res N u) :=
   GL2.map_upper (ZHat.res N) u

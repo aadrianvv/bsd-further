@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Matrix
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Reg
@@ -59,9 +60,6 @@ theorem shift (hu : Kernel W s c u) (h : W.Valid s A) :
 theorem mono (hu : Kernel W s c u) (h : W.Above s t) : Kernel W t c u := by
   simpa using hu.freeze (.zero h)
 
-theorem clamp (hu : Kernel W s c u) : Kernel W s c (u ⊓ c.full W) :=
-  hu.congr fun _ _ _ h => (inf_eq_left.mpr (hu.le h)).symm
-
 end Kernel
 
 namespace Term
@@ -88,13 +86,6 @@ theorem clamp (hu : Term W s c u) : Term W s c (u ⊓ c.full W) :=
 
 end Term
 
-
-theorem Kernel.comap (hu : Kernel W s d u) (hf : Mat W s c d f) :
-    Kernel W s c (fun t F A => (f t F A).comap (u t F A)) := by
-  obtain ⟨_, _, hg, e⟩ := hu
-  refine (hg.comp hf).kernel.congr ?_
-  intro _ _ _ h
-  rwₒ [ker_comp, e h]
 
 theorem Term.comap (hu : Term W s d u) (hf : Mat W s c d f) :
     Term W s c (fun t F A => (f t F A).comap (u t F A)) := by
@@ -163,15 +154,6 @@ theorem inf (hu : Kernel W s c u) (hv : Kernel W s c v) :
   change _ = u t F A ⊓ v t F A
   rwₒ [ker_pair, a h, b h]
 
-
-theorem box (hu : Kernel W s c u) (hv : Kernel W s d v) :
-    Kernel W s (c ⊞ d) (fun t F A =>
-      (c.X W t F A).box (d.X W t F A) (u t F A) (v t F A)) := by
-  obtain ⟨_, _, hf, a⟩ := hu
-  obtain ⟨_, _, hg, b⟩ := hv
-  refine (hf.plus hg).kernel.congr ?_
-  intro _ _ _ h
-  rw [ker_plus, (hf.on h).src, (hg.on h).src, a h, b h]
 
 end Kernel
 
@@ -272,16 +254,6 @@ theorem wall (hu : Term W s c u) {p : Wall ℤ}
     (h : W.Test s t F A) (hp : W.Step t p) :
     ((c.grid W t).d F p A).map (u t F A) ≤ u t F (A + p.wt) :=
   hu.arrow (h.wall hp)
-
-theorem mark (hu : Term W s c u) (h : W.Test s t F A)
-    (hb : W.k.Allows t B) {z} (hz : z ∈ T.H B) :
-    ((c.grid W t).mark F B A z).map (u t F A) ≤ u t F (A + B) :=
-  hu.arrow (h.mark hb hz)
-
-theorem res (hu : Term W s c u) (h : W.Test s t F A)
-    (hg : W.IsFace (t \ s) G) (hr : G.Refines F) :
-    ((c.grid W t).res F G A).map (u t F A) ≤ u t G A :=
-  hu.arrow (h.res hg hr)
 
 end Term
 

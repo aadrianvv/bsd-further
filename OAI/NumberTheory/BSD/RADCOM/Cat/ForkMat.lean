@@ -95,13 +95,6 @@ theorem neg_mat (s t : C.Fork) (a b c d : C.Arr) :
   rw [neg_apply, mat_apply, mat_apply, ← zip_neg, neg_add, neg_add]
   simp only [neg_apply]
 
-theorem mat_sub (h : s.Fits t a b c d) (h' : s.Fits t a' b' c' d') :
-    s.mat t a b c d - s.mat t a' b' c' d' =
-      s.mat t (a-a') (b-b') (c-c') (d-d') := by
-  change s.mat t a b c d + -_ = _
-  rwₒ [neg_mat, mat_add h]
-  rfl
-
 theorem mat_zero (s t : C.Fork) :
     s.mat t (s.left.zero t.left) (s.right.zero t.left)
       (s.left.zero t.right) (s.right.zero t.right) = s.total.zero t.total := by
@@ -238,10 +231,6 @@ theorem eq_mat_iff (hf : f :ₒ s.total ⟶ t.total) (h : s.Fits t a b c d) :
   constructor
   · rintro rfl; exact ⟨entry00 h, entry01 h, entry10 h, entry11 h⟩
   · rintro ⟨rfl, rfl, rfl, rfl⟩; exact (mat_eta hf).symm
-
-theorem mat_inj (h : s.Fits t a b c d) (h' : s.Fits t a' b' c' d') :
-    s.mat t a b c d = s.mat t a' b' c' d' ↔ a = a' ∧ b = b' ∧ c = c' ∧ d = d' := by
-  rwₒ [eq_mat_iff _ h', entry00 h, entry01 h, entry10 h, entry11 h]
 
 end Fork
 end OAI.NumberTheory.BSD.RADCOM.Sheet

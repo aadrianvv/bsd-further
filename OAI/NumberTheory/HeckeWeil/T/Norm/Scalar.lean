@@ -67,11 +67,6 @@ lemma mv_eq_mulVec [Fintype X] (A : Matrix Y X K) (T : X → K) :
   let := Fintype.ofFinite X
   rw [mv_eq_mulVec, Matrix.one_mulVec]
 
-lemma mul_mv [Finite X] [Fintype Y] (B : Matrix Z Y K) (A : Matrix Y X K) (T) :
-    mv (B * A) T = mv B (mv A T) := by
-  let := Fintype.ofFinite X
-  simp_rw [mv_eq_mulVec, Matrix.mulVec_mulVec]
-
 @[simp] lemma mv_single [Finite X] [DecidableEq X] (A : Matrix Y X K) (x) (a) (y) :
     mv A (Pi.single x a) y = A y x * a := by
   let := Fintype.ofFinite X

@@ -84,14 +84,6 @@ theorem comm (b : v.Lat A B) : W.Comm A B := by
   obtain ⟨_,_,h⟩ := b
   exact h.comm
 
-theorem meet (b : v.Lat A B) (c : v.Lat A C) : v.Lat A (W.meet B C) := by
-  obtain ⟨_,_,h,k⟩ := b.common c
-  exact (h.meet k).lat
-
-theorem join (b : v.Lat A B) (c : v.Lat A C) : v.Lat A (W.join B C) := by
-  obtain ⟨_,_,h,k⟩ := b.common c
-  exact (h.join k).lat
-
 end Lat
 
 section
@@ -112,11 +104,6 @@ theorem latticeOf_sup :
     ((v.bound_latticeOf p a U).join (v.bound_latticeOf p a V))).mp
   rwₒ [(v.bound_latticeOf p a U).latticeCut_join (v.bound_latticeOf p a V),
     latticeCut_latticeOf, latticeCut_latticeOf, latticeCut_latticeOf]
-
-theorem gap_latticeOf :
-    W.formGap (v.latticeOf l u A U) (v.latticeOf l u A V) = W.charge.gap U V := by
-  rwₒ [← (v.bound_latticeOf p a U).gap_latticeCut (v.bound_latticeOf p a V),
-    latticeCut_latticeOf, latticeCut_latticeOf]
 
 end
 
@@ -191,10 +178,6 @@ theorem panel_eq_modif (p : l ≤ u) :
     v.panel l u A X =
       v.modif (u-l) (v.shift u A) (v.spec (u-l) (v.shift u A) X) := by
   rw [panel, latticeOf_eq_modif, x.winSpec_eq_spec p]
-
-theorem panel_shift (p : l ≤ u) (w : W.Place) (t) :
-    v.panel l u (w.shift t A) X = w.shift t (v.panel l u A X) := by
-  rw [panel, x.winSpec_shift p, latticeOf_shift, panel]
 
 theorem latticeCut_panel (p : l ≤ u) :
     v.latticeCut l u A (v.panel l u A X) = v.winSpec l u A X :=

@@ -94,9 +94,6 @@ lemma ext_tensR (hs : Fresh F.supp S) :
   (h.ext_iso (x.sound_tensL h.kClosed hf) (x.sound_tensR h.kClosed hf)
     rfl (F.tens_iso X) hs).symm.trans (h.ext_tensL hf x hs)
 
-lemma gram_tensL (W) : (F.tensL X).gram Y ν W = r • F.gram Y ν W :=
-  gram_smul (fun _ => h.ext_tensL hf x) _
-
 lemma gram_tensR (W) : (F.tensR X).gram Y ν W = r • F.gram Y ν W :=
   gram_smul (fun _ => h.ext_tensR hf x) _
 
@@ -115,23 +112,10 @@ lemma gram_left_tens (hg : G.Act) (hu : U ∈ G.dom)
   exact h.gram_iso (hh.slice j.supp_left n) ht rfl
     ((j.slice_left hg hu).isoOn.iso Set.inter_subset_right) W
 
-lemma gram_right_tens (hf : F.Act) (hw : W ∈ F.dom)
-    (ht : (G.tensL (F.obj W)).Sound P) (hu : U.On G.supp) :
-    (H.gram Y ν (W+U)).onSet G.supp = (G.tensL (F.obj W)).gram Y ν U := by
-  have n := ht.nonempty.mono (j.subset_slice_right ht.toWidths hw)
-  rw [add_comm, ← h.gram_slice hh j.supp_right n hu]
-  exact h.gram_iso (hh.slice j.supp_right n) ht rfl
-    ((j.slice_right hf hw).isoOn.iso Set.inter_subset_right) U
-
 lemma gram_left (hf : F.Sound P) (hg : G.Act) (hw : W.On F.supp) (hu : U ∈ G.dom)
     (x : Pen.Scaler P ν (G.obj U) r) :
     (H.gram Y ν (W+U)).onSet F.supp = r • F.gram Y ν W := by
   rw [h.gram_left_tens j hh hg hu (x.sound_tensR h.kClosed hf) hw, h.gram_tensR hf x]
-
-lemma gram_right (hf : F.Act) (hg : G.Sound P) (hw : W ∈ F.dom) (hu : U.On G.supp)
-    (x : Pen.Scaler P ν (F.obj W) r) :
-    (H.gram Y ν (W+U)).onSet G.supp = r • G.gram Y ν U := by
-  rw [h.gram_right_tens j hh hf hw (x.sound_tensL h.kClosed hg) hu, h.gram_tensL hg x]
 
 end Tests.Tuned
 end OAI.NumberTheory.BSD.RADCOM

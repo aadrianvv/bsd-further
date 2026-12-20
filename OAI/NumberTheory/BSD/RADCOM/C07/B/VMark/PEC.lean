@@ -108,12 +108,6 @@ omit [T.CoreBridge] in
 lemma Valid.event_mem (hv : v.Valid y c K) (hD : D ∈ e.tail (y ∪ z) B m) :
     D ∈ e.tail (v.y ∪ z) B m := by rwa [hv.y_eq]
 
-omit [T.CoreBridge] in
-lemma Valid.event_mem_dp (hv : v.Valid y c K) (hD : D.DP (y ∪ z))
-    (hl : e.Legal B m D) :
-    D ∈ e.tail (v.y ∪ z) B m :=
-  hv.event_mem (hD.mem_dpHull hl)
-
 lemma EventCuts.quotient (h : v.EventCuts y z c m) (he : e.Valid B m.s) (w) :
     (v.eventQ z B w m e).Fine :=
   (h.pec he w).quotient

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Slot
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Weave.Defs
@@ -63,8 +64,6 @@ scoped[OAI.NumberTheory.BSD.RADCOM.Split] infix:50 " ♢ " => OAI.NumberTheory.B
 
 @[wt 1, symm] theorem Apart.symm {x : V.Patch X} {y : V.Patch Y} (d : x ♢ y) : y ♢ x :=
   Disjoint.symm d
-
-theorem Apart.disjoint {x : V.Patch X} {y : V.Patch Y} (d : x ♢ y) : Disjoint x.set y.set := d
 
 def join (x : V.Patch X) (y : V.Patch Y) (d : x ♢ y) : V.Patch (X * Y) where
   set := x.set ∪ y.set

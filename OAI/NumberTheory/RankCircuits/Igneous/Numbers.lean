@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: added Horizon trigger.
 public import OAI.NumberTheory.RankCircuits.ScaleSeq
@@ -43,35 +44,25 @@ theorem JN_cast : (JN : ℝˢ) = J := QN_cast ..
 /-- Row reserve per group. -/
 @[trop_unfold] abbrev copies : ℝˢ := Q 450
 abbrev copiesN : ℕˢ := QN 450
-theorem copiesN_cast : (copiesN : ℝˢ) = copies := QN_cast ..
 
 /-- Basic marker dimension. -/
 @[trop_unfold] abbrev m : ℝˢ := Q 500 ^ 1000
 abbrev mN : ℕˢ := powerN 500 1000
-theorem mN_cast : (mN : ℝˢ) = m := powerN_cast ..
 
 /-- Mask budget scale. -/
 @[trop_unfold] abbrev breadth : ℝˢ := Q 500 ^ 5
 abbrev breadthN : ℕˢ := powerN 500 5
-theorem breadthN_cast : (breadthN : ℝˢ) = breadth := powerN_cast ..
 
 /-- Signal buffer in ramp/MS marker shear. -/
 @[trop_unfold] abbrev noiseCut : ℝˢ := Q 0 ^ 10
-abbrev noiseCutN : ℕˢ := powerN 0 10
-theorem noiseCutN_cast : (noiseCutN : ℝˢ) = noiseCut := powerN_cast ..
 
 /-- Bound for scores of seeds/ignitions. -/
 @[trop_unfold] abbrev seedCap : ℝˢ := Q 1000
-abbrev seedCapN : ℕˢ := QN 1000
-theorem seedCapN_cast : (seedCapN : ℝˢ) = seedCap := QN_cast ..
 
 /-- Carrier bit-length in main slots (n). -/
 @[trop_unfold] abbrev pencilWidth : ℝˢ := Q 1000000000
 abbrev pencilWidthN : ℕˢ := QN 1000000000
 theorem pencilWidthN_cast : (pencilWidthN : ℝˢ) = pencilWidth := QN_cast ..
-
-/-- Frame-entry allowance. -/
-@[trop_unfold] abbrev frameCap : ℝˢ := Q 700
 
 /-- Long clock range allowance. -/
 @[trop_unfold] abbrev clockCap : ℝˢ := W ^ 4
@@ -170,16 +161,6 @@ attribute [trop_nat_chain expJ] expJ_gap
 /-- Working fine accuracy (with depth exponent 4). -/
 @[trop_unfold] abbrev S : ℝˢ := expJ 3
 
-theorem log_shearBase : hlog shearBase = U ^ 5120 := log_expU _
-theorem log_columnBase : hlog columnBase = U ^ 6144 := log_expU _
-theorem log_S : hlog S = J ^ 4 := log_expJ _
-
-example : 1 ≺ₐ[columnBase] S := by trop
-example : 1 ≺ₐ[W] m := by trop
-
-example : (0 : ℝˢ) < WN := by trop
-example : 1 ≺ₐ[gS.v] pencilWidth := by trop
-
 end OAI.NumberTheory.RankCircuits.Igneous
 
 namespace OAI.NumberTheory.RankCircuits.Igneous
@@ -198,7 +179,5 @@ open NSA Growth ScaleSeq
     · trop [logHorizonCore_pos]
   have p : 0 < hexp logHorizonCore := by standardize; exact Real.exp_pos _
   trop [horizonH_bounds]
-
-example : BelowHorizon (expU 1024) := by trop
 
 end OAI.NumberTheory.RankCircuits.Igneous

@@ -38,10 +38,6 @@ theorem val_mul (hs : P.LFrame L s) (ht : P.LFrame M t) (hu : P.LFrame N u)
     P.val s u (g * f) = P.val t u g * P.val s t f := by
   rw [val, P.readVal_mul hs ht hu hf hg, map_mul]; rfl
 
-theorem commute_val (s t s' t' : P.aff.Fn) (f g : X.Fn) :
-    Commute (P.val s t f) (P.val s' t' g) :=
-  (Commute.all ..).map P.act
-
 theorem commute_act (a b : P.A) : Commute (P.act a) (P.act b) :=
   (Commute.all ..).map P.act
 
@@ -135,14 +131,4 @@ theorem mat_twist (he : P.Frame U e) (he' : P.Frame V e') (hf : f ∈ U.hom V)
 
 end Op
 
-section Pi
-
-variable {Ω : Type} (x : Ω → X (LR.of k k)) (act : (Ω → k) →ₐ[k] W.End)
-
-theorem pi_mat {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-    {U : Bundle X ι} {V : Bundle X κ} {f : Matrix κ ι X.Fn} (hf : f ∈ U.hom V) (i : κ) (j : ι) :
-    (piOp x act).mat (piFrame x U) (piFrame x V) f i j = act (fun ω => f i j (x ω)) :=
-  congrArg act (funext (pi_readMat x hf i j))
-
-end Pi
 end OAI.NumberTheory.BSD.RADCOM.C11

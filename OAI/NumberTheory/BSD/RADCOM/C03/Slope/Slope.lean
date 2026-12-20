@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Law
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Sorted
@@ -77,13 +78,6 @@ lemma put (t) : D.slope.put t = D.H t - D.score t u := h.data.2.1 t
 lemma mass : D.slope.mass = len u := h.data.2.2.1
 
 lemma moment : D.slope.moment = D.deg u := h.data.2.2.2
-
-lemma lower_iff_opt : D.slope.Lower t ↔ D.Opt t u := by
-  rw [SLaw.lower_iff, h.put, sub_eq_zero, eq_comm, Opt, and_iff_right h.top]
-
-lemma upper_iff_opt : D.slope.Upper t ↔ D.Opt t ⊥ := by
-  rw [SLaw.upper_iff, h.call, Opt, and_iff_right h.bot, score, LenZero.len_bot,
-    h.deg_bot, mul_zero, sub_zero, eq_comm]
 
 lemma lower_iff :
     D.slope.Lower t ↔

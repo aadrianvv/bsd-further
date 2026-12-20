@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Flight.Basic
@@ -42,12 +43,6 @@ lemma push_push (f : S → S') (d : ℝ) (g : S' → S'') (c : ℝ) :
   · exact fun _ => (mul_assoc ..).symm
   · intro; rfl
 
-lemma push_id_one : D.push id 1 = D := by
-  apply extmk
-  · exact D.loc.map_id
-  · exact fun _ => one_mul _
-  · intro; rfl
-
 lemma move_eq_push (f : S → S') : D.move f = D.push f 1 := by
   apply extmk
   · rfl
@@ -58,23 +53,12 @@ lemma push_move (f : S → S') (g : S' → S'') (d : ℝ) :
     (D.move f).push g d = D.push (g ∘ f) d := by
   rw [move_eq_push, push_push, mul_one]
 
-lemma move_push (f : S → S') (g : S' → S'') (d : ℝ) :
-    (D.push f d).move g = D.push (g ∘ f) d := by
-  rw [move_eq_push, push_push, one_mul]
-
 section push
 
 variable (f : S → S') (d : ℝ)
 
 lemma push_supp : (D.push f d).loc.supp = f '' D.loc.supp :=
   D.loc.supp_map f
-
-lemma push_congr {f g : S → S'} (h : Set.EqOn f g D.loc.supp) :
-    D.push f d = D.push g d := by
-  apply extmk
-  · exact D.loc.map_congr h
-  · intro; rfl
-  · intro; rfl
 
 lemma push_map (g : A → B) :
     (D.map g).push f d = (D.push f d).map g := rfl
@@ -104,14 +88,6 @@ lemma push_atom {X : Type} [Finite X] (s : S) (w : X → ℝ) (g : X → A) :
   · intro; rfl
   · intro; rfl
 
-lemma push_pure (a : A) :
-    (Flight.pure a).push f d = Flight.pure a := by
-  apply extmk
-  · ext
-    exact iff_of_true (fun _ _ => True.intro) True.intro
-  · exact fun _ => mul_zero _
-  · intro; rfl
-
 variable {I : Type} [Fintype I]
 
 lemma push_family {T : I → Type} (D : ∀ i, Flight S (T i)) :
@@ -121,10 +97,6 @@ lemma push_family {T : I → Type} (D : ∀ i, Flight S (T i)) :
   · intro x
     exact Finset.mul_sum ..
   · intro; rfl
-
-lemma push_pi [CommMonoid A] (D : I → Flight S A) :
-    (pi D).push f d = pi (fun i => (D i).push f d) := by
-  rw [pi, pi, push_map, push_family]
 
 variable {R T K : Type} (D : Flight S (R → K))
 

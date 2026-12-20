@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -33,9 +34,6 @@ theorem Mark.add (h : Mark ε x) (k : Mark ε y) : Mark ε (x+y) := by
 theorem Mark.neg (h : Mark ε x) : Mark ε (-x) := by
   obtain ⟨n,m,rfl⟩ := h
   exact ⟨m,n,by cash⟩
-
-theorem Mark.sub (h : Mark ε x) (k : Mark ε y) : Mark ε (x-y) := by
-  rw [sub_eq_add_neg]; exact h.add k.neg
 
 theorem Mark.trans (h : Mark ε x) (k : Mark x y) : Mark ε y := by
   obtain ⟨n,m,rfl⟩ := h

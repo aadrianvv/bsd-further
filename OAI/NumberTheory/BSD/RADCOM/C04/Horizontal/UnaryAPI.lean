@@ -77,23 +77,6 @@ theorem neutral_unary : W.Neutral (W.unary t w) :=
 
 @[simp] theorem d_unary : W.d (W.unary t w) = 0 := (W.neutral_unary ..).eq
 
-@[simp] theorem unary_eq_zero : W.unary t w = 0 ↔ w ≤ 0 := by
-  constructor
-  · intro h
-    have hw : w ≤ W.r (W.unary t w) := by simp
-    rwa [h, W.r_zero] at hw
-  · intro h
-    exact (W.bundle_unary ..).eq_zero ((W.r_unary ..).trans (max_eq_right h))
-
-theorem unary_apart {t t' w w' : ℝ} (hne : t ≠ t') :
-    (W.unary t w).Apart (W.unary t' w') :=
-  Ob.tag_apart _ _ hne
-
-theorem eta_unary_apart {t t' w w' : ℝ} (hne : t ≠ t') :
-    (W.η.ob (W.unary t w)).Apart (W.η.ob (W.unary t' w')) := by
-  rw [unary, unary, W.η.ob_tagT, W.η.ob_tagT]
-  exact Ob.tag_apart _ _ hne
-
 variable {V : Coh} [V.Coords]
 
 theorem Map.unary {W : Coh} [W.Coords] (F : W.Map V) [F.Coords] (t w : ℝ) :
@@ -133,21 +116,8 @@ theorem unaryTag_on : W.unaryTag t t' w :ₒ W.unary t w ⟶ W.unary t' w := by 
 @[wt] theorem iso_unaryTag : (W.unaryTag t t' w).Iso := by
   unfold unaryTag; wt
 
-@[simp] theorem unaryTag_self : W.unaryTag t t w = (W.unary t w).id := by
-  rw [unaryTag, (W.iso_unaryIn ..).comp_inv, tgt_unaryIn]
-
 @[simp] theorem unaryTag_unaryIn : W.unaryTag t t' w ⊚ W.unaryIn t w = W.unaryIn t' w := by
   rwₒ [unaryTag, Arr.comp_assoc, (W.iso_unaryIn ..).inv_comp, Arr.comp_id]
-
-theorem unaryTag_comp (t t' t'' w : ℝ) :
-    W.unaryTag t' t'' w ⊚ W.unaryTag t t' w = W.unaryTag t t'' w := by
-  change _ ⊚ (W.unaryIn _ _ ⊚ _) = _
-  rwₒ [← Arr.comp_assoc, unaryTag_unaryIn]
-  rfl
-
-theorem Map.unaryTag {W : Coh} [W.Coords] (F : W.Map V) [F.Coords] (t t' w : ℝ) :
-    F.c.arr (W.unaryTag t t' w) = V.unaryTag t t' w := by
-  rwₒ [Coh.unaryTag, Coh.unaryTag, F.c.arr_compT, F.c.arr_invT, F.unaryIn, F.unaryIn]
 
 end Coh
 end OAI.NumberTheory.BSD.RADCOM

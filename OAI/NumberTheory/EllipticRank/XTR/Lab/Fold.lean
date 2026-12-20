@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Bay
 public import OAI.NumberTheory.RankCircuits.NSA.Step
@@ -85,9 +86,6 @@ variable {a : HFin n → E.Ray} {path : ℕˢ → E.Ray}
 
 def mask {α : Type*} [Zero α] (a : HFin n → α) (j : ℕˢ) (i : HFin n) :=
   if hval i < j then a i else 0
-
-theorem mask_all {α : Type*} [Zero α] (a : HFin n → α) : mask a n = a := by
-  ext i; rw [mask, ite_eq_left (by standardize; omega)]
 
 theorem clip (h : Fold p a path) (j : ℕˢ) : Fold p (mask a j) (fun i => path (min i j)) where
   leg := by have l : Legal a := h.leg; unfold mask; legal

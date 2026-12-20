@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Rank.On.Bounds
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Defs
@@ -14,10 +15,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet
 open Set Filter OAI.NumberTheory.HeckeWeil.AR
 
 variable {C : Sheet} {U V : C.Cut}
-
-theorem Charge.isValOn (q : C.Charge) (h : U ≤ V) (hm : MonotoneOn q (Icc U V)) :
-    IsValOn U V q :=
-  ⟨h,hm,fun _ _ => q.val ..⟩
 
 theorem Cut.isRankOn [C.Length] [C.Complete] (h : U ≤ V) : IsRankOn U V len :=
   .of_metric (.ofLen h) (.ofCC ..)

@@ -136,15 +136,6 @@ lemma div (hf : Weak N k f) (hg : Weak N l g) (hne : ∀ z, g z ≠ 0) :
   rw [div_eq_mul_inv, sub_eq_add_neg]
   exact hf.mul (hg.inv hne)
 
-lemma zpow (hf : Weak N k f) (n : ℤ) (hne : ∀ z, f z ≠ 0) :
-    Weak N (k * n) (f ^ n) := by
-  cases n with
-  | ofNat n => simpa using hf.pow n
-  | negSucc n =>
-    rw [zpow_negSucc]
-    convert! (hf.pow (n+1)).inv (fun z => pow_ne_zero _ (hne z)) using 1
-    exact mul_neg k ((n+1 : ℕ) : ℤ)
-
 lemma mkSlow (h : InvAt k Γ(N) f) (hd : MDiff f)
     (hs : ∀ γ : SL(2, ℤ), Slow (f ∣[k] γ)) : Weak N k f :=
   ⟨h, hd, fun γ => (hs γ).expands (period_of_gamma (h.slash_SL γ)) (hd.slash k γ)⟩
@@ -182,9 +173,6 @@ def bundleCusp (h : InvAt k Γ f) (hd : MDiff f) (hb : Decays k f) : CuspForm Γ
 
 lemma Bounded.infty (hb : Bounded k f) : IsBoundedAtImInfty f := by
   simpa only [SlashAction.slash_one] using hb 1
-
-lemma Decays.bounded (hb : Decays k f) : Bounded k f :=
-  fun γ => (hb γ).isBoundedAtImInfty
 
 lemma Bounded.weak [NeZero N] (hb : Bounded k f) (h : InvAt k Γ(N) f) (hd : MDiff f) :
     Weak N k f where
@@ -238,9 +226,6 @@ lemma act_mul (k l : ℤ) (α : Deck N) (f g : ℍ → ℂ) :
 
 lemma act_div (k l : ℤ) (α : Deck N) (f g : ℍ → ℂ) :
     act (k - l) α (f / g) = act k α f / act l α g := div_slash_SL2 ..
-
-lemma act_add (k : ℤ) (α : Deck N) (f g : ℍ → ℂ) :
-    act k α (f + g) = act k α f + act k α g := SlashAction.add_slash ..
 
 lemma act_sub (k : ℤ) (α : Deck N) (f g : ℍ → ℂ) :
     act k α (f - g) = act k α f - act k α g := by

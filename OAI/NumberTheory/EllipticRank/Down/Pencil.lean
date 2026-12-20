@@ -54,9 +54,6 @@ lemma meetOn_mem {Y : I → V.Sub} {s : IPred I} {x : V.El ⊤}
 @[simp] lemma meetOn_full (Y : I → V.Sub) : meetOn Y IPred.fullP = meet Y := by
   simp [meetOn]
 
-@[simp] lemma meetOn_empty (Y : I → V.Sub) : meetOn Y IPred.emptyP = ⊤ := by
-  simp [meetOn]
-
 end Obj.Sub
 
 namespace Pencil

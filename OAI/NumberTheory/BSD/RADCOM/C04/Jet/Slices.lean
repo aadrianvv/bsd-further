@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Slot
 
@@ -75,14 +76,6 @@ lemma mask_mul [Fintype n] (A : Matrix m n K) (S) (B : Matrix n p K) :
   · rfl
   · simp
 
-lemma mask_mask (A : Matrix m n K) (S R) :
-    mask (mask A S) R = mask A (S ∩ R) := by
-  classical
-  rw [inter_comm]
-  ext
-  simp only [mask_apply, mem_inter_iff, ite_and]
-
-
 lemma mask_pos (A : Matrix m n K) {S i} (hi : i ∈ S) : mask A S i = A i :=
   (mask_apply ..).trans (ite_eq_left hi)
 
@@ -91,21 +84,11 @@ lemma mask_neg (A : Matrix m n K) {S i} (hi : i ∉ S) : mask A S i = 0 :=
 
 lemma mask_empty (A : Matrix m n K) : mask A ∅ = 0 := by ext; simp [mask_apply]
 
-lemma mask_univ (A : Matrix m n K) : mask A univ = A := by ext; simp [mask_apply]
-
 lemma mask_compl (A : Matrix m n K) (S) : mask A S + mask A Sᶜ = A := by
   ext i j
   by_cases h : i ∈ S <;> simp [mask_apply, h]
 
 variable [Fintype n] [DecidableEq n]
-
-open scoped Classical in
-lemma mul_mask_one (A : Matrix m n K) (S i j) :
-    (A * mask (1 : Matrix n n K) S) i j = if j ∈ S then A i j else 0 := by
-  rw [Matrix.mul_apply, Finset.sum_eq_single_of_mem j (by simp)]
-  · rw [mask_apply]; split <;> simp
-  intro k _ hk
-  rw [mask_apply]; split <;> simp [hk]
 
 variable {B : Matrix n n K}
 
@@ -187,11 +170,6 @@ lemma row_univ (hA : ∀ i, IsUnit (A i)) : s.row A univ = ⊤ :=
 lemma row_inter (hA : ∀ i, IsUnit (A i)) (U V) :
     s.row A (U ∩ V) = s.row A U ⊓ s.row A V :=
   rs_inter (s.prod_isUnit hA) (s.ages ⁻¹' U) _
-
-lemma finrank_row (hA : ∀ i, IsUnit (A i)) (U) :
-    Module.finrank K (s.row A U) = Nat.card (s.ages ⁻¹' U) :=
-  finrank_rs (s.prod_isUnit hA) _
-
 
 lemma row_le (hB : ∀ i, IsUnit (B i))
     (h : ∀ x y : s.idx, s.ages x ∈ U →

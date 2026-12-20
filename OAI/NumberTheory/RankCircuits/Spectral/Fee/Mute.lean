@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Prox
@@ -32,9 +33,6 @@ theorem mute_zero : Mute S (0 : Loss V) := by
   focus_sum; intro; exact le_rfl
 
 namespace Mute
-
-lemma mono (h : Mute S L) (g : S ⊆ T) : Mute T L :=
-  fun _ _ _ d => h _ _ _ fun _ hi => d _ (g hi)
 
 lemma add (h : Mute S L) (g : Mute S M) : Mute S (L+M) := by
   intro w X Y d

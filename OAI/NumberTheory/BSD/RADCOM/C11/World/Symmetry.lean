@@ -48,7 +48,6 @@ include h
 
 theorem pack_base (m) : (r.pack m).base = X := (h.pack m).eta
 theorem blank_base : r.blank.base = X := h.pack_base .blank
-theorem H_base (p) : (r.H p).base = X := h.pack_base (.H p)
 
 variable [D.Strict]
 variable (m : I → WaveMode G ι P)

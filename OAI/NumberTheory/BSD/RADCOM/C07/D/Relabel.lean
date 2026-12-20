@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.D.Phase
@@ -66,11 +67,6 @@ theorem relabel_integral_piece (i : Intensity G) (B : Box)
 end Intensity
 
 namespace PhaseRF
-
-theorem IsHom.relabel {F F' : PhaseRF W P G} {f} (h : F.IsHom F' f) :
-    (F.relabel r).IsHom (F'.relabel r) f where
-  fam := h.fam
-  proj B w _ hm := h.proj B w (r.measurable hm)
 
 variable {F : PhaseRF W P G}
 

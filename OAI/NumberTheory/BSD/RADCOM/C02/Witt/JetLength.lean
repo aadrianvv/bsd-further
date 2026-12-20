@@ -130,10 +130,6 @@ lemma Value.attain (hx : Value σ j x a) : Attain p a := by
   have := (Attain.of_point hn hx).phi (-j)
   rwa [← mul_assoc, zpow_neg, inv_mul_cancel₀ (W.qpow_pos _ _).ne', one_mul] at this
 
-lemma Value.mul (hx : Value σ j x a) (hy : Value σ j y b) :
-    Value σ j (x * y) (a + b) := by
-  rw [Value, map_mul, norm_mul, hx, hy, mul_add, neg_add, exp_add]
-
 lemma Value.pow (hx : Value σ j x a) (n : ℕ) : Value σ j (x^n) (a*n) := by
   rw [Value, map_pow, norm_pow, hx, ← Real.exp_nat_mul]
   congr 1; ring

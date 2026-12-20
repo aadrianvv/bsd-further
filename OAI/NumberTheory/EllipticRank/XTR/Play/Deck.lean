@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Play.Atom
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Fold
@@ -79,7 +80,6 @@ theorem Plays.score_at (p : d.Plays) (b q s) {j} (h : j ≤ N) :
 @[internal] def twin (t : Tok) : Tok := ★((t.1,!t.2))
 
 @[simp] theorem twin_pair (n s) : twin (ipair n s) = ipair n (rev s) := by standardize; rfl
-@[simp] theorem twin_twin (t) : twin (twin t) = t := by standardize; simp
 
 theorem duo (d : Deck E) (t) : d.bay.Wave (d.tok t) (d.tok (twin t)) := by
   rw [show t = ipair (ifst t) (isnd t) by standardize; rfl,twin_pair]

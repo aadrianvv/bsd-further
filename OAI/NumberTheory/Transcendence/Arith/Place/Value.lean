@@ -64,8 +64,6 @@ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
 
 @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
 
-@[simp] lemma valToReal_one : v.valToReal 1 = 1 := by simp [valToReal]
-
 @[simp] lemma valToReal_exp (n : ℤ) : v.valToReal (exp n) = v.step ^ n :=
   toNNReal_exp v.one_lt_step_nn.ne_zero n
 

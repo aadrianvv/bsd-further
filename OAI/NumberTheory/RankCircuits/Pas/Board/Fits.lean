@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Load
 
@@ -72,11 +73,6 @@ lemma hpFree.tick {f : S ⟶ᵢ fixed ℝ} (hf : hpFree x f) :
   intro s a; dsimp only; rw [hf]
 
 end
-
-lemma hpFree.fits {x : HP S A} {f : S ⟶ᵢ B} (hf : hpFree x f) (M : S ⟶ᵢ zMat A) :
-    Fits (hpVary x M) f f := by
-  standardize with hf
-  exact fun _ _ h => hf.fiber (x.fiber_of_vary_ne M h)
 
 lemma hpFree.fits_inf {x : HP S A} {f : S ⟶ᵢ B} (hf : hpFree x f) (P : zMat A) :
     Fits (hpInf x P) f f := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Assembly.Exhaust
@@ -34,11 +35,6 @@ def Slip (W : Param → V.Pt) : Prop :=
 
 theorem Sheet.short (s : Sheet r W) : Short r W :=
   fun p q => AlmostEq.le (s p q)
-
-theorem Sheet.slip (s : Sheet r W) : Slip W := by
-  intro p q k
-  apply ((s _ _).eq (s _ _)).mp
-  simp
 
 namespace Short
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Lesson.Pair
 
@@ -85,16 +86,7 @@ lemma L₀_iff : L₀ s f ↔ On s f :=
 lemma L₀_sub (e : s ⊆ t) (l : L₀ s f) : L₀ t f :=
   L₀_iff.mpr ((L₀_iff.mp l).mono e)
 
-lemma H₀_right_sub (h : τ.Good A) (d : Disjoint τ.roots t)
-    (e : s ⊆ t) (l : L₀ s f) :
-    Hw τ A t f = H₀ s f :=
-  (H₀_right h d (L₀_sub e l)).trans (H₀_subset e l)
-
 variable {I : Type} {X : I → Type} {x : ∀ i, Station E.C (X i)} (w : E.Batch x)
-
-lemma H₀_batch [Finite I] (l : L₀ w.roots f) :
-    H₀ w.roots f = (start w.roots).H (tap w.sym) f :=
-  H_congr (good_roots ..) (w.good _) l (.le (w.to_roots _)) (.le (w.from_roots _))
 
 lemma Hw_batch [Finite I] (h : τ.Good A) (d : Disjoint τ.roots w.roots)
     (l : Lw τ A w.roots f) :

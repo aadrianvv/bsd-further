@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Proj
 public import Mathlib.RingTheory.PowerSeries.Inverse
@@ -152,9 +153,5 @@ theorem map_arc_of_z (f : A⟦X⟧ →+* B) (P : E.Proj B)
 @[simp] theorem map_map_arc (f : A →+* B) :
     (E.arc A).map (PowerSeries.map f) = E.arc B :=
   E.map_arc_of_z _ _ (arc_near E B) (by simp)
-
-@[simp] theorem factor_map_arc (f : A →+* B) :
-    (E.arc A).factor (PowerSeries.map f) = 1 :=
-  Proj.factor_of_nonunit _ _ (by simp [isUnit_iff_constantCoeff])
 
 end OAI.NumberTheory.BSD.RADCOM.Curve

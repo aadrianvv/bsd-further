@@ -92,14 +92,6 @@ include h
     W.Regular (D.S B w) ((D.del p B w u).comap X) :=
   x.comap (by wt) (h.bdel_on ..)
 
-@[wt] theorem regular_map_trim {w} (x : W.Regular (D.T w) X) (p u) :
-    W.Regular (D.T u) ((D.trim p w u).map X) :=
-  x.map (by wt) (h.btrim_on ..)
-
-@[wt] theorem regular_comap_trim {u} (x : W.Regular (D.T u) X) (p w) :
-    W.Regular (D.T w) ((D.trim p w u).comap X) :=
-  x.comap (by wt) (h.btrim_on ..)
-
 theorem cost_map_up [DrumAPI] {A w} (x : W.Regular (D.S A w) X)
     {B} (hab : A ≤ B) :
     W.cost (D.S B w) ((D.up A B w).map X) ≤ W.cost (D.S A w) X := by

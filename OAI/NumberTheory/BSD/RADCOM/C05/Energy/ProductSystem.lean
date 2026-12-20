@@ -222,15 +222,6 @@ variable {d c}
 lemma ChainReg.test (h : d.ChainReg c) : (d.test X).ChainReg c :=
   (chainReg_test ..).mpr h
 
-lemma EClosed.interval {V : Type*} [NormedAddCommGroup V] [Preorder V]
-    [IsOrderedAddMonoid V] {d : Deg L V} (h : d.EClosed)
-    (a b : L) [Fact (a ≤ b)] :
-    (d.interval a b).EClosed := by
-  have hc : Continuous (fun x : Icc a b × V => ((x.1 : L), x.2 + d.deg a)) := by fun_prop
-  unfold EClosed at h ⊢
-  simpa only [reg_interval, deg_interval, le_sub_iff_add_le, preimage_ofPred_eq] using
-    h.preimage hc
-
 lemma ESystem.full_grade_test {X : Form v} (h : d.ESystem) (hc : d.ChainReg c) (hX : X.PD) :
     ((d.grade c).test X).Full := by
   rw [grade_test]

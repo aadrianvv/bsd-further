@@ -122,21 +122,6 @@ open Matrix
 
 variable {n k : ℕ} {J K M : Matrix (Fin n) (Fin n) KB} {z : KB}
 
-theorem left_sub (h : PrefixSplit J k z M) (x) :
-    cutRows k J *ᵥ (M *ᵥ x - z • x) = 0 := by
-  rw [mulVec_sub, mulVec_mulVec, h.left, smul_mulVec, mulVec_smul, sub_self]
-
-theorem change (h : PrefixSplit J k z M)
-    (hJK : ∀ x, cutRows k J *ᵥ x = 0 ↔ cutRows k K *ᵥ x = 0) :
-    PrefixSplit K k z M where
-  kills hx := h.kills ((hJK _).mpr hx)
-  left := by
-    ext i j
-    have t := (hJK _).mp (h.left_sub (Pi.single j 1))
-    rw [mulVec_sub, sub_eq_zero, mulVec_mulVec, mulVec_smul, ← smul_mulVec,
-      mulVec_single_one, mulVec_single_one] at t
-    exact congrFun t i
-
 /-- In J-coordinates, columns with indices ≥ k vanish. -/
 theorem right (h : PrefixSplit J k z M) (hJ : IsUnit J)
     {j : Fin n} (hj : k ≤ j.val) (i) : (M * J⁻¹) i j = 0 := by

@@ -234,11 +234,6 @@ theorem smul_add (a : K) (f g : C.Arr) : a • (f + g) = a • f + a • g := by
     rw [comp_smul, sca_comp a (by simp)]
   exact congr_apply h (f.src.id x)
 
-theorem smul_sub (a : K) (f g : C.Arr) : a • (f - g) = a • f - a • g := by
-  change a • (f + -g) = _
-  rw [smul_add, smul_neg]
-  rfl
-
 end Arr
 
 instance : SMul K (X.Hom Y) :=

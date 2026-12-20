@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -93,9 +94,6 @@ lemma echo_span [Fintype I] (ε) :
   linarith only [(k i).2]
 
 variable [PlaceAPI]
-
-lemma echo_coat : z.torque.coat L.echoPrime = .canon := clean_coat h.prime
-lemma echo_not₀ : L.echoPrime ≠ z.torque.p₀ := clean_not₀ h.prime
 
 end Legal
 end Layout

@@ -46,7 +46,6 @@ theorem dag_on (f : C.Arr) : g.dag f :ₒ V ⟶ V :=
   g.link.arr_on _ _
 
 @[simp] theorem src_dag (f : C.Arr) : (g.dag f).src = V := (g.dag_on f).src
-@[simp] theorem tgt_dag (f : C.Arr) : (g.dag f).tgt = V := (g.dag_on f).tgt
 
 @[simp] theorem dag_id : g.dag W.id = V.id := g.link.arr_id
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Frame.Laws
 public import OAI.NumberTheory.BSD.RADCOM.C06.Frame.Raw
@@ -18,9 +19,6 @@ lemma Apart.symm (h : Apart i j) : Apart j i := fun _ hx _ hy => (h hy hx).symm
 lemma Apart.mono (h : Apart i j) (a : i' ⊆ i) (b : j' ⊆ j) : Apart i' j' :=
   fun _ hx _ hy => h (a hx) (b hy)
 
-lemma Apart.disjoint (h : Apart i j) : Disjoint i j :=
-  Set.disjoint_left.mpr fun _ hi hj => h hi hj rfl
-
 lemma Apart.disj (h : Apart i j) {p q : Finset Pos} (hp : (↑p : Set Pos) ⊆ i)
     (hq : (↑q : Set Pos) ⊆ j) : Disjoint p q :=
   Finset.disjoint_left.mpr fun _ hi hj => h (hp hi) (hq hj) rfl
@@ -31,12 +29,6 @@ lemma Apart.sw (h : Apart i j) (s : Sw (i ∪ j) x y) : Sw i x y ∨ Sw j x y :=
   · exact (h a b k).elim
   · exact (h.symm a b k).elim
   · exact .inr ⟨a,b,k⟩
-
-lemma Apart.add (h : Apart i j) {u v} (hu : Good i u) (hv : Good j v) :
-    Good (i ∪ j) (u + v) := by
-  obtain ⟨p,hp,hu⟩ := hu
-  obtain ⟨q,hq,hv⟩ := hv
-  exact (hu.add hv (h.disj hp hq)).good (by rw [Finset.coe_union]; exact Set.union_subset_union hp hq)
 
 lemma apart_cloud {c d : Set ℕ} (h : Disjoint c d) : Apart (cloud c) (cloud d) := by
   intro x hx y hy k
@@ -63,17 +55,6 @@ structure Join (i j : Set Pos) (A B P : Frame T C) : Prop where
     P.sw x y (u+v) = (A.obj u).id * B.sw x y v
 
 variable {A B P : Frame T C}
-
-lemma Join.mono (h : Join i j A B P) (a : i' ⊆ i) (b : j' ⊆ j) :
-    Join i' j' A B P where
-  apart := h.apart.mono a b
-  left := h.left.mono a
-  right := h.right.mono b
-  ready := h.ready.mono (Set.union_subset_union a b)
-  obj u v := h.obj (u.mono a) (v.mono b)
-  map u v u' v' := h.map (u.mono a) (v.mono b) (u'.mono a) (v'.mono b)
-  sw_left s u v := h.sw_left (s.mono a) (u.mono a) (v.mono b)
-  sw_right s u v := h.sw_right (s.mono b) (u.mono a) (v.mono b)
 
 lemma Join.obj_zero (h : Join i j A B P) : P.obj 0 = A.obj 0 * B.obj 0 := by
   simpa using h.obj .zero .zero

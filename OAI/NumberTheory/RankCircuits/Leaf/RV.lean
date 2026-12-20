@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Leaf.Prob
@@ -35,10 +36,6 @@ theorem Factors.comp {X : P → A} {Y : P → B} (h : Factors X Y) (f : A → C)
 theorem Factors.pair {X : P → A} {Y : P → B} {Z : P → C}
     (hX : Factors X Z) (hY : Factors Y Z) : Factors (fun p => (X p, Y p)) Z :=
   fun _ _ h => Prod.ext (hX h) (hY h)
-
-theorem Factors.pi {T : I → Type*} {X : (i : I) → P → T i} {Y : P → A}
-    (h : ∀ i, Factors (X i) Y) : Factors (fun p i => X i p) Y :=
-  fun _ _ h' => funext fun i => h i h'
 
 variable [Finite P] [Nonempty P]
 

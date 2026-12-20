@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Rank
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Rational
@@ -102,26 +103,6 @@ theorem VanSub_mul (P : E.Proj F) (i j n : ℕ) (hj : j+2 < n) :
   exact add_mem
     (Submodule.mul_mem_mul (zAt_pow_mul_mem_VanSub _ _ hs) (zAt_pow_mul_mem_VanSub _ _ ha))
     (Submodule.mul_mem_mul (zAt_pow_mul_mem_VanSub _ _ ht) (zAt_pow_mul_mem_VanSub _ _ hb))
-
-omit [IsAlgClosed F] [Unary] [CubeLaw] in
-theorem vanSub_equiv (P : E.Proj F) (i n : ℕ) :
-    Nonempty ((n • E.theta F - i • E.thetaAt P).sects ≃ₗ[F] E.VanSub P i n) := by
-  let f : (n • E.theta F - i • E.thetaAt P).sects →ₗ[F] E.VanSub P i n :=
-    { toFun := fun s => ⟨_, zAt_pow_mul_mem_VanSub _ _ s.property⟩
-      map_add' := fun s t => Subtype.ext (mul_add _ s.val t.val)
-      map_smul' := fun c s => Subtype.ext (mul_smul_comm c _ s.val) }
-  refine ⟨LinearEquiv.ofBijective f ⟨fun s t e => ?_, ?_⟩⟩
-  · exact Subtype.ext (((monic_zAt P).pow i).cancel s.property t.property (congrArg Subtype.val e))
-  · rintro ⟨s,hs⟩
-    obtain ⟨t,ht,e⟩ := (mem_VanSub.mp hs).2.divide (mem_VanSub.mp hs).1
-    exact ⟨⟨t,ht⟩, Subtype.ext e.symm⟩
-
-omit [IsAlgClosed F] in
-theorem finrank_VanSub (P : E.Proj F) {i n : ℕ} (hi : i < n) :
-    finrank F (E.VanSub P i n) = n-i := by
-  obtain ⟨e⟩ := vanSub_equiv P i n
-  rw [← e.finrank_eq, (residual_hasDiv P i n).finrank_pos (by omega)]
-  omega
 
 end Curve
 end OAI.NumberTheory.BSD.RADCOM

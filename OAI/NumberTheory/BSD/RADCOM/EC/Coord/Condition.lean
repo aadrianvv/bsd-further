@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.Coord.Frame
@@ -128,25 +129,6 @@ lemma mono (h : F.Loss v L C) (hle : C ≤ D) :
   sec i x := (h.sec i x).trans hle
   coord _ hs _ hb i := (h.coord hs hb i).trans <| mul_le_mul_of_nonneg_right hle
     ((L.size_nonneg ..).trans (hb 0))
-
-lemma synth [Fintype ι] (h : F.Loss v L C) {B : ℝ} (hB : 0 ≤ B)
-    {a : ι → KB} (ha : ∀ i, v.abs (a i) ≤ B) (x) :
-    L.size v (F.synth a) x ≤ archLoss r (Fintype.card ι) * (B * C) := by
-  refine L.size_sum_le Finset.univ (mul_nonneg hB h.nonneg) fun i _ => ?_
-  rw [Line.size_smul]
-  exact mul_le_mul (ha i) (h.sec i x) (L.size_nonneg ..) hB
-
-lemma proj [Fintype ι] (h : F.Loss v L C) (hF : F.For L) (i j : ι) :
-    v.abs (F.proj i j) ≤ C * C :=
-  h.coord (hF.sec_mem j) (h.sec j) i
-
-lemma mat [Fintype ι] (h : F.Loss v L C) (hF : F.For L) (k : G.Loss v M D)
-    {f : X.Fn →ₗ[KB] Y.Fn}
-    (hf : ∀ s ∈ L.sects, f s ∈ M.sects) {B : ℝ}
-    (hb : ∀ s ∈ L.sects, (∀ x, L.size v s x ≤ C) →
-      ∀ y, M.size v (f s) y ≤ B) (i j) :
-    v.abs (F.mat G f i j) ≤ D * B :=
-  k.coord (hf _ (hF.sec_mem j)) (hb _ (hF.sec_mem j) (h.sec j)) i
 
 end Loss
 

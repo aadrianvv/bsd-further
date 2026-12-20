@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -57,9 +58,6 @@ end Defect
 /-- Add a limited real multiple of a flag. -/
 def adjoin (X : V.Flag) (t : ℝ) (P : V.Flag) : V.Flag :=
   X + P.scale (std t) (by trop)
-
-@[legal] lemma legal_adjoin (t : ℝ) :
-    Legal (fun (X : V.Flag) (P : V.Flag) => adjoin X t P) := by unfold adjoin; legal
 
 lemma adjoin_unit (X : V.Flag) (t : ℝ) (P : V.Flag) :
     (adjoin X t P).unitPt = X.unitPt + G.ofReal t • P.unitPt := by

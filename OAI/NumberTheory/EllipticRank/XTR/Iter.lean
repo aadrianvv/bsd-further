@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.HX.Join
@@ -81,22 +82,6 @@ theorem ite {g : P → (I → V.Sub) → V.Sub}
   have hg := k.inf (.const (c := fun p => if c p then ⊥ else ⊤) (by legal))
   convert hf.sup hg using 1
   funext p x; split <;> simp
-
-theorem subst {K : NSA.Obj.{0}} {F : P → I → (K → V.Sub) → V.Sub}
-    (h : Schematic f) (k : Schematic (fun z => F (ifst z) (isnd z))) :
-    Schematic (fun p x => f p (fun i => F p i x)) := by
-  induction h with
-  | @read _ r l =>
-    simpa only [ifst_ipair,isnd_ipair] using
-      k.reindex (a := fun p => ipair p (r p)) (by legal)
-  | const l => exact .const l
-  | inf _ _ u w => exact .inf (u k) (w k)
-  | sup _ _ u w => exact .sup (u k) (w k)
-  | @join P J _ f _ u =>
-    apply join (f := fun p j x => f p j (fun i => F p i x))
-    apply u (F := fun z => F (ifst z))
-    simpa only [ifst_ipair,isnd_ipair] using
-      k.reindex (a := fun z => ipair (ifst (ifst z)) (isnd z)) (by legal)
 
 end Schematic
 end OAI.NumberTheory.RankCircuits.HX.Obj

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -22,12 +23,6 @@ theorem noise_release (u) (e : X ≤ Y) (b) :
     z.noise u Y (Y.shift b) ≤ z.noise u X (X.shift b) + (Y.tr - X.tr) := by
   have g := z.noise_triangle u Y (Y.shift b) X (X.shift b)
   rw [tr_owe z e,Pt.owe_shift_shift,show X.owe Y 0 = 0 by simpa] at g
-  cash
-
-theorem noise_sink (u) (e : X ≤ Y) :
-    z.noise u X X ≤ z.noise u Y Y + (Y.tr - X.tr) := by
-  have g := z.noise_triangle u X X Y Y
-  rw [tr_owe z e,show X.owe Y 0 = 0 by simpa] at g
   cash
 
 variable {z}

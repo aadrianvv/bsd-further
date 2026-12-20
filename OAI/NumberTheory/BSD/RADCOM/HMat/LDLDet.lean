@@ -13,7 +13,6 @@ public import OAI.NumberTheory.BSD.RADCOM.HMat.DetBlock
 namespace OAI.NumberTheory.BSD.RADCOM
 open scoped Quaternion
 
-
 namespace HMat
 
 variable {ι κ : Type} {A B : HMat ι} {s : Finset ι}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Map
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalReflection
@@ -148,13 +149,5 @@ theorem markLinear_of_map [T.BasicLaws] [C.Linear KB] [C'.Linear KB] [F.Linear K
   rw [add_zero] at ta
   apply (F.arr_injT (ta.par ((Sheet.Linear.scalar x).on _))).mp
   exact (h ha x).trans (Map.Linear.sca _ (F.dom_all _) x).symm
-
-theorem intertwine_of_map (pc : D.MarkClosed P) (u : W.MarkTyped D P m)
-    {m' : MarkMap T C} (u' : W'.MarkTyped D P m')
-    {f} (tf : ∀ ⦃A⦄, D.Valid A → f A :ₒ W.X A ⟶ W'.X A)
-    (h : (m.map F).Intertwine D P (m'.map F) (fun A => F.arr (f A))) :
-    m.Intertwine D P m' f :=
-  fun _ _ _ a p g => square F (u.on a p g) (tf (pc.valid a p))
-    (tf a) (u'.on a p g) rfl (h a p g)
 
 end OAI.NumberTheory.BSD.RADCOM.WallRep

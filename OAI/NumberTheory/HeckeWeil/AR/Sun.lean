@@ -120,18 +120,8 @@ lemma OrderedSolar.gap_le (x y : X) : gap (R x) (R y) ≤ gap x y := by
   exact sub_le_sub le_rfl ((hR.len (x ⊓ y)).ge.trans
     (len_mono (le_inf (hR.mono inf_le_left) (hR.mono inf_le_right))))
 
-lemma OrderedSolar.call_le (x y : X) (t : ℝ) : call (R x) (R y) t ≤ call x y t := by
-  rw [call, ← hR.shift]
-  exact hR.gap_le ..
-
 lemma OrderedSolar.inCap {x : X} {a b : ℝ} (hx : InCap a b x) : InCap a b (R x) :=
   ⟨(hR.anchor _).ge.trans (hR.mono hx.1), (hR.mono hx.2).trans (hR.anchor _).le⟩
-
-lemma OrderedSolar.capped {x : X} : Capped x → Capped (R x) :=
-  fun ⟨a, b, h⟩ => ⟨a, b, hR.inCap h⟩
-
-lemma OrderedSolar.tight (x : X) : Tight (R x) :=
-  map_mem_closure hR.continuous (bt_tight x) fun _ => hR.capped
 
 end
 

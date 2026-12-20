@@ -20,9 +20,6 @@ variable {S : Studio} (P : Carpet S) {A B C : S.Obj}
 lemma rk_nonneg (A) : 0 ≤ P.rk A := len_nonneg _
 lemma len_le_rk (x : P.Cut A) : len x ≤ P.rk A := len_le_total _
 
-@[simp] lemma rk_zero : P.rk S.zero = 0 := by
-  rw [rk, ← P.map_id ⊤, S.id_zero, P.map_zero, len_bot_eq]
-
 lemma reg_sup {x y : P.Cut A} (hx : P.Reg x) (hy : P.Reg y) : P.Reg (x ⊔ y) :=
   (P.full A).sup hx hy
 
@@ -52,9 +49,6 @@ lemma le_comap_map (x) : x ≤ P.comap f (P.map f x) := (P.galois f).le_u_l _
 lemma comap_comp (g : S.Hom B C) (f : S.Hom A B) (x) :
     P.comap (S.comp g f) x = P.comap f (P.comap g x) :=
   eq_of_forall_le_iff fun _ => by rw [← P.gc, P.map_comp, P.gc, P.gc]
-
-lemma comap_inf (x y) : P.comap f (x ⊓ y) = P.comap f x ⊓ P.comap f y :=
-  (P.galois f).u_inf
 
 lemma gap_map_le (x y) : gap (P.map f x) (P.map f y) ≤ gap x y := by
   rw [gap_map]
@@ -111,8 +105,6 @@ variable {f} {g : S.Hom B A}
 
 lemma map_cancel (h : S.comp g f = S.id A) (x) : P.map g (P.map f x) = x := by
   rw [← P.map_comp, h, P.map_id]
-lemma comap_cancel (h : S.comp g f = S.id A) (x) : P.comap f (P.comap g x) = x := by
-  rw [← P.comap_comp, h, P.comap_id]
 
 lemma len_map_cancel (h : S.comp g f = S.id A) (x) : len (P.map f x) = len x :=
   le_antisymm (P.len_map_le ..) (by nth_rw 1 [← P.map_cancel h x]; exact P.len_map_le ..)
@@ -181,18 +173,10 @@ variable (e : A = B)
   subst e
   simp
 
-@[simp] lemma map_transport_top : P.map (S.transport e) ⊤ = ⊤ :=
-  P.map_top (S.transport_iso e)
-
 lemma map_transport_inf (x y) :
     P.map (S.transport e) (x ⊓ y) =
       P.map (S.transport e) x ⊓ P.map (S.transport e) y :=
   P.map_inf (S.transport_iso e) x y
-
-@[simp] lemma comap_transport (x) :
-    P.comap (S.transport e) x = P.map (S.transport e.symm) x := by
-  subst e
-  simp
 
 end Transport
 

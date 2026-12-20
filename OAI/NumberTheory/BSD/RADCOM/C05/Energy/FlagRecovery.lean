@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.EILimitDefs
@@ -90,47 +91,13 @@ variable {r : ι → ℝ} {C : RankCone l L M r}
 
 theorem bRep_zero (C : RankCone l L M r) : C.BRep 0 0 := ⟨uniform_zero,C.limF_zero⟩
 
-theorem bRep_anchor (C : RankCone l L M r) (a : ℝ) :
-    C.BRep (fun _ => anchor a) (anchor a) := ⟨uniform_anchor a,C.limF_anchor a⟩
-
 theorem Rep.indic {as : ∀ i, L i} {a} (ha : C.Rep as a) :
     C.BRep (fun i => indic (as i)) (indic a) := ⟨uniform_indic _,by rw [C.limF_indic,ha]⟩
-
-theorem BRep.congr (hx : C.BRep xs x) (h : ∀ᶠ i in l, xs i = ys i) :
-    C.BRep ys x := ⟨hx.uniform.congr h,(C.limF_congr h).symm.trans hx.limF⟩
-
-theorem BRep.sup (hx : C.BRep xs x) (hy : C.BRep ys y) :
-    C.BRep (fun i => xs i ⊔ ys i) (x ⊔ y) :=
-  ⟨hx.uniform.sup hy.uniform, by rw [C.limF_sup hx.uniform hy.uniform, hx.limF, hy.limF]⟩
-
-theorem BRep.inf (hx : C.BRep xs x) (hy : C.BRep ys y) :
-    C.BRep (fun i => xs i ⊓ ys i) (x ⊓ y) :=
-  ⟨hx.uniform.inf hy.uniform, by rw [C.limF_inf hx.uniform hy.uniform, hx.limF, hy.limF]⟩
-
-theorem BRep.cadd (hx : C.BRep xs x) (hy : C.BRep ys y) :
-    C.BRep (fun i => cadd (xs i) (ys i)) (cadd x y) :=
-  ⟨hx.uniform.cadd hy.uniform, by rw [C.limF_cadd hx.uniform hy.uniform, hx.limF, hy.limF]⟩
-
-theorem BRep.chord (hx : C.BRep xs x) (hy : C.BRep ys y) (a : I) :
-    C.BRep (fun i => chord (xs i) (ys i) a) (chord x y a) :=
-  ⟨hx.uniform.chord hy.uniform a, by rw [C.limF_chord hx.uniform hy.uniform, hx.limF, hy.limF]⟩
-
-theorem BRep.shift (hx : C.BRep xs x) (a : ℝ) :
-    C.BRep (fun i => shift (xs i) a) (shift x a) :=
-  ⟨hx.uniform.shift a, by rw [C.limF_shift hx.uniform, hx.limF]⟩
-
-theorem BRep.dil (hx : C.BRep xs x) (a : ℝ) :
-    C.BRep (fun i => dil a (xs i)) (dil a x) :=
-  ⟨hx.uniform.dil a, by rw [C.limF_dil hx.uniform, hx.limF]⟩
 
 end ops
 
 section lim
 variable {C : RankCone l L M}
-
-theorem BRep.len (hx : C.BRep xs x) :
-    Tendsto (fun i => len (xs i)) l (𝓝 (len x)) := by
-  simpa only [hx.limF] using C.tendsto_len_limF' hx.uniform
 
 theorem BRep.size (hx : C.BRep xs x) :
     Tendsto (fun i => size (xs i)) l (𝓝 (size x)) := by
@@ -234,24 +201,6 @@ theorem flagRec_zero : FlagRec C d D 0 0 where
   lim := by
     rw [hD.fd_zero]
     exact tendsto_const_nhds.congr' (hd.mono fun _ h => h.fd_zero.symm)
-
-theorem VRecover.flagRec_indic {xs x} (hx : VRecover l C.Rep d D xs x) :
-    FlagRec C d D (fun i => indic (xs i)) (indic x) where
-  rep := hx.rep.indic
-  reg := hD.finReg_indic hx.reg
-  ev := (hd.and hx.ev).mono fun _ h => h.1.finReg_indic h.2
-  lim := by
-    rw [hD.fd_indic]
-    exact hx.lim.congr' (hd.mono fun _ h => (h.fd_indic _).symm)
-
-theorem VRecover.flagRec_anchor (ht : VRecover l C.Rep d D ⊤ ⊤) (s : ℝ) :
-    FlagRec C d D (fun _ => anchor s) (anchor s) where
-  rep := C.bRep_anchor s
-  reg := hD.finReg_anchor _
-  ev := hd.mono fun _ h => h.finReg_anchor _
-  lim := by
-    rw [hD.fd_anchor]
-    exact (ht.lim.const_smul _).congr' (hd.mono fun _ h => (h.fd_anchor _).symm)
 
 theorem flagRec_flag_map
     (hf : ∀ z, c.Edge z → VRecover l C.Rep d D (fun i => f i z) z)

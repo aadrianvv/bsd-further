@@ -134,13 +134,6 @@ lemma ent_kron {B : ∀ D, Matrix (l D) (k D) KB}
   ent_of (bmul ha hb) (Eventually.of_forall fun _ _ _ =>
     Set.mul_mem_mul (entry_mem ..) (entry_mem ..))
 
-lemma val_mulVec [∀ D, Fintype (n D)] {x : ∀ D, n D → KB}
-    (ha : P (entries A)) (hx : Q (values x)) (hn : Subexp (fun D => Fintype.card (n D))) :
-    R (values (fun D => (A D).mulVec (x D))) := by
-  apply val_of (bsums (bmul ha hx) hn)
-  filter_upwards with D i
-  exact sum_mem_sums (by simp) (fun _ _ => Set.mul_mem_mul (entry_mem ..) (value_mem ..))
-
 end
 
 section
@@ -152,10 +145,6 @@ lemma Within.mmul {S : Type*} [SetLike S KB] [SubringClass S KB] {s : S}
   filter_upwards [ha,hb] with D ha hb
   rw [entries_subset] at ha hb ⊢
   exact fun i j => sum_mem fun t _ => mul_mem (ha i t) (hb t j)
-
-lemma Whole.mmul (ha : Whole (entries A)) (hb : Whole (entries B)) :
-    Whole (entries (fun D => A D * B D)) :=
-  Within.mmul ha hb
 
 lemma Based.mmul {g : Ground} (ha : Based g (entries A)) (hb : Based g (entries B)) :
     Based g (entries (fun D => A D * B D)) := by

@@ -51,9 +51,6 @@ lemma shrink (ha : A.Local S c) (le : R ≤ S) : A.Local R c :=
 lemma mono (ha : A.Local S c) (le : c ≤ d) : A.Local S d :=
   ⟨ha.toGood, fun v hv => (ha.low v hv).mono le⟩
 
-lemma sup (ha : A.Local S c) (ha' : A.Local R c) : A.Local (S ⊔ R) c :=
-  ⟨ha.toGood, fun v hv => hv.elim (ha.low v) (ha'.low v)⟩
-
 lemma low_all (ha : A.Local (⊤ : Zone r) c) (v : Abs r) :
     Low v c (entries A) := ha.low v (by simp)
 
@@ -77,12 +74,6 @@ lemma pair {B : X.Mat Z} (ha : A.Local S c) (hb : B.Local S c) :
 lemma copair {B : Z.Mat Y} (ha : A.Local S c) (hb : B.Local S c) :
     (A.copair B).Local S c :=
   ⟨ha.toGood.copair hb.toGood, fun v hv => ent_copair (ha.low v hv) (hb.low v hv)⟩
-
-lemma both {B : Z.Mat T} (ha : A.Local S c) (hb : B.Local S c)
-    (hd : X.grade = Z.grade) :
-    (A.both B).Local S c :=
-  ⟨Domains.both (adm := fun C => C.Good ⊤) ha.toGood hb.toGood hd,
-    fun v hv => ent_both (ha.low v hv) (hb.low v hv)⟩
 
 lemma smul {x : ℕ → KB} (ha : A.Local S c) (hx : (num x).Local S d) :
     (x • A).Local S (d+c) :=
@@ -125,14 +116,6 @@ instance : Domains (Mold.Good ⊤) (fun A => A.Local S 0) where
   pair := Local.pair
   copair := Local.copair
   move := local_move
-
-lemma local_fst (hx : X.Good ⊤) (hy : Y.Good ⊤) (hd : X.grade = Y.grade) :
-    (fst X Y).Local S 0 :=
-  Domains.fst (adm := fun A => A.Local S 0) hx hy hd
-
-lemma local_snd (hx : X.Good ⊤) (hy : Y.Good ⊤) (hd : X.grade = Y.grade) :
-    (snd X Y).Local S 0 :=
-  Domains.snd (adm := fun A => A.Local S 0) hx hy hd
 
 end Mat
 end OAI.NumberTheory.BSD.RADCOM.Mold

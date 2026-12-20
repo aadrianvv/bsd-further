@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Showpiece
@@ -29,9 +30,6 @@ def movement (t : f.Play) (l : Side z) (V : (z.X l.s).Flag) (v : Slot) :=
 /-- Side contribution on a slot. -/
 def leg (t : f.Play) (l : Side z) (V : (z.X l.s).Flag) (p : z.G.R) (v : Slot) :=
   z.G.res v.nu * (p/(4*l.ρ)*t.movement l V v + 2*p*z.G.res f.η*t.ρ)
-
-@[legal] theorem legal_movement (t : f.Play) (l : Side z) (V) :
-    Legal (t.movement l V) := by unfold movement; legal
 
 namespace Equipped
 

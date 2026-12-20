@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Basis
 
@@ -119,7 +120,6 @@ instance : ProperSpace v.F := FiniteDimensional.proper (Ground r) _
 instance : MeasurableSpace v.F := borel _
 instance : BorelSpace v.F := ⟨rfl⟩
 
-@[fun_prop] lemma continuous_embed : Continuous v.embed := v.embed_isometry.continuous
 @[fun_prop] lemma continuous_read : Continuous v.read :=
   ({v.read with commutes' := v.read_algebraMap} : B K r →ₐ[Ground r] v.F).toLinearMap.continuous_of_finiteDimensional
 

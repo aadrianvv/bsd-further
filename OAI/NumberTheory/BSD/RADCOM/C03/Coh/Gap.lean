@@ -56,18 +56,6 @@ theorem gap_map_le (u : U ≤ f.src.full) (v : V ≤ f.src.full)
   rw [W.charge.gap_map f u]
   exact W.gap_le_gap_right u v e ((Arr.map_le_iff_le_comap v).mp le_rfl)
 
-theorem gap_triangle (u : U ≤ A.full) (v : V ≤ A.full) (z : Z ≤ A.full)
-    (e : W.η.cut U ≤ W.η.cut V) (d : W.η.cut V ≤ W.η.cut Z) :
-    W.charge.gap U Z ≤ W.charge.gap U V + W.charge.gap V Z := by
-  calc
-    _ ≤ W.charge.gap U (V ⊓ Z) :=
-      W.gap_le_gap_right u (inf_le_left.trans v)
-        (by rw [W.η.cut_infT v z, inf_eq_left.mpr d]; exact e) inf_le_right
-    _ = W.charge.gap U V + W.charge.gap (U ⊓ V) Z := by
-      unfold Charge.gap
-      rw [sub_add_sub_cancel, inf_assoc]
-    _ ≤ _ := add_le_add le_rfl (W.gap_le_gap_left v z d inf_le_right)
-
 /-! ## Bundle cylinder -/
 
 theorem gap_mul_full (u : U ≤ A.full) (v : V ≤ A.full)

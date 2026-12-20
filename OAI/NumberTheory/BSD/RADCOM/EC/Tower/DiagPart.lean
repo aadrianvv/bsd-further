@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Width
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Coords
@@ -62,9 +63,6 @@ lemma Diagonal.ext (ha : A.Diagonal) (hb : B.Diagonal)
 lemma Diagonal.diagPart (h : A.Diagonal) : A.diagPart = A :=
   (diagPart_diagonal A).ext h (by simp)
 
-@[simp] lemma diagPart_eq_self : A.diagPart = A ↔ A.Diagonal :=
-  ⟨fun h => h ▸ diagPart_diagonal A, Diagonal.diagPart⟩
-
 lemma diagPart_eq_diag [Finite ι] (A : HMat ι) :
     A.diagPart = diag A.diagonal := by
   classical
@@ -111,16 +109,6 @@ lemma Diagonal.sum {α : Type*} {s : Finset α} {f : α → HMat ι}
   intro i j hij
   rw [mat_sum, QMat.sum_apply]
   exact Finset.sum_eq_zero fun k hk => h k hk hij
-
-lemma diagPart_nz {i j} (h : A.diagPart i j ≠ 0) : i = j ∧ A i j ≠ 0 := by
-  classical
-  rw [diagPart_apply] at h
-  split at h
-  · exact ⟨‹_›,h⟩
-  · exact (h rfl).elim
-
-lemma On.diagPart {s} (h : A.On s) : A.diagPart.On s :=
-  ⟨fun _ _ hz => h.1 (diagPart_nz hz).2, fun _ _ hz => h.2 (diagPart_nz hz).2⟩
 
 lemma Diagonal.graded {C S : Type} [SetLike S ℍ] [SubringClass S ℍ]
     (h : A.Diagonal) {K : C → S} {c : ι → C}

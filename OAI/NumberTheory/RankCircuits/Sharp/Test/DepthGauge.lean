@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Channel
@@ -22,8 +23,6 @@ def gauge (d : ℝ) : Ideal u.A where
   zero_mem' := fun _ => W.deep_zero
   add_mem' hx hy k := (hx k).add (hy k)
   smul_mem' _ _ hx k := (hx k).mul_left _
-
-lemma mem_gauge (d : ℝ) (x : u.A) : x ∈ u.gauge d ↔ ∀ k, W.Deep k d x := Iff.rfl
 
 lemma gauge_mul (a b : ℝ) :
     u.gauge a * u.gauge b ≤ u.gauge (a+b) :=

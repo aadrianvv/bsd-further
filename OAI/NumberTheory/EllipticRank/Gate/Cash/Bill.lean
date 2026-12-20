@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Cash.Pi
 
@@ -60,12 +61,6 @@ abbrev receipt : Receipt t r R where
   dst := b.dst
   beam i := (b.beam i).toAddMonoidHom
   mist i := b.haze.map (b.spray i)
-
-lemma test_add (i) (x : b.src.Sig) (y : b.fogs.Sig) :
-    b.test i (x,y) = b.beam i x + b.fan i y := by
-  change _ = b.test i (x,0) + b.test i (0,y)
-  rw [← map_add]
-  simp
 
 abbrev eat (i) : b.src.Label × b.fogs.Label →+ (b.dst i).Label where
   toFun z r := b.test i (z.1 r,z.2 r)

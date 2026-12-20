@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Momentum.Defs
@@ -128,11 +129,5 @@ lemma shell_posPart_inner {a b : ℝ} (ha : 0 < a) (hb : a ≤ b) {r : X} (hr : 
   intro t ht x
   rw [real_inner_smul_right, posPart_def, posPart_def, mul_max_of_nonneg _ _ ht.le, mul_zero]
 
-
-lemma integrableOn_shell_norm {a b : ℝ} (ha : 0 < a) (hb : a ≤ b) {r : X} (hr : r ≠ 0)
-    {S : Set X} (hS : S = {x | |⟪r, x⟫| ∈ Ioo a b}) :
-    IntegrableOn (fun x => ‖x‖) S (Λ X) := by
-  refine (shell_integral ha hb hr hS (by fun_prop) IsGaussian.integrable_id.norm ?_).1
-  intro t ht x; simp [norm_smul, abs_of_pos ht]
 
 end OAI.NumberTheory.BSD.RADCOM.Fan

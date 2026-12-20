@@ -35,10 +35,6 @@ lemma dpHull_true (s : Finset ℕ) : dpHull s (fun _ => True) = pdDom s := by
 
 namespace PDOpen
 
-lemma holds (hp : PDOpen s p) (ha : A ∈ dpHull s p) : p A := by
-  obtain ⟨B, hb, hle⟩ := ha.2
-  exact hp.upper hb.1.toPD hb.2 (pd_of_mem_dpHull ha) hle
-
 lemma exists_lt (hp : PDOpen s p) (ha : A.PD s) (h : p A) :
     ∃ r : ℚ, 0 < r ∧ r < 1 ∧ p (r • A) := by
   have lim : Tendsto (fun r : ℚ => (r : ℝ)) (𝓝[<] 1) (𝓝 1) := by
@@ -79,10 +75,6 @@ lemma domain (hp : PDOpen s p) : Domain s (dpHull s p) :=
 lemma const (P : Prop) : PDOpen s (fun _ => P) where
   upper _ h _ _ := h
   scale _ h := Eventually.of_forall fun _ => h
-
-lemma and (hp : PDOpen s p) (hq : PDOpen s q) : PDOpen s (fun A => p A ∧ q A) where
-  upper ha h hb hl := ⟨hp.upper ha h.1 hb hl, hq.upper ha h.2 hb hl⟩
-  scale ha h := (hp.scale ha h.1).and (hq.scale ha h.2)
 
 lemma forall_mem {ι : Type*} {I : Set ι} {P : ι → HMat ℕ → Prop}
     (hI : I.Finite) (hp : ∀ i ∈ I, PDOpen s (P i)) :

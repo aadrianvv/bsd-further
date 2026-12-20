@@ -155,10 +155,5 @@ theorem down_cross (he : 0 ≤ e) (le : e ≤ d) (w : ℝ) :
       F.cross p e B A w ⊚ (v).down d e (F.S B w) := by
   rwₒ [(v).down_nat (A := F.S B w), h.red_cross hp x he le]
 
-theorem up_cross (he : 0 ≤ e) (le : e ≤ d) (w : ℝ) :
-    (v).up e d (F.S A w) ⊚ (v).shiftArr (e-d) (F.cross p e B A w) =
-      F.cross p d B A w ⊚ (v).up e d (F.S B w) := by
-  rwₒ [← h.red_cross hp x he le, (v).up_nat (A := F.S B w) he le]
-
 end WeakRF
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table

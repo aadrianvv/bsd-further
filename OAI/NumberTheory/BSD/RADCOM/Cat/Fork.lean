@@ -147,8 +147,6 @@ theorem comap_i0_box (U V : C.Cut) :
 
 @[simp, wt] theorem mono_i0 : s.i0.Mono :=
   mono_of_left_inv (g := s.p0) (by simp)
-@[simp, wt] theorem epi_p0 : s.p0.Epi :=
-  epi_of_right_inv (g := s.i0) (by simp)
 
 theorem im_i0 : s.i0.im = s.box s.left.full ⊥ := by
   simp [box_eq]
@@ -161,13 +159,8 @@ theorem map_p1_box (U V : C.Cut) :
     s.p1.map (s.box U V) = V ⊓ s.right.full := by
   simp [box_eq, map_sup, ← map_comp, map_id]
 
-@[simp, wt] theorem mono_i1 : s.i1.Mono :=
-  mono_of_left_inv (g := s.p1) (by simp)
 @[simp, wt] theorem epi_p1 : s.p1.Epi :=
   epi_of_right_inv (g := s.i1) (by simp)
-
-theorem shortExact0 : ShortExact s.i0 s.p1 :=
-  ⟨⟨by wt, by rw [im_i0, ker_p1]⟩, s.mono_i0, s.epi_p1⟩
 
 theorem arr_ext {f g : C.Arr}
     (hf : f.src = s.total) (hg : g.src = s.total)

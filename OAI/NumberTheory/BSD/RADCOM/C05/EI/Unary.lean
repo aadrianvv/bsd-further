@@ -21,7 +21,6 @@ instance : One Beta := ⟨⟨1, one_pos, le_rfl⟩⟩
 
 variable (β : Beta)
 
-theorem ne : (β : ℝ) ≠ 0 := β.pos.ne'
 theorem nonneg : 0 ≤ (β : ℝ) := β.pos.le
 
 abbrev blocks : Blocks where
@@ -127,14 +126,9 @@ def ofLinear (β : Beta) (L : (S → ℝ) →ₗ[ℝ] (R → ℝ)) : β.Subst R 
 def act (s : β.Subst R S) : (S → ℝ) →ₗ[ℝ] (R → ℝ) :=
   s.vec ()
 
-theorem act_eq (s : β.Subst R S) : s.act = (s.mat ()).toLin' := rfl
-
 @[simp] theorem act_ofLinear (β : Beta) (L : (S → ℝ) →ₗ[ℝ] (R → ℝ)) :
     (ofLinear β L).act = L :=
   Matrix.toLin'_toMatrix' _
-
-@[simp] theorem ofLinear_act (s : β.Subst R S) : ofLinear β s.act = s :=
-  Subst.ext (funext fun _ => LinearMap.toMatrix'_toLin' _)
 
 theorem bilin_pull (s : β.Subst R S) (g : β.Form R) (x y : S → ℝ) :
     (s.pull g).bilin x y = g.bilin (s.act x) (s.act y) :=

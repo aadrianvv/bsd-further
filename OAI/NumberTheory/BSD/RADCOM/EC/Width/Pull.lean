@@ -39,18 +39,6 @@ section
 
 variable (c d)
 
-@[simp] theorem widthPullN_one (W : HMat ι) (s : (E.powX A c).Fn) :
-    E.widthPullN I c W 1 s = s := by simp [widthPullN]
-
-@[simp] theorem widthPullN_zero_width (n : ℕ) (s : (E.powX A c).Fn) :
-    E.widthPullN I c 0 n s = (n • 𝟙 (E.powX A c)).comap s := by simp [widthPullN]
-
-@[simp] theorem widthPull_zero_width (B : QMat ι κ) (s : (E.powX A c).Fn) :
-    E.widthPull I c d 0 B s = (E.lin I c d B).comap s := by simp [widthPull]
-
-@[simp] theorem widthPull_one [Finite ι] (W : HMat ι) (s : (E.powX A c).Fn) :
-    E.widthPull I c c W 1 s = s := by simp [widthPull]
-
 theorem widthPull_diagId (W : HMat ι) (t : Finset ι) (s : (E.powX A c).Fn) :
     E.widthPull I c c W (QMat.diagId t) s =
       (E.lin I c c (QMat.diagId t)).comap s := by

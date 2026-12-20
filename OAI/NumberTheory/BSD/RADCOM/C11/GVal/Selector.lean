@@ -45,10 +45,6 @@ theorem bin_continuous : Continuous (bin S) := by
   exact this.comp continuous_snd
 
 @[fun_prop]
-theorem bins_continuous {I : Type} : Continuous (bins (I := I) S) :=
-  continuous_pi fun i => (bin_continuous S).comp (continuous_apply i)
-
-@[fun_prop]
 theorem bin_measurable : Measurable (bin S) :=
   (bin_continuous S).measurable
 

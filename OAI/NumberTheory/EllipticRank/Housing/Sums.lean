@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Housing.Ratio
@@ -57,9 +58,5 @@ theorem Up.fsum (h : ∀ i, Up a (f i) (g i)) :
   cases nonempty_fintype ι
   simp only [finsum_eq_sum_of_fintype]
   exact Up.sum (fun i _ => h i)
-
-theorem Close.fsum (h : ∀ i, Close a (f i) (g i)) :
-    Close a (∑ᶠ i, f i) (∑ᶠ i, g i) :=
-  ⟨Up.fsum fun i => (h i).up, Up.fsum fun i => (h i).down⟩
 
 end OAI.NumberTheory.EllipticRank.Housing

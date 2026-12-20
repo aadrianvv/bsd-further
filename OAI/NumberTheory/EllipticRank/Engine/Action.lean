@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.EntailLinear
 
@@ -97,9 +98,6 @@ theorem posted (i : Socket s) {d} (md : G.Mod d) (hd : 0 ≤ d) :
   rw [t,← Op.mul_load,← tilt_add _ _ (fun _ x => (x.on_post i d).mono l),
     neg_add_cancel,tilt_zero,Op.one_load] at e
   exact e
-
-theorem plug (f : Socket s) : M.Action f.range (plug f) :=
-  posted _ (by trop) le_rfl
 
 end Action
 namespace Knows

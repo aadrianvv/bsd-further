@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.MapDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TensorComp
@@ -28,16 +29,6 @@ theorem ext {F G : W.Map V}
     (hg : ∀ f, F.g.arr f = G.g.arr f) :
     F = G :=
   ext' (Sheet.Map.ext_total hc) (Sheet.Map.ext_total hg)
-
-theorem Over.g_eq {F : W.Map V} {g : W.G.Map V.G}
-    [g.Total] [g.PP] (h : F.Over g) : F.g = g :=
-  Sheet.Map.ext_total h.arr
-
-theorem over_of_eq {F : W.Map V} {g : W.G.Map V.G}
-    [g.Total] [g.PP] (h : F.g = g) : F.Over g where
-  ob x := congrArg (fun f => f.ob x) h
-  arr x := congrArg (fun f => f.arr x) h
-  cut := Sheet.Map.cut_eq_of_arr (fun x => congrArg (fun f => f.arr x) h)
 
 /-- Identity. -/
 def id (W : Coh) [W.Strict] : W.Map W where
@@ -82,7 +73,5 @@ variable {W} (H : V.Map Z) (G : W.Map V) (F : U.Map W)
 @[simp] theorem comp_id : F.comp (id U) = F := by apply ext <;> intro <;> rfl
 
 @[simp] theorem id_comp : (id W).comp F = F := by apply ext <;> intro <;> rfl
-
-theorem comp_assoc : (H.comp G).comp F = H.comp (G.comp F) := by apply ext <;> intro <;> rfl
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Map

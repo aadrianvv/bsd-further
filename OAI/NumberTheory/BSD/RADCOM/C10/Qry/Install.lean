@@ -111,10 +111,6 @@ omit [Finite I] in
 lemma res_le_one (h : 0 ≤ X) : R.res X ≤ 1 :=
   sub_le_self _ (HMat.pull_nonneg h _)
 
-omit [Finite I] in
-lemma res_anti : Antitone R.res :=
-  fun _ _ h => sub_le_sub_left (HMat.pull_mono _ h) _
-
 lemma before_mono (h : X.PosDef) (hxy : X ≤ Y) :
     R.before X ≤ R.before Y :=
   (R.precision_add_pos (h.of_le hxy)).inv_anti (by gcongr; exact h.inv_anti hxy)

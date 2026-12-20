@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.MonoBin
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Cross
@@ -77,11 +78,6 @@ def Filled (w v s : C.Arr) (K : C.Cut) : Prop :=
 
 namespace Filled
 variable {w v s : C.Arr} {K L : C.Cut}
-
-lemma sup (k : Filled w v s K) (l : Filled w v s L) :
-    Filled w v s (K ⊔ L) :=
-  sup_le (le_trans k (sup_le_sup_left (w.map_mono (s.comap_mono le_sup_left)) _))
-    (le_trans l (sup_le_sup_left (w.map_mono (s.comap_mono le_sup_right)) _))
 
 lemma of_generated {ι : Type*} {P : ι → C.Cut}
     (le : ∀ i, P i ≤ K)

@@ -29,9 +29,6 @@ def strip (x x' : P.Cut A) (y : P.Cut B) :=
 lemma top_strip (x : P.Cut A) (y : P.Cut B) :
     P.strip x ⊤ y = P.right x B ⊔ P.left A y := by rw [strip, top_box]
 
-@[simp] lemma strip_bot (x x' : P.Cut A) (B) :
-    P.strip x x' (⊥ : P.Cut B) = P.right x B := by simp [strip]
-
 lemma strip_top {x x' : P.Cut A} (h : x ≤ x') (B) :
     P.strip x x' (⊤ : P.Cut B) = P.right x' B := by
   rw [strip, box_top, sup_of_le_right (P.monotone_right A B h)]

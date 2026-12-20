@@ -125,10 +125,6 @@ lemma chord {P Q} (hp : P ≠ 0) (hq : Q ≠ 0) (hne : P+Q ≠ 0) :
 
 attribute [simp] auto_x auto_y
 
-lemma auto_eq_map (g) (P) : E.auto g P = E.curve.map E.curve g.toRingHom P :=
-  E.curve.ext (by simp) (by rw [Curve.x_map]; exact E.auto_x ..)
-    (by rw [Curve.y_map]; exact E.auto_y ..)
-
 @[simp] lemma auto_one (P) : E.auto 1 P = P :=
   E.curve.ext (by simp) (E.auto_x ..) (E.auto_y ..)
 

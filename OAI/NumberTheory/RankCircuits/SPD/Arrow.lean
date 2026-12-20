@@ -181,10 +181,6 @@ theorem dsq_arrow (hx : x ≠ 0) (s t : ℝ) :
   rw [arrow_flat _ _ ha e, arrow_flat _ _ ha e, dsq_flat, Finset.sum_eq_single i] <;> simp
   intro j hj; simp [hj]
 
-theorem dist_arrow (hx : x ≠ 0) (s t : ℝ) :
-    dist (p.arrow x s) (p.arrow x t) = |t-s| := by
-  rw [dist_eq, dsq_arrow p hx, Real.sqrt_sq_eq_abs]
-
 open Filter Topology
 
 theorem tendsto_arrow {α : Type*} {l : Filter α} {f : α → SPD n} {p : SPD n} {v : α → n → ℝ}

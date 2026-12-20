@@ -49,9 +49,6 @@ variable [F.Sym]
 
 variable [D.Rectangle] [F.PP]
 
-theorem Cut.one : (1 : F.UPLink).Cut (fun _ => 1) 1 := by
-  simpa only [src_one, tgt_one, Ob.full_one] using Cut.full (1 : F.UPLink)
-
 theorem Cut.mul [F.Rect] (h : l.Cut A u) (k : m.Cut B v) :
     (l * m).Cut (fun i => A i * B i) (u * v) := by
   refine cut_of _ ((h.host.and k.host).mono fun _ t => Sheet.Cut.mul_le_full t.1 t.2) ?_
@@ -82,11 +79,5 @@ def tag (l : F.UPLink) (r : ℝ) : F.UPLink where
 @[simp] theorem toLink_tag (l : F.UPLink) (r : ℝ) :
     (l.tag r).toLink = l.toLink.tag r :=
   Link.ext (by simp [UP.ob_tag l.fits]) rfl
-
-theorem Arr.enter (l : F.UPLink) (r : ℝ) :
-    l.Arr (l.tag r) (fun i => (l.src i).enter r) (l.tgt.enter r) := by
-  refine arr_of _ _ (.of_forall fun _ => Ob.enter_on ..) ?_
-  rw [UP.arr_enter l.fits, toLink_tag]
-  exact Link.arr_enter ..
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Build.Vertical
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.ColOver
@@ -21,9 +22,6 @@ variable [UPTheory] {u : Ultrafilter ℕ} {β : Beta}
   {C D : Sheet} [C.Tensor] [C.Length] [C.Rectangle] [C.Ab] [C.ProductLength]
   [D.Tensor] {f : (UP u (fun _ => C)).Map D} [f.Sym] [f.PP]
   {l : f.UPLink} {X : ℕ → C.Ob} {w : ∀ i, Plane β (X i)} {v : Plane β l.tgt}
-
-theorem Link.endpoints (h : Link l w v) : l.Endpoints X l.tgt :=
-  ⟨.of_forall (congrFun h.src), rfl⟩
 
 theorem Link.word_endpoints (h : Link l w v) (I : Type) [Fintype I] :
     (l.word I).Endpoints (fun i => (X i).word I) (l.tgt.word I) :=

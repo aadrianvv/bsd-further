@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Normalize
@@ -83,14 +84,12 @@ lemma drat_dpos_irat (x : QG) :
     drat (irat x) = x.m.det ∧ dpos (irat x) = 1 :=
   drat_dpos_eq _ _ x.pos 1 (by simp [fieldUnit])
 
-@[simp] lemma drat_irat (x : QG) : drat (irat x) = x.m.det := (drat_dpos_irat x).1
 @[simp] lemma dpos_irat (x : QG) : dpos (irat x) = 1 := (drat_dpos_irat x).2
 
 lemma drat_dpos_ig (k : KA) :
     drat (ig k) = 1 ∧ dpos (ig k) = KA.det k :=
   drat_dpos_eq _ 1 (by simp) _ (by simp)
 
-@[simp] lemma drat_ig (k : KA) : drat (ig k) = 1 := (drat_dpos_ig k).1
 @[simp] lemma dpos_ig (k : KA) : dpos (ig k) = KA.det k := (drat_dpos_ig k).2
 
 lemma dpos_surjective : Function.Surjective dpos :=
@@ -100,9 +99,6 @@ lemma continuous_dpos : Continuous dpos := by
   apply continuous_of_continuousAt_one
   rw [← map_one ig, ContinuousAt, ← isOpenEmbedding_ig.map_nhds_eq, tendsto_map'_iff]
   simpa [Function.comp_def, ContinuousAt] using KA.continuous_det.continuousAt (x := 1)
-
-@[simp] lemma drat_hereK (q : Primes) (k : Kq q) :
-    drat (hereK q k) = 1 := by rw [← ig_single, drat_ig]
 
 @[simp] lemma KA.det_single (q : Primes) (k : Kq q) :
     KA.det (KA.single q k) = Pi.mulSingle q k.det := by

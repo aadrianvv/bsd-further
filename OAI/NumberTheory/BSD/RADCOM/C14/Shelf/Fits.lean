@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Shelf.Board
@@ -25,8 +26,6 @@ variable {b} {j : ℕ} {y z : F M} {s s' : Finset Addr} {A B : W.C.Ob}
 namespace Fits
 variable (h : b.Fits j y s A e f)
 include h
-
-theorem ok : b.OK j y := ⟨_, _, _, _, h⟩
 
 theorem away_left : Disjoint s ({packet j} : Finset Addr) :=
   (Finset.disjoint_union_right.mp h.away).1

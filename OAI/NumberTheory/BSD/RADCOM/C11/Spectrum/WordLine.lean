@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.ThetaWord
@@ -46,9 +47,6 @@ theorem comp_rot (x : Y ⟶ X) (z : GaussianInt) (f : X ⟶ M) :
 @[simp] theorem rot_one (f : X ⟶ M) : rot 1 f = f := by
   simp [rot_apply]
 
-@[simp] theorem rot_gi (f : X ⟶ M) : rot gi f = f ≫ kbRootI.hom := by
-  simp [rot_apply, gi]
-
 theorem rot_gi_mul (z : GaussianInt) (f : X ⟶ M) :
     rot (gi * z) f = rot z f ≫ kbRootI.hom := by
   simp [rot_apply, gi, kbRootI.additive.add_comp, kbRootI.additive.zsmul_comp,
@@ -77,14 +75,6 @@ theorem markG_gi_smul (a : Channel I) (x : I → (X ⟶ M)) :
     markG (gi • a) x = markG a x ≫ kbRootI.hom := by
   simp [markG_apply, rot_gi_mul, kbRootI.additive.sum_comp]
 
-theorem markG_split [Fintype J] [Fintype K] (e : J ⊕ K ≃ I)
-    {a : Channel I} {l : Channel J} {r : Channel K}
-    (hl : ∀ j, a (e (.inl j)) = l j)
-    (hr : ∀ k, a (e (.inr k)) = r k) (x : I → (X ⟶ M)) :
-    markG a x = markG l (fun j => x (e (.inl j))) + markG r (fun k => x (e (.inr k))) := by
-  rw [markG_apply, ← e.sum_comp, Fintype.sum_sum_type]
-  simp [hl, hr, markG_apply]
-
 /-- Evaluation of a pair of channels (on the universal pair of columns). -/
 def pairMark : PairChannel I →+ (mp (I × Fin 2) ⟶ M) :=
   .mk' (fun c => markG c.1 (fun i => axis (i, 0)) + markG c.2 (fun i => axis (i, 1)))
@@ -103,22 +93,6 @@ theorem pairMark_apply (c : PairChannel I) :
 @[simp] theorem pairMark_right (a : Channel I) :
     pairMark (0, a) = markG a (fun i => axis (i, 1)) := by
   simp [pairMark_apply]
-
-theorem pairMark_gi_smul (c : PairChannel I) :
-    pairMark (gi • c) = pairMark c ≫ kbRootI.hom := by
-  simp [pairMark_apply, markG_gi_smul, kbRootI.additive.add_comp]
-
-theorem pairMark_split [Fintype J] [Fintype K] (e : J ⊕ K ≃ I)
-    {a : PairChannel I} {l : PairChannel J} {r : PairChannel K}
-    (hl₁ : ∀ j, a.1 (e (.inl j)) = l.1 j)
-    (hl₂ : ∀ j, a.2 (e (.inl j)) = l.2 j)
-    (hr₁ : ∀ k, a.1 (e (.inr k)) = r.1 k)
-    (hr₂ : ∀ k, a.2 (e (.inr k)) = r.2 k) :
-    pairMark a =
-      (rename (fun p => (e (.inl p.1), p.2)) ≫ pairMark l) +
-      (rename (fun p => (e (.inr p.1), p.2)) ≫ pairMark r) := by
-  rw [pairMark_apply, markG_split e hl₁ hr₁, markG_split e hl₂ hr₂, add_add_add_comm]
-  simp [pairMark_apply, comp_markG]
 
 /-- The geometric realization of a theta word. -/
 def wordLine : ThetaWord I →+ Line (mp (I × Fin 2)) :=

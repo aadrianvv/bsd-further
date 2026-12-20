@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Leaf.Tree
 public import OAI.NumberTheory.RankCircuits.NSA.Extrema
@@ -56,13 +57,6 @@ def HWeight.res (w : HWeight) (g : Scale) : g.R := g.res w.val
 theorem HWeight.bounds (w : HWeight) : 0 ≤ w.val ∧ w.val ≤ 1 := by
   standardize; exact w.property
 
-theorem HWeight.res_bounds (w : HWeight) (g : Scale) :
-    0 ≤ w.res g ∧ w.res g ≤ 1 := by
-  unfold HWeight.res; rtrop [w.bounds]
-
-@[legal] theorem HWeight.legal_res : Legal (fun w : HWeight => w.res g) := by
-  exact Scale.legal_res_of_mod (by legal) (fun w => by trop [HWeight.bounds w])
-
 namespace HTree
 
 @[internal] def nil : HTree := std .nil
@@ -75,7 +69,6 @@ namespace HTree
 
 @[simp] theorem ht_nil : nil.ht = 0 := by standardize; rfl
 @[simp] theorem ht_cons (w t) : (cons w t).ht = t.ht + 1 := by standardize; rfl
-@[simp] theorem ht_uniform (n) : (uniform n).ht = n := by standardize; simp
 @[simp] theorem ht_append (s t) : (append s t).ht = s.ht + t.ht := by
   standardize
   induction s with
@@ -83,16 +76,10 @@ namespace HTree
   | cons _ _ ih => simp [Tree.append,Tree.depth,ih]; omega
 
 @[simp] theorem size_nil : nil.size = 1 := by standardize; rfl
-@[simp] theorem size_cons (w t) : (cons w t).size = 2 * t.size := by standardize; simp
-theorem size_pos (t : HTree) : 0 < t.size := by standardize; exact pow_pos (by decide) _
 @[simp] theorem size_append (s t) : (append s t).size = s.size * t.size := by
   have h := ht_append s t
   standardize with h
   rw [Tree.size,h,pow_add]; rfl
-
-theorem casesTree (t : HTree) : t = nil ∨ ∃ w s, t = cons w s := by
-  standardize
-  cases t <;> simp
 
 /-- Address reindex for leaves. -/
 abbrev Map := ℕˢ ⟶ᵢ ℕˢ

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Round
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Away
@@ -65,16 +66,6 @@ lemma away (h : Plan U s) (g : 0 ∉ U) : ∃ f ∈ s, f.b < 0 := by
         (not_lt.mp fun h => g ⟨e, f.zero_mem.mpr h⟩) (ok.allowed e)⟩
     obtain ⟨_,hm,k⟩ := ih e; exact ⟨_, Finset.mem_insert_of_mem hm,k⟩
 
-lemma stretch (h : Plan U s) {c : ℝ} (hc : 0 < c) :
-    Plan (c • U) (s.stretch c) := by
-  induction h with
-  | start =>
-    rw [Set.smul_set_univ₀ hc.ne', Gates.stretch, Finset.image_empty]
-    exact .start
-  | cut _ f ok ih =>
-    rw [Set.smul_set_inter₀ hc.ne', half_smul _ _ hc, Gates.stretch, Finset.image_insert]
-    exact ih.cut (f.stretch c) (ok.smul hc)
-
 lemma inter (h : Plan U s) (g : Plan V t) :
     Plan (U ∩ V) (s ∪ t) := by
   induction g with
@@ -105,16 +96,6 @@ lemma exists_plan [Nontrivial E] {U : Set E} (h : IsCell U) : ∃ s, Plan U s :=
 /-- Guard taps: each fence may use some anchor o for its steep tap. -/
 def Guard (c : E → S.Site) (r : Asset S p A) (s : Gates E) (x : A) :=
   ∀ f ∈ s, ∃ o h, Free (tap p ((f.atLine o h).map c) x) r
-
-lemma at_zero (f : Fence E) (c : E → S.Site) (h : ℝ) :
-    (f.atLine 0 h).map c = f.line c h := by simp [Fence.atLine]; rfl
-
-lemma HasFences.guard {c : E → S.Site} {r : Asset S p A} {s x}
-    (h : HasFences r c s x) : Guard c r s x := by
-  intro f hf
-  obtain ⟨a,h⟩ := h f hf
-  refine ⟨0,a,?_⟩
-  rwa [at_zero]
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
@@ -279,12 +260,5 @@ lemma move (g : Guard c r s x) (hc : IsChart c) (plan : Plan U s)
     Free (tap p (flat (c z) b) x) r := by
   simpa [Free] using g.pay (d:=0) (b:=b) hc plan src old le_rfl
     (by simpa) (by simpa)
-
-lemma raise (g : Guard c r s x) (hc : IsChart c) (plan : Plan U s) (away : 0 ∉ U)
-    {o : E} {a : ℝ}
-    (src : Free (tap p (flat (c o) a) x) r) (b : ℝ) :
-    r + tap p (flat (c o) b) x ≤ r + cash ((Λ E).real U * max 0 (b-a)) :=
-  g.pay hc plan src ⟨_,src⟩ (le_max_left ..)
-    (fun _ _ => by simp; cash) (by simp [away])
 
 end Guard

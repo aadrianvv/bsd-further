@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Contract
 public import OAI.NumberTheory.EllipticRank.Rebase.Mount
@@ -109,9 +110,6 @@ def bind₂ (U : z.C.Zone z.w) (p) (x) := z.onDouble p (z.restrict U x)
 def bind (U : z.C.Zone z.w) (p) (x) := z.onMiddle p (z.restrict U x)
 
 @[legal] theorem legal_bind₂ : Legal z.bind₂ := by unfold bind₂; legal
-@[legal] theorem legal_bind : Legal z.bind := by unfold bind; legal
-
-theorem drip_bind₂ (U p x) : drip (z.slice x p) (z.bind₂ U p x) = z.bind U p x := rfl
 
 theorem bind₂_mono {U V} (h : U ≤ V) (p x) :
     z.bind₂ U p x ≤ z.bind₂ V p x :=

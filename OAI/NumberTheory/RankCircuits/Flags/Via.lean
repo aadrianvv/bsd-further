@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Move
@@ -91,21 +92,6 @@ theorem feed_scale (a ma) :
 @[simp] theorem leak_scale (a ma) :
     (X.scale a ma).leak f (Y.scale a ma) = max (G.res a) 0 * X.leak f Y := by
   simp [leak_tr,feed_scale,mul_sub]
-
-theorem leak_seg (Z T) {a} (l : 0 ≤ a) (r : a ≤ 1) :
-    (X.seg Z a).leak f (Y.seg T a) ≤
-      (1 - G.res a) * X.leak f Y + G.res a * Z.leak f T := by
-  unfold seg; refine (leak_add_add ..).trans ?_
-  rw [leak_scale,leak_scale,max_eq_left l,min_eq_left r,
-    show max (G.res (1-a)) 0 = 1 - G.res a by rtrop,
-    max_eq_left (show 0 ≤ G.res a by rtrop)]
-
-theorem leak_clamp (a b ma mb) :
-    (X.clamp a b ma mb).leak f (Y.clamp a b ma mb) ≤ X.leak f Y := by
-  layer t; simp only [cut_clamp]; split_ifs <;> simp [Sub.leak_nonneg]
-
-theorem leak_clip (b mb) :
-    (X.clip b mb).leak f (Y.clip b mb) ≤ X.leak f Y := leak_clamp ..
 
 end OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 

@@ -62,7 +62,6 @@ variable {Z}
 lemma Good.le (h : Z.Good) (i : ι) : Z.part i ≤ (W.H Z.E).full :=
   h.direct.le i
 
-lemma Even.neutral (h : Z.Even) : W.Neutral Z.E := h.register.neutral
 lemma Even.pos (h : Z.Even) : 0 < W.r Z.E := h.register.pos
 
 end Sector

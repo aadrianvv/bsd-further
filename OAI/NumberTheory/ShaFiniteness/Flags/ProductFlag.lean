@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Product
@@ -95,8 +96,6 @@ def getIso : F (WProd L w) ≃o (∀ i, F (L i)) where
 
 @[simp] lemma get_inf (i : ι) : get (x ⊓ y) i = get x i ⊓ get y i :=
   congrFun (getIso.map_inf x y) i
-@[simp] lemma get_sup (i : ι) : get (x ⊔ y) i = get x i ⊔ get y i :=
-  congrFun (getIso.map_sup x y) i
 
 lemma len_get : len x = ∑ i, (w i).1 * len (get x i) := by
   rw [len_eq_cut]

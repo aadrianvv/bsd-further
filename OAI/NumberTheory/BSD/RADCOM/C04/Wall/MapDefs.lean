@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Mark
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Functors
@@ -28,11 +29,6 @@ def map : WallRep C' J where
 
 theorem map_into (p A) : (W.map F).into p A = F.arr (W.into p A) := rfl
 
-theorem map_shift (B) : (W.shift B).map F = (W.map F).shift B := rfl
-
-/-- Objects are in the domain of definition of the functor. -/
-def InDom (D : WallDom) : Prop := ∀ ⦃A⦄, D.Valid A → F.Dom (W.X A)
-
 variable [C.Tensor] (x : C.Ob)
 
 abbrev tensorLeft : WallRep C J := W.map x.tensorLeft
@@ -55,8 +51,6 @@ variable {T : Tower} (m : MarkMap T C) (F : C.Map C')
 def map : MarkMap T C' := fun H A s => F.arr (m H A s)
 
 @[simp] theorem map_apply (H A s) : m.map F H A s = F.arr (m H A s) := rfl
-
-theorem map_shift (B) : (m.shift B).map F = (m.map F).shift B := rfl
 
 variable [C.Tensor] (x : C.Ob)
 

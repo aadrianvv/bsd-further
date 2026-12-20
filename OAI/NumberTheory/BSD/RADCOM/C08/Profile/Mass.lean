@@ -35,10 +35,6 @@ lemma Lsc.mass_pos {P : Profile G} (h : P.Lsc) (hne : P ≠ 0) : 0 < P.mass := b
 @[simp] lemma mass_add : (P + Q).mass = P.mass + Q.mass :=
   integral_add P.integrable Q.integrable
 
-lemma mass_sum (s : Finset ι) (f : ι → Profile G) :
-    (∑ i ∈ s, f i).mass = ∑ i ∈ s, (f i).mass :=
-  map_sum (⟨⟨mass, mass_zero⟩, mass_add⟩ : Profile G →+ ℝ) f s
-
 lemma mass_sub {P Q : Profile G} (h : Q ≤ P) :
     (P - Q).mass = P.mass - Q.mass :=
   eq_sub_of_add_eq (by rw [← mass_add, tsub_add_cancel_of_le h])
@@ -96,9 +92,6 @@ lemma comass_scale_of_nonneg (ha : 0 ≤ a) : (P.scale a).comass = a * P.comass 
 @[simp] lemma comass_rt (x : Z G) : (P.rt x).comass = x.R * P.comass := by
   rw [← mass_rev, rev_rt, mass_scale_of_nonneg _ x.R_pos.le, mass_ltv, mass_rev]
 
-@[simp] lemma comass_ltv (x : Z G) : (P.ltv x).comass = x.R * P.comass := by
-  rw [← mass_rev, rev_ltv, mass_scale_of_nonneg _ x.R_pos.le, mass_rt, mass_rev]
-
 lemma comass_le (h : ∀ z ∈ P.support, z.R ≤ b) : P.comass ≤ b * P.mass := by
   rw [mass, ← integral_const_mul]
   refine integral_mono P.integrable_R (P.integrable.const_mul _) (fun z => ?_)
@@ -129,8 +122,6 @@ lemma dist_eq_mass_sub_of_le {P Q : Profile G} (h : Q ≤ P) :
 @[simp] lemma dist_zero : dist P 0 = P.mass := by
   rw [dist_eq_mass_sub_of_le zero_le, mass_zero, sub_zero]
 
-@[simp] lemma zero_dist : dist 0 P = P.mass := by rw [dist_comm, dist_zero]
-
 lemma dist_eq_zero_iff : dist P Q = 0 ↔ P.toFun =ᵐ[kappa G] Q := by
   rw [dist_eq_mass_sub_add_mass_sub,
     add_eq_zero_iff_of_nonneg (mass_nonneg _) (mass_nonneg _), mass_sub_eq_zero_iff, mass_sub_eq_zero_iff]
@@ -142,10 +133,6 @@ lemma dist_eq_zero_iff : dist P Q = 0 ↔ P.toFun =ᵐ[kappa G] Q := by
 
 @[simp] lemma dist_rt (x : Z G) : dist (P.rt x) (Q.rt x) = dist P Q := by
   rw [dist_eq_mass_sub_add_mass_sub, ← rt_sub, ← rt_sub, mass_rt, mass_rt,
-    dist_eq_mass_sub_add_mass_sub]
-
-@[simp] lemma dist_ltv (x : Z G) : dist (P.ltv x) (Q.ltv x) = dist P Q := by
-  rw [dist_eq_mass_sub_add_mass_sub, ← ltv_sub, ← ltv_sub, mass_ltv, mass_ltv,
     dist_eq_mass_sub_add_mass_sub]
 
 lemma dist_rev_le (hp : ∀ z ∈ P.support, z.R ≤ b) (hq : ∀ z ∈ Q.support, z.R ≤ b) :

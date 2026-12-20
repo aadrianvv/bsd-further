@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Guest.Corner
 
@@ -50,9 +51,6 @@ theorem spool_full : spool ≤ full := Qbits_strictMono.monotone (by decide)
   ★(∀ x, law (fun b => s (x,b)) = law (fun b => t (x,b)))
 
 theorem Twin.refl (s : Draw E B) : Twin s s := by standardize; exact fun _ => rfl
-theorem Twin.symm {s t : Draw E B} (h : Twin s t) : Twin t s := by
-  standardize with h; exact fun _ => (h _).symm
-
 variable {k j : ℕˢ}
 
 theorem stamp_terse (h : j < 2^full) : Terse j := by

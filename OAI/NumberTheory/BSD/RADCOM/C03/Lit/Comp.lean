@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Coords
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.HereComp
@@ -33,11 +34,6 @@ instance : (id W).Zonal where
 instance (G : W.Map V) (F : U.Map W) [G.Zonal] [F.Zonal] : (G.comp F).Zonal where
   pr {r} S {_} a := by
     rw [comp_c_arr, comp_c_ob, F.project S a, G.project S ((F.place r).local_iff.mpr a)]
-
-lemma part [F.Zonal] (S : Zone r) {A} (a : (W.place r).Local A) {X} (x : X ≤ A.full) :
-    F.c.cut (W.part S A X) = V.part S (F.c.ob A) (F.c.cut X) := by
-  unfold Coh.part
-  rwₒ [F.c.cut_mapT, F.project S a]
 
 open OAI.NumberTheory.BSD.RADCOM.Sheet in
 lemma zonal_of_tape [F.Here] (H : ∀ {r : RP} (S : Zone r) {h : ℝ}, 0 ≤ h →

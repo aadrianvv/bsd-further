@@ -64,10 +64,6 @@ theorem intertwines_inc (i) : (P i).Intertwines (s.diagSelector P) (s.inc i) whe
   on := s.inc_on i
   comm e := (s.diag_inc s (fun i => (P i e).on) i).symm
 
-theorem intertwines_pr (i) : (s.diagSelector P).Intertwines (P i) (s.pr i) where
-  on := s.pr_on i
-  comm e := s.pr_diag s (fun i => (P i e).on) i
-
 theorem stable_diagSelector_box {U : ι → C.Cut} (h : ∀ i, (P i).Stable (U i)) :
     (s.diagSelector P).Stable (s.box U) where
   le_full := s.box_le_full _
@@ -83,18 +79,6 @@ theorem intertwines_diag {f : ι → C.Arr}
   refine (Selector.intertwines_iff _ _ (s.diag_on t f)).mpr (fun e => ?_)
   rw [cut_diagSelector, cut_diagSelector, s.map_diag_box t (fun i => (h i).on)]
   exact t.box_mono (fun i => (h i).map_cut_le _)
-
-theorem intertwines_desc {f : ι → C.Arr} (h : ∀ i, (P i).Intertwines R (f i)) :
-    (s.diagSelector P).Intertwines R (s.desc X f) := by
-  refine (Selector.intertwines_iff _ _ (s.desc_on X f)).mpr (fun e => ?_)
-  rw [cut_diagSelector, s.map_desc_box_le_iff (fun i => (h i).on)]
-  exact fun i => (h i).map_cut_le _
-
-theorem intertwines_lift {f : ι → C.Arr} (h : ∀ i, R.Intertwines (P i) (f i)) :
-    R.Intertwines (s.diagSelector P) (s.lift X f) := by
-  refine (Selector.intertwines_iff _ _ (s.lift_on X f)).mpr (fun e => ?_)
-  rw [cut_diagSelector, s.map_lift_le_box_iff (fun i => (h i).on)]
-  exact fun i => (h i).map_cut_le _
 
 end Diag
 
@@ -116,24 +100,12 @@ theorem intertwines_inc_selector (i) :
     (Selector.atPoint (s.part i).End i).Intertwines s.selector (s.inc i) :=
   s.intertwines_inc (fun i => .atPoint _ i) i
 
-theorem intertwines_pr_selector (i) :
-    s.selector.Intertwines (.atPoint (s.part i).End i) (s.pr i) :=
-  s.intertwines_pr (fun i => .atPoint _ i) i
-
 theorem selector_inc (i) (e : Set ι) [Decidable (i ∈ e)] :
     (s.selector e).arr ⊚ s.inc i =
       if i ∈ e then s.inc i else (s.part i).zero s.total := by
   rw [← (s.intertwines_inc_selector i).comm, Selector.atPoint_event]
   split
   · exact comp_id (s.src_inc i)
-  · simp
-
-theorem pr_selector (i) (e : Set ι) [Decidable (i ∈ e)] :
-    s.pr i ⊚ (s.selector e).arr =
-      if i ∈ e then s.pr i else s.total.zero (s.part i) := by
-  rw [(s.intertwines_pr_selector i).comm, Selector.atPoint_event]
-  split
-  · exact id_comp (s.tgt_pr i)
   · simp
 
 theorem arr_selector_singleton (i) :
@@ -222,34 +194,15 @@ variable (P : Selector X.End α) (ι)
 
 theorem cols_event (e) : P.cols ι e = (P e).cols ι := rfl
 
-theorem arr_cols (e) : (P.cols ι e).arr = X.colsMap X ι (P e).arr := rfl
-
 theorem cut_cols (e) :
     (P.cols ι).cut e = (X.colsStack ι).box (fun _ => P.cut e) :=
   (X.colsStack ι).cut_diagSelector (fun _ => P) e
-
-theorem map_cols (f : α → β) : (P.cols ι).map f = (P.map f).cols ι := rfl
-
-theorem intertwines_pr_cols (i) :
-    (P.cols ι).Intertwines P ((X.colsStack ι).pr i) :=
-  (X.colsStack ι).intertwines_pr (fun _ => P) i
 
 variable {κ : Type*} [Finite κ] {ι}
 
 variable {K : Type*} [Field K] [C.Linear K]
 
 variable {P} (ι)
-
-theorem Intertwines.colsMap {Q : Selector Y.End α} {f : C.Arr}
-    (h : P.Intertwines Q f) :
-    (P.cols ι).Intertwines (Q.cols ι) (X.colsMap Y ι f) :=
-  (X.colsStack ι).intertwines_diag (Y.colsStack ι) (P := fun _ => P) (Q := fun _ => Q)
-    (fun _ => h)
-
-theorem Commutes.cols {a : X.End} (h : P.Commutes a) :
-    (P.cols ι).Commutes (a.cols ι) :=
-  ((P.cols ι).commutes_iff_intertwines _).mpr
-    (((P.commutes_iff_intertwines _).mp h).colsMap ι)
 
 end Selector
 end OAI.NumberTheory.BSD.RADCOM

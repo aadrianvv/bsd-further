@@ -93,27 +93,9 @@ private lemma interval_of_restrict {p : ∀ i, Deg (L i) ℝ} {T : Deg M ℝ}
   filter_upwards [ht.net.fin, hx.ev, le] with i hi hx hxy
   exact (hi.feasible.H_interval_score hx hxy _).symm
 
-lemma ELimit.tendsto_H_interval {p : ∀ i, Deg (L i) ℝ} {T : Deg M ℝ}
-    (ht : ELimit C p T)
-    (hx : Recover u C.Rep p T xs x) (hy : Recover u C.Rep p T ys y)
-    (le : ∀ᶠ i in u, xs i ≤ ys i) (hr : Tendsto rs u (𝓝 r)) :
-    Tendsto (fun i => ((p i).interval (xs i) (ys i)).H (rs i)) u
-      (𝓝 ((T.interval x y).H r)) :=
-  interval_of_restrict ht.flow hx hy le hr (ht.tendsto_H_restrict hx hy le hr)
-
 namespace EILimit
 variable (h : EILimit C d D e E)
 include h
-
-lemma recover_between
-    (hx : VRecover u C.Rep d D xs x) (hy : VRecover u C.Rep d D ys y)
-    {z} (hz : D.Reg z) (lo : x ≤ z) (hi : z ≤ y) :
-    ∃ zs, VRecover u C.Rep d D zs z ∧ ∀ i, xs i ≤ ys i → zs i ∈ Icc (xs i) (ys i) := by
-  have ht := h.testPD tendsto_const_nhds Form.pd_one
-  obtain ⟨zs,hr,le⟩ := ht.relax.recover_between C.valCone.repLat
-    (ht.net.base.mono fun _ hi => hi.toLaw)
-    (hx.test tendsto_const_nhds) (hy.test tendsto_const_nhds) hz lo hi
-  exact ⟨_,(h.recover_iff tendsto_const_nhds Form.pd_one).mp hr,le⟩
 
 variable {J : Type*} [Fintype J]
 variable {a : ι → Form v} {A : Form v}
@@ -158,13 +140,6 @@ theorem test_H_restrict_charges_eq [FreeUl u]
 end extension
 
 variable [FreeUl u]
-
-lemma side_weak {g : J → F M} {z : Side v J} (hz : 0 ≤ z) :
-    (D.side g z).Weak := by
-  have ht := (h.net.test tendsto_const_nhds (Eventually.of_forall fun _ => hz.1)).limit C
-  have hs := h.test_subdegree tendsto_const_nhds (Eventually.of_forall fun _ => hz.1) ht
-  exact (hs.charges g z.2).weak (h.base.side g hz).toLaw
-    (ht.good.charges g hz.2).full.toGood.weak
 
 section
 

@@ -68,10 +68,6 @@ lemma good_gamma0 (N : ℕ) : (gamma0 N).Good where
     · exact Eventually.of_forall fun q => by simp [gamma0, h]
     exact (large_not_dvd h).mono fun _ d => gamma0_of_not_dvd d
 
-@[simp] lemma gamma0_prime_power (q : Primes) (n : ℕ) :
-    gamma0 (q.val ^ n) q = flag q n := by
-  simp [gamma0, q.property.factorization_pow]
-
 /-- Product level `flagOne`. For N=0 this is by convention trivial level (top). -/
 def gamma1 (N : ℕ) : Level :=
   fun q => flagOne q (N.factorization q.val)
@@ -86,10 +82,6 @@ lemma good_gamma1 (N : ℕ) : (gamma1 N).Good where
     by_cases h : N = 0
     · exact Eventually.of_forall fun q => by simp [gamma1, h]
     exact (large_not_dvd h).mono fun _ d => gamma1_of_not_dvd d
-
-@[simp] lemma gamma1_prime_power (q : Primes) (n : ℕ) :
-    gamma1 (q.val ^ n) q = flagOne q n := by
-  simp [gamma1, q.property.factorization_pow]
 
 lemma full_le_gamma1 (N : ℕ) : full N ≤ gamma1 N := fun _ => ball_le_flagOne ..
 

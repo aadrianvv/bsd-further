@@ -46,11 +46,6 @@ lemma profile_lsc : (B.profile G).Lsc := fun i j => Packet.lsc_profile _ (B i j)
   simp only [profile_apply, single_apply]
   split_ifs <;> simp
 
-lemma profile_block (C : Edges κ Packet) (g : ι → κ → Packet) :
-    (B.block C g).profile G =
-      (B.profile G).block (C.profile G) (fun i j => (g i j).profile G) := by
-  apply ext; rintro (_|_) (_|_) <;> simp
-
 @[simp] lemma profile_block_zero (C : Edges κ Packet) :
     (B.block C 0).profile G = (B.profile G).block (C.profile G) 0 := by
   apply ext; rintro (_|_) (_|_) <;> simp
@@ -133,10 +128,6 @@ lemma energy_le (q : Packet) {t : ℝ} (ht : 0 < t) : S.energy q t ≤ S.p q ^ 2
   have h' : 0 ≤ 2 * (Real.sqrt (a:ℝ) * ‖q.q‖) * (Real.sqrt S.C * q.δ) := by positivity
   linarith
 
-lemma price_zero {w : ℝ} (hw : 0 < w) : S.price w 0 = 0 := by
-  have h := S.energy_est 0 hw
-  simpa [energy] using h
-
 lemma regular_zero : S.regular 0 := by
   simpa using Basic.regular_profile (S := S) 0
 
@@ -196,10 +187,6 @@ lemma v_scale [Fintype ι] (k r : ι → ℝ) :
       Real.exp (∑ i, r i) * S.v B k := Basic.scale B k r
 
 lemma widthFn_v [Finite ι] : WidthFn (S.v B) := S.widthFn_vol (B.profile_lsc G)
-
-lemma v_sub_le [Fintype ι] {k l u : ι → ℝ} (hk : k ≤ u) (hl : l ≤ u) :
-    |S.v B k - S.v B l| ≤ (∑ i, |k i - l i|) * budget u * Real.exp 1 :=
-  (S.widthFn_v B).sub_le hk hl
 
 variable [Finite ι] [Finite κ]
 

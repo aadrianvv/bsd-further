@@ -104,31 +104,10 @@ theorem blink_arr {A B f} (ha : Z.Bundle A) (hb : Z.Bundle B) (hf : f :ₒ A ⟶
   apply Sheet.Map.Link.eq_zero _ D.g.ob_zero
   rw [Sheet.Map.UPLink.src_toLink, hs, Sheet.Map.UPLink.src_zero, UP.ob_zero]
 
-@[simp] theorem blink_zero : D.blink Z.bundle_zero = 0 :=
-  BLink.ext (funext fun i => (F i).c.ob_zero) D.c.ob_zero (by simp [Z.η.ob_zero])
-
 @[simp] theorem blink_one : D.blink Z.bundle_one = 1 :=
   BLink.ext (funext fun i => (F i).c.ob_one) D.c.ob_one (by simp [Z.η.ob_one])
 
 variable {Z' : Coh} [Z'.Strict]
-
-/-- Precompose a diagonal extension. -/
-def precomp (H : Z'.Strong Z) : L.Diag (fun i => (F i).comp H) where
-  toStrong := D.toStrong.comp H
-  l X := D.link (H.g.ob X)
-  law := {
-    src _ := rfl
-    tgt _ := rfl
-    arr hf := D.link_arr (H.g.arr_on hf)
-    cut {X A} h := D.link_cut (show H.g.cut A ≤ (H.g.ob X).full from by
-      rw [← H.g.cut_full (H.g.dom_all _)]
-      exact H.g.cut_mono h)
-    one := by rw [H.g.ob_one, D.link_one]
-    mul X Y := by rw [H.g.ob_mul (H.g.dom_all X) (H.g.dom_all Y), D.link_mul]
-    plus X Y := by rw [H.g.ob_plusT, D.link_plus] }
-  passes {A} h := by
-    rw [← H.eta_ob]
-    exact (D.blink (H.bundle h)).pass
 
 end Diag
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.DimPi
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Bits
@@ -79,8 +80,6 @@ structure Wave (F : Bay E p) (X X' : E.Ray) : Prop where
 
 namespace Wave
 variable {F : Bay E p}
-
-theorem zero : F.Wave 0 0 := ⟨.zero,.zero,.zero⟩
 
 theorem symm (x : F.Wave X X') : F.Wave X' X := ⟨x.beam.symm,x.snd,x.fst⟩
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Apartment
@@ -94,25 +95,5 @@ theorem Supermodular.lift_add (s : Supermodular h) (X Y : V.Flag)
   have p (Z : V.Flag) : 0 ≤ Z.lift (F.defect h) :=
     Z.lift_nonneg _ (fun a => s.defect F a) (F.defect_bot h) (F.defect_top h)
   rw [x.lift_add y o h]; linarith [p X,p Y]
-
-theorem Submodular.lift_add (s : Submodular h) (X Y : V.Flag)
-    (l : Legal h := by legal) :
-    (X+Y).lift h ≤ X.lift h + Y.lift h := by
-  simpa only [Obj.Flag.lift_neg _ _ l,← neg_add,neg_le_neg_iff] using s.neg.lift_add X Y
-
-theorem Supermodular.lift_seg (s : Supermodular h) (X Y : V.Flag) {t : ℝˢ}
-    (lo : 0 ≤ t) (hi : t ≤ 1) (l : Legal h := by legal) :
-    (1 - G.res t) * X.lift h + G.res t * Y.lift h ≤ (X.seg Y t).lift h := by
-  unfold Obj.Flag.seg
-  refine le_trans ?_ (s.lift_add _ _)
-  rw [X.lift_scale h _ _,Y.lift_scale h _ _,max_eq_left lo,min_eq_left hi,
-    show max (G.res (1-t)) 0 = 1-G.res t by rtrop,
-    max_eq_left (show 0 ≤ G.res t by rtrop)]
-
-theorem Submodular.lift_seg (s : Submodular h) (X Y : V.Flag) {t : ℝˢ}
-    (lo : 0 ≤ t) (hi : t ≤ 1) (l : Legal h := by legal) :
-    (X.seg Y t).lift h ≤ (1 - G.res t) * X.lift h + G.res t * Y.lift h := by
-  simpa only [Obj.Flag.lift_neg _ _ l,mul_neg,← neg_add,neg_le_neg_iff]
-    using s.neg.lift_seg X Y lo hi
 
 end OAI.NumberTheory.RankCircuits

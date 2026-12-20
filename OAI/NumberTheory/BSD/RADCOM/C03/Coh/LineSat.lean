@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.LineStrict
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Tensor
@@ -48,14 +49,6 @@ theorem post_mul (x : W.Reg A X) :
     W.post (L * A) X = L * W.post A X := by
   rw [Coh.post, Coh.post, l.sat_mul x, l.mul_quot x.sat_le]
 
-theorem inc_mul (x : W.Reg A X) :
-    W.inc (L * A) X = L.id * W.inc A X := by
-  rw [Coh.inc, Coh.inc, l.sat_mul x, l.mul_incl x.sat_le]
-
-theorem proj_mul (x : W.Reg A X) :
-    W.proj (L * A) X = L.id * W.proj A X := by
-  rw [Coh.proj, Coh.proj, l.sat_mul x, l.mul_proj x.sat_le]
-
 theorem visible (x : W.Visible A X) : W.Visible (L * A) X :=
   ⟨l.host_mul.mpr x.toHost, closure_mono (fun _ h => l.reg h) x.mem_closure⟩
 
@@ -65,24 +58,9 @@ theorem rational (h : W.Rational A B g) : W.Rational (L * A) (L * B) g where
   on := by rw [l.eta_ob, l.eta_ob]; exact h.on
   graph := by rw [← l.mul_plus]; exact l.reg h.graph
 
-theorem pole_mul (h : W.Rational A B g) :
-    W.pole (L * A) (L * B) g = W.pole A B g := by
-  rw [pole, pole, ← l.mul_plus, l.d_mul, l.deg_mul h.graph,
-    len_graph, h.on.src, W.rk_eta, add_sub_add_right_eq_sub]
-
 theorem comm (h : W.Comm A B) : W.Comm (L * A) (L * B) := by
   constructor
   rw [l.eta_ob]
   exact l.rational h.toRational
-
-theorem formGap_mul (h : W.Comm A B) :
-    W.formGap (L * A) (L * B) = W.formGap A B := by
-  rw [formGap, formGap, l.eta_ob, l.pole_mul h.toRational]
-
-theorem domain_mul (h : W.Rational A B g) :
-    W.domain (L * A) (L * B) g = L * W.domain A B g := by
-  have := h.graph.sat_le
-  rwₒ [domain, domain, ← l.mul_plus, l.sat_mul h.graph, ← l.mul_fst,
-    map_id_mul, l.mul_sub]
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Line

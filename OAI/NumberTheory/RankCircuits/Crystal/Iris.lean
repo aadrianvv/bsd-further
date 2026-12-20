@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Place.API
 public import OAI.NumberTheory.RankCircuits.Rectangle.Manifest
@@ -86,18 +87,9 @@ variable {k}
 @[simp] theorem see_p {p : HPri} (v : k.fin p) (σ) :
     (k.see v σ).p = p := by standardize; rfl
 
-theorem see_abs {p : HPri} (v : k.fin p) (σ) (x : k.K) :
-    (k.see v σ).abs x = ★(‖v (σ x)‖) := by
-  standardize; exact focusEmb_norm _ _
-
 @[simp] theorem see_high [PlaceAPI] {p : HPri} (v : k.fin p) (σ) :
     k.see v (k.asHigh v 1 σ) = k.see v σ := by
   standardize; rw [pow_one]; exact Focus.see_high ..
-
-theorem asHigh_eq [PlaceAPI] {p : HPri} (v : k.fin p) (σ)
-    (h : ★(Unram k.K p)) :
-    k.asHigh v 1 σ = ★[π := (k.see v σ).frob](σ * π) := by
-  standardize with h; rw [pow_one]; exact Focus.as_high h ..
 
 end NF
 end OAI.NumberTheory.RankCircuits.Square

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -52,10 +53,6 @@ fully dense probes in this sparse-proof setting. -/
 
 @[simp] theorem emit_zero (q b) : EmitAt E q b 0 := .inl rfl
 
-theorem emit_mono {q b b' : ℝˢ} (h : b ≤ b') {i} :
-    EmitAt E q b i → EmitAt E q b' i :=
-  Or.imp_right (fun h' => h'.trans (min_le_min_right _ (max_le_max_right _ h)))
-
 section
 variable {E} {q b : ℝˢ}
 
@@ -80,10 +77,6 @@ theorem emit_prefix (hq : 0 < q) {i j} (h : i ≤ j) :
 
 /-- Above the gravel firing threshold for the next octave. -/
 @[internal, trop_unfold] def Literal (E : Env) (q : ℝˢ) := gravel < q * primeBase E ^ 2
-
-theorem literal (E : Env) (h : gravel ≤ q) : Literal E q :=
-  h.trans_lt (lt_mul_of_one_lt_right (by trop)
-    (one_lt_pow₀ (by trop) (by decide)))
 
 theorem Literal.pos (h : Literal E q) : 0 < q := by trop
 

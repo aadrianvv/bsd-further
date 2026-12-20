@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oracle.Base
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Split
@@ -42,12 +43,6 @@ def space (s : Club α) : Space where
     · rw [show (fun i : ISub (otherSide p) => z (ival i)) = fun i => y (ival i)
           from funext fun i => r _ (by standardize; exact i.property)]
       exact s.pull _ hy (by is_internal)
-
-theorem viaKernel (s : Club α) {x : I → α}
-    (h : OnKernel (fun i j => x i = x j))
-    (l : ∀ (P : Probe) (r : P ⟶ᵢ I), s.member (fun p => x (r p))) : s.member x := by
-  obtain ⟨_,r,q,e⟩ := h.factor
-  exact (funext e) ▸ s.pull (fun i => q i) (l _ r) (by is_internal)
 
 variable {X : α → Type v}
 

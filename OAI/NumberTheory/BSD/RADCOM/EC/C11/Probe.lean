@@ -92,11 +92,6 @@ lemma pathRow_testKB (x : Γ) (i) (y : mp I testKB) :
       testEval (path a w) L q.toNat () i (torpt x, y) := by
   rw [pathRow_apply, tor_apply_testKB]
 
-omit [Fintype J] in
-lemma pathRows_mul_apply (S : Finset Γ) (f : Matrix (Fin q.toNat) J (mp I).Fn)
-    (x : S) (j : J) :
-    (pathRows a w L q S * f) x j = (pathRow a w L q x * f) () j := rfl
-
 variable {L q}
 
 lemma family_path_at (h : IsTwist L q) (x : Γ) :
@@ -126,20 +121,6 @@ def surfRow (x : Tor2) : Matrix Unit (Fin B.det.toNat) surf.Fn :=
 
 def surfRows (S : Finset Tor2) : Matrix S (Fin B.det.toNat) surf.Fn :=
   Matrix.of fun x => surfRow L B x ()
-
-lemma surfRow_apply (x : Tor2) (i) (y : surf R) :
-    surfRow L B x () i y =
-      testEval (𝟙 surf) L B.det.toNat () i (tors x y, y) := rfl
-
-lemma surfRow_testKB (x : Tor2) (i) (y : surf testKB) :
-    surfRow L B x () i y =
-      testEval (𝟙 surf) L B.det.toNat () i (torspt x, y) := by
-  rw [surfRow_apply, tors_apply_testKB]
-
-omit [Fintype J] in
-lemma surfRows_mul_apply (S : Finset Tor2) (f : Matrix (Fin B.det.toNat) J surf.Fn)
-    (x : S) (j : J) :
-    (surfRows L B S * f) x j = (surfRow L B x * f) () j := rfl
 
 variable {L B}
 

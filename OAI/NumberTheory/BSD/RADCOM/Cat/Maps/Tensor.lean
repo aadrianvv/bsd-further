@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Sym
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Link
@@ -187,10 +188,6 @@ theorem arr_swap (l m : F.Link) :
 
 theorem arr_swap_of (l m : F.Link) (h : X = l.src) (k : Y = m.src) :
     (l * m).arr (m * l) (X.swap Y) = l.tgt.swap m.tgt := by subst X Y; exact arr_swap l m
-
-theorem cmp_mul (l m n p : F.Link) (h : l.src = n.src) (k : m.src = p.src) :
-    (l * m).cmp (n * p) = l.cmp n * m.cmp p := by
-  rwₒ [← arr_id_cmp _ _ rfl, src_mul, id_mul, arr_mul, arr_id_cmp, arr_id_cmp]
 
 theorem commute_of_apart (l m : F.Link)
     (s : l.src.Apart m.src) (t : l.tgt.Apart m.tgt) : Commute l m := by

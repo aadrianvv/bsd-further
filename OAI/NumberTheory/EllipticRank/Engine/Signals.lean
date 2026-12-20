@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Live
 
@@ -24,13 +25,8 @@ def send (f : K.Arr A B) (x : H.Signal A) : H.Signal B := (H.route f).map x
 
 @[legal] theorem legal_send : Legal (@send _ _ _ _ H) := by unfold send; legal
 
-@[simp] theorem send_zero (f : K.Arr A B) : H.send f 0 = 0 := WireMap.map_zero _
-
 @[simp] theorem send_add (f : K.Arr A B) (x y) :
     H.send f (x+y) = H.send f x + H.send f y := WireMap.map_add _ _ _
-
-@[simp] theorem send_neg (f : K.Arr A B) (x) : H.send f (-x) = -H.send f x :=
-  WireMap.map_neg _ _
 
 @[simp] theorem send_sub (f : K.Arr A B) (x y) :
     H.send f (x-y) = H.send f x - H.send f y := WireMap.map_sub _ _ _

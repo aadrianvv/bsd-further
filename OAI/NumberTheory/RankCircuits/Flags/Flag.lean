@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Grain
@@ -52,8 +53,6 @@ instance : PartialOrder V.Flag where
   le_refl _ _ := le_rfl
   le_trans _ _ _ h k t := (h t).trans (k t)
   le_antisymm _ _ h k := ext fun t => le_antisymm (h t) (k t)
-
-theorem le_iff : X ≤ Y ↔ ∀ t, X.cut t ≤ Y.cut t := .rfl
 
 theorem grain (X : V.Flag) : ∃ s, X.On s := X.support
 

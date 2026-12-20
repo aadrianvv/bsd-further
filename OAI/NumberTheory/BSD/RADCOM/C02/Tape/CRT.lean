@@ -52,11 +52,4 @@ lemma sup_digit {N : Modulus} {p q : Nat.Primes} (hpq : p ≠ q)
   rw [← Quasi.pull_pair (quasi_digit ..) (quasi_digit ..), he]
   exact pull_anchor_monoMap (mono_digit_pair hpq hu hv hw) ht
 
-omit [MapAPI] in
-lemma onto_digit {N : Modulus} (p : Nat.Primes)
-    {u : ℝ} (hu : 0 ≤ u) (hw : u ≤ N.width) :
-    Onto (digit F d N p u) :=
-  onto_eval_id ((width_radix p hu).le.trans hw)
-
-
 end OAI.NumberTheory.BSD.RADCOM.Tape

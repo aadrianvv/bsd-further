@@ -293,11 +293,6 @@ theorem continuous_ev {a : S → Form v} {i : B} {x y : S → v i → ℝ}
   simp only [← Form.dot_xy]
   exact continuous_dot ha (continuous_xy hx hy)
 
-@[fun_prop]
-theorem continuous_block {a : S → Form v} (ha : Continuous a) (i : B) :
-    Continuous fun s => a s i :=
-  (Form.proj v i).continuous_of_finiteDimensional.comp ha
-
 end Continuity
 
 open Filter Topology
@@ -310,14 +305,6 @@ theorem tendsto_dot (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 C)) :
   have h : Tendsto (fun s => (a s,b s)) l (𝓝 (A,C)) := ha.prodMk_nhds hb
   have t := (hg.tendsto (A,C)).comp h
   exact t
-
-theorem tendsto_nhds_iff_probe :
-    Tendsto a l (𝓝 A) ↔
-      ∀ p : Probe v, Tendsto (fun s => p.sq.dot (a s)) l (𝓝 (p.sq.dot A)) := by
-  let g : Form v →ₗ[ℝ] Probe v → ℝ := LinearMap.pi fun p => p.sq.dot
-  have hi : Function.Injective g := fun _ _ h => ext_probe (congrFun h)
-  exact (LinearMap.isClosedEmbedding_of_injective
-    (LinearMap.ker_eq_bot.mpr hi)).isEmbedding.tendsto_nhds_iff.trans tendsto_pi_nhds
 
 end Form
 

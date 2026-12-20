@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Const
 public import OAI.NumberTheory.BSD.RADCOM.EC.Metric.Extend
@@ -65,10 +66,6 @@ def price := ∑ i, rate E * Real.sqrt (d i)
 
 omit [BandBasis] [WidthRank] in
 lemma rate_pos : 0 < rate E := (BandAPI.bound E).choose_spec.1
-
-omit [BandBasis] [WidthRank] in
-lemma price_nonneg : 0 ≤ price E d :=
-  Finset.sum_nonneg fun _ _ => mul_nonneg (rate_pos E).le (Real.sqrt_nonneg _)
 
 variable [DecidableEq ι]
 

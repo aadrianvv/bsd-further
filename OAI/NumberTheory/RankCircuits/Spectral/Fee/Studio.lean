@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Val
@@ -100,11 +101,6 @@ theorem cost_mod (s : Studio g S Z) (w) (L : Loss V) :
     g.Mod (L (L.prox w Z)).val := by
   have := s.fid_mod (X := 0) (by rw [Pt.norm_zero]; rtrop) w
   rtrop [L.prox_le w Z 0,L.zero,L.nonneg (L.prox w Z)]
-
-theorem optimum_mod (s : Studio g S Z) (w) (L : Loss V) :
-    g.Mod (L.optimum w Z).val := by
-  unfold optimum
-  rtrop [s.cost_mod w L,s.fid_mod (s.prox_mod w L) w]
 
 theorem slope (s : Studio g S Z) (w) (L : Loss V) :
     ∃ c, g.Mod c.val ∧ L.Slope (L.prox w Z) c := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.FA.Pace
@@ -119,9 +120,6 @@ namespace Edge
 
 lemma mk' (hx : Allowed X) (he : AllowedStep P e) (h : X + TI.wt e = Y) : Edge P X Y e :=
   ⟨hx, by rw [← h]; exact HMat.EntriesIn.add hx he.rat, he, h⟩
-
-lemma into (hy : Allowed Y) (he : AllowedStep P e) : Edge P (Y - TI.wt e) Y e :=
-  ⟨HMat.EntriesIn.sub hy he.rat, hy, he, sub_add_cancel _ _⟩
 
 lemma zero (hx : Allowed X) : Edge P X X 0 := .mk' hx .zero (by simp)
 

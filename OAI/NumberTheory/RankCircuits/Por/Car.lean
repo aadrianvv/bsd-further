@@ -72,7 +72,6 @@ lemma seg {t : ℝ} (t' : UnitSeg t) :
   exact h.seen.seg k.seen t
 
 
-lemma ui : A.unitPt.UI B.unitPt := h.seen.ui₂ k.seen
 lemma bdd : A.nd B ≼ 1 := h.seen.bdd k.seen
 
 lemma nd_sq : HasSt (A.nd B ^ 2) (∫ z, (f z - g z)^2 ∂c.law) := by
@@ -107,14 +106,6 @@ lemma of_ae (hg : PL g) (e : f =ᵐ[c.law] g) : c.Seen g A := by
 include k
 lemma le (le : f ≤ g) : A.nowe B 0 ≺ 1 :=
   (h.seen.le_owe k.seen).mp (c.plane.mono h.pl k.pl le)
-
-lemma ntail (t : ℝ) :
-    HasSt (A.ntail B (G.ofReal t)^2)
-      (∫ z, (max (f z + t - g z) 0)^2 ∂c.law) := by
-  have j := ((h.shift t).sup k).nd_sq k
-  simp only [← max_sub_sub_right, sub_self] at j
-  rw [HX.Obj.Flag.nd, HX.Obj.Flag.unitPt_sup, HX.Obj.Flag.unitPt_shift,G.res_std] at j
-  exact j
 
 end Seen
 end Car

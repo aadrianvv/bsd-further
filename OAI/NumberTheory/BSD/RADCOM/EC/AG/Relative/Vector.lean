@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Faithful
@@ -48,11 +49,6 @@ lemma Bundle.fam_vector (V : Bundle Y m) : V.fam.Vector m where
 namespace LinFam
 
 variable {M N : LinFam Y}
-
-lemma Cartesian.mapTo (h : M.Cartesian) (q : FiberPt Y R) (f : R →+* S)
-    {p : FiberPt Y S} (e : q.map f = p) : IsBC (M.mapTo f e) := by
-  subst p
-  exact h q f
 
 section
 

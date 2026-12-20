@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -75,9 +76,6 @@ theorem le_run {U} {L} {Z} :
 
 theorem sub (L Z) : b.run L Z ≤ k.source k.W.v Z := inf_le_left
 
-theorem reach (L Z) : (z.ev k.B k.W.v).image (b.run L Z) ≤ Z :=
-  Hom.image_le.mpr (b.sub L Z)
-
 theorem meet (L Z i) : b.see L Z i ≤ (L i).1 := (b.le_run.mp le_rfl).2 i
 
 theorem run_mono {L H} (lh : L ≤ H) {Z P} (le : Z ≤ P) : b.run L Z ≤ b.run H P :=
@@ -128,9 +126,6 @@ theorem tuned_mute (S) : b.Tuned (b.mute S) := by
   intro i; unfold mute; split
   · exact sound_bot (b.good i)
   · exact sound_top (b.good i)
-
-theorem Tuned.quiet {b : Bank k I} {L} (h : b.Tuned L) : b.Quiet (b.mask L) :=
-  fun i => (h i).quiet
 
 def put (i : I) (g : b.Gate i) (L : b.State) : b.State :=
   Function.update L i g

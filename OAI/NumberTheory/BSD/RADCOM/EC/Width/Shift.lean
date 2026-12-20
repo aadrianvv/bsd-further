@@ -135,18 +135,6 @@ theorem cpull_shift {f : X ⟶ Y} {P Q : Line Y}
       ← comp_comap, ← hf.translate_comp, comp_comap, map_mul f.comap,
       k.symm.comap_canon f hf.zero_comp, pull_sub]
 
-theorem extend_shiftFactor (h : (L-M).Ready 0) (t : pt A ⟶ X) (φ : A →+* B) :
-    X.extend φ (L.shiftFactor M t) = (L.base φ).shiftFactor (M.base φ) (t.base φ) := by
-  rw [shiftFactor, map_mul, extend_comap, base_translate,
-      h.extend_canon, h.symm.extend_canon, base_sub, base_sub]
-  rfl
-
-theorem extend_shift (h : (L-M).Ready 0) (t : pt A ⟶ X) (φ : A →+* B) (s : X.Fn) :
-    X.extend φ (L.shift M t s) =
-      (L.base φ).shift (M.base φ) (t.base φ) (X.extend φ s) := by
-  rw [shift_def, map_mul, h.extend_shiftFactor, extend_comap, base_translate]
-  rfl
-
 end Ready
 
 variable {t}

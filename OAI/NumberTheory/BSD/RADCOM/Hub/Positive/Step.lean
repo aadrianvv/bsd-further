@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Data.Set.Finite.Lattice
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Positive.Signature
@@ -26,9 +27,6 @@ variable {D E : L.Diagram X} {s t : Set X}
 
 lemma Supported.mono (h : Supported s D) (hst : s ⊆ t) : Supported t D :=
   fun _ _ _ he => h (he.mono hst)
-
-lemma Supported.subset (h : Supported s D) (he : E ⊆ D) : Supported s E :=
-  fun _ _ _ hfg => (h hfg).mono he
 
 lemma Supported.union (h : Supported s D) (k : Supported s E) :
     Supported s (D ∪ E) := fun _ _ _ he => (h he).union (k he)

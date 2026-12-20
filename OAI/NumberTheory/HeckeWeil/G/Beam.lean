@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Setup
 public import OAI.NumberTheory.HeckeWeil.G.Shear
@@ -45,8 +46,6 @@ variable {ν : P → ℝ} (S : Bare ν) {A : S.F} (v : P)
 
 variable (x y : S.X A)
 
-lemma R_pairStack : S.R v (x ⊕ᵍ y) = S.R v x ⊕ᵍ S.R v y := S.beam.pairStack ..
-lemma R_shear : S.R v (shear x y) = shear (S.R v x) (S.R v y) := S.beam.R_shear ..
 lemma R_shift (s) : S.R v (shift x s) = shift (S.R v x) s := (S.solar v).shift x s
 
 @[simp] lemma len_R : len (S.R v x) = len x := (S.solar v).len x
@@ -61,8 +60,6 @@ lemma centered_R : Center (shift (S.R v x) (-len x)) := by
   simpa [dev] using S.center_dev_R v x
 
 lemma mono : Monotone (S.R (A := A) v) := S.beam.mono v
-
-lemma ordered : OrderedSolar (S.R (A := A) v) := ⟨S.solar v, S.mono v⟩
 
 lemma R_powPt (n : ℕ) : S.R v (powPt x n) = powPt (S.R v x) n := by
   induction n with

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Tune
@@ -79,8 +80,6 @@ def rot (b : Board S X) (σ : HPerm S) : X.Aut :=
   b.mount (zRot σ) (zRot σ⁻¹)
 
 @[legal] theorem legal_mask : Legal (@mask G _ C) := by unfold mask; legal
-@[legal] theorem legal_rot : Legal (@rot G _ C) := by unfold rot; legal
-
 
 namespace Covers
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Perm.Charge
@@ -57,10 +58,6 @@ private theorem cancel (e : ι → ZMod 2) {f : (ι → ZMod 2) → ℝ}
     Fintype.expect_equiv (Equiv.addRight e) _ _ (fun q ↦ (h q).symm)
   rw [Finset.expect_neg_distrib] at this
   linarith
-
-theorem expect_signVec (i : ι) : 𝔼 q, signVec q i = 0 := by
-  apply cancel (fun _ ↦ 1)
-  simp [signVec_apply, signVal_add]
 
 theorem expect_signVec_mul (i j : ι) :
     𝔼 q, signVec q i * signVec q j = if i = j then 1 else 0 := by

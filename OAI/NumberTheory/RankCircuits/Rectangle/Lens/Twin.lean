@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer Station→Params -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Lens.Lock
@@ -66,9 +67,6 @@ lemma joint_plain (s t) : z.joint (p := p) s t ≤ z.plain s :=
 
 lemma earth_joint (s t) : z.earth (p := p) ≤ z.joint s t := by
   astd; intro c; exact lanes_mono _ (c.P.O_lat _)
-
-lemma slit_le (s t) : z.slit (p := p) s t ≤ z.plain s := by
-  astd; intro c; simp only [lane_reduce]; exact c.P.cut_lat ..
 
 lemma ghost_slit (s t) : z.ghost (p := p) s ≤ z.slit s t := by
   astd; intro c; exact lanes_mono _ (c.P.on_cut ..)

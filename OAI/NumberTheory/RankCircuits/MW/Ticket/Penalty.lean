@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Cut
@@ -40,10 +41,6 @@ theorem pen_nn : 0 ≤ₐ[B.r] a.pen b V U := m_nn _ _
 theorem pen_mono (h : U ≤ W) : a.pen b V U ≤ₐ[B.r] a.pen b V W :=
   mono_right (a.cut_mono h) _
 
-theorem pen_anti (h : V ≤ W) : a.pen b W U ≤ₐ[B.r] a.pen b V U :=
-  diminish _ (lub (a.cut_mono h) le_rfl)
-
-
 theorem pen_eq (i : U ≤ V) : a.pen b V U =ₐ[B.r] 0 := by
   have h : a.cut U ≤ a.cut V ⊔ b.cut ⊤ := (a.cut_mono i).trans sub₁
   have le : a.pen b V U ≤ₐ[B.r] 0 := le_iff.mp h
@@ -82,13 +79,6 @@ theorem solid_right (h : a.Drop b p) : b.Solid where
   len := h.solid.len
   upper U := by trop only [(h.bounds U).1,h.solid.upper U]
   top := h.cheap_iff.mp h.solid.top
-
-theorem pen_bound (h : a.Drop b p) (V U : X.Sub) :
-    a.pen b V U ≤ₐ[B.r] p * B.len (⊤ : X.Sub) := by
-  have i : a.cut U ≤ a.cut ⊤ := a.cut_mono le_top
-  have j : a.pen b V U ≤ₐ[B.r] (a.cut ⊤).m (b.cut ⊤) :=
-    charge (i.trans sub₁) sub₂
-  trop only [j, h.price h.solid.top]
 
 theorem pen_cost (h : a.Drop b p) (v : a.Cheap V) (u : a.Cheap U) (i : V ≤ U) :
     a.pen b V U =ₐ[B.r] p * (B.len U - B.len V) := by
@@ -156,13 +146,6 @@ theorem charge_inc (i : U ≤ W)
   have j : P ⊔ a.cut U ⊔ b.cut ⊤ ≤ a.cut U ⊔ (a.cut V ⊔ b.cut ⊤) :=
     supLE (supLE (h.trans sub₂) sub₁) (sub₂.trans sub₂)
   trop only [diminish (a.cut W) j, split (a.cut_mono i) (a.cut V ⊔ b.cut ⊤)]
-
-theorem drop_self (h : a.Solid) : a.Drop a 0 where
-  arrow := a.arrow_id
-  solid := h
-  nn := le_rfl
-  mod_p := by trop only
-  twist := by intros; trop only
 
 end Label
 end Book

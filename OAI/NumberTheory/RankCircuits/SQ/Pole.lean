@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -49,15 +50,6 @@ theorem compatible_ver (hs : z.Live s) (x y) (hm : k.Ready M) (hn : k.Ready N)
   rw [hm.canon (k.distant i), hn.canon (k.distant i)] at h ⊢
   exact k.act_tunedAt hs (z.fliesV_iff.mp h) d
 
-/-- Vertical poles agree with raw, for Ready swatches and affordable poles,
-provided the vertical matrix flies at the remote primes. -/
-theorem slot_pole_ver (hs : z.Live s) (x y) (hm : k.Ready M) (hn : k.Ready N)
-    {A} (ha : z.Cheap A) (hf : ∀ p, k.Remote p → z.FliesV s p (M p) (N p) A)
-    (hp : z.r.Mod ((z.slot s x M).pole (z.slot s y N) (z.ver s A))) :
-    (k.slot s x M).pole (k.slot s y N) (z.ver s A) =ₐ[z.r.v]
-      (z.slot s x M).pole (z.slot s y N) (z.ver s A) :=
-  (k.compatible_ver hs x y hm hn ha hf).pole hp
-
 end Vertical
 
 section Branch
@@ -76,15 +68,6 @@ theorem compatible_br (hs : z.Live s) (x y) (hm : k.Ready M) (hn : k.Ready N)
       (z.brY s (k.prime i) (M (k.prime i)) (N (k.prime i)) A)
   rw [hm.canon (k.distant i), hn.canon (k.distant i)] at h ⊢
   exact k.actBr_tunedAt hs h d
-
-/-- Branch poles agree with raw, for Ready swatches and affordable poles,
-provided the branch matrix flies at the remote primes. -/
-theorem slot_pole_br (hs : z.Live s) (x y) (hm : k.Ready M) (hn : k.Ready N)
-    {A} (ha : z.CheapB A) (hf : ∀ p, k.Remote p → z.FliesB s p (M p) (N p) A)
-    (hp : z.r.Mod ((z.slot s x M).pole (z.slot s y N) (z.br s A))) :
-    (k.slot s x M).pole (k.slot s y N) (z.br s A) =ₐ[z.r.v]
-      (z.slot s x M).pole (z.slot s y N) (z.br s A) :=
-  (k.compatible_br hs x y hm hn ha hf).pole hp
 
 end Branch
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -21,15 +22,6 @@ structure PencilPair (s : Rod E) (T H : Pick E) : Prop where
   ne : Distinct T H
   vivid : Vivid (probeLine s T)
   mate : Vivid (probeLine s H)
-
-theorem PencilPair.symm {s : Rod E} {T H} (p : PencilPair s T H) :
-    PencilPair s H T := ⟨p.ne.symm,p.mate,p.vivid⟩
-
-theorem pair_basic (s : Rod E) :
-    PencilPair s (basicPick E (std false)) (basicPick E (std true)) := by
-  refine ⟨?_,(basic_blue _ _).vivid _,(basic_blue _ _).vivid _⟩
-  convert distinct_basic E (std false) using 2
-  standardize; rfl
 
 theorem dyed_probe_zero (T : Pick E) {I : NSA.Obj.{0}} (c : ToneSpace E ⟶ᵢ I) :
     Dyed c (probeLine 0 T) := by standardize; intros; rfl

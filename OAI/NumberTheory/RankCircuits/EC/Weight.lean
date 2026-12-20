@@ -41,8 +41,6 @@ lemma weight_zero (d x) : E.weight w d 0 x = Real.exp (d * E.logN w (pr x)) := b
 lemma weight_tors (d z) {x} (hx : IsOfFinAddOrder (pr x)) : E.weight w d z x = 1 := by
   simp [weight,E.polarN_tors w hx,E.logN_tors w hx]
 
-@[simp, mist_rule] lemma weight_at_zero (d z) : E.weight w d z 0 = 1 := E.weight_tors w d z (by simp)
-
 lemma weight_sub (d e z t x) :
     E.weight w (d-e) (z-t) x = E.weight w d z x / E.weight w e t x := by
   rw [eq_div_iff (E.weight_pos ..).ne',←weight_add,sub_add_cancel,sub_add_cancel]

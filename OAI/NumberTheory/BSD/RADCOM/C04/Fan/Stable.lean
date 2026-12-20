@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Pair
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Split
@@ -201,15 +202,6 @@ theorem stable_upper_iff :
     refine ⟨⟨hle,hv.mem.2⟩, fun hp => ?_⟩
     obtain ⟨_,_,hp',rfl,rfl⟩ := (h.fanPair_upper_iff hu).mp hp
     exact (hu.splits hp').join_iff.mpr ⟨hv.splits hp',hle⟩
-
-theorem packetMeet_upper (s d) :
-    packetMeet hi (fun g t => u ⊔ P g t) s d = u ⊔ packetMeet hi P s d := by
-  rw [← h.packetMeet_posPart, ← (h.upper hu).packetMeet_posPart]
-  have hd : ∀ i ∈ s, 0 ≤ max (d i) 0 := fun _ _ => le_max_right ..
-  rcases le_total (∑ i ∈ s, max (d i) 0) a with htot|htot
-  · exact h.packetMeet_upper_short hu hd htot
-  · rw [h.packetMeet_eq_lo_of_le hd htot,
-      (h.upper hu).packetMeet_eq_lo_of_le hd htot, sup_eq_left.mpr hu.mem.1]
 
 end IsFan
 end OAI.NumberTheory.BSD.RADCOM

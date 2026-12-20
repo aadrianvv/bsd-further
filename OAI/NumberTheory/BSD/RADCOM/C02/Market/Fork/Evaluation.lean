@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Arsenal
@@ -558,12 +559,6 @@ lemma Eval.mul (hz : W.Eval x z) (hw : W.Eval x w) : W.Eval x (z * w) :=
 lemma Eval.val_mul (hz : W.Eval x z) (hw : W.Eval x w) :
     W.val x (z * w) = W.val x z * W.val x w := by
   rw [(hz.mul hw).val, hz.val, hw.val, ← map_mul]; rfl
-
-lemma Eval.neg (hz : W.Eval x z) : W.Eval x (-z) :=
-  (W.yard x).bounded.neg_mem hz
-
-lemma Eval.val_neg (hz : W.Eval x z) : W.val x (-z) = -W.val x z := by
-  rw [hz.neg.val, hz.val, ← map_neg]; rfl
 
 lemma Eval.smul (hz : W.Eval x z) (r : L) : W.Eval x (r • z) :=
   (W.yard x).bounded.smul_mem hz r

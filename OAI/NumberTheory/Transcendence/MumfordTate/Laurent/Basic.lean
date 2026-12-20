@@ -89,10 +89,6 @@ lemma hasOrder_iff_of_ne_zero (hx : x ≠ 0) :
   rw [HasOrder, ← order_eq_orderTop_of_ne_zero hx, WithTop.coe_le_coe]
 
 @[simp]
-lemma hasOrder_zero (n : ℤ) : HasOrder (0 : R⸨X⸩) n := by
-  simp [HasOrder]
-
-@[simp]
 lemma hasOrder_coe (f : R⟦X⟧) : HasOrder (f : R⸨X⸩) 0 :=
   hasOrder_iff.mpr fun i hi => by rw [PowerSeries.coeff_coe, ite_eq_left hi]
 
@@ -181,11 +177,6 @@ lemma coeff_expand (x : R⸨X⸩) (i : ℤ) :
   · exact coeff_expand_of_not_dvd e x ‹_›
 
 @[simp]
-lemma expand_single (i : ℤ) (r : R) :
-    expand e (single i r) = single ((e : ℤ)*i) r :=
-  embDomain_single
-
-@[simp]
 lemma expand_one (x : R⸨X⸩) : expand 1 x = x := by
   ext; simp [coeff_expand]
 
@@ -230,19 +221,5 @@ variable (u : Rˣ)
 @[simp]
 lemma coeff_rescale (x : R⸨X⸩) (i : ℤ) :
     (rescale u x).coeff i = ↑(u ^ i) * x.coeff i := rfl
-
-@[simp]
-lemma rescale_single (i : ℤ) (r : R) :
-    rescale u (single i r) = single i (↑(u ^ i) * r) := by
-  ext; rw [coeff_rescale, coeff_single, coeff_single]
-  split <;> simp [*]
-
-@[simp]
-lemma hasOrder_rescale_iff : HasOrder (rescale u x) n ↔ HasOrder x n := by
-  simp only [hasOrder_iff, coeff_rescale, Units.mul_right_eq_zero]
-
-@[simp]
-lemma rescale_one (x : R⸨X⸩) : rescale 1 x = x := by
-  ext; simp
 
 end LaurentSeries

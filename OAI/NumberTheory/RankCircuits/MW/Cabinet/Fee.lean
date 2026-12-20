@@ -40,12 +40,6 @@ theorem fee_d₁ (a : C.Works u) :
   rw [Flag.over_eq,Flag.over_eq,sup_comm,Iso.tr_move]
   ring
 
-theorem fee_inv (a : C.Works u) : C.fee s X u⁻¹ = C.fee s X u := by
-  apply mul_left_cancel₀ (two_ne_zero' _)
-  rw [← fee_d₁ l a.inv, ← fee_d₁ l a,play_inv l a, ← Iso.d₁_move (C.play s u)]
-  simp; rw [Flag.d₁_comm]
-
-
 theorem fee_div (a : C.Works u) (b : C.Works v) :
     ((C.play s u).move X).d₁ ((C.play s v).move X) / (C.z.X s).dim =
       2 * C.fee s X (u/v) := by

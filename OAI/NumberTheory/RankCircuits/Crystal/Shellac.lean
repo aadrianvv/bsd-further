@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Grid.Adelic
 public import OAI.NumberTheory.RankCircuits.Crystal.Enamel
@@ -12,10 +13,6 @@ open NSA
 open Growth ScaleSeq Square Harp
 variable {E : EC.Env} {p : HPrime}
 variable {I J : Obj.{0}} [HFinite I] [HFinite J]
-
-theorem Varnish.clone {A : (field E).mat I I} (h : Varnish E A)
-    {F : (field E).mat I I → (field E).mat J J} (hf : NF.Clones F) : Varnish E (F A) :=
-  ⟨h.1.clone hf, hf.full h.2.1,fun _ g => hf.unitAt (h.2.2 _ g)⟩
 
 omit [HFinite I] in
 lemma lacquer_of_clear {A : (field E).mat I I} (h : NF.Clears A 1 sealCost) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Product
@@ -92,26 +93,6 @@ theorem mul_full_eq_bot (hu : U ≤ A.full) (p : 0 < W.r B) :
   · simpa [W.r_quot hv,t]
   · rwₒ [← tgt_proj B V, ← (epi_proj B V).im, ← map_full (src_proj B V),
       ← map_id_mul hu, h, map_bot]
-
-theorem mul_full_le_mul_full (hu : U ≤ A.full) (hv : V ≤ A.full) (p : 0 < W.r B) :
-    U * B.full ≤ V * B.full ↔ U ≤ V := by
-  constructor
-  · intro h
-    have e := (A.proj V * B.id).map_mono h
-    rwₒ [map_mul_id,map_mul_id,map_proj_self,Cut.bot_mul_cut,le_bot_iff,
-      W.mul_full_eq_bot (A := A.quot V) _ p,map_eq_bot_iff,ker_proj hv] at e
-    exact e
-  · exact fun h => mul_le_mul_left h _
-
-theorem full_mul_le_full_mul (hu : U ≤ A.full) (hv : V ≤ A.full) (p : 0 < W.r B) :
-    B.full * U ≤ B.full * V ↔ U ≤ V := by
-  rwₒ [← (mono_swap B A).map_le_map_iff,map_swap_mul,map_swap_mul]
-  exact W.mul_full_le_mul_full hu hv p
-
-theorem full_mul_eq_bot (hu : U ≤ A.full) (p : 0 < W.r B) :
-    B.full * U = ⊥ ↔ U = ⊥ := by
-  simpa using W.full_mul_le_full_mul hu bot_le p
-
 
 namespace Bundle
 variable {W}

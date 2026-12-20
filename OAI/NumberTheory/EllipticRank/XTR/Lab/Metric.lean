@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.QuadraticDiscriminant
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Ray
@@ -88,13 +89,6 @@ theorem add_d2 : (X + Z).d2 (Y + W) ≤ 2*(X.d2 Y + Z.d2 W) := by
 theorem ep_add : (X + Y).energy ≤ 2*(X.energy + Y.energy) := by
   simpa using X.add_d2 0 Y 0
 
-theorem tr_sq : X.tr^2 ≤ X.energy := by
-  rw [← mul_one X.energy]
-  apply cs_of_quad
-  intro t; pilot E; intro w; stage (X w) (X w)
-  intro x y _ _
-  linarith only [sq_nonneg (t.val*x-1)]
-
 theorem tr_diff : (X.tr - Y.tr)^2 ≤ X.d2 Y := by
   rw [← mul_one (X.d2 Y)]
   apply cs_of_quad
@@ -148,9 +142,6 @@ theorem Mild.zero : (0:E.Ray).Mild p := by trop only [energy_zero (E := E)]
 theorem Mild.add (h : X.Mild p) (k : Y.Mild p) : (X + Y).Mild p := by
   trop only [h,k,X.ep_add Y]
 
-theorem Mild.pair (h : X.Mild p) (k : Y.Mild p) : X.pair Y ≼ₐ[p] 1 := by
-  trop only [h,k,X.cs Y]
-
 theorem Mild.near (h : X.Mild p) (k : X ≈ᵣ[p] Y) : Y.Mild p := by
   trop only [h,k.symm,Y.triangle X 0,X.d2_zero,Y.d2_zero]
 
@@ -168,11 +159,6 @@ theorem Near.energy (h : X ≈ᵣ[p] Y) (a : X.Mild p) : X.energy =ₐ[p] Y.ener
   h.pair h a a
 
 theorem Near.tr (h : X ≈ᵣ[p] Y) : X.tr =ₐ[p] Y.tr := by trop only [h,X.tr_diff Y]
-
-theorem Near.d2 (h : X ≈ᵣ[p] Y) (k : Z ≈ᵣ[p] W) (a : X.Mild p) (b : Z.Mild p) :
-    X.d2 Z =ₐ[p] Y.d2 W := by
-  rw [d2_formula,d2_formula]
-  trop only [h.energy a,k.energy b,h.pair k a b]
 
 variable (X Y) (a : ℝˢ) (m : G.Mod a)
 
@@ -194,9 +180,6 @@ theorem scale_energy : (X.scale a m).energy = max (G.res a) 0 ^ 2 * X.energy := 
   simpa using X.scale_d2 0 a m
 
 variable {X Y}
-
-theorem Near.scale (h : X ≈ᵣ[p] Y) (b : G.res a ≼ₐ[p] 1) :
-    X.scale a m ≈ᵣ[p] Y.scale a m := by trop only [h,b,X.scale_d2 Y a m]
 
 theorem Mild.scale (h : X.Mild p) (b : G.res a ≼ₐ[p] 1) : (X.scale a m).Mild p := by
   trop only [h,b,X.scale_energy a m]

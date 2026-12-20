@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -73,8 +74,6 @@ abbrev body (s : Slot) (x : ℝˢ) := k.slot s x k.coat
 @[legal] theorem legal_label : Legal k.label := by unfold label; legal
 @[legal] theorem legal_slot : Legal k.slot := by unfold slot; legal
 @[legal] theorem legal_body : Legal k.body := by unfold body; legal
-
-theorem slot_red_raw (s x M) : (k.slot s x M).red = (z.slot s x M).red := rfl
 
 theorem slot_spec_iff (s t x y M N p f f') :
     (k.slot s x M).Spec (k.slot t y N) p f f' ↔

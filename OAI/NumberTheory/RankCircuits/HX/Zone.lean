@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Pin
@@ -122,12 +123,6 @@ instance : ObsOrder (C.Zone A) G where
   transitive _ _ _ _ h g := fun _ hx => g (h hx)
 
 theorem leAt_iff : U ⊆[s] V ↔ ∀ ⦃x : C.Pin s A⦄, x ∈ₕ U → x ∈ₕ V := .rfl
-
-theorem eqAt_iff : U ≡[s] V ↔ ∀ x : C.Pin s A, x ∈ₕ U ↔ x ∈ₕ V :=
-  ⟨fun h _ => ⟨fun hx => h.1 hx, fun hx => h.2 hx⟩,
-    fun h => ⟨fun x => (h x).mp, fun x => (h x).mpr⟩⟩
-
-theorem eqAt_mem (h : U ≡[s] V) : x ∈ₕ U ↔ x ∈ₕ V := eqAt_iff.mp h x
 
 def dim (U : C.Zone A) : G.R := C.length U
 @[legal] theorem legal_dim : Legal (@dim G kx C) := C.legal_length

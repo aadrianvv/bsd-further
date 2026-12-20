@@ -23,7 +23,6 @@ abbrev unitView (V : C.Obj) : C.View G := V.volView G le_rfl
 
 variable (V)
 
-theorem carrier_unitView : V.unitView.carrier = V := rfl
 theorem unit_unitView : V.unitView.unit = V.volumeUnit := rfl
 
 theorem read_unitView (x) : V.unitView.read x = x / V.volumeUnit := by
@@ -64,9 +63,6 @@ abbrev finePt := V.fine.project X X.fits_same
 @[legal] theorem legal_norm : Legal (@norm G κ C) := by unfold norm; legal
 
 @[simp] theorem finePt_zero : (0 : V.Flag).finePt = 0 := V.fine.project_zero
-
-theorem finePt_const (m : G.Mod a) : (V.const a m).finePt = V.fine.const (G.res a) :=
-  V.fine.project_const m
 
 theorem finePt_sup : (X ⊔ Y).finePt = X.finePt ⊔ Y.finePt :=
   V.fine.project_sup X.fits_same Y.fits_same
@@ -116,7 +112,6 @@ abbrev unitPt := V.unitView.project X X.fits_same
 
 @[trop_unfold] abbrev nnorm := X.unitPt.norm
 @[cash_rule] theorem nnorm_def : X.nnorm = X.unitPt.norm := rfl
-@[legal] theorem legal_nnorm : Legal (@nnorm G κ C) := by unfold nnorm; legal
 
 @[trop_unfold] abbrev ntr := X.unitPt.tr
 @[cash_rule] theorem ntr_def : X.ntr = X.unitPt.tr := rfl
@@ -156,8 +151,6 @@ theorem box.unitPt {X : V.Flag} (h : X.box a) (m : G.Mod a) :
     X.unitPt.box (G.res a) :=
   V.unitView.box_project m h
 
-theorem tr_finePt : X.finePt.tr = X.tr := by
-  rw [finePt, Arena.Obj.tr_project, V.read_fine]
 theorem pair_finePt : X.finePt.pair Y.finePt = X.pair Y := by
   rw [finePt, finePt, Arena.Obj.pair_project, V.read_fine]
 theorem d₁_finePt : X.finePt.d₁ Y.finePt = X.d₁ Y := by

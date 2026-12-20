@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.VLStable
@@ -21,18 +22,6 @@ attribute [local trop_trigger hintCast] hintCast_hnatCast
 variable {g : Scale} {d : z.G.R} {U V : X.Sub} {i : ℕˢ}
 variable (h : VLModel z s p θ P v R E f)
 include h
-
-/-- Lower fee, localized on a prefix. -/
-theorem fee_prefix (m : z.d.Mod (z.fare p i))
-    {x : ℝˢ} (ax : s.a ≤ x) (xb : x ≤ s.b)
-    (u : U ≤ (P x).range) :
-    ((z.G.res (z.fare p i) - z.G.res θ) * z.G.res x⁻¹) * U.dim ≤
-      (R U).leak (f i).range := by
-  have t := h.leak_sup_eq ((h.window m).lower ax xb) u
-  apply le_trans _ (le_trans t.ge (Obj.Sub.leak_anti_right _ le_sup_left))
-  rw [h.leak]
-  apply mul_le_mul_of_nonneg_right (le_min (le_max_left ..) _) U.dim_nonneg
-  rtrop
 
 /-- Universal fee, through the station WC height precision. -/
 theorem fee (m : z.d.Mod (z.fare p i)) (um : z.h.Mod U.dim.val) :

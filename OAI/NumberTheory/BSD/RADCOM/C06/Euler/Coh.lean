@@ -50,22 +50,11 @@ lemma ep_r_eq (hu : u ∈ F.dom) : F.ep W.r u = W.r (F.obj u) :=
 lemma ep_d_eq (hu : u ∈ F.dom) : F.ep W.d u = W.d (F.obj u) :=
   h.ep_eq (fun _ _ => trivial) W.additiveOn_d hu
 
-lemma sunny_r (hu : u ∈ F.dom) : (F.ep W.r).Sunny u :=
-  h.sunny_ep (fun _ _ => trivial) W.additiveOn_r hu fun _ _ _ => W.r_nonneg _
-
 end Ex
 
 namespace Joint
 variable [W.C.Linear KB] (j : H.Joint F G) (hf : F.Fine) (hg : G.Fine) (hh : H.Fine)
 include j hf hg hh
-
-lemma ep_split_r :
-    ∀ u v : HMat ℕ, u.On F.supp → v.On G.supp →
-    H.ep W.r (u+v) = F.ep W.r u * G.ep W.r v := by
-  refine hf.cone.split hg.cone hh.shell_r.pins.ink hf.shell_r.pins.ink
-    hg.shell_r.pins.ink ?_
-  intro u v hu hv
-  rw [hh.ep_r_eq (j.mem hu hv), hf.ep_r_eq hu, hg.ep_r_eq hv, j.obj hu hv, W.r_mul]
 
 lemma ep_split_d (hb : F.All W.Bundle ∨ G.All W.Bundle) :
     ∀ u v : HMat ℕ, u.On F.supp → v.On G.supp →

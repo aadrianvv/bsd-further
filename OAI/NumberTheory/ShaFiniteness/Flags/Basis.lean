@@ -24,17 +24,10 @@ structure IsBasisLattice (D : Set L) : Prop extends IsSublattice D where
 theorem isBasisLattice_univ : IsBasisLattice (univ : Set L) :=
   ⟨isSublattice_univ, trivial, trivial⟩
 
-theorem _root_.CompleteSublattice.isBasisLattice (S : CompleteSublattice L) :
-    IsBasisLattice (S : Set L) :=
-  ⟨S.toSublattice.isSublattice, S.bot_mem, S.top_mem⟩
-
 namespace IsBasisLattice
 
 variable {D E : Set L} (h : IsBasisLattice D)
 include h
-
-theorem inter (k : IsBasisLattice E) : IsBasisLattice (D ∩ E) :=
-  ⟨h.1.inter k.1, ⟨h.bot_mem, k.bot_mem⟩, ⟨h.top_mem, k.top_mem⟩⟩
 
 theorem sup_mem ⦃a b : L⦄ (ha : a ∈ D) (hb : b ∈ D) : a ⊔ b ∈ D :=
   h.supClosed ha hb
@@ -54,15 +47,6 @@ def complete (h : IsBasisLattice D) : CompleteSublattice L :=
     h.ofClosure.sup_mem h.ofClosure.inf_mem isClosed_closure
 
 theorem subset_complete : D ⊆ h.complete := subset_closure
-
-theorem restrict (S : CompleteSublattice L) : IsBasisLattice {x : S | (x : L) ∈ D} where
-  supClosed _ ha _ hb := h.sup_mem ha hb
-  infClosed _ ha _ hb := h.inf_mem ha hb
-  bot_mem := h.bot_mem
-  top_mem := h.top_mem
-
-theorem dense : Dense {x : h.complete | (x : L) ∈ D} :=
-  Subtype.dense_iff.mpr <| closure_mono (fun x hx => ⟨⟨x, h.subset_complete hx⟩, hx, rfl⟩)
 
 end IsBasisLattice
 end OAI.NumberTheory.ShaFiniteness

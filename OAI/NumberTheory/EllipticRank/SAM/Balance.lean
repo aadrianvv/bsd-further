@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RAvg
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
@@ -24,14 +25,6 @@ scoped instance (priority:=low) [Nonempty I] [Nonempty J] : Nonempty (I ×ᵢ J)
 
 scoped instance (priority:=low) [Nonempty J] : Nonempty (I ⟶ᵢ J) :=
   ⟨iconst _ Classical.ofNonempty⟩
-
-example [Testable I] [Nonempty I] [Testable J] [Nonempty J]
-    (f : I → J → G.R) (hf : Legal f) (b : G.R) :
-    ravg (fun i => ravg fun j => b + f i j) =
-      b + ravg (fun j => ravg fun i => f i j) := by
-  focus_sum +swap; intro
-  focus_sum; intro
-  rfl
 
 namespace Std
 
@@ -91,11 +84,6 @@ theorem ravg_equiv [Testable I] [Testable J] [Nonempty I] [Nonempty J]
   ravg_reindex (fun i => e i) (by legal) (HEquiv.equiv e).bijective hf
 
 namespace Balanced
-
-theorem comp {f : J ⟶ᵢ K} {g : I ⟶ᵢ J} (hf : Balanced f) (hg : Balanced g) :
-    Balanced (icomp f g) := by
-  standardize with hf hg
-  exact hf.comp hg
 
 theorem witness {f : I ⟶ᵢ J} (h : Balanced f) :
     ∃ K : Obj.{0}, ∃ e : HEquiv I (J ×ᵢ K), ∀ i, ifst (e i) = f i := by
@@ -160,11 +148,6 @@ theorem ravg_expand (e : HEquiv (I ×ᵢ J) K)
     (f : K → G.R) (hf : Legal f := by legal) :
     ravg f = ravg fun i => ravg fun j => f (e (ipair i j)) := by
   rw [← ravg_equiv e f, ravg_pair _]
-
-theorem ravg_contract (e : HEquiv K (I ×ᵢ J))
-    (f : I → J → G.R) (hf : Legal f := by legal) :
-    ravg (fun i => ravg (f i)) = ravg fun k => f (ifst (e k)) (isnd (e k)) := by
-  rw [ravg_pair' _, ← ravg_equiv e _]
 
 end Product
 

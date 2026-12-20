@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Layout
 public import OAI.NumberTheory.HeckeWeil.T.Compare
@@ -27,13 +28,6 @@ def contract (dir : Plane) (J : ℝ) [Fintype R] (x : Gen K R) (y : Gen K (R × 
 def pin [Finite A] {C : Tariff K} (P : Price Site C) (z g : Gen K A) : WithBot ℝ :=
   P.score ((z.view.prod g.view).map (cloud 1)) (fun p => z.s p.1 + g.s p.2)
     (fun p => ∑ᶠ a, z.T a p.1 * g.T a p.2)
-
-/-- `g` is no more expensive than the average cost of `h` and `k`, plus `cost/2`,
-in every context. The formulation with two copies allows cutting powers
-one at a time; a single inequality implies the cone inequality. -/
-def Mid [Finite A] (C : Tariff K) (g h k : Gen K A) (cost : ℝ) : Prop :=
-  ∀ (P : Price Site C) (z : Gen K A),
-    pin P z g + pin P z g ≤ pin P z h + pin P z k + ↑cost
 
 /-- `g` is no more expensive than `h` plus the cost, in every context. -/
 def Cheaper [Finite A] (C : Tariff K) (g h : Gen K A) (cost : ℝ) : Prop :=

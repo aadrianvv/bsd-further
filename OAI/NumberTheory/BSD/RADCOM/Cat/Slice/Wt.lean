@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Plus
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
@@ -24,9 +25,6 @@ namespace Valid
 
 attribute [wt] mono epi plus hi_le push_le
 
-@[wt] theorem thenDo_valid [C.Reg] (hs : s.Valid) (ht : t.Valid) (mid : s.obj = t.host) :
-    (s.thenDo t).Valid := (hs.flatten ht mid).tot
-
 end Valid
 
 attribute [wt] lo_le_hi pull_le_hi
@@ -36,13 +34,6 @@ attribute [wt] lo_le_hi pull_le_hi
   Ob.valid_slice Ob.host_slice Ob.mid_slice Ob.obj_slice
   Ob.valid_subSlice Ob.host_subSlice Ob.mid_subSlice Ob.obj_subSlice
   Ob.valid_quotSlice Ob.host_quotSlice Ob.mid_quotSlice Ob.obj_quotSlice
-
-@[wt] theorem span_iff :
-    Span s t f ↔ s.Valid ∧ t.Valid ∧ (f :ₒ s.host ⟶ t.host) ∧
-      f.map s.lo ≤ t.lo ∧ f.map s.hi ≤ t.hi := by
-  constructor
-  · exact fun ⟨a,b,c,d,e⟩ => ⟨a,b,c,d,e⟩
-  · exact fun ⟨a,b,c,d,e⟩ => ⟨a,b,c,d,e⟩
 
 @[wt] theorem over_iff :
     Over s t f g ↔ (s.Valid ∧ t.Valid) ∧

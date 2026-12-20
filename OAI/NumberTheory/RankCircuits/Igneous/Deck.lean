@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Job
 public import OAI.NumberTheory.RankCircuits.Igneous.Rack
@@ -148,9 +149,5 @@ theorem side_cut (i : Level) : side E i * cut E i = master E := by
 @[scoped trop_trigger side] theorem side_eq (i : Level) :
     side E i = master E / cut E i :=
   (eq_div_iff (by trop)).mpr (side_cut ..)
-
-example (i : Level) : 1 ≺ₐ[S] side E i := by trop
-example : 1 ≺ₐ[step E] master E := by trop
-example (i : Level) : 0 < side E i := by trop
 
 end OAI.NumberTheory.RankCircuits.Igneous

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -73,15 +74,6 @@ theorem tails (hg : g ≤ G) (a : G.R) (ma : g.Mod a.val) :
   rw [tail_eq_val,tail_eq_val,tail_eq_val]
   exact ((p.shift ma).sup q).squared q hg
 
-
-theorem taxicab : A.d₁ A' =ₐ[G.res g.v] B.d₁ B' + D.d₁ D' := by
-  have t (x y z : (Y ×ₕ Z).Flag) (h : x.d₁ y ≺ₐ[G.res g.v] 1) :
-      x.d₁ z =ₐ[G.res g.v] y.d₁ z := by
-    trop only [h,x.d₁_triangle y z,y.d₁_triangle x z,y.d₁_comm x]
-  rw [← k.d₁_move,← d₁_prod]
-  apply (t _ _ _ p.error).trans
-  rw [d₁_comm,d₁_comm (B.prod D)]
-  exact t _ _ _ q.error
 
 omit q in
 theorem move {f : X.Aut} {l : Y.Aut} {r : Z.Aut}

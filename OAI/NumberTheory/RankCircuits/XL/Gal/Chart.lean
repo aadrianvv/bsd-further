@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Gauge
@@ -32,11 +33,6 @@ structure Chart (b : Gauge r) (c : Set (Lifting r)) where
     Wash.Ties p tone (fun i => coord i ∘ z)
 
 attribute [instance] Chart.finiteIndex Chart.finiteLabels
-
-lemma Chart.ink {b : Gauge r} {c} (ch : Chart b c) {V : Lifting r}
-    (hv : V ∈ c) (hs : V.Solid) (i) : IsInk (ch.coord i V) :=
-  isInk_iff_unit.mpr ((ch.generation (z := fun _ : Unit => V) (fun _ => hv)).mp
-    (b.entries_slice (solid_iff_unit.mp hs)) i)
 
 /-- Local chart specification at p itself (AtP task). -/
 class AtP : Prop where

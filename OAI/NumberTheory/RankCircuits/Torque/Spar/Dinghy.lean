@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -86,12 +87,6 @@ lemma Rig.freight (a : Rig F s k) (d : Kindling δ)
     (p : ∀ i, |phase s.a (k i)| ≤ θ) (m : θ ≼ 1) :
     z.main.Freight s (F.torch.girder s δ k).hom (fee z θ δ * s.mu) :=
   F.torch.girder_freight d (by xtrop only [a.good]) (by xtrop only [m]) p
-
-lemma Rig.budget (a : Rig F s k) (d : Kindling δ)
-    (p : ∀ i, |phase s.a (k i)| ≤ θ) (m : θ ≼ 1) :
-    (z.torque.body s 0).Budget z.main.u (z.torque.body s 0)
-      (F.torch.girder s δ k).hom (fee z θ δ * s.mu) :=
-  (a.freight d p m).sq z.torque z.main.u.mod_zero z.torque.ready_coat
 
 lemma Rig.cheap (a : Rig F s k) (d : Kindling δ) (c : 1 ≺ δ * hsqrt packetLog) :
     (z.fixture.bank s).pole (z.fixture.bank s) (F.torch.girder s δ k).hom ≺ flood z s := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Harp.Play
@@ -59,16 +60,6 @@ variable {E}
 
 variable {n : ℕˢ} {t : ℝˢ} {u : Line E}
 
-theorem Billed.mono (h : Billed n t u) {m : ℕˢ} {s : ℝˢ}
-    (nm : n ≤ m) (ts : t ≤ s) : Billed m s u := by
-  standardize with h nm ts
-  exact fun p => (h p).mono (Job.floatCost_mono _ nm ts)
-
-theorem Billed.mul (h : Billed n t u) {m : ℕˢ} {s : ℝˢ} {v : Line E}
-    (g : Billed m s v) : Billed (n+m) (t+s) (u*v) := by
-  standardize with h g; intro p; rw [Job.floatCost_add]
-  exact (h p).mul (g p)
-
 theorem Billed.clears (h : Billed n t u) (ht : 0 ≤ t) :
     NF.Clears (play u) (tax E n) (fare E n t) := by
   standardize with h ht; exact Rack.play_clear u ht h
@@ -87,10 +78,6 @@ theorem Shielded.billed (h : Shielded n t u) : Billed n t u := by
 theorem Shielded.mono (h : Shielded n t u) {m : ℕˢ} {s : ℝˢ}
     (nm : n ≤ m) (ts : t ≤ s) : Shielded m s u :=
   fun p => (h p).mono nm ts
-
-theorem Shielded.mul (h : Shielded n t u) {m : ℕˢ} {s : ℝˢ} {v : Line E}
-    (g : Shielded m s v) : Shielded (n+m) (t+s) (u*v) :=
-  fun p => by rw [NF.row_mul]; exact (h p).mul (g p)
 
 end Harp
 end OAI.NumberTheory.RankCircuits

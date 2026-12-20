@@ -137,10 +137,6 @@ theorem group_unit (S : C.Weave ι) (p : κ → Finset ι) :
 @[simp] theorem group_obj_singleton (S : C.Weave ι) (p : κ → Finset ι) (i : κ) :
     (S.group p).obj {i} = S.obj (p i) := by rw [group_obj, singleton_biUnion]
 
-@[simp] theorem group_singletons (S : C.Weave ι) :
-    S.group (fun i => {i}) = S := by
-  ext <;> simp [group_unit, group_obj, group_mul]
-
 private theorem disj [DecidableEq ι] {p : κ → Finset ι} (hp : Pairwise (Disjoint on p))
     {s t : Finset κ} (d : Disjoint s t) :
     Disjoint (s.biUnion p) (t.biUnion p) := by

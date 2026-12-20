@@ -50,35 +50,23 @@ abbrev batchBase (A : HMat ℕ) (D : Finset Draw) := fieldBase A D + pinBase D
 
 variable {S D : Finset Draw} {t u : Draw} {i : ℕ}
 
-@[simp] theorem region_empty : region ∅ = ∅ := by simp [region]
 @[simp] theorem region_singleton : region {t} = t.supp := by simp [region]
-theorem region_union : region (S ∪ D) = region S ∪ region D := Finset.union_biUnion
 theorem region_mono (h : S ⊆ D) : region S ⊆ region D :=
   Finset.biUnion_subset_biUnion_of_subset_left _ h
 
-@[simp] theorem eyes_empty : eyes ∅ = ∅ := by simp [eyes]
 @[simp] theorem eyes_singleton : eyes {t} = {t.y} := by simp [eyes]
 theorem eyes_union : eyes (S ∪ D) = eyes S ∪ eyes D := Finset.image_union ..
-theorem eyes_mono (h : S ⊆ D) : eyes S ⊆ eyes D :=
-  Finset.image_subset_image h
 
 @[simp] theorem legs_empty : legs ∅ = ∅ := by simp [legs]
 @[simp] theorem legs_singleton : legs {t} = {t.z} := by simp [legs]
 theorem legs_union : legs (S ∪ D) = legs S ∪ legs D := Finset.image_union ..
-theorem legs_mono (h : S ⊆ D) : legs S ⊆ legs D :=
-  Finset.image_subset_image h
 
 @[simp] theorem edges_empty : edges ∅ = ∅ := by simp [edges]
 @[simp] theorem edges_singleton : edges {t} = t.tests := by simp [edges]
 theorem edges_union : edges (S ∪ D) = edges S ∪ edges D := Finset.union_biUnion
-theorem edges_mono (h : S ⊆ D) : edges S ⊆ edges D :=
-  Finset.biUnion_subset_biUnion_of_subset_left _ h
 
 @[simp] theorem pins_empty : pins ∅ = ∅ := by simp [pins]
-@[simp] theorem pins_singleton : pins {t} = footprint t.tests := by simp [pins]
 theorem pins_union : pins (S ∪ D) = pins S ∪ pins D := by simp [pins, edges_union]
-theorem pins_mono (h : S ⊆ D) : pins S ⊆ pins D :=
-  footprint_mono (edges_mono h)
 
 theorem mem_pins : i ∈ pins D ↔ ∃ t ∈ D, i ∈ footprint t.tests := by
   simp [pins, edges, footprint, Finset.biUnion_biUnion]

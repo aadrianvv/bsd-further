@@ -124,14 +124,6 @@ theorem visible_map (on : f :ₒ W.η.ob A ⟶ W.η.ob B)
   exact (W.integral_snd x.bundle b).visible_map
     (g.inf ((W.integral_fst x.bundle b).visible_comap x))
 
-theorem visible_comap (on : f :ₒ W.η.ob A ⟶ W.η.ob B)
-    (g : W.Visible (A ⊞ B) f.graph) (y : W.Visible B Y) :
-    W.Visible A (f.comap Y) := by
-  have a := (W.bundle_plus.mp g.bundle).1
-  rw [f.comap_via_graph,on.src,on.tgt]
-  exact (W.integral_fst a y.bundle).visible_map
-    (g.inf ((W.integral_snd a y.bundle).visible_comap y))
-
 end
 
 /-! ## Rank-topology lemmas under `Metric` -/

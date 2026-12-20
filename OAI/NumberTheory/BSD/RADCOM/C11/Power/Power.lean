@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Power.Tensor
 
@@ -57,11 +58,8 @@ variable {γ : Type} [Finite γ] (f : C.Fil γ)
 section
 variable (I)
 theorem power_base : (f.power I).base = (univ.ten fun _ : I => f.base) := rfl
-theorem power_gr : (f.power I).gr = (univ.ten fun _ : I => f.gr) := rfl
 theorem power_stack : (f.power I).stack = f.stack.word I := rfl
 theorem thin_base : (f.thin I).base = (univ.ten fun _ : I => f.base) := rfl
-theorem thin_gr : (f.thin I).gr = (univ.ten fun _ : I => f.gr) := rfl
-theorem thin_stack : (f.thin I).stack = f.stack.word I := rfl
 
 theorem power_unique [Unique I] :
     f.power I = f.reindex (Equiv.piUnique _) := by

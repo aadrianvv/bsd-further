@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Thermal.Bin.Localize
@@ -196,10 +197,6 @@ lemma h_nn (x) : 0 ≤ r.h x :=
 
 @[simp] lemma h_bot : r.h ⊥ = 0 := r.lim_left.limUnder_eq
 @[simp] lemma h_top : r.h ⊤ = 0 := r.lim_right.limUnder_eq
-
-lemma h_sub : Submod r.h := fun x y =>
-  le_of_tendsto_of_tendsto' ((r.lim_h _).add (r.lim_h _)) ((r.lim_h _).add (r.lim_h _))
-    fun b => b.charge_sub (x.val b) (y.val b)
 
 lemma lim_g (x : r.Tan) : Tendsto (fun b => b.g (x.val b)) r.u (𝓝 0) := by
   have h := (r.lim_h x).mul (r.lim.const_mul (K p))

@@ -45,24 +45,4 @@ lemma Sph.hecN (h : Sph q x) (n : ℕ) : Sph q (HecN n x) := by
   · exact Sph.hec hy
   exact Stable.Hec_away hy ne
 
-lemma Centered.hecN (h : Centered x) (n : ℕ) : Centered (HecN n x) :=
-  HecN_mem (centeredGroup X) h (fun _ _ _ hy => Centered.Hec hy)
-
-lemma Stable.HecN_away {U : Subgroup (Kq q)} (h : Stable q U x) (d : ¬ q.val ∣ n) :
-    Stable q U (HecN n x) :=
-  HecN_mem (stableGroup X q U) h (fun p e _ hy =>
-    Stable.Hec_away hy (by rintro rfl; exact d e))
-
-lemma New.HecN_away {r : ℕ} (h : New q r x) (d : ¬ q.val ∣ n) :
-    New q r (HecN n x) :=
-  HecN_mem (newGroup X q r) h (fun p e _ hy =>
-    New.Hec_away hy (by rintro rfl; exact d e))
-
-lemma Fixed.hecN {L : Level} (h : Fixed L x) (s : ∀ q : Primes, q.val ∣ n → Sph q x) :
-    Fixed L (HecN n x) := by
-  intro q
-  by_cases d : q.val ∣ n
-  · exact ((s q d).hecN n).stable _
-  exact (h q).HecN_away d
-
 end OAI.NumberTheory.RankCircuits.XL.Auto

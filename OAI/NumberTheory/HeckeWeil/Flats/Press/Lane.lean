@@ -45,8 +45,6 @@ lemma top_add (x y : Vec k) : top u (x + y) = top u x + top u y := by
 
 @[simp] lemma top_full (x : Vec k) : top 0 x = x := by ext; simp [top]
 
-@[simp] lemma top_end (x : Vec k) : top k x = 0 := by ext i; simp [top, i.isLt.not_ge]
-
 lemma top_top {u v : ℕ} (h : u ≤ v) (x : Vec k) : top v (top u x) = top v x := by
   ext i; simp only [top]; split_ifs <;> first | rfl | omega
 
@@ -64,8 +62,6 @@ variable {u : ℕ} {x r : Vec k}
 lemma mem_heads : r ∈ heads k u ↔ top u r = r := by simp [heads]
 
 @[simp] lemma top_mem : top u x ∈ heads k u := mem_heads.mpr (top_top le_rfl _)
-
-@[simp] lemma zero_mem_heads : (0 : Vec k) ∈ heads k u := mem_heads.mpr (top_zero _)
 
 variable {A : Type} [AddCommMonoid A]
 

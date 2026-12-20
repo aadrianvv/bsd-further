@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.IndexLaw
 public import OAI.NumberTheory.EllipticRank.Flux.OrePi
@@ -115,9 +116,6 @@ def meet (d e : r.Paint a) : r.Paint a :=
 /-- Recipe for the ingot of an admissible fine ore. -/
 def fresh (r : Pool z) (x : z.Ore a) (hx : z.Fine x) (ha : Admits r x) : r.Paint a :=
   ⟨a,x,a,Knobs.id (K := z.knobs) a,0,hx,ha⟩
-
-@[legal] theorem legal_fresh (r : Pool z) :
-    Legal (fun a => fresh (a := a) r) := by unfold fresh; legal
 
 @[simp] theorem read_fresh (x : z.Ore a) (hx : z.Fine x) (ha : Admits r x) (m : Mill z) :
     (fresh r x hx ha).read m = m.ingot x := by

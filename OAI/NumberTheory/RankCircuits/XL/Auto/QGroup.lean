@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.GL2
@@ -44,10 +45,6 @@ def toGL2 : QG →* GL2 ℚ where
 
 @[simp] lemma toGL2_apply (x : QG) : toGL2 x = x.m := rfl
 
-@[simp] lemma pow_m (x : QG) (n : ℕ) : (x ^ n).m = x.m ^ n := map_pow toGL2 _ _
-@[simp] lemma zpow_m (x : QG) (n : ℤ) : (x ^ n).m = x.m ^ n := map_zpow toGL2 _ _
-
-
 /-- From entries. -/
 def of (a b c d : ℚ) (h : 0 < a * d - b * c) : QG :=
   ⟨⟨a,b,c,d,isUnit_iff_ne_zero.mpr h.ne'⟩, h⟩
@@ -64,8 +61,6 @@ lemma upper_add (x y : ℚ) : upper (x+y) = upper x * upper y :=
 
 def lower (x : ℚ) : QG := ⟨GL2.lower x, by simp⟩
 @[simp] lemma lower_m (x : ℚ) : (lower x).m = GL2.lower x := rfl
-lemma lower_add (x y : ℚ) : lower (x+y) = lower x * lower y :=
-  QG.ext (GL2.lower_add ..)
 
 def turn : QG := ⟨GL2.turn, by simp⟩
 @[simp] lemma turn_m : turn.m = GL2.turn := rfl

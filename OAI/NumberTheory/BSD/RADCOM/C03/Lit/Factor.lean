@@ -73,26 +73,4 @@ lemma factor_right {A : ∀ i, (Z i).Mat Y} (hh : 0 ≤ h)
     rw [← comp_sub]
     simpa only [← add_sub_assoc, add_zero] using ent_comp ((ha i hi).low v hv) (l i hi) (ha i hi).src
 
-/-- Factorization through a family on the source side. -/
-lemma factor_left {A : ∀ i, X.Mat (Z i)} (hh : 0 ≤ h)
-    (ha : ∀ i ∈ s, (A i).Local S c) (hb : B.Local S c)
-    (pv : ∀ v ∈ S, ∃ C : ∀ i, (Z i).Mat Y, (∀ i ∈ s, Low v 0 (entries (C i))) ∧
-      Low v (c-h) (entries (B - ∑ i ∈ s, C i ⊚ₘ A i))) :
-    ∃ C : ∀ i, (Z i).Mat Y, (∀ i ∈ s, (C i).Local S 0) ∧
-      ∀ v ∈ S, Low v (c-h) (entries (B - ∑ i ∈ s, C i ⊚ₘ A i)) := by
-  obtain ⟨F,hs,gb,ga⟩ := (S.over_all.eventually.and (hb.toGood.eventually.and
-    ((eventually_all_finset s).mpr (fun i hi => (ha i hi).toGood.eventually)))).exists
-  refine solve (err := fun C => B - ∑ i ∈ s, C i ⊚ₘ A i) hs hh
-    (fun i hi => ⟨(ga i hi).tgt,gb.tgt,(ga i hi).grade.symm.trans gb.grade⟩)
-    ⟨gb.src,gb.tgt,gb.grade⟩ ?_ ?_ pv
-  · intro P C
-    rw [map_sub,map_sum]
-    exact (P.down_fix gb).sub (sum_same fun i hi => P.down_right _ (ga i hi))
-  · intro v hv C C' l
-    rw [sub_sub_sub_cancel_left, ← Finset.sum_sub_distrib]
-    apply ent_sum
-    intro i hi
-    rw [← sub_comp]
-    simpa only [sub_add_eq_add_sub, zero_add] using ent_comp (l i hi) ((ha i hi).low v hv) (ha i hi).tgt
-
 end OAI.NumberTheory.BSD.RADCOM.Mold.Mat

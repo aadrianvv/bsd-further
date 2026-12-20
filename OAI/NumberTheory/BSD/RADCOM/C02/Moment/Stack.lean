@@ -125,18 +125,6 @@ lemma stack_step (e : J ⊕ Unit ≃ I) :
   simp only [gate_arrayStep_inl, gate_arrayStep_inr, Sum.forall]
   exact and_congr_right fun _ => ⟨fun h => h (), fun h _ => h⟩
 
-lemma stack_sup (y : I → X A L) :
-    X.stack I (fun i => x i ⊔ y i) = X.stack I x ⊔ X.stack I y := by
-  apply eq_of_forall_ge_iff
-  intro z
-  simp only [stack_le, sup_le_iff, push_sup, forall_and]
-
-lemma stack_lift (t : ℝ) :
-    X.stack I (fun i => (X A L).lift (x i) t) = (X _ _).lift (X.stack I x) t := by
-  simp_rw [stack, X.push_lift]
-  exact (Finset.apply_sup'_eq_sup'_comp _ (fun z => (X _ _).lift z t)
-    (fun u v => (X _ _).lift_sup u v t)).symm
-
 private lemma gate_o {B} (g : A.Gate B) :
     X.push (.gate g) (X A L).o = (X B L).o :=
   X.push_o_eq _ _ (Iso.gate g).hom_inv _
@@ -165,13 +153,5 @@ private lemma IsRank.gate_eq {r : Rank X} {t : ℝ} (hr : IsRank X t r)
     {B} (g : A.Gate B) (x : X A L) :
     r (X.push (.gate g) x) = r x :=
   hr.iso (.gate g) x
-
-lemma IsRank.stack {r : Rank X} {t : ℝ} (hr : IsRank X t r) (x : I → X A L) :
-    r (X.stack I x) = ∑ i, r (x i) := by
-  induction I using slots_induction with
-  | base I e =>
-    rw [X.stack_base I _ e, hr.gate_eq, slots_base I e]
-  | step I J e ih =>
-    rw [slots_step I J e, X.stack_step I J _ e, hr.gate_eq, hr.sum (bal_array J A), ih]
 
 end OAI.NumberTheory.BSD.RADCOM.PP

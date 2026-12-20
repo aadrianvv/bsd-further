@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Window
 
@@ -68,9 +69,6 @@ def event : Set (Coord g n) :=
   {c | (i = 0 → c.x ∈ s.x.set) ∧ c.u i ∈ s.u.set}
 
 def amount : ℝ := transverse i s.x * s.u.width
-
-lemma Ok.nonneg {s : Slice n i} (h : s.Ok) : 0 ≤ s.amount :=
-  mul_nonneg (transverse_nonneg h.1) h.2.nonneg
 
 def full (n : ℕ) (i : Axis g) : Slice n i :=
   ⟨xspan n, uspan n i⟩
@@ -177,8 +175,6 @@ def Match (i : Axis g) (l m : Labs g n) : Prop :=
   l 0 = m 0 ∧ l i = m i
 
 variable {A : Atlas g n L} {l m : Labs g n}
-
-lemma Match.symm (e : Match i l m) : Match i m l := ⟨e.1.symm, e.2.symm⟩
 
 lemma Match.refl : Match i l l := ⟨rfl,rfl⟩
 

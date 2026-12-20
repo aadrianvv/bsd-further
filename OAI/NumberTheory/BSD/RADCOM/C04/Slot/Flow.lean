@@ -35,12 +35,7 @@ theorem const (c : ℝ) : HasRate (fun _ ↦ c) 0 :=
 theorem id : HasRate (fun x ↦ x) 1 :=
   fun _ _ ↦ (one_mul _).symm
 
-theorem mul_add (s b : ℝ) : HasRate (fun x ↦ s * x + b) s :=
-  fun _ _ ↦ by ring
-
 include hf
-
-theorem zero_one : f 1 - f 0 = s := by simpa using hf 0 1
 
 theorem eq (x : ℝ) : f x = s * x + f 0 := by linarith only [hf 0 x]
 
@@ -49,9 +44,6 @@ theorem add (hg : HasRate g t) : HasRate (fun x ↦ f x + g x) (s+t) := by
 
 theorem sub (hg : HasRate g t) : HasRate (fun x ↦ f x - g x) (s-t) := by
   intro x y; linarith only [hf x y, hg x y]
-
-theorem const_mul (c : ℝ) : HasRate (fun x ↦ c * f x) (c*s) := by
-  intro x y; rw [← mul_sub, hf x y, mul_assoc]
 
 theorem cong (e : ∀ x, f x = g x) : HasRate g s :=
   fun x y ↦ by rw [← e, ← e, hf x y]
@@ -137,9 +129,6 @@ theorem localIso {q : Nat.Primes} (hp : p ∈ Q) (ne : q ≠ p) (le : u ≤ v) :
 theorem d_mono : Monotone fun u ↦ W.d (X.obj u) := by
   obtain ⟨p,hp⟩ := h.two.nonempty
   exact fun _ _ le ↦ (h.isogeny hp le).d_le
-
-theorem speed_nonneg : 0 ≤ X.speed :=
-  sub_nonneg.mpr (h.d_mono zero_le_one)
 
 private theorem incr (d : ℝ) (hd : 0 ≤ d) (le : u ≤ v) :
     W.d (X.obj (u+d)) - W.d (X.obj u) =
@@ -264,11 +253,6 @@ omit [W.Here] in
 theorem Stable.speed_pre (s : X.Stable Q x) : (X.pre x).speed = X.rate x := by
   rw [speed, obj_pre, obj_pre, (s.reg _).d_pre, (s.reg _).d_pre, rate]
 
-omit [W.Here] in
-theorem Stable.speed_post (s : X.Stable Q x) : (X.post x).speed = X.qrate x := by
-  rw [speed, obj_post, obj_post, (s.reg _).d_post, (s.reg _).d_post]
-  rfl
-
 namespace IsFlow
 variable (h : X.IsFlow Q) (s : X.Stable Q x)
 include h s
@@ -282,9 +266,6 @@ theorem hasRate_qdeg :
     HasRate (fun w ↦ W.qdeg (X.obj w) (x w)) (X.qrate x) := by
   rw [qrate_eq]
   exact h.hasRate.sub (h.hasRate_deg s)
-
-theorem rate_nonneg : 0 ≤ X.rate x := by
-  rw [← s.speed_pre]; exact (h.pre s).speed_nonneg
 
 theorem len_eq (u v : ℝ) : len (x u) = len (x v) := by
   rw [← (s.reg u).r_pre, ← (s.reg v).r_pre]
@@ -320,9 +301,6 @@ theorem stable_le_iff (u : ℝ) : x ≤ y ↔ x u ≤ y u := by
     exact map_mono _ hu
   · rw [← h.comap_eq s hp le, ← h.comap_eq t hp le]
     exact comap_mono _ hu
-
-theorem stable_ext (e : x u = y u) : x = y :=
-  le_antisymm ((h.stable_le_iff s t u).mpr e.le) ((h.stable_le_iff t s u).mpr e.ge)
 
 theorem stable_inf : X.Stable Q (fun w ↦ x w ⊓ y w) where
   reg w := (s.reg w).inf (t.reg w)

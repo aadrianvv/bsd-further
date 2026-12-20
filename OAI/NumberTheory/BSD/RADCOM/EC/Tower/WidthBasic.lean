@@ -61,9 +61,6 @@ def submodule (s : Finset ℕ) : Submodule ℚ (HMat ℕ) where
 lemma nsmul (h : A.Width s) (n : ℕ) : (n • A).Width s :=
   (submodule s).nsmul_mem h n
 
-lemma zsmul (h : A.Width s) (n : ℤ) : (n • A).Width s :=
-  (submodule s).toAddSubgroup.zsmul_mem h n
-
 lemma sum {α : Type*} {u : Finset α} {f : α → HMat ℕ}
     (h : ∀ i ∈ u, (f i).Width s) : (∑ i ∈ u, f i).Width s :=
   (submodule s).sum_mem h
@@ -72,11 +69,6 @@ lemma diagId (s : Finset ℕ) : (diagId s).Width s :=
   ⟨.diagId _, on_diagId _⟩
 
 end Width
-
-open Filter in
-lemma Graded.eventually_width (h : A.Allowed) :
-    ∀ᶠ s in atTop, A.Width s :=
-  A.eventually_on.mono fun _ hs => ⟨h,hs⟩
 
 lemma Graded.pull_width (h : A.Allowed)
     {P : QMat ℕ ℕ} (hp : P.Allowed) (hps : P.Cols s) :

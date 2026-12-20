@@ -61,9 +61,6 @@ lemma forall_two {p : two → Prop} : (∀ i, p i) ↔ p false ∧ p true :=
   rw [pairStack_eq, pairStack_eq, stack_le_iff, forall_two]
   rfl
 
-lemma pairStack_self : x ⊕ᵍ x = 0 ⊗ᵍ x := by
-  rw [← stack_const, stack_two]
-
 lemma pairStack_inf : (x ⊕ᵍ y) ⊓ (z ⊕ᵍ w) = (x ⊓ z) ⊕ᵍ (y ⊓ w) := by
   rw [pairStack_eq, pairStack_eq, ← stack_inf, stack_two]; rfl
 
@@ -72,14 +69,6 @@ lemma pairStack_sup : (x ⊕ᵍ y) ⊔ (z ⊕ᵍ w) = (x ⊔ z) ⊕ᵍ (y ⊔ w)
 
 lemma dil_pairStack [Conic W] (t : ℝ) : dil t (x ⊕ᵍ y) = dil t x ⊕ᵍ dil t y := by
   rw [pairStack_eq, ← stack_dil, stack_two]; rfl
-
-lemma pairStack_ten (z : W B) :
-    F.assoc _ _ _ ▷ᵍ ((x ⊕ᵍ y) ⊗ᵍ z) = (x ⊗ᵍ z) ⊕ᵍ (y ⊗ᵍ z) := by
-  rw [pairStack_eq, stack_ten, stack_two]; rfl
-
-lemma shear_ten (z : W B) :
-    F.assoc _ _ _ ▷ᵍ (shear x y ⊗ᵍ z) = shear (x ⊗ᵍ z) (y ⊗ᵍ z) := by
-  rw [shear, ← mix_ten, pairStack_ten]
 
 lemma dist_sq_pairStack :
     dist (x ⊕ᵍ y) (z ⊕ᵍ w) ^ 2 = (dist x z ^ 2 + dist y w ^ 2) / 2 := by

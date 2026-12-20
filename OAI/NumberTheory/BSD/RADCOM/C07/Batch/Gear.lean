@@ -223,12 +223,6 @@ theorem On.comm (p : g.On X) (q : h.On Y) :
     (g.after Y).Comm (h.before X) :=
   fun i j k l => (q.square_before (p.atObj i j) k l).symm
 
-@[simp] theorem before_one (g : Gear C) : g.before 1 = g := by
-  ext1; funext i j; simp [Tensor.id_one]
-
-@[simp] theorem after_one (g : Gear C) : g.after 1 = g := by
-  ext1; funext i j; simp [Tensor.id_one]
-
 theorem after_mul (g : Gear C) (X Y) : g.after (X*Y) = (g.after X).after Y := by
   ext1; funext i j; simp [Tensor.id_mul, mul_assoc]
 

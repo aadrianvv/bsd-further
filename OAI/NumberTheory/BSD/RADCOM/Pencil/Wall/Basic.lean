@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Wall.Defs
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Koszul
@@ -89,18 +90,6 @@ lemma markPen_exAt (hl : m.Lex D P) (hcvr : W.MarkCover D P m)
     ← add_assoc b A d, ← add_assoc b, ← add_assoc b]
   exact hcvr (hs.valid ha) (hs.step ha hb) hd hp h
 
-lemma markPen_rawLex [T.Laws] (hg : Pen.Grid s U) (hl : m.Lex D P) :
-    (W.markPen m s U b).RawLex where
-  toAct := hm.markPen_act hs
-  lower h := hg.lower h
-  step h hi := hg.step h hi
-  exists_lex {i} hi := by
-    have hd := (HMat.Step.axis i).rat_smul (show 0 ≤ (1:ℚ) from zero_le_one)
-    obtain ⟨_, _, hp⟩ := T.exists_pencil hd
-    refine ⟨_, _, _, one_pos, hp, fun A ha => ?_⟩
-    have hb := hg.step ha hi zero_le_one
-    exact hm.markPen_lexAt hs hl ha hb (hg.step hb hi zero_le_one) hd hp
-
 lemma markPen_rawEx [T.Laws] (hg : Pen.Grid s U) (hl : m.Lex D P)
     (hcvr : W.MarkCover D P m)
     (hne : ∀ A ∈ U, ∀ B ∈ U, (W.X (b+A)).full = ⊥ → (W.X (b+B)).full = ⊥) :
@@ -117,22 +106,5 @@ lemma markPen_rawEx [T.Laws] (hg : Pen.Grid s U) (hl : m.Lex D P)
     exact hm.markPen_exAt hs hl hcvr ha hb hc hd hp (hne A ha _ hc)
 
 end WallRep.MarkLaws
-
-section Intertwine
-
-variable {W' : WallRep C J} {m' : MarkMap T C}
-variable {f : HMat ℕ → C.Arr}
-
-theorem MarkMap.Intertwine.markPen_homOn (h : m.Intertwine D P m' f)
-    (hm : W.MarkLaws D P m) (hm' : W'.MarkLaws D P m')
-    (hf : ∀ ⦃A⦄, D.Valid A → f A :ₒ W.X A ⟶ W'.X A)
-    (hs : D.MarkSlice P s U b) :
-    (W.markPen m s U b).HomOn (W'.markPen m' s U b) (fun A => f (b+A)) U where
-  on ha := hf (hs.valid ha)
-  natural ha hb hx := by
-    rw [hm.markPen_map hs ha hb hx, hm'.markPen_map hs ha hb hx,
-      ← h (hs.valid ha) (hs.sub hb ha) hx, add_assoc, add_sub_cancel]
-
-end Intertwine
 
 end OAI.NumberTheory.BSD.RADCOM

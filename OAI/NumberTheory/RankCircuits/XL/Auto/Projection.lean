@@ -137,9 +137,6 @@ variable {t}
 lemma Localized.proj_eq {x : X} (h : Localized p t x) : proj p t x = x :=
   chooseLocal_eq t _ _ h (by rw [sub_self]; exact .zero)
 
-lemma Discard.proj_zero {x : X} (h : Discard p t x) : proj p t x = 0 :=
-  chooseLocal_eq t _ _ .zero (by simpa)
-
 variable {F : Type*} [FunLike F X Y] [LinearMapClass F ℤ_[p] X Y]
 
 lemma map_proj_of_local (f : F) (m : ∀ (g : GA) x, f (g • x) = g • f x)
@@ -150,11 +147,5 @@ lemma map_proj_of_local (f : F) (m : ∀ (g : GA) x, f (g • x) = g • f x)
     (by rw [sub_self]; exact .zero)
 
 variable (t)
-
-lemma map_proj [TailFinite p Y] (f : F) (m : ∀ (g : GA) x, f (g • x) = g • f x)
-    (x : X) :
-    f (proj p t x) = proj p t (f x) :=
-  (chooseLocal_eq t _ _ ((proj_local t x).map f m)
-    (by rw [← map_sub]; exact (proj_discard t x).map f m)).symm
 
 end OAI.NumberTheory.RankCircuits.XL.Auto

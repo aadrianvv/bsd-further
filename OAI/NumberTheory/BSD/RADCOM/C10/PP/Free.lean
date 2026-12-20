@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Split
@@ -184,9 +185,6 @@ theorem split : Split t'.left.pin (t.right.pin.trans f.pin) := by
     · exact .inl hk
     obtain ⟨i,rfl⟩ := p.surj i'
     exact .inr ⟨i,p.full_pin_right i⟩
-
-theorem free_iff : e.Free ↔ f.Free :=
-  t.free_iff_install t'.left p.left_full.symm p.split
 
 end Square
 end PinSplit

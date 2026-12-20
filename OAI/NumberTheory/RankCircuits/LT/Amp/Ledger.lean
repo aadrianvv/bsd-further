@@ -14,16 +14,6 @@ open XL.Auto GL2
 
 variable (K : Type) [Field K] [NumberField K] (r : Row)
 
-def B.spotDisplay : Display (B K r) (fun v : Spot K r => v.F) where
-  get v := v.read
-  int v := v.int
-  ext := B.ext_spot
-  fill x _ := B.spot_surjective x
-  tendsto := by
-    intro α l f g
-    rw [B.tendsto_spot]
-    simp
-
 def Ade.rowDisplay : Display (Ade K) (B K) where
   get := Ade.get
   int := B.int K
@@ -37,18 +27,6 @@ def Ade.placeDisplay : Display (Ade K) (fun v : Place K => v.F) where
   ext := Ade.ext_place
   fill := Ade.mk_place
   tendsto := Ade.tendsto_place
-
-abbrev B.spotG : Bank (GL2 (B K r)) (fun v : Spot K r => GL2 v.F) where
-  get v := v.readG
-  send v := v.postG
-  std v := v.ballG
-  compact_std := Spot.ballG_compact
-  open_std := by simp
-  get_send := Spot.readG_postG
-  get_send_of_ne := Spot.readG_postG_of_ne
-  ext := B.ext_readG
-  fill := (B.spotDisplay K r).fillG (by simp)
-  tendsto' := (B.spotDisplay K r).tendstoG (by simp)
 
 namespace Ade
 

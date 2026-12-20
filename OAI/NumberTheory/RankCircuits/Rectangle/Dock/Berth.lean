@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Dock.Room
@@ -44,11 +45,6 @@ lemma ghost_wind (s) (u : z.Wind p) : u ◃ z.ghost s = z.ghost s := by
 
 lemma ghost_mono {s t} (l : t ≤ s) : z.ghost (p := p) s ≤ z.ghost t := by
   astd with l; intro c; exact lanes_mono _ (c.room_part l).ghost
-
-lemma ghost_off {s} {c : z.Cell p} (h : ¬ c.Lit s) (K) : K ≤ₗ[c] z.ghost s := by
-  astd with h; intro _ _
-  rw [Atlas.ghost,(c.room s).ghost_off (Atlas.Chip.room_off h)]
-  exact mem_lanes.mpr (fun _ => Submodule.mem_top)
 
 
 lemma ghost_all {s} {c : z.Cell p} (h : ¬ c.Lit s) (x : z.yarn c) : x ∈ₗ z.ghost s := by

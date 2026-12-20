@@ -57,22 +57,4 @@ lemma disp_heat_inr (x : G A) (f : Value A C) (y : G (B ×ₑ C)) (t : ℝ) :
   (drift_zero x t).disp (drift_heat y t) _
     (Eventually.of_forall (fun _ => (emit_origin f).inr _))
 
-lemma Emit.heat_left {x : G (A ×ₑ B)} {f : Value (A ×ₑ B) C} {y : G C}
-    (h : Emit x f y) (t : ℝ) :
-    Emit (heat x t) f y :=
-  (disp_nonpos ..).mp ((disp_heat_left ..).trans h.disp.le)
-
-lemma Emit.heat_right {x : G A} {f : Value A (B ×ₑ C)} {y : G (B ×ₑ C)}
-    (h : Emit x f y) (ht : 0 ≤ t) :
-    Emit (AR.shift x t) f (heat y t) :=
-  (disp_nonpos ..).mp ((disp_heat_right _ _ _ ht).trans h.disp.le)
-
-lemma Lower.heat {x : G (A ×ₑ B)} {a} (h : Lower x a) (t : ℝ) :
-    Lower (heat x t) a :=
-  h.arrow.heat_left t
-
-lemma Upper.heat {x : G (A ×ₑ B)} {a} (h : Upper x a) (ht : 0 ≤ t) :
-    Upper (heat x t) (a + t) := by
-  simpa only [Upper, shift_anchor] using h.arrow.heat_right ht
-
 end OAI.NumberTheory.HeckeWeil.Ent

@@ -64,12 +64,6 @@ def piSplit : pi X ≅ (X j).prod (piRest X j) where
 @[simp] lemma piSplit_apply (x : pi X R) :
     (piSplit X j).hom x = (x j,piDrop X j x) := rfl
 
-@[simp] lemma piSplit_inv_same (x : (X j).prod (piRest X j) R) :
-    (piSplit X j).inv x j = x.1 := piLift_same X j (fst ..) (snd ..) x
-
-@[simp] lemma piDrop_piSplit_inv (x : (X j).prod (piRest X j) R) :
-    piDrop X j ((piSplit X j).inv x) = x.2 := piDrop_piLift X j (fst ..) (snd ..) x
-
 variable (f : piRest X j ⟶ X j)
 
 /-- Insert the value of f at coordinate j. -/

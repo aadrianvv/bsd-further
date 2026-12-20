@@ -22,28 +22,14 @@ theorem Basic.lo_hi (Gd : G.Basic B) : G.lo ≤ G.hi :=
 theorem Basic.nested (Gd : G.Basic B) : G.Nested B G.box :=
   ⟨fun _ h => ⟨le_rfl, (Gd.bound h).2⟩, Gd.anti⟩
 
-theorem Basic.bandExact (Gd : G.Basic B) : BandExact B G.box :=
-  Gd.split_inf
-
-theorem Nested.mono (hx : G.Nested B x) (h : B' ≤ B) : G.Nested B' x :=
-  ⟨fun _ hA => hx.bound (hA.trans h), fun _ _ hA hA' => hx.anti hA (hA'.trans h)⟩
-
 theorem Nested.mem (hx : G.Nested B x) (Gd : G.Basic B) (h : A ≤ B) :
     x A ∈ Icc G.lo G.hi :=
   ⟨(Gd.bound h).1.trans (hx.bound h).1, (hx.bound h).2⟩
-
-theorem BandExact.mono (hx : BandExact B x) (h : B' ≤ B) : BandExact B' x :=
-  fun _ _ _ hA => hx (hA.trans h)
 
 theorem Nested.inf (hx : G.Nested B x) (hy : G.Nested B y) :
     G.Nested B (fun A => x A ⊓ y A) where
   bound _ h := ⟨le_inf (hx.bound h).1 (hy.bound h).1, inf_le_of_left_le (hx.bound h).2⟩
   anti _ _ h h' := inf_le_inf (hx.anti h h') (hy.anti h h')
-
-theorem Nested.sup (hx : G.Nested B x) (hy : G.Nested B y) :
-    G.Nested B (fun A => x A ⊔ y A) where
-  bound _ h := ⟨le_sup_of_le_left (hx.bound h).1, sup_le (hx.bound h).2 (hy.bound h).2⟩
-  anti _ _ h h' := sup_le_sup (hx.anti h h') (hy.anti h h')
 
 theorem Nested.sup_const (hx : G.Nested B x) {p : L} (hp : p ≤ G.hi) :
     G.Nested B (fun A => x A ⊔ p) where

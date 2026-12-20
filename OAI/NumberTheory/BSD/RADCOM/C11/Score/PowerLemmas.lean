@@ -181,14 +181,5 @@ lemma power_wordSplit (e : J ⊕ K ≃ I) :
   rw [proj_power L hE, split_proj L e hE]
   exact Ob.splitTen_nat_on e (fun i => L.on_proj (E i))
 
-lemma Intertwines.power {L : Label X.End α} {M : Label Y.End α} {f : I → C.Arr}
-    (h : ∀ i, L.Intertwines M (f i)) :
-    (L.power I).Intertwines (M.power I) (Finset.univ.ten f) := by
-  refine Intertwines.of_proj_pi (Arr.ten_on fun i _ => (h i).on) fun E hE => ?_
-  rw [proj_power L hE, proj_power M hE,
-    Arr.ten_comp_ten (fun i _ => by rw [tgt_proj, (h i).on.src]),
-    Arr.ten_comp_ten (fun i _ => by rw [(h i).on.tgt, src_proj])]
-  exact Finset.ten_congr' fun i _ => (h i).comm _
-
 end Label
 end OAI.NumberTheory.BSD.RADCOM

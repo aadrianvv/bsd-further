@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Shuttle.Fold
 public import OAI.NumberTheory.EllipticRank.Shuttle.Run
@@ -48,17 +49,10 @@ theorem dim_send (U : (X.pow N).Sub) :
   exact p.h.dim_send _
 
 @[simp] theorem send_bot : p.send ⊥ = ⊥ := by simp [send]
-@[simp] theorem send_top : p.send ⊤ = ⊤ := by
-  change p.h.send (p.e.iso.orderIso ⊤) = ⊤
-  rw [map_top,Shuttle.send_top]
 
 @[simp] theorem send_inf (U V : (X.pow N).Sub) :
     p.send (U ⊓ V) = p.send U ⊓ p.send V := by
   simp [send,p.e.iso.image_inf]
-
-@[simp] theorem send_sup (U V : (X.pow N).Sub) :
-    p.send (U ⊔ V) = p.send U ⊔ p.send V := by
-  simp [send,Hom.image_sup]
 
 theorem send_mono : Monotone p.send :=
   fun _ _ g => p.h.send_mono (Hom.image_mono _ g)
@@ -106,9 +100,6 @@ theorem run_comp (g : Y ⟶ₕ Z) (f : X ⟶ₕ Y) :
   apply neg_eq_of_add_eq_zero_left _ |>.symm
   simp only [←run_add]
   simp
-
-@[simp] theorem run_sub (f g : X ⟶ₕ Y) :
-    p.run q (f-g) = p.run q f - p.run q g := by simp [sub_eq_add_neg]
 
 /-- Trivial rearrangement. -/
 def lift [X.Lucid] (a : Shuttle c (X.pow N) x) : Relay c N X x where

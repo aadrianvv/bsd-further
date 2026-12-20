@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -60,16 +61,6 @@ theorem squared (hs : s.Good gS) (hn : gS.Mod n) :
   rw [mulout ha ((A a).nd_sq _), mulout hl ((A l).nd_sq _), mulout hr ((A r).nd_sq _)]
   exact (x.halves ha hl hr h).squared (y.halves ha hl hr h) (by trop only)
 
-
-theorem d₁ (hs : s.Good gS) (hn : gS.Mod n) :
-    (A s).nd₁ (B s) =ₐ[v]
-      ravg (fun i : HFin n => (A (s.sector i)).nd₁ (B (s.sector i))) := by
-  have : Testable (HFin n) := by rw [testable_iff_card,hcard_hFin]; trop
-  refine Pools.mean (f:=fun s => (A s).nd₁ (B s)) ?_
-    hn (by trop only) hs (by have hx : Legal A := x.legal; have hy : Legal B := y.legal; legal)
-  intro a l r c h _ _ ha hl hr
-  rw [mulout ha ((A a).nd₁_eq _), mulout hl ((A l).nd₁_eq _), mulout hr ((A r).nd₁_eq _)]
-  exact (x.halves ha hl hr h).taxicab (y.halves ha hl hr h)
 
 
 theorem tail_sq (hs : s.Good gS) (hn : gS.Mod n)

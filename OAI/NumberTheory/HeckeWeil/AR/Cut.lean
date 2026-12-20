@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Flags
@@ -30,9 +31,6 @@ lemma cut_left (x : X) (t : ℝ) : ContinuousWithinAt (cut x) (Iic t) t :=
 lemma cut_assemble {f : ℝ → Obj X} (hf : IsFil f) : cut (assemble X f) = f := by
   simp only [assemble, dite_eq_left hf]
   exact (exists_cut f hf).choose_spec
-
-@[simp] lemma assemble_cut (x : X) : assemble X (cut x) = x :=
-  cut_ext (congrFun (cut_assemble (isFil_cut x)))
 
 lemma cut_anchor (a t : ℝ) :
     cut (anchor a : X) t = if t ≤ a then ⊤ else ⊥ := by

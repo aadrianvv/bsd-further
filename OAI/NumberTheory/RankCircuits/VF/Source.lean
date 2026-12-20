@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Portrait
@@ -60,19 +61,6 @@ theorem post_debt (r : Post z k) (u) :
     k.W.Tiny (k.debt ((o.K k.len).cut u)).val :=
   d.post_loss_tiny r (by trop -triggers only [r.range,k.W.two_le])
     (by linarith only [k.W.two_le]) u
-
-theorem post_deficit (r : Post z k) :
-    k.deficit (o.K k.len) =ₐ[z.main.G.res k.W.v] 0 := by
-  unfold SQ.Setup.deficit
-  layer u
-  by_cases m : k.f.Mod u
-  · have e : k.debt (Flag.cut 0 u) = 0 := by rw [Flag.cut_zero]; split <;> first | exact k.debt_top | exact k.debt_bot
-    rw [e,sub_zero]
-    have a : Camp.main.G = z.main.G := rfl
-    have w : k.W ≤ Camp.main.G := by rw [a]; trop -triggers only [r.range,gS_G z]
-    right
-    rtrop -triggers only [edge_v w,m,d.post_debt r u,r.range]
-  · left; rw [(d.fixedFlag r).fits.far m,sub_self]
 
 end Dawn
 end OAI.NumberTheory.RankCircuits.VF

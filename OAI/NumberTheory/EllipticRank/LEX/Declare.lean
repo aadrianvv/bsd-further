@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Knowledge
@@ -46,12 +47,6 @@ lemma Discount.prefetch (τ : E.Trace)
   .of_raw τ (h.mono fun c g => g.mono fun κ k T t => by
     rw [add_zero]
     exact c.mono _ _ (Test.add_le.mpr ⟨Test.fst_le,k.trans (add_le_add t le_rfl)⟩))
-
-lemma May.of_raw (τ : E.Trace)
-    (h : ∀ᶠ c : E.Chart in E.charts, ∀ v u (T : Test (E.port v) E.Ω),
-      c.q v u (T + widen A) ≤ c.q v u (T + widen B) + x) :
-    τ.May A B x :=
-  of_discount fun v => .of_raw τ (h.mono fun _ g => .of_forall fun _ T _ => g v _ T)
 
 lemma May.prefetch (τ : E.Trace)
     (h : ∀ᶠ c in E.charts, ∀ᶠ κ in τ.far, A ≤ τ.prolog c κ + B) :
@@ -123,21 +118,6 @@ lemma live (h : Enabled k f) (τ : E.Trace) : τ.Live (tap f) (E.split k f) :=
   Trace.Knows.mk'
     (fun _ b => Based.exact_iff.mpr ((Based.exact_iff.mp b).split h))
     (h.pad τ)
-
-lemma residual (h : Enabled k f) (τ : E.Trace) (d) :
-    τ.May (tap (fun x => E.residual k (f x) (E.split k f x)) d) 0 := by
-  by_cases const : ∀ x y, f x = f y
-  · rw [split_of_const const]
-    exact .le (Test.exact_le.mpr fun _ _ _ => congrArg₂ _ (const _ _) rfl)
-  push Not at const
-  obtain ⟨n,u,j⟩ := h.support.exists_first const
-  rw [j.split_eq, ← j.2.1]
-
-  refine .prefetch τ ?_
-  filter_upwards [h.key_charts j] with c m
-  filter_upwards [τ.far_z.eventually (eventually_ge_atTop d)] with κ l
-  rw [add_zero]
-  exact (Test.exact_mono l).trans ((Chart.part m _ _).trans Test.fst_le)
 
 end Enabled
 

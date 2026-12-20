@@ -38,9 +38,6 @@ lemma push_mul (s) : (π * ρ).push s = π.push (ρ.push s) := by
   ext r; obtain ⟨r,rfl⟩ := (π * ρ).root.surjective r
   rw [mem_push,root_mul,mem_push,mem_push]
 
-@[simp] lemma inv_push (s) : π⁻¹.push (π.push s) = s := by rw [← push_mul]; simp
-@[simp] lemma push_inv (s) : π.push (π⁻¹.push s) = s := by rw [← push_mul]; simp
-
 lemma push_congr {s : Finset E.Root} (h : Set.EqOn π.root ρ.root s) :
     π.push s = ρ.push s := by
   rw [← Finset.coe_inj, coe_push, coe_push, Set.EqOn.image_eq h]
@@ -48,7 +45,6 @@ lemma push_congr {s : Finset E.Root} (h : Set.EqOn π.root ρ.root s) :
 lemma push_fixed {s : Finset E.Root} (h : Set.EqOn π.root id s) : π.push s = s :=
   (π.push_congr 1 h).trans (push_one _)
 
-@[simp] lemma push_empty : π.push ∅ = ∅ := by simp [push]
 @[simp] lemma push_singleton (r) : π.push {r} = {π.root r} := by simp [push]
 @[simp] lemma push_union [DecidableEq E.Root] (s t) :
     π.push (s ∪ t) = π.push s ∪ π.push t := Finset.map_union ..
@@ -87,9 +83,6 @@ lemma fees_map (l : List E.Row) (κ) : feesAt (l.map π.row) κ = feesAt l κ :=
   | nil => rfl
   | cons r l ih => rw [List.map_cons,feesAt,ih]; rfl
 
-lemma pull_surj {P} : Function.Surjective (fun X : Test P E.Ω => X.pull π.act) :=
-  fun X => ⟨X.pull π⁻¹.act, by simp⟩
-
 end Perm
 
 namespace Trace
@@ -110,9 +103,6 @@ lemma perm_mul : τ.perm (π * ρ) = (τ.perm ρ).perm π := by
   congr 1
   funext r
   simp [Perm.row,Perm.act_mul]
-
-@[simp] lemma inv_perm : (τ.perm π).perm π⁻¹ = τ := by rw [← perm_mul]; simp
-@[simp] lemma perm_inv : (τ.perm π⁻¹).perm π = τ := by rw [← perm_mul]; simp
 
 @[simp] lemma w_perm : (τ.perm π).w = τ.w := by funext; simp [perm, w]
 @[simp] lemma z_perm : (τ.perm π).z = τ.z := by funext; simp [perm, z]
@@ -172,47 +162,11 @@ lemma Supported.congr (h : τ.Supported) (eq : Set.EqOn π.root ρ.root τ.roots
   unfold Perm.row
   rw [(h _ m).congr eq]
 
-lemma Supported.fixed (h : τ.Supported) (eq : Set.EqOn π.root id τ.roots) :
-    τ.perm π = τ :=
-  (h.congr π 1 eq).trans (perm_one τ)
-
 lemma Valid.perm (h : τ.Valid v X) : (τ.perm π).Valid v (X.pull π.act) where
   supported := h.supported.perm _
   based := by rw [roots_perm,Perm.coe_push]; exact h.based.perm _
   base := by rw [Test.pull_stamp,limit_perm]; exact h.base
   solid := by rw [Test.pull_solid,Test.pull_stamp,limit_perm]; exact h.solid
-
-lemma Good.perm (h : τ.Good A) : (τ.perm π).Good (A.pull π.act) :=
-  good_iff.mpr fun v => by rw [← Test.widen_pull]; exact (h.valid v).perm _
-
-lemma Discount.perm {x} (h : τ.Discount v X Y x) :
-    (τ.perm π).Discount v (X.pull π.act) (Y.pull π.act) x := by
-  intro d l
-  rw [far_perm, ← π.eventually_chart]
-  filter_upwards [h d l] with c g
-  filter_upwards [g] with κ k
-  intro T
-  obtain ⟨T,rfl⟩ := π.pull_surj T
-  rw [← Test.add_pull, ← Test.add_pull, bill_perm,bill_perm]
-  exact k T
-
-lemma May.perm {x} (h : τ.May A B x) :
-    (τ.perm π).May (A.pull π.act) (B.pull π.act) x :=
-  of_discount fun _ => by
-    rw [← Test.widen_pull, ← Test.widen_pull]
-    exact (h.discount _).perm _
-
-lemma Knows.perm (h : τ.Knows A B) :
-    (τ.perm π).Knows (A.pull π.act) (B.pull π.act) := by
-  refine mk' ?_ (fun d => by rw [Test.pull_stamp,Test.pull_stamp]; exact (h.may d).perm _)
-  rw [roots_perm,Perm.coe_push]
-  intro s l b
-  have b' := b.perm π⁻¹
-  rw [Test.pull_pull,Perm.act_inv_act,Test.pull_id] at b'
-  have l' : (τ.roots : Set _) ⊆ π⁻¹.root '' s :=
-    fun r m => ⟨_,l (Set.mem_image_of_mem _ m),π.root.symm_apply_apply r⟩
-  have t := (h.based l' b').perm π
-  rwa [Perm.root_inv, Equiv.image_symm_eq_preimage, Set.image_preimage_eq _ π.root.surjective] at t
 
 end Trace
 end Env

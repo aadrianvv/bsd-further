@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -47,9 +48,6 @@ namespace Glint
 
 variable {S c} (a : S.Glint c f t X)
 include a
-
-lemma of_tiny (e : Y.nd X ≺ 1) : S.Glint c f t Y :=
-  ⟨a.pl, a.nn, a.seen.of_tiny e⟩
 
 lemma shift (k : ℝ) : S.Glint c (fun z => f z+k) t (X.shift (std k) (by trop)) := by
   refine ⟨a.pl.add (.const k),a.nn,?_⟩

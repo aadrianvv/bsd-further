@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Press.Record
 
@@ -40,10 +41,6 @@ def h (f : Scan c) : z.G.R := f.one.fare ω
 theorem recOne (f : Scan c) (hc : c.Sound) : Record ω f.one (f.h ω) :=
   (good f hc _ z.G.mod_one).record _
 
-theorem nn (f : Scan c) (hc : c.Sound) : 0 ≤ f.h ω := by
-  refine (hc.zero ω _).mono (f.recOne ω hc) ?_
-  standardize; exact Tape.zero_le_tap ..
-
 theorem le_rate (f : Scan c) (hc : c.Sound) : f.h ω ≤ c.rate ω := by
   have r := hc.step ω (cold z) z.G.mod_one; simp only [Scale.res_one,one_mul] at r
   refine (f.recOne ω hc).mono r ?_
@@ -57,14 +54,6 @@ theorem scaled (f : Scan c) (hc : c.Sound) {a} (ha : z.G.Mod a) (l : 0 ≤ a) :
   have e := k.reads.eq ((f.recOne ω hc).reads.mul ha) hc.on (by
     fqstd with l; exact fun w hw => hw.db.fare_tap _ l _)
   rw [← e]; exact k.reads
-
-theorem inj (f : Scan c) (hc : c.Sound) (hf : ★(Function.Injective f)) :
-    f.h ω = c.rate ω := by
-  have r := hc.step ω (cold z) z.G.mod_one; simp only [Scale.res_one,one_mul] at r
-  refine (le_rate ω f hc).antisymm (r.mono (f.recOne ω hc) ?_)
-  standardize with hf
-  refine (Tape.step_le ..).trans (Test.exact_le.mpr ?_)
-  intro x y hxy; exact hf (hxy.eq (Tape.tap_read ..))
 
 /-- Tap no heating penalty in full-injective case. -/
 theorem step_like (f : Scan c) (hc : c.Sound) (hf : ★(Function.Injective f)) (v)

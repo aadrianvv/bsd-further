@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Param
@@ -46,7 +47,6 @@ instance : NeZero (f q) := by unfold f; infer_instance
 def initialExp (q : Param) : ℕ := q.t * q.t + q.t
 
 lemma B_dyadic : B q = 2 ^ initialExp q := by rw [B, H, q.r_eq, initialExp, pow_add, pow_mul]
-lemma H_dyadic : H q = 2 ^ (q.t * q.t) := by rw [H, q.r_eq, pow_mul]
 lemma N_dyadic (j : ℕ) : N q j = 2 ^ (initialExp q + j) := by rw [N, B_dyadic, pow_add]
 
 lemma N_zero : N q 0 = B q := by simp [N]
@@ -54,8 +54,6 @@ lemma N_succ (j : ℕ) : N q (j+1) = 2 * N q j := by simp [N, pow_succ]; ring
 
 lemma H_dvd_B : H q ∣ B q := dvd_mul_right ..
 lemma B_dvd_N (j) : B q ∣ N q j := dvd_mul_right ..
-lemma N_dvd {j k} (h : j ≤ k) : N q j ∣ N q k :=
-  mul_dvd_mul_left _ (pow_dvd_pow _ h)
 
 lemma h₀_real : (h₀ q : ℝ) = 1 / f q := by unfold h₀; push_cast; rfl
 

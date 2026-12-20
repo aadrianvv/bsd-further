@@ -31,9 +31,6 @@ theorem Lex.cap {k : ℕ} (h : Lex F (p k)) (h' : Lex F X) : Lex F (cap p X k) :
 theorem Lex.slice (h : Lex F X) (s b) : Lex (F.slice s b) (fun a => X (a+b)) :=
   ⟨fun _ ha => h.reg ha.2,h.lex.slice ..⟩
 
-theorem Flat.slice (h : Flat F X) (s b) : Flat (F.slice s b) (fun a => X (a+b)) :=
-  ⟨fun _ ha => h.reg ha.2,h.flat.slice ..⟩
-
 /-- Translate a chain for use on a slice module. -/
 def atSlice {C : Sheet} (p : ℕ → HMat ℕ → C.Cut) (b : HMat ℕ) (k : ℕ) (a : HMat ℕ) :
     C.Cut :=
@@ -59,9 +56,6 @@ theorem cap_initial (hX : Lex F X) (hb : b ∈ F.dom) : cap p X 0 b = X b :=
 
 theorem cap_final (X : HMat ℕ → W.G.Cut) (hb : b ∈ F.dom) : cap p X n b = ⊥ := by
   rw [cap,h.final hb,bot_inf_eq]
-
-theorem nonneg (hb : b ∈ F.dom) (k : ℕ) : 0 ≤ cellLen p k b :=
-  sub_nonneg.mpr (len_mono (h.step k hb))
 
 theorem sum_len (hb : b ∈ F.dom) :
     ∑ k ∈ Finset.range n, cellLen p k b = len (F.gen.full b) := by

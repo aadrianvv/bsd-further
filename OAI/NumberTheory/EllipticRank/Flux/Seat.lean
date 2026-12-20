@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Clean
 
@@ -98,8 +99,6 @@ abbrev Seat.pow (a : p.Seat) (I : NSA.Obj.{0}) [z.G.Small I] : p.Seat where
   guards_ok := by legal
   src_ok := by legal
   tube_ok := by legal
-
-@[legal] theorem Seat.legal_pow : Legal (@Seat.pow z _ m p) := by unfold Seat.pow; legal
 
 /-- Seat for a power of the stock. -/
 abbrev deck (p : Job m) (I : NSA.Obj.{0}) [z.G.Small I] := p.base.pow I

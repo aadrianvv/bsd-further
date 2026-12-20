@@ -28,25 +28,11 @@ variable [Fintype ι] [Fintype κ] (D : Deg L ℝ) (p : Pens ι L) [ValLat L]
     D.penalize (p.reindex e) = D.penalize p := by
   simp [penalize]
 
-@[simp] lemma pObj_reindex_equiv (e : κ ≃ ι) (t : ℝ) :
-    D.pObj (p.reindex e) t = D.pObj p t := by
-  ext
-  simp [pObj]
-
-@[simp] lemma POpt_reindex_equiv (e : κ ≃ ι) (t : ℝ) :
-    D.POpt (p.reindex e) t = D.POpt p t := by
-  ext
-  simp [POpt]
-
 variable [Nonempty L]
 
 @[simp] lemma PHi_reindex_equiv (e : κ ≃ ι) (t : ℝ) :
     D.PHi (p.reindex e) t = D.PHi p t := by
   simp [PHi]
-
-@[simp] lemma PLo_reindex_equiv (e : κ ≃ ι) (t : ℝ) :
-    D.PLo (p.reindex e) t = D.PLo p t := by
-  simp [PLo]
 
 end Deg
 end OAI.NumberTheory.BSD.RADCOM

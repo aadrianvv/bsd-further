@@ -75,15 +75,8 @@ def complex (A : QMat ι κ) : Matrix ι κ ℂ := Matrix.of fun i j => complexP
 
 @[simp] theorem real_neg (A : QMat ι κ) : (-A).real = -A.real := rfl
 
-@[simp] theorem real_sub (A B : QMat ι κ) :
-    (A-B).real = A.real - B.real := by
-  simp only [sub_eq_add_neg, real_add, real_neg]
-
 @[simp] theorem real_smul (r : ℝ) (A : QMat ι κ) :
     (r • A).real = r • A.real := rfl
-
-@[simp] theorem real_adj (A : QMat ι κ) : A.adj.real = A.realᵀ :=
-  Matrix.ext fun _ _ => by simp
 
 section
 
@@ -111,14 +104,6 @@ end
     (A+B).complex = A.complex + B.complex := rfl
 
 @[simp] theorem complex_neg (A : QMat ι κ) : (-A).complex = -A.complex := rfl
-
-@[simp] theorem complex_sub (A B : QMat ι κ) :
-    (A-B).complex = A.complex - B.complex := by
-  simp only [sub_eq_add_neg, complex_add, complex_neg]
-
-@[simp] theorem complex_smul (r : ℝ) (A : QMat ι κ) :
-    (r • A).complex = r • A.complex :=
-  Matrix.ext fun i j => map_smul complexProj r (A i j)
 
 @[simp] theorem complex_adj (A : QMat ι κ) : A.adj.complex = A.complexᴴ :=
   Matrix.ext fun _ _ => complexProj_star _

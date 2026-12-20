@@ -161,16 +161,6 @@ lemma drop_paint (hu : B.mass ≤ u) (hw : u ≤ w) (g)
   rw [drop, T.map_paint (IMat.small_one.mono (sub_nonneg.mpr hw)) hu hw g hP]
   simp_rw [Row.image_one]
 
-lemma map_slot_full {A : IMat d e} (hA : A.Small T.K (w-u)) (hfull : A.Full)
-    (hu : B.mass ≤ u) (hw : u ≤ w) (g) :
-    (T.mat A w u).map (T.slot d w B g) = T.slot e u B g := by
-  rw [T.map_slot hA hu hw g, ← T.cyl_top e hu g]
-  exact T.cyl_congr u B g hfull
-
-lemma drop_slot (d : Dim T.M) (hu : B.mass ≤ u) (hw : u ≤ w) (g) :
-    (T.drop d w u).map (T.slot d w B g) = T.slot d u B g :=
-  T.map_slot_full (IMat.small_one.mono (sub_nonneg.mpr hw)) IMat.full_one hu hw g
-
 end Drawing
 
 lemma _root_.iSupIndep.complemented_iSup {L : Type*} [RankLat L]
@@ -229,11 +219,6 @@ lemma complemented_slots (d : Dim T.M) (hw : 0 ≤ w) {ι : Type} [Finite ι]
     exact iSup_mono' fun i => ⟨some i, le_iSup_of_le (by simp) le_rfl⟩
   · have := T.slots_eq_top d hw B' g' h' hs'.ge
     rwa [iSup_option, sup_comm] at this
-
-lemma complemented_slot (d : Dim T.M) (hw : 0 ≤ w) (B g) :
-    IsComplemented (T.slot d w B g) := by
-  simpa using T.complemented_slots d hw (fun _ : Unit => B) (fun _ => g)
-    (fun _ _ h => False.elim (h (Subsingleton.elim ..)))
 
 lemma complemented_iSup_slot (d : Dim T.M) (hw : 0 ≤ w) (B) :
     IsComplemented (⨆ g, T.slot d w B g) :=

@@ -86,8 +86,6 @@ theorem Live.lt {s : Slot} (hs : z.Live s) : s.mu < z.floorWide := by trop
 
 theorem Wide.width {x} (hw : z.Wide x) : z.Width x := hw.1
 
-theorem width_zero (z : Params) : z.Width 0 := by trop
-
 /-- Slot order is a power of two. -/
 @[internal] def Dyad (z : Params) (s : Slot) :=
   ∃ k : ℕˢ, s.m z.n = 2 ^ k

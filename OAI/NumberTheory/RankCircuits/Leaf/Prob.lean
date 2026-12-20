@@ -204,9 +204,6 @@ theorem mass_map_inj {f : A → B} (hf : Function.Injective f) (a : A) :
 @[simp] theorem map_snd (q : Prob B) :
     (p.prod q).map Prod.snd = q := ext fun _ => by simp
 
-theorem map_prod (q : Prob B) (f : A → C) (g : B → D) :
-    (p.prod q).map (fun z => (f z.1, g z.2)) = (p.map f).prod (q.map g) := rfl
-
 theorem map_swap [Finite A] (q : Prob B) :
     (p.prod q).map Prod.swap = q.prod p :=
   ext fun f => p.avg_comm q (fun x y => f (y,x))

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.External
@@ -116,11 +117,6 @@ theorem roll_le_self (U : C.Zone A) (t : G.R) : U.roll t ≤ U := by
   obtain ⟨_,h,rfl⟩ := mem_roll.mp hx
   exact U.roll_mem t h
 
-theorem roll_mono (h : U ≤ V) (t : G.R) : U.roll t ≤ V.roll t := by
-  intro s x hx
-  obtain ⟨_,h',rfl⟩ := mem_roll.mp hx
-  exact V.roll_mem_roll t (h h')
-
 end Zone
 
 namespace Obj.El
@@ -157,14 +153,6 @@ variable (t)
   simpa using add_roll (x := (0 : X.El s)) (y := 0) t
 @[simp] theorem neg_roll : (-x).roll t = -(x.roll t) := by induction x using El.ind; simp
 @[simp] theorem sub_roll : (x-y).roll t = x.roll t - y.roll t := by simp [sub_eq_add_neg]
-
-theorem roll_comm (u : G.R) : (x.roll t).roll u = (x.roll u).roll t := by
-  rcases le_total t 0 with h|h
-  · simp [roll_nonpos _ h]
-  rcases le_total u 0 with k|k
-  · simp [roll_nonpos _ k]
-  rw [roll_roll _ h k,roll_roll _ k h,add_comm]
-
 
 end Obj.El
 

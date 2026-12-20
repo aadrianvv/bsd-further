@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Basic
@@ -40,44 +41,12 @@ namespace WallRep.MarkLaws
 variable (h : W.MarkLaws D P m)
 include h
 
-theorem zero (hA : D.Valid A) (hH : P H) :
-    m H A 0 = (W.X A).zero (W.X (A + H)) := by
-  have hz := (T.H H).zero_mem
-  have := h.on hA hH hz
-  refine Arr.ext (by wt) (by wt) fun x => ?_
-  have := Arr.congr_apply (h.add hA hH hz hz) x
-  rwₒ [add_zero, add_apply] at this
-  rw [zero_apply]
-  exact (add_eq_left.mp this.symm)
-
-theorem neg (hA : D.Valid A) (hH : P H) (hs : s ∈ T.H H) :
-    m H A (-s) = -m H A s := by
-  have hn := (T.H H).neg_mem hs
-  have a := h.on hA hH hs
-  have b := h.on hA hH hn
-  refine Arr.ext (by wt) (by wt) fun x => ?_
-  have := Arr.congr_apply (h.add hA hH hn hs) x
-  rwₒ [add_apply, neg_add_cancel, h.zero hA hH, zero_apply] at this
-  rw [neg_apply]
-  exact eq_neg_of_add_eq_zero_left this.symm
-
-theorem sub (hA : D.Valid A) (hH : P H) (hs : s ∈ T.H H) (ht : t ∈ T.H H) :
-    m H A (s - t) = m H A s - m H A t := by
-  rw [sub_eq_add_neg, h.add hA hH hs ((T.H H).neg_mem ht), h.neg hA hH ht]; rfl
-
 theorem swap (hA : D.Valid A) (hH : P H) (hK : P K)
     (hs : s ∈ T.H H) (ht : t ∈ T.H K) :
     m K (A + H) t ⊚ m H A s = m H (A + K) s ⊚ m K A t := by
   rw [← h.mul hA hH hK hs ht, ← h.mul hA hK hH ht hs, add_comm H, mul_comm t]
 
 variable [T.BasicLaws] [C.Linear KB]
-
-theorem smul (hl : W.MarkLinear D m) (h0 : P 0)
-    (hA : D.Valid A) (hH : P H) (hs : s ∈ T.H H) (a : KB) :
-    m H A (a • s) = a • m H A s := by
-  have := h.mul hA h0 hH (T.scalar_mem a) hs
-  rw [hl hA, add_zero, zero_add, Arr.comp_sca a (h.on hA hH hs).src] at this
-  rw [Algebra.smul_def, mul_comm _ s, this]
 
 end WallRep.MarkLaws
 namespace MarkMap
@@ -103,27 +72,11 @@ theorem Intertwine.symm (h : m.Intertwine D P m' f) (pc : D.MarkClosed P)
   have b := iso.on (pc.valid hA hH)
   exact WallRep.inv_square (iso.iso hA) (iso.iso (pc.valid hA hH)) (h hA hH hs) (by wt) (by wt)
 
-theorem Intertwine.congr (h : m.Intertwine D P m' f) (pc : D.MarkClosed P)
-    (e : ∀ ⦃A⦄, D.Valid A → f A = g A) :
-    m.Intertwine D P m' g := by
-  intro A H s hA hH hs
-  rw [← e (pc.valid hA hH), h hA hH hs, e hA]
-
-theorem Agree.refl (m : MarkMap T C) (D : WallDom) (P : HMat ℕ → Prop) :
-    m.Agree D P m :=
-  fun _ _ _ _ _ _ => rfl
-
 theorem Agree.symm (h : m.Agree D P m') : m'.Agree D P m :=
   fun _ _ _ a b c => (h a b c).symm
 
 theorem Agree.trans (h : m.Agree D P m') (g : m'.Agree D P m'') : m.Agree D P m'' :=
   fun _ _ _ a b c => (h a b c).trans (g a b c)
-
-theorem Agree.intertwine (h : m.Agree D P m') (t : W.MarkTyped D P m) :
-    m.Intertwine D P m' (fun A => (W.X A).id) := by
-  intro A H s hA hH hs
-  rw [← h hA hH hs]
-  exact Intertwine.id t hA hH hs
 
 theorem Agree.typed (h : m.Agree D P m') (pc : D.MarkClosed P)
     (a : W.Agree D W') (t : W.MarkTyped D P m) :

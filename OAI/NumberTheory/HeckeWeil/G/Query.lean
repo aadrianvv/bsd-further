@@ -127,6 +127,4 @@ structure Test (S : Scene ν F) where
 def Arrow.profile (a : Arrow S T) (p : Test S) : ℝ := size (opt p.c (a.send p.q))
 
 -- Universe for attainable profiles
-example : Type 1 := Test S → ℝ
-
 end OAI.NumberTheory.HeckeWeil.G.Scene

@@ -79,14 +79,7 @@ namespace Valid
 variable (hf : f.Valid) (ha : ∀ i, a.part i = f.base) (hb : ∀ i, b.part i = f.gr)
 include hf ha
 
-theorem amp_cell_spec (k : γ) :
-    Slice.Bundle (fun _ => f.cell k) ((f.amp a b hb).cell k)
-      a ((f.stack.part k).colsStack ι) :=
-  bundle_cell_spec (fun _ => hf) ha hb k
-
 theorem amp_spec : Amp f (f.amp a b hb) a b := ⟨bundle_spec (fun _ => hf) ha hb, hf⟩
-
-theorem amp : (f.amp a b hb).Valid := (hf.amp_spec ha hb).total
 
 omit ha
 variable (ι)
@@ -97,10 +90,6 @@ theorem cols_spec : Amp f (f.cols ι) (f.base.colsStack ι) (f.gr.colsStack ι) 
 theorem cols : (f.cols ι).Valid := (hf.cols_spec ι).total
 
 end Valid
-
-theorem Chain.amp [LinearOrder γ] (hf : f.Chain)
-    (ha : ∀ i, a.part i = f.base) (hb : ∀ i, b.part i = f.gr) :
-    (f.amp a b hb).Chain := (hf.amp_spec ha hb).chain hf
 
 theorem Chain.cols [LinearOrder γ] (hf : f.Chain) (ι : Type*) [Finite ι] :
     (f.cols ι).Chain := (hf.cols_spec ι).chain hf
@@ -121,21 +110,6 @@ namespace Bundle
 
 variable {m : ι → C.Fil γ} (hb : Bundle m f a b)
 include hb
-
-theorem sigma {κ : ι → Type*} [∀ i, Finite (κ i)]
-    {g : ∀ i, κ i → C.Fil γ} {a' b' : ∀ i, C.Stack (κ i)}
-    (hm : ∀ i, Bundle (g i) (m i) (a' i) (b' i)) :
-    Bundle (fun p : Σ i, κ i => g p.1 p.2) f
-      (a.sigma a' fun i => (hb.base_part i).trans (hm i).base.symm)
-      (b.sigma b' fun i => (hb.gr_part i).trans (hm i).gr.symm) where
-  total := hb.total
-  valid p := (hm p.1).valid p.2
-  base := hb.base
-  gr := hb.gr
-  base_part p := (hm p.1).base_part p.2
-  gr_part p := (hm p.1).gr_part p.2
-  inc p := (hb.inc p.1).comp ((hm p.1).inc p.2)
-  pr p := ((hm p.1).pr p.2).comp (hb.pr p.1)
 
 theorem prod {κ : Type*} [Finite κ]
     {g : ι → κ → C.Fil γ} {a' b' : ι → C.Stack κ}

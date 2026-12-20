@@ -128,7 +128,6 @@ lemma oneRight : (x*1 = z) → z = x := by rintro rfl; simp
 lemma divOne : x/1 = x := by simp
 
 def nat (n : ℕ) : ℝ := n
-def absR (x : ℝ) := |x|
 
 lemma diff_eq : x = y → x-y=0 := sub_eq_zero.mpr
 

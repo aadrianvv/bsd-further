@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Metric
 
@@ -120,21 +121,6 @@ theorem Beam.opp (h : F.Beam X X') : Opp p X X' :=
 
 theorem Beam.span (h : F.Beam X X') : F.Span X := ⟨_,h⟩
 theorem Span.cal (h : F.Span X) : F.Cal X := h.choose_spec.fst
-theorem Span.mild (h : F.Span X) : X.Mild p := h.cal.mild
-
-theorem Cal.near (h : F.Cal X) (k : X ≈ᵣ[p] Y) : F.Cal Y := by
-  refine ⟨h.mild.near k, ?_⟩
-  intro x x' a
-  trop only [k.pair_l (F.mild a),k.pair_l (F.mild (F.symm a)),h.splits a]
-
-theorem Beam.near (h : F.Beam X X') (a : X ≈ᵣ[p] Y) (b : X' ≈ᵣ[p] Y') : F.Beam Y Y' := by
-  refine ⟨h.fst.near a, h.snd.near b, ?_⟩
-  intro z k
-  trop only [a.pair_r k.mild,b.pair_r k.mild,h.splits k]
-
-theorem Span.near (h : F.Span X) (a : X ≈ᵣ[p] Y) : F.Span Y :=
-  (h.choose_spec.near a (.refl _)).span
-
 theorem Cal.ext (h : F.Cal X) (k : F.Cal Y)
     (e : ∀ Z, F.Cal Z → X.pair Z =ₐ[p] Y.pair Z) : X ≈ᵣ[p] Y := by
   rw [Near,d2_formula]
@@ -167,9 +153,6 @@ theorem Beam.add (h : F.Beam X X') (k : F.Beam Y Y') :
   trop only [k.span.add_pair h.fst g,k.symm.span.add_pair h.snd g,
     (h.splits g).eq,(k.splits g).eq]
 
-theorem Span.add (h : F.Span X) (k : F.Span Y) : F.Span (X + Y) :=
-  (h.choose_spec.add k.choose_spec).span
-
 /-- In the system, unique opposite through p. -/
 theorem Beam.dual (h : F.Beam X X') (k : F.Beam Y Y') (e : X ≈ᵣ[p] Y) :
     X' ≈ᵣ[p] Y' :=
@@ -190,9 +173,6 @@ theorem Beam.scale (h : F.Beam X X') : F.Beam (X.scale a m) (X'.scale a m) := by
   intro z k
   rw [Splits,z.pair_comm,z.pair_comm,scale_pair,scale_pair,← mul_add]
   trop only [b,(h.splits k).eq]
-
-theorem Span.scale (h : F.Span X) : F.Span (X.scale a m) :=
-  (h.choose_spec.scale m b).span
 
 end Bay
 end OAI.NumberTheory.RankCircuits.XTR.Lab

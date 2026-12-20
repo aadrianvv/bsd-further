@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Addition
 public import OAI.NumberTheory.RankCircuits.EC.Zeta
@@ -99,8 +100,6 @@ lemma Ell.congr (hf : T.Ell s f) (h : ∀ x ∈ s, f x = g x) : T.Ell s g :=
 
 lemma ell_const (T : Theta) (c : ℂ) : T.Ell s fun _ ↦ c := (T.sec_const c).regular
 
-lemma Ell.neg (hf : T.Ell s f) : T.Ell s fun x ↦ -f x := hf.regular.neg
-
 lemma Ell.add (hf : T.Ell s f) (hg : T.Ell s g) :
     T.Ell s fun x ↦ f x + g x := hf.regular.add hg.regular
 
@@ -110,32 +109,10 @@ lemma Ell.sub (hf : T.Ell s f) (hg : T.Ell s g) :
 lemma Ell.mul (hf : T.Ell s f) (hg : T.Ell s g) :
     T.Ell s fun x ↦ f x * g x := by simpa [Ell] using hf.regular.mul hg.regular
 
-lemma Ell.div (hf : T.Ell s f) (hg : T.Ell s g) (h : ∀ x ∈ s, g x ≠ 0) :
-    T.Ell s fun x ↦ f x / g x := by
-  simpa [Ell] using hf.regular.div hg.regular (fun _ hx ↦ h _ hx)
-
 lemma Ell.pow (hf : T.Ell s f) (n : ℕ) : T.Ell s fun x ↦ f x ^ n := by
   induction n with
   | zero => simpa using T.ell_const (s := s) 1
   | succ n ih => simpa [pow_succ] using ih.mul hf
-
-lemma Ell.sum {ι : Type*} {t : Finset ι} {f : ι → Pt → ℂ}
-    (h : ∀ i ∈ t, T.Ell s (f i)) : T.Ell s fun x ↦ ∑ i ∈ t, f i x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using T.ell_const (s := s) 0
-  | @insert i t hi ih =>
-    simp only [Finset.sum_insert hi]
-    exact (h i (by simp)).add (ih fun j hj ↦ h _ (by simp [hj]))
-
-lemma Ell.prod {ι : Type*} {t : Finset ι} {f : ι → Pt → ℂ}
-    (h : ∀ i ∈ t, T.Ell s (f i)) : T.Ell s fun x ↦ ∏ i ∈ t, f i x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using T.ell_const (s := s) 1
-  | @insert i t hi ih =>
-    simp only [Finset.prod_insert hi]
-    exact (h i (by simp)).mul (ih fun j hj ↦ h _ (by simp [hj]))
 
 lemma Ell.translate (hf : T.Ell s f) (P : Pt) (h : ∀ x ∈ s', x+P ∈ s) :
     T.Ell s' fun x ↦ f (x+P) := by
@@ -150,11 +127,6 @@ lemma Ell.pull (hf : T.Ell s f) (n : ℤ) (h : ∀ x ∈ s', n • x ∈ s) :
 lemma ell_of_sections {N D : Z → ℂ} (hn : T.Sec d z N) (hd : T.Sec d z D)
     (h : ∀ x, pr x ∈ s → D x ≠ 0 ∧ N x = f (pr x) * D x) : T.Ell s f :=
   ⟨_,_,_,_,hn.adjust (zero_add _).symm (zero_add _).symm,hd,h⟩
-
-lemma Ell.sections (hf : T.Ell s f) :
-    ∃ d z N D, T.Sec d z N ∧ T.Sec d z D ∧
-      ∀ x, pr x ∈ s → D x ≠ 0 ∧ N x = f (pr x) * D x := by
-  simpa [Ell,Regular] using hf
 
 variable (T)
 
@@ -186,11 +158,6 @@ lemma ell_zeta (n : ℤ) (p q : Pt) (hp : ∀ x ∈ s, n • x+p ≠ 0)
 lemma ell_zeta_sub (p q : Pt) (hp : ∀ x ∈ s, x+p ≠ 0) (hq : ∀ x ∈ s, x+q ≠ 0) :
     T.Ell s fun x ↦ T.zeta (x+p) - T.zeta (x+q) := by
   simpa using T.ell_zeta 1 p q (by simpa) hq
-
-lemma ell_slope (p : Pt) (h : ∀ x ∈ s, x ≠ 0) (hp : ∀ x ∈ s, x+p ≠ 0) :
-    T.Ell s fun x ↦ T.slope x p := by
-  simpa [slope] using
-    (T.ell_zeta_sub p 0 hp (by simpa)).sub (T.ell_const (T.zeta p))
 
 end Theta
 end OAI.NumberTheory.RankCircuits.EC

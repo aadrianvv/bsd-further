@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.UBare
 public import OAI.NumberTheory.HeckeWeil.G.Restart
@@ -91,9 +92,6 @@ variable [ResetAPI]
 /-- Ultralimit stage (tight generic, full locals, reset height). -/
 @[implicit_reducible] def stage : Stage ν :=
   (feasible U S).reset
-
-lemma witnessed : Witnessed (stage U S).tests (stage U S).h :=
-  (feasible U S).witnessed
 
 lemma robust : Robust (stage U S) := (feasible U S).robust
 

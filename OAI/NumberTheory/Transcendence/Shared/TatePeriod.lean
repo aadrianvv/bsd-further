@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -22,10 +23,6 @@ def tatePeriodUnit : ℂˣ := Units.mk0 _ tatePeriod_ne_zero
 
 @[simp]
 lemma val_tatePeriodUnit : (tatePeriodUnit : ℂ) = tatePeriod := rfl
-
-@[simp]
-lemma conj_tatePeriod : conj tatePeriod = -tatePeriod := by
-  simp [tatePeriod, map_ofNat]
 
 @[simp]
 lemma exp_tatePeriod : Complex.exp tatePeriod = 1 := Complex.exp_two_pi_mul_I

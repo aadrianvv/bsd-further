@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Image
 
@@ -20,10 +21,6 @@ theorem mono_iff :
 theorem Mono.inj (m : f.Mono) (hx : x ∈ f.src.full) (hy : y ∈ f.src.full)
     (e : f x = f y) : x = y :=
   sub_eq_zero.mp <| mono_iff.mp m (Cut.sub_mem _ hx hy) (by rw [map_sub,e,sub_self])
-
-theorem Mono.inj_iff (m : f.Mono) (hx : x ∈ f.src.full) (hy : y ∈ f.src.full) :
-    f x = f y ↔ x = y :=
-  ⟨m.inj hx hy, congrArg f.run⟩
 
 theorem Mono.ker (m : f.Mono) : f.ker = ⊥ := m
 

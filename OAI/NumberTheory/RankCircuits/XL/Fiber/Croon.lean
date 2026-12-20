@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Spires
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Cleat
@@ -61,9 +62,6 @@ lemma croon_verse (h : τ ∈ inertia q) : Verse (croon q τ) τ (mirror q τ) :
 lemma Verse.make (h : τ ∈ inertia q) (e : k.det = cycl q (North.loc q τ)) :
     ∃ a, Verse a τ k ∧ cxCV a = Glacier.tie q τ h k e :=
   ⟨gust _ τ rfl, ⟨h,rfl,rfl⟩, gust_cv (Glacier.tie q τ h k e) τ rfl⟩
-
-lemma Verse.inv (h : Verse a τ k) : Verse a⁻¹ τ⁻¹ k⁻¹ :=
-  ⟨inv_mem h.inert,by rw [map_inv, Duo.inv_base,h.base],by rw [map_inv,Duo.inv_ga,h.ga]⟩
 
 lemma Verse.mem (h : Verse a τ k) : a ∈ harbor q :=
   mem_harbor.mpr ⟨τ,h.base.symm⟩

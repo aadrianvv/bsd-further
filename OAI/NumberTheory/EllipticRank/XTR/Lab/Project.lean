@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Projector
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Slice
@@ -18,7 +19,6 @@ namespace Room
 
 def fixedCut (pos : 0 < V.dim) (z : V.Sub) : (room Ω pos).Cut := ⟨fun _ => z,by legal⟩
 
-@[legal] theorem legal_fixedCut : Legal (fixedCut (Ω:=Ω) pos) := by unfold fixedCut; legal
 @[labEval] theorem fixed_val (z) (w : Ω) : fixedCut pos z w = z := rfl
 
 /-- Half-density criterion on mixed cuts. -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Tensor
@@ -25,8 +26,6 @@ variable {D : Sheet} {F : (UP U C).Map D}
 
 attribute [wt] dom fits isIso
 
-@[simp, wt] theorem src_iso (l : F.UPLink) :
-    l.iso.src = F.ob (UP.ob U l.src) := l.iso_on.src
 @[simp, wt] theorem tgt_iso (l : F.UPLink) :
     l.iso.tgt = l.tgt := l.iso_on.tgt
 

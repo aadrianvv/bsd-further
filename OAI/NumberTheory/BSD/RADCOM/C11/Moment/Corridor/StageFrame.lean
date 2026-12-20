@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Corridor
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.ColAmp
@@ -144,10 +145,6 @@ namespace Valid
 def frame (h : s.Valid) {f : C.Fil s.γ} {a : s.W.Col} {b : s.W'.Col}
     (hf : s.fil.ColAmp f a b) : s.Frame :=
   ⟨h, a, f, hf.chain h.chain, hf.base, h.grade.amp_filters hf⟩
-
-theorem amp (h : s.Valid) (b : s.W'.Col) : ∃ A : s.Frame, A.Amp b := by
-  obtain ⟨f,a,hf⟩ := h.grade.scope.repr b.ok
-  exact ⟨h.frame hf, hf⟩
 
 variable (h : s.Valid) (ι : Type) [Finite ι]
 

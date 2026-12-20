@@ -47,8 +47,6 @@ variable (E : Envelope V) (X Y : V.Pt)
   let ⟨_,b⟩ := E.rep
   ((b _).unique ((b X).shift a)).2
 
-@[simp] theorem P_const (a) : E.P (V.const a) = V.const a := by simpa using E.P_shift 0 a
-
 @[simp] theorem tr : (E.P X).tr = X.tr :=
   let ⟨_,b⟩ := E.rep
   (b X).tr.trans (Weights.E_const ..)
@@ -69,8 +67,6 @@ theorem stable : Stable .unary (fun x => E.P (x .a)) where
 
 theorem box {X : V.Pt} {a : g.R} (h : X.box a) : (E.P X).box a :=
   E.stable.box _ (fun _ => h)
-
-theorem norm : (E.P X).norm ≤ X.norm := by simpa using E.d X 0
 
 theorem owe (a) : (E.P X).owe (E.P Y) a ≤ X.owe Y a := by
   simpa [Weights.E_const] using E.stable.owe (fun _ => X) (fun _ => Y) a
@@ -167,12 +163,6 @@ theorem D_bound : 2*E.D X + (E.P X).norm ^ 2 ≤ X.norm ^ 2 := by
   have u := E.gap X 0
   simp at u; cash
 
-theorem fixed_iff : E.P X = X ↔ E.D X = 0 := by
-  refine ⟨fun h => ?_, E.fixed_of_zero X⟩
-  have b := E.D_bound X
-  rw [h] at b
-  cash
-
 theorem change_upper :
     2*(E.D Y - E.D X) ≤ (E.P X).d Y ^ 2 - (E.P X).d X ^ 2 := by
   cash [E.gap Y X,E.D_eq X]
@@ -185,24 +175,16 @@ theorem change_lower_move :
   rw [X.d_comm (E.P X),Y.d_comm (E.P Y),X.d_comm (E.P Y)] at u
   cash [E.gap X Y,E.D_eq Y]
 
-/-- Instead with metric contraction slack. -/
-theorem change_lower_d :
-    (E.P X).d Y ^ 2 - (E.P X).d X ^ 2 - X.d Y ^ 2 +
-      (X.d Y - (E.P X).d (E.P Y))^2 ≤ 2*(E.D Y - E.D X) := by
-  cash [E.gap X Y,E.D_eq Y,(E.P X).d_quad (E.P Y) X Y]
-
 theorem change_lower :
     (E.P X).d Y ^ 2 - (E.P X).d X ^ 2 - X.d Y ^ 2 ≤ 2*(E.D Y - E.D X) := by
   cash [E.change_lower_move X Y]
 
 def radius := (2*E.D X).sqrt
-@[legal] theorem legal_radius : Legal (@radius _ A) := by unfold radius; legal
 
 @[cash_rule rhs, trop_trigger radius]
 theorem radius_props : 0 ≤ E.radius X ∧ E.radius X ^ 2 = 2*E.D X := by
   simpa only [radius,max_eq_left (show 0 ≤ 2*E.D X by cash)] using (2*E.D X).sqrt_props
 
-theorem radius_le : E.radius X ≤ X.norm := by cash [E.D_bound X]
 theorem movement_le : (E.P X).d X ≤ E.radius X := by cash [E.movement X]
 
 theorem radius_triangle : E.radius Y ≤ E.radius X + X.d Y := by

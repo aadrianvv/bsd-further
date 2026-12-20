@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Nearest
@@ -66,22 +67,10 @@ def tube (h : Embeds f) (hf : Regular f) : Tube V W where
 
 variable (h : Embeds f) (hf : Regular f)
 
-theorem tube_link (x : V.Pt) : (h.tube hf).Link x (f x) := ⟨rfl,rfl⟩
-
 theorem tube_couples {i : V.Aut} {j : W.Aut} (e : ∀ x, f (i x) = j (f x)) :
     (h.tube hf).Couples i j := by
   intro x y c
   change (f (i x) = j y ∧ _) ↔ (_ ∧ _)
   rw [e,j.inj]
-
-@[simp] theorem tube_D (x : V.Pt) : (h.tube hf).envelope.D x = 0 :=
-  (((h.tube hf).link_iff ..).mp (h.tube_link hf x)).1
-
-@[simp] theorem tube_ship (x : V.Pt) : (h.tube hf).ship x = f x :=
-  (((h.tube hf).link_iff ..).mp (h.tube_link hf x)).2
-
-@[simp] theorem tube_ship_symm (y : W.Pt) :
-    (h.tube hf).symm.ship y = h.nearest hf y :=
-  (((h.tube hf).symm.best y).unique (h.toward_best hf y)).2.1
 
 end OAI.NumberTheory.RankCircuits.Arena.Embeds

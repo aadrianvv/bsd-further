@@ -52,7 +52,6 @@ attribute [local instance] ratGal
 private lemma fac_rat : efac ℚ p = 1 ∧ ffac ℚ p = 1 ∧ gfac ℚ p = 1 := by
   simpa using factor_count ℚ p
 
-lemma efac_rat : efac ℚ p = 1 := (fac_rat p).1
 lemma ffac_rat : ffac ℚ p = 1 := (fac_rat p).2.1
 lemma gfac_rat : gfac ℚ p = 1 := (fac_rat p).2.2
 

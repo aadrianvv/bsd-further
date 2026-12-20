@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Moment.Match
@@ -42,11 +43,6 @@ def entry (P : Slots) (g : P.GLQ) (i j : P) : ℚ := g (Pi.single j 1) i
 @[instance_reducible] def mixGen (P : Slots) (g : P.GLQ) (x : Gen K (P × R)) :
     Gen K (P × R) :=
   { x with T := Matrix.of fun a b => ∑ j, (entry P g a.1 j : K) * x.T (j, a.2) b }
-
-@[instance_reducible] def mixGenY (P : Slots) (g : P.GLQ) {E : Type} (y : Gen K ((P × R) × E)) :
-    Gen K ((P × R) × E) :=
-  { y with T := Matrix.of fun a b =>
-      ∑ j, (entry P g a.1.1 j : K) * y.T ((j, a.1.2), a.2) b }
 
 variable [CharZero K] [Nonempty I]
 

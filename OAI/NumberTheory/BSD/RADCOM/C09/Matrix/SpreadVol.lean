@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.BaseLaw
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Det
@@ -23,15 +24,6 @@ theorem spreadVol_block (B : Edges K Packet)
     (A : HMat J) (X : QMat J K) (C : HMat K) :
     S.spreadVol B (A.block X C) = A.detP ^ a * S.center B (A.schur X C) := by
   simp only [spreadVol, HMat.ul_block, HMat.ur_block, HMat.lr_block]
-
-theorem spreadVol_of_posDef (B : Edges K Packet) {D : HMat (J ⊕ K)}
-    (h : D.ul.PosDef) :
-    S.spreadVol B D = D.ul.det ^ a * S.center B (D.ul.schur D.ur D.lr) := by
-  rw [spreadVol, HMat.detP, ite_eq_left h]
-
-theorem spreadVol_nonneg [S.BaseLaw] (B : Edges K Packet) (D : HMat (J ⊕ K)) :
-    0 ≤ S.spreadVol B D :=
-  mul_nonneg (pow_nonneg (HMat.detP_nonneg _) _) (S.center_nonneg _ _)
 
 theorem spreadVol_of_not_posDef [S.Basic] (B : Edges K Packet) {D : HMat (J ⊕ K)}
     (h : ¬ D.ul.PosDef) :

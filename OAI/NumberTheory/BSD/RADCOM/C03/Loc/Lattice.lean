@@ -29,9 +29,6 @@ variable {W : Coh} [W.Strict] (v : W.Place) {A B C D : W.C.Ob}
     v.Bound t t A (v.shift t A) :=
   ⟨le_rfl, a, (a.shift v t).below, (a.shift v t).below⟩
 
-@[wt] theorem bound_refl (a : W.Bundle A) : v.Bound 0 0 A A := by
-  simpa only [shift_zero] using v.bound_shift a 0
-
 namespace Bound
 
 variable {v} (b : v.Bound l u A B)
@@ -55,12 +52,6 @@ theorem widen (p : l' ≤ l) (q : u ≤ u') : v.Bound l' u' A B :=
   ⟨p.trans (b.le.trans q), b.bundle, (v.shift_mono p b.bundle).trans b.lo,
     b.hi.trans (v.shift_mono q b.bundle)⟩
 
-theorem symm : v.Bound (-u) (-l) B A where
-  le := neg_le_neg b.le
-  bundle := b.right
-  lo := by simpa using b.hi.shift v (-u)
-  hi := by simpa using b.lo.shift v (-l)
-
 theorem trans (d : v.Bound l' u' B C) :
     v.Bound (l+l') (u+u') A C where
   le := add_le_add b.le d.le
@@ -68,30 +59,12 @@ theorem trans (d : v.Bound l' u' B C) :
   lo := by rw [add_comm, shift_add]; exact (b.lo.shift v l').trans d.lo
   hi := by rw [add_comm, shift_add]; exact d.hi.trans (b.hi.shift v u')
 
-theorem shift_right (t) :
-    v.Bound (l+t) (u+t) A (v.shift t B) :=
-  b.trans (v.bound_shift b.right t)
-
-theorem shift (w : W.Place) (t) :
-    v.Bound l u (w.shift t A) (w.shift t B) where
-  le := b.le
-  bundle := b.bundle.shift w t
-  lo := by rw [shift_comm]; exact b.lo.shift w t
-  hi := by rw [shift_comm]; exact b.hi.shift w t
-
 theorem mul (d : v.Bound l' u' C D) :
     v.Bound (l+l') (u+u') (A * C) (B * D) where
   le := add_le_add b.le d.le
   bundle := b.bundle.mul d.bundle
   lo := by rw [← shift_mul_shift]; exact b.lo.mul d.lo
   hi := by rw [← shift_mul_shift]; exact b.hi.mul d.hi
-
-theorem plus (d : v.Bound l u C D) :
-    v.Bound l u (A ⊞ C) (B ⊞ D) where
-  le := b.le
-  bundle := b.bundle.plus d.bundle
-  lo := by rw [shift_plus]; exact b.lo.plus d.lo
-  hi := by rw [shift_plus]; exact b.hi.plus d.hi
 
 theorem tag (r) : v.Bound l u (A.tag r) (B.tag r) where
   le := b.le
@@ -101,17 +74,10 @@ theorem tag (r) : v.Bound l u (A.tag r) (B.tag r) where
 
 end Bound
 
-theorem lat_refl (a : W.Bundle A) : v.Lat A A := (v.bound_refl a).lat
-
-theorem lat_shift (a : W.Bundle A) (t) : v.Lat A (v.shift t A) :=
-  (v.bound_shift a t).lat
-
 namespace Lat
 
 variable {v} (b : v.Lat A B)
 include b
-
-theorem bound : ∃ l u, v.Bound l u A B := b
 
 @[wt_fwd] theorem left : W.Bundle A := by obtain ⟨_,_,h⟩ := b; exact h.left
 @[wt_fwd] theorem right : W.Bundle B := by obtain ⟨_,_,h⟩ := b; exact h.right
@@ -120,21 +86,10 @@ theorem eta : W.η.ob B = W.η.ob A := by obtain ⟨_,_,h⟩ := b; exact h.eta
 
 theorem r : W.r B = W.r A := congrArg Ob.rk b.eta
 
-theorem symm : v.Lat B A := by
-  obtain ⟨_,_,h⟩ := b
-  exact h.symm.lat
-
 theorem trans (c : v.Lat B C) : v.Lat A C := by
   obtain ⟨_,_,h⟩ := b
   obtain ⟨_,_,k⟩ := c
   exact (h.trans k).lat
-
-theorem shift_right (t) : v.Lat A (v.shift t B) :=
-  b.trans (v.lat_shift b.right t)
-
-theorem shift (w : W.Place) (t) : v.Lat (w.shift t A) (w.shift t B) := by
-  obtain ⟨_,_,h⟩ := b
-  exact (h.shift w t).lat
 
 theorem common (d : v.Lat C D) :
     ∃ l u, v.Bound l u A B ∧ v.Bound l u C D := by
@@ -143,32 +98,11 @@ theorem common (d : v.Lat C D) :
   exact ⟨min l l', max u u', h.widen (min_le_left ..) (le_max_left ..),
     k.widen (min_le_right ..) (le_max_right ..)⟩
 
-theorem mul (d : v.Lat C D) : v.Lat (A * C) (B * D) := by
-  obtain ⟨_,_,h,k⟩ := b.common d
-  exact (h.mul k).lat
-
-theorem plus (d : v.Lat C D) : v.Lat (A ⊞ C) (B ⊞ D) := by
-  obtain ⟨_,_,h,k⟩ := b.common d
-  exact (h.plus k).lat
-
-theorem tag (r) : v.Lat (A.tag r) (B.tag r) := by
-  obtain ⟨_,_,h⟩ := b
-  exact (h.tag r).lat
-
-/-- Larger and smaller lattices bound an interval of lattices. -/
-theorem between (d : v.Lat A D) (lo : W.Below B C) (hi : W.Below C D) :
-    v.Lat A C := by
-  obtain ⟨l,u,h,k⟩ := b.common d
-  exact ⟨l,u,h.le,h.bundle,h.lo.trans lo,hi.trans k.hi⟩
-
 end Lat
 
 /-! ## Modification by a cut -/
 
 variable {h : ℝ} {U V : W.C.Cut}
-
-@[wt] theorem modifCut_le (h A B) : v.modifCut h A B ≤ (v.red h A).full := by
-  unfold modifCut; wt
 
 theorem modifCut_mul (h) (b : W.Below B A) (d : W.Below D C) :
     v.modifCut h (A * C) (B * D) = v.modifCut h A B * v.modifCut h C D := by
@@ -228,16 +162,6 @@ theorem d_modif (u : U ≤ (v.red h A).full) :
   rw [v.red_eq_band p a] at u
   exact (v.below_incoming p a).d_bandForm u
 
-theorem modif_bot :
-    v.modif h A ⊥ = v.shift (-h) A := by
-  rw [v.modif_eq_bandForm p a]
-  exact (v.below_incoming p a).bandForm_bot
-
-theorem modif_full :
-    v.modif h A (v.red h A).full = A := by
-  rw [v.modif_eq_bandForm p a, v.red_eq_band p a]
-  exact (v.below_incoming p a).bandForm_full
-
 end
 
 theorem below_modif_iff (p : 0 ≤ h) (b : W.Below B A) (U) :
@@ -252,13 +176,6 @@ theorem modif_modifCut (p : 0 ≤ h)
   exact lo.bandForm_bandCut hi
 
 /-! ## Modification and arrows -/
-
-theorem integral_into_modif {g} (p : 0 ≤ h) (i : W.Integral A B g) (V) :
-    W.Integral A (v.modif h B V) g ↔
-      (v.redArr h (W.lift A B g)).im ≤ V := by
-  rwₒ [(v.modif_below p i.right V).integral_iff i,
-    v.im_modif p i.right, ← map_le_iff_le_comap,
-    v.im_redArr h (W.tgt_lift ..)]
 
 theorem integral_modif_iff {g} (p : 0 ≤ h) (i : W.Integral A B g)
     (u : U ≤ (v.red h A).full) (V) :
@@ -307,21 +224,10 @@ theorem modif_full_mul (p : 0 ≤ h) (a : W.Bundle A) (b : W.Bundle B)
   have eq := v.modif_modifCut p lo (a.below.mul i)
   rwa [v.modifCut_full_mul h a i, v.modifCut_modif p b u] at eq
 
-theorem modifCut_plus (h) (c : W.Below C A) (d : W.Below D B) :
-    v.modifCut h (A ⊞ B) (C ⊞ D) =
-      (v.red h A).box (v.red h B) (v.modifCut h A C) (v.modifCut h B D) := by
-  unfold modifCut
-  rwₒ [c.incl_plus d, im_plus, reduce_plus, map_plus_box, tgt_reduce, tgt_reduce]
-
 theorem modif_down {k} (p : 0 ≤ h) (le : h ≤ k) (A U) :
     v.modif k A ((v.down k h A).comap U) = v.modif h A U := by
   unfold modif
   rwₒ [← comap_comp, v.down_reduce p le]
-
-theorem down_modifCut {k} (p : 0 ≤ h) (le : h ≤ k) (A B) :
-    (v.down k h A).map (v.modifCut k A B) = v.modifCut h A B := by
-  unfold modifCut
-  rwₒ [← map_comp, v.down_reduce p le]
 
 /-! ## Modification in a window -/
 
@@ -338,10 +244,6 @@ theorem latticeOf_eq_modif (A U) :
 theorem latticeCut_eq_modifCut (A B) :
     v.latticeCut l u A B = v.modifCut (u-l) (v.shift u A) B := by
   rw [latticeCut, winProj_eq_reduce, modifCut]
-
-theorem latticeOf_shift (w : W.Place) (t) (A U) :
-    v.latticeOf l u (w.shift t A) (w.shiftCut t U) = w.shift t (v.latticeOf l u A U) := by
-  rw [latticeOf_eq_modif, shift_comm, modif_shift, latticeOf_eq_modif]
 
 theorem shift_latticeOf (t) (A U) :
     v.shift t (v.latticeOf l u A U) = v.latticeOf (l+t) (u+t) A (v.shiftCut t U) := by
@@ -373,9 +275,6 @@ theorem latticeCut_eq_bandCut (B) :
   have b := v.shift_mono p a
   rw [v.latticeOf_eq_bandForm p a]
   exact ⟨p,a,b.bandForm_left _, b.bandForm_right _⟩
-
-@[wt] theorem bundle_latticeOf (U) : W.Bundle (v.latticeOf l u A U) :=
-  (v.bound_latticeOf p a U).right
 
 theorem latticeCut_latticeOf (s : U ≤ (v.win l u A).full) :
     v.latticeCut l u A (v.latticeOf l u A U) = U := by

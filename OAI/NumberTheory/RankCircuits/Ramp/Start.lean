@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: import Concert.Keys; old geometry API removed
 
@@ -36,9 +37,6 @@ open Classical in
 
 @[internal] def allLetters (o : ReadPerm E) : Packet E ⟶ᵢ Letters E :=
   opack fun p => letters (o p)
-
-theorem allLetters_apply (o : ReadPerm E) (p) : allLetters o p = letters (o p) := by
-  standardize; rfl
 
 theorem disclosed_apply (o : ReadPerm E) (n p) :
     disclosed o n p = glow E (stamp n) (o p) := by standardize; rfl

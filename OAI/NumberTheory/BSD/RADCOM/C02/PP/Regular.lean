@@ -49,9 +49,6 @@ include h
 lemma gate_eq (g : A.Gate B) (r : L.Hom M) (P : Obj E A L) :
     v (gate g r P) = v P := h.move_eq (.gate g) r P
 
-lemma iso_eq (e : Iso A B) (P : Obj E A L) : v (iso e P) = v P := by
-  rw [← move_refl_right, h.move_eq]
-
 lemma sum_eq (b : Bal A B) (P : Obj E A L) (Q : Obj E B L) :
     mass (A.sum B) * v (sum b P Q) = mass A * v P + mass B * v Q := by
   rw [h.grade (.std b), proj_sum, ker_sum]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.TransferScalar
@@ -27,10 +28,6 @@ include h
 lemma eGrowth : e.EGrowth ↔ d.EGrowth :=
   ⟨fun he => ⟨h.eBase.mp he.toEBase, h.growth.mp he.growth⟩,
    fun hd => ⟨h.eBase.mpr hd.toEBase, h.growth.mpr hd.growth⟩⟩
-
-lemma eSystem : e.ESystem ↔ d.ESystem :=
-  ⟨fun he => ⟨h.eGrowth.mp he.toEGrowth, h.eClosed.mp he.closed⟩,
-   fun hd => ⟨h.eGrowth.mpr hd.toEGrowth, h.eClosed.mpr hd.closed⟩⟩
 
 lemma test (X : Form v) : (d.test X).Transfer (e.test X) c f :=
   h.map _

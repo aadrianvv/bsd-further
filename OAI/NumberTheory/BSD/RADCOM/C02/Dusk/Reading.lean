@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Symbol
 
@@ -203,13 +204,6 @@ namespace Joint
 
 variable {q : Place r T} {q' : Place r' T'}
   {a b : (s.model q).A} {a' b' : (s.model q').A}
-
-lemma zero : s.Joint q q' 0 0 := ⟨_, s.reads_zero _, s.reads_zero _⟩
-lemma one : s.Joint q q' 1 1 := ⟨_, s.reads_one _, s.reads_one _⟩
-
-lemma scalar (c : Cp p) : s.Joint q q'
-    (algebraMap (Cp p) _ c) (algebraMap (Cp p) _ c) :=
-  ⟨_, s.reads_scalar _ c, s.reads_scalar _ c⟩
 
 lemma smul (h : s.Joint q q' a a') (c : Cp p) :
     s.Joint q q' (c • a) (c • a') :=

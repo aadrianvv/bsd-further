@@ -107,13 +107,6 @@ lemma flat_of_slice_zero (h : (F.slice m 0).FlatCut X) :
     F.FlatCut X :=
   hf.flat_of_slice hl hx .zero (by simpa using h)
 
-lemma le_iff (hy : F.LexCut Y) (ha : A ∈ F.dom) (hb : B ∈ F.dom)
-    (hab : A.onSet m = B.onSet m) :
-    X A ≤ Y A ↔ X B ≤ Y B := by
-  rw [← ℓ.gap_eq_zero (hl.cut hx.toStable ha), ← ℓ.gap_eq_zero (hl.cut hx.toStable hb),
-    LocLen.gap_eq, LocLen.gap_eq, hf.cut_eq hl hx ha hb hab]
-  rw [show ℓ (X A ⊓ Y A) = ℓ (X B ⊓ Y B) from hf.cut_eq hl (hx.inf hy) ha hb hab]
-
 end
 
 end MixedEx
@@ -151,11 +144,6 @@ lemma Ex.mixedEx_empty (hf : F.Ex) (hd : F.dom = Pen.all F.supp) :
   ⟨hf, (Finset.empty_union _).symm, by rwa [mixedDom.empty_left]⟩
 
 variable [T.Laws] [Steps]
-
-lemma Ex.rank_eq_all (hf : F.Ex) (hl : F.IsLocal ℓ) (hd : F.dom = Pen.all F.supp)
-    (ha : A ∈ F.dom) (hb : B ∈ F.dom) :
-    ℓ.obj (F.obj A) = ℓ.obj (F.obj B) :=
-  (hf.mixedEx_empty hd).rank_eq hl ha hb (by simp)
 
 lemma LexCut.rank_eq_all [C.Reg] (hx : F.LexCut X) (hf : F.Ex)
     (hl : F.IsLocal ℓ) (hd : F.dom = Pen.all F.supp)

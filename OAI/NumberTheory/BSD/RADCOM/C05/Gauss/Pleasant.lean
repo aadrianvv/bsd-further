@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Defs
@@ -128,9 +129,6 @@ variable {ι : Type*} [Fintype ι] {E : ι → Type*}
 @[fun_prop] theorem apply (i : ι) : Pleasant (fun x : ∀ i, E i ↦ x i) :=
   of_lipschitz (LipschitzWith.eval i)
 
-theorem eval {g : X → ∀ i, E i} (hg : Pleasant g) (i : ι) :
-    Pleasant (fun x ↦ g x i) := (apply i).comp hg
-
 @[fun_prop] theorem pi {g : X → ∀ i, E i}
     (hg : ∀ i, Pleasant (fun x ↦ g x i)) : Pleasant (fun x i ↦ g x i) := by
   classical
@@ -183,10 +181,6 @@ theorem mono_continuous {g : X → ℝ} (hg : Pleasant g)
     Pleasant (fun x ↦ max (g x) (h x)) :=
   (of_lipschitz (LipschitzWith.prod_fst.max LipschitzWith.prod_snd)).comp (hg.prodMk hh)
 
-@[fun_prop] protected theorem min {g h : X → ℝ} (hg : Pleasant g) (hh : Pleasant h) :
-    Pleasant (fun x ↦ min (g x) (h x)) :=
-  (of_lipschitz (LipschitzWith.prod_fst.min LipschitzWith.prod_snd)).comp (hg.prodMk hh)
-
 section
 variable [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
 
@@ -199,11 +193,6 @@ theorem ite {g : X → Y} {p : X → Prop} [DecidablePred p]
   split
   · exact le_max_left ..
   · exact le_max_right ..
-
-theorem indicator {s : Set X} (hf : Pleasant f) (hs : MeasurableSet s) :
-    Pleasant (s.indicator f) := by
-  classical
-  exact ite hs hf (const 0)
 
 end
 

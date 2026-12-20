@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Leaf
 import OAI.NumberTheory.HeckeWeil.Money
@@ -103,9 +104,6 @@ def Before (s : Frame g n k) (l : ℕ) : Prop :=
 
 def perm (σ : Perms g n) : Frame g n k :=
   { r with role := fun i => σ i ∘ r.role i }
-
-lemma Valid.perm {r : Frame g n k} (h : r.Valid) (σ) : (r.perm σ).Valid :=
-  fun i => (σ i).injective.comp (h i)
 
 open Classical in
 def roles (n k : ℕ) (i : Axis g) : Role n k i → Lab n i :=

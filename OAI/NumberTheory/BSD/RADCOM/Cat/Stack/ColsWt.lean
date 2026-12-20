@@ -50,8 +50,6 @@ theorem col_on : X.col f :ₒ X ⟶ X.cols ι := ⟨rfl,rfl⟩
 @[simp, wt] theorem src_col : (X.col f).src = X := rfl
 @[simp, wt] theorem tgt_col : (X.col f).tgt = X.cols ι := rfl
 
-theorem row_on : X.row f :ₒ X.cols ι ⟶ X := ⟨rfl,rfl⟩
-
 @[simp, wt] theorem src_row : (X.row f).src = X.cols ι := rfl
 @[simp, wt] theorem tgt_row : (X.row f).tgt = X := rfl
 

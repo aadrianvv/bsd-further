@@ -192,13 +192,6 @@ theorem flagRec {x} (hx : D.FinReg x) : ∃ xs, FlagRec C d D xs x :=
   exists_flagRec h.net.base h.base (fun _ hx => h.relax.upper hx)
     (fun _ _ _ _ hx hy le => (h.recover_inf_sup hx hy le).2) h.bot h.top hx
 
-theorem flagRec_indic {xs x} (hx : VRecover u C.Rep d D xs x) :
-    FlagRec C d D (fun i => indic (xs i)) (indic x) :=
-  hx.flagRec_indic h.net.base h.base
-
-theorem flagRec_anchor (s : ℝ) : FlagRec C d D (fun _ => anchor s) (anchor s) :=
-  h.top.flagRec_anchor h.net.base h.base s
-
 theorem bound {b : ι → ℝ} {c : ℝ}
     (hd : ∀ᶠ i in u, (d i).EBound (b i)) (hb : Tendsto b u (𝓝 c)) : D.EBound c :=
   bound_of_flagRec h.base (fun hx => h.flagRec hx) hd hb

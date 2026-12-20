@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station refactoring. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Scalar
@@ -43,10 +44,6 @@ theorem ver_mul {s A B} (hs : z.Live s) (hA : z.Cheap A) (hB : z.Cheap B) :
 theorem ver_add {s A B} (hs : z.Live s) (hA : z.Cheap A) (hB : z.Cheap B) :
     z.ver s (A+B) = z.ver s A + z.ver s B := by
   rw [ver, vert_add]; exact z.br_add hs (by simpa) (by simpa)
-
-theorem ver_neg {s A} (hs : z.Live s) (hA : z.Cheap A) :
-    z.ver s (-A) = -(z.ver s A) := by
-  rw [ver, vert_neg]; exact z.br_neg hs (by simpa)
 
 theorem ver_full {s A} (hs : z.Live s) (hA : z.Cheap A) (hf : z.Full A) :
     (z.ver s A).Bijective :=

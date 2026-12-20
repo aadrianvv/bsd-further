@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Coprime
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Spec.Basic
@@ -48,12 +49,6 @@ theorem ker_reduce_le (p : 0 ≤ h) (A) : (v.reduce h A).ker ≤ (w.reduce h A).
 theorem killed (a : w.Killed h A) : v.Killed h A :=
   ⟨a.nonneg, bot_unique ((i.power_le a.nonneg A).trans a.power.le)⟩
 
-theorem isLocal (a : w.Local A) : v.Local A :=
-  let ⟨_, a⟩ := a; (i.killed a).isLocal
-
-theorem coprime (c : v.Coprime z) : w.Coprime z :=
-  coprime_of_disjoint (fun _ a b => c.eq_zero (i.isLocal a) b)
-
 variable (p : 0 ≤ h)
 include p
 
@@ -63,19 +58,11 @@ theorem killed_red (A) : v.Killed h (w.red h A) :=
 theorem red_red (A) : w.red h (v.red h A) = w.red h A := by
   rw [red_comm, (i.killed_red p A).red_eq]
 
-theorem redArr_redArr (f) : w.redArr h (v.redArr h f) = w.redArr h f := by
-  rw [redArr_comm]
-  exact (i.killed_red p f.src).redArr_eq (i.killed_red p f.tgt) (by wt)
-
 theorem reduce_reduce (A) : w.reduce h (v.red h A) ⊚ v.reduce h A = w.reduce h A := by
   rwₒ [reduce_comm, (i.killed_red p A).reduce_eq, id_comp]
 
 theorem reduce_on (A) : w.reduce h (v.red h A) :ₒ v.red h A ⟶ w.red h A :=
   ⟨src_reduce .., (w.tgt_reduce ..).trans (i.red_red p A)⟩
-
-theorem reduce_redArr {f : W.C.Arr} (hf : f :ₒ A ⟶ B) :
-    w.reduce h (v.red h B) ⊚ v.redArr h f = w.redArr h f ⊚ w.reduce h (v.red h A) := by
-  rw [← w.redArr_reduce h (v.redArr_on h hf), i.redArr_redArr p]
 
 theorem reduce_spec {X} (a : W.Reg A X) :
     (w.reduce h (v.red h A)).map (v.spec h A X) = w.spec h A X := by
@@ -86,18 +73,6 @@ theorem pos : W.Below (w.line h) (v.line h) := by
   rwa [← v.add, add_neg_cancel, v.zero, one_mul, mul_assoc, ← w.add, neg_add_cancel, w.zero, mul_one] at e
 
 omit p
-
-theorem weight : w.weight ≤ v.weight := by
-  simpa [d_line] using (i.pos (show (0:ℝ) ≤ 1 by norm_num)).d_le
-
-theorem line_eq (e : v.weight ≤ w.weight) (t) : v.line t = w.line t := by
-  have eq : W.d (v.line t) = W.d (w.line t) := by
-    rw [d_line, d_line, le_antisymm e i.weight]
-  rcases le_total 0 t with p | p
-  · exact ((i.pos p).eq_of_d eq.le).symm
-  · have r := i (neg_nonneg.mpr p)
-    rw [neg_neg] at r
-    exact r.eq_of_d eq.ge
 
 end Includes
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place

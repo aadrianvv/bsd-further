@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Wiring
@@ -22,7 +23,6 @@ def liftS (S : Ferries p) := a.chip ★(S.op)
 def backS (S : Ferries p) := a.chip ★(S.rev.op)
 
 @[legal] theorem legal_liftS : Legal a.liftS := by unfold liftS; legal
-@[legal] theorem legal_backS : Legal a.backS := by unfold backS; legal
 
 variable (S : Ferries p) {P Q : Window p}
 

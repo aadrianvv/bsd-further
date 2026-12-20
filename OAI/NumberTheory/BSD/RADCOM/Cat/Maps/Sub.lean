@@ -32,8 +32,6 @@ theorem dom_epi [F.ClosedQuot] (e : f.Epi) (d : F.Dom f.src) :
     F.Dom (X.sub U) := F.dom_mono (mono_incl X U) (by wt)
 @[wt] theorem dom_quot [C.Coker] [F.ClosedQuot] (d : F.Dom X) (U) :
     F.Dom (X.quot U) := F.dom_epi (epi_proj X U) (by wt)
-@[wt] theorem dom_cell [C.Ab] [F.ClosedSub] [F.ClosedQuot] (d : F.Dom X) (L H) :
-    F.Dom (X.cell L H) := by unfold cell; wt
 
 instance (priority := 100) [F.Total] : F.ClosedSub where
   sub_closed _ _ := F.dom_all _
@@ -61,36 +59,8 @@ instance (G : D.Map E) [F.MidExact] [F.ClosedQuot] [G.ClosedQuot] :
 
 /-! ## Factorization transport -/
 
-theorem arr_into [F.MidExact] (m : i.Mono) (t : f.tgt = i.tgt) (h : f.im ≤ i.im)
-    (d : F.Dom f.src) (e : F.Dom i.src) (k : F.Dom i.tgt) :
-    F.arr (f.into i) = (F.arr f).into (F.arr i) := by
-  symm
-  apply into_eq (by wt) (by wt)
-  rwₒ [← arr_comp, comp_into]
-
-theorem arr_outOf [F.MidExact] (m : i.Epi) (s : f.src = i.src) (h : i.ker ≤ f.ker)
-    (d : F.Dom i.src) (e : F.Dom i.tgt) (k : F.Dom f.tgt) :
-    F.arr (f.outOf i) = (F.arr f).outOf (F.arr i) := by
-  symm
-  apply outOf_eq (by wt) (by wt)
-  rwₒ [← arr_comp, outOf_comp]
-
 namespace Link
 variable {F}
-
-theorem arr_into [F.MidExact] (l m n : F.Link) (hf : f :ₒ l.src ⟶ n.src)
-    (hi : i :ₒ m.src ⟶ n.src) (a : i.Mono) (h : f.im ≤ i.im) :
-    l.arr m (f.into i) = (l.arr n f).into (m.arr n i) := by
-  symm
-  apply into_eq (by wt) (by wt)
-  rwₒ [← arr_comp, comp_into]
-
-theorem arr_outOf [F.MidExact] (l m n : F.Link) (hf : f :ₒ n.src ⟶ m.src)
-    (hi : i :ₒ n.src ⟶ l.src) (a : i.Epi) (h : i.ker ≤ f.ker) :
-    l.arr m (f.outOf i) = (n.arr m f).outOf (n.arr l i) := by
-  symm
-  apply outOf_eq (by wt) (by wt)
-  rwₒ [← arr_comp, outOf_comp]
 
 /-! ## Linking presentations of subobjects and quotients -/
 
@@ -213,36 +183,6 @@ theorem eq_quot {l m : F.Link} (h : m.src = l.src.quot U)
 
 end
 
-theorem arr_subMap [C.Reg] [D.Reg] (l m : F.Link)
-    (t : f :ₒ l.src ⟶ m.src) (h : f.map U ≤ V)
-    (d : F.Dom (l.src.sub U)) (e : F.Dom (m.src.sub V)) :
-    (l.sub U).arr (m.sub V) (f.subMap U V) = (l.arr m f).subMap (l.cut U) (m.cut V) := by
-  symm
-  apply subMap_eq (by wt)
-  rwₒ [tgt_arr, src_arr, ← arr_incl, ← arr_incl, ← arr_comp, ← arr_comp, t.incl_subMap]
-
-theorem arr_quotMap [C.Coker] [D.Coker] (l m : F.Link)
-    (t : f :ₒ l.src ⟶ m.src) (h : f.map U ≤ V)
-    (d : F.Dom (l.src.quot U)) (e : F.Dom (m.src.quot V)) :
-    (l.quot U).arr (m.quot V) (f.quotMap U V) = (l.arr m f).quotMap (l.cut U) (m.cut V) := by
-  symm
-  apply quotMap_eq (by wt)
-  rwₒ [src_arr, tgt_arr, ← arr_proj, ← arr_proj, ← arr_comp, ← arr_comp, t.quotMap_proj]
-
-theorem cmp_sub [C.Reg] [D.Reg] (l m : F.Link)
-    (h : l.src = m.src) (d : F.Dom (l.src.sub U)) :
-    (l.sub U).cmp (m.sub U) = (l.cmp m).subMap (l.cut U) (m.cut U) := by
-  have e : F.Dom (m.src.sub U) := h ▸ d
-  rwₒ [← arr_id_cmp (X := l.src.sub U), ← subMap_id,
-    arr_subMap _ _ _ (by rw [map_id]; exact inf_le_left) d e, arr_id_cmp]
-
-theorem cmp_quot [C.Coker] [D.Coker] (l m : F.Link)
-    (h : l.src = m.src) (d : F.Dom (l.src.quot U)) :
-    (l.quot U).cmp (m.quot U) = (l.cmp m).quotMap (l.cut U) (m.cut U) := by
-  have e : F.Dom (m.src.quot U) := h ▸ d
-  rwₒ [← arr_id_cmp (X := l.src.quot U), ← quotMap_id,
-    arr_quotMap _ _ _ (by rw [map_id]; exact inf_le_left) d e, arr_id_cmp]
-
 section
 variable [C.Ab] [D.Ab] {L H : C.Cut}
 
@@ -260,12 +200,6 @@ def cell (l : F.Link) (L H : C.Cut) : F.Link :=
     (l.cell L H).tgt = l.tgt.cell (l.cut L) (l.cut H) := by
   unfold Ob.cell at *
   rwₒ [cell, tgt_quot, tgt_sub, cut_comap _ l, arr_incl]
-
-theorem arr_cls (l : F.Link)
-    (d : F.Dom (l.src.sub H)) (e : F.Dom (l.src.cell L H)) :
-    (l.sub H).arr (l.cell L H) (l.src.cls L H) = l.tgt.cls (l.cut L) (l.cut H) := by
-  unfold Ob.cell at e
-  rwₒ [cell, cls, arr_proj_of, tgt_sub, cut_comap _ l, arr_incl, cls]
 
 end
 

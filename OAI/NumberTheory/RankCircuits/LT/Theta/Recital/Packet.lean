@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Theta.Recital.Baton
 public import OAI.NumberTheory.RankCircuits.LT.Theta.Clarina.Overlay
@@ -77,11 +78,6 @@ lemma cont_packet : Continuous (Function.uncurry b.packet) := by
         (c.image continuous_snd))] with _ h e
     exact e _ ⟨_,h,rfl⟩ _ ⟨_,h,rfl⟩
 
-
-@[fun_prop] lemma continuous_packet {X : Type} [TopologicalSpace X]
-    {g : X → GL2 (Ade K)} {x : X → Ade L} (cg : Continuous g) (cx : Continuous x) :
-    Continuous fun z => b.packet (g z) (x z) :=
-  b.cont_packet.comp (cg.prodMk cx)
 
 lemma packet_nonneg (x : Ade L) : 0 ≤ b.packet 1 x := by
   apply finprod_nonneg

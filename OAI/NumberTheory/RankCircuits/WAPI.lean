@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.WCompiler
@@ -56,13 +57,6 @@ lemma proj_eq_zero_iff (w : World S p α) (F : Frame S) {U : Set F.M}
   constructor
   · intro e j; rw [e,map_zero]
   · intro e; exact W.ext fun j => by rw [e,map_zero]
-
-lemma hit_map (w : World S p α) (f : α → β) (l : WLabel S) (h d) (g) :
-    (w.map f).Hit l h d g ↔ w.Hit l h d (g ∘ f) := by
-  change w.M.Clears _ _ _ _ _ ((w.x.map f).wval g) ↔ _
-  rw [Model.Symbol.wval_map]
-  rfl
-
 
 /-- main scalar spectral placeholders -/
 class Rules (S : Scene) (p : Nat.Primes) : Prop where

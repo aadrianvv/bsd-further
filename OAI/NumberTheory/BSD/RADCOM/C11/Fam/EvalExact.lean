@@ -98,8 +98,6 @@ variable (P : Op W X)
 section
 omit [DecidableEq ι] [DecidableEq κ] [DecidableEq τ]
 
-theorem actArr_on {M : Matrix κ ι P.A} : P.actArr s t M :ₒ s.total ⟶ t.total := ⟨rfl,rfl⟩
-
 @[simp] theorem src_actArr (M : Matrix κ ι P.A) :
     (P.actArr s t M).src = s.total := rfl
 
@@ -150,9 +148,6 @@ theorem actArr_exact (hs : ∀ i, s.part i = W) (ht : ∀ i, t.part i = W)
 variable {U : Bundle X ι} {V : Bundle X κ} {Z : Bundle X τ}
   {e : Matrix ι ι P.aff.Fn} {e' : Matrix κ κ P.aff.Fn} {e'' : Matrix τ τ P.aff.Fn}
   {f : Matrix κ ι X.Fn} {g : Matrix τ κ X.Fn}
-
-omit [DecidableEq ι] in
-theorem arr_eq_actArr : P.arr s t e e' f = P.actArr s t (P.readMat e e' f) := rfl
 
 theorem mat_leftInverse (he : P.Frame U e) (he' : P.Frame V e')
     (hf : f ∈ U.hom V) (h : Mat.SplitMono f) :

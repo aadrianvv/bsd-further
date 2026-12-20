@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -80,10 +81,6 @@ lemma tickBar (x) (h' : r.Tag ε i (s.thin x)) :
   change _ ≤ (S.barInk s d (z.main.res s (s.thin x)).ker).dim
   rw [ker_dim p.epi, (S.ink_hom s k).dim, (S.ink_hom s k).total,
       (S.ink_hom _ k).total, ker_dim (z.main.res_surj (S.live h) (s.thin_le x)), mul_sub]
-
-lemma silentBar : (S.slopeBar h k).Silent (S.barCar h k) :=
-  Slope.silent _ _ fun x p e => ⟨_,_,_,S.tickBar h k x (tag_thin h p e)⟩
-
 
 lemma bar_adjoin {f X} (a : (R.car (S.sector h)).Seen f X) (t : ℝ) :
     ((S.barInk s d).map (adjoin X t (z.main.rampX s))).nd

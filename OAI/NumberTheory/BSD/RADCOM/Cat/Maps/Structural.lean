@@ -17,28 +17,7 @@ variable {C D : Sheet} {F : C.Map D} {X Y Z : C.Ob}
 
 namespace Link
 
-theorem arr_plusSwap (l m : F.Link) :
-    (l ⊞ m).arr (m ⊞ l) (l.src.plusSwap m.src) = l.tgt.plusSwap m.tgt := by
-  rwₒ [plusSwap, arr_pair, arr_snd, arr_fst, plusSwap]
-
-theorem arr_plusAssoc (l m n : F.Link) :
-    ((l ⊞ m) ⊞ n).arr (l ⊞ (m ⊞ n)) (l.src.plusAssoc m.src n.src) =
-      l.tgt.plusAssoc m.tgt n.tgt := by
-  rwₒ [plusAssoc, arr_pair, arr_pair,
-    arr_comp _ (l ⊞ m), arr_comp _ (l ⊞ m),
-    arr_fst, arr_fst_of, arr_snd, arr_snd_of, tgt_plus, plusAssoc]
-
 variable [C.Tensor] [D.Tensor] [F.Sym]
-
-theorem arr_plusMul (l m n : F.Link) :
-    ((l ⊞ m) * n).arr (l * n ⊞ m * n) (l.src.plusMul m.src n.src) =
-      l.tgt.plusMul m.tgt n.tgt := by
-  rwₒ [plusMul, arr_pair, arr_mul, arr_mul, arr_fst, arr_snd, arr_id, plusMul]
-
-theorem arr_mulPlus (l m n : F.Link) :
-    (l * (m ⊞ n)).arr (l * m ⊞ l * n) (l.src.mulPlus m.src n.src) =
-      l.tgt.mulPlus m.tgt n.tgt := by
-  rwₒ [mulPlus, arr_pair, arr_mul, arr_mul, arr_fst, arr_snd, arr_id, mulPlus]
 
 end Link
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Aperture
 public import OAI.NumberTheory.RankCircuits.Lens.Local
@@ -38,9 +39,6 @@ theorem right (h : Shell p a b) (hx : a ≤ x) (xb : x ≤ b) : Shell p x b :=
 
 theorem full (p) (ha : 0 < a) : Shell p a (a*p.num) :=
   ⟨ha, le_mul_of_one_le_right ha.le (by trop), le_rfl⟩
-
-theorem tail (h : Shell p a b) : Shell p b (a*p.num) :=
-  (full p h.1).right h.2.1 h.2.2
 
 theorem fraction_full (p) (ha : 0 < a) : fraction p a (a*p.num) = 1 := by
   rw [fraction,mul_div_cancel_left₀ _ ha.ne']

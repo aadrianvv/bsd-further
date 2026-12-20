@@ -180,9 +180,6 @@ structure SafeCharge (x : F L) (M : Form v) : Prop where
 
 variable {d} {x : F L} {M : Form v}
 
-theorem SafeCharge.nonneg (hx : d.Adm x) (hM : 0 ≤ M) : d.SafeCharge x M :=
-  ⟨hx, .inl hM⟩
-
 theorem SafeCharge.charges (h : d.SafeCharge x M) (f : ι → F L) (m : ι → Form v) :
     (d.charges f m).SafeCharge x M := by
   refine ⟨h.adm.charges f m, ?_⟩

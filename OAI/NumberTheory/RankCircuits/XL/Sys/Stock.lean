@@ -23,8 +23,6 @@ structure Calm (p : Primes) (L : Level) : Prop extends Stock L where
 
 variable {p q : Primes} {L : Level}
 
-lemma Stock.plus (h : L.Good) : Stock L.plus := ⟨h.plus, L.central_plus⟩
-
 lemma Stock.set (h : Stock L) {U : Subgroup (Kq q)}
     (op : IsOpen (U : Set (Kq q))) (cent : Subgroup.center _ ≤ U) :
     Stock (L.set q U) :=
@@ -54,7 +52,6 @@ lemma center_le_pool : Subgroup.center _ ≤ pool p n := le_sup_right
 lemma open_pool : IsOpen (pool p n : Set (Kq p)) :=
   Subgroup.isOpen_mono (ball_le_pool ..) (isOpen_ball ..)
 lemma pool_anti : Antitone (pool p) := fun _ _ h => sup_le_sup (ball_anti _ h) le_rfl
-@[simp] lemma pool_zero : pool p 0 = ⊤ := by simp [pool]
 
 @[simp] lemma blank_self (L) : blank p L p = ⊥ := Level.set_self ..
 @[simp] lemma plug_self (L) : plug p n L p = pool p n := Level.set_self ..
@@ -66,7 +63,6 @@ variable {p}
 
 variable (p)
 
-lemma blank_le (L) : blank p L ≤ L := Level.set_le bot_le
 lemma blank_le_plug (L) : blank p L ≤ plug p n L := Level.set_mono le_rfl bot_le
 lemma blank_mono : Monotone (blank p) := fun _ _ h => Level.set_mono h le_rfl
 lemma plug_anti {m n : ℕ} (h : m ≤ n) (L) : plug p n L ≤ plug p m L :=

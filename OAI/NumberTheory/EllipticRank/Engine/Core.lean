@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Syntax
 public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
@@ -71,5 +72,4 @@ variable (k : Tag s) (a b : Target s)
 liftAdd (Coef k a)
 liftAdd (Expr a)
 liftAdd (Op s)
-liftAdd (WireMap a b)
 end

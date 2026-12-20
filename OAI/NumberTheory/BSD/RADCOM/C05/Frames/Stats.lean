@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Plan
@@ -54,16 +55,6 @@ theorem acs {a b : X → ℝ} (h : ∀ x, f x ≤ a x * b x)
   apply (amono μ h).trans
   rw [← Real.sqrt_mul (ann2 μ ha)]
   exact Real.le_sqrt_of_sq_le (avg_cs ha hb)
-
-theorem abs_acs {a b : X → ℝ} (h : ∀ x, |f x| ≤ a x * b x)
-    (hf : Pleasant f := by fun_prop)
-    (ha : Pleasant a := by fun_prop) (hb : Pleasant b := by fun_prop) :
-    |avg μ f| ≤ Real.sqrt (avg μ (fun x => a x ^ 2)) * Real.sqrt (avg μ (fun x => b x ^ 2)) :=
-  (abs_avg_le hf).trans (acs μ h)
-
-theorem arms [IsProbabilityMeasure μ] (f : X → ℝ) (hf : Pleasant f := by fun_prop) :
-    avg μ f ≤ Real.sqrt (avg μ (fun x => f x ^ 2)) :=
-  Real.le_sqrt_of_sq_le (avg_sq_le hf)
 
 theorem acs_const [IsProbabilityMeasure μ] {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ x, f x ≤ g x * c)

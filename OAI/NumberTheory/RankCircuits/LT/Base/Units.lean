@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.IntU
 public import OAI.NumberTheory.RankCircuits.LT.Base.Approx
@@ -9,9 +10,6 @@ open XL Seed North Filter Topology
 open scoped Classical
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
-
-@[fun_prop] lemma Ade.continuous_getU (r : Row) : Continuous (getU r (K:=K)) :=
-  Units.continuous_map (continuous_get _)
 
 @[fun_prop] lemma Ade.continuous_postU (r : Row) : Continuous (postU r (K:=K)) :=
   Units.continuous_map (continuous_post _)
@@ -48,11 +46,6 @@ lemma units_tendsto {M : Type*} [Monoid M] [TopologicalSpace M] {f : ι → Mˣ}
   rfl
 
 namespace B
-
-lemma tendstoU {f : ι → (B K r)ˣ} {x : (B K r)ˣ} :
-    Tendsto f l (𝓝 x) ↔ ∀ v : Spot K r, Tendsto (fun i => v.readU (f i)) l (𝓝 (v.readU x)) := by
-  simp only [units_tendsto, tendsto_spot, forall_and]
-  rfl
 
 lemma mkU (x : ∀ v : Spot K r, v.Fˣ) : ∃ y : (B K r)ˣ, ∀ v, v.readU y = x v := by
   obtain ⟨y,hy⟩ := spot_surjective (fun v => (x v).val)

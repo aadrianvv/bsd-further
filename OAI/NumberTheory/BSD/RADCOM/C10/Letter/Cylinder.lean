@@ -102,13 +102,6 @@ private theorem ext_extract (i : I ↪ J) {U V : r.Tpl J Y}
     U = V := Term.ext fun c =>
   ((show ((c.board s).id * r.Cf.extract i Y).Mono by wt).map_inj (by wt) (by wt)).mp (h c)
 
-theorem cyl_image (i : I ↪ J) {f : s.N.Arr} (hf : f :ₒ Y ⟶ Z) (U : r.Tpl I Y) :
-    r.cyl i (r.image Z f U) = r.image Z f (r.cyl i U) := by
-  apply r.ext_extract i; intro c
-  rwₒ [eval_extract_cyl, image, Term.eval_map, board_restrict, image, Term.eval_map,
-    ← Arr.map_comp, ← id_mul_comp, extract_withCoeff_on r.Cf i hf, id_mul_comp,
-    Arr.map_comp, eval_extract_cyl, ← mul_assoc, map_mul_id]
-
 theorem cyl_extCut (i : I ↪ J) {u : s.N.Cut} (hu : u ≤ (r.Cf.letter I Y).full) :
     r.cyl (Y := Y) i (Term.extCut s _ _ u) = Term.extCut s _ _ (r.Cf.bloat i Y u) := by
   apply r.ext_extract i; intro c

@@ -50,14 +50,6 @@ lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → Sample} :
   refine ⟨fun h W => (continuous_v _).comp h, fun h => continuous_pi fun w => ?_⟩
   simpa only [v_val] using h w
 
-@[simp] lemma v_zero (W) : v 0 W = 0 := by simp [v]
-
-@[simp] lemma v_add (s t : Sample) (W) : v (s+t) W = s.v W + t.v W := by
-  unfold v; split <;> simp
-
-@[simp] lemma v_smul (s : Sample) (r : ℝ) (W) : v (r • s) W = r * s.v W := by
-  unfold v; split <;> simp
-
 /-- Zero at perturbations not available. -/
 def Supported (s : Sample) (Ω : Set Pos) : Prop := ∀ ⦃W⦄, ¬ Good Ω W → s.v W = 0
 
@@ -82,13 +74,6 @@ lemma v_trim (s : Sample) (Ω : Set Pos) (W) :
 
 lemma supported_trim (s : Sample) (Ω) : Supported (s.trim Ω) Ω :=
   fun _ h => by rw [v_trim, ite_eq_right h]
-
-lemma Supported.ext {s t : Sample} (hs : Supported s Ω) (ht : Supported t Ω)
-    (h : ∀ W, Good Ω W → s.v W = t.v W) : s = t := by
-  refine Sample.ext fun W => ?_
-  by_cases hW : Good Ω W
-  · exact h _ hW
-  · rw [hs hW, ht hW]
 
 /-- Disjoint probes multiply at this sample. -/
 def Multiplicative (s : Sample) (Ω : Set Pos) : Prop :=

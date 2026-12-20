@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Money
@@ -53,27 +54,6 @@ private theorem raise {t d : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hd : 0 ≤ d) (
   cases isEmpty_or_nonempty A
   · simp
   · simp [OAI.NumberTheory.ExtendedRiemannHypothesis.soft_const]
-
-public theorem bill_soft {w : I → ℝ} (hw : ∀ᶠ i in U, 0 ≤ w i)
-    (lim : Tendsto w U (𝓝 s)) (p : I → A → WithBot ℝ) :
-    bill U (fun i => soft (w i) (p i)) = lse s (fun a => bill U (fun i => p i a)) := by
-  have hs := ge_of_tendsto lim hw
-  let err : I → ℝ := fun i => |w i - s| * Real.log (Fintype.card A)
-  have e0 : bill U (fun i => (err i : WithBot ℝ)) = 0 := by
-    rw [bill_coe, ← WithBot.coe_zero, WithBot.coe_eq_coe, mk_zero]
-    simpa only [sub_self, abs_zero, zero_mul] using
-      ((lim.sub_const s).abs.mul_const (Real.log (Fintype.card A)))
-  have bound {p q : I → WithBot ℝ} (h : ∀ᶠ i in U, p i ≤ q i + err i) :
-      bill U p ≤ bill U q := by
-    simpa only [bill_add, e0, add_zero] using bill_mono h
-  rw [lse_bill hs]
-  exact le_antisymm
-    (bound <| hw.mono fun _ hi => raise hi hs (abs_nonneg _) (by
-      rw [← sub_le_iff_le_add']
-      exact le_abs_self _) _)
-    (bound <| hw.mono fun _ hi => raise hs hi (abs_nonneg _) (by
-      rw [← sub_le_iff_le_add', abs_sub_comm]
-      exact le_abs_self _) _)
 
 omit [Fintype A] in
 public theorem joint_bill (p : A → WithBot (Money U)) :

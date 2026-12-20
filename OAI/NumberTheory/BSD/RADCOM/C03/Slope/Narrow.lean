@@ -273,7 +273,6 @@ theorem Arr.widen_injective : Function.Injective (Arr.widen (P := P)) :=
 @[simp] theorem Arr.widen_inj : f.widen = g.widen ↔ f = g := (Arr.widen_injective (P := P)).eq_iff
 
 @[simp] theorem Cut.widen_le_widen : S.widen ≤ T.widen ↔ S ≤ T := Iff.rfl
-theorem Cut.mem_widen (x : C.El) : x ∈ S.widen ↔ (show (D).El from x) ∈ S := Iff.rfl
 
 theorem Arr.widen_on :
     (f.widen :ₒ A.widen ⟶ B.widen) ↔ (f :ₒ A ⟶ B) := by
@@ -290,10 +289,6 @@ theorem Arr.widen_on :
 @[simp] theorem widen_exact : Exact f.widen g.widen ↔ Exact f g :=
   ⟨fun h => ⟨Ob.widen_injective h.mid, Cut.widen_injective h.eq⟩,
     fun h => ⟨congrArg Ob.widen h.mid, congrArg Cut.widen h.eq⟩⟩
-
-@[simp] theorem widen_shortExact : ShortExact f.widen g.widen ↔ ShortExact f g :=
-  ⟨fun h => ⟨widen_exact.mp h.toExact, widen_mono.mp h.mono, widen_epi.mp h.epi⟩,
-    fun h => ⟨widen_exact.mpr h.toExact, widen_mono.mpr h.mono, widen_epi.mpr h.epi⟩⟩
 
 theorem reg_narrow (A : (D).Ob) (S : (D).Cut) (h : S ≤ A.full) :
     P (Reg.incl A.widen S.widen h).src ∧ P (Reg.incl A.widen S.widen h).tgt := by

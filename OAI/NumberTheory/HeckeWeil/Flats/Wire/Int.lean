@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Wire.Arith
@@ -70,27 +71,6 @@ variable [Finite σ]
   simpa only [add_zero, zspan, Int.natAbs_neg, sub_eq_add_neg] using
     addInt hx (hy.map Gates.negInt)
 
-@[wire_rule] lemma eqInt (hx : Cost D x k) (hy : Cost D y l) :
-    Cost D (fun s => x s = y s) (k + l + shield 8192 * (1 + zspan x + zspan y)) := by
-  apply hx.bind₂ hy
-  refine Cost.congr (x := fun s =>
-    (x s).toNat + (-y s).toNat = (y s).toNat + (-x s).toNat) ?_ (by intro; apply propext; omega)
-  wire; oom
-
-@[wire_rule] lemma leInt (hx : Cost D x k) (hy : Cost D y l) :
-    Cost D (fun s => x s ≤ y s) (k + l + shield 8192 * (1 + zspan x + zspan y)) := by
-  apply hx.bind₂ hy
-  refine Cost.congr (x := fun s =>
-    (x s).toNat + (-y s).toNat ≤ (y s).toNat + (-x s).toNat) ?_ (by intro; apply propext; omega)
-  wire; oom
-
-@[wire_rule] lemma ltInt (hx : Cost D x k) (hy : Cost D y l) :
-    Cost D (fun s => x s < y s) (k + l + shield 8192 * (1 + zspan x + zspan y)) := by
-  apply hx.bind₂ hy
-  refine Cost.congr (x := fun s =>
-    (x s).toNat + (-y s).toNat < (y s).toNat + (-x s).toNat) ?_ (by intro; apply propext; omega)
-  wire; oom
-
 @[wire_rule] lemma iteInt {p : σ → Prop} [∀ s, Decidable (p s)]
     (hp : Cost D p k) (hx : Cost D x l) (hy : Cost D y m) :
     Cost D (fun s => if p s then x s else y s)
@@ -103,9 +83,6 @@ variable [Finite σ]
     (if p s then (x s).toNat else (y s).toNat, if p s then (-x s).toNat else (-y s).toNat))
     ?_ (by intro; split <;> rfl)
   wire; oom
-
-@[oom_hint] lemma ite_abs (p : Prop) [Decidable p] (a b : ℤ) :
-    (if p then a else b).natAbs ≤ max a.natAbs b.natAbs := by split <;> omega
 
 @[wire_rule] lemma mulInt (hx : Cost D x k) (hy : Cost D y l) :
     Cost D (fun s => x s * y s) (k + l + shield 268435456 * (1 + zspan x + zspan y) ^ 2) := by

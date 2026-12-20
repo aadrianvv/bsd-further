@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Harvest
@@ -28,8 +29,6 @@ def Vineyard (e : I → Entry K) (x : Desk P α) (f : J → α → 𝓞 K) :=
 def Separates (f : J → α → β) := Function.Injective (fun a j => f j a)
 
 def hue (σ : Gal(K/ℚ)) : 𝓞 K →+* 𝓞 K := RingOfIntegers.mapRingHom σ.toAlgHom.toRingHom
-
-lemma coe_hue (σ : Gal(K/ℚ)) (x : 𝓞 K) : (hue σ x : K) = σ x := rfl
 
 lemma hue_inj (σ : Gal(K/ℚ)) : Function.Injective (hue σ) := by
   intro a b h

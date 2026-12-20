@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Tread
 public import OAI.NumberTheory.RankCircuits.Crystal.Hoist
@@ -38,10 +39,6 @@ open Square Igneous
   ★[u := job E](Wire.inclineBy (Forecast.grow u i α))
 
 variable (i : Iris E)
-
-lemma motor_apply (A x j) :
-    Ucap (motor i A) x j = grow i (A j 0) (x 0) + grow i (A j 1) (x 1) := by
-  standardize; rfl
 
 variable [inst : PlaceAPI] (hp : TestPrime E i.p)
 include hp

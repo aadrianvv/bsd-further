@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Exact
@@ -38,10 +39,6 @@ lemma SplitEpi.fromCols {a : Matrix p m R} (ha : SplitEpi a) (b : Matrix p n R) 
     SplitEpi (a.fromCols b) :=
   let ⟨s,e⟩ := ha; ⟨s.fromRows 0, by rw [Matrix.fromCols_mul_fromRows, e, Matrix.mul_zero, add_zero]⟩
 
-lemma SplitMono.fromRows {a : Matrix m p R} (ha : SplitMono a) (b : Matrix n p R) :
-    SplitMono (a.fromRows b) :=
-  let ⟨r,e⟩ := ha; ⟨r.fromCols 0, by rw [Matrix.fromCols_mul_fromRows, e, Matrix.zero_mul, add_zero]⟩
-
 def PB (f : Matrix p m R) (g : Matrix p n R) (i : Matrix m q R) (j : Matrix n q R) :=
   Split (i.fromRows j) (f.fromCols (-g))
 
@@ -67,25 +64,12 @@ lemma map (h : PB f g i j) (φ : F) : PB (f.map φ) (g.map φ) (i.map φ) (j.map
   have k := h.split.map φ
   rwa [Matrix.fromRows_map, Matrix.fromCols_map, map_neg] at k
 
-lemma ext (h : PB f g i j) {a b : Matrix q d R} (e : i*a=i*b) (k : j*a=j*b) :
-    a=b := h.split.mono.cancel (by rw [Matrix.fromRows_mul, Matrix.fromRows_mul, e, k])
-
 lemma lift (h : PB f g i j) {a : Matrix m d R} {b : Matrix n d R} (e : f*a=g*b) :
     ∃ c : Matrix q d R, i*c=a ∧ j*c=b := by
   obtain ⟨c,k⟩ := h.split.lift (a := a.fromRows b)
     (by rw [Matrix.fromCols_mul_fromRows, Matrix.neg_mul, e, add_neg_cancel])
   rw [Matrix.fromRows_mul, Matrix.fromRows_ext_iff] at k
   exact ⟨_,k⟩
-
-lemma symm (h : PB f g i j) : PB g f j i := by
-  obtain ⟨h,⟨r,u⟩,⟨s,v⟩,d⟩ := iff.mp h
-  rw [← Matrix.fromCols_toCols r, Matrix.fromCols_mul_fromRows, add_comm] at u
-  rw [← Matrix.fromRows_toRows s, Matrix.fromCols_mul_fromRows, Matrix.neg_mul, add_comm] at v
-  rw [add_comm (Fintype.card m)] at d
-  exact iff.mpr ⟨h.symm, ⟨r.toCols₂.fromCols r.toCols₁, by rw [Matrix.fromCols_mul_fromRows, u]⟩,
-    ⟨(-s.toRows₂).fromRows (-s.toRows₁), by
-      rw [Matrix.fromCols_mul_fromRows, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_neg,
-        neg_neg, v]⟩, d⟩
 
 lemma epi (h : PB f g i j) (e : SplitEpi f) : SplitEpi j :=
   let ⟨s,k⟩ := e
@@ -107,16 +91,6 @@ lemma ker (h : PB f g i j) {k : Matrix q d R} (e : Split (i*k) f) (z : j*k=0) :
   refine split_iff.mpr ⟨z,e.mono.of_mul,h.epi e.epi,fun _ => ?_⟩
   have := h.card; have := e.card; omega
 
-lemma coker (h : PB f g i j) {k : Matrix d p R} (e : Split g k) :
-    Split i (k*f) := by
-  refine split_iff.mpr ⟨?_,h.mono e.mono,?_,fun _ => ?_⟩
-  · rw [Matrix.mul_assoc, h.comm, ← Matrix.mul_assoc, e.zero, Matrix.zero_mul]
-  · obtain ⟨s,u⟩ := e.epi.mul h.split.epi
-    rw [Matrix.mul_fromCols, Matrix.mul_neg, e.zero, neg_zero, ← Matrix.fromRows_toRows s,
-      Matrix.fromCols_mul_fromRows, Matrix.zero_mul, add_zero] at u
-    exact ⟨_,u⟩
-  · have := h.card; have := e.card; omega
-
 end PB
 
 /-! ## Transport by changes of basis -/
@@ -130,19 +104,6 @@ lemma Split.conj {f : Matrix n m R} {g : Matrix p n R}
   simp_rw [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc b, mul_inv ub, Matrix.one_mul, ← Matrix.mul_assoc g, h.zero,
     Matrix.zero_mul, Matrix.mul_zero]
-
-lemma block_inv {a : Matrix m m R} {b : Matrix n n R} (ua : IsUnit a) (ub : IsUnit b) :
-    (block a b)⁻¹ = block a⁻¹ b⁻¹ := by
-  apply Matrix.inv_eq_left_inv
-  rw [block_mul, inv_mul ua, inv_mul ub, block_one]
-
-lemma PB.conj (h : PB f g i j)
-    {a : Matrix m m R} {b : Matrix n n R} {c : Matrix p p R} {x : Matrix q q R}
-    (ua : IsUnit a) (ub : IsUnit b) (uc : IsUnit c) (ux : IsUnit x) :
-    PB (c⁻¹*f*a) (c⁻¹*g*b) (a⁻¹*i*x) (b⁻¹*j*x) := by
-  have k := h.split.conj ux (block_unit ua ub) uc
-  rwa [block_inv ua ub, block_mul_fromRows, Matrix.fromRows_mul, Matrix.mul_fromCols,
-    fromCols_mul_block, Matrix.mul_neg, Matrix.neg_mul] at k
 
 end Mat
 

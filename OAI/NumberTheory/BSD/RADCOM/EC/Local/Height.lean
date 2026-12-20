@@ -99,12 +99,6 @@ theorem height_zsmul (n : ℤ) (P) : E.height (n • P) = n^2 * E.height P :=
 theorem height_tors {P} (h : P ∈ E.tors) : E.height P = 0 :=
   E.quadratic_height.tors h
 
-theorem height_sum_le {ι : Type*} (s : Finset ι) (f : ι → E.Point KB) :
-    E.height (∑ i ∈ s, f i) ≤ s.card * ∑ i ∈ s, E.height (f i) := by
-  unfold height
-  rw [map_sum, map_sum]
-  exact OAI.NumberTheory.ShaFiniteness.height_sum_le (fun _ _ => E.uc_algebraic _)
-
 @[simp] theorem height_gal (g : Gal(KB/ℚ)) (P) :
     E.height (E.gal g P) = E.height P := by
   let f := (algebraMap KB ℂ).comp g.toAlgHom.toRingHom

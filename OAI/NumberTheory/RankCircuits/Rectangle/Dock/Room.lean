@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Dock.Cabin
@@ -55,11 +56,6 @@ lemma at_slot (h : c.Lit s) (l : s.b ≤ b) : A.g.At s.toBand c.i (c.room s).j :
 
 lemma freq_lit (h : c.Lit s) (l : s.b ≤ b) : s.a < c.freq s ∧ c.freq s < s.b :=
   ⟨(at_slot h l).left.trans (mul_lt_mul_of_pos_left c.cell.lt (rho_pos ..)),(at_slot h l).right⟩
-
-lemma room_bound (c : A.Chip) (s) : (c.room s).m ≤ s.m n := by
-  by_cases h : c.Lit s
-  · exact (room_on h).le
-  · rw [room_off h]; exact Nat.zero_le _
 
 lemma lap_of_sub (l : t ≤ s) (h : c.Lit t) :
     A.g.lap s.toBand c.i = A.g.lap t.toBand c.i :=

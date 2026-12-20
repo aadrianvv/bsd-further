@@ -60,15 +60,6 @@ end HMat
 
 namespace Energy.SymMat
 
-theorem toHMat_injective : Function.Injective (toHMat (ι := ι)) :=
-  Function.LeftInverse.injective HMat.real_toHMat
-
-@[simp] theorem toHMat_inj {A B : SymMat ι} : toHMat A = toHMat B ↔ A = B :=
-  toHMat_injective.eq_iff
-
-@[simp] theorem toHMat_eq_zero {A : SymMat ι} : toHMat A = 0 ↔ A = 0 := by
-  rw [← map_zero toHMat, toHMat_inj]
-
 @[simp] theorem toHMat_one [DecidableEq ι] : toHMat (1 : SymMat ι) = 1 :=
   HMat.ext (by simp)
 
@@ -85,9 +76,6 @@ theorem toHMat_sq (x : ι → ℝ) : toHMat (sq x) = (QMat.realCol x).cov := by
 end Energy.SymMat
 
 namespace HMat
-
-@[simp] theorem real_one [DecidableEq ι] : real (1 : HMat ι) = 1 := by
-  rw [← SymMat.toHMat_one, real_toHMat]
 
 theorem ev_real_self (A : HMat ι) (x : ι → ℝ) :
     (real A).ev x x = A.quad (QMat.realCol x) := by

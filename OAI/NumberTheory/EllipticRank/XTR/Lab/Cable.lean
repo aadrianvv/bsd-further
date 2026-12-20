@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Horn
 
@@ -125,8 +126,6 @@ theorem Wire.zero : P.Wire 0 0 :=
   ⟨.zero,.zero,fun i => by
     rw [Ray.cut_zero,Ray.cut_zero]; split; exact P.top; exact P.bot⟩
 
-theorem Twin.zero : P.Twin F 0 0 0 0 := ⟨.zero,.zero,.zero⟩
-
 /-- Common radius exists. -/
 theorem Wire.box (x : P.Wire X U) :
     ∃ r : ℤˢ, 0 ≤ r ∧ (r:ℝˢ) ≼ₐ[p.val] 1 ∧ X.ZBox r ∧ U.ZBox r := by
@@ -202,10 +201,6 @@ theorem Wire.bend (x : P.Wire X U) (eq : f.run = g.run) (t : f.Tame p) (w : f.Wh
     P.Wire (X.bend f) (U.bend g) :=
   ⟨x.src.bend t w,x.dst.bend (P.match_tame eq t) (by intro; rw [← eq]; exact w _),
     fun _ => x.link_bend eq _⟩
-
-theorem Twin.bend (x : P.Twin F X X' U U') (eq : f.run = g.run) (t : f.Tame p) (w : f.Whole) :
-    P.Twin F (X.bend f) (X'.bend f.flip) (U.bend g) (U'.bend g.flip) :=
-  ⟨x.wave.bend t w,x.fst.bend eq t w,x.snd.bend (by funext; simp only [Curve.flip_run,eq]) t.flip w.flip⟩
 
 end Cable
 end OAI.NumberTheory.RankCircuits.XTR.Lab

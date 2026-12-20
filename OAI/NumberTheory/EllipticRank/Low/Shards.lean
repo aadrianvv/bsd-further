@@ -25,8 +25,6 @@ abbrev unpack (i : ℓ.Lit X x) (W : X.obj.Sub) (w : ℓ.L.Zone a)
     (e : ℓ.Hit W.zone w) : x.obj.Sub :=
   ⟨w,i.d.le e W.lo,e.le i.n W.hi⟩
 
-@[legal] theorem legal_unpack : Legal (@unpack b ℓ) := by unfold unpack; legal
-
 theorem match_unpack (i : ℓ.Lit X x) (W : X.obj.Sub) (w : ℓ.L.Zone a)
     (e : ℓ.Hit W.zone w) : i.gate.Matches W (i.unpack W w e) :=
   i.test.mpr e
@@ -44,9 +42,6 @@ def restore : x.obj ⟶ₕ y.obj :=
 
 theorem maps_restore : i.gate.Maps j.gate F (i.restore j F w e) :=
   Portal.Matches.maps (i.match_graph j F w e)
-
-@[legal] theorem legal_restore : Legal (@restore b ℓ) := by
-  unfold restore Band.product; legal
 
 end Lit
 end Lamp

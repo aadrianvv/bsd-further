@@ -67,10 +67,6 @@ lemma eFin : e.EFin ↔ d.EFin :=
   ⟨fun he => ⟨h.eBase.mp he.toEBase, h.small.mp he.small⟩,
    fun hd => ⟨h.eBase.mpr hd.toEBase, h.small.mpr hd.small⟩⟩
 
-lemma eGood : e.EGood ↔ d.EGood :=
-  ⟨fun he => ⟨h.eFin.mp he.toEFin, h.eClosed.mp he.closed⟩,
-   fun hd => ⟨h.eFin.mpr hd.toEFin, h.eClosed.mpr hd.closed⟩⟩
-
 lemma opt (hd : d.EFin) : e.opt = pushF f d.opt := by
   apply (h.eFin.mpr hd).opt_eq_of_support
   · rw [h.size_pushF, hd.size_opt, h.sigma]
@@ -96,27 +92,5 @@ lemma H (t : ℝ) : e.H t = c * d.H t := by
       exact ⟨_, h.reg hx, h.score t hx⟩
   rw [Deg.H, hset, Real.sSup_smul_of_nonneg h.nonneg]
   rfl
-
-lemma good : e.Good ↔ d.Good := by
-  constructor
-  · intro he
-    refine { toLaw := h.law.mp he.toLaw, closed := h.eClosed.mp he.closed, bdd := ?_ }
-    obtain ⟨s,hs⟩ := he.bdd
-    refine ⟨s / c, fun x hx => (le_div_iff₀' h.pos).mpr ?_⟩
-    simpa only [h.deg hx, smul_eq_mul] using hs (h.reg hx)
-  · intro hd
-    refine { toLaw := h.law.mpr hd.toLaw, closed := h.eClosed.mpr hd.closed, bdd := ?_ }
-    obtain ⟨s,hs⟩ := hd.bdd
-    refine ⟨c*s, fun y hy => ?_⟩
-    obtain ⟨x,hx,rfl⟩ := h.exists_reg hy
-    rw [h.deg hx]
-    exact mul_le_mul_of_nonneg_left (hs hx) h.nonneg
-
-lemma full : e.Full ↔ d.Full :=
-  ⟨fun he => { toGood := h.good.mp he.toGood, top := h.reg_top.mp he.top },
-   fun hd => { toGood := h.good.mpr hd.toGood, top := h.reg_top.mpr hd.top }⟩
-
-lemma shift (t : ℝ) : (d.shift t).Transfer (e.shift t) c f :=
-  h.plus (fun x _ => by rw [h.len_eq, smul_eq_mul, mul_left_comm])
 
 end OAI.NumberTheory.BSD.RADCOM.Deg.Transfer

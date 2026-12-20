@@ -120,9 +120,6 @@ lemma map_injective (hf : Function.Injective f) :
   intro x y h
   simpa [GL2.ext_iff, hf.eq_iff] using h
 
-lemma map_comp {T : Type*} [CommRing T] (g : S →+* T) :
-    map (g.comp f) = (map g).comp (map f) := rfl
-
 /-! ### Elementary matrices -/
 
 variable (u : Rˣ) (x y : R)

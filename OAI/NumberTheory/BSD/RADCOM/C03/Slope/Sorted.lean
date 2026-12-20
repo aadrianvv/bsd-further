@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Ops
 
@@ -169,14 +170,6 @@ lemma Sortable.smul (h : D.Sortable) {c : ℝ} (hc : 0 ≤ c) :
 
 variable [TopologicalSpace L]
 
-lemma ClosedLaw.restrict (h : D.ClosedLaw) {r : L → Prop}
-    (ne : ∃ x, D.Reg x ∧ r x)
-    (sup : ∀ x y, r x → r y → r (x ⊔ y))
-    (inf : ∀ x y, r x → r y → r (x ⊓ y))
-    (hc : IsClosed {x | r x}) :
-    (D.restrict r).ClosedLaw :=
-  ⟨h.toSortable.restrict ne sup inf, h.usc.restrict hc⟩
-
 lemma ClosedLaw.restrict_le [OrderClosedTopology L] (h : D.ClosedLaw)
     (ne : ∃ x, D.Reg x ∧ x ≤ b) :
     (D.restrict (· ≤ b)).ClosedLaw :=
@@ -199,16 +192,6 @@ lemma ClosedLaw.plus (h : D.ClosedLaw) (f : L → ℝ)
     (D.plus f).ClosedLaw :=
   ⟨h.toSortable.plus f supermod bdd, h.usc.plus cont⟩
 
-lemma ClosedLaw.smul (h : D.ClosedLaw) {c : ℝ} (hc : 0 < c) :
-    (c • D).ClosedLaw := ⟨h.toSortable.smul hc.le, h.usc.smul hc⟩
-
-lemma RelativeLaw.restrict (h : D.RelativeLaw) {r : L → Prop}
-    (ne : ∃ x, D.Reg x ∧ r x)
-    (sup : ∀ x y, r x → r y → r (x ⊔ y))
-    (inf : ∀ x y, r x → r y → r (x ⊓ y)) :
-    (D.restrict r).RelativeLaw :=
-  ⟨h.toSortable.restrict ne sup inf, h.usc.mono fun _ hx ↦ hx.1⟩
-
 lemma RelativeLaw.restrict_le (h : D.RelativeLaw)
     (ne : ∃ x, D.Reg x ∧ x ≤ b) :
     (D.restrict (· ≤ b)).RelativeLaw :=
@@ -230,15 +213,6 @@ lemma RelativeLaw.plus (h : D.RelativeLaw) (f : L → ℝ)
     (bdd : ∃ c, ∀ x, D.Reg x → f x ≤ c) :
     (D.plus f).RelativeLaw :=
   ⟨h.toSortable.plus f supermod bdd, h.usc.add cont.continuousOn.upperSemicontinuousOn⟩
-
-lemma RelativeLaw.smul (h : D.RelativeLaw) {c : ℝ} (hc : 0 ≤ c) :
-    (c • D).RelativeLaw := by
-  refine ⟨h.toSortable.smul hc, fun x hx v hv ↦ ?_⟩
-  change c * D.deg x < v at hv
-  rcases hc.eq_or_lt with he | hp
-  · subst c
-    exact Eventually.of_forall fun _ ↦ by simpa using hv
-  exact (h.usc x hx _ ((lt_div_iff₀' hp).mpr hv)).mono fun _ hy ↦ (lt_div_iff₀' hp).mp hy
 
 end Algebra
 
@@ -270,9 +244,6 @@ variable {x y : L} {s t : ℝ}
 namespace Feasible
 variable (h : D.Feasible)
 include h
-
-lemma score_le_of_opt (hx : D.Opt t x) (hy : D.Reg y) :
-    D.score t y ≤ D.score t x := hx.2 ▸ h.score_le_H t hy
 
 lemma tangent_at (hx : D.Reg x) (t s : ℝ) :
     D.score t x + (t-s) * len x ≤ D.H s := by
@@ -309,24 +280,6 @@ lemma d1_le (hx : D.Reg x) (hy : D.Reg y) (t a : ℝ) :
   rw [d1_eq_sub]
   linear_combination h.score_supermod hx hy t + h.tangent_at (h.sup hx hy) t (t-a)
     + h.tangent_at (h.inf hx hy) t (t+a)
-
-lemma opt_sup_inf (hx : D.Opt t x) (hy : D.Opt t y) :
-    D.Opt t (x ⊔ y) ∧ D.Opt t (x ⊓ y) := by
-  have hs := h.sup hx.1 hy.1
-  have hi := h.inf hx.1 hy.1
-  have s := h.score_le_H t hs
-  have i := h.score_le_H t hi
-  have k := h.score_supermod hx.1 hy.1 t
-  rw [hx.2, hy.2] at k
-  refine ⟨⟨hs, s.antisymm ?_⟩, ⟨hi, i.antisymm ?_⟩⟩
-  · linear_combination k + i
-  · linear_combination k + s
-
-lemma opt_sup (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊔ y) :=
-  (h.opt_sup_inf hx hy).1
-
-lemma opt_inf (hx : D.Opt t x) (hy : D.Opt t y) : D.Opt t (x ⊓ y) :=
-  (h.opt_sup_inf hx hy).2
 
 lemma opt_le [Strict L] (hx : D.Opt s x) (hy : D.Opt t y) (hst : s < t) : y ≤ x := by
   have g := h.gap_le hx.1 hy.1 s t

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -43,20 +44,8 @@ def snd (k : ℝˢ) (mk : G.Mod k := by score_mod) :=
 
 end
 
-@[legal] theorem legal_base : Legal (@base G _ C) := by unfold base; legal
-@[legal] theorem legal_pair : Legal (@pair G _ C) := by unfold pair; legal
-@[legal] theorem legal_fst : Legal (@fst G _ C) := by unfold fst; legal
-@[legal] theorem legal_snd : Legal (@snd G _ C) := by unfold snd; legal
-
 variable {X X' : V.Flag} {Y Y' : W.Flag} {Z Z' : (V ×ₕ W).Flag}
 variable {k : ℝˢ} {mk : G.Mod k}
-
-theorem monotone (x : X ≤ X') (y : Y ≤ Y') (z : Z ≤ Z') :
-    fst X Y Z k mk ≤ fst X' Y' Z' k mk ∧ snd X Y Z k mk ≤ snd X' Y' Z' k mk :=
-  have p : pair X Y Z k mk ≤ pair X' Y' Z' k mk :=
-    Flag.add_mono (Flag.prod_mono (Flag.shift_mono x le_rfl) (Flag.shift_mono y le_rfl))
-      (Flag.scale_mono z)
-  ⟨Flag.shift_mono (Flag.left_mono p) le_rfl,Flag.right_mono p⟩
 
 
 variable (X Y)

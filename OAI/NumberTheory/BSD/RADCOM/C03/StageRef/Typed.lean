@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.StageRef.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.DegDefs
@@ -121,29 +122,6 @@ theorem dense_D (hs : S.Trimmed) (z : S.Ref A) :
   obtain ⟨y, hy, hy'⟩ := mem_closure_iff_nhds.mp (S.dense_finite_levels hs (ind x)) _ (ht h)
   exact ⟨cut y t, hy, hy' t⟩
 
-
-omit [RecognitionAPI.{1}] [CutAPI.{1}] in
-theorem val_lip {z w : S.Ref A} (hz : S.Valid z) (hw : S.Valid w)
-    {t : P → ℝ} (ht : Set.Finite {v | t v ≠ 0})
-    (h : ∀ v, z v ≤ shift (w v) (t v)) (h' : ∀ v, w v ≤ shift (z v) (t v))
-    (x y : S.X A) :
-    |(S.val w x - S.val z x) - (S.val w y - S.val z y)| ≤
-      (∑ᶠ v, ν v * t v) * d1 x y := by
-  have hx : x ⊓ y ≤ x := inf_le_left
-  have hy : x ⊓ y ≤ y := inf_le_right
-  rw [d1_eq, gap_eq, gap_eq, inf_comm y]
-  rw [abs_le]
-  constructor
-  · linarith only [S.val_inc_le hw hz ht h hx, S.val_inc_le hz hw ht h' hy]
-  · linarith only [S.val_inc_le hz hw ht h' hx, S.val_inc_le hw hz ht h hy]
-
-theorem D_lip {z w : S.Ref A} (hz : S.Valid z) (hw : S.Valid w)
-    {t : P → ℝ} (ht : Set.Finite {v | t v ≠ 0})
-    (h : ∀ v, z v ≤ shift (w v) (t v)) (h' : ∀ v, w v ≤ shift (z v) (t v))
-    (x y) :
-    |((S.D w).deg x - (S.D z).deg x) - ((S.D w).deg y - (S.D z).deg y)| ≤
-      (∑ᶠ v, ν v * t v) * dist x y := by
-  simpa only [D_deg, dist_eq_d1, d1_eq, gap_ind] using S.val_lip hz hw ht h h' (ind x) (ind y)
 
 end OAI.NumberTheory.HeckeWeil.G.Stage
 

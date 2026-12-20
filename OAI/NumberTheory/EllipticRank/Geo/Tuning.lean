@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Price
@@ -25,8 +26,6 @@ theorem unit_pos : 0 < p.unit := p.clear.price_pos
 
 /-- Discrepancy signal. -/
 def signal := (Real.log 2)^3 / (2*p.N^40)
-
-theorem signal_pos : 0 < p.signal := by grows unfold [signal]
 
 /-- Anchor for absolute mass bound. -/
 def base : Shape p where

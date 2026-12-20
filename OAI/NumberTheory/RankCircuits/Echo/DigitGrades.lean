@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Radix
@@ -112,14 +113,6 @@ def headGrade : CutMap (z.V x) (z.V w) where
 def tailGrade : CutMap (z.V x) (z.V y) := r.tail_injective.cutMap
 
 theorem fork : Fork r.headGrade r.tailGrade := ⟨r.length⟩
-
-@[legal] theorem legal_headGrade :
-    Legal (fun p w y x (r : z.Radix p w y x) => r.headGrade) := by
-  unfold headGrade front rear; legal
-
-@[legal] theorem legal_tailGrade :
-    Legal (fun p w y x (r : z.Radix p w y x) => r.tailGrade) := by
-  unfold tailGrade; legal
 
 theorem headGrade_apply (U) : r.headGrade U = r.front.preimage (r.rear.pass ⊤ U) := rfl
 theorem tailGrade_apply (U) : r.tailGrade U = r.rear.preimage U := rfl

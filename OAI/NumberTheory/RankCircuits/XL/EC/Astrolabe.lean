@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.EC.Tide
@@ -105,9 +106,6 @@ lemma Pose.disc (p : Pose E a b) : E.Δ = (D a b)^5 := by
   rw [E.Δ_of_isShortNF]
   kron_ideal [syzygy a b,p.h,p.g]
 
-lemma Pose.ell (p : Pose E a b) (n : D a b ≠ 0) : E.IsElliptic :=
-  ⟨isUnit_iff_ne_zero.mpr (p.disc.trans_ne (pow_ne_zero _ n))⟩
-
 variable [E.IsElliptic]
 
 lemma Pose.d (p : Pose E a b) : D a b ≠ 0 := by
@@ -189,5 +187,4 @@ lemma Pose.rotor (p : Pose E a b) {z : F} (r : z^5 = 1) :
   rw [mul_pow,r,mul_one]
   ring
 
-lemma Pose.a_ne (p : Pose E a b) : a ≠ 0 := fun e => p.d (by simp [e,D])
 lemma Pose.b_ne (p : Pose E a b) : b ≠ 0 := fun e => p.d (by simp [e,D])

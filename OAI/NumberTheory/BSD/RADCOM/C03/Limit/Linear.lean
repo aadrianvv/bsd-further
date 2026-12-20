@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.LinearDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Diag
@@ -73,15 +74,6 @@ variable {R : ScalarReps U k K}
 
 namespace BLink.Arr
 
-theorem smul_rep {x y : L.BLink} {f g} (h : x.Arr y f g)
-    (hc : R.Compatible L.g) (a : K) :
-    x.Arr y (fun i => R.rep a i • f i) (a • g) where
-  host := h.host.mono fun _ hi => by wt
-  on := by have := h.on; wt
-  eta := by
-    simp only [Sheet.Map.arr_smulT]
-    exact h.eta.smul_rep hc a
-
 theorem sca_rep (x : L.BLink) (hc : R.Compatible L.g) (a : K) :
     x.Arr x (fun i => (x.src i).sca (R.rep a i)) (x.tgt.sca a) where
   host := .of_forall fun _ => by wt
@@ -91,10 +83,6 @@ theorem sca_rep (x : L.BLink) (hc : R.Compatible L.g) (a : K) :
     exact (hc.sca x.g a).congr (x.eta_src.mono fun _ hi => by rw [hi])
 
 variable [V.Linear k] [L.Linear k]
-
-theorem smul {x y : L.BLink} {f g} (h : x.Arr y f g) (a : k) :
-    x.Arr y (fun i => a • f i) (a • g) :=
-  h.smul_rep (ScalarReps.compatible_const _) a
 
 theorem sca (x : L.BLink) (a : k) :
     x.Arr x (fun i => (x.src i).sca a) (x.tgt.sca a) :=
@@ -107,36 +95,7 @@ namespace TLink.Arr
 variable [L.FractionLaws] [L.CutLaws]
 open Sheet.Ob Sheet.Arr
 
-theorem sca_rep (x : L.TLink) (hc : R.Compatible L.g) (a : K) :
-    x.Arr x (fun i => (x.src i).sca (R.rep a i)) (x.tgt.sca a) := by
-  refine CutLaws.square (.sca_rep x.num hc a) ?_ (by wt) ?_
-  · exact x.frac.host.mono fun i hi =>
-      ⟨by wt, by rw [sca_comp _ hi.2.1.tgt, comp_sca _ hi.2.1.src]⟩
-  · rw [sca_comp _ x.frac.on.tgt, comp_sca _ x.frac.on.src]
-
-theorem smul_rep [L.ArrowLaws] {x y : L.TLink} {f g} (h : x.Arr y f g)
-    (hc : R.Compatible L.g) (a : K) :
-    x.Arr y (fun i => R.rep a i • f i) (a • g) := by
-  have z := ArrowLaws.comp (sca_rep y hc a) h
-  rw [sca_comp _ h.on.tgt] at z
-  -- Change representatives using graph uniqueness.
-  obtain ⟨g', w⟩ := ArrowLaws.total x y (f := fun i => R.rep a i • f i)
-    (h.host.mono fun _ hi => by wt)
-  refine ⟨w.host, z.on, ?_⟩
-  rw [show (a • g).graph = g'.graph from le_antisymm
-    (CutLaws.mono z.graph w.graph (h.host.mono fun _ hi => by rw [sca_comp _ hi.tgt]))
-    (CutLaws.mono w.graph z.graph (h.host.mono fun _ hi => by rw [sca_comp _ hi.tgt]))]
-  exact w.graph
-
 variable [V.Linear k] [L.Linear k]
-
-theorem smul [L.ArrowLaws] {x y : L.TLink} {f g} (h : x.Arr y f g) (a : k) :
-    x.Arr y (fun i => a • f i) (a • g) :=
-  h.smul_rep (ScalarReps.compatible_const _) a
-
-theorem sca (x : L.TLink) (a : k) :
-    x.Arr x (fun i => (x.src i).sca a) (x.tgt.sca a) :=
-  sca_rep x (ScalarReps.compatible_const _) a
 
 end TLink.Arr
 end Transport

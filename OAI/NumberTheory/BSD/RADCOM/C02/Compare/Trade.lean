@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Compare.Slide
 
@@ -54,9 +55,6 @@ def pull (f : β → α) : Play c α →+ Play c β where
 lemma pull_pull {γ : Type} (f : β → α) (g : γ → β) (x : Play c α) :
     pull g (pull f x) = pull (f ∘ g) x :=
   ext fun _ _ => pre_pre ..
-
-@[simp] lemma pull_id (x : Play c α) : pull id x = x :=
-  ext fun _ _ => pre_id ..
 
 end Play
 

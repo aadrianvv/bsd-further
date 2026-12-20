@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Smaller
@@ -18,8 +19,6 @@ Y,Z,L are side center, probe, vote on the cell. Δ is the global
 trace increment probe − center. -/
 def gain (Δ d : G.R) (Y Z L : V.Flag) : G.R :=
   Z.nd L ^ 2 - Y.nd L ^ 2 + 2 * d * (Z.ntr - Y.ntr - Δ)
-
-@[legal] theorem legal_gain : Legal (@gain G _ H) := by unfold gain; legal
 
 /-- A chamber analytical test.
 

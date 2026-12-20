@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.GridCompact
@@ -57,12 +58,6 @@ theorem On.mass_le_cross (hx : X.On s) (hy : Y.On s) (floor : s.MassFloor d)
 theorem On.mass_le_over {Y : V.Flag} (hx : X.On s) (hy : Y.On s) (floor : s.MassFloor d)
     (t : ℝˢ) : d * (X.cut t).leak (Y.cut t) ≤ X.over Y :=
   hx.mass_le_cross hy floor Sub.leak (by simp) (by simp) (fun _ => Sub.leak_nonneg ..) _
-
-theorem On.mass_le_leak (hx : X.On s) (hz : Z.On s) (floor : s.MassFloor d)
-    (f : V ⟶ₕ T) (t : ℝˢ) :
-    d * (f.image (X.cut t)).leak (Z.cut t) ≤ X.leak f Z :=
-  hx.mass_le_cross hz floor (fun x z => (f.image x).leak z)
-    (by simp) (by simp) (fun _ => Sub.leak_nonneg ..) _
 
 /-- Extract a bound at a cut on a cell. The cost h may be bounded
 below by a negative k; account separately for endpoint costs.

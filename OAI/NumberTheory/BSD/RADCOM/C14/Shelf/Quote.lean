@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Atlas.Spin
@@ -42,11 +43,6 @@ def Quote (x : R → F M) (y : F M) : Prop := ∃ s A e f, k.Ticket s A e f x y
 
 variable {k} {s t : Finset α} {A B : W.C.Ob} {e d : Chart W α}
   {f : R → W.G.Back.NFlag} {x x' : R → F M} {y y' : F M}
-
-theorem ticket (k : Broker D rel P) (loc : D.Loc s A e) (away : Disjoint k.patch s)
-    (off : Offer rel A f) :
-    k.Ticket s A e f (fun r => D.send e (f r)) (D.send (k.office * e) (P.eval A f)) :=
-  ⟨loc, away, off, fun _ => rfl, rfl⟩
 
 namespace Ticket
 variable (h : k.Ticket s A e f x y)

@@ -59,7 +59,6 @@ def spin (P : Phrase) (s : Slot) :=
 def vote (P : Phrase) (s : Slot) :=
   (R.stage s).vote P.d P.q (P.j.val+1) ε
 
-@[legal] lemma legal_y : Legal R.y := by unfold y stage; legal
 @[legal] lemma legal_spin (P) : Legal (R.spin P) := by unfold spin stage; legal
 @[legal] lemma legal_vote (P) : Legal (R.vote P) := by unfold vote stage; legal
 

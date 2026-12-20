@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.North.Drip
 import Mathlib.RingTheory.Norm.Transitivity
@@ -46,16 +47,6 @@ lemma Uniformizer.pow {p : Nat.Primes} {K : Subfield ℂ} {z x : ℂ}
     rw [map_div₀, map_pow, div_lt_one xp, div_le_iff₀ xp] at hi
     apply Nat.find_min ex (m := n) (by omega)
     exact le_of_mul_le_mul_left (by simpa [pow_succ'] using hi lt) zp
-
-lemma Uniformizer.zpow {p : Nat.Primes} {K : Subfield ℂ} {z x : ℂ}
-    (hz : Uniformizer p K z) (hx : x ∈ K) (h0 : x ≠ 0) :
-    ∃ n : ℤ, v p x = v p z ^ n := by
-  rcases le_total (v p x) 1 with h|h
-  · obtain ⟨n,e⟩ := hz.pow hx h0 h
-    exact ⟨n,by simpa⟩
-  · obtain ⟨n,e⟩ := hz.pow (K.inv_mem hx) (inv_ne_zero h0)
-      (by rw [map_inv₀]; exact inv_le_one_of_one_le₀ h)
-    exact ⟨-(n : ℤ), by rw [zpow_neg, zpow_natCast, ← e, map_inv₀, inv_inv]⟩
 
 section finite
 variable (F : IntermediateField (snow p) ℂ) [FiniteDimensional (snow p) F]

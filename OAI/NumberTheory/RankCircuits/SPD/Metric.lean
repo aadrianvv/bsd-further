@@ -280,38 +280,4 @@ theorem logm_diagE (a : n → ℝ) : (diagE a).logm = diagonal a := by
 
 theorem transpose_logm : p.logmᵀ = p.logm := transpose_specFn ..
 
-theorem diagonal_support (a : n → ℝ) :
-    (1 : SPD n).dsq p + a ⬝ᵥ a - 2 * (a ⬝ᵥ p.logm.diag) ≤ (diagE a).dsq p := by
-  calc
-    _ = ‖(diagE a).logm - p.logm‖^2 := by
-      rw [logm_diagE, frob_sq_trace, transpose_sub, transpose_logm,
-        ← dist_sq, ← norm_logm, frob_sq_trace, transpose_logm,
-        diagonal_transpose, sub_mul, mul_sub, mul_sub, trace_sub, trace_sub, trace_sub]
-      simp [trace, dotProduct, mul_comm]
-      ring
-    _ ≤ _ := by rw [← dist_sq]; exact pow_le_pow_left₀ (norm_nonneg _) (norm_logm_sub_le ..) _
-
-theorem exists_flat_at (t : ℝ) :
-    ∃ g v, p = flat g ((-t) • v) ∧ q = flat g ((1-t) • v) := by
-  obtain ⟨g,b,rfl,rfl⟩ := exists_flat_zero p q
-  refine ⟨(diagE ((1/2 : ℝ) • (t • b))).gl * g, b, ?_, ?_⟩
-  · rw [flat_shift, neg_smul, add_neg_cancel]
-  · rw [flat_shift, ← add_smul, add_sub_cancel, one_smul]
-
-theorem dsq_cat (r : SPD n) {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
-    (p.chord q t).dsq r ≤ (1-t)*p.dsq r + t*q.dsq r - t*(1-t)*p.dsq q := by
-  obtain ⟨g,v,rfl,rfl⟩ := exists_flat_at p q t
-  obtain ⟨x,rfl⟩ : ∃ x : SPD n, r = x.pull g := ⟨_, (inv_pull_cancel r g).symm⟩
-  have d : (flat g ((-t) • v)).dsq (flat g ((1-t) • v)) = v ⬝ᵥ v := by
-    rw [dsq_flat, dotProduct]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [Pi.smul_apply, smul_eq_mul]; ring
-  rw [d, chord_flat, smul_smul, smul_smul, ← add_smul,
-    show (1-t)* -t + t*(1-t) = 0 by ring, zero_smul, flat_zero]
-  simp only [flat, dsq_pull]
-  have a := mul_le_mul_of_nonneg_left (x.diagonal_support ((-t) • v)) (sub_nonneg.mpr ht.2)
-  have b := mul_le_mul_of_nonneg_left (x.diagonal_support ((1-t) • v)) ht.1
-  simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul] at a b
-  linear_combination a+b
-
 end OAI.NumberTheory.RankCircuits.SPD

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Cone
 public import OAI.NumberTheory.RankCircuits.Rich.TupleMint
@@ -14,10 +15,6 @@ open NSA Growth
 set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.Wealth] {I : NSA.Obj.{3}}
 variable {v : I → C.Obj} {x y : ∀ i, (v i).Flag}
-
-@[rich] theorem rich_repair {s : I → Grain G} {u : ∀ i, Arrays (v i)}
-    (hv : Petit v) (hs : Petit s) (hu : Richly u) :
-    Richly (fun i => repair (s i) (u i)) := by unfold repair; rich
 
 section
 variable {V : C.Obj}

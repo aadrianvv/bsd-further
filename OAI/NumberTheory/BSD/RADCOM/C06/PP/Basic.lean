@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.PP.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Box
@@ -91,11 +92,6 @@ theorem extend_shortExact (h : ∀ x, ShortExact (m x) (n x)) (X : Tree Q) :
 theorem Valid.id (ha : a.Valid) : a.Hom a (fun x => (a.ob x).id) where
   on _ := ⟨rfl, rfl⟩
   nat _ _ _ := (Arr.comp_id (ha _).src).trans (Arr.id_comp (ha _).tgt).symm
-
-theorem Hom.comp (h : b.Hom c n) (k : a.Hom b m) :
-    a.Hom c (fun x => n x ⊚ m x) where
-  on x := (h.on x).comp (k.on x)
-  nat _ _ _ := by rw [← Arr.comp_assoc, h.nat, Arr.comp_assoc, k.nat, Arr.comp_assoc]
 
 theorem Valid.inl (ha : a.Valid) (hb : b.Valid) :
     a.Hom (a ⊞ b) (fun x => (a.ob x).inl (b.ob x)) where

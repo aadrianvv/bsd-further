@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Scalar
@@ -125,9 +126,6 @@ lemma layer (h : Basic L U a x) (ha : 0 ≤ a) (ht : tight → Attain p a) :
   kills _ hb hlt := (h.kills_iff hb).mpr hlt.le
   lower _ hb := (h.kills_iff hb).mp
   strict ht' := ⟨ht ht', x, h.mem, fun _ hy => h.gen hy, h.ann⟩
-
-lemma strict (h : Basic L U a x) (ha : Attain p a) : Layer True L U a :=
-  h.layer ha.nonneg (fun _ => ha)
 
 lemma refl (L : Submodule (Ainf p) M) : Basic L L 0 0 where
   le := le_rfl

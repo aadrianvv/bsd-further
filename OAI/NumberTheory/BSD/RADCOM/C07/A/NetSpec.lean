@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.PairedBasic
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.NetMap
@@ -58,11 +59,6 @@ theorem spec_event {e : Event} (he : e.Valid B p.s) :
 theorem spec_cone {t : Test} (ht : t.Valid B p.s) :
     f (n.cone B p t) = n'.cone B p t :=
   h.spec_event h' c hf (Event.valid_cone.mpr ht)
-
-theorem spec_subbox {t : Test} (ht : t.Valid B p.s) (hA : A ≤ B) :
-    f (n.cone A p t) = n'.cone A p t := by
-  rw [h.cone_subbox ht hA, h'.cone_subbox ht hA]
-  exact h.spec_event h' c hf ((Event.valid_cone.mpr ht).inf (Event.valid_box.mpr hA))
 
 end Law
 end OAI.NumberTheory.BSD.RADCOM.Cones.Net

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Fraction
 public import OAI.NumberTheory.BSD.RADCOM.C14.DFan.Local
@@ -159,11 +160,6 @@ theorem len_left (y : V ≤ B.full) : len (A.full ⊛ V) = len V := by
 
 theorem len_right (x : U ≤ A.full) : len (U ⊛ B.full) = len U := by
   rw [b.full.len_right a x, b.len_full, mul_one]
-
-theorem gap_left (y : V ≤ B.full) (y' : V' ≤ B.full) :
-    gap (A.full ⊛ V) (A.full ⊛ V') = gap V V' := by
-  rw [gap, ← Cut.rmul_inf le_rfl y y',
-    a.len_left b y, a.len_left b (inf_le_left.trans y), gap]
 
 theorem gap_right (x : U ≤ A.full) (x' : U' ≤ A.full) :
     gap (U ⊛ B.full) (U' ⊛ B.full) = gap U U' := by

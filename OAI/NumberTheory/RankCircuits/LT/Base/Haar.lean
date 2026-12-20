@@ -148,7 +148,3 @@ variable (μ : Measure (Ade K)) [IsAddHaarMeasure μ]
 lemma measure_smul (x : (Ade K)ˣ) (s : Set (Ade K)) :
     μ (x • s) = ENNReal.ofReal (mass x) * μ s := by
   rw [← distribHaarChar_mul, ← delta, ENNReal.ofReal_coe_nnreal]
-
-lemma measure_mul (x : (Ade K)ˣ) (s : Set (Ade K)) :
-    μ ((x.val * ·) '' s) = ENNReal.ofReal (mass x) * μ s :=
-  measure_smul μ x s

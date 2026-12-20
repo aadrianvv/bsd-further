@@ -50,15 +50,6 @@ def Reads (p : Pencil T) (x : X → Z) (u : X → ℂ) : Prop :=
 
 variable {p q : Pencil T}
 
-theorem Reads.pullback (h : p.Reads x u) (r : Y → X) :
-    p.Reads (x ∘ r) (u ∘ r) := fun _ => h _
-
-theorem Reads.lift (h : p.Reads x u) {y} (e : ∀ i, pr (y i) = pr (x i)) :
-    p.Reads y u := by
-  intro i
-  rw [p.den_sec.per.congr (e i), p.num_sec.per.congr (e i), (h i).2, ← mul_assoc]
-  exact ⟨mul_ne_zero (zpow_ne_zero _ (mult_ne _ _)) (h i).1, rfl⟩
-
 theorem Reads.below (h : p.Reads x u) :
     Below (cell u) (series T 2 p.label x) :=
   below_cell.mpr ⟨_, fun i => (h i).1, mem_series_of p.den_sec x,

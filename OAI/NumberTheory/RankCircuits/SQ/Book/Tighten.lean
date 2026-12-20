@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -32,10 +33,6 @@ def returnFee (i : I) (L H : b.State) (Z : k.space.Sub) :=
 
 section
 omit [Soundness]
-
-@[legal] theorem legal_response : Legal b.response := by unfold response; legal
-@[legal] theorem legal_counter : Legal b.counter := by unfold counter; legal
-@[legal] theorem legal_returnFee : Legal b.returnFee := by unfold returnFee; legal
 
 theorem return_nonneg (i L H Z) : 0 ≤ b.returnFee i L H Z := k.rebate_nonneg ..
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.FiberAPI
 public import OAI.NumberTheory.RankCircuits.XL.North.Surplus
@@ -169,13 +170,6 @@ lemma separated (h : ∀ n : ℕ, x ∈ R * ⌜z ^ n⌝) : x = 0 := by
   by_contra nx
   obtain ⟨n,hn⟩ := exists_pow_lt_of_lt_one (w.pos nx) t.small
   exact hn.not_ge ((t.power n).mp (h n)).2
-
-/-- One-digit improvement. -/
-lemma digit (h : x ∈ F) {n : ℕ} (s : w x < w z ^ n) :
-    w x ≤ w z ^ (n+1) := by
-  have := t.bound (show x / z ^ n ∈ F by silk [t.safe,t.zf]) (by mist only [s])
-  rw [pow_succ]
-  mist only [t.nz,this]
 
 lemma noeth : Noeth R R where
   «over» := t.box.over

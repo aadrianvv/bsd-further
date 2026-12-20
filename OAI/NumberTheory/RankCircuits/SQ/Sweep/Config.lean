@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -169,16 +170,11 @@ def speeds : q.game.Speeds where
   move i := by xrtrop only [q.α_ok i]
 
 @[legal] theorem legal_s : Legal q.s := legal_all _
-@[legal] theorem legal_group : Legal q.group := legal_all _
-@[legal] theorem legal_wall : Legal q.wall := legal_all _
 @[legal] theorem legal_radius : Legal q.radius := legal_all _
-@[legal] theorem legal_alpha : Legal q.alpha := legal_all _
-@[legal] theorem legal_bias : Legal q.bias := legal_all _
 @[legal] theorem legal_α : Legal q.α := legal_all _
 @[legal] theorem legal_r : Legal q.r := legal_all _
 @[legal] theorem legal_p : Legal q.p := legal_all _
 @[legal] theorem legal_μ : Legal q.μ := legal_all _
-@[legal] theorem legal_ν : Legal q.ν := legal_all _
 
 /-- Center tilt. -/
 def H := q.game.total / 2

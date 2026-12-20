@@ -58,17 +58,9 @@ theorem desc_smul (a : K) (f : ι → C.Arr) :
     s.desc X (fun i => a • f i) = a • s.desc X f := by
   simp only [desc, Arr.smul_comp, Ob.sumAll_const_smul]
 
-theorem diag_smul (a : K) (f : ι → C.Arr) :
-    s.diag t (fun i => a • f i) = a • s.diag t f := by
-  simp only [diag, Arr.smul_comp, Arr.comp_smul, Ob.sumAll_const_smul]
-
 theorem mat_smul (u : C.Stack κ) (a : K) (f : κ → ι → C.Arr) :
     s.mat u (fun j i => a • f j i) = a • s.mat u f := by
   simp only [mat, desc_smul, lift_smul]
-
-theorem diag_sca (a : K) :
-    s.diag s (fun i => (s.part i).sca a) = s.total.sca a := by
-  simpa only [Arr.smul_id, s.diag_id] using s.diag_smul s a (fun i => (s.part i).id)
 
 end Stack
 end OAI.NumberTheory.BSD.RADCOM.Sheet

@@ -158,10 +158,6 @@ lemma char_primitive (N : ℕ) [NeZero N] :
   rw [← Int.cast_one, ZMod.stdAddChar_coe, Int.cast_one, mul_one]
   exact Complex.isPrimitiveRoot_exp _ (NeZero.ne N)
 
-lemma char_surj {A : ℂ} (hA : A ^ N = 1) : ∃ b : ZMod N, stdAddChar b = A := by
-  obtain ⟨i, _, rfl⟩ := (char_primitive N).eq_pow_of_pow_eq_one hA
-  exact ⟨_, AddChar.map_nsmul_eq_pow ..⟩
-
 lemma char_pow (b : ZMod N) : stdAddChar b ^ N = 1 := by
   rw [← AddChar.map_nsmul_eq_pow, nsmul_eq_mul, ZMod.natCast_self, zero_mul,
     AddChar.map_zero_eq_one]

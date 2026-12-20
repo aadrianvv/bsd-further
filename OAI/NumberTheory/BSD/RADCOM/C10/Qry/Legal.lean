@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Geo
@@ -42,13 +43,6 @@ theorem isOpen_legal (P : Pins I) : IsOpen { X | P.Legal X } :=
   unfold base empty
   change 1 - (0 : QMat I Empty).cov = 1
   hmat
-
-@[simp] lemma floor_empty : (empty I).floor = 1 := by
-  rw [floor, base_empty]
-  hmat [(HMat.posDef_one (ι := I)).mul_inv]
-
-@[simp] lemma legal_empty : (empty I).Legal X ↔ (X - 1).PosDef := by
-  simp [legal_iff, HMat.posDef_one]
 
 lemma base_map_select (P : Pins I) (f : I ↪ I') :
     (P.map f).base.select f = P.base := by

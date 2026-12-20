@@ -43,9 +43,6 @@ lemma TwoWay.unit (h : E.TwoWay r x) {p : Nat.Primes} (hp : p ∉ E.bad)
 lemma Clear.neg (h : E.Clear r x) : E.Clear r (-x) := by
   intro w; simpa using h w
 
-lemma TwoWay.neg (h : E.TwoWay r x) : E.TwoWay r (-x) := by
-  simpa [twoWay_iff] using h
-
 lemma Clear.one (E : Base) : E.Clear 0 1 := by intro w; simp
 lemma TwoWay.one (E : Base) : E.TwoWay 0 1 := by simp [twoWay_iff]
 

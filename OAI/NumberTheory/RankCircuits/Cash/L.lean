@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash.L.Front
@@ -72,16 +73,6 @@ instance realLaw : Law ℝ where
   rw [Real.rpow_natCast] at r
   exact ⟨r.1, r.2.1, (eq_or_ne x 0).imp_right (pow_ne_zero n), Real.log_pow x n⟩
 
-@[lcash_rule lhs] theorem zpow (x : ℝ) (n : ℤ) :
-    (x ^ n = 1 ∨ (n : ℝ) ≠ 0) ∧
-    (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝ) = 0) ∧
-    (x < 0 ∨ 0 ≤ x ^ n) ∧
-    (x = 0 ∨ x ^ n ≠ 0) ∧
-    Real.log (x ^ n) = n * Real.log x := by
-  have r := rpow x n
-  rw [Real.rpow_intCast] at r
-  exact ⟨r.1, r.2.1, r.2.2.1, (eq_or_ne x 0).imp_right (zpow_ne_zero n), Real.log_zpow x n⟩
-
 @[lcash_rule lhs] theorem natGap (n : ℕ) :
     (n : ℝ) = 0 ∨ 1 ≤ (n : ℝ) :=
   (Nat.eq_zero_or_pos n).imp Nat.cast_eq_zero.mpr (fun h => by exact_mod_cast h)
@@ -120,6 +111,3 @@ instance realLaw : Law ℝ where
     right
     rw [pow_succ]
     exact Nat.mul_lt_mul_of_pos_right t (by omega)
-
-@[lcash_rule lhs] theorem natLog2 {K : Type*} [NatCast K] (x : ℕ) :
-    (x.log2 : K) = Nat.log 2 x := by rw [Nat.log2_eq_log_two]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalTensor
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.TableLink
@@ -93,17 +94,12 @@ def plus : L.Cover (fun i => X i ⊞ X' i) (Y ⊞ Y') :=
     (fun _ => funext fun i => ((W i).η.ob_plusT ..).symm)
     (fun e => (a.arr e).plus (b.arr e))
 
-@[simp] theorem pt_plus (j) : (a.plus b).pt j = (a.pt j).plus (b.pt j) := by simp [plus]
-
 omit [V.Strict] in
 def zero (L : Ultra U W V) (N : Net) : L.Cover (N := N) 0 0 :=
   .mk' (fun _ => 0)
     (fun _ => rfl) (fun _ => rfl)
     (fun _ => funext fun i => (W i).η.ob_zero.symm)
     (fun _ => BLink.Arr.id 0)
-
-omit [V.Strict] in
-@[simp] theorem pt_zero (j) : (zero L N).pt j = 0 := by simp [zero]
 
 variable {A : ∀ i, (W i).C.Ob} {B : V.C.Ob}
 
@@ -116,16 +112,6 @@ def right (u : L.BBind A B) :
 
 @[simp] theorem pt_right (u : L.BBind A B) (j) :
     (a.right u).pt j = a.pt j * u.link := by simp [right]
-
-def left (u : L.BBind A B) :
-    L.Cover (fun i => (X i).left (A i)) (Y.left B) :=
-  .mk' (fun j => u.link * a.pt j)
-    (fun _ => rfl) (fun _ => rfl)
-    (fun _ => funext fun i => ((W i).η.ob_mulT ..).symm)
-    (fun e => (BLink.Arr.id u.link).mul (a.arr e))
-
-@[simp] theorem pt_left (u : L.BBind A B) (j) :
-    (a.left u).pt j = u.link * a.pt j := by simp [left]
 
 end Cover
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

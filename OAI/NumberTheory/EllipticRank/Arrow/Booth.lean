@@ -56,7 +56,6 @@ abbrev returnTo (j : z.Pad) : z.booth m ⟶ₕ z.hall m := (z.booth m).byMap _ (
   exact Hom.id_apply x
 
 @[legal] theorem legal_solo : Legal (z.solo m) := by unfold solo; legal
-@[legal] theorem legal_returnTo : Legal (z.returnTo m) := by unfold returnTo; legal
 
 theorem solos_bijective : (Hom.pi (z.solo m)).Bijective := by
   obtain ⟨g,hg,gh⟩ := z.inverse_exists

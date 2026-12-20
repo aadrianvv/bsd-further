@@ -53,10 +53,6 @@ public theorem geoAux_eq : E.geoAux.a = E.a ∧ E.geoAux.b = E.b := E.exists_geo
     exact id))
 }
 
-public theorem geo_a : E.geo.a = E.a := rfl
-
-public theorem geo_b : E.geo.b = E.b := rfl
-
 public theorem geo_good (p : Nat.Primes) : E.geo.Good p ↔ E.Good p := .rfl
 
 private theorem exists_uniform : ∃ e : E.Point ℂ ≃+ Pt,
@@ -82,12 +78,6 @@ public section
 
 @[simp] theorem y_uniform (P : E.Point ℂ) : E.geo.T.y (E.uniform P) = P.y :=
   E.exists_uniform.choose_spec.2 P
-
-@[simp] theorem x_uniform_symm (P : Pt) : (E.uniform.symm P).x = E.geo.T.x P := by
-  rw [← x_uniform, AddEquiv.apply_symm_apply]
-
-@[simp] theorem y_uniform_symm (P : Pt) : (E.uniform.symm P).y = E.geo.T.y P := by
-  rw [← y_uniform, AddEquiv.apply_symm_apply]
 
 theorem uniform_map (g : ℂ ≃+* ℂ) (P : E.Point ℂ) :
     E.uniform (E.map g.toRingHom P) = E.geo.auto g (E.uniform P) := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Structural.Plus
 
@@ -18,9 +19,6 @@ def shear (f : C.Arr) : C.Arr :=
 
 @[simp, wt] theorem src_shear (f : C.Arr) : f.shear.src = f.src ⊞ f.tgt := rfl
 @[simp, wt] theorem tgt_shear (f : C.Arr) : f.shear.tgt = f.src ⊞ f.tgt := rfl
-
-theorem On.shear (hf : f :ₒ X ⟶ Y) :
-    f.shear :ₒ X ⊞ Y ⟶ X ⊞ Y := by wt
 
 theorem shear_zip (f : C.Arr) (x y : C.El) :
     f.shear (f.src.zip f.tgt x y) = f.src.zip f.tgt x (f x + y) := by

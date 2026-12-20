@@ -161,9 +161,6 @@ Fubini, or change-of-variable properties without integrability!
 -/
 @[expose] public def avg (μ : Measure Ω) (f : Ω → E) : E := avgLM μ f
 
-public theorem avgLM_apply (μ : Measure Ω) (f : Ω → E) :
-    avgLM μ f = avg μ f := rfl
-
 variable [FiniteDimensional ℝ E]
 
 private theorem base_eq (μ : Measure Ω) (f : Ω → E) (L : E →ₗ[ℝ] ℝ) :

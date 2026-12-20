@@ -21,44 +21,17 @@ theorem Ob.back_injective : Function.Injective (Ob.back : C.Ob → _) :=
 theorem Ob.back_surjective : Function.Surjective (Ob.back : C.Ob → _) :=
   C.backKit.ob.surjective
 
-@[simp] theorem Ob.back_inj {x y : C.Ob} : x.back = y.back ↔ x = y :=
-  Ob.back_injective.eq_iff
-
-theorem Ob.back_eq_iff {x : C.Ob} {y} : x.back = y ↔ x = y.front :=
-  ⟨fun e => by rw [← e, front_back], fun e => by rw [e, back_front]⟩
-
 theorem Ob.front_injective : Function.Injective (Ob.front : C.Back.Ob → _) :=
   C.backKit.ob.symm.injective
-
-theorem Ob.front_surjective : Function.Surjective (Ob.front : C.Back.Ob → _) :=
-  C.backKit.ob.symm.surjective
-
-@[simp] theorem Ob.front_inj {x y : C.Back.Ob} : x.front = y.front ↔ x = y :=
-  Ob.front_injective.eq_iff
 
 theorem Ob.front_eq_iff {x : C.Back.Ob} {y} : x.front = y ↔ x = y.back :=
   ⟨fun e => by rw [← e, back_front], fun e => by rw [e, front_back]⟩
 
-theorem Arr.back_injective : Function.Injective (Arr.back : C.Arr → _) :=
-  C.backKit.arr.injective
-
 theorem Arr.back_surjective : Function.Surjective (Arr.back : C.Arr → _) :=
   C.backKit.arr.surjective
 
-@[simp] theorem Arr.back_inj {x y : C.Arr} : x.back = y.back ↔ x = y :=
-  Arr.back_injective.eq_iff
-
-theorem Arr.back_eq_iff {x : C.Arr} {y} : x.back = y ↔ x = y.front :=
-  ⟨fun e => by rw [← e, front_back], fun e => by rw [e, back_front]⟩
-
 theorem Arr.front_injective : Function.Injective (Arr.front : C.Back.Arr → _) :=
   C.backKit.arr.symm.injective
-
-theorem Arr.front_surjective : Function.Surjective (Arr.front : C.Back.Arr → _) :=
-  C.backKit.arr.symm.surjective
-
-@[simp] theorem Arr.front_inj {x y : C.Back.Arr} : x.front = y.front ↔ x = y :=
-  Arr.front_injective.eq_iff
 
 theorem Arr.front_eq_iff {x : C.Back.Arr} {y} : x.front = y ↔ x = y.back :=
   ⟨fun e => by rw [← e, back_front], fun e => by rw [e, front_back]⟩
@@ -89,10 +62,6 @@ theorem Ob.perp_le_perp_iff {X : C.Ob} {U U'} (hu : U' ≤ X.full) :
 theorem Ob.orth_le_orth_iff {X : C.Ob} {V V'} (hv : V' ≤ X.back.full) :
     X.orth V ≤ X.orth V' ↔ V' ≤ V :=
   (BackAPI.laws C).toLaws.orth_le_orth_iff hv
-
-theorem Ob.perp_inj {X : C.Ob} {U U'} (hu : U ≤ X.full) (hu' : U' ≤ X.full) :
-    X.perp U = X.perp U' ↔ U = U' :=
-  (BackAPI.laws C).toLaws.perp_inj hu hu'
 
 theorem Ob.orth_inj {X : C.Ob} {V V'} (hv : V ≤ X.back.full) (hv' : V' ≤ X.back.full) :
     X.orth V = X.orth V' ↔ V = V' :=
@@ -196,17 +165,6 @@ theorem back_add (f g : C.Arr) : (f + g).back = f.back + g.back := by
   · exact back_add_of_par h
   rw [add_unpaired h, add_unpaired ((par_back ..).not.mpr h)]
 
-theorem back_neg (f : C.Arr) : (-f).back = -f.back := by
-  have p := (par_back f (-f)).mpr ⟨rfl, rfl⟩
-  refine ext p.symm.src p.symm.tgt fun x => ?_
-  have e : f.back + (-f).back = f.tgt.back.zero f.src.back := by
-    rw [← back_add, add_neg_arr, Ob.back_zero_arr]
-  rw [neg_apply, eq_neg_iff_add_eq_zero, add_comm, ← add_apply p, e, Ob.zero_apply]
-
-theorem back_sub (f g : C.Arr) : (f - g).back = f.back - g.back := by
-  change (_ + -g).back = _ + -g.back
-  rw [back_add, back_neg]
-
 @[simp] theorem src_front (f : C.Back.Arr) : f.front.src = f.tgt.front :=
   Ob.back_injective (by rw [← tgt_back, back_front, Ob.back_front])
 
@@ -220,10 +178,6 @@ theorem On.back {f : C.Arr} {X Y} (hf : f :ₒ X ⟶ Y) :
     f.back :ₒ Y.back ⟶ X.back :=
   hf.src ▸ hf.tgt ▸ f.back_on
 
-theorem On.back_eq {f : C.Arr} {X Y : C.Back.Ob} (hf : f :ₒ X.front ⟶ Y.front) :
-    f.back :ₒ Y ⟶ X := by
-  simpa only [Ob.back_front] using hf.back
-
 theorem On.front {f : C.Back.Arr} {X Y} (hf : f :ₒ X ⟶ Y) :
     f.front :ₒ Y.front ⟶ X.front :=
   hf.src ▸ hf.tgt ▸ f.front_on
@@ -236,20 +190,6 @@ end Arr
 
 namespace Ob
 
-theorem back_inl (X Y : C.Ob) : (X.inl Y).back = X.back.fst Y.back := by
-  refine Arr.src_plus_ext (by simp) rfl ?_ ?_
-  · rw [fst_inl, ← back_fst, ← Arr.back_comp, fst_inl, back_id]
-  · rw [fst_inr, ← back_snd, ← Arr.back_comp, snd_inl, back_zero_arr]
-
-theorem back_inr (X Y : C.Ob) : (X.inr Y).back = X.back.snd Y.back := by
-  refine Arr.src_plus_ext (by simp) rfl ?_ ?_
-  · rw [snd_inl, ← back_fst, ← Arr.back_comp, fst_inr, back_zero_arr]
-  · rw [snd_inr, ← back_snd, ← Arr.back_comp, snd_inr, back_id]
-
-theorem back_sub [C.Ab] (X : C.Ob) (U) :
-    (X.sub U).back = X.back.quot (X.perp U) := by
-  rw [sub, ← Arr.tgt_back, back_incl]; rfl
-
 theorem back_quot [C.Ab] (X : C.Ob) (U) :
     (X.quot U).back = X.back.sub (X.perp U) := by
   rw [quot, ← Arr.src_back, back_proj]; rfl
@@ -261,10 +201,6 @@ namespace Arr
 theorem back_copair (f g : C.Arr) : (f.copair g).back = f.back.pair g.back := by
   rw [copair, back_add, back_comp, back_comp, Ob.back_fst, Ob.back_snd,
     pair, tgt_back, tgt_back]
-
-theorem back_plus (f g : C.Arr) : (f ⊞ g).back = f.back ⊞ g.back := by
-  rw [plus_eq_copair, plus_eq_pair, back_copair, back_comp, back_comp,
-    Ob.back_inl, Ob.back_inr, src_back, src_back]
 
 @[simp] theorem mono_front (f : C.Back.Arr) : f.front.Mono ↔ f.Epi := by
   rw [← epi_back, back_front]
@@ -330,12 +266,6 @@ theorem front_comp (g f : C.Back.Arr) : (g ⊚ f).front = f.front ⊚ g.front :=
 
 theorem front_add (f g : C.Back.Arr) : (f + g).front = f.front + g.front :=
   front_eq_iff.mpr (by rw [back_add, back_front, back_front])
-
-theorem front_sub (f g : C.Back.Arr) : (f - g).front = f.front - g.front :=
-  front_eq_iff.mpr (by rw [back_sub, back_front, back_front])
-
-theorem front_plus (f g : C.Back.Arr) : (f ⊞ g).front = f.front ⊞ g.front :=
-  front_eq_iff.mpr (by rw [back_plus, back_front, back_front])
 
 theorem front_mul [C.Tensor] (f g : C.Back.Arr) : (f * g).front = f.front * g.front :=
   front_eq_iff.mpr (by rw [back_mul, back_front, back_front])
@@ -417,19 +347,10 @@ section
 open OAI.NumberTheory.HeckeWeil.AR
 variable [C.Length]
 
-@[simp] theorem Arr.len_back (f : C.Arr) : len f.back = len f := by
-  rw [← len_im, ← perp_ker, Ob.len_perp f.ker_le_full, ← f.len_add_ker, add_sub_cancel_right]
-
-@[simp] theorem Arr.len_front (f : C.Back.Arr) : len f.front = len f := by
-  rw [← len_back, back_front]
-
 namespace Ob
 
 @[simp] theorem rk_back (X : C.Ob) : X.back.rk = X.rk := by
   rw [← len_full, ← perp_bot, len_perp bot_le, Cut.len_bot, sub_zero]
-
-@[simp] theorem rk_front (X : C.Back.Ob) : X.front.rk = X.rk := by
-  rw [← rk_back, back_front]
 
 variable {X : C.Ob}
 
@@ -489,9 +410,6 @@ theorem Apart.front {X Y : C.Back.Ob} (h : X.Apart Y) : X.front.Apart Y.front :=
 
 @[simp] theorem apart_back (X Y : C.Ob) : X.back.Apart Y.back ↔ X.Apart Y :=
   ⟨fun h => by simpa only [front_back] using h.front, Apart.back⟩
-
-@[simp] theorem apart_front (X Y : C.Back.Ob) : X.front.Apart Y.front ↔ X.Apart Y := by
-  rw [← apart_back, back_front, back_front]
 
 @[simp] theorem flat_back (X : C.Ob) : X.back.Flat ↔ X.Flat := by
   constructor

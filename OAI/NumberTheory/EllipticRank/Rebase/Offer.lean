@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Scale
 public import OAI.NumberTheory.EllipticRank.ScaleEj
@@ -80,8 +81,6 @@ variable (z : Plates true) [z.G.Small Quota]
 /-- Cost of a cart at a master tape cut. -/
 def costCart (c : Quote) (f : z.Cart) (U : z.C.Zone z.w) :=
   z.bill c.s c.x c.y f ((z.X c.s).hull U)
-
-@[legal] theorem legal_costCart : Legal z.costCart := by unfold costCart; legal
 
 /-- Raw bill condition. -/
 def Sale :=

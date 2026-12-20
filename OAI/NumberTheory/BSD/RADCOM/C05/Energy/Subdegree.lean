@@ -24,9 +24,6 @@ structure Subdegree (d e : Deg L V) : Prop where
 
 variable {d e : Deg L V}
 
-lemma Same.subdegree (h : d.Same e) : d.Subdegree e :=
-  ⟨fun {_} => (h.iff _).mp, h.eq⟩
-
 lemma subdegree_restrict (d : Deg L V) (p) : (d.restrict p).Subdegree d :=
   ⟨fun {_} hx => hx.1, fun _ => rfl⟩
 
@@ -35,13 +32,6 @@ namespace Subdegree
 lemma trans {d' : Deg L V} (h : d.Subdegree e) (g : e.Subdegree d') :
     d.Subdegree d' :=
   ⟨fun {_} hx => g.reg (h.reg hx), fun {_} hx => (h.eq hx).trans (g.eq (h.reg hx))⟩
-
-lemma antisymm (h : d.Subdegree e) (g : e.Subdegree d) : d.Same e :=
-  ⟨fun _ => ⟨h.reg, g.reg⟩, h.eq⟩
-
-lemma map (h : d.Subdegree e) (f : V → W) :
-    (d.map f).Subdegree (e.map f) :=
-  ⟨h.reg, fun {_} hx => congrArg f (h.eq hx)⟩
 
 lemma plus [Add V] (h : d.Subdegree e) (f : L → V) :
     (d.plus f).Subdegree (e.plus f) :=

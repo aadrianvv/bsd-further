@@ -59,9 +59,6 @@ def proj (v w : Dims B) (i : B) : Subst v w →ₗ[ℝ] Matrix (v i) (w i) ℝ w
 
 @[simp] theorem proj_apply (A : Subst v w) (i : B) : proj v w i A = A.mat i := rfl
 
-@[simp] theorem mat_sum {α : Type*} (s : Finset α) (f : α → Subst v w) (i : B) :
-    (∑ j ∈ s, f j).mat i = ∑ j ∈ s, (f j).mat i := map_sum (proj v w i) _ _
-
 instance : NormedAddCommGroup (Subst v w) := fast_instance%
   NormedAddCommGroup.induced _ _ (matsEquiv v w) mat_injective
 
@@ -79,9 +76,6 @@ variable (S : Subst v w) (T : Subst w u)
 @[simp] theorem mat_comp (i : B) : (S.comp T).mat i = S.mat i * T.mat i := rfl
 @[simp] theorem mat_transpose (i : B) : S.transpose.mat i = (S.mat i)ᵀ := rfl
 
-@[simp] theorem transpose_transpose : S.transpose.transpose = S :=
-  mat_injective (funext fun _ => Matrix.transpose_transpose _)
-
 @[simp] theorem transpose_id (v : Dims B) : (id v).transpose = id v :=
   mat_injective (funext fun _ => transpose_one)
 
@@ -90,10 +84,6 @@ theorem transpose_comp : (S.comp T).transpose = T.transpose.comp S.transpose :=
 
 @[simp] theorem id_comp : (id v).comp S = S := by ext; simp
 @[simp] theorem comp_id : S.comp (id w) = S := by ext; simp
-
-theorem comp_assoc {a : Dims B} (U : Subst u a) :
-    (S.comp T).comp U = S.comp (T.comp U) :=
-  mat_injective (funext fun _ => Matrix.mul_assoc _ _ _)
 
 @[simp] theorem vec_id (v : Dims B) (i : B) : (id v).vec i = LinearMap.id :=
   LinearMap.ext fun x => one_mulVec x
@@ -116,11 +106,6 @@ theorem ext_vec {S S' : Subst v w} (h : ∀ i x, S.vec i x = S'.vec i x) : S = S
   mat_injective (funext fun i => Matrix.toLin'.injective <| by
     rw [toLin'_mat, toLin'_mat]
     exact LinearMap.ext (h i))
-
-def vecL (v w : Dims B) (i : B) : Subst v w →ₗ[ℝ] (w i → ℝ) →ₗ[ℝ] v i → ℝ :=
-  Matrix.toLin'.toLinearMap.comp (proj v w i)
-
-@[simp] theorem vecL_apply (i : B) : vecL v w i S = S.vec i := toLin'_mat S i
 
 @[simp] theorem probe_mk (i : B) (x : w i → ℝ) :
     S.probe ⟨i, x⟩ = ⟨i, S.vec i x⟩ := rfl
@@ -145,8 +130,6 @@ theorem pull_comp (A : Form v) : (S.comp T).pull A = T.pull (S.pull A) :=
 theorem push_eq : S.push = S.transpose.pull := rfl
 
 @[simp] theorem pull_transpose : S.transpose.pull = S.push := rfl
-@[simp] theorem push_transpose : S.transpose.push = S.pull := by
-  rw [push_eq, transpose_transpose]
 
 @[simp] theorem push_id (X : Form v) : (id v).push X = X := by rw [push_eq, transpose_id, pull_id]
 
@@ -181,8 +164,6 @@ theorem euler_comp (e : Euler v) : (S.comp T).euler e = T.euler (S.euler e) :=
 
 theorem pull_mono : Monotone S.pull := fun _ _ h => Form.le_iff.mpr fun i =>
   SymMat.pull_mono _ (Form.le_iff.mp h i)
-
-theorem push_mono : Monotone S.push := S.transpose.pull_mono
 
 theorem pull_nonneg {A : Form v} (ha : 0 ≤ A) : 0 ≤ S.pull A := by
   simpa only [map_zero] using S.pull_mono ha
@@ -219,10 +200,6 @@ theorem Surj.transpose (h : S.Surj) : S.transpose.Inj := by
   obtain ⟨R,h⟩ := surj_iff.mp h
   exact inj_iff.mpr ⟨R.transpose, by rw [← transpose_comp, h, transpose_id]⟩
 
-theorem Inj.transpose (h : S.Inj) : S.transpose.Surj := by
-  obtain ⟨R,h⟩ := inj_iff.mp h
-  exact surj_iff.mpr ⟨R.transpose, by rw [← transpose_comp, h, transpose_id]⟩
-
 theorem Inj.pull_PD (h : S.Inj) {A : Form v} (ha : A.PD) : (S.pull A).PD := by
   intro i x hx
   rw [← Form.ev_eq, ev_pull]
@@ -230,13 +207,6 @@ theorem Inj.pull_PD (h : S.Inj) {A : Form v} (ha : A.PD) : (S.pull A).PD := by
 
 theorem Surj.push_PD (h : S.Surj) {X : Form w} (hx : X.PD) : (S.push X).PD :=
   h.transpose.pull_PD hx
-
-theorem Surj.pull_le_pull (h : S.Surj) {A C : Form v} :
-    S.pull A ≤ S.pull C ↔ A ≤ C := by
-  refine ⟨fun h' => ?_, fun h' => S.pull_mono h'⟩
-  obtain ⟨R,h⟩ := surj_iff.mp h
-  have t := R.pull_mono h'
-  rwa [← pull_comp, ← pull_comp, h, pull_id, pull_id] at t
 
 variable (S T)
 
@@ -263,54 +233,8 @@ theorem norm_pull_le (A : Form v) : ‖S.pull A‖ ≤ ‖S‖ ^ 2 * ‖A‖ := 
 theorem norm_push_le (X : Form w) : ‖S.push X‖ ≤ ‖S‖ ^ 2 * ‖X‖ := by
   simpa only [norm_transpose, pull_transpose] using S.transpose.norm_pull_le X
 
-@[fun_prop] theorem continuous_mat (v w : Dims B) :
-    Continuous (mat (v := v) (w := w)) :=
-  (matsEquiv v w).toLinearMap.continuous_of_finiteDimensional
-
-@[fun_prop] theorem continuous_transpose :
-    Continuous (transpose (v := v) (w := w)) := by
-  let g : Subst v w →ₗ[ℝ] Subst w v := {
-    toFun := transpose
-    map_add' := by intros; ext; simp
-    map_smul' := by intros; ext; simp
-  }
-  exact g.continuous_of_finiteDimensional
-
 open Filter Topology
 
 variable {α : Type*} [TopologicalSpace α] {s : α → Subst v w}
-
-@[fun_prop] theorem continuous_vec (i : B) {x : α → w i → ℝ}
-    (hs : Continuous s) (hx : Continuous x) :
-    Continuous fun a => (s a).vec i (x a) := by
-  simp only [← vecL_apply]
-  exact ((cont₂ (vecL v w i)).continuous.comp hs).clm_apply hx
-
-@[fun_prop] theorem continuous_pull {m : α → Form v}
-    (hs : Continuous s) (hm : Continuous m) :
-    Continuous fun a => (s a).pull (m a) := by
-  apply continuous_iff_continuousAt.mpr
-  intro a
-  apply Form.tendsto_nhds_iff_probe.mpr
-  rintro ⟨i,x⟩
-  simp only [Probe.mk_sq, Form.sq_dot, ev_pull]
-  exact (Form.continuous_ev hm (continuous_vec i hs continuous_const)
-    (continuous_vec i hs continuous_const)).tendsto a
-
-@[fun_prop] theorem continuous_push {x : α → Form w}
-    (hs : Continuous s) (hx : Continuous x) :
-    Continuous fun a => (s a).push (x a) :=
-  continuous_pull (continuous_transpose.comp hs) hx
-
-@[fun_prop] theorem continuous_euler {e : α → Euler v}
-    (hs : Continuous s) (he : Continuous e) :
-    Continuous fun a => (s a).euler (e a) := by
-  apply continuous_iff_continuousAt.mpr
-  intro a
-  apply Euler.tendsto_nhds_iff_probe.mpr
-  intro p q
-  simp only [euler_apply]
-  exact ((he.clm_apply (continuous_push hs continuous_const)).clm_apply
-    (continuous_push hs continuous_const)).tendsto a
 
 end OAI.NumberTheory.BSD.RADCOM.Energy.Subst

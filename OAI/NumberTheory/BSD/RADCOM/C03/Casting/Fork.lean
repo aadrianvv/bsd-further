@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Mass
 
@@ -53,17 +54,6 @@ lemma divides : Divides (ends l r) where
     · exact (h.ne j i e.symm).elim
     · rfl
   cover k := (h.cover k).elim (fun e => ⟨false,e⟩) (fun e => ⟨true,e⟩)
-
-lemma exists_stitch (X : Type*) (p : ι → X) (q : κ → X) :
-    ∃ g : τ → X, (∀ i, g (l i) = p i) ∧ (∀ j, g (r j) = q j) := by
-  obtain ⟨g,hg⟩ := h.divides.exists_stitch X (both p q)
-  exact ⟨g,hg false,hg true⟩
-
-lemma exists_equiv {ι' κ' τ' : Type} {l' : ι' → τ'} {r' : κ' → τ'}
-    (k : Fork l' r') (e : ι ≃ ι') (f : κ ≃ κ') :
-    ∃ g : τ ≃ τ', (∀ i, g (l i) = l' (e i)) ∧ (∀ j, g (r j) = r' (f j)) := by
-  obtain ⟨g,hg⟩ := h.divides.exists_equiv k.divides (both e f)
-  exact ⟨g,hg false,hg true⟩
 
 open Wire
 variable {F : Frame} {A : F} [Fintype τ]
@@ -169,12 +159,6 @@ lemma part_pair (x : Chip S A ι) (y : Chip S A κ) (b) :
     Part (ends l r b) (sides x y b) (pair h x y) :=
   part_pack h.divides (sides x y) b
 
-lemma pair_left (x : Chip S A ι) (y : Chip S A κ) :
-    Part l x (pair h x y) := part_pair h x y false
-
-lemma pair_right (x : Chip S A ι) (y : Chip S A κ) :
-    Part r y (pair h x y) := part_pair h x y true
-
 lemma pair_eq (x : Chip S A ι) (y : Chip S A κ) :
     pair h x y = map (fwd A l) x ⊔ map (fwd A r) y := by
   rw [pair, pack_finite, show Finset.univ = {false,true} by decide, Finset.sup_insert,
@@ -189,10 +173,6 @@ lemma mass_pair (x : Chip S A ι) (y : Chip S A κ) :
   rw [mass_pack h.divides (sides x y) _ (part_pair h x y),
     finsum_eq_sum_of_fintype, Fintype.sum_bool, add_comm]
   rfl
-
-include h in
-lemma mass_axis (x : Chip S A ι) : (map (fwd A l) x).mass = x.mass := by
-  rw [← pair_bot h, mass_pair, mass_bot, add_zero]
 
 lemma reg_pair (x : Chip S A ι) (y : Chip S A κ) :
     (pair h x y).Reg ↔ x.Reg ∧ y.Reg :=

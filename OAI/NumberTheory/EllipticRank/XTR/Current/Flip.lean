@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Current.Action
 public import OAI.NumberTheory.EllipticRank.XTR.Current.Kit
@@ -31,9 +32,6 @@ variable {U R : NSA.Obj.{0}}
 
 @[internal] def flip (a : Tape U R) : HPerm (Tape U R) := ★(Core.flip a)
 
-@[simp] theorem flip_flip (a x : Tape U R) : flip a (flip a x) = x := by
-  standardize; funext; simp
-
 @[internal] def single (i : U) (b : Packet R) : HPerm (Tape U R) :=
   ★(Core.flip fun r j => if j = i then b r else false)
 
@@ -45,9 +43,6 @@ variable {U R : NSA.Obj.{0}}
 /-- Column permutation. -/
 def ren (p : HPerm U) : HPerm (Tape U R) := align (sew p)
 @[legal] theorem legal_ren : Legal (@ren) := by unfold ren; legal
-
-theorem ren_column (p : HPerm U) (x : Tape U R) r i :
-    ren p x r (p i) = x r i := by unfold ren; standardize; simp [Equiv.arrowCongr_apply]
 
 theorem ren_mul (p q : HPerm U) :
     ren (p*q) = ren (R:=R) p * ren q := by

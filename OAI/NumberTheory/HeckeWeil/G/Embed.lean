@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Subweb
 public import OAI.NumberTheory.HeckeWeil.G.Recode
@@ -56,9 +57,6 @@ lemma dil [Lat W] [Lat V] [Conic W] [Conic V] (t : ℝ) (x : W A) :
   intro t z
   rw [← chord_zero_left, e.chord, e.zero, chord_zero_left]
 
-lemma cadd [Lat W] [Lat V] [Conic W] [Conic V] (x y : W A) :
-    e (cadd x y) = cadd (e x) (e y) := by simp [cadd_eq, e.dil, e.chord]
-
 abbrev refl (W : Web F) : Emb W W where
   map x := x
   zero _ := rfl
@@ -90,14 +88,7 @@ variable {G : Frame} {Y : Web G} {r : Recode F G} (j : Emb W (Y.pull r))
 /-- Notation-friendly evaluation of an embedding into a pullback. -/
 abbrev run (x : W A) : Y (r A) := j x
 
-@[simp] lemma run_zero : j.run (0 : W A) = 0 := j.zero _
-
 @[simp] lemma dist_run (x y : W A) : Dist.dist (j.run x) (j.run y) = Dist.dist x y := j.dist ..
-
-@[simp] lemma size_run (x : W A) : size (j.run x) = size x := j.size_map x
-
-@[simp] lemma center_run (x : W A) : Center (j.run x) ↔ Center x :=
-  (center_pull Y r (j x)).symm.trans (j.center x)
 
 lemma run_act (g : A ⟶ᵍ B) (x : W A) :
     j.run (g ▷ᵍ x) = r.map g ▷ᵍ j.run x := j.act ..
@@ -155,23 +146,6 @@ lemma gap (x y : W A) : gap (e x) (e y) = gap x y := by
 
 lemma call (x y : W A) (t) : call (e x) (e y) t = call x y t := by
   rw [AR.call, ← h.shift, h.gap]; rfl
-
-lemma clip (x : W A) (a b : ℝ) : e (clip x a b) = clip (e x) a b := by
-  simp [AR.clip, h.inf, h.sup, h.anchor]
-
-lemma tight (x : W A) : Tight (e x) ↔ Tight x := by
-  constructor
-  · intro hx
-    have hh := hx.tendsto_clip
-    simp only [← h.clip] at hh
-    exact isClosed_tight.mem_of_tendsto (e.isometry.tendsto_nhds_iff.mpr hh)
-      (.of_forall fun _ => (capped_clip ..).tight)
-  · intro hx
-    exact isClosed_tight.mem_of_tendsto ((e.continuous.tendsto _).comp hx.tendsto_clip)
-      (.of_forall fun t => by
-        change Tight (e _)
-        rw [h.clip]
-        exact (capped_clip ..).tight)
 
 lemma trans [Lat U] {j : Emb V U} (k : Law j) : Law (e.trans j) where
   inf x y := (congrArg _ (h.inf x y)).trans (k.inf ..)

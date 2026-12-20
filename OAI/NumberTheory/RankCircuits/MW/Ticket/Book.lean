@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Finite
@@ -176,11 +177,6 @@ theorem Arrow.image {f} (h : a.Arrow b f) (U) :
     a.d U ≤ₐ[B.r] a.d (U ⊓ f.ker) + b.d (f.image U) := by
   simpa using h.grade U ⊥
 
-variable {a b} in
-theorem Arrow.inject {f} (h : a.Arrow b f) (hi : f.Injective) (U) :
-    a.d U ≤ₐ[B.r] b.d (f.image U) := by
-  simpa [hi.ker] using h.image U
-
 /-! ## Monotone degree -/
 
 def g (U : X.Sub) : G.R := a.d U + B.slope * B.len U
@@ -239,13 +235,6 @@ structure Solid (a : B.Label X) : Prop where
   top : a.Cheap ⊤
 
 variable {a : B.Label X} {b : B.Label Y}
-
-theorem Solid.len_cut (h : a.Solid) (U : X.Sub) : B.len U ≼ₐ[B.r] 1 := by
-  trop [h.len, B.len_nn U, B.len_mono (le_top (a := U))]
-
-theorem Cheap.prod {U V} (h : a.Cheap U) (k : b.Cheap V) :
-    (a.prod b).Cheap (U.prod V) := by
-  trop [a.d_prod b U V]
 
 theorem Solid.cut (sa : a.Solid) (sb : b.Solid) {f} (h : a.Arrow b f)
     {U V} (u : a.Cheap U) (v : b.Cheap V) :

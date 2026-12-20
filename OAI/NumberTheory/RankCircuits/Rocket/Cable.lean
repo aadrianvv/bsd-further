@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rocket.Report
 public import OAI.NumberTheory.RankCircuits.Rocket.Receiver
@@ -50,11 +51,6 @@ variable {g : Scale} {K H : Arena g} {U : K.Obj} {S : H.Obj}
 lemma Arena.Tube.link_fid (w : Weights) (l : ∀ i, t.Link (X i) (Y i)) (k : t.Link x y) :
     fid w X x = fid w Y y := by
   simp [fid,fun i => k.d (l i)]
-
-lemma Arena.Tube.Carries.optimum [K.BoxCompact] [H.BoxCompact] {L : Loss U} {M : Loss S}
-    (h : t.Carries L M) (w : Weights) (l : ∀ i, t.Link (X i) (Y i)) :
-    L.optimum w X = M.optimum w Y :=
-  congrArg₂ (· + ·) (h.equal (h.prox w l)) (link_fid _ l (h.prox w l))
 
 end Values
 

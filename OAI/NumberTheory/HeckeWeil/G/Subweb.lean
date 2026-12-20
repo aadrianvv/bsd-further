@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Latitude
 public import OAI.NumberTheory.HeckeWeil.G.Copies
@@ -61,8 +62,6 @@ variable {s : ∀ A, Set (W A)} [∀ A, Region.Pointed (s A)] [Subweb s]
 
 @[simp] lemma val_ten (x : W.sub s A) (y : W.sub s B) :
     (x ⊗ᵍ y).val = x.val ⊗ᵍ y.val := rfl
-
-lemma center_val (x : W.sub s A) : Center x.val ↔ Center x := Iff.rfl
 
 @[simp] lemma val_powPt (x : W.sub s A) (n : ℕ) :
     (powPt x n).val = powPt x.val n := by

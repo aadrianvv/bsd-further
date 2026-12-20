@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Circuit
 public import OAI.NumberTheory.HeckeWeil.EN.Value
@@ -205,11 +206,6 @@ lemma neg : Emit x (-f) y :=
 
 lemma sub (h' : Emit x g y) : Emit x (f - g) y := by rw [sub_eq_add_neg]; exact h.add h'.neg
 
-lemma nsmul (n : ℕ) : Emit x (n • f) y := by
-  induction n with
-  | zero => rw [zero_smul]; exact emit_zero ..
-  | succ n ih => rw [succ_nsmul]; exact ih.add h
-
 lemma shift (t : ℝ) : Emit (shift x t) f (shift y t) :=
   (disp_eq_zero ..).mp ((disp_shift ..).trans h.disp)
 
@@ -217,23 +213,9 @@ lemma chord (h' : Emit x' f y') (r : I) :
     Emit (chord x x' r) f (chord y y' r) :=
   (disp_nonpos ..).mp ((disp_chord ..).trans (by simp [h.disp, h'.disp]))
 
-lemma halfChord (h' : Emit x' f y') : Emit (halfChord x x') f (halfChord y y') :=
-  h.chord h' _
-
 lemma dil [Conical G] (t : ℝ) : Emit (dil t x) f (dil t y) := by
   rw [← dil_max_zero t x, ← dil_max_zero t y,
     ← disp_eq_zero, disp_dil _ _ _ (le_max_right ..), h.disp, mul_zero]
-
-lemma cadd [Conical G] (h' : Emit x' f y') : Emit (cadd x x') f (cadd y y') :=
-  (h.halfChord h').dil _
-
-lemma act (p : Gate A C) : Emit (p.act x) (f ∘ₑ p.symm.val) y := by
-  rw [← disp_eq_zero, disp_act,
-    show (f ∘ₑ p.symm.val) ∘ₑ p.val = f from by funext; simp]
-  exact h.disp
-
-lemma iso (p : RIso B C) : Emit x (p.hom.val ∘ₑ f) (p.gate.act y) :=
-  (disp_eq_zero ..).mp ((disp_iso ..).trans h.disp)
 
 lemma fst (z : G C) : Emit (x ⊗ₑ z) (f ∘ₑ Value.fst _ _) y :=
   (disp_eq_zero ..).mp ((disp_fst ..).trans h.disp)

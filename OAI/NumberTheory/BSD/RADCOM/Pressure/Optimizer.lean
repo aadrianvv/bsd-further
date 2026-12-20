@@ -28,15 +28,6 @@ end
 
 variable [ValLat L] {p : Pens ι L} {x y : L} {s t : ℝ}
 
-@[simp] lemma PHi_empty (D : Deg L ℝ) [Nonempty L] (t : ℝ) :
-    D.PHi .empty t = D.hi (-t) := by simp [PHi]
-
-@[simp] lemma PLo_empty (D : Deg L ℝ) [Nonempty L] (t : ℝ) :
-    D.PLo .empty t = D.lo (-t) := by simp [PLo]
-
-@[simp] lemma POpt_empty (D : Deg L ℝ) (t : ℝ) :
-    D.POpt .empty t = D.Opt (-t) := by ext; simp [popt_iff_opt]
-
 lemma POpt.toOpt (hx : D.POpt p t x) : (D.penalize p).Opt (-t) x :=
   (popt_iff_opt ..).mp hx
 
@@ -95,53 +86,6 @@ lemma d1_le_P (hx : D.Reg x) (hy : D.Reg y) (t a : ℝ) :
 lemma popt_unique [Strict L] (hd : DifferentiableAt ℝ (D.P p) t)
     (hx : D.POpt p t x) (hy : D.POpt p t y) : x = y :=
   (h.penalize hp).opt_unique (differentiableAt_comp_neg.mp hd) hx.toOpt hy.toOpt
-
-/-- Perturbation inequality for objectives with Lipschitz difference. -/
-lemma P_le_of_mod {κ : Type*} [Fintype κ] {q : Pens κ L} {a : ℝ}
-    (hx : D.Reg x)
-    (lip : ∀ y, D.Reg y →
-      D.pObj q s y - D.pObj p t y ≤ D.pObj q s x - D.pObj p t x + a * d1 x y) :
-    D.P q s - D.pObj q s x ≤ D.P p (t+a) + D.P p (t-a) - 2 * D.pObj p t x := by
-  rw [sub_le_iff_le_add, h.P_le_iff]
-  intro y hy
-  linear_combination lip y hy + h.d1_le_P hp hx hy t a
-
-lemma P_append_approx {κ : Type*} [Fintype κ] {q : Pens κ L}
-    (hx : D.POpt p t x) (hq : q.Nonneg) :
-    |D.P (p.append q) t - (D.P p t - q.loss x)| ≤
-      D.P p (t+q.mass) + D.P p (t-q.mass) - 2 * D.P p t := by
-  rw [← hx.eq, ← pObj_append,
-    abs_of_nonneg (sub_nonneg.mpr (h.pObj_le_P _ _ hx.reg))]
-  refine h.P_le_of_mod hp hx.reg fun y _ => ?_
-  rw [pObj_append, pObj_append]
-  linear_combination (hq.loss_sub_le x y).trans
-    (mul_le_mul_of_nonneg_left (gap_le_d1 ..) hq.mass_nonneg)
-
-lemma P_push_approx (hx : D.POpt p t x) {w : ℝ} (hw : 0 ≤ w) (z : L) :
-    |D.P (p.push w z) t - (D.P p t - w * gap x z)| ≤
-      D.P p (t+w) + D.P p (t-w) - 2 * D.P p t := by
-  simpa only [Pens.push, Pens.loss_single, Pens.mass_single] using
-    h.P_append_approx hp hx ((Pens.single_nonneg w z).mpr hw)
-
-/-- Small penalty derivative, uniform in the target cut. -/
-lemma P_push_small (hd : DifferentiableAt ℝ (D.P p) t) (hx : D.POpt p t x)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ w in 𝓝[>] (0 : ℝ), ∀ z,
-      |D.P (p.push w z) t - (D.P p t - w * gap x z)| < ε * w := by
-  filter_upwards [self_mem_nhdsWithin,
-    (tendsto_second_diff hd).eventually (gt_mem_nhds hε)] with w hw he z
-  replace hw : 0 < w := hw
-  exact lt_of_le_of_lt (h.P_push_approx hp hx hw.le z) ((div_lt_iff₀ hw).mp he)
-
-lemma P_push_deriv (hd : DifferentiableAt ℝ (D.P p) t) (hx : D.POpt p t x) (z : L) :
-    Tendsto (fun w => (D.P p t - D.P (p.push w z) t) / w) (𝓝[>] (0 : ℝ)) (𝓝 (gap x z)) := by
-  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
-  filter_upwards [self_mem_nhdsWithin, h.P_push_small hp hd hx hε] with w hw he
-  replace hw : 0 < w := hw
-  rw [Real.dist_eq, abs_sub_comm, sub_div' hw.ne', abs_div, abs_of_pos hw, div_lt_iff₀ hw]
-  rw [show gap x z * w - (D.P p t - D.P (p.push w z) t) =
-      D.P (p.push w z) t - (D.P p t - w * gap x z) by ring]
-  exact he z
 
 end Sortable
 

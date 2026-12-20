@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.Coord.Galois
@@ -122,13 +123,6 @@ lemma eq_of_proj {f g : X ⟶ Space.pi G}
   ext _ _ fun x => funext fun i =>
     congrArg (fun m : X ⟶ G i => m x) (h i)
 
-lemma twist_pi (f : ∀ i, X ⟶ G i) :
-    twist σ (pi f) = pi fun i => twist σ (f i) := by
-  refine eq_of_proj fun i => ?_
-  calc
-    _ = twist σ (pi f ≫ proj G i) := by rw [twist_comp, twist_proj]
-    _ = _ := rfl
-
 end Hom
 
 /-- Group law on X is defined over ℚ. -/
@@ -163,10 +157,6 @@ def twistAdd : (X ⟶ Y) →+ (X ⟶ Y) :=
 lemma twist_neg (f : X ⟶ Y) :
     twist σ (-f) = -twist σ f :=
   map_neg (twistAdd σ) f
-
-lemma twist_sub (f g : X ⟶ Y) :
-    twist σ (f - g) = twist σ f - twist σ g :=
-  map_sub (twistAdd σ) f g
 
 lemma twist_nsmul (n : ℕ) (f : X ⟶ Y) :
     twist σ (n • f) = n • twist σ f :=
@@ -210,9 +200,6 @@ lemma of_proj {u : X ⟶ Space.pi G}
   refine eq_of_proj fun i => ?_
   simpa only [twist_comp, twist_proj] using h i σ hσ
 
-lemma pi {u : ∀ i, X ⟶ G i} (h : ∀ i, Over F (u i)) : Over F (Hom.pi u) :=
-  of_proj h
-
 variable [Y.Group] [Y.GalStableGroup]
 
 lemma zero : Over F (0 : X ⟶ Y) :=
@@ -224,17 +211,8 @@ lemma add (hf : Over F f) (hg : Over F g) : Over F (f + g) :=
 lemma neg (hf : Over F f) : Over F (-f) :=
   fun σ h => by rw [twist_neg, hf σ h]
 
-lemma sub (hf : Over F f) (hg : Over F g) : Over F (f - g) :=
-  fun σ h => by rw [twist_sub, hf σ h, hg σ h]
-
-lemma nsmul (hf : Over F f) (n : ℕ) : Over F (n • f) :=
-  fun σ h => by rw [twist_nsmul, hf σ h]
-
 lemma zsmul (hf : Over F f) (n : ℤ) : Over F (n • f) :=
   fun σ h => by rw [twist_zsmul, hf σ h]
-
-lemma translate {p : pt KB ⟶ Y} (hp : Over F p) : Over F (Space.translate p) :=
-  fun σ h => by rw [twist_translate, hp σ h]
 
 end Over
 end Hom
@@ -280,12 +258,6 @@ lemma twist_value {s : X.Fn} {L : Line X} (hs : s ∈ L.sects)
   have h := congrArg ((pt KB).twist σ) (value_eq hs hz)
   rw [twist_comap, twist_algebraMap] at h
   exact congrArg (Fn.eval (() : pt KB (LR.self KB))) h
-
-lemma Fn.Over.value {s : X.Fn} {L : Line X} {p : pt KB ⟶ X}
-    (hs : Over F s) (hp : p.Over F) (h : s ∈ L.sects) (hz : L.pull p = 0) :
-    (s (Space.value p) : KB) ∈ F :=
-  F.mem_iff_fix.mpr (fun σ hσ => by
-    rw [← twist_value h hz σ, hs σ hσ, hp σ hσ])
 
 end Space
 

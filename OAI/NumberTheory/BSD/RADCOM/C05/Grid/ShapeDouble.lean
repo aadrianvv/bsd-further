@@ -38,10 +38,6 @@ variable {F G H : Face} {w : Wall ℤ} {k : Kinds} {s : Shape k}
 
 namespace Double
 
-theorem mem' (h : F.Double w G) : w + w ∈ G := by
-  rw [h.eq]
-  exact Finset.mem_insert_self ..
-
 theorem card (h : F.Double w G) : G.card = F.card := by
   rw [h.eq, Finset.card_insert_of_notMem h.fresh, Finset.card_erase_add_one h.mem]
 
@@ -129,9 +125,6 @@ theorem card (h : F.Doubles G) : G.card = F.card :=
 
 theorem refines (h : F.Doubles G) : F.Refines G :=
   h.induction (.refl _) fun _ hw ih => ih.trans hw.refines
-
-theorem cost_le (h : F.Doubles G) : F.cost ≤ G.cost :=
-  h.induction le_rfl fun _ hw ih => ih.trans hw.cost_le
 
 theorem face (h : F.Doubles G) (hf : s.IsFace F) : s.IsFace G :=
   h.induction hf fun _ hw => hw.face

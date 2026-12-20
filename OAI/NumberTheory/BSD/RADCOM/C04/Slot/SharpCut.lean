@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Sharp
@@ -58,21 +59,6 @@ theorem of_square_sat_mono (hg : W.Isogeny C D g)
         W.η.arr_compT, im_comp, hf.generic.mono.comap_map]
     rwₒ [← mj.map_le_map_iff, ← im_comp, sq, im_comp, ← pb, map_comap]
     exact le_inf ((v.map_power_le _ tj).trans hf.upper) (map_le_im ..)
-
-theorem comp_iso (on : g :ₒ C ⟶ A) (h : g.Iso) : v.Sharp C B (f ⊚ g) lo hi := by
-  have c : W.Bundle C := hf.source.of_mono on h.mono
-  simpa only [zero_add] using hf.comp (of_iso v on c h)
-
-theorem iso_comp (on : g :ₒ B ⟶ C) (h : g.Iso) : v.Sharp A C (g ⊚ f) lo hi := by
-  simpa only [add_zero] using (of_iso v on hf.target h).comp hf
-
-theorem of_square_iso (hg : g :ₒ C ⟶ D)
-    (ti : i :ₒ A ⟶ C) (tj : j :ₒ B ⟶ D) (mi : i.Iso) (mj : j.Iso)
-    (sq : g ⊚ i = j ⊚ f) :
-    v.Sharp C D g lo hi := by
-  have e : g = (j ⊚ f) ⊚ i.inv := by rwₒ [← sq, comp_assoc, mi.comp_inv, comp_id]
-  rw [e]
-  exact (hf.iso_comp tj mj).comp_iso (by wt) mi.inv
 
 theorem preMap {X Y} (hx : W.Reg A X) (e : (W.η.arr f).map X = Y) :
     v.Sharp (W.pre A X) (W.pre B Y) (W.preMap f X Y) lo hi := by

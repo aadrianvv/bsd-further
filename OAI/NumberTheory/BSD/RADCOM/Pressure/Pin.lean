@@ -9,11 +9,6 @@ open scoped Topology NNReal
 
 variable {L : Type*} [ValLat L] {D : Deg L ℝ} {x y : L} {t s c : ℝ}
 
-lemma pinCost_of_host (hy : ∀ ⦃x⦄, D.Reg x → x ≤ y) (t s : ℝ) :
-    D.pinCost y t s = t * len y - D.H (-t) := by
-  rw [pinCost, ← P_empty]
-  exact congrArg (_ - ·) (D.P_loss_congr fun _ hx ↦ by simp [gap_of_le (hy hx)])
-
 variable [OrderBot L] [LenZero L]
 
 namespace Feasible
@@ -70,14 +65,6 @@ lemma abs_sub_pinCost_le (ht : 0 ≤ t + s) (x y : L) :
 lemma abs_sub_pinCost_diag_le (ht : 0 ≤ t) (x y : L) :
     |D.pinCost x t t - D.pinCost y t t| ≤ t * d1 x y := by
   simpa using h.abs_sub_pinCost_le (add_nonneg ht ht) x y
-
-lemma concaveOn_pinCost (x : L) : ConcaveOn ℝ univ (Function.uncurry (D.pinCost x)) := by
-  refine ⟨convex_univ, ?_⟩
-  rintro ⟨t, s⟩ _ ⟨u, v⟩ _ a b ha hb hab
-  simp only [Function.uncurry, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-  rw [h.le_pinCost_iff]
-  intro y hy
-  linear_combination a * h.pinCost_le x t s hy + b * h.pinCost_le x u v hy - D.deg y * hab
 
 variable [TopologicalSpace L] [ContinuousLen L] [ContinuousInf L] {α : Type*}
 

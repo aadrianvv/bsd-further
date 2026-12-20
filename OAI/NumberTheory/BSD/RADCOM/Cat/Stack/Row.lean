@@ -51,11 +51,6 @@ theorem pair (g : Bool → C.Arr) (hg : ∀ i, g i :ₒ X ⟶ Y)
 variable [Finite ι] [Finite κ] (h : StackRow X Y f)
 include h
 
-theorem on (i : ι) : f i :ₒ X ⟶ Y := by
-  obtain ⟨s,hs,rfl,hf⟩ := h
-  rw [← hf]
-  simpa only [hs] using s.inc_on i
-
 theorem desc {g : ι → C.Arr} (hg : ∀ i, g i :ₒ X ⟶ Z) :
     ∃ a : C.Arr, (a :ₒ Y ⟶ Z) ∧ ∀ i, a ⊚ f i = g i := by
   obtain ⟨s,hs,rfl,hf⟩ := h
@@ -126,10 +121,6 @@ theorem map (F : C.Map D) [F.Total] [F.MidExact] :
 theorem mul_left [C.Tensor] [C.Biexact] (A : C.Ob) :
     SubRow (A * X) (A * Y) (fun i => A.id * f i) :=
   h.map A.tensorLeft
-
-theorem mul_right [C.Tensor] [C.Biexact] (A : C.Ob) :
-    SubRow (X * A) (Y * A) (fun i => f i * A.id) :=
-  h.map A.tensorRight
 
 end SubRow
 

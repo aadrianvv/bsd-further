@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Thin
@@ -39,9 +40,6 @@ theorem aim_spike (i : Pixel E) : aim (spike i) = pixel i := by
 theorem query_apply (x : SensorDial E) (t : Pick E) (p) :
     query x t p = pickRead t (x p) := by standardize; rfl
 
-theorem test_eq_listen (c : ℕˢ) (v : Dir E) (t : Pick E) :
-    test c v t = listen c v (pickRead t) := by standardize; rfl
-
 theorem test_spike (c : ℕˢ) (i : Pixel E) (t : Pick E) :
     test c (spike i) t = query (c • pixel i) t := by rw [test,aim_spike]
 
@@ -51,9 +49,6 @@ theorem query_watch (x : SensorDial E) {t : Pick E} (h : Blue t) : Watch 0 (quer
   rw [query_apply,mul_zero]
   standardize with h b
   exact Job.ward_of_twoWay _ ((h _).mono b)
-
-theorem test_watch (c : ℕˢ) (v : Dir E) {t : Pick E} (h : Blue t) :
-    Watch 0 (test c v t) := query_watch _ h
 
 theorem query_buoy (x : SensorDial E) {t : Pick E} (h : Blue t) : Buoy (query x t) :=
   .watch (query_watch _ h) (by trop)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.KindsBasic
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.ShapeColor
@@ -25,10 +26,6 @@ theorem Ray.rayKind_eq (h : k.Ray v) (g : ∀ ⦃i j⦄, v i j ≠ 0 → k j = c
   change v i j = 0
   by_contra nz
   exact hn ((h.kind nz).symm.trans (g nz))
-
-@[simp]
-theorem rayKind_unitRow : k.rayKind (QMat.unitRow i) = k i :=
-  (Ray.unitRow.kind (i := ()) (by simp [QMat.unitRow_apply])).symm
 
 theorem RayOn.part (h : k.RayOn s v) : k.RayOn (k.part (k.rayKind v) s) v :=
   ⟨fun _ _ nz => mem_part.mpr ⟨h.cols nz, h.ray.kind nz⟩, h.ray⟩

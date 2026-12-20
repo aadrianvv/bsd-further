@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Teeth
 
@@ -156,12 +157,6 @@ namespace Seat
 def OverKnot (r : Seat q) : Prop := ∃ A : Page q, (A.land r).Knot
 
 variable {r : Seat q}
-
-lemma OverKnot.knot (k : r.OverKnot) {A : Page q} (p : A.n ≠ 0) :
-    (A.land r).Knot :=
-  let ⟨B,k⟩ := k
-  let ⟨_,h,u⟩ := exists_ge_ge A B
-  (k.up u).back h p
 
 lemma OverKnot.all (k : r.OverKnot) (A : Page q) :
     (A.land r).Clear ∧ ∀ s, (A.land r).On s :=

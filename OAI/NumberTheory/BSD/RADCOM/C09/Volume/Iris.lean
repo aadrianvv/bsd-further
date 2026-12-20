@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Volume.RawLaws
@@ -116,9 +117,6 @@ variable [L.Ready]
 
 @[simp] theorem field_zero (E) : c.fieldCut E 0 = c.sec E := by
   rw [fieldCut, c.kernels_zero, inf_eq_left.mpr (c.sec_le _)]
-
-@[simp] theorem zero_field (q) : c.fieldCut 0 q = c.kernels q := by
-  rw [fieldCut, c.sec_zero, inf_eq_right.mpr (c.kernels_le _)]
 
 theorem field_sup (E q r) : c.fieldCut E (q ⊔ r) = c.fieldCut E q ⊓ c.fieldCut E r := by
   unfold fieldCut

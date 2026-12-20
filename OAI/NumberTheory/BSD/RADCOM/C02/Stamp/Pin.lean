@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 public import OAI.NumberTheory.HeckeWeil.T.Basic.Score
@@ -270,13 +271,6 @@ lemma Cheaper.translate (p : Cheaper C g h c) (na : ¬ C.arch) (e : Plane) :
   intro P z
   rw [pin_translate P na, pin_translate P na]
   exact p P _
-
-lemma Cheaper.shift (p : Cheaper C g h c) (a b : ℝ) :
-    Cheaper C (g.shift a) (h.shift b) (c + a - b) := by
-  intro P z
-  rw [pin_shift, pin_shift, add_assoc, ← WithBot.coe_add, add_sub_cancel,
-    WithBot.coe_add, ← add_assoc]
-  exact add_le_add_left (p P z) _
 
 end
 

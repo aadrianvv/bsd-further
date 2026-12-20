@@ -27,12 +27,6 @@ open Sheet Sheet.Ob Sheet.Arr
 section
 variable {W : Coh} {A B : W.C.Ob} {U U' V V' : W.C.Cut}
 
-theorem Saturated.strips (h : W.Saturated A U) (k : W.Saturated B V)
-    (h' : W.Saturated A U') (k' : W.Saturated B V') (hu : U' ≤ U) (kv : V' ≤ V)
-    (a : W.Bundle A) (b : W.Bundle B) :
-    W.Saturated (A * B) (U' * V ⊔ U * V') :=
-  h'.bend h hu k' k kv a b
-
 variable [W.Strict] {X X' Y Y' : W.G.Cut}
 
 theorem Reg.strips (x : W.Reg A X) (y : W.Reg B Y)

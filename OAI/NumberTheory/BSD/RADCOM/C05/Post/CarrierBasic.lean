@@ -34,12 +34,6 @@ theorem Support.shift (h : l.Support k s) (v : k.Valid s true A) :
 
 theorem Valid.support (h : l.Valid W s) : l.Support W.k s := h.toSupport
 
-theorem Valid.mono (h : l.Valid W s) (le : W.Above s t) : l.Valid W t :=
-  ⟨h.support.mono le.sub, le.has⟩
-
-theorem Valid.shift (h : l.Valid W s) (v : W.Valid s A) : (l.shift A).Valid W s :=
-  ⟨h.support.shift v, h.has⟩
-
 theorem valid_iff : l.Valid W s ↔ W.At s l.face l.offset :=
   ⟨fun h => ⟨h.has, h.face, h.offset⟩, fun h => ⟨⟨h.face, h.valid⟩, h.axes⟩⟩
 
@@ -71,20 +65,8 @@ theorem Valid.freeze (h : c.Valid W s) (e : W.Test s t F A) :
     (c.freeze F A).Valid W t :=
   ⟨fun i => ((h.lane i).freeze e).support, e.above.has⟩
 
-@[simp] theorem valid_zero_iff : (0 : Carrier C).Valid W s ↔ W.Has s :=
-  ⟨Valid.has, valid_zero⟩
-
 @[simp] theorem valid_single : l.single.Valid W s ↔ l.Valid W s :=
   ⟨fun h => h.lane (), Lane.Valid.single⟩
-
-@[simp] theorem valid_plus {d : Carrier C} :
-    (c ⊞ d).Valid W s ↔ c.Valid W s ∧ d.Valid W s := by
-  constructor
-  · intro h
-    obtain ⟨u,v⟩ := (support_plus ..).mp h.support
-    exact ⟨⟨u, h.has⟩, ⟨v, h.has⟩⟩
-  · rintro ⟨h,g⟩
-    exact h.plus g
 
 end Carrier
 
@@ -119,11 +101,6 @@ theorem mul_freeze (F A t u G H B D) :
       l.mul W t u (F ∪ G) H (A + B) D := by
   simp [mul_eq, Finset.union_assoc, add_assoc]
 
-theorem mul_shift (A t u G H B D) :
-    (l.shift A).mul W t u G H B D =
-      l.mul W t u G H (A + B) D := by
-  simp [mul_eq, add_assoc]
-
 theorem X_freeze (F A) :
     (l.freeze F A).X W = (l.X W).freeze F A := by
   funext _ _ _
@@ -131,15 +108,6 @@ theorem X_freeze (F A) :
 
 theorem X_shift (A) : (l.shift A).X W = (l.X W).shift A := by
   rw [← freeze_empty, X_freeze, Ev.freeze_empty]
-
-theorem full_freeze (F A) :
-    (l.freeze F A).full W = (l.full W).freeze F A := by
-  unfold full
-  rw [X_freeze]
-  rfl
-
-theorem full_shift (A) : (l.shift A).full W = (l.full W).shift A := by
-  rw [← freeze_empty, full_freeze, Ev.freeze_empty]
 
 end Lane
 
@@ -181,51 +149,16 @@ theorem mul_freeze (F A t u G H B D) :
     Finset.union_assoc, add_assoc]
   rfl
 
-theorem mul_shift (A t u G H B D) :
-    (c.shift A).mul W t u G H B D =
-      c.mul W t u G H (A + B) D := by
-  rw [← freeze_empty, mul_freeze, Finset.empty_union]
-
-theorem pad_freeze (F A) :
-    (c.freeze F A).pad W = (c.pad W).freeze F A := by
-  change PadGrid.mk ((c.freeze F A).grid W) ((c.freeze F A).mul W) = _
-  rw [funext (grid_freeze c W F A)]
-  unfold PadGrid.freeze
-  congr 1
-  funext _ _ _ _ _ _
-  exact mul_freeze ..
-
-theorem pad_shift (A) :
-    (c.shift A).pad W = (c.pad W).shift A := by
-  change PadGrid.mk ((c.shift A).grid W) ((c.shift A).mul W) = _
-  rw [funext (grid_shift c W A)]
-  unfold PadGrid.shift
-  congr 1
-  funext _ _ _ _ _ _
-  exact mul_shift ..
-
 theorem X_freeze (F A) :
     (c.freeze F A).X W = (c.X W).freeze F A := by
   unfold X
   rw [stack_freeze]
   rfl
 
-theorem full_freeze (F A) :
-    (c.freeze F A).full W = (c.full W).freeze F A := by
-  unfold full
-  rw [X_freeze]
-  rfl
-
 theorem X_shift (A) :
     (c.shift A).X W = (c.X W).shift A := by
   unfold X
   rw [stack_shift]
-  rfl
-
-theorem full_shift (A) :
-    (c.shift A).full W = (c.full W).shift A := by
-  unfold full
-  rw [X_shift]
   rfl
 
 variable (i : c.idx) (t : Finset ℕ) (F : Face) (A : HMat ℕ)
@@ -240,12 +173,6 @@ theorem pr_apply : c.pr W i t F A = (c.stack W t F A).pr i := rfl
 
 theorem piece_le_full (S : Set c.idx) : c.piece W S t F A ≤ (c.X W t F A).full :=
   c.piece_le W S t F A
-
-theorem inc_on : c.inc W i t F A :ₒ (c.lane i).X W t F A ⟶ c.X W t F A :=
-  (c.stack W t F A).inc_on i
-
-theorem pr_on : c.pr W i t F A :ₒ c.X W t F A ⟶ (c.lane i).X W t F A :=
-  (c.stack W t F A).pr_on i
 
 theorem mono_inc : (c.inc W i t F A).Mono :=
   (c.stack W t F A).mono_inc i

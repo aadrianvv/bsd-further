@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Theta
 
@@ -83,9 +84,6 @@ lemma Period.pull (hf : Period d f) (n : ℤ) : Period (n^2*d) fun x ↦ f (n �
 namespace Theta
 
 variable (T : Theta)
-
-@[simp] lemma changeAt_ne (d z x y) : T.changeAt d z x y ≠ 0 :=
-  mul_ne_zero (zpow_ne_zero _ (by simp)) (by simp)
 
 @[simp] lemma trace_zero (d z f x) : T.trace d z f x 0 = f x := by simp [trace, changeAt]
 
@@ -183,11 +181,6 @@ lemma Hol.pull {n : ℤ} (hf : T.Hol d z f (n • x)) :
   rw [Hol, trace_pull]
   exact hf.ana.comp_of_eq (f := fun t ↦ n • t)
     (by simp only [zsmul_eq_mul]; fun_prop) (smul_zero _)
-
-lemma Hol.period (hf : T.Hol d z f x) (hp : Period d f) {y} (h : pr y = pr x) :
-    T.Hol d z f y := by
-  rw [Hol, ←sub_add_cancel y x, trace_period _ hp (by simp [h])]
-  exact analyticAt_const.mul hf.ana
 
 lemma Hol.tendsto (hf : T.Hol d z f x) :
     Tendsto (T.trace d z f x) (𝓝 0) (𝓝 (f x)) := by

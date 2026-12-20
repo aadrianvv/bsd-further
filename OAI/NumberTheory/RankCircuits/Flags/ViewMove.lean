@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature; sparse legality (Rich). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Move
@@ -136,19 +137,5 @@ instance : MulAction V.carrier.Aut V.Pt where
   mul_smul a b p := by
     change V.act (a*b) p = V.act a (V.act b p)
     rw [act_mul,Iso.mul_apply]
-
-theorem smul_act (p : V.Pt) : a • p = V.act a p := rfl
-
-@[legal] theorem legal_smul_act :
-    Legal (fun (V : (C.views g).Obj) (a : V.carrier.Aut) (p : V.Pt) => a • p) := by
-  simp only [smul_act]; legal
-
-
-@[rich] theorem rich_smul_act {I : NSA.Obj.{3}} {v : I → (C.views g).Obj}
-    {a : ∀ i, (v i).carrier.Aut} {x : ∀ i, (v i).Pt} (ha : Petit a) (hx : Richly x) :
-    Richly (fun i => a i • x i) := by
-  have := (C.views g).petit_ambient hx
-  simp only [smul_act]
-  rich
 
 end OAI.NumberTheory.RankCircuits.Arena.Obj

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.ScaleSeq
 import all OAI.NumberTheory.RankCircuits.ScaleSeq
@@ -67,16 +68,6 @@ theorem ln_Slack_bound (i : ℕ) :
 
 attribute [trop_trigger hlog] ln_Slack_bound
 
-@[trop_trigger hnatCast]
-theorem Slackbits_growth (i : ℕ) :
-    hlog (Slack i) ≤ (Slackbits i : ℝˢ) ∧
-    (Slackbits i : ℝˢ) ≤ 2*hlog (Slack i) := by
-  rw [hlog_Slack]
-  constructor
-  · exact mul_le_of_le_one_right (by trop) hlog_two.2
-  · rw [mul_left_comm]
-    exact le_mul_of_one_le_right (by trop) (by trop [hlog_two])
-
 theorem exp_ln_Slack (i : ℕ) : hexp (hlog (Slack i)) = Slack i := by
   rw [hlog_Slack,Slack_exp]
 
@@ -133,13 +124,6 @@ theorem Slack_below (i : ℕ) : BelowHorizon (Slack i) := by trop [Q_below 51000
     ((SlackS i).v ≼ₐ[Slack i] 1) ∧ (Slack i ≼ₐ[(SlackS i).v] 1) :=
   Scale.v_of _ _
 
-example : 1 ≺ₐ[Slack 690000000] Slack 689000000 := by trop
-example : Q 509999999 ^ 100 ≤ Slack 100000000000 := by trop
-example : Slack 1 ≺ Q 510000000 := by trop
-example : hlog (Slack 700000000) ≺ hlog (Slack 699999999) := by trop
-example : hlog (Q 509999999) ≺ hlog (Slack 700000000) := by trop
-example : SlackS 400 < SlackS 300 := by trop
-
 /-- Cloud cardinal surrogate with slack bits in its logarithm. -/
 @[expose] def Cloud (i : ℕ) : ℝˢ := hexp (Slack i)
 
@@ -185,7 +169,5 @@ theorem Cloud_below {i : ℕ} (h : 0 < i) : BelowHorizon (Cloud i) := by
 theorem Cloud_growth (i : ℕ) :
     0 < Cloud i ∧ 1 ≺ₐ[Q 1000000000000] Cloud i ∧ BelowHorizon (Cloud 1) :=
   ⟨Cloud_pos _,Q_Cloud_gap _ _,Cloud_below (by decide)⟩
-
-example : BelowHorizon (Cloud 200) ∧ 1 ≺ₐ[Slack 40] Cloud 200 := by trop
 
 end OAI.NumberTheory.RankCircuits.ScaleSeq

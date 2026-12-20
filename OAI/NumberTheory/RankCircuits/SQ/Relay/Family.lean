@@ -24,9 +24,6 @@ def pitchRail (k : Setup z) {A : ℝˢ} (h : k.Live A) : Rail z.G A (k.pitch A) 
   Rail.line (k.pitch_spec h).1 k.ticks h.1 (k.pitch_width A)
     (by xtrop only [h]) (by xtrop only [k.pitch_spec h]) (by xtrop)
 
-theorem pitchRail_grid {A : ℝˢ} (h : k.Live A) {m} :
-    (k.pitchRail h).grid = k.mesh A m := rfl
-
 theorem apart_cross {L H : Slot} (c : z.PoolCross L H) : L.Apart H ∧ H.Apart L := by
   have e : L.b ≤ H.a := by xtrop only [c.small]
   exact ⟨Or.inl e,Or.inr e⟩

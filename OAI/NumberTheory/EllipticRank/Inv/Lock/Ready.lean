@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Lock.State
@@ -110,11 +111,6 @@ theorem cap (ht : C.Visible t) : x.w.q.rkey (μ.port t) ≤ t.shape.vol :=
 theorem rate (ht : C.Visible t) :
     |x.w.q.rkey (μ.port t) - (μ.tag t).rate| ≤ 1 / (P.s.T : ℝ)^500 :=
   (x.sound.rate_range _ (r.port ht)).trans (r.err ht)
-
-theorem rate_low (ht : C.Visible t) :
-    -(1 / (P.s.T : ℝ)^500) ≤ (μ.tag t).rate := by
-  have nn : 0 ≤ x.w.q.rkey (μ.port t) := x.sound.rate_nn _ (r.port ht)
-  pay [nn,r.rate ht]
 
 theorem rate_high (ht : C.Visible t) :
     (μ.tag t).rate ≤ t.shape.vol + 1 / (P.s.T : ℝ)^500 := by

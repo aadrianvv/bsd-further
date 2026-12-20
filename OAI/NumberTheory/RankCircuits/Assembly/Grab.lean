@@ -23,7 +23,6 @@ def grab : V.Pt := (X.shift (-c)) ⊔ (Y ⊓ X.shift c)
 
 @[legal] theorem legal_oweCut : Legal (@oweCut _ A) := by unfold oweCut; legal
 @[legal] theorem legal_gap : Legal (@gap _ A) := by unfold gap; legal
-@[legal] theorem legal_grab : Legal (@grab _ A) := by unfold grab; legal
 
 theorem oweCut_left : X.oweCut Y c = (X ⊓ Y.shift (max c 0)).owe Y 0 := by
   unfold oweCut; flat X Y; cash

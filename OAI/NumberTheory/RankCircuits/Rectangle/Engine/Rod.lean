@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Volume
@@ -80,8 +81,6 @@ section
 variable (s : z.Rod p I J) (x y : z.vec c I)
 
 @[simp] lemma hit_zero : r.hit (0 : z.vec c I) = 0 := by standardize; exact map_zero (r c)
-@[simp] lemma hit_add : r.hit (x+y) = r.hit x + r.hit y := by
-  standardize; exact map_add (r c) x y
 @[simp] lemma hit_sub : r.hit (x-y) = r.hit x - r.hit y := by
   standardize; exact map_sub (r c) x y
 
@@ -123,7 +122,6 @@ lemma send_mono : Monotone r.send := r.adjoint.monotone_l
 lemma pull_mono : Monotone r.pull := r.adjoint.monotone_u
 
 lemma send_sup (X X') : r.send (X ⊔ X') = r.send X ⊔ r.send X' := r.adjoint.l_sup
-lemma pull_inf (Y Y') : r.pull (Y ⊓ Y') = r.pull Y ⊓ r.pull Y' := r.adjoint.u_inf
 
 variable {r}
 lemma Sends.pull (h : r.Sends X Y) : X ≤ r.pull Y := r.pull_iff.mpr h
@@ -137,11 +135,6 @@ end Rod
 
 lemma time_sends (d : z.Pulse p) (X : z.Land p I) : (z.time d).Sends X X := by
   standardize; exact fun c x => (X c).smul_mem _
-
-lemma time_natural (d : z.Pulse p) (r : z.Rod p I J) (x : z.vec c I) :
-    r.hit ((z.time d).hit x) = (z.time d).hit (r.hit x) := by
-  standardize; exact (r c).map_smul _ _
-
 
 end Params
 end OAI.NumberTheory.RankCircuits.Square

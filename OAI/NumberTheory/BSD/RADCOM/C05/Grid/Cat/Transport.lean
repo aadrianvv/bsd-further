@@ -157,15 +157,6 @@ theorem Iso.functor (h : W.Iso D V f) (d : D.Closed) (w : W.Typed D) (v : V.Type
   toHom := h.toHom.functor φ d w v
   iso n a := φ.iso_arrT (h.iso n a)
 
-theorem Stable.functor [φ.PP] {U} (u : W.Stable D U) (w : W.Typed D) :
-    (W.map φ).Stable D (fun F A => φ.cut (U F A)) where
-  le n a := φ.cut_le_fullT (u.le n a)
-  map a := by
-    rw [map_arrow, ← φ.cut_mapT]
-    · exact φ.cut_mono (u.map a)
-    · rw [(w a).src]
-      exact u.le a.srcF a.srcA
-
 theorem Cuts.map [φ.MidExact] (c : W.Cuts D) : (W.map φ).Cuts D := by
   intro F A p n m a s i
   exact ⟨φ.mono_arrT (c n m a s i).1, φ.exact_arrT (c n m a s i).2⟩
@@ -213,18 +204,8 @@ variable [C.Tensor]
 theorem Cuts.tensorLeft (c : W.Cuts D) (X : C.Ob) [Fact X.Flat] :
     (W.tensorLeft X).Cuts D := c.map X.tensorLeft
 
-theorem Stable.tensorLeft [C.Rectangle] {U} (u : W.Stable D U) (w : W.Typed D)
-    (X : C.Ob) [X.FlatCylinder] :
-    (W.tensorLeft X).Stable D (fun F A => X.full * U F A) :=
-  u.functor X.tensorLeft w
-
 theorem Cuts.tensorRight (c : W.Cuts D) (X : C.Ob) [Fact X.Flat] :
     (W.tensorRight X).Cuts D := c.map X.tensorRight
-
-theorem Stable.tensorRight [C.Rectangle] {U} (u : W.Stable D U) (w : W.Typed D)
-    (X : C.Ob) [X.FlatCylinder] :
-    (W.tensorRight X).Stable D (fun F A => U F A * X.full) :=
-  u.functor X.tensorRight w
 
 variable [C.Linear KB] [C.Compatible KB] [T.BasicLaws]
 
@@ -305,10 +286,6 @@ theorem Stacked.regular (h : W.Stacked D Z S) (d : D.Closed)
     exact ze (w i)
   · intro e a iso
     exact (h.block a).iso (fun i => iso (w i))
-
-theorem Laws.stack (s : C.StackShape ι) (d : D.Closed) (w : ∀ i, (Z i).Laws D) :
-    (stack s Z).Laws D :=
-  (stack_stacked s fun i => (w i).typed).laws d w
 
 theorem Regular.stack (s : C.StackShape ι) (d : D.Closed) (w : ∀ i, (Z i).Regular D) :
     (stack s Z).Regular D :=

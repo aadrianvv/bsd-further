@@ -69,9 +69,6 @@ instance [C.Ranked] : MetricSpace C.Arr where
 lemma eventually_par (f : C.Arr) : ∀ᶠ g in 𝓝 f, g.Par f :=
   (Metric.eventually_nhds_iff.mpr ⟨1, zero_lt_one, fun _ h ↦ par_of_dist_lt h⟩)
 
-lemma On.eventually (h : f :ₒ X ⟶ Y) : ∀ᶠ g in 𝓝 f, g :ₒ X ⟶ Y :=
-  (eventually_par f).mono fun _ e ↦ ⟨e.src.trans h.src, e.tgt.trans h.tgt⟩
-
 lemma isClosed_on (X Y : C.Ob) : IsClosed {f | f :ₒ X ⟶ Y} := by
   rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
   intro f hf

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Topology.Basic
@@ -40,16 +41,9 @@ lemma inter (hs : ContinuitySet μ s) (ht : ContinuitySet μ t) :
 lemma union (hs : ContinuitySet μ s) (ht : ContinuitySet μ t) :
     ContinuitySet μ (s ∪ t) := by simpa only [compl_inter, compl_compl] using (hs.compl.inter ht.compl).compl
 
-lemma sdiff (hs : ContinuitySet μ s) (ht : ContinuitySet μ t) :
-    ContinuitySet μ (s \ t) := hs.inter ht.compl
-
 lemma mono {ν : Measure α} (h : ContinuitySet μ s) (hle : ν ≤ μ) :
     ContinuitySet ν s :=
   ⟨h.measurableSet, nonpos_iff_eq_zero.mp ((hle _).trans_eq h.null)⟩
-
-lemma add {ν : Measure α} (h : ContinuitySet μ s) (h' : ContinuitySet ν s) :
-    ContinuitySet (μ + ν) s :=
-  ⟨h.measurableSet, by rw [Measure.add_apply, h.null, h'.null, add_zero]⟩
 
 lemma left {ν : Measure α} (h : ContinuitySet (μ + ν) s) : ContinuitySet μ s :=
   h.mono (le_add_of_nonneg_right bot_le)
@@ -61,9 +55,6 @@ end ContinuitySet
 
 namespace WeakLimit
 variable {l : Filter ι} {μ : ι → Measure α} {ν : Measure α}
-
-lemma const (l : Filter ι) (ν : Measure α) [IsFiniteMeasure ν] :
-    WeakLimit l (fun _ ↦ ν) ν := ⟨inferInstance, fun _ ↦ tendsto_const_nhds⟩
 
 lemma congr {μ' : ι → Measure α} (h : WeakLimit l μ ν) (he : μ =ᶠ[l] μ') :
     WeakLimit l μ' ν :=
@@ -91,15 +82,6 @@ lemma of_real [∀ i, IsFiniteMeasure (μ i)] [IsFiniteMeasure ν]
     WeakLimit l μ ν := by
   refine ⟨inferInstance, fun hs ↦ ?_⟩
   simpa [Measure.real, ENNReal.ofReal_toReal (measure_ne_top _ _)] using ENNReal.tendsto_ofReal (h _ hs)
-
-lemma add {μ' : ι → Measure α} {ν' : Measure α}
-    (h : WeakLimit l μ ν) (h' : WeakLimit l μ' ν') :
-    WeakLimit l (fun i ↦ μ i + μ' i) (ν + ν') := by
-  have := h.finite
-  have := h'.finite
-  refine ⟨inferInstance, fun hs ↦ ?_⟩
-  simp only [Measure.add_apply]
-  exact (h.apply hs.left).add (h'.apply hs.right)
 
 end WeakLimit
 end OAI.NumberTheory.BSD.RADCOM

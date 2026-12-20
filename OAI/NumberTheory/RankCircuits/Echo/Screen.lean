@@ -28,9 +28,6 @@ theorem Screen.ok (s : Screen z p w h) (ab : Shell p a b) :
     OK ⟨p,a,b,w,h⟩ z :=
   ⟨s.1,ab.1,ab.2.1,ab.2.2,s.2⟩
 
-theorem OK.screen {r : Aperture} (h : r.OK z) : Screen z r.p r.w r.h :=
-  ⟨h.1,h.2.2.2.2⟩
-
 theorem Screen.width (s : Screen z p w h) : z.Width w := by trop
 
 def barLength (z : Station) (h : ℝˢ) : z.G.R :=
@@ -40,11 +37,6 @@ def barLength (z : Station) (h : ℝˢ) : z.G.R :=
 
 theorem bl_nn : 0 ≤ barLength z h := by unfold barLength Scale.res'; rtrop
 theorem bl_le : barLength z h ≤ z.B := by unfold barLength Scale.res' Params.B; rtrop
-
-theorem Screen.bl (s : Screen z p w h) : barLength z h = z.G.res h := by
-  apply congrArg z.G.res; trop
-
-
 
 abbrev fieldOf (z : Station) (p : HPrime) (w h : ℝˢ) := (z.Vy w p).bar (barLength z h)
 
@@ -58,7 +50,6 @@ def focus (z : Station) (p : HPrime) (w h a b : ℝˢ) : fieldOf z p w h ⟶ₕ 
 
 @[legal] theorem legal_fieldOf : Legal (fieldOf z) := by unfold fieldOf; legal
 @[legal] theorem legal_viewer : Legal (fun r => viewer r z) := by unfold viewer; legal
-@[legal] theorem legal_focus : Legal (focus z) := by unfold focus; legal
 
 variable (r : Aperture) (z)
 
@@ -123,13 +114,6 @@ theorem dim_image_step (ab : Shell p a b) (ax : a ≤ x) (xb : x ≤ b) (U) :
 theorem chamber_dim (ab : Shell p a b) :
     ((mk p a b w h).chamber z).dim = z.G.res (h * (w * fraction p a b)) :=
   (s.ok ab).dim
-
-theorem focus_dim (ab : Shell p a b) :
-    (focus z p w h a b).range.dim = z.G.res (h * (w * fraction p a b)) := by
-  have e := viewer_dim z ⟨p,a,b,w,h⟩ ⊤
-  rw [Hom.image_top, (viewer_surj z _).range, Sub.dim_top, Hom.image_top, s.chamber_dim ab] at e
-  exact e.symm
-
 
 theorem chamber_dim_step (ab : Shell p a b) (ax : a ≤ x) (xb : x ≤ b) :
     ((mk p a b w h).chamber z).dim =

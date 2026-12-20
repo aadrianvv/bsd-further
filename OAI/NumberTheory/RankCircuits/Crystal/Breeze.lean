@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Seal
 public import OAI.NumberTheory.RankCircuits.Crystal.Forecast
@@ -32,13 +33,6 @@ variable (i : Iris E)
 @[scoped trop_trigger primePower] lemma gust_q (E p) :
     primePower (gust E p) = p.num := by standardize; rfl
 
-lemma grow_gen (x) : grow i (gen _) x = frob i x := by standardize; exact Forecast.grow_gen ..
-
 lemma grow_star_gen (x) : grow i (star (gen _)) x = bud i x := by standardize; rfl
-
-lemma frob_bijective : Function.Bijective (frob i) := by
-  constructor
-  · intro x y h; standardize with h; exact (Forecast.strain _ i).injective h
-  · intro y; standardize; exact (Forecast.strain _ i).surjective y
 
 end OAI.NumberTheory.RankCircuits.Igneous

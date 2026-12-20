@@ -33,8 +33,6 @@ theorem ticks_bounds : k.f.v ≤ (k.ticks : ℝˢ) ∧ (k.ticks : ℝˢ) ≤ k.f
   unfold ticks
   xtrop +cash
 
-theorem ticks_pos : 0 < k.ticks := by xtrop +cash
-
 /-- Step for radius A. -/
 def pitch (A : ℝˢ) := A / k.ticks
 
@@ -59,10 +57,6 @@ theorem mesh_spec (ha : k.Live A) {ma} :
   unfold mesh
   convert Grain.line_mesh (k.pitch_spec ha).1.le using 1
   xtrop +cash only [k.pitch_width A]
-
-theorem mesh_card {ma} : k.f.Mod (k.mesh A ma).card := by
-  have c : ((k.mesh A ma).card : ℝˢ) ≤ (↑(2*k.ticks):ℝˢ) + 1 := Grain.line_card
-  xtrop +cash only [c]
 
 theorem zero_mesh {ma} : (0 : ℝˢ) ∈ k.mesh A ma :=
   Grain.line_mem.mpr ⟨k.ticks, by xtrop +cash, by rw [pitch_width, neg_add_cancel]⟩

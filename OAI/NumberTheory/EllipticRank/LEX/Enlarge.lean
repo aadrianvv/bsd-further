@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Start
@@ -106,10 +107,6 @@ end
 
 lemma ext (r : τ.roots = σ.roots) (l : τ.rows = σ.rows)
     (e : τ.earned = σ.earned) : τ = σ := by cases τ; cases σ; congr
-
-lemma enlarge_eq (r : s ⊆ τ.roots) : τ.enlarge s = τ := by
-  classical
-  exact ext (by rw [roots_enlarge,Finset.union_eq_left.mpr r]) rfl rfl
 
 lemma enlarge_union [DecidableEq E.Root] (τ : E.Trace) (s t) :
     τ.enlarge (s ∪ t) = (τ.enlarge s).enlarge t :=

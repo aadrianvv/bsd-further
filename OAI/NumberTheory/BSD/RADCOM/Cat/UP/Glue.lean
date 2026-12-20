@@ -175,17 +175,6 @@ theorem cut_iff [G.PP] (h : Glue z C l m n)
   rw [e] at d
   exact ⟨fun p => n.cut_of s (d.trans p.transport),fun p => m.cut_of t (d.symm.trans p.transport)⟩
 
-theorem cut [G.PP] (h : Glue z C l m n) (A : ∀ w, (C w).Cut) :
-    n.cut A = m.cut (fun i => (l i).cut (fun j => A (z i j))) := by
-  apply (n.cut_restrict A).unique
-  refine (h.cut_iff ?_).mp (m.cut_self ?_)
-  · filter_upwards [h.src] with i e
-    exact ((l i).cut_restrict (fun j => A (z i j))).congr
-      (e.mono fun j hx => by rw [hx])
-  · filter_upwards [h.mid] with i e
-    rw [← e]
-    exact ((l i).cut_restrict _).le_full
-
 theorem zero : Glue z C (fun _ => 0 : ∀ i, (F i).UPLink) (0 : G.UPLink) 0 := by
   obtain ⟨n,h,p⟩ := exists_flat (l := fun i => (0 : (F i).UPLink)) (m := (0 : G.UPLink))
     (X := fun _ => 0) (.of_forall fun _ => .of_forall fun _ => rfl) (.of_forall fun _ => rfl)

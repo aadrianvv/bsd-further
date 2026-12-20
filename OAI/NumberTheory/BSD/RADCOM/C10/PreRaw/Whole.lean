@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Engine
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
@@ -105,11 +106,6 @@ theorem packs_same (y : E.Φ.Link) {c : C → E.Mode} (hc : ∀ i, (c i).IsH) (t
   | blank => exact E.seated.H_zero
   | H => exact Pack.Same.refl _
   | V => exact False.elim h
-
-theorem packs_out [Nonempty C] {y : E.Φ.Link} {u}
-    (hu : E.S.Vis C y u) (t) :
-    (E.packs y (0 : C → E.Mode) t).Wit u :=
-  (E.seated.out hu).shift _
 
 theorem packs_wit [Nonempty C] [Nonempty A] {y : E.Φ.Link}
     {a : A ↪ C} {c : C → E.Mode} (hc : ∀ i, (c i).IsH) {x} (hx : E.At a c x)

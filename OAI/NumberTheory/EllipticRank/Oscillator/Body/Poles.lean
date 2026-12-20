@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ramp.Parallel
 
@@ -37,8 +38,6 @@ theorem Poles.left (h : Poles u v) : Split u v u := by
 
 theorem Split.flip (h : Split u v x) : Split v u x :=
   ⟨h.poles.symm, (add_comm ..).trans h.score⟩
-
-theorem Poles.right (h : Poles u v) : Split u v v := h.symm.left.flip
 
 theorem Split.smul (h : Split u v x) (a : g.R) : Split u v (a • x) :=
   ⟨h.poles, by rw [smul_pair, smul_pair,← mul_add,h.score,mul_zero]⟩

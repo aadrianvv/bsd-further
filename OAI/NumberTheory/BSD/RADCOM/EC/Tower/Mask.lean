@@ -53,15 +53,6 @@ theorem Graded.rowsOn_eq_colsOn (h : A.Graded K c d) (s : Set C) :
   · simp [rowsOn_apply, colsOn_apply, p]
   · simp [rowsOn_apply, colsOn_apply, h.color p]
 
-theorem colored_iff_masks :
-    A.Colored c d ↔ ∀ a, A.rowsOn (c ⁻¹' {a}) = A.colsOn (d ⁻¹' {a}) := by
-  refine ⟨fun h _ => h.rowsOn_eq_colsOn _, fun h => ⟨?_, fun _ _ => trivial⟩⟩
-  intro i j p
-  have p' : A.colsOn (d ⁻¹' {c i}) i j ≠ 0 := by
-    rw [← h, rowsOn_ne_zero_iff]
-    exact ⟨rfl, p⟩
-  exact Eq.symm ((colsOn_ne_zero_iff ..).mp p').1
-
 theorem Graded.rowsOn [ZeroMemClass S ℍ] (h : A.Graded K c d) (s : Set ι) :
     (A.rowsOn s).Graded K c d := by
   refine ⟨fun _ _ p => h.color ((rowsOn_ne_zero_iff ..).mp p).2, fun i j => ?_⟩
@@ -82,11 +73,6 @@ theorem Graded.colsOn [ZeroMemClass S ℍ] (h : A.Graded K c d) (s : Set κ) :
 theorem Graded.rowsOn_mul_eq (h : A.Graded K c d) (B : QMat κ γ) (s : Set C) :
     (A * B).rowsOn (c ⁻¹' s) = A * B.rowsOn (d ⁻¹' s) := by
   rw [rowsOn_mul, h.rowsOn_eq_colsOn, mul_rowsOn]
-
-theorem Graded.colsOn_mul_eq {B : QMat κ γ} (h : B.Graded K d e)
-    (A : QMat ι κ) (s : Set C) :
-    (A * B).colsOn (e ⁻¹' s) = A.colsOn (d ⁻¹' s) * B := by
-  rw [colsOn_mul, ← h.rowsOn_eq_colsOn, mul_rowsOn]
 
 end QMat
 
@@ -116,17 +102,6 @@ theorem sum_onSet [Fintype C] (h : A.Graded K c) : ∑ a, A.onSet (c ⁻¹' {a})
 theorem add_onSet_bool {K : Bool → S} {c : ι → Bool} (h : A.Graded K c) :
     A.onSet (c ⁻¹' {false}) + A.onSet (c ⁻¹' {true}) = A := by
   simpa only [Fintype.sum_bool, add_comm] using h.sum_onSet
-
-theorem onSet_add_onSet_compl (h : A.Graded K c) (s : Set C) :
-    A.onSet (c ⁻¹' s) + A.onSet (c ⁻¹' sᶜ) = A := by
-  apply ext
-  rw [mat_add, h.onSet_eq_rowsOn, h.onSet_eq_rowsOn]
-  exact A.mat.rowsOn_add_rowsOn_compl _
-
-theorem onSet_le (h : A.Graded K c) (h0 : 0 ≤ A) (s : Set C) :
-    A.onSet (c ⁻¹' s) ≤ A := by
-  conv_rhs => rw [← h.onSet_add_onSet_compl s]
-  exact le_add_of_nonneg_right (onSet_nonneg _ h0)
 
 end Graded
 

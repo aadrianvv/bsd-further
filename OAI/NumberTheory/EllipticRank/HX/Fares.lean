@@ -15,9 +15,6 @@ variable {w : ∀ {A}, C.Zone A → G.R}
 variable (hw : IsWeight (@w))
 include hw
 
-theorem ker_le (U : C.Zone A) (f : kx.Arr A B) : w (U.ker f) ≤ w U :=
-  (le_add_of_nonneg_right (hw.nonneg _)).trans (hw.grade U f)
-
 theorem grade_whereIn (U : C.Zone A) (f : kx.Arr A B) (V : C.Zone B) :
     w (U.whereIn f V) + w (U.image f ⊔ V) ≤ w U + w V := by
   let g := f.comp (Knobs.fst A B) - Knobs.snd A B
@@ -34,10 +31,6 @@ theorem grade_whereIn (U : C.Zone A) (f : kx.Arr A B) (V : C.Zone B) :
   refine le_trans (add_le_add ?_ le_rfl) (hw.grade _ g)
   exact hw.image_le _ (Knobs.fst A B)
 
-theorem whereIn_le (U : C.Zone A) (f : kx.Arr A B) (V : C.Zone B) :
-    w (U.whereIn f V) ≤ w U + w V :=
-  (le_add_of_nonneg_right (hw.nonneg _)).trans (hw.grade_whereIn U f V)
-
 theorem submod (U V : C.Zone A) :
     w (U ⊓ V) + w (U ⊔ V) ≤ w U + w V := by
   have e : U ⊓ V = U.whereIn (Knobs.id A) V := by ext; simp
@@ -50,11 +43,6 @@ theorem inf_le (U V : C.Zone A) : w (U ⊓ V) ≤ w U + w V :=
 
 theorem sup_le (U V : C.Zone A) : w (U ⊔ V) ≤ w U + w V :=
   (le_add_of_nonneg_left (hw.nonneg _)).trans (hw.submod U V)
-
-theorem image_zero {U : C.Zone A} (hu : w U = 0) (f : kx.Arr A B) :
-    w (U.image f) = 0 := (hw.nonneg _).antisymm' ((hw.image_le ..).trans_eq hu)
-theorem ker_zero {U : C.Zone A} (hu : w U = 0) (f : kx.Arr A B) :
-    w (U.ker f) = 0 := (hw.nonneg _).antisymm' ((hw.ker_le ..).trans_eq hu)
 
 theorem prod_zero {U : C.Zone A} {V : C.Zone B} (hu : w U = 0) (hv : w V = 0) :
     w (U.prod V) = 0 := by rw [hw.prod,hu,hv,add_zero]

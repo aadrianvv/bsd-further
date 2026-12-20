@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Wave
@@ -74,10 +75,6 @@ lemma biscale_add_add (x' y' : ℝ) :
 
 @[simp] lemma biscale_zero_zero : w.biscale 0 0 = w := by apply Wave.ext <;> simp
 
-lemma biscale_self :
-    w.biscale x x = w.scale (Real.exp x) := by
-  apply Wave.ext <;> simp [max_eq_right (Real.exp_pos _).le, add_self_div_two]
-
 @[simp] lemma scale_one : w.scale 1 = w := by apply Wave.ext <;> simp
 
 end Wave
@@ -118,10 +115,6 @@ lemma biscale_eq (G : QGroup) :
 @[simp] lemma comass_biscale : (p.biscale x y).comass = Real.exp x * p.comass := by
   induction p <;> simp [*, mul_add]
 
-lemma profile_biscale (G : QGroup) :
-    (p.biscale x y).profile G = ((p.profile G).rt (Z.tau (x-y))).scale (Real.exp y) := by
-  rw [p.biscale_eq x y G, profile_scale, profile_rt]
-
 lemma star_biscale :
     star (p.biscale x y) = (star p).biscale y x := by
   induction p <;> simp [*, Wave.star_biscale]
@@ -131,9 +124,6 @@ lemma biscale_add_add (x' y' : ℝ) :
   induction p <;> simp [*, Wave.biscale_add_add]
 
 @[simp] lemma biscale_zero_zero : p.biscale 0 0 = p := by induction p <;> simp [*]
-
-lemma biscale_self : p.biscale x x = p.scale (Real.exp x) := by
-  induction p <;> simp [*, Wave.biscale_self]
 
 @[simp] lemma scale_one : p.scale 1 = p := by induction p <;> simp [*]
 

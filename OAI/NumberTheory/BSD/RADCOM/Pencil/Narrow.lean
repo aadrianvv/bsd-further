@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.NarrowLinear
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Sound
@@ -79,20 +80,8 @@ theorem Linear.narrow [C.Linear KB] (hl : F.Linear) (h : F.All P) : (F.narrow P)
 
 variable [T.BasicLaws]
 
-theorem Act.narrow (hf : F.Act) (h : F.All P) : (F.narrow P).Act :=
-  (push_act (C.narrowIncl P) (all_dom ..)).mp (h.push_narrow.act_congr hf rfl rfl)
-
-theorem Lex.narrow (hf : F.Lex) (h : F.All P) : (F.narrow P).Lex :=
-  (push_lex (C.narrowIncl P) (all_dom ..)).mp (h.push_narrow.lex_congr hf rfl rfl)
-
 theorem Ex.narrow (hf : F.Ex) (h : F.All P) : (F.narrow P).Ex :=
   (push_ex (C.narrowIncl P) (all_dom ..)).mp (h.push_narrow.ex_congr hf rfl rfl)
-
-theorem RawLex.narrow (hf : F.RawLex) (h : F.All P) : (F.narrow P).RawLex :=
-  (push_rawLex (C.narrowIncl P) (all_dom ..)).mp (h.push_narrow.rawLex_congr hf rfl rfl)
-
-theorem RawEx.narrow (hf : F.RawEx) (h : F.All P) : (F.narrow P).RawEx :=
-  (push_rawEx (C.narrowIncl P) (all_dom ..)).mp (h.push_narrow.rawEx_congr hf rfl rfl)
 
 variable [C.Linear KB]
 

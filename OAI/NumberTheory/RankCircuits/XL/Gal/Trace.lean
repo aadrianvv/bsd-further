@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Gauge
@@ -86,20 +87,6 @@ lemma entry10 (V : Packet a) (g : GQ) :
 lemma entry01 (V : Packet a) (g : GQ) :
     V.rho g 0 1 = (V.rho (g*a.h) 0 0 - V.rho g 0 0 * V.rho a.h 0 0) * (V.rho a.h 1 0)⁻¹ := by
   rw [← entry_cross, mul_assoc, mul_inv_cancel₀ V.lower, mul_one]
-
-theorem ext_tr {V W : Packet a} (h : ∀ g, V.tr g = W.tr g) : V = W := by
-  have h00 (g) : V.rho g 0 0 = W.rho g 0 0 := by rw [entry00, entry00, h, h]
-  have h10 (g) : V.rho g 1 0 = W.rho g 1 0 := by rw [entry10, entry10, h00, h00, h00]
-  apply ext
-  intro g
-  ext i j
-  fin_cases i <;> fin_cases j
-  · exact h00 _
-  · change V.rho g 0 1 = W.rho g 0 1
-    rw [entry01, entry01, h00, h00, h00, h10]
-  · exact h10 _
-  · change V.rho g 1 1 = W.rho g 1 1
-    rw [entry11, entry11, h, h00]
 
 /-- Trace generation of matrix entries on finite samples. -/
 theorem trace_gen [Finite ι] (z : ι → Packet a)

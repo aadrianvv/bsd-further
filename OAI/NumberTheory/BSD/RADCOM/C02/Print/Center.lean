@@ -23,10 +23,6 @@ theorem _root_.OAI.NumberTheory.BSD.RADCOM.Stamp.SeqClose.near_left {R : I → T
     (h : SeqClose S x y r) : Near S.u x :=
   .centered ((h _ (lt_add_one _)).mono fun _ hi => hi.fwd.left)
 
-theorem _root_.OAI.NumberTheory.BSD.RADCOM.Stamp.SeqClose.near_right {R : I → Type} {x y : ∀ i, Gen K (R i)}
-    (h : SeqClose S x y r) : Near S.u y :=
-  .centered ((h _ (lt_add_one _)).mono fun _ hi => hi.fwd.right)
-
 attribute [local instance] na_full
 
 namespace Table

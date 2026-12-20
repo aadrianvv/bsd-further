@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -49,9 +50,6 @@ theorem Ready.stingy (h : R.Ready x F) (f : F.box c) (k : R.Cap c)
     rw [pulse_eq] at p
     trop -triggers only [p,e]
 
-
-theorem Ready.still (h : R.Ready x F) (f : F.box c) (k : R.Cap c) : R.Stingy x F 1 :=
-  h.stingy f k le_rfl R.high.2.1
 
 theorem Stingy.move (h : R.Stingy x F w) {u : C.Line} (a : C.Works u) :
     R.Stingy x ((C.play S.s u).move F) w where

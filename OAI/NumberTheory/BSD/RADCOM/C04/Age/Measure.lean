@@ -22,12 +22,6 @@ lemma ae_u_ne (B : Box) (a : ι → ℝ) (t : ℝ) : ∀ᵐ r ∂law B a, r.u �
   exact Measure.quasiMeasurePreserving_snd.ae
     (Measure.quasiMeasurePreserving_fst.ae (ae_neq _ t))
 
-lemma ae_y_ne (B : Box) (a : ι → ℝ) (i : ι) (t : ℝ) : ∀ᵐ r ∂law B a, r.y i ≠ t := by
-  unfold law Band.oc
-  exact Measure.quasiMeasurePreserving_snd.ae
-    (Measure.quasiMeasurePreserving_snd.ae (Jet.ae_axis_ne a i t))
-
-
 lemma law_restrict (h : A ≤ B) (a : ι → ℝ) :
     (law B a).restrict {r | r.x ∈ A.oc ∧ r.u ∈ Ioc 0 A.h} = law A a := by
   have eq : {r : Age ι | r.x ∈ A.oc ∧ r.u ∈ Ioc 0 A.h} =
@@ -88,14 +82,6 @@ lemma law_real_Ioc {x₁ x₂ u₁ u₂ : ℝ} {y₁ y₂ : ι → ℝ} (ha : �
   rw [law_real B a _ _ (fun i => Ioc (y₁ i) (y₂ i)), Band.oc,
     vol_Ioc hx hX, vol_Ioc hu hU]
   simp_rw [uniform_real_Ioc (ha _) (hy _) (hY _)]
-
-lemma law_real_rectangle {b : ι → ℝ} (h : A ≤ B) (hb : 0 ≤ b) (hle : b ≤ a) :
-    (law B a).real (rectangle A b) = A.mass * ∏ i, b i / a i := by
-  unfold rectangle Band.oc
-  rw [law_real_Ioc (y₁ := fun _ => 0) (hb.trans hle) A.lo_lt_hi.le (Ioc_subset_Ioc h.1.1 h.1.2)
-    A.h_nonneg (Ioc_subset_Ioc le_rfl h.2) hb (fun i => Ioc_subset_Ioc le_rfl (hle i))]
-  simp [Box.mass, Band.ell, mul_comm]
-
 
 lemma map_div {a : ℝ} (ha : 0 ≤ a) :
     (volume.restrict (Ioc 0 a)).map (fun t => t / a) =

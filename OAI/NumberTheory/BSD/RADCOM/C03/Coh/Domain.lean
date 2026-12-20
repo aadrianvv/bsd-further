@@ -60,10 +60,6 @@ theorem rational : W.Rational A B p :=
   ⟨b.right, i.right, b.on_extension i,
     (b.right.plus i.right).reg_of_eq (by wt) (b.eta_im_pair i)⟩
 
-theorem im_pair_le :
-    ((W.incl C A).pair (W.lift C B p)).im ≤ W.sat (A ⊞ B) p.graph :=
-  (b.rational i).graph.le_sat (by wt) (b.eta_im_pair i).le
-
 theorem pole_le : W.pole A B p ≤ W.d A - W.d C := by
   rw [pole]
   apply sub_le_sub_left
@@ -180,9 +176,6 @@ end Rational
 theorem Integral.pole_zero (i : W.Integral A B p) : W.pole A B p = 0 :=
   i.rational.pole_zero_iff.mpr i
 
-theorem Integral.domain_eq (i : W.Integral A B p) : W.domain A B p = A :=
-  i.rational.below.antisymm ((i.rational.integral_iff i.left.below).mp i)
-
 namespace Below
 variable (b : W.Below C A) (i : W.Integral C B p)
 include b i
@@ -201,10 +194,6 @@ theorem domain_eq (s : W.Saturated (A ⊞ B) ((W.incl C A).pair (W.lift C B p)).
     W.d_im (show _ = C by wt) (b.mono_incl.pair_left _)]
 
 end Below
-
-theorem rational_iff :
-    W.Rational A B p ↔ ∃ C, W.Below C A ∧ W.Integral C B p :=
-  ⟨fun h => ⟨_, h.below, h.integral⟩, fun ⟨_, b, i⟩ => b.rational i⟩
 
 /-! ## Precomposition, composition, and pole bound -/
 
@@ -308,9 +297,6 @@ theorem pole_add (k : W.Rational A B q) :
   apply le_trans _ (h.pole_shrink k.below)
   rw [g.pole_eq]
   exact g.below.pole_le (g.integral.add (k.integral.shrink g.below))
-
-theorem sub (k : W.Rational A B q) : W.Rational A B (p - q) :=
-  h.add k.neg
 
 end Rational
 end OAI.NumberTheory.BSD.RADCOM.Coh

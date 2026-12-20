@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Basic
@@ -165,38 +166,6 @@ theorem cloud_exists (B : Board D K) (hu : u.toFilter ≤ atTop) :
 
 namespace Cloud
 variable (C : Cloud B u)
-
-lemma nonnull (s : Sample B u v) (A : Set (B.Packet v)) (hA : A ∈ s.f) :
-    0 < (C.mean v).avg (({s | A ∈ s.f} : Set (Sample B u v)).indicator (fun _ => 1)) := by
-  let U := ({s | A ∈ s.f} : Set (Sample B u v))
-  rw [← (C.tendsto_mean (v := v) (g := A.indicator (fun _ => 1)) ?_
-    (h := U.indicator (fun _ => 1)) ?_).limUnder_eq]
-  · exact s.nonnull A hA
-  · refine ⟨1, .of_forall fun t p => ?_⟩
-    by_cases hi : (⟨t,p⟩ : B.Packet v) ∈ A <;> simp [hi]
-  · intro y
-    refine tendsto_const_nhds.congr' ?_
-    by_cases h : y ∈ U
-    · rw [Set.indicator_of_mem h]
-      exact (show ∀ᶠ i in y.f.toFilter, i ∈ A from h).mono fun i hi => by simp [hi]
-    · rw [Set.indicator_of_notMem h]
-      exact (show ∀ᶠ i in y.f.toFilter, i ∉ A from
-        Ultrafilter.compl_mem_iff_notMem.mpr h).mono fun i hi => by simp [hi]
-
-lemma pos_of_pos (g : Sample B u v → ℝ) (hb : Mean.Bounded g) (hn : ∀ s, 0 ≤ g s)
-    (s : Sample B u v) (A : Set (B.Packet v)) (hA : A ∈ s.f) {ε : ℝ} (hε : 0 < ε)
-    (h : ∀ y : Sample B u v, A ∈ y.f → ε ≤ g y) :
-    0 < (C.mean v).avg g := by
-  let U := ({y | A ∈ y.f} : Set (Sample B u v))
-  have b : Mean.Bounded (U.indicator (fun _ => (1:ℝ))) :=
-    ⟨1, fun y => by by_cases hy : y ∈ U <;> simp [hy]⟩
-  refine (mul_pos hε (C.nonnull s A hA)).trans_le ?_
-  rw [← Mean.const_mul]
-  refine (C.mean v).mono (b.const_mul ε) hb fun y => ?_
-  change ε * U.indicator (fun _ => (1:ℝ)) y ≤ _
-  by_cases hy : y ∈ U
-  · simpa [Set.indicator_of_mem hy] using h y hy
-  · simpa [Set.indicator_of_notMem hy] using hn y
 
 end Cloud
 end OAI.NumberTheory.BSD.RADCOM.TPM

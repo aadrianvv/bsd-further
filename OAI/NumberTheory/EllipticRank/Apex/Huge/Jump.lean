@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Huge.Plan
 
@@ -122,8 +123,6 @@ theorem good : Good e T.fuel Z where
         exact Finset.sum_le_sum fun k _ => T.claim k
 
 end Target
-
-theorem exists_good (Z) (T : Target e Z) : ∃ Y, Good e Y Z := ⟨_, T.good⟩
 
 end Huge
 end OAI.NumberTheory.EllipticRank.Apex

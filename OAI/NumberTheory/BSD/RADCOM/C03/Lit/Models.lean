@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.LocalOps
 import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Approx
@@ -91,10 +92,6 @@ lemma shrink (hm : Models S h c A B) {R : Zone r} (le : R ≤ S) :
     Models R h c A B :=
   ⟨hm.gl,hm.loc,fun v hv => hm.err v (le hv)⟩
 
-lemma down (hm : Models S h c A B) {t : ℝ} (le : t ≤ h) :
-    Models S t c A B :=
-  ⟨hm.gl,hm.loc,fun v hv => (hm.err v hv).mono (by gcongr)⟩
-
 lemma mono (hm : Models S h c A B) (le : c ≤ d) :
     Models S h d A B :=
   ⟨hm.gl,hm.loc.mono le,fun v hv => (hm.err v hv).mono (by gcongr)⟩
@@ -123,17 +120,6 @@ lemma comp {P Q : Z.Mat X} (hm : Models S h c A B) (hm' : Models S h d P Q)
     exact ent_comp (hm.err v hv) (hm'.low hh v hv) hm.gl.src
   · rw [add_sub_assoc]
     exact ent_comp (hm.loc.low_all v) (hm'.err v hv) hm.gl.src
-
-lemma ten {P Q : Z.Mat T} (hm : Models S h c A B) (hm' : Models S h d P Q)
-    (hh : 0 ≤ h) :
-    Models S h (c+d) (A.ten P) (B.ten Q) := by
-  refine ⟨hm.gl.ten hm'.gl, hm.loc.ten hm'.loc, fun v hv => ?_⟩
-  rw [← sub_add_sub_cancel (A.ten P) (B.ten P), ← sub_ten, ← ten_sub]
-  apply ent_add
-  · rw [add_sub_right_comm]
-    exact ent_ten (hm.err v hv) (hm'.low hh v hv)
-  · rw [add_sub_assoc]
-    exact ent_ten (hm.loc.low_all v) (hm'.err v hv)
 
 end Models
 end Mold.Mat

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
@@ -60,15 +61,6 @@ theorem sum_primesOC {x y : ℝ} (h : x ≤ y) :
   rw [primesOC, Finset.sum_sdiff_eq_sub]
   · rw [W_eq_sum, W_eq_sum]
   · exact fun p hp => mem_primesLE.mpr ((mem_primesLE.mp hp).trans h)
-
-theorem W_mono : Monotone W := by
-  intro x y h
-  rw [← sub_nonneg, ← sum_primesOC h]
-  exact Finset.sum_nonneg fun p _ => (logp_pos p).le
-
-theorem W_nonneg (x : ℝ) : 0 ≤ W x := by
-  rw [W_eq_sum]
-  exact Finset.sum_nonneg fun p _ => (logp_pos p).le
 
 open scoped Topology
 

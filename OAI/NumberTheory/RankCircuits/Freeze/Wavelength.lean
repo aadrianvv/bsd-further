@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Badge
@@ -36,8 +37,6 @@ theorem floor_rate : floorRate z.E R.vt = R.burner.baseHeat := by
 theorem gilt : Gilt z.E R.vt R.burner.c R.burner.eta := by
   have e := Gilt.level (E:=z.E) (r:=duetRow R.C.duet 1)
   rw [duetRow_level,duetRow_false] at e; exact e
-
-def tone (v : Pole) (T : Pick z.E) := pickup R.vt (pound R.burner.c v) T
 
 def fizz (s) (v) (T) :=
   Loss.owe (z.poolAct s (pickup R.vt v T)) 0

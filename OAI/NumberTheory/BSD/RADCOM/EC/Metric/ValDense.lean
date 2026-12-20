@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Dense
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.PowX
@@ -37,9 +38,5 @@ theorem dense_val (V : ValuationSubring K) : (E.X V).Dense Set.univ := by
   dsimp only
   rw [value_ofValue, Proj.map_affine]
   rfl
-
-theorem dense_powX_val (V : ValuationSubring K) {ι : Type} (c : ι → Color) :
-    (E.powX V c).Dense Set.univ :=
-  (Dense.pi fun i => ((c i).curve E).dense_val V).mono (Set.subset_univ _)
 
 end OAI.NumberTheory.BSD.RADCOM.Curve

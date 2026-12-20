@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality (Rich). -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Iso
@@ -76,11 +77,6 @@ theorem clip (X : V.Pt) (a : g.R) : L (X.clip a) ≤ L X := by
   unfold Pt.clip
   cash
 
-theorem sort_shifted (X Y : V.Pt) (a : g.R) :
-    L (X ⊓ Y.shift a) + L (X.shift (-a) ⊔ Y) ≤ L X + L Y := by
-  rw [← L.shift (_ ⊔ _) a,show (X.shift (-a) ⊔ Y).shift a = X ⊔ Y.shift a by flat X Y; cash]
-  simpa using L.sort X (Y.shift a)
-
 /-! ## Operations -/
 
 def nil (V : A.Obj) : Loss V :=
@@ -126,10 +122,6 @@ instance : AddCommMonoid (Loss V) where
     (∑ i ∈ s, f i) X = ∑ i ∈ s, f i X := by
   classical induction s using Finset.induction_on <;> simp_all
 
-@[legal] theorem legal_zero : Legal (fun v : A.Obj => (0 : Loss v)) := by
-  change Legal (@nil _ A)
-  legal_intro I v hv
-  apply plot <;> dsimp only [nil] <;> rich
 @[legal] theorem legal_add : Legal (fun (v : A.Obj) (l m : Loss v) => l + m) := by
   change Legal (@plus _ A)
   legal_intro I v hv l hl m hm
@@ -152,11 +144,6 @@ def pull (i : U.Iso V) : Loss U where
   zero := by simp
 
 @[simp] theorem pull_apply (i : U.Iso V) (X) : L.pull i X = L (i X) := rfl
-
-@[legal] theorem legal_pull :
-    Legal (fun (v : A.Obj) (l : Loss v) (u : B.Obj) (i : u.Iso v) => l.pull i) := by
-  legal_intro I v hv l hl u hu i hi
-  apply plot <;> dsimp only [pull] <;> rich
 
 /-- Positive-part displacement charge. Offset is clamped to ≤0. -/
 def owe (i : V.Aut) (a : g.R) : Loss V where

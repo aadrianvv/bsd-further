@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Diagonal
@@ -203,22 +204,6 @@ lemma Light.gauss_lt (hx : Light x) (hv : IsNonarchimedean v) (b : ℝ) :
   obtain ⟨i,hi⟩ := (hx.peak hv).attain
   exact ⟨fun h j => ((hx.peak hv).upper j).trans_lt h,
     fun h => hi.symm.trans_lt (h i)⟩
-
-lemma Reads.gauss_bound {N : ℕ} [NeZero N] {s} (h : Reads N x s) (hx : Light x)
-    (hv : IsNonarchimedean v) (b : ℝ) :
-    gaussV v x ≤ b ↔ ∀ i, v (s.coeff i) ≤ b := by
-  rw [hx.gauss_le hv]
-  constructor
-  · intro h' i
-    simpa only [h.coeff] using h' (expn N i)
-  · intro h' i
-    rw [h]
-    by_cases hi : i ∈ Set.range (expn N)
-    · obtain ⟨n,rfl⟩ := hi
-      rw [widen_coeff]
-      exact h' n
-    rw [widen_out _ hi, map_zero]
-    exact (v.nonneg _).trans (h' 0)
 
 /-- Transport whenever coefficients are matched in magnitude both ways. -/
 lemma gauss_match {u : AbsoluteValue ℂ ℝ}

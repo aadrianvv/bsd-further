@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Entries
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Color
@@ -36,13 +37,6 @@ lemma Primitive.ne (h : v.Primitive) : v ≠ 0 := by
 lemma Primitive.neg (h : v.Primitive) : (-v).Primitive := by
   obtain ⟨w, hw, e⟩ := h.exists_section
   exact ⟨h.int.neg, -w, hw.neg, by simp [e]⟩
-
-lemma Primitive.pick {s : Finset ι} (h : v.Primitive) (hv : v.Cols s) :
-    (v * (pick s).adj).Primitive := by
-  obtain ⟨w, hw, e⟩ := h.exists_section
-  have he := entriesIn_pick qInt s
-  refine ⟨h.int.mul he.adj, QMat.pick s * w, he.mul hw, ?_⟩
-  rw [← mul_assoc, mul_assoc v, adj_mul_pick, hv.mul_diagId, e]
 
 lemma Primitive.mem_of_scalar (h : v.Primitive) {c : ℍ}
     (h' : (scalar c * v).EntriesIn qInt) : c ∈ qInt := by

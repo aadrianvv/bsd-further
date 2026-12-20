@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Geom.GradeFlag
@@ -78,16 +79,6 @@ variable [C.Complete] [D.Complete]
 theorem via : ViaEmbed c w.cut (w.flagTo t.total : s.total.Flag → t.total.Flag) :=
   g.via_flagTo h.src h.tgt
 
-theorem via_part (i : ι) :
-    ViaEmbed c (p i).cut ((p i).flagTo (t.part i) : (s.part i).Flag → (t.part i).Flag) :=
-  g.via_flagTo (h.part_src i) (h.part_tgt i)
-
-theorem flag_box (x : ∀ i, (s.part i).Flag) :
-    w.flagTo t.total (s.boxFlag x) = t.boxFlag (fun i => (p i).flagTo (t.part i) (x i)) :=
-  atCut_ext fun r => by
-    rw [(h.via g).cut, Stack.atCut_boxFlag, Stack.atCut_boxFlag, h.cut_box]
-    exact congrArg _ (funext fun i => ((h.via_part g i).cut (x i) r).symm)
-
 theorem flag_charge (r : ι → ℝ) :
     w.flagTo t.total (s.chargeFlag r) = t.chargeFlag r :=
   atCut_ext fun a => by
@@ -95,12 +86,6 @@ theorem flag_charge (r : ι → ℝ) :
 
 
 variable (x : s.total.Flag)
-
-theorem flag_grade [LinearOrder ι] (i : ι) :
-    (p i).flagTo (t.part i) (s.gradeFlag x i) = t.gradeFlag (w.flagTo t.total x) i :=
-  atCut_ext fun r => by
-    rw [(h.via_part g i).cut, Stack.atCut_gradeFlag, Stack.atCut_gradeFlag,
-      (h.via g).cut, h.cut_gradeCut]
 
 theorem flag_graded [LinearOrder ι] :
     w.flagTo t.total (s.gradedFlag x) = t.gradedFlag (w.flagTo t.total x) :=

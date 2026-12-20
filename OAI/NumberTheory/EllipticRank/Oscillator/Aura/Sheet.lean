@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Aura.Twist
 
@@ -44,10 +45,6 @@ theorem shade_eq (x : WideArrow X) :
   congr 2
   standardize
   simp
-
-theorem glint_nil :
-    q.glint (kernelOf (nilRead (Packet E))) = opack (fun _ => blank E) := by
-  rw [← q.gold.blank]; standardize; rfl
 
 /-- Chip table for one sample of a channel. -/
 @[internal] def roll (K : PipeKey E) (j : ℕˢ) : SongChip E :=

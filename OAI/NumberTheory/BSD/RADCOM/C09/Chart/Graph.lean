@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Structural.Plus
@@ -38,7 +39,6 @@ def ac : G.Arr :=
   (A.plusAssoc C B).inv ⊚ (A.id ⊞ B.plusSwap C) ⊚ A.plusAssoc B C
 
 lemma src_ac : (ac A B C).src = (A ⊞ B) ⊞ C := by unfold ac; wt
-lemma tgt_ac : (ac A B C).tgt = (A ⊞ C) ⊞ B := by unfold ac; wt
 
 lemma ac_zip (x y z) : ac A B C (zip A B C x y z) = zip A C B x z y := by
   rwₒ [ac, comp_apply, comp_apply, zip, plusAssoc_zip,
@@ -293,22 +293,6 @@ lemma comp_aux (hc : c.Law) (hf : c.Rational A B f) (hg : c.Rational B C g) :
   refine ⟨⟨hf.ok_src, hg.ok_tgt, hg.on.comp hf.on, j.1⟩, ?_⟩
   rw [← m.eq hi, Law.triple] at h
   linear_combination h + j.2.2
-
-theorem pair (hf : c.Rational A B f) (hc : c.Law) (hg : c.Rational A C g) :
-    c.Rational A (S.plus B C) (f.pair g) :=
-  (pair_aux hc hf hg).1
-
-theorem pole_pair (hf : c.Rational A B f) (hc : c.Law) (hg : c.Rational A C g) :
-    c.pole A (S.plus B C) (f.pair g) ≤ c.pole A B f + c.pole A C g :=
-  (pair_aux hc hf hg).2
-
-theorem copair (hf : c.Rational A C f) (hc : c.Law) (hg : c.Rational B C g) :
-    c.Rational (S.plus A B) C (f.copair g) :=
-  (copair_aux hc hf hg).1
-
-theorem pole_copair (hf : c.Rational A C f) (hc : c.Law) (hg : c.Rational B C g) :
-    c.pole (S.plus A B) C (f.copair g) ≤ c.pole A C f + c.pole B C g :=
-  (copair_aux hc hf hg).2
 
 theorem comp (hg : c.Rational B C g) (hc : c.Law) (hf : c.Rational A B f) :
     c.Rational A C (g ⊚ f) :=

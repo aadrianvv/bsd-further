@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -25,9 +26,6 @@ variable {I : Obj.{u}} {J : Obj.{v}} {G : Scale} (μ : HMeasure I)
 reducible for tactic matching). -/
 @[trop_unfold]
 abbrev moderateRes (G : Scale) (x : ℝˢ) (_ : G.Mod x) : G.R := G.res x
-
-@[legal]
-theorem legal_moderateRes : Legal (moderateRes G) := Scale.legal_res'
 
 /-- Choose a support expression for `+ae`. -/
 class Support (μ : HMeasure I) (s : outParam (HFinset I)) : Prop where

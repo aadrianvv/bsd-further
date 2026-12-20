@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Laws
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Domain
@@ -156,10 +157,6 @@ theorem freeze_freeze (F A G B) :
     (W.freeze F A).freeze G B = W.freeze (F ∪ G) (A + B) := by
   simp [freeze, reindex, Finset.union_assoc, add_assoc]
 
-theorem shift_shift (A B) :
-    (W.shift A).shift B = W.shift (A + B) := by
-  simpa using W.freeze_freeze ∅ A ∅ B
-
 theorem freeze_comm (F A G B) :
     (W.freeze F A).freeze G B = (W.freeze G B).freeze F A := by
   rw [freeze_freeze, freeze_freeze, Finset.union_comm, add_comm]
@@ -177,10 +174,6 @@ variable (e)
 theorem freeze_freeze (F A G B) :
     (e.freeze F A).freeze G B = e.freeze (G ∪ F) (B + A) := by
   cases e <;> simp [freeze, reindex, Finset.union_assoc, add_assoc]
-
-theorem shift_shift (A B) :
-    (e.shift A).shift B = e.shift (B + A) := by
-  simpa using e.freeze_freeze ∅ A ∅ B
 
 theorem freeze_comm (F A G B) :
     (e.freeze F A).freeze G B = (e.freeze G B).freeze F A := by

@@ -27,12 +27,6 @@ lemma mem_defined :
   · rintro ⟨hx,hy⟩ g hg
     exact (E.auto_congr (h := 1) (hx g hg) (hy g hg)).trans (E.auto_one P)
 
-lemma Defined.mono (h : K ≤ L) : Defined E K ≤ Defined E L :=
-  fun _ hP g hg => hP g (hg.mono h)
-
-lemma Defined.algebraic (K : Amb) [NumberField K] : Defined E K ≤ Algebraic E :=
-  Defined.mono (le_alg K)
-
 lemma exists_defined (hP : P ∈ Algebraic E) :
     ∃ K : Amb, NumberField K ∧ P ∈ Defined E K := by
   obtain ⟨hx,hy⟩ := mem_defined.mp hP
@@ -54,8 +48,5 @@ lemma nsmul_mem_algebraic (n : ℕ) [NeZero n] :
   apply algebraic_of_finite_orbit (Set.finite_range (fun x : Grid n => x.val + P))
   exact fun g hg => ⟨⟨E.auto g P - P,
     mem_grid.mpr (by rw [smul_sub, ← map_nsmul, h g hg, sub_self])⟩, sub_add_cancel ..⟩
-
-lemma grid_algebraic (E : Geo) (n : ℕ) [NeZero n] : grid n ≤ Algebraic E :=
-  fun _ h => (nsmul_mem_algebraic n).mp (by rw [mem_grid.mp h]; exact (Algebraic E).zero_mem)
 
 end OAI.NumberTheory.ShaFiniteness

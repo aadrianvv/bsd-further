@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Data.ZMod.Basic
@@ -45,8 +46,6 @@ def r (u : Param) : ℕ := pow2Aux u.t
 @[money_unfold] def L (u : Param) : ℝ := u.h * 100
 
 variable (u : Param)
-
-theorem t_pos : 0 < u.t := by money
 
 theorem r_pos : 0 < u.r := by rw [r_eq]; exact Nat.two_pow_pos _
 
@@ -127,8 +126,6 @@ theorem P_pos : 0 < u.P := pow_pos u.X_pos _
 theorem h_pos : 0 < u.h := by money
 
 theorem L_pos : 0 < u.L := mul_pos u.h_pos (by norm_num)
-
-theorem g_pos : 0 < u.g := by money
 
 theorem tendsto_t : Tendsto t large atTop := tendsto_comap
 

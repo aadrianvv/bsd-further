@@ -41,23 +41,8 @@ lemma ms : (flagLaw x).ms = size x ^ 2 :=
 
 lemma call_eq : (flagLaw x).call t = call 0 x t := displ_call ..
 
-lemma put_eq : (flagLaw x).put t = call x 0 (-t) := by
-  have h := (flagLaw x).parity t
-  rw [call_eq, moment, mass] at h
-  have h' := call_sub_rev 0 x t
-  rw [rate_F, len_zero] at h'
-  linarith
-
 lemma call_dist : |(flagLaw x).call t - (flagLaw y).call t| ≤ d1 x y := by
   simpa [call_eq] using call_distance 0 x 0 y t
-
-lemma continuous : Continuous (flagLaw (L := L)) := by
-  apply continuous_iff_continuousAt.mpr
-  intro x
-  apply SLaw.tendsto_iff.mpr
-  simp_rw [call_eq, put_eq]
-  exact ⟨fun _ => tendsto_const_nhds.call tendsto_id tendsto_const_nhds,
-    fun _ => tendsto_id.call tendsto_const_nhds tendsto_const_nhds⟩
 
 variable {x y}
 variable {S : Set (F L)} {m : Measure (F L → ℝ)}
@@ -136,14 +121,6 @@ lemma tailReal_dist {r : ℝ} (hr : 0 ≤ r) :
     exact integral_mono hi ((hj.const_mul _).add hk) (fun _ => fee_sq_le ..)
   · exact ((measurable_pi_apply x).sub (measurable_pi_apply y)).aemeasurable
   · fun_prop
-
-lemma dil_eq {t : ℝ} (ht : 0 ≤ t) : flagLaw (dil t x) = (flagLaw x).dilate t := by
-  obtain ⟨S, hS, hx, hd⟩ := exists_maxFlat_pair x (dil t x)
-  obtain ⟨m, h⟩ := hS.scores
-  apply SLaw.ext
-  rw [SLaw.μ_dilate, ← map h hx, ← map h hd, Measure.map_map
-    (by fun_prop) (by exact measurable_pi_apply x)]
-  exact Measure.map_congr (h.ae_dil hx ht)
 
 end flagLaw
 

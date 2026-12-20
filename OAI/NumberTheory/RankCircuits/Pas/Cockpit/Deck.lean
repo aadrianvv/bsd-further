@@ -93,12 +93,6 @@ lemma unit_mul (ha : z.main.UnitLocal A) (hb : z.main.UnitLocal B) :
 /-- Scalar `p^e`. -/
 def depth (e : ℕˢ) : X.End := K.spin (z.main.vertical p (z.main.powMat p e))
 
-@[legal] theorem legal_depth : Legal (@depth z) := by unfold depth; legal
-
-lemma depth_zero : K.depth 0 = 1 := by
-  unfold depth
-  push_cast; rw [z.main.powMat_zero,z.main.vertical_one,K.spin_one]
-
 lemma depth_add (e e' : ℕˢ) : K.depth (e+e') = K.depth e * K.depth e' := by
   unfold depth
   push_cast; rw [z.main.powMat_add,z.main.vertical_mul,K.spin_mul (.depth _) (.depth _)]
@@ -227,8 +221,6 @@ def down (K : Deck z p X) {f : X ⟶ₕ Y} (h : f.Surjective) (c : K.Closed f.ke
     rw [K.downSpin_apply h c (ha.mul hb),Hom.mul_apply,K.downSpin_apply h c hb,
       K.downSpin_apply h c ha,K.spin_mul ha hb,Hom.mul_apply]
 
-@[legal] theorem legal_down : Legal (@down z) := by unfold down; legal
-
 lemma link_down : K.Link (K.down h c) f := by
   intro A ha
   ext x
@@ -238,8 +230,6 @@ end
 
 def quo (U : X.Sub) (c : K.Closed U) : Deck z p U.quo :=
   K.down U.proj_surjective (U.proj_ker.symm ▸ c)
-
-@[legal] theorem legal_quo : Legal (@quo z) := by unfold quo; legal
 
 lemma link_quo (U : X.Sub) (c : K.Closed U) : K.Link (K.quo U c) U.proj :=
   K.link_down ..
@@ -269,11 +259,6 @@ lemma Closed.sup {U V : X.Sub} (hu : K.Closed U) (hv : K.Closed V) :
   intro A ha
   rw [Hom.image_sup]
   exact sup_le_sup (hu ha) (hv ha)
-
-lemma Closed.inf {U V : X.Sub} (hu : K.Closed U) (hv : K.Closed V) :
-    K.Closed (U ⊓ V) :=
-  fun _ ha => le_inf ((Hom.image_mono _ inf_le_left).trans (hu ha))
-    ((Hom.image_mono _ inf_le_right).trans (hv ha))
 
 end Deck
 end OAI.NumberTheory.RankCircuits.Pas

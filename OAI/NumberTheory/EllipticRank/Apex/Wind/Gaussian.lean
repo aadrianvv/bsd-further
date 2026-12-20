@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Chart
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
@@ -20,8 +21,6 @@ variable {ι : Type} [Fintype ι]
 def fog (n : ℕ) (r : ℝ) := (rootTau⁻¹)^n * Real.exp (-(r^2/2))
 
 @[fun_prop] theorem continuous_fog (n) : Continuous (fog n) := by unfold fog; fun_prop
-
-theorem fog_pos (n r) : 0 < fog n r := by have := rootTau_pos; unfold fog; positivity
 
 theorem gaussian_mom :
     Measure.map (mom ι) (stdGaussian (Space ι)) =

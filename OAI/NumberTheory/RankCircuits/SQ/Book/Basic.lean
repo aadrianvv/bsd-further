@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -68,7 +69,6 @@ def ν (i : I) := z.G.res (b.s i).nu
 def μ (i : I) := z.G.res (b.s i).mu
 
 section
-@[legal] theorem legal_ν : Legal b.ν := legal_all _
 @[legal] theorem legal_μ : Legal b.μ := legal_all _
 
 theorem ν_bounds (i) : 0 < (b.ν i).val ∧ k.f.Mod (b.ν i) ∧
@@ -94,13 +94,6 @@ theorem Apart.support {b : Bank k I} (h : b.Apart S) : b.Support S (b.shut S) :=
 variable {b} in
 theorem Support.mono (h : b.Support S M) (le : M ≤ N) : b.Support S N :=
   ⟨h.apart,fun i hi => top_unique ((h.off hi).ge.trans (le i))⟩
-
-variable {b} in
-theorem Support.shut_le (h : b.Support S M) : b.shut S ≤ M := by
-  intro i; unfold shut
-  split
-  · exact bot_le
-  · exact (h.off ‹_›).ge
 
 variable (M) (c d : z.G.R) (P : k.space.Sub) {x : ℝˢ} (U : (z.V x).Sub)
 
@@ -129,9 +122,6 @@ variable [Soundness]
 
 theorem mod_charge (i) : k.T.Mod (b.charge M P i) := by
   unfold charge; xrtrop only [k.mod_screen (b.good i)]
-
-theorem mod_toll (i) : k.T.Mod (b.toll M U i) := by
-  unfold toll; xrtrop only [k.mod_screen (b.good i)]
 
 variable {P}
 

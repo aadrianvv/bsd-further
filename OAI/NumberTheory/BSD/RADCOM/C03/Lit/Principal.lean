@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Bill
 public import OAI.NumberTheory.RankCircuits.Place.Height
@@ -133,13 +134,7 @@ lemma over_principal (hx : x ∈ F) : (principal x).Over F :=
   fun _ _ _ h => congrArg log (AV.restr_eq_iff.mp h x hx)
 
 @[simp] lemma principal_zero : principal 0 = 0 := by ext; simp
-@[simp] lemma principal_one : principal 1 = 0 := by ext; simp
 @[simp] lemma principal_inv (x : KB) : principal x⁻¹ = -principal x := by ext; simp
-
-lemma principal_mul (hx : x ≠ 0) (hy : y ≠ 0) : principal (x*y) = principal x + principal y := by
-  ext r v
-  rw [principal_apply, map_mul, log_mul (v.abs.pos hx).ne' (v.abs.pos hy).ne']
-  rfl
 
 @[simp] lemma deg_principal (x : KB) : (principal x).deg = 0 := by
   obtain ⟨F,hx⟩ := NF.exists_mem x

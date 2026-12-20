@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Basic
 
@@ -114,8 +115,5 @@ variable (E A)
   obtain ⟨u,hu,he⟩ := z_zsmul_linear _ (E.map_constantCoeff_arc A) n
   rw [he, arc_z]
   simpa using hu
-
-@[simp] theorem coeff_one_arc_nsmul (n : ℕ) :
-    coeff 1 (n • E.arc A).z = n := by simpa using E.coeff_one_arc_zsmul A n
 
 end OAI.NumberTheory.BSD.RADCOM.Curve

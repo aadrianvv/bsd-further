@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.T.Generator
@@ -231,8 +232,6 @@ lemma gene_move (f : Plane → Plane) :
 
 lemma gene_rows (f : T → R) :
     (D.rows f).gene k = (D.gene k).rows f := rfl
-
-lemma gene_bonus (c : ℝ) : (D.bonus c).gene k = (D.gene k).shift c := rfl
 
 lemma gene_tensor [Field K] (E : Flight Plane (T → K)) :
     (D.tensor E).gene k = (D.gene k).prod (E.gene k) := rfl

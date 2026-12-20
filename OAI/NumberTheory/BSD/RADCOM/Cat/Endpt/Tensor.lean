@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Align
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Tensor
@@ -60,23 +61,7 @@ theorem Close.mul_right (h : Close U A B)
   filter_upwards [ha,hb,hw] with i a b w
   exact (Cut.dist_mul_right a b w).symm
 
-theorem Close.mul_left (h : Close U A B)
-    (ha : ∀ᶠ i in (U : Filter ι), A i ≤ (X i).full)
-    (hb : ∀ᶠ i in (U : Filter ι), B i ≤ (X i).full)
-    (hw : ∀ᶠ i in (U : Filter ι), W i ≤ (Y i).full) (hy : UP.Fits U Y) :
-    Close U (fun i => W i * A i) (fun i => W i * B i) := by
-  have g := (UP.cut_len (hy.cut hw)).mul h.tendsto
-  rw [mul_zero] at g
-  apply g.congr'
-  filter_upwards [ha,hb,hw] with i a b w
-  exact (Cut.dist_mul_left w a b).symm
-
 variable [∀ i, (C i).Ab] [∀ i, (C i).Biexact] [D.Tensor] [F.Sym]
-
-theorem Compat.mul (h : Compat l s) (k : Compat m t) :
-    Compat (l*m) (fun i => s i * t i) :=
-  ⟨(h.valid.and k.valid).mono fun _ e => e.1.mul e.2,
-    (h.eq.and k.eq).mono fun _ e => congrArg₂ _ e.1 e.2⟩
 
 variable [F.PP] [D.Length] [F.LengthPreserving]
 
@@ -120,26 +105,6 @@ theorem mul_whole (h : Align l s m t) (n : F.UPLink) :
     Align (l * n) (fun i => s i * (n.src i).whole)
       (m * n) (fun i => t i * (n.src i).whole) :=
   h.mul_right (.whole n) n.fits
-
-theorem mul_left (h : Align l s m t) (k : Compat n u)
-    (hu : UP.Fits U (fun i => (u i).host)) :
-    Align (n * l) (fun i => u i * s i)
-      (n * m) (fun i => u i * t i) := by
-  refine mul_of_hi (refl k) h (h.near.hi_close.mul_left
-    (h.near.src.mono fun _ vi => vi.hi_le) ?_ (k.valid.mono fun _ vi => vi.hi_le) hu)
-  filter_upwards [h.near.host, h.near.tgt] with i e vi
-  exact e.symm ▸ vi.hi_le
-
-theorem whole_mul (h : Align l s m t) (n : F.UPLink) :
-    Align (n * l) (fun i => (n.src i).whole * s i)
-      (n * m) (fun i => (n.src i).whole * t i) :=
-  h.mul_left (.whole n) n.fits
-
-theorem mul (h : Align l s m t) (k : Align n u p v)
-    (hs : UP.Fits U (fun i => (s i).host))
-    (hu : UP.Fits U (fun i => (u i).host)) :
-    Align (l*n) (fun i => s i * u i) (m*p) (fun i => t i * v i) :=
-  (h.mul_right k.src hu).trans (k.mul_left h.tgt (hs.congr h.near.host))
 
 end Align
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Endpt

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Blank
@@ -59,9 +60,6 @@ namespace OAI.NumberTheory.EllipticRank.Gems.Block
 
 variable {W W' : Type*} {α : W → Type} {β : W' → Type} {P : OAI.NumberTheory.RankCircuits.Flow.Ports}
 variable {a b : ℝ} {A B : Block α P}
-
-theorem Clamp.mono (h : A.Clamp a) (l : a ≤ b) : A.Clamp b :=
-  ⟨fun i => (h.1 i).trans l, fun r m => (h.2 r m).trans l⟩
 
 theorem Clamp.map (h : A.Clamp a) (ρ : Rename α β) : (A.map ρ).Clamp a := h
 

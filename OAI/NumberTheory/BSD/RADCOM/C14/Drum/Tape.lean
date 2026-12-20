@@ -136,10 +136,6 @@ theorem slice_on (B w a u) :
     (D.bslice B w a u).tgt = (D.S B u).back :=
   (h.bslice_on ..).tgt
 
-@[wt] theorem src_slice (B w a u) :
-    (D.slice B w a u).src = W.H (D.S B w) :=
-  (h.slice_on ..).src
-
 @[wt] theorem tgt_slice (B w a u) :
     (D.slice B w a u).tgt = W.H (D.S B u) :=
   (h.slice_on ..).tgt
@@ -237,10 +233,5 @@ theorem Stable.slice (x : D.Stable B U) (h : D.Good)
     {a u w} (ha : 0 ≤ a) (hw : a+u ≤ w) :
     (D.slice B w a u).map (U w) = U u := by
   rw [h.slice_eq, map_comp, x.q hw, x.p (le_add_of_nonneg_left ha)]
-
-theorem Stable.read_ev (x : D.Stable B U) (h : D.Good)
-    {a u w} (ha : 0 ≤ a) (hw : a+u ≤ w) :
-    (D.tape.read w a u).map ((D.ev B w).map (U w)) = (D.ev B u).map (U u) := by
-  rw [← map_comp, h.read_ev, map_comp, x.slice h ha hw]
 
 end OAI.NumberTheory.BSD.RADCOM.C14.Drum

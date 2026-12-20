@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Compare
 
@@ -105,9 +106,3 @@ lemma split (hf : V.Score f) {s : Finset S} (hs : s.Nonempty) (h : V.supp ⊆ (s
         fun x => by rw [Finset.sum_add_distrib, eu, ev]⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.View.Score
-
-namespace OAI.NumberTheory.HeckeWeil.T
-
-lemma Gen.exists_extends {K R : Type} (g : Gen K R) : ∃ s, g.Extends s := g.hs.extend_layout
-
-end OAI.NumberTheory.HeckeWeil.T

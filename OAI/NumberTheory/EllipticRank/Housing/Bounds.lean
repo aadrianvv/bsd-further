@@ -14,10 +14,6 @@ namespace Env.Valid
 variable {e : Env} (v : e.Valid)
 include v
 
-theorem small :
-    1000 ≤ (e.d : ℝ) ∧ 0 < e.s ∧ (e.d : ℝ)^2 * e.s ≤ 1 :=
-  ⟨v.d_lo, v.s_pos, v.s_hi⟩
-
 theorem scales :
     1000 ≤ (e.d : ℝ) ∧ 0 < e.s ∧ (e.d : ℝ)^2 * e.s ≤ 1 ∧
     1 / e.s ^ 1000 ≤ e.zmin ∧ e.zmin ≤ e.M ∧
@@ -51,7 +47,6 @@ theorem delta_pos : 0 < e.delta :=
 
 theorem guard_pos : 0 < e.guard := pow_pos v.s_pos _
 theorem margin_pos : 0 < e.margin := pow_pos v.s_pos _
-theorem dust_pos : 0 < e.dust := pow_pos v.s_pos _
 
 theorem guard_lt : e.guard < 1 := by housing v
 
@@ -64,11 +59,6 @@ def Cell.Solid (x : Cell d) : Prop := x.box.Solid
 
 def Cell.core (x : Cell d) (s : ℝ) : Cell d :=
   {x with box := x.box.core s}
-
-@[simp] theorem Rect.core_zero (R : Rect d) : R.core 0 = R := by
-  ext <;> simp [core]
-
-@[simp] theorem Cell.core_zero (x : Cell d) : x.core 0 = x := by simp [core]
 
 @[simp] theorem Cell.withH_tag (x : Cell d) (h : ℝ) (i : Tag) :
     (x.withH h).tag i = if i = 0 then h else x.tag i := rfl

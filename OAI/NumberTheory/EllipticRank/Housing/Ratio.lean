@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash.L
@@ -70,9 +71,6 @@ theorem mul_right (h : Up a x y) (hz : 0 ≤ z) : Up a (x*z) (y*z) :=
 theorem mul_left (h : Up a x y) (hz : 0 ≤ z) : Up a (z*x) (z*y) :=
   zero_add a ▸ (refl hz).mul h
 
-theorem add (h : Up a x y) (g : Up a x' y') : Up a (x+x') (y+y') :=
-  ⟨add_nonneg h.left g.left, by rw [mul_add]; exact add_le_add h.bound g.bound⟩
-
 theorem pow (h : Up a x y) (n : ℕ) : Up (n*a) (x^n) (y^n) :=
   ⟨pow_nonneg h.left _, by
     rw [Real.exp_nat_mul, ← mul_pow]
@@ -137,9 +135,6 @@ theorem inv (h : Close a x y) : Close a x⁻¹ y⁻¹ := by
     rw [←hx, ←hy, inv_zero]
     exact ⟨⟨le_rfl, by simp⟩, ⟨le_rfl, by simp⟩⟩
   exact ⟨h.down.inv (h.up.pos hx), h.up.inv hx⟩
-
-theorem div (h : Close a x y) (g : Close b x' y') : Close (a+b) (x/x') (y/y') := by
-  simpa only [div_eq_mul_inv] using h.mul g.inv
 
 theorem sum {ι : Type*} {s : Finset ι} {f g : ι → ℝ} (h : ∀ i ∈ s, Close a (f i) (g i)) :
     Close a (∑ i ∈ s, f i) (∑ i ∈ s, g i) :=

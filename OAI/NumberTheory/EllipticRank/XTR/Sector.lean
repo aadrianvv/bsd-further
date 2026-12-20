@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.HX.Sub
@@ -111,10 +112,6 @@ theorem dim_down (U : V.Sub) :
 def sub (t : Sector s.obj) : Sector V :=
   ⟨s.up t.lo, s.up t.hi, s.up_le_up.mpr t.le⟩
 
-@[legal] theorem legal_sub : Legal (@sub G κ C) := by unfold sub; legal
-
-theorem sub_obj (t : Sector s.obj) : (s.sub t).obj = t.obj := rfl
-
 theorem sub_down (t : Sector s.obj) (U : V.Sub) :
     (s.sub t).down U = t.down (s.down U) := by
   apply (s.sub t).up_injective
@@ -125,8 +122,6 @@ theorem sub_down (t : Sector s.obj) (U : V.Sub) :
     inf_eq_right.mpr (s.le_hi t.hi), sup_comm s.lo, sup_assoc, sup_eq_right.mpr (s.lo_le t.lo)]
 
 def full (V : C.Obj) : Sector V := ⟨⊥,⊤,bot_le⟩
-
-@[legal] theorem legal_full : Legal (@full G κ C) := by unfold full; legal
 
 end Sector
 end OAI.NumberTheory.RankCircuits.HX.Obj
@@ -160,8 +155,6 @@ instance : BoundedOrder (Sector V) where
 
 variable (a b : Sector V)
 
-theorem le_def : a ≤ b ↔ a.lo ≤ b.lo ∧ a.hi ≤ b.hi := .rfl
-
 @[simp] theorem lo_top : (⊤ : Sector V).lo = ⊤ := rfl
 @[simp] theorem lo_bot : (⊥ : Sector V).lo = ⊥ := rfl
 @[simp] theorem lo_inf : (a ⊓ b).lo = a.lo ⊓ b.lo := rfl
@@ -172,15 +165,11 @@ theorem le_def : a ≤ b ↔ a.lo ≤ b.lo ∧ a.hi ≤ b.hi := .rfl
 @[simp] theorem hi_inf : (a ⊓ b).hi = a.hi ⊓ b.hi := rfl
 @[simp] theorem hi_sup : (a ⊔ b).hi = a.hi ⊔ b.hi := rfl
 
-@[legal] theorem legal_top : Legal (fun X : C.Obj => (⊤ : X.Sector)) := by legal
-@[legal] theorem legal_bot : Legal (fun X : C.Obj => (⊥ : X.Sector)) := by legal
 @[legal] theorem legal_inf : Legal (fun (X : C.Obj) (a b : X.Sector) => a ⊓ b) := by legal
 @[legal] theorem legal_sup : Legal (fun (X : C.Obj) (a b : X.Sector) => a ⊔ b) := by legal
 
 /-- Vertical image on the interval [a,b] in the arrow lattice, as a sector in V. -/
 def through : Sector V := ⟨a.hi,b.lo ⊔ a.hi,le_sup_right⟩
-
-@[legal] theorem legal_through : Legal (@through G κ C) := by unfold through; legal
 
 theorem through_dim : (a.through b).obj.dim = b.lo.leak a.hi := by
   rw [dim_obj]

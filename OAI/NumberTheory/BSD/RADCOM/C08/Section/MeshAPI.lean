@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Star.SoftHard
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.ActionDefs
@@ -33,10 +34,6 @@ public lemma Core.tr_meets (h : Φ.Core A X) (k : ∀ i, Φ.Core A (Y i)) (z : Z
   cases isEmpty_or_nonempty ι
   · simp
   · rw [meets_eq,meets_eq,h.tr_inf (core_iInf k),tr_iInf k]
-
-public lemma Code.meets [Finite ι] (h : Φ.Code A X) (k : ∀ i, Φ.Code A (Y i)) :
-    Φ.Code A (meets X Y) :=
-  pred_meets_finite h (fun i _ hz => hz.inf (k i))
 
 end CoreAction
 

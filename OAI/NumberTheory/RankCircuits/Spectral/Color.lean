@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Coupons
@@ -82,10 +83,6 @@ def atlas (c : X → C) (s t : X → Grid J.d) (T H U G : Test J) (a b m : ℕ) 
     Pages X a b m → X → J.K :=
   overlays (overlays (overlays (column s T H a) (column t U G b)) (patches _ c)) (dewPair s t m)
 
-theorem dewPair_le (s t : X → Grid J.d) (m : ℕ) :
-    (dewCell J s ⊔ dewCell J t)^m ≤ sheets J.incl (dewPair s t m) := by
-  rw [dewCell_eq, dewCell_eq]; exact cell_pair_le_sheets ..
-
 variable [Finite X]
 
 theorem column_cover (s : X → Grid J.d) {T H : Test J}
@@ -99,21 +96,5 @@ theorem column_cover (s : X → Grid J.d) {T H : Test J}
   have h := cell_pow_le_sheets J.incl (H.read ∘ s) 1
   rw [pow_one] at h
   exact mul_le_mul' (cell_pow_le_sheets ..) h
-
-theorem ColoredDraw.reads {c : X → C} {s t : X → Grid J.d}
-    {d e m n : ℕ} {u : X → J.K} (h : ColoredDraw J c s t d e m n u)
-    {T H U G : Test J} (ne₁ : pr H.label ≠ pr T.label) (ne₂ : pr G.label ≠ pr U.label)
-    {a b : ℕ} (gap₁ : d ≤ 2*a) (gap₂ : e ≤ 2*b) :
-    ReadsWith J.incl (fun _ : Unit => u) (atlas c s t T H U G a b m) (atlas c s t T H U G a b n) := by
-  obtain ⟨z,w,h⟩ := h
-  obtain ⟨k,nz,hd,hn⟩ := h.mono (((column_cover s ne₁ gap₁ z).mul (column_cover t ne₂ gap₂ w)).mul
-    (Below.of_le (pull_le_sheets J.incl (map_one _) (map_zero _) c)))
-  refine ⟨k,nz,?_, fun _ => ?_⟩
-  · change k ∈ sheets _ _
-    simp only [atlas,sheets_overlays]
-    exact (mul_le_mul' le_rfl (dewPair_le ..)) hd
-  · change _ ∈ sheets J.incl (atlas c s t T H U G a b n)
-    simp only [atlas,sheets_overlays]
-    exact (mul_le_mul' le_rfl (dewPair_le ..)) hn
 
 end OAI.NumberTheory.RankCircuits.Spectral

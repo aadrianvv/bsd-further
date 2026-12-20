@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Red
 public import OAI.NumberTheory.RankCircuits.HX.Bar
@@ -13,11 +14,6 @@ open HX.Knobs
 variable {z : Input} {a b : z.sig.Wire}
 
 open Classical
-
-theorem rain_ingress (F : Frame) {p} (hp : p ∈ F.labels) (f : F.K.V → ℝ) :
-    (rain F).eval (fun i => if p ∈ F.labels ∧ i ∈ F.group p then f i else 0) =
-      ∑ i ∈ F.group p, F.K.wt i * f i := by
-  simp [hp,mul_ite]
 
 theorem ingress {p : z.P} (hp : p ∈ z.marks) (x : z.G.R) :
     reval (cloud z) (fun i => if Inside p i then x else 0) = x := by

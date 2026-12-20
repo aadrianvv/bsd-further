@@ -35,14 +35,7 @@ def shift (P : PSys) (U : HMat ℕ) : PSys := fun T => Poly.shift U (P T)
 
 @[simp] lemma bind_apply (P : PSys) (S T) : P.bind S T = P (S ∪ T) := rfl
 
-@[simp] lemma bind_empty (P : PSys) : P.bind ∅ = P := funext fun _ => by simp
-
-lemma bind_bind (P : PSys) (S T) : (P.bind S).bind T = P.bind (S ∪ T) :=
-  funext fun _ => by simp [Finset.union_assoc]
-
 @[simp] lemma shift_apply (P : PSys) (U T) : P.shift U T = Poly.shift U (P T) := rfl
-
-@[simp] lemma shift_zero (P : PSys) : P.shift 0 = P := funext fun _ => by simp
 
 end PSys
 
@@ -89,13 +82,6 @@ lemma bind (hs : Fresh s S) : Tensorial J (s ∪ footprint S) (P.bind S) where
 lemma bind_single (he : Disjoint s e.supp) : Tensorial J (s ∪ e.supp) (P.bind {e}) := by
   simpa using h.bind (Fresh.singleton.mpr he)
 
-lemma shift (hu : U.On s) : Tensorial J s (P.shift U) where
-  shell ht := (h.shell ht).shift _
-  split hs ht hw hv := by
-    simp only [PSys.shift_apply, Poly.shift_apply]
-    rw [add_right_comm]
-    exact h.split hs ht (hw.add (hu.mono Finset.subset_union_left)) hv
-
 lemma op (ha : A.On s) : Tensorial J s (A • P) where
   shell ht := (h.shell ht).op _
   split hs ht hw hu :=
@@ -122,20 +108,11 @@ namespace PositiveAt
 variable (h : PositiveAt s P W)
 include h
 
-lemma mono (hu : U.On s) (hle : W ≤ U) : PositiveAt s P U :=
-  ⟨hu, fun hs => (h.sunny hs).mono hle⟩
-
-lemma congr (heq : ∀ S, Fresh s S → P S = P' S) : PositiveAt s P' W :=
-  ⟨h.on, fun hs => heq _ hs ▸ h.sunny hs⟩
-
 lemma bind (hs : Fresh s S) : PositiveAt (s ∪ footprint S) (P.bind S) W :=
   ⟨h.on.mono Finset.subset_union_left, fun ht => h.sunny (hs.append ht)⟩
 
 lemma bind_single (he : Disjoint s e.supp) : PositiveAt (s ∪ e.supp) (P.bind {e}) W := by
   simpa using h.bind (Fresh.singleton.mpr he)
-
-lemma add (h' : PositiveAt s P' W) : PositiveAt s (P+P') W :=
-  ⟨h.on, fun hs => (h.sunny hs).add (h'.sunny hs)⟩
 
 lemma smul {r : ℝ} (hr : 0 ≤ r) : PositiveAt s (r • P) W :=
   ⟨h.on, fun hs => (h.sunny hs).smul hr⟩
@@ -148,9 +125,6 @@ lemma d (hu : 0 ≤ U) : PositiveAt s (d U • P) W :=
 
 lemma ux (x : QRow ℕ) : PositiveAt s (ux x • P) W := h.d hp x.sq_nonneg
 
-lemma shift_sub (hu : 0 ≤ U) : PositiveAt s (P.shift U - P) W :=
-  ⟨h.on, fun hs => (h.sunny hs).shift_sub (hp.shell hs) hu⟩
-
 end PositiveAt
 
 namespace Test
@@ -158,7 +132,6 @@ variable (h : Test J)
 include h
 
 lemma tensorial : Tensorial J ∅ J := h.toTensorial
-lemma moments : Moments J := h.toMoments
 
 lemma zero (e : Edge) : J {e} 0 = 0 := by simpa using h.diag e 0 0
 

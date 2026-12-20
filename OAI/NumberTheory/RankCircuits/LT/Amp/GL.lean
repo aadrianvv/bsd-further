@@ -53,7 +53,4 @@ lemma rightLevel.mul_left (d : rightLevel K D) (A : Amp (GL2 (Ade K))) :
 lemma leftLevel.star (d : leftLevel K D) : rightLevel K (star D) :=
   level_mono (level_inv d) fun _ e => by simpa using congrArg Star.star e
 
-lemma rightLevel.star (d : rightLevel K D) : leftLevel K (star D) :=
-  level_mono (level_inv d) fun _ e => by simpa using congrArg Star.star e
-
 end OAI.NumberTheory.RankCircuits.LT.Ade

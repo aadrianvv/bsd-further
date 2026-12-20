@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Screen
@@ -25,9 +26,6 @@ variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj} {g : Scale} {X 
 
 theorem fine (h : Twins g X Y) : g.Tiny (X.finePt.d₁ Y.finePt) := by
   rw [Flag.d₁_finePt]; exact h.tiny
-
-theorem symm (h : Twins g X Y) : Twins g Y X :=
-  ⟨h.right,h.left, by rw [←Flag.d₁_finePt,Arena.Pt.d₁_comm]; exact h.fine⟩
 
 theorem refl (x : X.Fits g) : Twins g X X :=
   ⟨x,x, by rw [←Flag.d₁_finePt,Arena.Pt.d₁_self]; rtrop⟩

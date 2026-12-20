@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Pin
@@ -87,10 +88,6 @@ lemma turn_place (h : XPlace a) (γ) : XPlace (turn a γ) := h.rat _
 lemma turn_one (a : AbsoluteValue X ℝ) : turn a 1 = a :=
   DFunLike.ext _ _ fun x => by rw [turn_apply, sgAct_one]
 
-lemma turn_mul (a : AbsoluteValue X ℝ) (γ δ) :
-    turn a (γ*δ) = turn (turn a γ) δ :=
-  DFunLike.ext _ _ fun x => by rw [turn_apply, sgAct_mul, turn_apply, turn_apply]
-
 lemma turn_one_full {x} (hx : x ∈ full 1) (a : AbsoluteValue X ℝ) (γ) :
     turn a γ x = a x := by rw [turn_apply, full_one_iff.mp hx γ]
 
@@ -104,15 +101,10 @@ def Agree (L : Subfield X) (a b : AbsoluteValue X ℝ) : Prop :=
 namespace Agree
 variable {L : Subfield X} {x : X}
 
-lemma refl : Agree L a a := fun _ _ => .rfl
-
 lemma symm (h : Agree L a b) : Agree L b a := fun _ hx => (h hx).symm
 
 lemma trans {c} (h : Agree L a b) (h' : Agree L b c) : Agree L a c :=
   fun _ hx => (h hx).trans (h' hx)
-
-lemma mono {M} (h : Agree L a b) (e : M ≤ L) : Agree M a b :=
-  fun _ hx => h (e hx)
 
 lemma ball_iff : closedUnit L a = closedUnit L b ↔ Agree L a b := by
   constructor
@@ -142,9 +134,6 @@ lemma eq {y : X} (h : Agree L a b) (hx : x ∈ L) (hy : y ∈ L) :
   have hd := h.unit (div_mem hx hy)
   rwa [map_div₀, map_div₀, div_eq_one_iff_eq (a.pos hn).ne',
     div_eq_one_iff_eq (b.pos hn).ne'] at hd
-
-lemma cusp {n : ℕ} (h : Agree (full n) a b) : Cusp a ↔ Cusp b := by
-  rw [Cusp, Cusp, ← not_le, ← not_le, h (full_mono (one_dvd n) jX_full)]
 
 lemma of_imp (h : ∀ x ∈ L, a x ≤ 1 → b x ≤ 1)
     (h' : ∃ x ∈ L, 1 < b x) : Agree L a b := by

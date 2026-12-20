@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Good
 public import OAI.NumberTheory.EllipticRank.FQ.Voice
@@ -11,8 +12,6 @@ set_option synthInstance.maxSize 4096
 open Flow
 
 def Capped (f : Oracle.Reader) := ∃ b, ∀ w, |f w| ≤ b
-
-theorem Capped.zero : Capped fun _ => 0 := ⟨0, by simp⟩
 
 theorem Capped.const_mul {f} (h : Capped f) (a : ℝ) : Capped fun w => a * f w :=
   let ⟨_,h⟩ := h

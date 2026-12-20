@@ -332,13 +332,6 @@ theorem ext_inc (hp : s.part = t.part) (ht : s.total = t.total)
     rw [compare_eq_desc, ← ht, ← hi, desc_inc_id]
   rw [← s.pr_compare t hp i, e, comp_id (t.src_pr i)]
 
-theorem ext_pr (hp : s.part = t.part) (ht : s.total = t.total)
-    (hp' : s.pr = t.pr) : s = t := by
-  refine s.ext_inc t hp ht (funext fun i => ?_)
-  have e : s.compare t = s.total.id := by
-    rw [compare_eq_lift, ht, hp', lift_pr]
-  rw [← s.compare_inc t hp i, e, id_comp (s.tgt_inc i)]
-
 /-! Reindexing -/
 
 variable [Finite κ] (e : κ ≃ ι)
@@ -363,10 +356,6 @@ theorem reindex_pack (x : ι → C.El) :
 theorem reindex_diag (f : ι → C.Arr) :
     (s.reindex e).diag (t.reindex e) (fun i => f (e i)) = s.diag t f :=
   sumAll_reindex _ _ e fun i => t.inc i ⊚ f i ⊚ s.pr i
-
-@[simp] theorem reindex_compare :
-    (s.reindex e).compare (t.reindex e) = s.compare t :=
-  s.reindex_diag t e (fun i => (s.part i).id)
 
 end Stack
 end OAI.NumberTheory.BSD.RADCOM.Sheet

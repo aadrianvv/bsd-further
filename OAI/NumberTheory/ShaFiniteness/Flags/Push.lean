@@ -47,12 +47,6 @@ lemma comp (q : Push d g) (p : Push c f) : Push (d * c) (g ∘ f) where
     rw [mul_assoc]
     exact (q.gap_le ..).trans (mul_le_mul_of_nonneg_left (p.gap_le ..) q.nonneg)
 
-lemma weaken (p : Push c f) (h : c ≤ d) : Push d f where
-  nonneg := p.nonneg.trans h
-  bot := p.bot
-  top := p.top
-  gap_le _ _ := (p.gap_le ..).trans (mul_le_mul_of_nonneg_right h (gap_nonneg ..))
-
 variable (p : Push c f)
 include p
 
@@ -67,8 +61,6 @@ lemma dist_le (U V : L) : dist (f U) (f V) ≤ c * dist U V := by
   exact add_le_add (p.gap_le ..) (p.gap_le ..)
 
 lemma len_le (U : L) : len (f U) ≤ c * len U := by simpa [p.bot] using p.dist_le U ⊥
-
-lemma total_le : total M ≤ c * total L := by simpa [p.top] using p.len_le ⊤
 
 lemma lipschitz : LipschitzWith ⟨c, p.nonneg⟩ f := .of_dist_le_mul p.dist_le
 
@@ -133,10 +125,6 @@ lemma push_dil (s : ℝ) (x : X) : push f (dil s x) = dil s (push f x : Y) := by
   · rw [dil_nonpos h, dil_nonpos h, p.push_zero]
   · refine cut_ext fun t => ?_
     rw [cut_dil h, p.cut_push, p.cut_push, cut_dil h]
-
-lemma push_clip (x : X) (a b : ℝ) : push f (clip x a b) = clip (push f x : Y) a b := by
-  refine cut_ext fun t => ?_
-  rw [cut_clip, p.cut_push, p.cut_push, cut_clip, apply_ite f, apply_ite f, p.top, p.bot]
 
 lemma gap_push_le (x y : X) : gap (push f x : Y) (push f y) ≤ c * gap x y := by
   rw [← integral_gap_cut, ← integral_gap_cut x, ← integral_const_mul]
@@ -273,8 +261,6 @@ namespace Grade
 variable {f : Obj X → Obj Y} (p : Grade c f)
 include p
 
-lemma rate_eq : rate Y = c * rate X := by rw [← total_obj, ← total_obj]; exact p.total_eq
-
 lemma marginal_push (x : X) :
     displ 0 (push f x : Y) = ENNReal.ofReal c • displ 0 x :=
   marginal_scale p.nonneg fun t => by rw [p.toPush.cut_push, p.len_eq]
@@ -294,24 +280,6 @@ lemma le_pair_push (x y : X) :
     c * pair x y ≤ pair (push f x : Y) (push f y) := by
   rw [pair, pair, p.size_push_sq, p.size_push_sq, ← mul_div_assoc, mul_sub, mul_add]
   exact div_le_div_of_nonneg_right (sub_le_sub le_rfl (p.toPush.dist_push_sq_le ..)) (by norm_num)
-
-lemma displ_push_of_dist {x y : X}
-    (h : dist (push f x : Y) (push f y) ^ 2 = c * dist x y ^ 2) :
-    displ (push f x : Y) (push f y) = ENNReal.ofReal c • displ x y := by
-  refine (strike_dominance (displ_sq ..) ((displ_sq ..).smul_measure ENNReal.ofReal_ne_top)
-    ?_ ?_ ?_).resolve_right ?_
-  · rw [displ_mass, measureReal_def, Measure.smul_apply, smul_eq_mul,
-      ENNReal.toReal_mul, ENNReal.toReal_ofReal p.nonneg, ← measureReal_def,
-      displ_mass, p.rate_eq]
-  · rw [integral_smul_measure, smul_eq_mul, ENNReal.toReal_ofReal p.nonneg,
-      displ_mean, displ_mean, p.len_push, p.len_push, mul_sub]
-  · intro t
-    rw [displ_call, strike, integral_smul_measure, smul_eq_mul,
-      ENNReal.toReal_ofReal p.nonneg, ← strike, displ_call]
-    exact p.toPush.call_push_le ..
-  · rw [integral_smul_measure, smul_eq_mul, ENNReal.toReal_ofReal p.nonneg,
-      displ_area, displ_area, area_bt, area_bt, h]
-    exact lt_irrefl _
 
 end Grade
 
@@ -424,9 +392,6 @@ lemma toPush (e : RIso L M) : Push 1 e := e.embed.toPush
 @[simp] lemma apply_symm_apply (e : RIso L M) (x : M) : e (e.symm x) = x :=
   e.toOrderIso.apply_symm_apply _
 
-@[simp] lemma inv_apply_apply (e : RIso L L) (x : L) : e⁻¹ (e x) = x :=
-  e.toOrderIso.symm_apply_apply _
-
 @[simp] lemma apply_inv_apply (e : RIso L L) (x : L) : e (e⁻¹ x) = x :=
   e.toOrderIso.apply_symm_apply _
 
@@ -435,10 +400,6 @@ variable (e : RIso (Obj X) (Obj Y))
 lemma isometry_push : Isometry (push e : X → Y) := by
   refine Isometry.of_dist_eq fun x y => (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
   rw [e.embed.dist_push_sq, one_mul]
-
-lemma symm_push_push (x : X) : push e.symm (push e x : Y) = x := by
-  apply cut_ext; intro t
-  rw [e.symm.toPush.cut_push, e.toPush.cut_push, e.symm_apply_apply]
 
 end RIso
 end OAI.NumberTheory.ShaFiniteness

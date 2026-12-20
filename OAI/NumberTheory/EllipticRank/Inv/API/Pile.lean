@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Same
@@ -144,11 +145,6 @@ private theorem pi_pile_aux (n : ℕ) (h : Fintype.card ι ≤ n) (A : ι → Bl
 /-- Indexed juxtaposition computes monoid sum. -/
 @[simp] theorem pi_pile (A : ι → Block α P) : (pi A).pile = ∑ i, (A i).pile :=
   pi_pile_aux _ le_rfl A
-
-theorem Same.pi {A B : ι → Block α P} (h : ∀ i, Same (A i) (B i)) :
-    Same (Block.pi A) (Block.pi B) := by
-  rw [← pile_eq,pi_pile,pi_pile]
-  exact Finset.sum_congr rfl (fun i _ => pile_eq.mpr (h i))
 
 end Block
 end OAI.NumberTheory.EllipticRank.Gems

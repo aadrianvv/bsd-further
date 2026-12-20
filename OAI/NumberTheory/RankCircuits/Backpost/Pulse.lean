@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Carries
 
@@ -38,13 +39,6 @@ theorem act (i : V.Aut) (e : ∀ z, L (i z) = L z) : L.Response (i x) (i y) := b
   intro z
   rw [show z = i (i⁻¹ z) by simp, i.d,i.d,e,e]
   exact h _
-
-theorem ship {M : Loss W} {t : Tube V W} (k : t.Carries L M)
-    {x'} (l : t.Link x x') :
-    t.Link y (t.ship y) ∧ M.Response x' (t.ship y) := by
-  have g := k.gap .unary (fun _ => l) y 0 (fun z => by simpa using h z)
-  simp only [fid_diag,add_zero] at g
-  exact ⟨t.link y (by cash [g (t.ship y)]),fun z => by cash [g z]⟩
 
 variable (E : Envelope V)
 

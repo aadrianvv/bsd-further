@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Data.Fintype.BigOperators
@@ -71,10 +72,6 @@ theorem Pure.pull {f : Y → X} (h : L.Pure T) (hf : M.Local L f) :
 theorem Pure.tmul (h : L.Pure T) (k : M.Pure U) :
     (L.prod M).Pure (tmul T U) :=
   (h.pull (L.local_fst M)).mul (k.pull (L.local_snd M))
-
-theorem pure_tpi {A : I → Type} [Fintype I] {D : ∀ i, Layout S (A i)}
-    {T : ∀ i, A i → K} (h : ∀ i, (D i).Pure (T i)) : (pi D).Pure (tpi T) :=
-  pure_prod (fun i _ => (h i).pull (local_eval D i))
 
 theorem Pure.map (h : L.Pure T) (f : S → S') : (L.map f).Pure T := by
   obtain ⟨s,c,g,hg,e⟩ := h
@@ -296,34 +293,6 @@ theorem Res.tmul [Finite X] [Finite X']
   simp only [Finset.mul_sum, tmul_apply, a, b]
   exact Finset.sum_congr rfl fun _ _ =>
     Finset.sum_congr rfl fun _ _ => mul_mul_mul_comm ..
-
-theorem res_tpi [Fintype I] {X Y : I → Type} [∀ i, Finite (X i)]
-    {L : ∀ i, Layout S (X i)} {M : ∀ i, Layout S (Y i)}
-    {T : ∀ i, X i → K} {U : ∀ i, Y i → K}
-    (h : ∀ i, (L i).Res (T i) (M i) (U i)) :
-    (pi L).Res (tpi T) (pi M) (tpi U) := by
-  classical
-  let (i : I) := Fintype.ofFinite (X i)
-  simp only [res_iff] at h ⊢
-  obtain ⟨f,hf⟩ := Classical.axiomOfChoice h
-  let a (i : I) (p : (∀ j, X j) × (∀ j, Y j)) := (p.1 i, p.2 i)
-  have ha (i : I) : ((pi L).prod (pi M)).Local ((L i).prod (M i)) (a i) :=
-    fun _ _ _ h => ⟨h.1 i, h.2 i⟩
-  refine ⟨fun p => ∏ i, f i (a i p), pure_prod (fun i _ => (hf i).1.pull (ha i)), ?_⟩
-  intro y
-  simp only [tpi_apply, fun i => (hf i).2, Fintype.prod_sum, Finset.prod_mul_distrib, a]
-
-theorem Res.tpow [Finite X] (h : L.Res T M U) (n : ℕ) :
-    (L.pow n).Res (tpow T n) (M.pow n) (tpow U n) :=
-  res_tpi (fun _ => h)
-
-theorem Pure.res [Finite X] (h : L.Pure T) (k : L.Res T M U) : M.Pure U := by
-  let := Fintype.ofFinite X
-  rw [res_iff] at k
-  obtain ⟨f,hf,e⟩ := k
-  rw [funext e]
-  have hs : (M.prod L).Local (L.prod M) Prod.swap := fun _ _ _ h => ⟨h.2,h.1⟩
-  exact ((h.pull (M.local_snd L)).mul (hf.pull hs)).contract
 
 /-! ## Multiplexing restrictions -/
 

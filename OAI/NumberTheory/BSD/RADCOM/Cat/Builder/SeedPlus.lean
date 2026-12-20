@@ -21,12 +21,6 @@ variable {O : Type u} {Hom : O → O → Type v} [∀ A B, AddCommGroup (Hom A B
   (s : Seed P Cut)
 variable {A B C : O}
 
-theorem unit (f : Hom A B) (u) : u ≤ s.comap f (s.map f u) :=
-  (s.gc f _ _).mp le_rfl
-
-theorem counit (f : Hom A B) (v) : s.map f (s.comap f v) ≤ v :=
-  (s.gc f _ _).mpr le_rfl
-
 theorem comap_inf (f : Hom A B) (v w) :
     s.comap f (v ⊓ w) = s.comap f v ⊓ s.comap f w := (s.galois f).u_inf
 
@@ -36,12 +30,6 @@ theorem comap_inf (f : Hom A B) (v w) :
 theorem comap_comp (f : Hom B C) (g : Hom A B) (v) :
     s.comap (P.comp f g) v = s.comap g (s.comap f v) :=
   eq_of_forall_le_iff fun u => by simp only [← s.gc, s.map_comp]
-
-@[simp] theorem comap_zero (A B) (v) : s.comap (0 : Hom A B) v = ⊤ :=
-  eq_top_iff.mpr ((s.gc _ _ _).mp (by simp))
-
-@[simp] theorem comap_neg (f : Hom A B) (v) : s.comap (-f) v = s.comap f v :=
-  eq_of_forall_le_iff fun u => by simp only [← s.gc, s.map_neg]
 
 /-- Box sum as a meet of cylinders. -/
 def box (u : Cut A) (v : Cut B) :=
@@ -69,50 +57,20 @@ theorem box_eq (u : Cut A) (v : Cut B) :
     s.map (P.snd A B) (s.box u v) = v := by
   simp [box_eq, map_sup, ← map_comp]
 
-@[simp] theorem comap_inl_box (u : Cut A) (v : Cut B) :
-    s.comap (P.inl A B) (s.box u v) = u := by
-  simp [box, comap_inf, ← comap_comp]
-
-@[simp] theorem comap_inr_box (u : Cut A) (v : Cut B) :
-    s.comap (P.inr A B) (s.box u v) = v := by
-  simp [box, comap_inf, ← comap_comp]
-
 @[simp] theorem map_copair_box (f : Hom A C) (g : Hom B C) (u) (v) :
     s.map (P.copair f g) (s.box u v) = s.map f u ⊔ s.map g v := by
   simp [box_eq, map_sup, ← map_comp]
 
-@[simp] theorem comap_pair_box (f : Hom C A) (g : Hom C B) (u) (v) :
-    s.comap (P.pair f g) (s.box u v) = s.comap f u ⊓ s.comap g v := by
-  simp [box, comap_inf, ← comap_comp]
-
 theorem sup_eq_map (u v : Cut A) :
     u ⊔ v = s.map (P.copair (P.id A) (P.id A)) (s.box u v) := by simp
 
-theorem map_inl (B) (u : Cut A) :
-    s.map (P.inl A B) u = s.box u ⊥ := by simp [box_eq]
-
-theorem map_inr (A) (v : Cut B) :
-    s.map (P.inr A B) v = s.box ⊥ v := by simp [box_eq]
-
 theorem comap_fst (B) (u : Cut A) :
     s.comap (P.fst A B) u = s.box u ⊤ := by simp [box]
-
-@[simp] theorem box_le_box (u u' : Cut A) (v v' : Cut B) :
-    s.box u v ≤ s.box u' v' ↔ u ≤ u' ∧ v ≤ v' := by simp [le_box]
-
-@[simp] theorem box_bot_bot (A B) : s.box (⊥ : Cut A) (⊥ : Cut B) = ⊥ := by simp [box_eq]
-
-@[simp] theorem box_top_top (A B) : s.box (⊤ : Cut A) (⊤ : Cut B) = ⊤ := by simp [box]
 
 theorem box_inf (u u' : Cut A) (v v' : Cut B) :
     s.box (u ⊓ u') (v ⊓ v') = s.box u v ⊓ s.box u' v' := by
   simp only [box, comap_inf]
   exact inf_inf_inf_comm ..
-
-theorem box_sup (u u' : Cut A) (v v' : Cut B) :
-    s.box (u ⊔ u') (v ⊔ v') = s.box u v ⊔ s.box u' v' := by
-  simp only [box_eq, map_sup]
-  exact sup_sup_sup_comm ..
 
 end Seed
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Press.Rates
 public import OAI.NumberTheory.EllipticRank.Inv.API.Scene
@@ -98,8 +99,5 @@ theorem good_step (h : c.Sound) (v) {a} (ha : z.G.Mod a) : (step c v a).Good := 
 theorem fare_step (h : c.Sound) (v) {a} (ha : z.G.Mod a) :
     (step c v a).fare ω = z.G.res a * c.rate ω :=
   (reads_step ω h v ha).score_eq
-
-theorem reads_zero (h : c.Sound) (v) : Reads z ω (step c v 0).reader 0 := by
-  simpa using reads_step ω h v z.G.mod_zero
 
 theorem Reads_fare {a : z.G.R} (r : Reads z ω x.reader a) : x.fare ω = a := r.score_eq

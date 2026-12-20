@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Pic
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.WidthBasic
@@ -115,16 +116,6 @@ theorem base (h : E.HasWidth I c L W) {B : Type} [CommRing B] [E.Smooth B] (φ :
   | add _ _ h1 h2 => rw [Line.base_add]; exact h1.add h2
   | neg _ h => rw [Line.base_neg]; exact h.neg
   | of_pic _ he h => exact h.of_pic (congrArg ((E.powX A c).extendPic φ) he)
-
-theorem of_none (h : E.HasWidth .none c L W) : E.HasWidth I c L W := by
-  induction h with
-  | zero => exact .zero
-  | theta_affine hv t =>
-    rw [E.row_indep .none I hv]
-    exact theta_affine (hv.int_mono (by simp)) t
-  | add _ _ h1 h2 => exact h1.add h2
-  | neg _ h => exact h.neg
-  | of_pic _ he h => exact h.of_pic he
 
 end HasWidth
 

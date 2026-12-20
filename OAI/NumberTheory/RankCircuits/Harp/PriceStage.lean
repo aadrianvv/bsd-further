@@ -32,8 +32,6 @@ open ScaleSeq
 
 omit [z.Ukulele] in
 @[legal] lemma legal_width : Legal (z.width (I:=I)) := by unfold width; legal
-omit [z.Ukulele] in
-@[legal] lemma legal_length : Legal (z.length (I:=I)) := by unfold length; legal
 
 /-- A point ready to play. -/
 structure Stage (g : Scale) (X : z.Z.Pt) : Prop where

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import Mathlib.Algebra.Group.Ext
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Exact
@@ -232,25 +233,6 @@ theorem Arr.mul_ker_le (f g : C.Arr) :
     f.src.full * g.ker ≤ (f*g).ker := by
   have h := mul_le_comap_mul f g f.tgt.full ⊥
   rwa [comap_full rfl, mul_bot_cut, comap_bot, comap_bot] at h
-
-omit [C.Reg] in
-theorem rightExact_of_ker_mul_id
-    (h : ∀ g : C.Arr, g.Epi → ∀ X : C.Ob, (g * X.id).ker ≤ g.ker * X.full) :
-    C.RightExact where
-  epi X _ e := e.mul_of_rectangle X.epi_id
-  exact X f g p e := by
-    refine ⟨by simp [p.mid], ?_⟩
-    rw [im_mul, p.eq, im_id]
-    exact le_antisymm (ker_mul_le g X.id) (h g e X)
-
-omit [C.Reg] in
-theorem Ob.flat_of_ker_mul_id
-    (h : ∀ g : C.Arr, (g * X.id).ker ≤ g.ker * X.full) :
-    X.Flat := by
-  intro f g p
-  refine ⟨by simp [p.mid], ?_⟩
-  rw [im_mul, p.eq, im_id]
-  exact le_antisymm (ker_mul_le g X.id) (h g)
 
 theorem Arr.Epi.ker_mul_id [C.RightExact] (e : f.Epi) (X : C.Ob) :
     (f * X.id).ker = f.ker * X.full := by

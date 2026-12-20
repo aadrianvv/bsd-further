@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Bind
 
@@ -43,10 +44,6 @@ def send (l : F.UPLink) : G.UPLink := (q.bind l).link
 lemma arr {l m : F.UPLink} {f g} (h : l.Arr m f g) :
     (q.send l).Arr (q.send m) (fun i => (S i).arr (f (φ i))) (T.arr g) :=
   q.natural h
-
-lemma ext {q q' : Square φ F G S T} (e : ∀ l, q.send l = q'.send l) : q = q' := by
-  have h : q.bind = q'.bind := funext fun _ => Map.Bind.ext (e _)
-  rcases q; rcases q'; cases h; rfl
 
 end Square
 end OAI.NumberTheory.BSD.RADCOM.Sheet.UP

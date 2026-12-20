@@ -100,6 +100,3 @@ theorem Warm.pos (h : q.Warm X r) (y : WideArrow Y) :
 theorem Warm.neg (h : q.Warm X r) (f : hFactors X Y) (y : WideArrow Y) :
     0 ≤ r.pair (q.neg Y) :=
   h _ (fun _ _ g z => (q.gold.nested (g.trans f) z y).2.ge)
-
-theorem Warm.pair (h : q.Warm X r) (k : q.Warm Y s) : 0 ≤ r.pair s :=
-  h _ (fun _ _ _ z => by rw [pair_comm]; exact k.pos z)

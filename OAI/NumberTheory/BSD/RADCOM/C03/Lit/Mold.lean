@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Budget
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
@@ -168,11 +169,6 @@ variable {g : Ground}
 
 @[simp] lemma good_one : Good g 1 := trivial
 @[simp] lemma good_block : block.Good g := trivial
-
-lemma good_atom (k n e) :
-    (atom k n e).Good g ↔
-    Fits k n ∧ Based g (entries e) ∧ Pays 0 (entries e) ∧
-    ∀ᶠ D in divFilter, e D * e D = e D := Iff.rfl
 
 @[simp] lemma good_add : (X+Y).Good g ↔ X.Good g ∧ Y.Good g ∧ X.grade = Y.grade := Iff.rfl
 @[simp] lemma good_mul : (X*Y).Good g ↔ X.Good g ∧ Y.Good g := Iff.rfl

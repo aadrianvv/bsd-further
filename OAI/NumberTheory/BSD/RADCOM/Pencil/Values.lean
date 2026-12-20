@@ -152,13 +152,4 @@ theorem Lex.all_of_cofinal (hf : F.Lex) (hp : KClosed P)
 
 variable [C.Reg]
 
-theorem RawLex.all_of_cofinal (hf : F.RawLex) (hp : KClosed P)
-    (hd : D ⊆ F.dom) (hc : Cofinal F.supp D)
-    (h : ∀ u ∈ D, P (F.obj u)) : F.All P := by
-  have h' : F.fill.All P := hf.fill_lex.all_of_cofinal hp
-    (hd.trans hf.subset_all) hc (fun _ hu => by rw [hf.fill_eqOn.obj (hd hu)]; exact h _ hu)
-  intro u hu
-  rw [← hf.fill_eqOn.obj hu]
-  exact h' (hf.subset_all hu)
-
 end OAI.NumberTheory.BSD.RADCOM.Pen

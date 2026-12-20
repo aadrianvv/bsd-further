@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.ColumnBox
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Restriction
@@ -32,17 +33,6 @@ theorem eq_of_inc {A B : X.Col} (e : A.I = B.I) (ht : A.total = B.total)
     s.ext_inc _ (funext (fun i => (p i).trans (q i).symm)) ht (funext h)
   subst t; rfl
 
-theorem eq_of_pr {A B : X.Col} (e : A.I = B.I) (ht : A.total = B.total)
-    (h : ∀ i, A.pr i = B.pr (cast e i)) : A = B := by
-  obtain @⟨I,_,s,p⟩ := A
-  obtain @⟨J,_,t,q⟩ := B
-  change I = J at e
-  subst J
-  have : s = t :=
-    s.ext_pr _ (funext (fun i => (p i).trans (q i).symm)) ht (funext h)
-  subst t; rfl
-
-
 theorem repart_congr (A : Y.Col) (h : f = g) {hf : f :ₒ X ⟶ Y}
     {hg : g :ₒ X ⟶ Y} {fi : f.Iso} {gi : g.Iso} :
     A.repart hf fi = A.repart hg gi := by
@@ -56,16 +46,6 @@ theorem repart_repart (A : Z.Col) (hg : g :ₒ Y ⟶ Z) (gi : g.Iso)
     (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
     (A.repart hg gi).repart hf fi = A.repart (hg.comp hf) (gi.comp fi (by wt)) :=
   eq_of_inc rfl rfl fun i => Arr.comp_assoc (A.inc i) g f
-
-theorem repart_inv_repart (A : Y.Col) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
-    (A.repart hf fi).repart (by wt) fi.inv = A := by
-  rw [repart_repart]
-  exact (repart_congr _ (fi.comp_inv.trans (congrArg Ob.id hf.tgt))).trans (repart_id _)
-
-theorem repart_repart_inv (A : X.Col) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
-    (A.repart (by wt) fi.inv).repart hf fi = A := by
-  rw [repart_repart]
-  exact (repart_congr _ (fi.inv_comp.trans (congrArg Ob.id hf.src))).trans (repart_id _)
 
 theorem repart_plus (A B : Y.Col) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
     (A.plus B).repart hf fi = (A.repart hf fi).plus (B.repart hf fi) := by
@@ -107,26 +87,6 @@ variable {V : Type*} (c : Chart X.columnShell V)
 def repart (hf : f :ₒ X ⟶ Y) (fi : f.Iso) : Chart Y.columnShell V :=
   ⟨fun A => c.D (Ob.Col.repart A hf fi)⟩
 
-theorem repart_id :
-    c.repart (show X.id :ₒ X ⟶ X from ⟨rfl,rfl⟩) X.iso_id = c := by
-  change Chart.mk _ = Chart.mk c.D
-  congr 1
-  funext A; exact congrArg c.D (Ob.Col.repart_id A)
-
-theorem repart_repart (hf : f :ₒ X ⟶ Y) (fi : f.Iso) (hg : g :ₒ Y ⟶ Z) (gi : g.Iso) :
-    (c.repart hf fi).repart hg gi = c.repart (hg.comp hf) (gi.comp fi (by wt)) := by
-  unfold repart
-  congr 1
-  funext A; exact congrArg c.D (Ob.Col.repart_repart A ..)
-
-theorem map_repart {V' : Type*} (u : V → V') (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
-    (c.repart hf fi).map u = (c.map u).repart hf fi := rfl
-
-theorem Same.repart {c c' : Chart X.columnShell V} (h : c.Same c')
-    (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
-    (c.repart hf fi).Same (c'.repart hf fi) :=
-  fun A => h (Ob.Col.repart A hf fi)
-
 end
 
 theorem restriction_repart (c : Chart X.columnShell ℝ) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
@@ -137,9 +97,6 @@ theorem restriction_repart (c : Chart X.columnShell ℝ) (hf : f :ₒ X ⟶ Y) (
   D _ := rfl
 
 variable {c : Chart X.columnShell ℝ}
-
-theorem Law.repart (h : c.Law) (hf : f :ₒ X ⟶ Y) (fi : f.Iso) : (c.repart hf fi).Law :=
-  (c.restriction_repart hf fi).law h
 
 theorem Columns.repart (h : c.Columns) (hl : c.Law)
     (hf : f :ₒ X ⟶ Y) (fi : f.Iso) : (c.repart hf fi).Columns where
@@ -161,12 +118,6 @@ theorem Columns.isom_repart (h : c.Columns) (hl : c.Law)
   have p := h.pr (Y.oneCol.repart hf fi) ()
   rw [Ob.Col.pr_repart, Ob.oneCol_pr, Arr.comp_id (by wt : f.inv.src = Y)] at p
   exact i.isom hl fi (p.d_le hl fi.inv)
-
-theorem Columns.corr_repart (h : c.Columns) (hl : c.Law)
-    (hf : f :ₒ X ⟶ Y) (fi : f.Iso) :
-    c.Corr (c.repart hf fi) X.oneCol Y.oneCol f := by
-  have m := (h.isom_repart hl hf fi).toMatch hl
-  exact ⟨trivial,trivial,m.on,m.iso,m.iff,m.eq⟩
 
 end Chart
 end OAI.NumberTheory.BSD.RADCOM

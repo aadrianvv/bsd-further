@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Fit
@@ -106,13 +107,6 @@ theorem sec_arrow {x y : ℝˢ} {A} (h : z.Pass x y A) :
   ⟨fun p => z.vy₂ p x y A, z.secBack_arrow h, fun p hp =>
     Mounts.maps (f := z.vy₂ p x y A) (g := z.vy p x y A)
       (π := z.slice x p) (π' := z.slice y p) (z.slice_vy hp h)⟩
-
-theorem sec_mark {x : ℝˢ} (U : (z.V x).Sub) :
-    (z.sec x).mark U = -z.height U.zone := by
-  rw [sec, (z.sec_straight x).mark,z.sec_pull,z.sec_pull]
-  change z.height (⊥ : z.C.Zone z.w) - _ = _
-  rw [height_bot,zero_sub]
-  rfl
 
 theorem secBack_red {x : ℝˢ} {p} (hp : z.Has p) (U : (z.V x).Sub) :
     ((z.secBack x).label.red p U).zone = z.red₂ p U.zone := by

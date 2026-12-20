@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.WBase
@@ -241,7 +242,6 @@ lemma head_eq {x y : W p A} (hy : IsTeich y) (h : pW ∣ x-y) : head x = y :=
 lemma IsTeich.head {x : W p A} (h : IsTeich x) : W.head x = x := head_eq h (by simp)
 
 @[simp] lemma head_zero : head (0 : W p A) = 0 := IsTeich.zero.head
-@[simp] lemma head_one : head (1 : W p A) = 1 := IsTeich.one.head
 
 @[simp] lemma head_mul (x y : W p A) : head (x*y) = head x * head y := by
   apply head_eq ((head_teich x).mul (head_teich y))

@@ -49,13 +49,6 @@ theorem sections_mark (hf : s.Node F) : (W.sections s).mark F = W.mark F :=
 theorem sections_res (hf : s.Node F) : (W.sections s).res F = W.res F :=
   (W.agree_sections s).res hf
 
-@[simp] theorem sections_idem (s : Shape k) : (W.sections s).sections s = W.sections s :=
-  W.complete_idem _
-
-@[simp] theorem vol_sections [C.Length] (s : Shape k) : (W.sections s).vol s = W.vol s := by
-  unfold vol
-  rw [sections_idem]
-
 end Nodes
 
 variable [C.Length]
@@ -134,10 +127,6 @@ theorem deficit_nonneg (hf : s.IsFace F) (ha : s.Valid rw A) :
   · simpa [deficit] using hf.cap_nonneg A
   rw [deficit, sub_nonneg, div_le_iff₀ pos, mul_comm]
   exact g.vol_le hf ha
-
-omit [T.Laws] [C.Complete] [C.HonestMeets] [C.Ab] [SectionsTheory] in
-theorem ratio_nonneg (hf : s.IsFace F) (A) : 0 ≤ W.ratio s m F A :=
-  div_nonneg (W.vol_nonneg ..) (mul_nonneg g.mass_nonneg (hf.cap_nonneg A))
 
 theorem deficit_mono (hf : s.IsFace F) (ha : s.Valid rw A) (hb : s.Valid rw B)
     (hle : F.cost.TLe A B) : W.deficit s m F A ≤ W.deficit s m F B := by

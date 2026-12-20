@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Split
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Subdom
@@ -180,19 +181,9 @@ variable (W : PadGrid T C)
 theorem freeze_empty (E) : W.freeze ∅ E = W.shift E := by
   simp [freeze, shift]
 
-theorem freeze_freeze (I E J R) :
-    (W.freeze I E).freeze J R = W.freeze (I ∪ J) (E + R) := by
-  simp [freeze, Grid.freeze_freeze, Finset.union_assoc, add_assoc]
-
 variable [C.Tensor] {W} {Y : PadGrid T C}
 
 namespace Split
-
-theorem mono (w : W.Split s rw p Y) {p' : Finset ℕ} (h : p' ⊆ p) :
-    W.Split s rw p' Y where
-  left ha hb := w.left (ha.trans h) (hb.trans h)
-  right ha hb := w.right (ha.trans h) (hb.trans h)
-  assoc ha hb hc := w.assoc (ha.trans h) (hb.trans h) (hc.trans h)
 
 theorem rat (w : W.Split s rw p Y) : W.Split s false p Y := by
   cases rw

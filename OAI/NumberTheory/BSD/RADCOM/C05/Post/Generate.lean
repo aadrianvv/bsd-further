@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Room
 
@@ -45,12 +46,6 @@ theorem valid (h : Generates k t S A) : k.Valid t true A := by
   | add _ _ a b => exact a.add b
   | ray r => exact (r.sq.ofRat true).real_smul _
 
-theorem nonneg (h : Generates k t S A) : 0 ≤ A := by
-  induction h with
-  | zero => exact le_rfl
-  | add _ _ a b => exact add_nonneg a b
-  | @ray v _ _ _ x => exact smul_nonneg x.le v.sq_nonneg
-
 theorem smul (h : Generates k t S A) {x : ℝ} (hx : 0 ≤ x) :
     Generates k t S (x • A) := by
   rcases hx.eq_or_lt with rfl|hx
@@ -67,15 +62,6 @@ namespace Rich
 theorem base (h : Rich k s t A) : Generates k t (World.rows s) A :=
   (h 0).anti le_sup_left
 
-theorem valid (h : Rich k s t A) : k.Valid t true A := h.base.valid
-
-
-theorem nonneg (h : Rich k s t A) : 0 ≤ A := h.base.nonneg
-
-theorem zero : Rich k s t 0 := fun _ => .zero
-
-theorem add (h : Rich k s t A) (g : Rich k s t B) : Rich k s t (A+B) :=
-  fun w => (h w).add (g w)
 
 theorem smul (h : Rich k s t A) {x : ℝ} (hx : 0 ≤ x) : Rich k s t (x • A) :=
   fun w => (h w).smul hx

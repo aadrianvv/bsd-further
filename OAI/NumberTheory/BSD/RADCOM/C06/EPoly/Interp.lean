@@ -35,52 +35,9 @@ variable {p q : Poly X} {L : X →L[ℝ] Y}
 
 namespace Depends
 
-theorem algebraMap (r : ℝ) : (algebraMap _ _ r : Poly X).Depends L := by
-  intro x y _
-  simp
-
-theorem zero : (0 : Poly X).Depends L := by intro x y _; simp
-theorem one : (1 : Poly X).Depends L := by intro x y _; simp
-
-theorem add (h : p.Depends L) (k : q.Depends L) : (p + q).Depends L := by
-  intro x y e
-  simp [h e, k e]
-
-theorem neg (h : p.Depends L) : (-p).Depends L := by
-  intro x y e
-  simp [h e]
-
 theorem sub (h : p.Depends L) (k : q.Depends L) : (p - q).Depends L := by
   intro x y e
   simp [h e, k e]
-
-theorem mul (h : p.Depends L) (k : q.Depends L) : (p * q).Depends L := by
-  intro x y e
-  simp [h e, k e]
-
-theorem smul (h : p.Depends L) (r : ℝ) : (r • p).Depends L := by
-  intro x y e
-  simp [h e]
-
-theorem sum {ι : Type*} {s : Finset ι} {f : ι → Poly X}
-    (h : ∀ i ∈ s, (f i).Depends L) : (∑ i ∈ s, f i).Depends L := by
-  intro x y e
-  rw [sum_apply, sum_apply]
-  exact Finset.sum_congr rfl fun i hi => h i hi e
-
-theorem prod {ι : Type*} {s : Finset ι} {f : ι → Poly X}
-    (h : ∀ i ∈ s, (f i).Depends L) : (∏ i ∈ s, f i).Depends L := by
-  intro x y e
-  rw [prod_apply, prod_apply]
-  exact Finset.prod_congr rfl fun i hi => h i hi e
-
-theorem op (h : p.Depends L) (A : DiffOp X) : (A • p).Depends L := by
-  intro x y e
-  have hs : shift x p = shift y p := by
-    ext
-    rw [shift_apply, shift_apply]
-    exact h (by rw [map_add, map_add, e])
-  rw [← zero_add x, ← zero_add y, ← shift_apply, ← shift_apply, ← smul_shift, ← smul_shift, hs]
 
 theorem shift (h : p.Depends L) (x : X) : (shift x p).Depends L := by
   intro y z e
@@ -91,9 +48,6 @@ theorem d_eq (h : p.Depends L) {x y : X} (e : L x = L y) : d x • p = d y • p
   rw [← sub_eq_zero, ← sub_smul, ← map_sub, d_eq_zero_iff]
   intro z
   exact h (by rw [map_add, map_sub, e, sub_self, add_zero])
-
-theorem along (h : p.Depends L) {x y : X} (e : L x = L y) (hy : p.Along y) : p.Along x := by
-  rw [Along, pow_two, mul_smul, h.d_eq e, (h.op _).d_eq e, ← mul_smul, ← pow_two, hy.sq]
 
 end Depends
 

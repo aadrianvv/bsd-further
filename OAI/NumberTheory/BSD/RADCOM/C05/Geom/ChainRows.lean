@@ -152,14 +152,6 @@ theorem edge (i) {U} (h : (g i).Edge U) : d.Edge U.val := by
   · exact r.edge (c.edge_lo i)
   · rw [← w.hi]; exact d.edge_hi _
 
-include w in
-theorem edge_cases {P : L → Prop} {U} (h : d.Edge U) (bot : P ⊥)
-    (row : ∀ i u, (g i).Edge u → P u.val) : P U := by
-  rcases h with rfl|⟨j,rfl⟩
-  · exact bot
-  · cases j using w.cases with
-    | row i j => rw [w.hi]; exact row _ _ ((g i).edge_hi _)
-
 /-- Identify the interval at a row step. -/
 def layer (i j) : RIso (d.Layer (w.idx i j)) ((g i).Layer j) where
   toOrderIso := {
@@ -209,8 +201,6 @@ def iso : RIso d.Gr (RProd (fun i => (g i).Gr)) where
     map_rel_iff' := w.split_le_iff _ _
   }
   len_eq := w.len_split
-
-theorem iso_apply (U : d.Gr) (i j) : w.iso U i j = w.layer i j (U (w.idx i j)) := rfl
 
 theorem iso_val (U : d.Gr) (i j) : (w.iso U i j).val.val = (U (w.idx i j)).val := rfl
 

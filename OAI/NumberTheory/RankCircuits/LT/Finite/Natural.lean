@@ -68,12 +68,6 @@ end
 
 include e
 
-lemma eK_split_push :
-    v.eK.push (fun x => w.place.postG (mapG f h (v.place.readG x))) = w.eK :=
-  eK_nat f h e (w.place.postG.comp ((mapG f h).comp v.place.readG))
-    (w.place.continuous_postG.comp ((continuous_mapG ..).comp v.place.continuous_readG))
-    (fun x => congrArg w.place.postG (congrArg (mapG f h) (v.place.readG_postG x)))
-
 end
 
 variable {w : Spot K (some p)} (f : K →+* K) (h : w.under f = v)

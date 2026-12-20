@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Deliver.Expand
 public import OAI.NumberTheory.BSD.RADCOM.C02.Compare.Form
@@ -49,7 +50,6 @@ abbrev room : Bool → ℕ := hop R.i
 def meterUnit (l : Bool) : ℝ := roomUnit M (R.room l) R.n
 
 lemma scale_pos : 0 < R.scale := stride_pos _
-lemma ratio_pos (l) : 0 < R.ratio l := factor_pos R.scale_pos _
 lemma nominal_pos : 0 < R.nominal := roomUnit_pos ..
 lemma meterUnit_pos (l) : 0 < R.meterUnit l := roomUnit_pos ..
 

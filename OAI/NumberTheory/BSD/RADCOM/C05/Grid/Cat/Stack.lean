@@ -63,33 +63,13 @@ theorem typed : W.Typed D := by
   rw [← h.total, ← h.total]
   exact (h.block he).on
 
-theorem part_typed (i) : (Z i).Typed D := by
-  intro e he
-  rw [← h.part, ← h.part]
-  exact (h.block he).part i
-
 theorem d (n : D.Node F) (a : D.Valid A) (s : D.Step p) :
     (S F A).BlockDiag (S F (A + p.wt)) (fun i => (Z i).d F p A) (W.d F p A) :=
   h.block (.wall n a s)
 
-theorem mark {t} (n : D.Node F) (a : D.Valid A) (b : D.Allows B) (ht : t ∈ T.H B) :
-    (S F A).BlockDiag (S F (A + B)) (fun i => (Z i).mark F B A t) (W.mark F B A t) :=
-  h.block (.mark n a b ht)
-
 theorem res (n : D.Node F) (m : D.Node G) (r : G.Refines F) (a : D.Valid A) :
     (S F A).BlockDiag (S G A) (fun i => (Z i).res F G A) (W.res F G A) :=
   h.block (.res n m r a)
-
-theorem restrict {E : GridDom} (le : E ≤ D) : W.Stacked E Z S where
-  part := h.part
-  total := h.total
-  block he := h.block (le.active he)
-
-theorem freeze {E : GridDom} (r : E.Freeze F A D) :
-    (W.freeze F A).Stacked E (fun i => (Z i).freeze F A) (fun G B => S (F ∪ G) (A + B)) where
-  part _ _ _ := h.part ..
-  total _ _ := h.total ..
-  block he := by simpa [freeze_arrow] using h.block (he.freeze r)
 
 theorem inc (i) : (Z i).Hom D W (fun F A => (S F A).inc i) where
   on _ _ := by rw [← h.part, ← h.total]; wt
@@ -111,13 +91,6 @@ theorem mat {Z' : κ → Grid T C} {S'} (h' : V.Stacked D Z' S')
 
 variable {u : ι → Face → HMat ℕ → C.Arr}
 
-theorem lift (v : V.Typed D) (k : ∀ i, V.Hom D (Z i) (u i)) :
-    V.Hom D W (fun F A => (S F A).lift (V.X F A) (fun i => u i F A)) where
-  on _ _ := by rw [← h.total]; wt
-  comm he := by
-    rw [(h.block he).diag, Stack.lift_comp _ (v he), Stack.diag_lift _ _ (h.block he).part]
-    exact congrArg _ (funext fun i => (k i).comm he)
-
 theorem desc (v : V.Typed D) (k : ∀ i, (Z i).Hom D V (u i)) :
     W.Hom D V (fun F A => (S F A).desc (V.X F A) (fun i => u i F A)) where
   on _ _ := by rw [← h.total]; wt
@@ -138,27 +111,6 @@ theorem diag (h' : V.Stacked D Z' S') (k : ∀ i, (Z i).Hom D (Z' i) (u i)) :
       rw [h.part, h'.part]
       exact (k i).src he
 
-theorem diag_iso (h' : V.Stacked D Z' S') (k : ∀ i, (Z i).Iso D (Z' i) (u i)) :
-    W.Iso D V (fun F A => (S F A).diag (S' F A) (fun i => u i F A)) where
-  toHom := h.diag h' (fun i => (k i).toHom)
-  iso n a := by
-    rw [Stack.iso_diag_iff]
-    · exact fun i => (k i).iso n a
-    · intro i
-      rw [h.part, h'.part]
-      exact (k i).on n a
-
-theorem compare (h' : V.Stacked D Z S') : W.Iso D V (fun F A => (S F A).compare (S' F A)) := by
-  simp only [Stack.compare, h.part]
-  exact h.diag_iso h' (fun i => .refl (h.part_typed i))
-
-theorem box {P : ι → Face → HMat ℕ → C.Cut} (hp : ∀ i, (Z i).Stable D (P i)) :
-    W.Stable D (fun F A => (S F A).box (fun i => P i F A)) where
-  le _ _ := by rw [← h.total]; exact Stack.box_le_full ..
-  map he := by
-    rw [(h.block he).map]
-    exact Stack.box_mono _ fun i => (hp i).map he
-
 theorem cuts (d : D.Closed) (hz : ∀ i, (Z i).Cuts D) : W.Cuts D := by
   intro F A p n m a hp hi
   have hd := h.d n (d.wall.back a hp) hp
@@ -168,52 +120,12 @@ theorem cuts (d : D.Closed) (hz : ∀ i, (Z i).Cuts D) : W.Cuts D := by
 
 end Stacked
 
-theorem Cuts.stack (s : C.StackShape ι) (d : D.Closed) (h : ∀ i, (Z i).Typed D)
-    (hc : ∀ i, (Z i).Cuts D) : (stack s Z).Cuts D :=
-  (stack_stacked s h).cuts d hc
-
 theorem Typed.stack (s : C.StackShape ι) (h : ∀ i, (Z i).Typed D) : (stack s Z).Typed D :=
   (stack_stacked s h).typed
 
 /-! ## Stacks under tensor -/
 
 variable [C.Tensor]
-
-theorem Stacked.tensorLeft (h : W.Stacked D Z S) (X : C.Ob) :
-    (W.tensorLeft X).Stacked D (fun i => (Z i).tensorLeft X)
-      (fun F A => (S F A).tensorLeft X) where
-  part _ _ _ := by rw [Stack.tensorLeft_part, h.part, tensorLeft_X]
-  total _ _ := by rw [Stack.tensorLeft_total, h.total, tensorLeft_X]
-  block he := by
-    simp only [tensorLeft_arrow]
-    exact (h.block he).tensorLeft_id _
-
-theorem Typed.tensorLeft_stacked (w : W.Typed D) (s : C.Stack ι) :
-    (W.tensorLeft s.total).Stacked D (fun i => W.tensorLeft (s.part i))
-      (fun F A => s.tensorRight (W.X F A)) where
-  part _ _ _ := rfl
-  total _ _ := rfl
-  block he := by
-    simp only [tensorLeft_arrow]
-    exact (Stack.BlockDiag.id s).tensorRight (w he)
-
-theorem Stacked.tensorRight (h : W.Stacked D Z S) (X : C.Ob) :
-    (W.tensorRight X).Stacked D (fun i => (Z i).tensorRight X)
-      (fun F A => (S F A).tensorRight X) where
-  part _ _ _ := by rw [Stack.tensorRight_part, h.part, tensorRight_X]
-  total _ _ := by rw [Stack.tensorRight_total, h.total, tensorRight_X]
-  block he := by
-    simp only [tensorRight_arrow]
-    exact (h.block he).tensorRight_id _
-
-theorem Typed.tensorRight_stacked (w : W.Typed D) (s : C.Stack ι) :
-    (W.tensorRight s.total).Stacked D (fun i => W.tensorRight (s.part i))
-      (fun F A => s.tensorLeft (W.X F A)) where
-  part _ _ _ := rfl
-  total _ _ := rfl
-  block he := by
-    simp only [tensorRight_arrow]
-    exact (Stack.BlockDiag.id s).tensorLeft (w he)
 
 end Grid
 end OAI.NumberTheory.BSD.RADCOM.C05

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Retreat
@@ -83,11 +84,6 @@ theorem Tracks.sail {t : ℝˢ} {z : Pole} {x : Lights E} {g : Pilot E}
 
 @[internal] def tracePole (Γ : Gamma E) (x : Pixel E ⟶ᵢ ℤˢ) : Pole :=
   ★(∑ i, x i • Γ i)
-
-theorem tracePole_single (Γ : Gamma E) (i : Pixel E) :
-    tracePole E Γ (hsingle i 1) = Γ i := by
-  standardize
-  simp [Pi.single_apply,ite_smul]
 
 @[internal] def starPixel (x : Dot E → ℤ) : Pixel E ⟶ᵢ ℤˢ := ★(x)
 

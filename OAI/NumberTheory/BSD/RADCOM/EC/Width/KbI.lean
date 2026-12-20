@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.OptI
 public import OAI.NumberTheory.BSD.RADCOM.KB
@@ -36,22 +37,11 @@ theorem map_surjective (f : A →+* B) [Nonempty (RootI A)] [NoZeroDivisors B] :
   · exact ⟨i,rfl⟩
   · exact ⟨-i,i.neg_map f⟩
 
-theorem isIntegral (i : RootI A) : IsIntegral ℤ i.val :=
-  IsIntegral.of_pow (by decide : 0 < 4) ((i.pow_four).symm ▸ isIntegral_one)
-
 end RootI
 
 /-- The root mapping to i under our complex embedding. -/
 def kbRootI : RootI KB :=
   Classical.choose (RootI.map_surjective (algebraMap KB ℂ) complexRootI)
-
-@[simp]
-theorem kbRootI_map : kbRootI.map (algebraMap KB ℂ) = complexRootI :=
-  Classical.choose_spec (RootI.map_surjective (algebraMap KB ℂ) complexRootI)
-
-@[simp]
-theorem kbRootI_val_map : algebraMap KB ℂ kbRootI.val = Complex.I :=
-  congrArg RootI.val kbRootI_map
 
 /-- Opt in to Gaussian coefficients for M with our standard choice of root. -/
 abbrev kbI : OptI KB := .some kbRootI

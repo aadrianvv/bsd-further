@@ -112,9 +112,6 @@ lemma over {D} (hD : D ⊆ F.dom) : (F.over D).IsLocal ℓ :=
 lemma slice (S) (d) : (F.slice S d).IsLocal ℓ :=
   fun _ hu => hl hu.2
 
-lemma shift (d) : (F.shift d).IsLocal ℓ :=
-  hl.slice ..
-
 lemma pull (S P b) : (F.pull S P b).IsLocal ℓ :=
   fun _ hu => hl hu.2
 

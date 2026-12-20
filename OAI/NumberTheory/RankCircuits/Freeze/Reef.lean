@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Thin
@@ -35,7 +36,6 @@ def spray (u v : Wave E) := (R.act u X).owe (R.act v X) 0
 def splash (u : Wave E) := R.spray X u 1
 
 @[legal] theorem legal_spray : Legal R.spray := by unfold spray; legal
-@[legal] theorem legal_splash : Legal R.splash := by unfold splash; legal
 
 variable (u v w : Wave E)
 
@@ -117,9 +117,6 @@ theorem thru_sum {I : Type*} {f : I → Wave E} (hf : ∀ i, Thin (f i)) (s : Fi
 /-- Approximate scalar invariance. -/
 def Calm (δ : g.R) :=
   ∀ a, Light a → R.thru (foam a) X X ≤ δ
-
-theorem Calm.nonneg {R : Reef E V} {X} {δ : g.R} (h : R.Calm X δ) : 0 ≤ δ := by
-  simpa [foam_zero,R.zero] using h 0 .zero
 
 theorem calm_iff {δ : g.R} : R.Calm X δ ↔
     ∀ a, Light a → a ≠ 0 → R.splash X (foam a) ≤ δ := by

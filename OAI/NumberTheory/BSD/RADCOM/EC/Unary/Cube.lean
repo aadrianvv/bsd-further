@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Poincare
 public import OAI.NumberTheory.BSD.RADCOM.EC.Unary.Defs
@@ -24,10 +25,6 @@ lemma iff_poincare :
   unfold HasDiv
   rw [translate, E.pic_theta_add, comp_pic, pic_theta_pt, map_zero,
     add_zero, id_pic, ← add_assoc, sub_smul, one_smul, sub_add_cancel]
-
-lemma poincare (a : E.Point F) :
-    (E.poincare (𝟙 _) (toPt _ ≫ E.points F a)).HasDiv 0 (-a) := by
-  rw [iff_poincare, map_neg, neg_neg, zero_smul, zero_add]
 
 variable [CubeLaw]
 

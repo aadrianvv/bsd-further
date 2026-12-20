@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Spine
@@ -106,10 +107,6 @@ lemma Charts.grove : Charts (Grove E) := euclidean.prod brush
 lemma Charts.one (h : Charts S) (x : S) : (1:ℝ) • x = x := by
   obtain ⟨_,_,_,_,_,_,_,hs,⟨v,rfl⟩,-⟩ := h x x
   rw [← hs _ zero_le_one, one_smul]
-
-lemma Charts.zero (h : Charts S) (x : S) : (0:ℝ) • x = 0 := by
-  obtain ⟨_,_,_,_,_,_,hz,hs,⟨v,rfl⟩,-⟩ := h x x
-  rw [← hs _ le_rfl, zero_smul, hz]
 
 lemma Charts.smul_zero (h : Charts S) {a : ℝ} (ha : 0 ≤ a) : a • (0:S) = 0 := by
   obtain ⟨_,_,_,_,_,_,hz,hs,-⟩ := h 0 0
@@ -237,8 +234,6 @@ variable {E}
 /-- Grove site as Grove with one higher Euclidean dimension. -/
 def pack (a : (deck E).S.Site) : Grove (FloorSpace E) :=
   toLp _ (Scene.xy a.1 a.2.fst, a.2.snd)
-
-lemma pack_smul (t : ℝ) (a : (deck E).S.Site) : pack (t • a) = t • pack a := rfl
 
 lemma pack_site : pack ∘ (deck E).a.site = base := rfl
 

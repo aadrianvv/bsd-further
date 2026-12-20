@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.ScaleSeq
 
@@ -76,8 +77,5 @@ theorem chip_gap {i j} (h : i < j) : 1 ≺ₐ[chip i] chip j := by
 
 theorem chipN_pos (i) : 0 < chipN i := by
   exact_mod_cast (show 0 < (chipN i : ℝˢ) by trop)
-
-example : 1 ≺ₐ[chip 100] Q 101 := by trop
-example : 1 ≺ₐ[Q 100] chip 101 := by trop
 
 end OAI.NumberTheory.RankCircuits.Dynamo

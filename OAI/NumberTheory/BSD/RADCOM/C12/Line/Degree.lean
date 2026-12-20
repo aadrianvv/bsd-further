@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Line.Pencil
@@ -58,14 +59,6 @@ lemma add (h : LinePencilDegree d) (k : LinePencilDegree e) :
     obtain ⟨b, hb⟩ := h.backward L
     obtain ⟨c, hc⟩ := k.backward L
     exact ⟨b+c, fun B p => add_le_add (hb B p) (hc B p)⟩
-
-lemma pull (h : LinePencilDegree d) (f : X ⟶ Y) :
-    LinePencilDegree (fun L => d (L.pull f)) where
-  iso t := h.iso (congrArg f.pic t)
-  affine L B b := h.affine _ _ (b.pull f)
-  backward L := by
-    obtain ⟨c, hc⟩ := h.backward (L.pull f)
-    exact ⟨c, fun B p => hc _ (p.pull f)⟩
 
 lemma gain_iso (h : LinePencilDegree d) (L : Line X) (t : D.pic = B.pic) :
     gain d L D = gain d L B := by

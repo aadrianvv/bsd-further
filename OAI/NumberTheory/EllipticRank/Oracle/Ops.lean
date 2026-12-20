@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oracle.Base
 
@@ -118,14 +119,6 @@ theorem mul_left (hf : Reward f) (hg : Global g) (nn : ∀ i, 0 ≤ g i) :
 theorem mul_right (hf : Reward f) (hg : Global g) (nn : ∀ i, 0 ≤ g i) :
     Reward (fun i => f i * g i) :=
   (hf.mul_left hg nn).congr fun _ => mul_comm ..
-
-theorem const_mul (hf : Reward f) {x : G.R} (hx : 0 ≤ x) :
-    Reward (fun i => x * f i) :=
-  hf.mul_left (.const _) fun _ => hx
-
-theorem mul_const (hf : Reward f) {x : G.R} (hx : 0 ≤ x) :
-    Reward (fun i => f i * x) :=
-  hf.mul_right (.const _) fun _ => hx
 
 theorem max (hf : Reward f) (hg : Reward g) : Reward (fun i => max (f i) (g i)) :=
   let ⟨S,m,om⟩ := hf

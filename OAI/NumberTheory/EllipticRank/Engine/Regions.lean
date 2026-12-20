@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Core
 
@@ -39,11 +40,6 @@ theorem mem_range {j} : j ∈ f.range ↔ ∃ i, f i = j := by standardize; rfl
 
 @[internal] def id (s : AlphabetH) : Socket s := ★(Function.Embedding.refl _)
 @[simp] theorem id_apply (i) : id s i = i := by standardize; rfl
-
-theorem injective : Function.Injective f := by
-  intro x y h
-  standardize with h
-  exact f.injective h
 
 @[ext] theorem ext (h : ∀ i, f i = g i) : f = g := by
   standardize with h; exact Function.Embedding.ext h

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Compare.Trade
 
@@ -27,12 +28,6 @@ lemma const (h : ∀ n u ι, P n u ι a) : Funded g a P :=
     ⟨fun _ => a, by
       have hpos : 0 < ((g n).n : ℝ) := Nat.cast_pos.mpr (g n).pos
       simpa [mul_div_cancel_left₀ _ hpos.ne'] using hε.le, fun _ => h ..⟩
-
-lemma mono (h : Funded g a P) (h' : ∀ n u ι r, P n u ι r → Q n u ι r) :
-    Funded g a Q := by
-  intro ε hε
-  refine (h ε hε).mono fun _ hz => hz.mono fun _ hn => ?_
-  exact ⟨_, hn.choose_spec.1, fun j => h' _ _ _ _ (hn.choose_spec.2 j)⟩
 
 lemma add (h : Funded g a P) (k : Funded g b Q)
     (act : ∀ n u ι r t, P n u ι r → Q n u ι t → R n u ι (r+t)) :

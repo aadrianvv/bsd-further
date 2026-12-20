@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Fund
@@ -59,12 +60,5 @@ theorem cell_pow_le_sheets (u : X → K) (n : ℕ) :
   refine (cell_pow_le ..).trans_eq ?_
   unfold sheets; congr 1; funext i x
   exact (map_pow φ _ _).symm
-
-theorem cell_pair_le_sheets (u v : X → K) (n : ℕ) :
-    (cell (φ ∘ u) ⊔ cell (φ ∘ v)) ^ n ≤
-      sheets φ (fun p : PairBound n => u ^ p.val.1.val * v ^ p.val.2.val) := by
-  refine (cell_pair_pow_le ..).trans_eq ?_
-  unfold sheets; congr 1; funext p x
-  simp
 
 end OAI.NumberTheory.RankCircuits.Spectral

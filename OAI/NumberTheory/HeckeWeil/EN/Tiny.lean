@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Value
 
@@ -221,11 +222,6 @@ end Quasi
 
 lemma Tiny.pre_sub {g : Value A B} (k : Tiny (f - g)) (h : Value C A) :
     Tiny (f ∘ₑ h - g ∘ₑ h) := k.pre h
-
-lemma Onto.comp (hf : Onto f) {g : Value C A} (hg : Onto g) : Onto (f ∘ₑ g) := by
-  obtain ⟨r, k⟩ := hf.section_exists
-  obtain ⟨t, l⟩ := hg.section_exists
-  exact ⟨hf.quasi.comp hg.quasi, t ∘ₑ r, (hf.quasi.post_tiny (l.pre_sub r)).trans k⟩
 
 lemma MonoMap.unTiny (hf : MonoMap f) {g : Value C A} (k : Tiny (f ∘ₑ g)) : Tiny g := by
   obtain ⟨t, l⟩ := hf.decoder_exists

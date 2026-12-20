@@ -110,11 +110,6 @@ protected lemma mul (h : Reduces x a) (k : Reduces y b) : Reduces (x * y) (a * b
   · rw [norm_mul, ink_norm]
     exact (mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)).trans_lt k.near_ink
 
-protected lemma pow (h : Reduces x a) (n : ℕ) : Reduces (x^n) (a^n) := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero]; exact .one
-  | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul h
-
 protected lemma inv (h : Reduces x a) (hne : a ≠ 0) : Reduces x⁻¹ a⁻¹ := by
   have k : Reduces ((a⁻¹).val : QL p) a⁻¹ := by simp [Reduces]
   have hv := h.mul k
@@ -174,7 +169,6 @@ lemma ink_map (m : Mat ℤ_[p]) :
 lemma unique (h : MatRed X A) (k : MatRed X B) : A = B :=
   Matrix.ext fun _ _ => (h ..).unique (k ..)
 
-protected lemma zero : MatRed (0 : Mat (QL p)) 0 := fun _ _ => .zero
 protected lemma one : MatRed (1 : Mat (QL p)) 1 := by simpa only [map_one] using ink_map (1 : Mat ℤ_[p])
 
 protected lemma add (h : MatRed X A) (k : MatRed Y B) : MatRed (X + Y) (A + B) :=

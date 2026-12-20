@@ -29,9 +29,6 @@ abbrev Gr := WProd (fun i => Set.Iic (s.part i).full) (fun _ => ⟨1, one_pos⟩
 def ungrade (U : s.Gr) : Set.Iic s.total.full :=
   ⟨s.box (fun i => U i), s.box_le_full _⟩
 
-omit [C.Length] [C.Complete] in
-theorem coe_ungrade (U : s.Gr) : (s.ungrade U : C.Cut) = s.box fun i => U i := rfl
-
 theorem embed_ungrade : Embed 1 s.ungrade where
   nonneg := zero_le_one
   top := Subtype.ext s.box_full
@@ -57,10 +54,6 @@ theorem pair_boxFlag :
   rw [boxFlag_eq_push, boxFlag_eq_push, s.embed_ungrade.pair_pushF, WProd.pair_get]
   simp
 
-theorem len_boxFlag : len (s.boxFlag x) = ∑ i, len (x i) := by
-  rw [boxFlag_eq_push, s.embed_ungrade.len_pushF, WProd.len_get]
-  simp
-
 theorem gap_boxFlag : gap (s.boxFlag x) (s.boxFlag y) = ∑ i, gap (x i) (y i) := by
   rw [boxFlag_eq_push, boxFlag_eq_push, s.embed_ungrade.gap_pushF, WProd.gap_get]
   simp
@@ -84,35 +77,11 @@ theorem atCut_boxFlag (t : ℝ) :
   rw [boxFlag_eq_push, atCut_pushF s.embed_ungrade.toPush, WProd.cut_join]
   rfl
 
-theorem boxFlag_le : s.boxFlag x ≤ s.boxFlag y ↔ ∀ i, x i ≤ y i := by
-  simp only [le_iff_atCut, atCut_boxFlag,
-    box_le_box_iff _ (fun i => (x i).atCut_le _)]
-  exact forall_comm
-
-theorem boxFlag_inj : s.boxFlag x = s.boxFlag y ↔ ∀ i, x i = y i := by
-  simp only [le_antisymm_iff, boxFlag_le, forall_and]
-
-theorem boxFlag_anchor (a : ℝ) :
-    s.boxFlag (fun _ => anchor a) = anchor a := by
-  refine atCut_ext fun t => ?_
-  rw [atCut_boxFlag]
-  by_cases t ≤ a <;> simp [atCut_anchor, *]
-
-@[simp] theorem boxFlag_zero : s.boxFlag (fun _ => 0) = 0 := by
-  simpa using s.boxFlag_anchor 0
-
 theorem boxFlag_dil (a : ℝ) :
     s.boxFlag (fun i => dil a (x i)) = dil a (s.boxFlag x) := by
   let := Fintype.ofFinite ι
   rw [s.boxFlag_eq_push x,
     ← s.embed_ungrade.toPush.pushF_dil, pushF_ungrade]
-  congr 1; funext; simp
-
-theorem boxFlag_cadd :
-    s.boxFlag (fun i => cadd (x i) (y i)) = cadd (s.boxFlag x) (s.boxFlag y) := by
-  let := Fintype.ofFinite ι
-  rw [s.boxFlag_eq_push x, s.boxFlag_eq_push y,
-    ← s.embed_ungrade.pushF_cadd, pushF_ungrade]
   congr 1; funext; simp
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Stack

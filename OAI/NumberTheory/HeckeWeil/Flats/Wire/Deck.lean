@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Oom
@@ -242,11 +243,6 @@ lemma pull_zero (h : Cost D x 0) (f : τ → σ) :
   change signals (x ∘ f) ⊆ (D.wires.pull f).free
   rw [← signals_pull, Signals.pull_free]
   exact Set.image_mono h.makes.zero
-
-lemma pull (h : Cost D x k) (f : τ → σ) (hm : D.moves = ∅ := by rfl) :
-    Cost (D.pull f) (fun t => x (f t)) k := by
-  have := h.makes.pull f (N := ∅) (by simp [hm])
-  rwa [signals_pull] at this
 
 lemma extend {f : τ → σ} {z : τ → α} (h : Cost (D.pull f) z k) :
     ∃ S, Makes D.moves D.wires S k ∧ signals z ⊆ S.pull f :=

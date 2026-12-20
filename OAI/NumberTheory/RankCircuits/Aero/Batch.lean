@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Trim
@@ -99,7 +100,3 @@ lemma mass_limit {a b : ℝ} {T : ℝ → Type}
 lemma seg_limit {d : ℝ} (hd : 0 ≤ d) :
     Tendsto (fun t : ℝ => mass (Segment (d*t)) / t) atTop (𝓝 0) :=
   mass_limit (a:=1) (b:=_) (fun _ h => by rw [one_mul]; exact mass_segment hd h)
-
-lemma batch_limit (n) {d : ℝ} (hd : 0 ≤ d) :
-    Tendsto (fun t : ℝ => mass (Batch n (d*t)) / t) atTop (𝓝 0) :=
-  mass_limit (fun _ h => (mass_batch hd h).trans_eq (mul_add ..))

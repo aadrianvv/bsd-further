@@ -32,14 +32,6 @@ theorem width_empty : u.Width ∅ ↔ u = 0 := by
 theorem all_empty : all ∅ = {0} :=
   Set.ext fun _ => width_empty
 
-theorem Widths.eq_singleton (hd : Widths ∅ D) (hne : D.Nonempty) : D = {0} := by
-  ext
-  rw [Set.mem_singleton_iff]
-  refine ⟨fun hu => width_empty.mp (hd.width hu), ?_⟩
-  rintro rfl
-  obtain ⟨u, hu⟩ := hne
-  exact width_empty.mp (hd.width hu) ▸ hu
-
 theorem domain_empty_supp : Domain ∅ {0} := all_empty ▸ domain_all ∅
 
 theorem boxDom_zero (D) : boxDom D {0} = D := by ext; simp [boxDom]
@@ -68,31 +60,6 @@ end
 section Singleton
 variable [T.BasicLaws] {f : C.Arr}
 
-theorem Linear.homOn_singleton (hf : F.Linear) (hg : G.Linear)
-    (hu : u ∈ F.dom) (hv : u ∈ G.dom) (h : f :ₒ F.obj u ⟶ G.obj u) :
-    F.HomOn G (fun _ => f) {u} where
-  on := by rintro _ rfl; exact h
-  natural := by
-    rintro _ _ s rfl rfl hs
-    rw [sub_self, Tower.mem_H_zero] at hs
-    obtain ⟨a,rfl⟩ := hs
-    rwₒ [hf.map_sca hu, hg.map_sca hv, comp_sca, sca_comp]
-
-theorem Linear.isoOn_singleton (hf : F.Linear) (hg : G.Linear)
-    (hu : u ∈ F.dom) (hv : u ∈ G.dom) (h : f :ₒ F.obj u ⟶ G.obj u) (hi : f.Iso) :
-    F.IsoOn G (fun _ => f) {u} :=
-  ⟨hf.homOn_singleton hg hu hv h, fun _ => hi⟩
-
-theorem Linear.eqOn_singleton (hf : F.Linear) (hg : G.Linear)
-    (hu : u ∈ F.dom) (hv : u ∈ G.dom) (h : F.obj u = G.obj u) :
-    F.EqOn G {u} where
-  obj := by rintro _ rfl; exact h
-  map := by
-    rintro _ _ s rfl rfl hs
-    rw [sub_self, Tower.mem_H_zero] at hs
-    obtain ⟨a,rfl⟩ := hs
-    rw [hf.map_sca hu, hg.map_sca hv, h]
-
 theorem Linear.act_of_subsingleton (h : F.Linear) (hd : Widths F.supp F.dom)
     (hs : F.dom.Subsingleton) : F.Act where
   toWidths := hd
@@ -112,15 +79,6 @@ theorem Linear.act_of_subsingleton (h : F.Linear) (hd : Widths F.supp F.dom)
     rw [← map_mul, h.map_sca hu, h.map_sca hu, h.map_sca hu, Ob.sca_mul]
 
 variable {X Y : C.Ob}
-
-theorem constant_hom (h : f :ₒ X ⟶ Y) :
-    (constant T X).Hom (constant T Y) (fun _ => f) :=
-  ((constant_linear T X).homOn_singleton (constant_linear T Y)
-    (u := 0) rfl rfl h).mono Set.inter_subset_left
-
-theorem constant_iso (h : f :ₒ X ⟶ Y) (hi : f.Iso) :
-    (constant T X).Iso (constant T Y) (fun _ => f) :=
-  ⟨constant_hom h, fun _ => hi⟩
 
 end Singleton
 

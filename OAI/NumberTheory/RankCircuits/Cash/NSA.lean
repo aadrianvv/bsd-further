@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash
@@ -65,9 +66,6 @@ instance : Embedding ℝ ℝˢ where
 @[cash_rule] theorem nat_hpow (x : ℕˢ) (n : ℕˢ) :
     (hnatCast (x ^ n) : ℝˢ) = hnatCast x ^ n := hnatCast_hpow x n
 
-@[cash_rule] theorem int_natCast (n : ℕ) :
-    (hintCast (n : ℤˢ) : ℝˢ) = n := hintCast_natCast n
-
 @[cash_rule] theorem int_num (n : ℕ) [n.AtLeastTwo] :
     (hintCast (ofNat(n) : ℤˢ) : ℝˢ) = ofNat(n) := hintCast_ofNat n
 
@@ -101,12 +99,6 @@ instance : Embedding ℝ ℝˢ where
 @[cash_rule] theorem int_abs (x : ℤˢ) :
     (hintCast |x| : ℝˢ) = |hintCast x| := by standardize; exact Int.cast_abs
 
-@[cash_rule] theorem int_intCast (n : ℤ) :
-    (hintCast (n : ℤˢ) : ℝˢ) = n := hintCast_intCast n
-
-@[cash_rule] theorem int_hpow (x : ℤˢ) (n : ℕˢ) :
-    (hintCast (x ^ n) : ℝˢ) = hintCast x ^ n := hintCast_hpow x n
-
 @[cash_rule] theorem real_natCast (n : ℕ) :
     (std (n : ℝ) : ℝˢ) = n := rfl
 
@@ -133,12 +125,6 @@ instance : Embedding ℝ ℝˢ where
 
 @[cash_rule] theorem real_min (x y : ℝ) :
     (std (min x y) : ℝˢ) = min (std x) (std y) := by standardize; rfl
-
-@[cash_rule] theorem real_sub (x y : ℝ) :
-    (std (x - y) : ℝˢ) = std x - std y := std_sub x y
-
-@[cash_rule] theorem real_neg (x : ℝ) :
-    (std (-x) : ℝˢ) = -std x := std_neg x
 
 @[cash_rule] theorem real_abs (x : ℝ) :
     (std |x| : ℝˢ) = |std x| := std_abs x
@@ -176,24 +162,11 @@ local instance : Proof.Setup ℝ := ⟨inferInstance, inferInstance, inferInstan
     ((std x : ℕˢ) : ℝˢ) = x :=
   hnatCast_std x
 
-@[cash_rule] theorem int_std (x : ℤ) :
-    ((std x : ℤˢ) : ℝˢ) = x :=
-  hintCast_std x
-
 @[cash_rule] theorem real_div (x y : ℝ) :
     std (x / y) = std x / std y := std_div x y
 
 @[cash_rule] theorem real_inv (x : ℝ) :
     std (x⁻¹) = (std x)⁻¹ := std_inv x
-
-@[cash_rule] theorem real_zpow (x : ℝ) (z : ℤ) :
-    std (x ^ z) = std x ^ z := std_zpow x z
-
-@[cash_rule] theorem real_hnorm (x : ℝ) :
-    std ‖x‖ = |std x| := real_abs x
-
-@[cash_rule] theorem real_hdist (x y : ℝ) :
-    std (dist x y) = |std x - std y| := by rw [Rules.realDist, real_abs, real_sub]
 
 @[cash_rule] theorem real_sqrt (x : ℝ) :
     std (√x) = hsqrt (std x) := by standardize; rfl
@@ -222,9 +195,6 @@ local instance : Proof.Setup ℝ := ⟨inferInstance, inferInstance, inferInstan
     (hnceil x : ℝˢ) = max (hceil x : ℝˢ) 0 :=
   by standardize; rw [Rules.realNCeil]; exact Rules.castIntToNat (K := ℝ) _
 
-@[cash_rule] theorem hyper_powAdd (x : ℝˢ) (m n : ℕˢ) :
-    x ^ (m+n) = x^m * x^n := by standardize; exact pow_add _ _ _
-
 @[cash_rule] theorem hyper_powCast (x : ℝˢ) (n : ℕ) :
     x ^ (n : ℕˢ) = x ^ n := by standardize; rfl
 
@@ -233,12 +203,6 @@ local instance : Proof.Setup ℝ := ⟨inferInstance, inferInstance, inferInstan
 
 @[cash_rule] theorem hyper_powNum (x : ℝˢ) (n : ℕ) [n.AtLeastTwo] :
     x ^ (ofNat(n) : ℕˢ) = x ^ n := hyper_powCast x n
-
-@[cash_rule] theorem hyper_powZero (x : ℝˢ) :
-    x ^ (0 : ℕˢ) = 1 := by standardize; exact pow_zero _
-
-@[cash_rule] theorem hyper_powOne (x : ℝˢ) :
-    x ^ (1 : ℕˢ) = x := by standardize; exact pow_one _
 
 @[cash_rule rhs] theorem hyper_powFacts (x : ℝˢ) (n : ℕˢ) :
     (0 ≤ x^n ∨ x < 0) ∧

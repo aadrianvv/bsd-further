@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.On
 
@@ -73,11 +74,6 @@ lemma ι_cut (h : P.Clean x) : P.ι z ∈ P.cut x y ↔ z ∈ box x y := by
   · rintro ⟨a,b,rfl⟩
     exact ⟨b,a,add_sub_cancel_right ..⟩
 
-
-lemma scale_lat_cut (x y : P.T) :
-    P.ι y ⊡ P.lat x ≤ P.cut x y := by
-  rw [lat,scale_sup]
-  exact sup_le_sup le_rfl (scale_ι _ _)
 
 lemma cut_le (h : P.On x L) (k : P.ι y ∈ L) : P.cut x y ≤ L :=
   sup_le (scale_le.mpr (fun a ha => mul_comm a _ ▸

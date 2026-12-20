@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
@@ -81,17 +82,6 @@ theorem Cut.ofCuts_atCut (x : U.Flag) : U.ofCuts x.atCut = x := by
     funext fun t => Subtype.ext (inf_eq_left.mpr (x.atCut_le t))
   rw [h]
   exact cut_ext fun t => congrFun (cut_assemble (isFil_cut x)) t
-
-theorem atCut_rebase (x : X.Flag) (h : X = Y) (t : ℝ) :
-    (x.rebase Y).atCut t = x.atCut t := by
-  subst Y
-  rw [Ob.Flag.rebase, Ob.ofCuts, Cut.ofCuts_atCut]
-
-theorem Ob.Flag.rebase_eq_iff {x : X.Flag} {y : Y.Flag} (h : X = Y) :
-    x.rebase Y = y ↔ ∀ t, x.atCut t = y.atCut t := by
-  subst Y
-  rw [rebase, Ob.ofCuts, Cut.ofCuts_atCut]
-  exact ⟨by rintro rfl; exact fun _ => rfl, atCut_ext⟩
 
 /-- Push by an epimorphism. `f : X → Y` and X.Flag. -/
 def Arr.pushFlag (f : C.Arr) (Y : C.Ob) (x : U.Flag) : Y.Flag :=

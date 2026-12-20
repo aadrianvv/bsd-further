@@ -17,10 +17,6 @@ lemma Fits.subexp (hm : Fits k m) : Subexp m := by
   obtain ⟨C,h⟩ := hm
   exact ((subexp_const C).mul ((subexp_id.pow 2).pow k)).down h
 
-lemma Fits.smaller (hn : Fits k n) (h : m ≤ᶠ[divFilter] n) : Fits k m := by
-  obtain ⟨C,k⟩ := hn
-  exact ⟨C,(h.and k).mono fun _ p => p.1.trans p.2⟩
-
 lemma Fits.add (hm : Fits k m) (hn : Fits k n) : Fits k (fun D => m D + n D) := by
   obtain ⟨C,h⟩ := hm
   obtain ⟨C',h'⟩ := hn
@@ -43,9 +39,6 @@ lemma Fits.mul {l} (hm : Fits k m) (hn : Fits l n) :
 @[simp] lemma card_block (D : ℕ) : Fintype.card (block.ix D) = D^2 := Fintype.card_fin _
 
 @[simp] lemma card_atom (k n e) (D : ℕ) : Fintype.card ((atom k n e).ix D) = n D :=
-  Fintype.card_fin _
-
-@[simp] lemma card_plain (k n) (D : ℕ) : Fintype.card ((plain k n).ix D) = n D :=
   Fintype.card_fin _
 
 @[simp] lemma card_add (D : ℕ) :
@@ -73,9 +66,6 @@ lemma Good.fits (h : X.Good g) :
 
 lemma Good.subexp (h : X.Good g) :
     Subexp (fun D => Fintype.card (X.ix D)) := h.fits.subexp
-
-@[simp] lemma good_plain : (plain k n).Good g ↔ Fits k n :=
-  ⟨fun h => h.1, fun h => ⟨h, ent_one, ent_one, by simp⟩⟩
 
 lemma Good.mono (hx : X.Good g) (le : g ≤ h) : X.Good h := by
   induction X with

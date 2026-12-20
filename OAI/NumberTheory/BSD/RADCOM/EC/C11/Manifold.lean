@@ -64,8 +64,6 @@ instance (e : I ≃ J) : IsIso (rename e) :=
 lemma additive_axis (i : I) : (axis i).Additive := Hom.Additive.proj
 lemma additive_axes [Space.Group X] {x : I → (X ⟶ M)} (h : ∀ i, (x i).Additive) :
     (axes x).Additive := Hom.Additive.pi h
-lemma additive_rename (f : I → J) : (rename f).Additive :=
-  additive_axes fun _ => additive_axis _
 
 end Axis
 
@@ -94,20 +92,15 @@ def tors (a : I → Γ) : X ⟶ mp I := axes fun i => tor (a i)
 @[simp] lemma tors_axis (a : I → Γ) (i : I) :
     tors (X := X) a ≫ axis i = tor (a i) := rfl
 
-lemma tor_apply (x : Γ) (z : X R) :
-    tor x z = M.mapOne (Algebra.ofId KB R) (torpt x) := rfl
 lemma tor_apply_testKB (x : Γ) (z : X testKB) : tor x z = torpt x := value_tor x
 
 @[simp] lemma tors_apply (a : I → Γ) (z : X R) (i : I) :
     tors a z i = tor (a i) z := rfl
-lemma tors_apply_testKB (a : I → Γ) (z : X testKB) : tors a z = torspt a := value_tors a
 
 @[simp] lemma comp_tor (f : Y ⟶ X) (x : Γ) : f ≫ tor x = tor x := rfl
 @[simp] lemma comp_tors (f : Y ⟶ X) (a : I → Γ) : f ≫ tors a = tors a := rfl
 lemma tors_rename (a : J → Γ) (f : I → J) :
     tors (X := X) a ≫ rename f = tors (a ∘ f) := rfl
-lemma rename_torspt (f : I → J) (a : J → Γ) :
-    rename f (torspt a) = torspt (a ∘ f) := rfl
 
 @[simp] lemma pull_theta_tor (x : Γ) : theta.pull (tor (X := X) x) = 0 := by
   exact congrArg (fun L => Line.pull L X.toPt) (Curve.theta_pt (Curve.aux.points KB x.val))
@@ -151,10 +144,6 @@ lemma tor_sum {ι : Type*} (s : Finset ι) (a : ι → Γ) :
 @[simp] lemma tors_zero : tors (X := X) (I := I) 0 = 0 :=
   map_zero (torsAddHom X I)
 
-lemma tors_add (x y : I → Γ) :
-    tors (X := X) (I := I) (x+y) = tors x + tors y :=
-  map_add (torsAddHom X I) x y
-
 lemma tors_nsmul (n : ℕ) (x : I → Γ) :
     tors (X := X) (I := I) (n • x) = n • tors x :=
   map_nsmul (torsAddHom X I) n x
@@ -177,9 +166,6 @@ lemma torpt_sub (x y : Γ) :
 lemma torpt_zsmul (n : ℤ) (x : Γ) :
     torpt (n • x) = n • torpt x :=
   map_zsmul torptAddHom n x
-
-@[simp] lemma torspt_zero : torspt (I := I) 0 = 0 :=
-  map_zero (torsptAddHom I)
 
 lemma torspt_nsmul (n : ℕ) (x : I → Γ) :
     torspt (I := I) (n • x) = n • torspt x :=
@@ -215,10 +201,6 @@ lemma comp_row [Fintype I] (x : X ⟶ mp I) (b : Γ) (v : I → ℤ) :
 
 @[simp] lemma aff_axis [Fintype J] (a : I → Γ) (A : Matrix I J ℤ) (i : I) :
     aff a A ≫ axis i = row (a i) (A i) := rfl
-
-lemma row_apply [Fintype I] (b : Γ) (v : I → ℤ) (z : mp I R) :
-    row b v z = tor b z + ∑ i, v i • z i := by
-  simp [row]
 
 lemma pathT_apply (a : I → Γ) (w : I → ℤ) (x : Γ) (i : I) :
     pathT a w x i = a i + w i • x := rfl
@@ -283,10 +265,6 @@ lemma tors_row [Fintype I] (x : I → Γ) (b : Γ) (v : I → ℤ) :
 lemma tor_path (x : Γ) (a : I → Γ) (w : I → ℤ) :
     tor (X := X) x ≫ path a w = tors (pathT a w x) :=
   axes_ext fun i => tor_stepM x (a i) (w i)
-
-lemma tors_aff [Fintype J] (x : J → Γ) (a : I → Γ) (A : Matrix I J ℤ) :
-    tors (X := X) x ≫ aff a A = tors (affT a A x) :=
-  axes_ext fun i => tors_row x (a i) (A i)
 
 private lemma value_comp (x : pt KB ⟶ X) (f : X ⟶ Y) :
     value (x ≫ f) = f (value x) := rfl

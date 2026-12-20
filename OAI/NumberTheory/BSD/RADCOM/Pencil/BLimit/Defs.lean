@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Eventual
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Defs
@@ -87,11 +88,6 @@ theorem d {u} (hu : u ∈ D) :
     Tendsto (fun i => (W i).d ((F i).obj u)) U (𝓝 (V.d (G.obj u))) := by
   rw [h.tgt hu]
   exact (BundleLaws.d (b u)).congr' ((h.src hu).mono fun _ e => congrArg _ e.symm)
-
-theorem slope {u} (hu : u ∈ D) :
-    Tendsto (fun i => (W i).slope ((F i).obj u)) U (𝓝 (V.slope (G.obj u))) := by
-  rw [h.tgt hu]
-  exact (BundleLaws.slope (b u)).congr' ((h.src hu).mono fun _ e => congrArg _ e.symm)
 
 end BPass
 end OAI.NumberTheory.BSD.RADCOM.Pen

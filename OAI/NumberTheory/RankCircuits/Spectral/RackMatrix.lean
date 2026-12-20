@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -42,7 +43,6 @@ def tile (f : (V.rack I).Edge) (i j : I) : V.Edge :=
   (V.pick j).comp (f.comp (V.post i))
 
 @[legal] theorem legal_blocks : Legal (@blocks G g κ C) := by unfold blocks; legal
-@[legal] theorem legal_tile : Legal (@tile G g κ C) := by unfold tile; legal
 
 theorem tile_blocks {A : I → I → V.Edge} (i j : I) (l : Legal A := by legal) :
     V.tile (V.blocks A) i j = A i j := by

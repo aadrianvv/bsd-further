@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Exact
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Defs
@@ -48,8 +49,6 @@ instance : BoundedOrder (Pane X d) where
   top := ⟨anchor d.hi, anchor_mono d.le, le_rfl⟩
   bot_le x := x.cap.1
   le_top x := x.cap.2
-
-lemma val_injective : Function.Injective (val (X := X) (d := d)) := fun _ _ => Pane.ext
 
 @[simp] lemma val_le (x y : Pane X d) : x.val ≤ y.val ↔ x ≤ y := Iff.rfl
 @[simp] lemma val_bot : (⊥ : Pane X d).val = anchor d.lo := rfl

@@ -25,17 +25,10 @@ variable {q r : ℍ}
 @[simp] theorem gaussRe_intCast (n : ℤ) : gaussRe n = n := by simp [gaussRe]
 @[simp] theorem gaussIm_intCast (n : ℤ) : gaussIm n = 0 := by simp [gaussIm]
 
-@[simp] theorem gaussRe_natCast (n : ℕ) : gaussRe n = n := by simp [gaussRe]
-@[simp] theorem gaussIm_natCast (n : ℕ) : gaussIm n = 0 := by simp [gaussIm]
-
 @[simp] theorem gaussRe_qi : gaussRe qi = 0 := by simp [gaussRe]
 @[simp] theorem gaussIm_qi : gaussIm qi = 1 := by simp [gaussIm]
 
 @[simp] theorem gaussRe_star (q : ℍ) : gaussRe (star q) = gaussRe q := by simp [gaussRe]
-
-theorem gaussIm_of_qInt (hq : q ∈ qInt) : gaussIm q = 0 := by
-  obtain ⟨n, rfl⟩ := mem_qInt.mp hq
-  exact gaussIm_intCast n
 
 theorem cast_gaussRe (hq : q ∈ qIntI) : (gaussRe q : ℝ) = q.re := by
   obtain ⟨a, b, rfl⟩ := mem_qIntI.mp hq
@@ -123,19 +116,6 @@ theorem colorI_M (h : I.isSome) : E.colorI I .M = (I.get h).hom := by simp [colo
 theorem colorI_of_not (h : ¬I.isSome) (a : Color) : E.colorI I a = 0 := by
   cases a <;> simp [colorI, h]
 
-@[simp] theorem colorI_none (a : Color) : E.colorI (.none : OptI A) a = 0 :=
-  E.colorI_of_not _ OptI.isSome_none _
-
-@[simp] theorem colorI_neg (a : Color) : E.colorI (-I) a = - E.colorI I a := by
-  cases I using OptI.cases with
-  | none => rw [OptI.neg_none, colorI_none, neg_zero]
-  | some i =>
-    have := E.smooth_aux (R := A)
-    cases a
-    · rw [colorI_E, colorI_E, neg_zero]
-    rw [OptI.neg_some, colorI_some_M, colorI_some_M]
-    exact i.neg_hom
-
 theorem colorI_additive (a : Color) : (E.colorI I a).Additive := by
   cases a
   · exact .zero
@@ -182,9 +162,6 @@ theorem scalar_self (q : ℍ) :
 @[simp] theorem scalar_intCast (n : ℤ) : E.scalar I a b n = n • E.colorId A a b := by
   simp [scalar]
 
-@[simp] theorem scalar_natCast (n : ℕ) : E.scalar I a b n = n • E.colorId A a b := by
-  simp [scalar]
-
 theorem scalar_qi : E.scalar I a b qi = E.colorId A a b ≫ E.colorI I a := by
   simp [scalar]
 
@@ -197,18 +174,10 @@ theorem base_scalar (q : ℍ) (f : A →+* B) :
 
 variable {q r : ℍ}
 
-theorem scalar_indep (J : OptI A) (hq : q ∈ qInt) :
-    E.scalar I a b q = E.scalar J a b q := by
-  simp [scalar, gaussIm_of_qInt hq]
-
 theorem scalar_add (hr : r ∈ qIntI) :
     E.scalar I a b (q+r) = E.scalar I a b q + E.scalar I a b r := by
   simp only [scalar, gaussRe_add hr, gaussIm_add hr, add_smul]
   exact add_add_add_comm ..
-
-theorem scalar_neg (hq : q ∈ qIntI) :
-    E.scalar I a b (-q) = - E.scalar I a b q := by
-  rw [eq_neg_iff_add_eq_zero, ← scalar_add _ _ _ _ hq, neg_add_cancel, scalar_zero]
 
 theorem scalar_sum {ι : Type*} (s : Finset ι) (f : ι → ℍ) (hf : ∀ i ∈ s, f i ∈ qIntI) :
     E.scalar I a b (∑ i ∈ s, f i) = ∑ i ∈ s, E.scalar I a b (f i) := by

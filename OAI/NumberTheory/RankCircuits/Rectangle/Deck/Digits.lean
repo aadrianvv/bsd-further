@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.Box
@@ -53,15 +54,6 @@ lemma min (hy : z.Digits p k y) (l : x ≤ₐ[z.G.v] y) :
   rcases le_total j k with a|a
   · rwa [min_eq_left a]
   rw [min_eq_right a]
-  refine ⟨h.hp,h.strip, ?_⟩
-  have := (z.fare_nat_le (p := p)).mpr a
-  trop [h.approx,hy.approx]
-
-lemma max (hy : z.Digits p k y) (l : y ≤ₐ[z.G.v] x) :
-    z.Digits p (max j k) x := by
-  rcases le_total k j with a|a
-  · rwa [max_eq_left a]
-  rw [max_eq_right a]
   refine ⟨h.hp,h.strip, ?_⟩
   have := (z.fare_nat_le (p := p)).mpr a
   trop [h.approx,hy.approx]

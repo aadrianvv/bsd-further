@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.EPoly.Fit
 import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Decompose
@@ -92,11 +93,6 @@ lemma of_eps (X : HMat ℕ) (h : ∀ ε : ℚ, 0 < ε → p.Sunny (W + ε • X)
   rw [Rat.cast_smul_eq_qsmul]
   exact h ε hε
 
-lemma of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → Poly (HMat ℕ)}
-    (hf : ∀ᶠ i in l, (f i).Sunny W) (ht : ∀ V, Tendsto (fun i => f i V) l (𝓝 (p V))) :
-    p.Sunny W :=
-  fun V hv => ge_of_tendsto (ht V) (hf.mono fun _ hi => hi hv)
-
 lemma d_of_along (h : p.Sunny W) (ha : p.Along X) (hx : 0 ≤ X) :
     (d X • p).Sunny W :=
   fun _ hv => ha.d_nonneg fun _ ht => h (hv.trans (le_add_of_nonneg_right (smul_nonneg ht hx)))
@@ -112,16 +108,6 @@ lemma d (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
 
 lemma ux (h : p.Sunny W) (hp : p.Shell s) (x : QRow ℕ) :
     (ux x • p).Sunny W := h.d hp x.sq_nonneg
-
-lemma prod_d {ι : Type*} {I : Finset ι} {v : ι → HMat ℕ}
-    (h : p.Sunny W) (hp : p.Shell s) (hv : ∀ i ∈ I, 0 ≤ v i) :
-    ((∏ i ∈ I, Eul.d (v i)) • p).Sunny W := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simpa
-  | @insert i I hi ih =>
-    rw [Finset.prod_insert hi, mul_smul]
-    exact (ih fun j hj => hv j (Finset.mem_insert_of_mem hj)).d (hp.op _) (hv _ (Finset.mem_insert_self ..))
 
 lemma coeff_nonneg (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) (n : ℕ) :
     0 ≤ (line W X p).coeff n := by
@@ -145,20 +131,6 @@ lemma coeff_le (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) (n : ℕ) :
 lemma le (h : p.Sunny W) (hp : p.Shell s) (hv : W ≤ V) :
     p W ≤ p V := by
   simpa using h.coeff_le hp (sub_nonneg.mpr hv) 0
-
-lemma monotoneOn (h : p.Sunny W) (hp : p.Shell s) : MonotoneOn p (Set.Ici W) :=
-  fun _ hu _ _ huv => (h.mono hu).le hp huv
-
-lemma d_le (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
-    (Eul.d X • p) W ≤ p (W+X) := by
-  rw [← coeff_one_line]
-  exact h.coeff_le hp hx _
-
-lemma shift_sub (h : p.Sunny W) (hp : p.Shell s) (hx : 0 ≤ X) :
-    (Poly.shift X p - p).Sunny W := by
-  intro V hv
-  rw [sub_apply, shift_apply]
-  exact sub_nonneg.mpr ((h.mono hv).le hp (le_add_of_nonneg_right hx))
 
 end Sunny
 

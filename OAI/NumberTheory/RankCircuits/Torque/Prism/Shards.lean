@@ -110,11 +110,6 @@ lemma Match.plus (k : b.Match c X Y) (l : b.Match c Z W) :
     b.Match c (X+Z) (Y+W) :=
   ⟨k.1.plus l.1,k.2.plus l.2⟩
 
-lemma Match.shift (k : b.Match c X Y) (x mx) :
-    b.Match c (X.shift x mx) (Y.shift x mx) :=
-  ⟨fun _ => by rw [Flag.cut_shift,Flag.cut_shift]; exact k.1 _,
-   fun _ => by rw [Flag.cut_shift,Flag.cut_shift]; exact k.2 _⟩
-
 /-- Invariant under all color masks. -/
 def Split (b : Board S V) (X : V.Flag) :=
   ∀ c, X.Via (b.mask c) X
@@ -122,16 +117,6 @@ def Split (b : Board S V) (X : V.Flag) :=
 
 lemma Split.match_self (k : b.Split X) (c) : b.Match c X X :=
   ⟨k c,k c⟩
-
-lemma Split.zero (b : Board S V) : b.Split 0 := by
-  intro c t
-  rw [Flag.cut_zero]
-  split
-  · exact le_top
-  · simp
-
-lemma Split.plus (k : b.Split X) (l : b.Split Y) :
-    b.Split (X+Y) := fun c => (k c).plus (l c)
 
 omit [HIdx S] in
 lemma mark_value {I : NSA.Obj} (f : S ⟶ᵢ I) (x i) :
@@ -169,14 +154,6 @@ lemma ext_print (pf : Printable G f)
     X = Y :=
   le_antisymm (h.detect_print pf fun x m => (sense x m).1)
     (h.detect_print pf fun x m => (sense x m).2)
-
-lemma add_stripe (k : b.Split X) (l : b.Split Y)
-    (pf : Printable G f) :
-    (X+b.stripe f)+Y = (X+Y)+b.stripe f := by
-  refine h.ext_print pf fun x m => ?_
-  have a := (h.patch_shift k pf m).plus (l.match_self _)
-  rw [Flag.shift_add] at a
-  exact a.trans h (h.patch_shift (k.plus l) pf m).symm
 
 omit h [Nonempty S] in
 lemma map_split {κH : HX.Sig G} {H : HX G κH} {U : H.Obj} (d : Board S U)

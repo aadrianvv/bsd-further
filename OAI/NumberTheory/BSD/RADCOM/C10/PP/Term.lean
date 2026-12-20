@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Desk
@@ -186,8 +187,6 @@ instance : BoundedOrder (Term s P Y) where
   bot_le _ _ := bot_le
 
 instance : Inhabited (Term s P Y) := ⟨⊥⟩
-
-theorem le_iff {U V : Term s P Y} : U ≤ V ↔ ∀ c, U.eval c ≤ V.eval c := Iff.rfl
 
 @[simp] theorem eval_inf (U V : Term s P Y) (c : Ctx P) :
     (U ⊓ V).eval c = U.eval c ⊓ V.eval c := rfl

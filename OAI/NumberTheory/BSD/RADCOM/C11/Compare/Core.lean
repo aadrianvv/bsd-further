@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Compare
@@ -24,9 +25,6 @@ lemma congr {d' h'} (hd : d.Same d') (hh : h.Same h') :
   exact ⟨P, hd.finReg.mp r, by
     rw [← a.fd_congr (fun _ => hd.eq), ← g.fd_congr (fun _ => hh.eq), ← r.fd_congr (fun _ => hd.eq)]
     exact u⟩
-
-lemma mono {vis' : Set L} (hv : vis' ⊆ vis) : d.Compare h vis' β c :=
-  fun a b => q a ⟨b.simple, fun t => hv (b.mem t)⟩
 
 end Compare
 

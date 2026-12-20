@@ -120,10 +120,6 @@ lemma cue_eq (j k i l) : cue d q ε j k i l = tempo d ε * timing d q j k i l :=
   unfold timing
   standardize; rfl
 
-lemma cue_fin (h : ε ≼ 1) (j k i l) : cue d q ε j k i l ≼ 1 := by
-  rw [cue_eq]
-  trop only [tempo_fin d h, (timing_st d q j k i l).bdd]
-
 end
 
 namespace Play

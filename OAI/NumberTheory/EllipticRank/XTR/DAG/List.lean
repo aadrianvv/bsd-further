@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Bill
 
@@ -39,9 +40,6 @@ variable {v} {N m n : ℤˢ} {x y : ℤˢ → V.Sector}
 namespace Ready
 variable (h : v.Ready n x)
 include h
-
-theorem mono (le : n ≤ m) : v.Ready m x :=
-  ⟨h.leg,h.anti,h.below,fun k => h.above (le.trans_lt k)⟩
 
 theorem lower (i) : v.south ≤ x i :=
   (h.above (lt_of_lt_of_le (show n < n+1 by linarith) (le_max_left _ i))).symm.trans_le

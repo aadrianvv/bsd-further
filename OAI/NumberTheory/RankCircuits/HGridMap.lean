@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HGrid
 
@@ -42,20 +43,5 @@ instance : Neg (HGridAut n) := ⟨fun f => ★(-f)⟩
 
 @[simp] theorem zscale_zero : zscale (n:=n) 0 = 0 := by
   standardize; exact zero_smul ℤ (AddMonoidHom.id (Grid n))
-
-theorem zscale_add (k l : ℤˢ) : zscale (n:=n) (k+l) = zscale k + zscale l := by
-  standardize; exact add_smul k l (AddMonoidHom.id (Grid n))
-
-theorem gridComp_apply (f g : HGridEnd n) (x : HGrid n) : gridComp f g x = f (g x) := by
-  standardize; rfl
-
-theorem gridEnd_apply (f : HGridAut n) (x : HGrid n) : gridEnd f x = f x := by
-  standardize; rfl
-
-theorem HGridAut.add_apply (f g : HGridAut n) (x : HGrid n) :
-    (f+g) x = f (g x) := by standardize; rfl
-
-theorem HGridEnd.add_apply (f g : HGridEnd n) (x : HGrid n) :
-    (f+g) x = f x + g x := by standardize; rfl
 
 end OAI.NumberTheory.RankCircuits.EC

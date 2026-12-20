@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Factory
 public import OAI.NumberTheory.BSD.RADCOM.C04.Workshop.Arr
@@ -145,8 +146,6 @@ lemma rad (d p s w u) :
     E.T.rad d p s w u =
       arr S (Op.scalar K d (radix p s).val) (standard w) (standard u) := by
   rw [First.rad, E.mat, IMat.radixMat, op_scalar]
-
-lemma slot (d w B g) : E.T.slot d w B g = E.t.cut (E.req d B g) (standard w) := rfl
 
 lemma beta (d w B g v) {t} (ht : 0 ≤ t) :
     (E.T.beta d w B g v t).val = (E.t.model v).beta (E.color v g) d (standard w) B t :=

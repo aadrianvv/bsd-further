@@ -58,9 +58,6 @@ lemma gust_anti {d e : z.Pulse p} (l : ∀ c, d c ≤ e c) (L : z.soil p) :
     standardize with l; exact ⟨e-d, funext fun c => (Nat.add_sub_cancel' (l c)).symm⟩
   rw [gust_dplus,Wind.mul,Wind.le_iff]; exact z.gust_le ..
 
-lemma ballast_zero : z.ballast (p := p) 0 = 1 := by
-  standardize; funext; exact zpow_zero _
-
 lemma ballast_add (a b) : z.ballast (p := p) (a+b) = z.ballast a * z.ballast b := by
   standardize; funext; exact zpow_add ..
 

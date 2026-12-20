@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Span.Deep
@@ -58,10 +59,6 @@ open Shore
 variable {z : Archive} {L T H : Slot} {p : HPrime} {k : ℕˢ}
 variable (a : Arrival z L T H p k)
 include a
-
-lemma barlet : Barlet T H :=
-  ⟨a.sub, a.pair.align.ell ▸ a.low.2.1, a.pair.align.ell ▸ a.low.2.2.1⟩
-
 
 lemma replay {T' H'} (hs' : H'.Good gS) (b : Barlet T' H') (i : T.I = T'.I) :
     Arrival z L T' H' p k :=

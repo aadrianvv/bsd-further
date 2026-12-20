@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Divs
@@ -84,11 +85,6 @@ lemma mem (M : Submodule ℤ_[p] X) (x : X)
   exact cogenerates p _ fun w => h (w.comp M.mkQ) fun y hy => by
     rw [← Submodule.Quotient.mk_eq_zero] at hy
     simp [hy]
-
-lemma surjective (f : X →ₗ[ℤ_[p]] Y)
-    (h : ∀ w : Y →ₗ[ℤ_[p]] Divs p, (∀ x, w (f x) = 0) → ∀ y, w y = 0) :
-    Function.Surjective f :=
-  fun y => mem p (LinearMap.range f) y (fun w hw => h w (fun x => hw _ ⟨x,rfl⟩) y)
 
 end Divs
 

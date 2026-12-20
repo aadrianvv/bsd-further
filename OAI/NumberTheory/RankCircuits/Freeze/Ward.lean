@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Purge
@@ -61,9 +62,6 @@ theorem ward_prod {ι : Type*} {f : ι → J.K} {n : ι → ℕ} {t : ι → ℝ
 theorem Ward.arch (h : J.Ward n t x) (σ : Arch J.K) :
     ‖σ x‖ ≤ exp (t+n) := by
   rw [← J.floatCost_arch n t σ]; exact h.cost (.arch σ)
-
-theorem Ward.whole (h : J.Ward n t x) : IsIntegral ℤ ((E.purge n : J.K) * x) :=
-  J.floatCost_purge h.cost
 
 end Job
 end OAI.NumberTheory.RankCircuits.EC

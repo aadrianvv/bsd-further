@@ -42,7 +42,6 @@ theorem inj (σ : FPerm) : Function.Injective σ := σ.equiv.injective
 @[simp] theorem coe_one : ⇑(1 : FPerm) = id := rfl
 theorem coe_mul (σ τ : FPerm) : ⇑(σ * τ) = σ ∘ τ := rfl
 @[simp] theorem mul_apply (σ τ : FPerm) (i : ℕ) : (σ * τ) i = σ (τ i) := rfl
-@[simp] theorem inv_apply (σ : FPerm) (i : ℕ) : σ⁻¹ (σ i) = i := σ.equiv.symm_apply_apply _
 @[simp] theorem apply_inv (σ : FPerm) (i : ℕ) : σ (σ⁻¹ i) = i := σ.equiv.apply_symm_apply _
 
 /-- Supported on `s`. -/
@@ -64,11 +63,6 @@ theorem On.inv (h : σ.On s) : σ⁻¹.On s :=
 
 theorem On.mem (h : σ.On s) {i} (hi : i ∈ s) : σ i ∈ s :=
   Classical.byContradiction fun hn => hn ((σ.inj (h hn)).symm ▸ hi)
-
-theorem On.image (h : σ.On s) : s.image σ = s := by
-  ext i
-  exact mem_image.trans
-    ⟨by rintro ⟨j,hj,rfl⟩; exact h.mem hj, fun hi => ⟨_,h.inv.mem hi,apply_inv ..⟩⟩
 
 theorem On.fix (h : σ.On s) (d : Disjoint s t) {i} (hi : i ∈ t) : σ i = i :=
   h (fun e => disjoint_left.mp d e hi)

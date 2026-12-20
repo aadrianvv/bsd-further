@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Legal
 public import Mathlib.Algebra.Order.Field.Rat
@@ -253,8 +254,6 @@ theorem std_neg [Neg α] (x : α) :
 theorem std_inv [Inv α] (x : α) :
     std (x⁻¹) = (std x)⁻¹ := by standardize; rfl
 theorem std_pow [NPow α] (x : α) (n : ℕ) :
-    std (x^n) = std x^n := by standardize; rfl
-theorem std_zpow [ZPow α] (x : α) (n : ℤ) :
     std (x^n) = std x^n := by standardize; rfl
 theorem std_abs [LinearOrder α] [AddGroup α] (x : α) :
     std (|x|) = |std x| := by standardize; rfl

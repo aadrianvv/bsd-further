@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Taxi
@@ -74,9 +75,3 @@ lemma lamp_linen (hs : s.Good pin) (hp : NS p) :
 lemma lamp_stable (hs : s.Good pin) (hp : NS p) :
     Station.SheetStable pin (F.lamp s p) :=
   (F.dawn_ret hp).stableY hs
-
-lemma neat_glide (s w) : Neat (F.glide s w) := Neat.swing ..
-
-lemma move_stable (hs : s.Good pin) (w) (hp : NS p) :
-    Station.SheetStable pin (F.move s w p) :=
-  (F.lamp_stable hs hp).move (by trop) (by trop) (F.neat_glide s w)

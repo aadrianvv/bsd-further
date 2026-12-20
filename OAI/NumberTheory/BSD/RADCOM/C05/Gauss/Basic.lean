@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Avg
@@ -187,9 +188,6 @@ theorem gauss_sq_real : avg (gauss ℝ) (fun x ↦ x ^ 2) = 1 := by
     ← variance_of_integral_eq_zero (X := id) (by fun_prop) integral_id_gaussianReal,
     variance_id_gaussianReal]
   simp
-
-theorem gauss_coord (i : ι) : avg (gauss (ι → ℝ)) (fun x ↦ x i) = 0 :=
-  (gauss_eval i Pleasant.id).trans (avg_id (gauss ℝ))
 
 theorem gauss_coord_mul [DecidableEq ι] (i j : ι) :
     avg (gauss (ι → ℝ)) (fun x ↦ x i * x j) = if i = j then 1 else 0 := by

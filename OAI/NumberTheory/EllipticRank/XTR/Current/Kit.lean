@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Current.Air
 public import OAI.NumberTheory.EllipticRank.XTR.Current.Cycle
@@ -70,9 +71,6 @@ instance : Nonempty Iter := by
   unfold Iter; standardize with a; exact ⟨⟨0,by exact_mod_cast a⟩⟩
 
 instance : root.Small Iter := Scale.small_hFin (by trop)
-
-@[trop_trigger hnatCast] theorem Iter_card : (hcard Iter:ℝˢ) = steps := by
-  unfold Iter; rw [hcard_hFin]
 
 abbrev Row := Piece ×ᵢ Depth
 /-- Bit matrix. Rows chunked into pieces. -/

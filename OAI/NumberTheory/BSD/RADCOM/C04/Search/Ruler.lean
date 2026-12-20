@@ -389,7 +389,6 @@ lemma Ready.suitable {r s : Ruler n k i} (h : r.Ready) (lt : s.u < r.u)
 
 end Ruler
 
-lemma ruler_w (n k) (j : Scale g) (i) : (ruler n k j i).w = width n j i := rfl
 lemma ruler_V (n k) (j : Scale g) (i) : (ruler n k j i).V = v n j i := rfl
 
 namespace EnvJ

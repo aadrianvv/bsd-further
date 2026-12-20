@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Tariff
@@ -17,10 +18,6 @@ variable {g : Scale} {A : Arena g} {V : A.Obj}
 /-- Box optimizer property in families. Wrapper around BoxStock,
 like HX.Compact is a wrapper around FullStock. -/
 class BoxCompact (A : Arena g) : Prop extends BoxStock A where
-
-theorem detectable_pt {I : NSA.Obj} (v : I → A.Obj) (lv : Legal v) :
-    Detectable g (fun i => (v i).Pt) :=
-  ⟨fun _ => Pt.d, by legal, fun _ => Pt.d_eq_zero⟩
 
 theorem Pt.bounded_pin {I : NSA.Obj} [Testable I]
     {v : I → A.Obj} {X : ∀ i, Pin → (v i).Pt}
@@ -115,8 +112,6 @@ theorem prox_eq (Y : V.Pt)
 
 @[simp] theorem prox_const (a : g.R) : L.prox w (fun _ => V.const a) = V.const a :=
   (L.stable w).const _
-
-@[simp] theorem prox_zero : L.prox w (fun _ => 0) = 0 := (L.stable w).zero
 
 theorem map_prox {B : Arena g} [B.BoxCompact] {U : B.Obj} (M : Loss U)
     (i : V.Iso U) (e : ∀ Y, M (i Y) = L Y) :

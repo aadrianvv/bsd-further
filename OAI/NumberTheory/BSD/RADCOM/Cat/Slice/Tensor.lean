@@ -197,21 +197,6 @@ theorem Valid.pull_whole_mul (hs : s.Valid) (x : X.Flat) (hu : U ≤ s.obj.full)
   rw [X.valid_whole.pull_mul_of_valid (U := X.full) hs (hs.whole_mul x) le_rfl hu, Ob.pull_whole,
       inf_idem,hs.lo_whole_mul,sup_eq_left.mpr (mul_le_mul' le_rfl (s.lo_le_pull _))]
 
-theorem Flatten.mul_whole (h : Flatten s t u) (x : X.Flat) :
-    Flatten (s*X.whole) (t*X.whole) (u*X.whole) := by
-  have w : Flatten X.whole X.whole X.whole := X.valid_whole.flatten_whole
-  apply (h.sub.mul_of_valid w.sub (h.fst.mul_whole x) (h.snd.mul_whole x)
-    (h.tot.mul_whole x)).flat
-  rw [hi_mul,hi_mul,Ob.hi_whole,h.fst.pull_mul_whole x,h.hi]
-  rw [h.mid]; exact h.snd.hi_le
-
-theorem Flatten.whole_mul (h : Flatten s t u) (x : X.Flat) :
-    Flatten (X.whole*s) (X.whole*t) (X.whole*u) := by
-  have w : Flatten X.whole X.whole X.whole := X.valid_whole.flatten_whole
-  apply (w.sub.mul_of_valid h.sub (h.fst.whole_mul x) (h.snd.whole_mul x)
-    (h.tot.whole_mul x)).flat
-  rw [hi_mul,hi_mul,Ob.hi_whole,h.fst.pull_whole_mul x,h.hi]
-  rw [h.mid]; exact h.snd.hi_le
 end
 
 end

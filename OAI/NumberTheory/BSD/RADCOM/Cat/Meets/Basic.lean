@@ -180,13 +180,6 @@ theorem pred_meets {P : α → Prop} (hc : IsClosed {x | P x})
 
 variable [TopologicalSpace β] [InfConvergenceClass β]
 
-theorem rel_meets {R : α → β → Prop} (hc : IsClosed {p : α × β | R p.1 p.2})
-    {x' : β} {g : ι → β} (h : R x x')
-    (step : ∀ i, ∀ ⦃z z'⦄, R z z' → R (z ⊓ f i) (z' ⊓ g i)) :
-    R (meets x f) (meets x' g) :=
-  (hc.mem_of_tendsto ((tendsto_meetsFin x f).prodMk_nhds (tendsto_meetsFin x' g))
-    (Eventually.of_forall fun _ => rel_meetsFin h (fun i _ => step i)) : _)
-
 theorem map_meets [T2Space β] {φ : α → β} (hc : ContinuousOn φ (Iic x))
     (h : ∀ i, ∀ z ≤ x, φ (z ⊓ f i) = φ z ⊓ φ (f i)) :
     φ (meets x f) = meets (φ x) (fun i => φ (f i)) := by

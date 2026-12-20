@@ -24,15 +24,6 @@ open Sheet OAI.NumberTheory.HeckeWeil.AR MeasureTheory
 variable {W : Coh} {A B : W.C.Ob} {x y : W.G.Cut}
   {ι : Type*} [Fintype ι] {p : Pens ι W.G.Cut}
 
-lemma Host.P_le_swap [W.Strict] (hx : W.Host A x) (hy : W.Host B y)
-    (hle : ∀ i, p.tgt i ≤ (W.η.ob B).full) (t : ℝ) :
-    ((W.D (B * A)).restrict (· ≤ y * x)).P (p.map (· * (W.η.ob A).full)) t =
-      ((W.D (A * B)).restrict (· ≤ x * y)).P (p.map ((W.η.ob A).full * ·)) t := by
-  rw [← (W.isom_swap hx.bundle hy.bundle).capMono.P_le,
-    Ob.map_swap_mul hx.le hy.le,p.map_map]
-  congr 1
-  exact Pens.ext rfl (funext fun i => (Ob.map_swap_mul le_rfl (hle i)).symm)
-
 lemma Host.cap_swap [W.Strict] (hx : W.Host A x) (hy : W.Host B y) (t : ℝ) :
     W.cap (B * A) (y * x) t = W.cap (A * B) (x * y) t := by
   rw [← (W.isom_swap hx.bundle hy.bundle).cap, Ob.map_swap_mul hx.le hy.le]
@@ -76,25 +67,12 @@ lemma P_le_mul_left (t : ℝ) :
   rw [hx.P_le_mul_pre hy hle]
   exact (hx.bundle_pre.P_full_mul hy.bundle hp hle).hard hy.le t
 
-lemma P_le_mul_right (t : ℝ) :
-    ((W.D (B * A)).restrict (· ≤ y * x)).P (p.map (· * (W.η.ob A).full)) t =
-      ∫ z, ((W.D B).restrict (· ≤ y)).P p (t + z) ∂(W.slope (W.pre A x)).μ := by
-  rw [hx.toHost.P_le_swap hy hle]
-  exact hx.P_le_mul_left hy hp hle t
-
 lemma dev_P_le_mul_left (t u : ℝ) :
     |((W.D (A * B)).restrict (· ≤ x * y)).P (p.map ((W.η.ob A).full * ·)) t -
         len x * ((W.D B).restrict (· ≤ y)).P p (t + u)| ≤
       len y * (W.slope (W.pre A x)).dev u := by
   rw [hx.P_le_mul_left hy hp hle, ← hx.r_pre, ← hx.bundle_pre.slope_mass]
   exact (hy.bundle.good.restrict_le y).feasible.dev_integral_P (fun _ h => h.2) _ _ _ _
-
-lemma dev_P_le_mul_right (t u : ℝ) :
-    |((W.D (B * A)).restrict (· ≤ y * x)).P (p.map (· * (W.η.ob A).full)) t -
-        len x * ((W.D B).restrict (· ≤ y)).P p (t + u)| ≤
-      len y * (W.slope (W.pre A x)).dev u := by
-  rw [hx.toHost.P_le_swap hy hle]
-  exact hx.dev_P_le_mul_left hy hp hle t u
 
 lemma P_le_mul_le_left (t u : ℝ) :
     ((W.D (A * B)).restrict (· ≤ x * y)).P (p.map ((W.η.ob A).full * ·)) (t + u) ≤
@@ -111,23 +89,6 @@ lemma cap_mul_left (t : ℝ) :
   simpa only [cap,Deg.cap_eq_P,Pens.map_empty] using
     hx.P_le_mul_left hy Pens.empty_nonneg (by simp) t
 
-
-lemma cap_mul_right (t : ℝ) :
-    W.cap (B * A) (y * x) t =
-      ∫ z, W.cap B y (t + z) ∂(W.slope (W.pre A x)).μ := by
-  rw [hx.toHost.cap_swap hy, hx.cap_mul_left hy]
-
-lemma dev_cap_mul_left (t u : ℝ) :
-    |W.cap (A * B) (x * y) t - len x * W.cap B y (t + u)| ≤
-      len y * (W.slope (W.pre A x)).dev u := by
-  simpa only [cap,Deg.cap_eq_P,Pens.map_empty] using
-    hx.dev_P_le_mul_left hy Pens.empty_nonneg (by simp) t u
-
-lemma dev_cap_mul_right (t u : ℝ) :
-    |W.cap (B * A) (y * x) t - len x * W.cap B y (t + u)| ≤
-      len y * (W.slope (W.pre A x)).dev u := by
-  rw [hx.toHost.cap_swap hy]
-  exact hx.dev_cap_mul_left hy t u
 
 lemma cap_mul_le_left (t u : ℝ) :
     W.cap (A * B) (x * y) (t + u) ≤ len y * W.cap A x t + len x * W.cap B y u := by

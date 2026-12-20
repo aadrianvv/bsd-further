@@ -21,8 +21,6 @@ namespace HitSide
 @[trop_unfold] abbrev depth (n : HitSide) (L H : Slot) (p : HPrime) : ℝˢ :=
   hitDepth (n.low L H p) (n.high L H p) p
 
-@[legal] theorem legal_depth (n : HitSide) : Legal n.depth := by unfold depth; legal
-
 end HitSide
 
 namespace Station
@@ -76,9 +74,6 @@ theorem highProjection (hp : p ∈ S) :
     z.HighProjection (n.low L H p) (n.high L H p) p 1
       (z.radY H p .canon) (z.powY H p .canon) (z.lensHigh n L H p) :=
   z.highProjection (lc.pairing hp) lc.high (n.high_sub ..)
-
-theorem low_surj (hp : p ∈ S) : (z.lensLow n L H p).Surjective :=
-  z.loOn_surj (lc.pairing hp) lc.low (n.low_sub ..).le
 
 theorem dim_lensObj (hp : p ∈ S) : (z.lensObj n L H p).dim = z.G.res (n.dim L H p) :=
   z.dim_Lens (lc.pairing hp)

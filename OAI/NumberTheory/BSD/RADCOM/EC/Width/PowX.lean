@@ -41,21 +41,7 @@ def axes (f : κ → ι) : E.powX A c ⟶ E.powX A (c ∘ f) :=
 @[simp] theorem axes_apply (f : κ → ι) {R} (x : E.powX A c R) (j : κ) :
     E.axes A c f x j = x (f j) := rfl
 
-theorem axes_axis (f : κ → ι) (j : κ) :
-    E.axes A c f ≫ E.axis A (c ∘ f) j = E.axis A c (f j) := rfl
-
-theorem axes_id : E.axes A c id = 𝟙 (E.powX A c) := rfl
-
-theorem axes_comp {μ : Type} (f : κ → ι) (g : μ → κ) :
-    E.axes A c f ≫ E.axes A (c ∘ f) g = E.axes A c (f ∘ g) := rfl
-
 variable {A}
-
-theorem base_axis (φ : A →+* B) (i : ι) :
-    (E.axis A c i).base φ = E.axis B c i := rfl
-
-theorem base_axisLine (φ : A →+* B) (i : ι) :
-    (E.axisLine A c i).base φ = E.axisLine B c i := rfl
 
 variable {E c}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Formula
 import OAI.NumberTheory.BSD.RADCOM.EC.Ell.FormulaField
@@ -147,10 +148,6 @@ end Proj
 @[simp] theorem project_apply [E.Smooth F] (P : E.Point F) :
     E.project F P = P.toProj := rfl
 
-@[simp] theorem project_symm_toProj [E.Smooth F] (P : E.Point F) :
-    (E.project F).symm P.toProj = P :=
-  (E.project F).symm_apply_apply P
-
 @[simp] theorem toProj_project_symm [E.Smooth F] (P : E.Proj F) :
     ((E.project F).symm P).toProj = P :=
   (E.project F).apply_symm_apply P
@@ -161,13 +158,6 @@ variable [E.Smooth F]
 
 theorem toProj_injective : Function.Injective (Point.toProj : E.Point F → _) :=
   toProj_bijective.injective
-
-@[simp] theorem toProj_inj (P Q : E.Point F) :
-    P.toProj = Q.toProj ↔ P = Q :=
-  toProj_injective.eq_iff
-
-@[simp] theorem toProj_eq_zero (P : E.Point F) : P.toProj = 0 ↔ P = 0 :=
-  toProj_inj P 0
 
 @[simp] theorem toProj_sub (P Q : E.Point F) :
     (P-Q).toProj = P.toProj - Q.toProj :=

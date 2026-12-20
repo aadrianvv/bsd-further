@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Tide.Bullhorn
@@ -29,8 +30,6 @@ def tandem : z.Rod × z.Rod ≃+ z.Tape z.twins :=
 end Scenery
 namespace Production.Panel
 variable {P : Production} {S : P.Shape} (F : P.Panel S)
-
-abbrev Yarn := F.Seats → P.Tape P.L
 
 /-- Tape read from spool a. To be used with the one active spool of a cube. -/
 def halyard (a : P.Path) : P.BandRead F.Seats P.L F.bull where

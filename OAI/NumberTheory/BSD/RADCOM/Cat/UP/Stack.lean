@@ -26,9 +26,6 @@ variable {a : ∀ i, J → (C i).Arr}
 theorem Fits.sum (hx : Fits U X) (hy : Fits U Y) {s : Finset J} :
     FitsArr U (fun i => (X i).sum (Y i) s (a i)) := ⟨hx,hy⟩
 
-theorem Fits.sumAll [Finite J] (hx : Fits U X) (hy : Fits U Y) :
-    FitsArr U (fun i => (X i).sumAll (Y i) (a i)) := ⟨hx,hy⟩
-
 variable [Small.{1} ι] [UPTheory]
 
 theorem arr_sum (hx : Fits U X) (hy : Fits U Y) {s : Finset J}

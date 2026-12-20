@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Case
 public import OAI.NumberTheory.RankCircuits.XL.Sys.Tide
@@ -39,8 +40,6 @@ theorem batch (b : Batch q) (x : Tide p X) (z) :
     b.act x z = b.act (x z) := by simp [Batch.act_eq]
 
 theorem up_sample (x : Tide p X) (z) : Up q x z = Up q (x z) := batch _ _ _
-theorem hec_sample (x : Tide p X) (z) : Hec q x z = Hec q (x z) := batch _ _ _
-
 
 theorem new_sample {n} (h : New q n x) (z) : New q n (x z) := by
   refine ⟨stable h.stable z, ?_, ?_⟩
@@ -74,13 +73,6 @@ theorem sph_inert (h : Sph q x) : Inert q x := by
   apply (MulAction.injective (hereK q (mirror q t)))
   dsimp only
   rw [s.unram ht (h.mono le_top),h.eq]
-
-theorem es (h : Sph q x) :
-    Hec q x = loc q (frob q) • x + q.val • Zq q • (loc q (frob q))⁻¹ • x := by
-  obtain ⟨_,c⟩ := s.tests
-  refine sub_eq_zero.mp (thaw c.pos (fun z => ?_))
-  rw [Wave.sub_apply,hec_sample]
-  exact c.es _ (stable h z)
 
 theorem wild {t} (ht : t ∈ North.wild q) (h : Stable q (ball q 1) x) :
     spill q t (spill q t x) = 0 := by

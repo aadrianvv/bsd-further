@@ -19,8 +19,6 @@ def grid (H : ∀ i, Subgroup (X i)) : Subgroup G where
   one_mem' i := by rw [map_one]; exact one_mem _
   inv_mem' hx i := by rw [map_inv]; exact inv_mem (hx i)
 
-lemma mem_grid {H : ∀ i, Subgroup (X i)} {x} : x ∈ b.grid H ↔ ∀ i, b.get i x ∈ H i := .rfl
-
 /-- Subgroup supported on s. -/
 def zone (s : Set ι) : Subgroup G where
   carrier := {x | ∀ i, i ∉ s → b.get i x = 1}
@@ -54,7 +52,6 @@ lemma patch_mono (h : s ⊆ t) : b.patch s ≤ b.patch t :=
 lemma zone_le_window (s) : b.zone s ≤ b.window s :=
   fun _ hx i hi => by rw [hx i hi]; exact one_mem _
 lemma patch_le_zone (s) : b.patch s ≤ b.zone s := inf_le_left
-lemma patch_le_window (s t) : b.patch s ≤ b.window t := fun _ hx i _ => hx.2 i
 
 lemma commute (h : Disjoint s t) {g k} (hg : g ∈ b.zone s) (hk : k ∈ b.zone t) :
     Commute g k := by
@@ -76,7 +73,6 @@ lemma commute_send {i j} (h : i ≠ j) (x y) : Commute (b.send i x) (b.send j y)
   b.commute (s := {i}) disjoint_compl_right (b.send_mem (s := {i}) rfl x) (b.send_mem (s := {i}ᶜ) h.symm y)
 
 @[simp] lemma zone_univ : b.zone Set.univ = ⊤ := by ext; simp [mem_zone]
-@[simp] lemma window_univ : b.window Set.univ = ⊤ := by ext; simp [mem_window]
 
 @[simp] lemma zone_empty : b.zone ∅ = ⊥ :=
   bot_unique fun _ hx => Subgroup.mem_bot.mpr (b.ext fun i => by simp [hx i (by simp)])

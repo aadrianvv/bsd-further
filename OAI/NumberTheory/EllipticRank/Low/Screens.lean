@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Schedule
 
@@ -39,10 +40,6 @@ theorem dim (e : Screens U u) : t.Span U.montage.dim u.dim := by
 theorem le_iff (e : Screens U u) (k : Screens V v) :
     u ≤ v ↔ U.montage ⊆[t.zoom ⊤] V.montage :=
   Zone.le_iff.trans (Plays.incl e k _)
-
-theorem eq_iff (e : Screens U u) (k : Screens V v) :
-    u = v ↔ U.Same t V :=
-  Plays.equate e k
 
 theorem unique (e : Screens U u) (k : Screens U v) : u = v :=
   Plays.eq e k
@@ -103,11 +100,6 @@ variable {I : NSA.Obj.{0}} [r.L.Small I] {A : I → r.sig.Wire}
 theorem piZone (e : ∀ i, Screens (U i) (u i)) (hA : Legal A) (hU : Legal U) :
     Screens (Film.pi U) ((s.low t).piZone u) :=
   Slide.plays_pi hA hU e
-
-theorem pi (e : ∀ i, Screens (U i) (u i)) (hA : Legal A) (hU : Legal U) :
-    Screens (Film.pi U) (Zone.pi u) := by
-  rw [Zone.pi, ite_eq_left (And.intro hA (Screens.legal.mpr ⟨_,hU,e⟩))]
-  exact piZone e hA hU
 
 end
 

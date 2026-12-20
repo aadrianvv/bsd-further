@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Blend
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Wave
@@ -70,12 +71,6 @@ lemma of_wave (w : World S p α) (x : α → 𝓞 K) :
   refine Finset.sum_congr rfl (fun _ _ => ?_)
   rw [map_zsmul,zsmul_eq_mul,mul_comm]
   rfl
-
-omit [Fintype L] in
-lemma of_blend (c : α → P.R) (x : α → L → 𝓞 K) (i : L) :
-    undercast c (fun a => Over.ofR _ (x a i)) = P.blend c x i := by
-  change _ = P.ι (P.ink c x i)
-  rw [ink,Finset.sum_apply]; rfl
 
 lemma hue_cast (fit : R.Fits h) {w : World S p α} {c} (hc : c ∈ R.palette h w)
     {x : α → P.T} {d : P.T} (div : P.overMap w.M.A d ∣ R.overcast w x) :

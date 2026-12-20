@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Segment
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.LawUI
@@ -182,9 +183,6 @@ theorem tendsto_slope : Tendsto (fun i => (d i).slope) U (𝓝 D.slope) := by
     exact ((h.tendsto_H tendsto_const_nhds).sub
       (h.tendsto_score h.recover_top tendsto_const_nhds)).congr'
       (h.src.mono fun _ hi => (hi.put t).symm)
-
-theorem ui : SLaw.UI (fun i => (d i).slope) U :=
-  SLaw.UI.of_tendsto h.tendsto_slope
 
 variable [Strict M]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Lit
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Zone
@@ -91,15 +92,6 @@ lemma coprime_of_line {S : Zone r} {R : Zone q} (hs : S.Over g) (hr : R.Over g)
   · simp [Zone.bill_apply, a, dis v a, hh]
   · by_cases b : R.Has v <;> simp [Zone.bill_apply, a, b, hk]
 
-lemma zonePlace_coprime {S R : Zone r}
-    (hs : S.Over g) (hr : R.Over g) (nes : S ≠ ⊥) (ner : R ≠ ⊥)
-    (dis : Disjoint S R) :
-    (T.zonePlace S).Coprime (T.zonePlace R) := by
-  refine T.coprime_of_line hs hr ?_ _ _ (T.zonePlace_line hs nes) (T.zonePlace_line hr ner)
-  intro p v a b
-  cases a.eq
-  exact Zone.disjoint_iff.mp dis (Zone.has_iff.mp a) (Zone.has_iff.mp b)
-
 lemma zonePlace_coprime_ne {S : Zone r} {R : Zone q}
     (hs : S.Over g) (hr : R.Over g) (nes : S ≠ ⊥) (ner : R ≠ ⊥)
     (ne : r ≠ q) :
@@ -111,17 +103,6 @@ lemma rpPlace_coprime (ne : r ≠ q) : (T.rpPlace r).Coprime (T.rpPlace q) := by
   rw [← zonePlace_top, ← zonePlace_top]
   exact T.zonePlace_coprime_ne Zone.over_top Zone.over_top
     (Zone.top_ne_bot r) (Zone.top_ne_bot q) ne
-
-lemma sectorPlace_coprime (hf : ↑F ≤ g) {s t : Sector F r} (ne : s ≠ t) :
-    (T.sectorPlace s).Coprime (T.sectorPlace t) :=
-  T.zonePlace_coprime (s.over_zone.mono hf) (t.over_zone.mono hf)
-    s.zone_ne_bot t.zone_ne_bot (AV.zone_disjoint ne)
-
-lemma sectorPlace_coprime_ne (hf : ↑F ≤ g) (s : Sector F r) (t : Sector F q)
-    (ne : r ≠ q) :
-    (T.sectorPlace s).Coprime (T.sectorPlace t) :=
-  T.zonePlace_coprime_ne (s.over_zone.mono hf) (t.over_zone.mono hf)
-    s.zone_ne_bot t.zone_ne_bot ne
 
 end Coh.Twist
 end OAI.NumberTheory.BSD.RADCOM

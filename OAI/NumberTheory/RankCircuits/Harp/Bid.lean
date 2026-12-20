@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -29,9 +30,6 @@ structure Safe (v : Line z.E) (t : ℕˢ) : Prop where
 def scoreRoll [topS.Small A] (P : Pool z.E I) (X : z.Z.Pt)
     (a : QPack z.E I A) (t : A ⟶ᵢ ℕˢ) :=
   z.windfall X (rolled (P.lines a) t)
-
-@[legal] lemma legal_scoreRoll [topS.Small A] :
-    Legal (z.scoreRoll (A:=A) (I:=I)) := by unfold scoreRoll; legal
 
 /-- The family of fraction scores fits a budget D. -/
 structure Bid (g : Scale) (P : Pool z.E I) (X : z.Z.Pt)

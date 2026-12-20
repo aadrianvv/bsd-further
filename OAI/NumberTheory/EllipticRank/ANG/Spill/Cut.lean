@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Splice
@@ -89,8 +90,6 @@ lemma minus_typed (h : Typed k x) : Typed s.l (s.minus m x) :=
   (s.left_typed (x := modSignal m x) (h.map _)).by_eq fun _ _ => congrArg (fun z : ZMod m => (z.val : ℤ))
 lemma plus_typed (h : Typed k x) : Typed s.r (s.plus m x) :=
   (s.right_typed (x := modSignal m x) (h.map _)).by_eq fun _ _ => congrArg (fun z : ZMod m => (z.val : ℤ))
-lemma spill_typed (h : Typed k x) : Typed k (s.spill m x) :=
-  (h.sub ((s.minus_typed h).mono s.l_le)).sub ((s.plus_typed h).mono s.r_le)
 
 lemma spill_mod :
     modSignal m (s.spill m x) = modSignal m x - s.L (modSignal m x) - s.R (modSignal m x) := by

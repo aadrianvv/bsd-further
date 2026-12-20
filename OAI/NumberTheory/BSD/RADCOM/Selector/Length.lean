@@ -39,12 +39,6 @@ variable {P}
 theorem Stable.sum_len_inf (h : P.Stable U) : ∑ a, len (U ⊓ P.cut {a}) = len U := by
   rw [← h.len_inf_finset, Finset.coe_univ, P.cut_univ, inf_eq_left.mpr h.le_full]
 
-theorem stable_of_le_sum_len_inf [C.Ranked]
-    (h : len U ≤ ∑ a, len (U ⊓ P.cut {a})) : P.Stable U := by
-  rw [P.stable_iff_recompose]
-  rw [← P.direct.len_sup (fun _ ↦ inf_le_right)] at h
-  by_contra ne
-  exact (strictMono_len ((Finset.sup_le fun _ _ ↦ inf_le_left).lt_of_ne ne)).not_ge h
 end
 
 variable {ι : Type*}

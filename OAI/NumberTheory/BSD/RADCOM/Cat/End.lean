@@ -42,12 +42,6 @@ theorem tensor_add : f.tensor (g + g') = f.tensor g + f.tensor g' :=
 theorem add_tensor : (f + f').tensor g = f.tensor g + f'.tensor g :=
   ext (add_mul_arr (f.par f') _)
 
-@[simp] theorem tensor_neg : f.tensor (-g) = -f.tensor g := ext (mul_neg_arr ..)
-@[simp] theorem neg_tensor : (-f).tensor g = -f.tensor g := ext (neg_mul_arr ..)
-
-theorem tensor_sub : f.tensor (g - g') = f.tensor g - f.tensor g' :=
-  ext (mul_sub_arr _ (g.par g'))
-
 section
 variable {ι : Type*}
 

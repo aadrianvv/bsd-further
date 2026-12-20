@@ -74,10 +74,6 @@ theorem weaver_sup (U V : (z.X s).Sub) :
 theorem cut_weave (X : (z.X s).Flag) (t : ℝˢ) :
     (z.weave s X).cut t = z.weaver s (X.cut t) := rfl
 
-theorem weave_const (a : ℝˢ) (m : z.G.Mod a) :
-    z.weave s ((z.X s).const a m) = (z.weft s).const a m :=
-  (z.weaver s).map_const a m
-
 theorem weave_sup (X Y : (z.X s).Flag) :
     z.weave s (X ⊔ Y) = z.weave s X ⊔ z.weave s Y := by
   ext1; exact z.weaver_sup _ _

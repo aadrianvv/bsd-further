@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -57,7 +58,6 @@ theorem row_fits (j i) : (t.row j i).Fits t.m := ⟨_,by xtrop,(t.alignment j).m
 theorem global_fits (j) : (t.global j).Fits t.m := ⟨_,by xtrop,(t.alignment j).box⟩
 theorem y_fits (i) : (t.y i).Fits t.m := t.row_fits true i
 theorem x_fits (i) : (t.x i).Fits t.m := t.row_fits false i
-theorem X_fits : t.X.Fits t.m := t.global_fits false
 theorem Y_fits : t.Y.Fits t.m := t.global_fits true
 
 theorem pose (j) : ∃ D, t.Pose j D := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Block.Inside
 
@@ -86,11 +87,6 @@ theorem Clones.zero (h : Clones F) : F 0 = 0 := by
   rw [show (0:k.K) • (0 : k.mat I I) = 0 by standardize; exact zero_smul ..] at e
   exact e.trans (by standardize; exact zero_smul ..)
 
-theorem Clones.neg (h : Clones F) (A) : F (-A) = - F A := by
-  have e := h.add (-A) A
-  rw [show -A + A = 0 by standardize; exact neg_add_cancel _, h.zero] at e
-  standardize with e; exact eq_neg_of_add_eq_zero_left e.symm
-
 theorem Clones.scalar (h : Clones F) (c : k.K) :
     F (NF.scalar I c) = NF.scalar J c := by
   rw [NF.scalar,h.smul,h.one]
@@ -132,14 +128,6 @@ theorem Clones.price (h : Clones F) (A) : NF.price (F A) ≤ NF.price A := by
   standardize with i t
   exact le_of_forall_gt_imp_ge_of_dense (fun c hc =>
     (rowPrice_exists hc).elim fun d g => (t d c g).rowPrice_le)
-
-theorem Clones.total {P : Obj.{0}} [p : HFinite P] [n : Nonempty P] (h : Clones F)
-    {A : P ⟶ᵢ k.mat I I} {B : P ⟶ᵢ k.mat J J} (e : ∀ t, B t = F (A t)) :
-    NF.total B ≤ NF.total A := by
-  have ht (t : P) : NF.passes (A t) (B t) := e t ▸ h.passes (A t)
-  standardize with i p n ht
-  exact le_of_forall_gt_imp_ge_of_dense (fun c hc =>
-    (commonPrice_exists hc).elim fun d g => commonPrice_le (fun t => ht t d c (g t)))
 
 theorem ditto_comm (A : k.mat I I) (B : k.mat J J) :
     k.ditto J A * k.strand I B = k.strand I B * k.ditto J A := by

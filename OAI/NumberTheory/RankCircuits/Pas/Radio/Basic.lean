@@ -88,8 +88,6 @@ variable {p : HPrime} {u w : Radio z p} {X : z.main.H.Obj} (K : Deck z p X)
 
 def play (u : Radio z p) : X.Aut := K.unit (tuner T u)
 
-@[legal] theorem legal_play : Legal (@play z T) := by unfold play; legal
-
 lemma play_one : K.play T 1 = 1 := by rw [play,tuner_one,K.unit_one]
 
 lemma play_mul (h : Ringing u) (g : Ringing w) : K.play T (u*w) = K.play T u * K.play T w := by

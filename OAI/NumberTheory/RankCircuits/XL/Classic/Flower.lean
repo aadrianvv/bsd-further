@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Bud
 import OAI.NumberTheory.RankCircuits.XL.Classic.Score
@@ -12,29 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Classic
 
 open Filter North UpperHalfPlane CongruenceSubgroup
 variable {p : Nat.Primes} {M N r : ℕ} {t : Nat.Primes → ℤ_[p]}
-
-theorem Step.level (hs : Step p N r t) (d : N ∣ M) : Step p M r t := by
-  obtain ⟨f, hf⟩ := hs
-  have hΓ : (Gamma0 M : Subgroup (Matrix.GeneralLinearGroup (Fin 2) ℝ)) ≤ Gamma0 N :=
-    Subgroup.map_mono (OAI.NumberTheory.Transcendence.MixedTate.Modular.gamma0_le d)
-  exact ⟨{ toFun := f
-           slash_action_eq' := fun γ h => f.slash_action_eq' γ (hΓ h)
-           holo' := f.holo'
-           bdd_at_cusps' := fun h => f.bdd_at_cusps' (h.mono hΓ) }, hf⟩
-
-theorem Bud.level (h : Bud p N t) {k : ℕ} (d : N ∣ M * p.val^k) : Bud p M t := by
-  intro r
-  obtain ⟨e,h⟩ := h r
-  refine ⟨k + e, h.level ?_⟩
-  rw [pow_add, ← mul_assoc]
-  exact mul_dvd_mul_right d _
-
-theorem Bud.step (h : Bud p N t) (r k : ℕ) :
-    ∃ e, k ≤ e ∧ Step p (N * p.val^e) r t := by
-  obtain ⟨e,h⟩ := h r
-  refine ⟨e+k, Nat.le_add_left .., h.level ?_⟩
-  rw [pow_add, ← mul_assoc]
-  exact dvd_mul_right ..
 
 theorem Atlas.StrongAt.step {A : Atlas} (h : A.StrongAt N)
     (ht : ∀ᶠ q in cofinite, t q = A.trace q) (r : ℕ) :

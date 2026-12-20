@@ -101,10 +101,6 @@ lemma Central.mono (h : L.Central) (e : L ≤ M) : M.Central :=
 lemma Central.le_ka (h : L.Central) : Subgroup.center KA ≤ L.ka :=
   fun _ hk => (mem_ka ..).mpr fun q => h q ((KA.mem_center _).mp hk q)
 
-lemma good_top : Good ⊤ where
-  isOpen _ := isOpen_univ
-  eventually_top := Eventually.of_forall fun _ => rfl
-
 lemma Good.inf (h : L.Good) (h' : M.Good) : Good (L ⊓ M) where
   isOpen q := (h.isOpen q).inter (h'.isOpen q)
   eventually_top := by
@@ -140,9 +136,6 @@ def set : Level := Function.update L q U
   Function.update_of_ne h ..
 
 @[simp] lemma set_same : L.set q (L q) = L := by simp [set]
-
-@[simp] lemma set_set (V : Subgroup (Kq q)) :
-    (L.set q U).set q V = L.set q V := by simp [set]
 
 variable {L q U}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Compare
@@ -41,9 +42,6 @@ variable [CompareGrade.{u}] {L : Type u} [RankLat L]
     (hv : ∀ x, d.Reg x → x ∈ vis)
     (he : ∀ x, d.Reg x → d.deg x = h.deg x)
 include q hb hd hh rd rh hv he
-
-lemma grade : (d.grade k).Compare (h.grade k) (k.grOn vis) β c :=
-  (CompareGrade.theorem_all q hb hd hh rd rh hv he).1
 
 lemma grade_energy_le : c + 2 * β * (h.grade k).energy ≤ 2 * (d.grade k).energy :=
   (CompareGrade.theorem_all q hb hd hh rd rh hv he).2.1

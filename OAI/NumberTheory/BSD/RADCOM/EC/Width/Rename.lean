@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Basic
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Pad
@@ -73,22 +74,6 @@ theorem lin_axis_selectOn (f : ι → κ) {i} (hi : i ∈ s) :
   · simp [QMat.selectOn_apply, hi]
   · intro j hj; simp [QMat.selectOn_apply, Ne.symm hj]
 
-theorem pull_width_selectOn {f : ι → κ} (h : W.On s)
-    (hf : Set.InjOn f s) (hc : ∀ i ∈ s, d (f i) = c i) :
-    (E.width I c W).pull (E.lin I c d (QMat.selectOn s f)) =
-      E.width I d (W.pull (QMat.selectOn s f)) := by
-  rw [← h.ren_eq]
-  exact E.pull_width_rename I h hf hc fun i hi => E.lin_axis_selectOn I c d f hi
-
-theorem pull_width_select [Finite ι] {f : ι → κ} (W : HMat ι)
-    (hf : Function.Injective f) (hc : ∀ i, d (f i) = c i) :
-    (E.width I c W).pull (E.lin I c d (QMat.select f)) =
-      E.width I d (W.pull (QMat.select f)) := by
-  obtain ⟨s,h⟩ := W.exists_on
-  rw [← HMat.ren_eq_pull]
-  exact E.pull_width_rename I h hf.injOn (fun i _ => hc i)
-    fun i _ => E.lin_axis_select I c d f i
-
 theorem width_restr_of_on (h : W.On s) :
     (E.width I (c ∘ ((↑) : s → ι)) (W.restr s)).pull (E.axes A c ((↑) : s → ι)) = E.width I c W := by
   rw [E.pull_width_axes I c _ Subtype.val_injective, h.ren_restr_subtype]
@@ -119,13 +104,6 @@ theorem pull_width_pad [Finite κ] {f : κ → ι} (W : HMat ι) (hf : Function.
   have hx (k : κ) : E.pad A c f ≫ E.axis A c (f k) = E.axisAt A (c (f k)) (c ∘ f) k :=
     (E.pad_axis A c hf k).trans (E.axisAt_self ..).symm
   exact E.pull_widthTerm_eq I rfl rfl hf.eq_iff (hx k) (hx l) (W.select_apply ..).symm
-
-theorem pull_width_select_adj [Finite κ] {f : κ → ι} (W : HMat ι)
-    (hf : Function.Injective f) (hc : ∀ j, c (f j) = d j) :
-    (E.width I c W).pull (E.lin I c d (QMat.select f).adj) =
-      E.width I d (W.pull (QMat.select f).adj) := by
-  rw [← show c ∘ f = d from funext hc, E.lin_select_adj I c hf, HMat.pull_adj]
-  exact E.pull_width_pad I c W hf
 
 theorem pull_width_diagId (W : HMat ι) (s : Finset ι) :
     (E.width I c W).pull (E.lin I c c (QMat.diagId s)) =

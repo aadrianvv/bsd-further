@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Retreat
@@ -16,8 +17,6 @@ open MatTrop EC Harp
   baseDensity E (rowLevel r) (rowBit r) * hexp a
 
 variable (E : Env) (r : Row)
-
-theorem plate_pos (a : ℝˢ) : 0 < plate E r a := by trop [(colK_spec a).2.1]
 
 variable (t : ℝˢ) (v : Pole)
 
@@ -67,18 +66,6 @@ theorem Trim.profile (h : Trim g t v) (ge : QS 700 ≤ g)
     g.Mod (hvnorm (profile E r (t+a) v q b)) := by
   rw [profiled]; unfold swing
   trop [h b,brace_size b]
-
-theorem Tracks.trim {d} (h : Tracks t v d) : Trim gS t v := h.beamMod
-
-theorem Trim.add (h : Trim g t v) (k : Trim g t w) : Trim g t (v+w) :=
-  fun b => by rw [beam_add]; trop [h b,k b]
-
-theorem Trim.zero : Trim g t 0 :=
-  fun b => by rw [beam_zero]; trop
-
-theorem Trim.smul (h : Trim g t v) (k : ℤˢ) (m : g.Mod (k:ℝˢ)) :
-    Trim g t (k • v) :=
-  fun b => by rw [beam_smul]; trop [h b]
 
 theorem Trim.follow (h : Trim g t v)
     {a} (det : |hdet (hm a)| = 1) (m : Mild g a) (ge : QS 700 ≤ g) :

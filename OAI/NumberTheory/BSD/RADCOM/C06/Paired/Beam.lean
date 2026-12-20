@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Core
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.WidthBasic
@@ -96,10 +97,6 @@ lemma congr (h : Beam s D f) (he : ∀ A ∈ D, f A = g A) : Beam s D g where
   mid ha hd := by
     have h1 := h.advance ha hd
     rw [← he _ ha, ← he _ h1, ← he _ (h.advance h1 hd), h.mid ha hd]
-
-lemma restrict (h : Beam s D f) {D'} (hD : Upper s D') (hs : D' ⊆ D) :
-    Beam s D' f :=
-  ⟨hD, fun ha => h.nonneg (hs ha), fun ha => h.mid (hs ha)⟩
 
 lemma plus (hf : Beam s D f) (hg : Beam s D g) : Beam s D (f + g) where
   toUpper := hf.toUpper

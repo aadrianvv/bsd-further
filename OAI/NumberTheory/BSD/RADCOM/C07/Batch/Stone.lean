@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.C07.B.Cap
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Rounds
@@ -34,7 +35,6 @@ def batchPair (D : Finset Draw) : Pairing Λ :=
 
 @[simp] theorem batchPair_s (D) : (batchPair D : Pairing Λ).s = eyes D := rfl
 @[simp] theorem batchPair_j (D) : (batchPair D : Pairing Λ).j = mate D := rfl
-theorem batchPair_tag (D) : (batchPair D : Pairing Λ).tag = fun _ g => g := rfl
 
 theorem batchPair_signed [AddCommGroup Λ] (D) : (batchPair D : Pairing Λ).Signed :=
   fun _ _ => SignedTag.id

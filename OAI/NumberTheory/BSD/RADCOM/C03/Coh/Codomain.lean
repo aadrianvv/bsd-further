@@ -148,8 +148,4 @@ theorem integral_codomain_iff (k : W.Below B C) :
 
 end Rational
 
-theorem Integral.codomain_eq (i : W.Integral A B f) : W.codomain A B f = B :=
-  ((i.rational.integral_codomain_iff i.right.below).mp i).antisymm
-    i.rational.below_codomain
-
 end OAI.NumberTheory.BSD.RADCOM.Coh

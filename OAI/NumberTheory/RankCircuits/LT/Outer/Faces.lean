@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Outer.GoodOne
@@ -109,13 +110,6 @@ lemma Quarter.prod (h : Quarter x) (k : Quarter y) :
 lemma Quarter.anti (h : Quarter x) (k : Quarter y) (p : Quarter (x*y)) :
     y*x = -(x*y) := by
   rw [← p.inv, mul_inv_rev, k.inv,h.inv, neg_mul_neg]
-
-lemma Quarter.parallel (h : Quarter x) (k : Quarter y) (e : x*y = y*x) :
-    x = y ∨ x = -y := by
-  rcases h.prod k with r|r|p
-  · exact Or.inl r
-  · exact Or.inr r
-  · exact (neg_cube_ne _ ((h.anti k p).symm.trans e.symm)).elim
 
 def palm : Subgroup Cube where
   carrier := {x | Scalar x ∨ Quarter x}

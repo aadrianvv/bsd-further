@@ -98,18 +98,10 @@ lemma asum_wact (hf : WFinite f) (e : AutC) :
 
 section Algebraic
 
-lemma over_v {x} (hx : x ∈ K) : Over K (fun w => w.v x) :=
-  over_iff.mpr (fun w g hg => by simp [hg x hx])
-
 lemma cofinite_v_le_one {x} (hx : x ∈ alg) :
     ∀ᶠ p : Nat.Primes in cofinite, ∀ e : ℂ ≃+* Cp p, (World.fin e).v x ≤ 1 := by
   obtain ⟨K,_,hK⟩ := exists_numberField hx
   exact cofinite_place_iff.mp (cofinite_abs_le_one (⟨x,hK⟩ : K))
-
-lemma WFinite.log_v {x} (hx : x ∈ alg) : WFinite (fun w => Real.log (w.v x)) := by
-  obtain ⟨K,_,hK⟩ := exists_numberField hx
-  exact (place (cofinite_log (⟨x,hK⟩ : K))).congr fun w =>
-    congrArg Real.log (place_abs w ⟨x,hK⟩)
 
 lemma asum_log_v {x} (hx : x ∈ alg) : asum (fun w => Real.log (w.v x)) = 0 := by
   obtain ⟨K,_,hK⟩ := exists_numberField hx
@@ -117,22 +109,5 @@ lemma asum_log_v {x} (hx : x ∈ alg) : asum (fun w => Real.log (w.v x)) = 0 := 
   exact asum_congr fun w => congrArg Real.log (place_abs w ⟨x,hK⟩).symm
 
 end Algebraic
-
-/-- Weights depending only on places of ℚ. -/
-def wbase {α : Type*} (x : α) (f : Nat.Primes → α) : World → α
-  | .inf _ => x
-  | .fin (p := p) _ => f p
-
-lemma over_wbase {α : Type*} (x : α) (f : Nat.Primes → α) : Over K (wbase x f) :=
-  over_iff.mpr fun w _ _ => by cases w <;> rfl
-
-lemma WFinite.wbase (x : ℝ) {f : Nat.Primes → ℝ} (hf : ∀ᶠ p in cofinite, f p = 0) :
-    WFinite (wbase x f) :=
-  ⟨⟨⊥, inferInstance, over_wbase ..⟩, hf.mono fun _ h _ => h⟩
-
-def winf (x : ℝ) : World → ℝ := wbase x fun _ => 0
-
-lemma WFinite.winf (x : ℝ) : WFinite (winf x) :=
-  .wbase _ (Eventually.of_forall fun _ => rfl)
 
 end OAI.NumberTheory.ShaFiniteness

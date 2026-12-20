@@ -133,10 +133,6 @@ theorem van_iff_seq : E.Van P r s ↔ E.jetSeq P r s = 0 := by
 
 @[simp] theorem van_one : E.Van P 1 s ↔ E.jet P 0 s = 0 := by simp [van_iff]
 
-@[simp] theorem van_zero : E.Van P r 0 := by simp [Van]
-
-theorem van_zAt : E.Van P 1 (E.zAt P) := by simp [Van]
-
 theorem van_zAt_pow : E.Van P r (E.zAt P ^ r) := by simp [Van]
 
 namespace Van
@@ -148,10 +144,6 @@ theorem jet_zero (h : E.Van P r s) (hi : r' < r) : E.jet P r' s = 0 := van_iff.m
 theorem succ_iff (h : E.Van P r s) : E.Van P (r+1) s ↔ E.jet P r s = 0 := by
   rw [van_iff, Nat.forall_lt_succ_right]
   exact and_iff_right (van_iff.mp h)
-
-theorem add (hs : E.Van P r s) (ht : E.Van P r t) : E.Van P r (s+t) := by
-  rw [Van, map_add]
-  exact dvd_add hs ht
 
 theorem sub (hs : E.Van P r s) (ht : E.Van P r t) : E.Van P r (s-t) := by
   rw [Van, map_sub]

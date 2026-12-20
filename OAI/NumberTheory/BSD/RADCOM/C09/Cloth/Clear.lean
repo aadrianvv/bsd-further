@@ -99,10 +99,6 @@ theorem bundle : W.Bundle c.obj := c.neutral.bundle
 
 theorem clear_full : W.Clear c.obj c.full := c.neutral.clear_full
 
-theorem clear_cyl {i U} (h : W.Clear (c.slot i).obj U) : W.Clear c.obj (c.cyl i U) := by
-  rw [c.obj_peel (removesSubtype i)]
-  exact h.mul (c.erase i).clear_full
-
 theorem clear_edge {i j} (h : i ≠ j) (P) : W.Clear c.obj (c.edge i j P) := by
   rw [c.obj_peel_pair h]
   exact (c.clear_diag i j P).mul (c.erase₂ i j).clear_full
@@ -111,19 +107,6 @@ theorem clear_sec (E) : W.Clear c.obj (c.sec E) :=
   c.clear_full.meets fun ij => c.clear_edge ij.2 _
 
 theorem reg_sec (E) : W.Reg c.obj (c.sec E) := (c.clear_sec E).reg
-
-theorem clear_incident_of {T : Kernel W G} (P)
-    (hT : W.Neutral T.obj)
-    (h : ∀ i, W.Clear (T.obj * (c.slot i).obj) (T.diag (c.slot i) (P i))) :
-    W.Clear (T.obj * c.obj) (c.incident T P) := by
-  rw [incident_meets]
-  refine (hT.clear_full.mul c.clear_full).meets fun i => ?_
-  rw [c.obj_peel (removesSubtype i), ← mul_assoc]
-  exact (h i).mul (c.erase i).clear_full
-
-theorem clear_incident (r w P) :
-    W.Clear ((L.tape r w).obj * c.obj) (c.incident (L.tape r w) P) :=
-  c.clear_incident_of P (Ready.basic r w).neutral fun _ => Ready.clear_diag ..
 
 variable {M : W.G.Cut}
 

@@ -50,16 +50,5 @@ theorem tensorRight_of (l : F.Link) {X Y} (x : l.src = X) (y : l.tgt = Y) :
   subst X Y
   exact h.tensorRight l
 
-theorem tensorLeft (l : F.Link) :
-    LinkedStack (s.tensorLeft l.src) (t.tensorLeft l.tgt) (fun i => l * p i) (l * w) where
-  part_src i := by simp [h.part_src]
-  part_tgt i := by simp [h.part_tgt]
-  src := by simp [h.src]
-  tgt := by simp [h.tgt]
-  arr_inc i := by
-    have d : l.src.id :ₒ l.src ⟶ l.src := by simp
-    rw [Stack.tensorLeft_inc, Link.arr_mul _ _ _ _ d (h.inc_on _),
-      h.arr_inc, Link.arr_id, Stack.tensorLeft_inc]
-
 end Map.LinkedStack
 end OAI.NumberTheory.BSD.RADCOM.Sheet

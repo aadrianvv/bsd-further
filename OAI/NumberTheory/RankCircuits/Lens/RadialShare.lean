@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.SlotShare
@@ -31,9 +32,6 @@ def hlShare (P : RadialView X) (s S : Slot) (U : X.Sub) : ℝˢ :=
 /-- Price bracket with the hard/spread endpoints. -/
 abbrev Bracket (P : RadialView X) (s : Slot) (U : X.Sub) (g : Scale) :=
   s.ShareBracket g (P.hard s U).dim.val (P.spread s U).dim.val
-
-@[legal] theorem legal_hard : Legal (@hard G _ C) := by unfold hard; legal
-@[legal] theorem legal_spread : Legal (@spread G _ C) := by unfold spread; legal
 
 variable {P : RadialView X} {s S : Slot} {U : X.Sub} {k : G.R}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Wealth
@@ -24,12 +25,5 @@ avoid widespread term & instance search changes). -/
 class Compact {G : Scale} {kx : Sig G} (C : HX G kx) : Prop extends C.FullStock where
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {I : NSA.Obj}
-
-theorem detectable_sub (X : I → C.Obj) (hX : Legal X := by legal) :
-    Detectable G (fun i => (X i).Sub) := by
-  refine ⟨fun _ U V => U.leak V + V.leak U, by legal, fun i U V => ?_⟩
-  rw [add_eq_zero_iff_of_nonneg (U.leak_nonneg V) (V.leak_nonneg U)]
-  rw [Obj.Sub.leak_eq_zero, Obj.Sub.leak_eq_zero]
-  exact le_antisymm_iff.symm
 
 end OAI.NumberTheory.RankCircuits.HX

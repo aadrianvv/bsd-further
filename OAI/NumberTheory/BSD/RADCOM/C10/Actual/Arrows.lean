@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Actual.Exit
@@ -68,10 +69,6 @@ lemma trayBetween_on :
     (s.trayBetween A l r l' r').src = s.trayWindows A l r :=
   (s.trayBetween_on A l r l' r').src
 
-@[simp, wt] lemma tgt_trayBetween :
-    (s.trayBetween A l r l' r').tgt = s.trayWindows A l' r' :=
-  (s.trayBetween_on A l r l' r').tgt
-
 lemma trayProject_on : s.trayProject A l r :ₒ s.tray A ⟶ s.trayWindows A l r := by
   apply ten_on
   exact fun _ _ => s.project_on ..
@@ -86,16 +83,6 @@ end
 
 section
 variable (P : Pins I) (c : P.J ↪ Shade) (r r' : P.J → ℝ)
-
-lemma pinBetween_on : s.pinBetween P c r r' :ₒ s.pinWindows P c r ⟶ s.pinWindows P c r' := by
-  apply ten_on
-  exact fun _ _ => s.exit_on ..
-
-@[simp, wt] lemma src_pinBetween : (s.pinBetween P c r r').src = s.pinWindows P c r :=
-  (s.pinBetween_on P c r r').src
-
-@[simp, wt] lemma tgt_pinBetween : (s.pinBetween P c r r').tgt = s.pinWindows P c r' :=
-  (s.pinBetween_on P c r r').tgt
 
 lemma pinProject_on : s.pinProject P c r :ₒ s.plate P c ⟶ s.pinWindows P c r := by
   apply ten_on
@@ -142,10 +129,6 @@ lemma pinWindowsRetag_on :
     (s.pinWindowsRetag P c c' r).src = s.pinWindows P c r :=
   (s.pinWindowsRetag_on P c c' r).src
 
-@[simp, wt] lemma tgt_pinWindowsRetag :
-    (s.pinWindowsRetag P c c' r).tgt = s.pinWindows P c' r :=
-  (s.pinWindowsRetag_on P c c' r).tgt
-
 @[wt] lemma pinWindowsRetag_iso : (s.pinWindowsRetag P c c' r).Iso := by
   apply iso_ten
   exact fun _ _ => s.retag_iso ..
@@ -170,23 +153,6 @@ section
 variable (t t' : I ↪ ℕ) (A : Atom I) (c : A.spr.J ↪ Shade) (d : A.K ↪ ℕ)
   (l r : A.K → ℝ)
 
-lemma trayWindowsRetag_on :
-    s.trayWindowsRetag A d l r :ₒ s.trayWindows A l r ⟶ s.trayWindows (A.recolor A.tint d) l r := by
-  apply ten_on
-  exact fun _ _ => s.retag_on ..
-
-@[simp, wt] lemma src_trayWindowsRetag :
-    (s.trayWindowsRetag A d l r).src = s.trayWindows A l r :=
-  (s.trayWindowsRetag_on A d l r).src
-
-@[simp, wt] lemma tgt_trayWindowsRetag :
-    (s.trayWindowsRetag A d l r).tgt = s.trayWindows (A.recolor A.tint d) l r :=
-  (s.trayWindowsRetag_on A d l r).tgt
-
-@[wt] lemma trayWindowsRetag_iso : (s.trayWindowsRetag A d l r).Iso := by
-  apply iso_ten
-  exact fun _ _ => s.retag_iso ..
-
 lemma trayRetag_on : s.trayRetag A d :ₒ s.tray A ⟶ s.tray (A.recolor A.tint d) := by
   apply ten_on
   exact fun _ _ => s.retag_on ..
@@ -204,25 +170,12 @@ lemma trayRetag_on : s.trayRetag A d :ₒ s.tray A ⟶ s.tray (A.recolor A.tint 
 lemma panelRetag_on : s.panelRetag A c d :ₒ s.panel A ⟶ s.panel (A.recolor c d) :=
   (s.plateRetag_on _ _ _).mul (s.trayRetag_on _ _)
 
-@[simp, wt] lemma src_panelRetag : (s.panelRetag A c d).src = s.panel A :=
-  (s.panelRetag_on A c d).src
-
-@[simp, wt] lemma tgt_panelRetag : (s.panelRetag A c d).tgt = s.panel (A.recolor c d) :=
-  (s.panelRetag_on A c d).tgt
-
 @[wt] lemma panelRetag_iso : (s.panelRetag A c d).Iso :=
   (s.plateRetag_iso _ _ _).mul (s.trayRetag_iso _ _)
 
 lemma boardRetag_on :
     s.boardRetag t t' A c d :ₒ s.board t A ⟶ s.board t' (A.recolor c d) :=
   (s.ancRetag_on _ _).mul (s.panelRetag_on _ _ _)
-
-@[simp, wt] lemma src_boardRetag : (s.boardRetag t t' A c d).src = s.board t A :=
-  (s.boardRetag_on t t' A c d).src
-
-@[simp, wt] lemma tgt_boardRetag :
-    (s.boardRetag t t' A c d).tgt = s.board t' (A.recolor c d) :=
-  (s.boardRetag_on t t' A c d).tgt
 
 @[wt] lemma boardRetag_iso : (s.boardRetag t t' A c d).Iso :=
   (s.ancRetag_iso _ _).mul (s.panelRetag_iso _ _ _)
@@ -247,21 +200,8 @@ variable (s : Kit) [s.PlugLaw] [Fintype I]
 
 lemma panelMap_on : s.panelMap e :ₒ s.panel A ⟶ s.panel e.colored := s.panelRetag_on ..
 
-@[simp, wt] lemma src_panelMap : (s.panelMap e).src = s.panel A := (s.panelMap_on e).src
-
-@[simp, wt] lemma tgt_panelMap : (s.panelMap e).tgt = s.panel e.colored :=
-  (s.panelMap_on e).tgt
-
-@[wt] lemma panelMap_iso : (s.panelMap e).Iso := s.panelRetag_iso ..
-
 lemma boardMap_on : s.boardMap t t' e :ₒ s.board t A ⟶ s.board (f.trans t') e.colored :=
   s.boardRetag_on ..
-
-@[simp, wt] lemma src_boardMap : (s.boardMap t t' e).src = s.board t A :=
-  (s.boardMap_on t t' e).src
-
-@[simp, wt] lemma tgt_boardMap :
-    (s.boardMap t t' e).tgt = s.board (f.trans t') e.colored := (s.boardMap_on t t' e).tgt
 
 @[wt] lemma boardMap_iso : (s.boardMap t t' e).Iso := s.boardRetag_iso ..
 

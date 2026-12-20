@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.XY.Normal
@@ -89,19 +90,6 @@ lemma map_ν (z' : Root B U') (φ : R →ₐ[k] R')
   apply ((z.avoid ht).map φ).mul_right_cancel
   rw [← map_mul, z.secant ht, map_sub, map_add, hx, hy, φ.commutes,
     φ.commutes, z'.secant ht]
-
-lemma map_coeff [Infinite T] (z' : Root B U') (φ : R →ₐ[k] R')
-    (hx : φ z.X = z'.X) (hy : φ z.Y = z'.Y)
-    {d} (hd : 1 ≤ d) {D : Finset T} (hc : D.card = d) (s t) :
-    φ (coeff (U d) D s t) = coeff (U' d) D s t := by
-  have c := z.normal.code hd
-  have c' := z'.normal.code hd
-  have m := z.normal.map_of_generator z'.normal φ z.mem z.at_zero
-    (by rw [z.map_ν z' φ hx hy]; exact z'.mem) hd (c.coeff_mem hc s)
-  refine congrFun (c'.ext m (c'.coeff_mem hc s) hc ?_) t
-  intro r hr
-  rw [(c.coeff_spec hc s).2 r hr, (c'.coeff_spec hc s).2 r hr]
-  split <;> simp
 
 end Map
 

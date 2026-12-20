@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.AR.Height
 public import OAI.NumberTheory.HeckeWeil.G.Beam
@@ -28,8 +29,6 @@ lemma h_dil {t : ℝ} (ht : 0 ≤ t) (x : S.X A) :
     S.h (dil t x) = ↑t * S.h x := S.arith.homog ht _
 
 lemma h_shift (x : S.X A) (t : ℝ) : S.h (shift x t) = S.h x := S.arith.shift_eq ..
-
-lemma h_dev (x : S.X A) : S.h (dev x) = S.h x := S.h_shift ..
 
 lemma h_cadd (x y : S.X A) : S.h (cadd x y) ≤ S.h x + S.h y := S.arith.cadd_le ..
 

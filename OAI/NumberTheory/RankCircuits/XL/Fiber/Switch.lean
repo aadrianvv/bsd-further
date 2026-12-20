@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Deform
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Branch
@@ -26,9 +27,6 @@ namespace Fabric
 
 variable {F : Type*} [Field F] {P V : Type*}
 variable {T : Fabric F P V} {f D a b : F} {n d : ℕ}
-
-lemma Bark.field (h : T.Bark n f) : f ∈ T.K ∧ f ≠ 0 := by
-  silk [h.vu T.existsV.some,T.wle T.existsV.some]
 
 lemma Bark.unscale (h : T.Bark n f) (u : ∀ v, UnitAt (T.W v) D) :
     T.Bark n (f / D^n) where

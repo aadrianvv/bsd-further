@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Diagonal.Mesh
@@ -35,13 +36,6 @@ def Barrier (f p : ℝ → L) (h t : ℝ) (X : L) : Prop :=
   ∀ a ∈ Icc 0 h, f a ⊓ p (t - a) ≤ X
 
 variable {f p : ℝ → L} {h t : ℝ} {X Y : L}
-
-theorem Barrier.up (hX : Barrier f p h t X) (hXY : X ≤ Y) :
-    Barrier f p h t Y := fun a ha => (hX a ha).trans hXY
-
-theorem Barrier.mono (hX : Barrier f p h t X) (hp : Antitone p) {t'} (ht : t ≤ t') :
-    Barrier f p h t' X :=
-  fun _ ha => le_trans (inf_le_inf le_rfl (hp (sub_le_sub ht le_rfl))) (hX _ ha)
 
 theorem Barrier.inf (hX : Barrier f p h t X) (hY : Barrier f p h t Y) :
     Barrier f p h t (X ⊓ Y) := fun a ha => le_inf (hX a ha) (hY a ha)

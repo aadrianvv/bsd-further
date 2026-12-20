@@ -56,8 +56,6 @@ lemma codim_eq_quot [C.Coker] (hu : U ≤ X.full) :
 end Charge
 
 namespace Ob
-lemma qprod_eq_cross [C.Tensor] [C.Rectangle] (X : C.Ob) (U : C.Cut) (Y : C.Ob)
-    (V : C.Cut) : X.qprod U Y V = X.cross Y U V := rfl
 
 variable [C.Length]
 
@@ -81,20 +79,9 @@ lemma codim_eq_zero_iff [C.Ranked] (hu : U ≤ X.full) :
 lemma continuous_codim (X : C.Ob) : Continuous X.codim :=
   continuous_const.sub Cut.len_lipschitz.continuous
 
-lemma codim_val (X : C.Ob) (U V : C.Cut) :
-    X.codim (U ⊓ V) + X.codim (U ⊔ V) = X.codim U + X.codim V :=
-  (Length.charge C).codim_val X U V
-
 lemma codim_sup (X : C.Ob) (U V : C.Cut) :
     X.codim (U ⊔ V) = X.codim U - gap V U :=
   (Length.charge C).codim_sup X U V
-
-lemma codim_eq_gap (hu : U ≤ X.full) : X.codim U = gap X.full U :=
-  (Length.charge C).codim_eq_gap hu
-
-lemma codim_comap (f : C.Arr) (U : C.Cut) :
-    f.src.codim (f.comap U) = gap f.im U :=
-  (Length.charge C).codim_comap f U
 
 lemma codim_comap_epi {f : C.Arr} (he : f.Epi) (hu : U ≤ f.tgt.full) :
     f.src.codim (f.comap U) = f.tgt.codim U :=

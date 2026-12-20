@@ -73,13 +73,6 @@ lemma cut (h : X.UITail Y) {r : g.R} (p : 0 < r) (m : 1 ≼ r) :
   obtain ⟨c,pc,hc⟩ := Y.exists_box
   exact ⟨b+c,add_nonneg pb pc,(hb.tail_zero hc (by trop)).le⟩
 
-lemma of_cut (cut : ∀ r : g.R, 0 < r → 1 ≼ r →
-    ∃ a, a ≼ 1 ∧ X.tail Y (-a) ≤ r) : X.UITail Y := by
-  intro a p t
-  by_contra! k
-  obtain ⟨b,bm,bt⟩ := cut (X.tail Y (-a)/2) (by trop) (by trop)
-  trop [X.tail_mono Y X Y le_rfl le_rfl (by trop : -a ≤ -b)]
-
 
 lemma bdd (h : X.UITail Y) (m : V.mass ≼ 1) : X.tail Y 0 ≼ 1 := by
   obtain ⟨a,ap,am,at'⟩ := h.cut (r:=1) zero_lt_one (by trop)
@@ -144,12 +137,6 @@ lemma bdd (h : X.UI Y) (m : V.mass ≼ 1) : X.d Y ≼ 1 := by
   have q := X.tail_sum Y 0
   rw [shift_zero, neg_zero] at q
   trop [h.pos.bdd m,h.neg.bdd m]
-
-lemma tiny (h : X.UI Y) (w : X.d₁ Y ≺ 1) : X.d Y ≺ 1 := by
-  have q := X.tail_sum Y 0
-  rw [shift_zero, neg_zero] at q
-  unfold d₁ at w
-  trop [h.pos.tiny,h.neg.tiny]
 
 end UI
 

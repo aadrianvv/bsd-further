@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Tunnel.Subway
@@ -27,20 +28,6 @@ theorem bar_charge (r : Region z a) (X) : r.bar.charge X = r.charge X :=
   (r.charge_eq X).symm
 
 end VF.Region
-
-namespace Archive
-variable (z : Archive)
-
-abbrev SpectMat := z.k.mat z.Spect z.Spect
-
-/-- Audience probe. -/
-abbrev hear (P : z.SpectMat) := z.main.ver hiSlot (z.k.strand _ P)
-
-/-- Audience probes up to this price suffice for testing the surcharge. -/
-def Tune (P : z.SpectMat) : Prop :=
-  NF.OK P ∧ NF.ht P / z.main.n ≤ 1
-
-end Archive
 
 namespace Tunnel
 

@@ -26,7 +26,6 @@ def map : D.Stack ι := s.send F fun _ => F.dom_all _
 @[wt] theorem map_part_apply (i) : (s.map F).part i = F.ob (s.part i) := rfl
 @[simp] theorem map_inc (i) : (s.map F).inc i = F.arr (s.inc i) := rfl
 @[simp] theorem map_pr (i) : (s.map F).pr i = F.arr (s.pr i) := rfl
-theorem map_reindex (e : κ ≃ ι) : (s.reindex e).map F = (s.map F).reindex e := rfl
 
 end Stack
 

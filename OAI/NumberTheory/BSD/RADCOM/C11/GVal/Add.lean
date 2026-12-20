@@ -237,9 +237,5 @@ theorem mean_entry_mixed (i j k l : Fin 2) :
   · simp only [Pi.add_apply, Pi.sub_apply, single, Pi.single_apply, crossCoeff]
     ring
 
-theorem entry_mixed (i j k l : Fin 2) :
-    ∫ x, (f x).g i j * (f x).r k l ∂μ = crossCoeff i j k l u :=
-  (h.mean_entry_mixed i j k l).eq
-
 end GradeLaw
 end OAI.NumberTheory.BSD.RADCOM.C11

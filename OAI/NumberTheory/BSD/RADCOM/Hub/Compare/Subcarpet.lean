@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Compare.View
 import OAI.NumberTheory.BSD.RADCOM.C06.Split.Return.View
@@ -85,10 +86,6 @@ private theorem stable : Stable A 1 M where
   inf := h.inf
   map _ hu := by rw [arrow_id]; exact h.map _ hu
   left _ hu := h.left hu _
-
-public theorem comap (f : OAI.NumberTheory.BSD.RADCOM.Log.Hom x y) {u} (hu : u ∈ M y) :
-    (A.arr f).comap u ∈ M x := by
-  rw [← arrow_id]; exact h.stable.comap f hu
 
 private theorem stable_reg : Stable A 1 (fun x => {u | u ∈ M x ∧ W.Reg (A.bun x) u}) where
   top x := by

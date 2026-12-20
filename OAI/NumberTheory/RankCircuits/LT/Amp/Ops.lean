@@ -155,35 +155,6 @@ def weighLinear (p : X → ℂ) : Amp X →ₗ[ℂ] Amp X where
     weighLinear p A = weigh p A := rfl
 
 
-@[simp] lemma weigh_zero (p : X → ℂ)  :
-    weigh p 0 = 0 :=
-  map_zero (weighLinear p)
-
-lemma Bound.weigh (h : A.Bound C s) (p : X → ℂ) (hr : 0 ≤ C') (b : ∀ x ∈ s, ‖p x‖ ≤ C') :
-    (A.weigh p).Bound (C*C') s := by
-  refine ⟨mul_nonneg h.nonneg hr,?_⟩
-  intro f hf r hr' b'
-  by_cases hp : Continuous p
-  · rw [weigh_apply _ hp hf]
-    exact (weighAux h hp hr b).le hf hr' b'
-  rw [weigh_of_not_continuous _ hp, zero_apply,norm_zero]
-  exact mul_nonneg (mul_nonneg h.nonneg hr) hr'
-
-lemma Within.weigh_inter (h : A.Within s) (p : X → ℂ) :
-    (A.weigh p).Within (s ∩ Function.support p) := by
-  by_cases hp : Continuous p
-  · intro f g hf hg e
-    rw [weigh_apply _ hp hf,weigh_apply _ hp hg]
-    refine h (by fun_prop) (by fun_prop) (fun x hx => ?_)
-    by_cases hz : p x = 0
-    · rw [hz,zero_mul,zero_mul]
-    rw [e ⟨hx,hz⟩]
-  rw [weigh_of_not_continuous _ hp]
-  exact within_zero _
-
-lemma Within.weigh (h : A.Within s) (p : X → ℂ) : (A.weigh p).Within s :=
-  (h.weigh_inter p).mono Set.inter_subset_left
-
 lemma weigh_const (A : Amp X) (c : ℂ) : A.weigh (fun _ => c) = c • A := by
   ext f hf; rw [weigh_apply _ continuous_const hf,eval_left _ _ hf,smul_apply]
 

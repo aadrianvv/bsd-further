@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Convex.Topology
@@ -66,16 +67,12 @@ namespace Poly
 
 variable {s t : Set (Slope ι)}
 
-theorem univ : Poly (Set.univ : Set (Slope ι)) := ⟨∅, by simp⟩
-
 theorem side (a : Face ι) : Poly (Wind.side a) := ⟨{a}, by simp [Wind.side]⟩
 
 theorem inter (hs : Poly s) (ht : Poly t) : Poly (s ∩ t) := by
   obtain ⟨A,hA⟩ := hs
   obtain ⟨B,hB⟩ := ht
   exact ⟨A∪B, by simp [hA, hB, or_imp, forall_and]⟩
-
-theorem empty : Poly (∅ : Set (Slope ι)) := ⟨{coord none}, by simp⟩
 
 theorem convex (h : Poly s) : Convex ℝ s := by
   obtain ⟨A,hA⟩ := h

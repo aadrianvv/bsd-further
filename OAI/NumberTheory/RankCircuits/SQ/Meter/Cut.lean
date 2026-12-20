@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -50,8 +51,6 @@ end Span
 /-- Huber penalty with clipping radius `r`, normalized. -/
 def huber (X Y : V.Flag) (r : G.R) :=
   (X.nd Y ^ 2 - X.ntail Y (-r)^2 - Y.ntail X (-r)^2) / 2
-
-@[legal] theorem legal_huber : Legal (@huber G _ C) := by unfold huber; legal
 
 theorem tail_add (X Y : V.Flag) (r : G.R) :
     X.ntail Y r ^ 2 + Y.ntail X (-r)^2 =

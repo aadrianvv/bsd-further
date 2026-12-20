@@ -27,8 +27,6 @@ variable (s : Grain G)
 def atMark (u : IPred s.cell) (t : ℝˢ) : Prop :=
   ∀ i, i ∈ u ↔ s.right i ≤ t
 
-@[legal] theorem legal_atMark : Legal (atMark s) := by unfold atMark; legal
-
 private theorem le {t v u} (m : t ∈ s) (n : v ∈ s)
     (p : atMark s u t) (q : atMark s u v) : t ≤ v := by
   by_contra! lt

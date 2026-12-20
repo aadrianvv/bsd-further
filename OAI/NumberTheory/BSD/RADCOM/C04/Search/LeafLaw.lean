@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Leaf
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Stage
@@ -168,10 +169,6 @@ lemma cap [Fintype C] {v} (le : v ≤ S.f₁ ⊔ S.f₂) :
   rw [← Finset.mul_expect, Finset.expect_sub_distrib, Fintype.expect_const]
   rfl
 
-lemma earn_nonneg : 0 ≤ r.earn j S.rent :=
-  Finset.expect_nonneg (fun i _ => S.pays.tax_nonneg S.pos
-    (fun x => (D.tracks i).step (h.cells i x)))
-
 lemma earn_le : r.earn j S.rent ≤ S.b - S.a := by
   let m : Offset g n := ⟨0, S.grid_pos⟩
   unfold earn
@@ -184,12 +181,6 @@ lemma earn_le : r.earn j S.rent ≤ S.b - S.a := by
 end Ready
 
 variable {r}
-
-lemma Good.earn_nonneg (h : r.Good j S.f) : 0 ≤ r.earn j S.rent :=
-  h.choose_spec.earn_nonneg (S := S)
-
-lemma Good.earn_le (h : r.Good j S.f) : r.earn j S.rent ≤ S.b - S.a :=
-  h.choose_spec.earn_le (S := S)
 
 end Leaf
 end OAI.NumberTheory.BSD.RADCOM.Find.Search

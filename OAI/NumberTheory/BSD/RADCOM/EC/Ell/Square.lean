@@ -77,18 +77,6 @@ theorem sqFactor_eq {u : Rˣ}
 @[simp] theorem sqFactor_zero : P.sqFactor 0 = 1 :=
   sqFactor_eq _ _ fun i j => by simp [col_zero]
 
-theorem sqFactor_comm : P.sqFactor Q = Q.sqFactor P :=
-  sqFactor_eq _ _ fun i j => by
-    rw [col_comm, col_pair, add_comm P, ← neg_sub Q P, pair_neg]
-
-@[simp] theorem zero_sqFactor : (0 : E.Proj R).sqFactor P = 1 := by
-  rw [sqFactor_comm, sqFactor_zero]
-
-@[simp] theorem sqFactor_neg : P.sqFactor (-Q) = P.sqFactor Q :=
-  sqFactor_eq _ _ fun i j => by
-    rw [col_neg_pair, col_pair, sub_neg_eq_add, ← sub_eq_add_neg,
-      mul_comm ((P+Q).kum.pair j)]
-
 theorem square_xx :
     (P.sqFactor Q : R) * ((P+Q).x * (P-Q).x) =
       Kum.g (E.a : R) E.b P.kum Q.kum :=

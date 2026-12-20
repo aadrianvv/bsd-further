@@ -30,7 +30,6 @@ end Hom
 namespace Obj.Sub
 variable {X : C.Obj} (U V : X.Sub) (I : NSA.Obj.{0}) [G.Small I]
 
-theorem pow_bot : (⊥ : X.Sub).pow I = ⊥ := pi_bot
 theorem pow_top : (⊤ : X.Sub).pow I = ⊤ := pi_top (by legal)
 
 theorem pow_inf : (U ⊓ V).pow I = U.pow I ⊓ V.pow I := pi_inf

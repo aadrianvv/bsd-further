@@ -246,10 +246,6 @@ theorem payload_fromPayload (I : Obj.{u}) (d : G D) (h : tok d = I.token) :
 def germEquiv (α : Type u) : Hy α ≃ G α :=
   Equiv.ofBijective _ (image_bijective α)
 
-theorem payload_hy {α : Type u} (x : Hy α) :
-    payload x = payC α (germEquiv α x) := rfl
-
-
 /-- Map from sequences to elements, for a constant type. -/
 def germ (j : Stage) {α : Type u} (x : Sample → α) : Hy α :=
   (germEquiv α).symm (g j x)

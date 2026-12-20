@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Delta.Convex
@@ -23,8 +24,6 @@ def engrave (X : (z.X s).Flag) : (z.vault s p i).Flag :=
 variable {p}
 def etching (hp : z.Has p) : CutMap (z.X s) (z.vault s p i) :=
   ⟨z.etch s p i,z.etch_mono s i hp,z.etch_bot s i hp,z.etch_top s i hp, by legal⟩
-
-@[legal] lemma legal_etching : Legal (@etching z) := by unfold etching; legal
 
 lemma cut_engrave (hp : z.Has p) (X : (z.X s).Flag) (t) :
     (z.engrave s p i X).cut t = z.etch s p i (X.cut t) := by
@@ -60,7 +59,6 @@ end
 
 
 section
-@[legal] lemma legal_band (z : Station) : Legal z.band := by unfold band; legal
 
 lemma band_one (z : Station) (s : Slot) : 1 ≤ z.band s := by
   have a : 1 ≤ s.b / s.a := (le_div_iff₀ s.a_pos).mpr (by rw [one_mul]; exact s.lt.le)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Reach
 
@@ -27,15 +28,6 @@ def Sends (g : G) (R S : Span F) : Prop := ∀ ⦃a⦄, a ∈ R → g • a ∈ 
 def Echo (g : G) (R m : Span F) : Prop := ∀ ⦃a⦄, a ∈ R → g • a - a ∈ m
 
 variable {H : Subgroup G} {R m S : Span F} {x y : F} {g : G}
-
-lemma Echo.sends (h : Echo g R m) (r : Local R m) : Sends g R R :=
-  fun _ hx => by silk [h hx]
-
-lemma Echo.mul {k : G} (h : Echo g R m) (t : Echo k R m) (r : Local R m) :
-    Echo (g*k) R m := fun _ hx => by
-  rw [mul_smul]; silk [t hx, h (t.sends r hx)]
-
-lemma Echo.one : Echo (1 : G) R m := fun _ _ => by rw [one_smul]; silk
 
 lemma Sends.unit (h : Sends g R S) (hx : UnitAt R x) : UnitAt S (g • x) := by
   have he : (g • x)⁻¹ = g • x⁻¹ :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Red
 public import OAI.NumberTheory.EllipticRank.Oracle.Context
@@ -24,9 +25,6 @@ theorem Framed.pack (ha : Framed a) :
 
 theorem local_frame [Testable I] (ha : Legal a) : Framed a :=
   (show Legal (fun i => (a i).val) by legal).internal
-
-theorem Framed.legal (ha : Framed a) : Legal a := by
-  exact legal_fun fun _ _ hr => (plot_internal _).mpr (ha.comp hr.internal)
 
 theorem Framed.pull (ha : Framed a) {J : Obj} {g : J → I} (hg : IsInternal g) :
     Framed (fun j => a (g j)) :=

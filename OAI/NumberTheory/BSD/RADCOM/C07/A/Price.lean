@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Cell
 
@@ -74,8 +75,6 @@ theorem q_nonneg : 0 ≤ P.q x := le_max_right _ _
 
 theorem frac_nonneg (ha : 0 < a) (hc : 0 < c) : 0 ≤ P.frac a c x :=
   le_min zero_le_one (div_nonneg q_nonneg (cap_pos ha hc _).le)
-
-theorem frac_le_one : P.frac a c x ≤ 1 := min_le_left _ _
 
 namespace Valid
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Here
@@ -214,9 +215,7 @@ def shift (t : ℝ) (P : Pack F L) : Pack F L := line F L t * P
 
 variable (t : ℝ) (P : Pack F L)
 
-lemma b_shift : (P.shift t).b = (Shifted.lines (L := L)).shift t P.b := rfl
 @[simp] lemma tgt_shift : (P.shift t).tgt = (D.place none).shift t P.tgt := rfl
-@[simp] lemma n_shift : (P.shift t).n = P.n := one_mul P.n
 
 end Pack
 end OAI.NumberTheory.BSD.RADCOM.Diag

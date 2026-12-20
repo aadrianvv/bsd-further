@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -25,15 +26,7 @@ abbrev hcOfRealHom : ℝˢ →+* ℂˢ where
   map_add' := by standardize; simp
   map_mul' := by standardize; simp
 
-@[internal] def hre (x : ℂˢ) : ℝˢ := ★(x.re)
-@[internal] def him (x : ℂˢ) : ℝˢ := ★(x.im)
-@[internal] def hiComplex : ℂˢ := std Complex.I
-@[internal] def hconj (x : ℂˢ) : ℂˢ := ★(starRingEnd ℂ x)
-
 @[internal] def hnorm {α : Type u} [Norm α] (x : Hy α) : ℝˢ := ★(‖x‖)
-
-@[internal] def hcexp (x : ℂˢ) : ℂˢ := ★(Complex.exp x)
-@[internal] def hclog (x : ℂˢ) : ℂˢ := ★(Complex.log x)
 
 instance : SMul ℝˢ ℂˢ := ⟨fun x y => ★(x • y)⟩
 
@@ -54,29 +47,8 @@ instance : Algebra ℝˢ ℂˢ where
 @[simp, norm_cast] theorem hcOfReal_one :
     hcOfReal 1 = 1 := by standardize; simp
 
-@[simp, norm_cast] theorem hcOfReal_ofNat (n : ℕ) [n.AtLeastTwo] :
-    hcOfReal (ofNat(n)) = ofNat(n) := by standardize; simp
-
-@[simp, norm_cast] theorem hcOfReal_natCast (n : ℕ) :
-    hcOfReal ↑n = ↑n := by standardize; simp
-
-@[simp, norm_cast] theorem hcOfReal_hnatCast (n : ℕˢ) :
-    hcOfReal ↑n = ↑n := by standardize; simp
-
-@[simp, norm_cast] theorem hcOfReal_intCast (n : ℤ) :
-    hcOfReal ↑n = ↑n := by standardize; simp
-
 @[simp, norm_cast] theorem hcOfReal_hintCast (n : ℤˢ) :
     hcOfReal ↑n = ↑n := by standardize; simp
-
-@[simp, norm_cast] theorem hcOfReal_ratCast (n : ℚ) :
-    hcOfReal ↑n = ↑n := by standardize; simp
-
-@[simp, norm_cast] theorem hcOfReal_hratCast (n : ℚˢ) :
-    hcOfReal ↑n = ↑n := by standardize; simp
-
-@[simp, norm_cast] theorem hcOfReal_add (x y : ℝˢ) :
-    hcOfReal (x + y) = (x : ℂˢ) + ↑y := by standardize; simp
 
 @[simp, norm_cast] theorem hcOfReal_mul (x y : ℝˢ) :
     hcOfReal (x * y) = (x : ℂˢ) * ↑y := by standardize; simp

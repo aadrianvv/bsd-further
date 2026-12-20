@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Whole
 public import OAI.NumberTheory.RankCircuits.Flags.Via
@@ -20,8 +21,6 @@ namespace Flag
 def halve (X Y : V.Flag) (u : fixed Bool) : V.Flag :=
   (((X + Y).scale (1/2)).shift (if u = std true then 1/2 else 0)
     (by split <;> trop)).zfloor
-
-@[legal] theorem legal_halve : Legal (halve (V := V)) := by unfold halve; legal
 
 variable {X Y : V.Flag} {a b : ℤˢ}
 

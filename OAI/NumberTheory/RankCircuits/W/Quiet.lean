@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.W.Digit
@@ -127,8 +128,6 @@ def quietRing (hw : w.Forward) (k : ℕ) : Subring (α → Ainf p) where
     intro _ hf F U hu hb
     exact Submodule.neg_mem _ (hf F U hu hb)
 
-
-lemma mem_quietRing (hw : w.Forward) : f ∈ quietRing hw k ↔ w.QuietThrough f k := Iff.rfl
 
 lemma quiet_integer (hw : w.Forward) (x : α → ℤ) (hx : w.QuietThrough (fun i => x i) k)
     (f : α → Ainf p) (hf : ∀ i j, x i ≡ x j [ZMOD (p.val:ℤ)^k] → f i = f j)

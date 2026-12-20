@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.BigOperators.Expect
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.NF
@@ -92,8 +93,6 @@ namespace AV
 def restr (v : Abs r) (F : NF) : Sector F r := v.comp (algebraMap _ _)
 
 @[simp] lemma abs_restr (v : Abs r) (x : F) : (v.restr F).abs x = v.abs x := rfl
-
-lemma av_restr (σ : Emb KB r) (F : NF) : (σ.restr F).av = σ.av.restr F := rfl
 
 lemma restr_surjective (F : NF) : Function.Surjective (fun v : Abs r => v.restr F) := by
   intro s

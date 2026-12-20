@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Divisor
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Pull
@@ -145,12 +146,6 @@ lemma les [X.Admissible] (ha : a ∈ V.hom P) (hb : b ∈ P.hom Q) (h : Mat.Spli
 
 end Short
 
-lemma ChartSES.of_divisor {P : Bundle X m} {u : Y ⟶ X} {L : Line X} {s : X.Fn}
-    (ha : s • 1 ∈ V.hom P) (h : Divisor s u)
-    (hs : s ∈ L.sects) (e : V.twist L = P) :
-    ChartSES ha u (P.pull u).one_mem :=
-  .of_family (.of_divisor ha h.family hs e)
-
 end Bundle
 
 namespace Line
@@ -169,16 +164,6 @@ lemma lesFamily [X.Admissible] (hs : s ∈ (M-L).sects)
     {W : ι → Space A} {u : ∀ i, W i ⟶ X} (h : DivisorFamily s u) :
     LES (Hmap hs) (fun n => LinearMap.pi fun i => M.Hpull (u i) n) (boundaryFamily hs u) :=
   (chartSESFamily hs h).les_pull
-
-lemma Γmap_injective_of_cartier (hs : s ∈ (M-L).sects) (h : X.Cartier s) :
-    Injective (Γmap hs) := by
-  rw [injective_iff_map_eq_zero]
-  intro z hz
-  have k : s * z.val = 0 := congrArg Subtype.val hz
-  apply L.sectsEquiv.injective
-  rw [map_zero]
-  apply Subtype.ext
-  exact Bundle.eq_zero_of_cartier h (L.sectsEquiv z).property (Matrix.ext fun _ _ => k)
 
 variable [X.Admissible]
 

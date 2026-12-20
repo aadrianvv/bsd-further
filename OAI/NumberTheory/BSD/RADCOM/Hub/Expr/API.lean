@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Expr.Studio
 
@@ -66,20 +67,6 @@ variable {I : Type 1} {x y z u : Expr I}
     apply Hom.ext; intros; simp [eval_hom, Wire.eval]
 
 variable {C : Sheet} [C.Tensor] (a : I → C.Ob)
-
-@[simp] lemma eval_pair (f : Hom x y) (g : Hom x z) :
-    eval a ((pad I).pair f g) = (eval a f).pair (eval a g) := by
-  simp [Builder.Preadd.pair, Arr.pair]
-
-@[simp] lemma eval_copair (f : Hom x z) (g : Hom y z) :
-    eval a ((pad I).copair f g) = (eval a f).copair (eval a g) := by
-  simp [Builder.Preadd.copair, Arr.copair]
-
-@[simp] lemma eval_plusMap (f : Hom x y) (g : Hom z u) :
-    eval a ((pad I).plusMap f g) = eval a f ⊞ eval a g := by
-  change _ = ((eval a f) ⊚ (eval a f).src.fst (eval a g).src).pair
-    ((eval a g) ⊚ (eval a f).src.snd (eval a g).src)
-  simp [Builder.Preadd.plusMap]
 
 @[simp] lemma eval_whisker (f : Hom y z) :
     eval a ((studio I).whisker x f) = (x.eval a).id * eval a f := by

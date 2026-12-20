@@ -148,9 +148,4 @@ structure Calibrated (ν : ℝ) (X X' : HMat ℕ → W.G.Cut) : Prop where
   calibrated : ∀ ε : ℝ, 0 < ε →
     ∃ P, Good M A H B ta tw ν ε P ∧ Cal M A ta tw Gm X ε P
 
-theorem Calibrated.phase {M A H B ta tw Gm ν} {X X' : HMat ℕ → W.G.Cut}
-    (h : Calibrated (T := T) (d := d) M A H B ta tw Gm ν X X') :
-    Phase M A H B ta tw ν := by
-  exact fun ε hε => (h.calibrated ε hε).imp fun _ => And.left
-
 end OAI.NumberTheory.BSD.RADCOM.C13.Conservation

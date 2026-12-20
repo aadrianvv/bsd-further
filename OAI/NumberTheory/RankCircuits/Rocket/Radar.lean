@@ -109,12 +109,4 @@ lemma relays_band [z.Ukulele] {b} (s : Sparse b) (c) :
 
 variable [z.Ukulele]
 
-/-- Prox steps made of notes faithfully transport.
-Use with sparse emissions. -/
-theorem forward_prox (μ : Mix gS (Note z.E))
-    (w : Weights) (X : Pin → z.Z.Pt) (t : ∀ i, (X i).Fits gS) :
-    z.forward ((z.harp.loss (μ.lift (by trop))).prox w X) =
-      (z.hiHarp.loss μ).prox w (fun i => z.forward (X i)) := by
-  exact (z.relays_loss μ).prox w X t
-
 end OAI.NumberTheory.RankCircuits.Archive

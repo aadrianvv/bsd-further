@@ -138,15 +138,6 @@ lemma Apart.mark_sup (hd : b.Apart c) (h : Q.On b.axes) (k : R.On c.axes) :
     (Q + R).onSet (b⊔c).mark = Q.onSet b.mark + R.onSet c.mark := by
   rw [HMat.onSet_add, hd.mark_sup_left h, sup_comm, hd.symm.mark_sup_left k]
 
-lemma Apart.aux_sup_left (hd : b.Apart c) (h : Q.On b.axes) :
-    Q.onSet (b⊔c).aux = Q.onSet b.aux := by
-  rw [Frame.aux_sup]
-  exact onSet_union_eq_left h _ (hd.disj.mono_right c.aux_sub)
-
-lemma Apart.aux_sup (hd : b.Apart c) (h : Q.On b.axes) (k : R.On c.axes) :
-    (Q + R).onSet (b⊔c).aux = Q.onSet b.aux + R.onSet c.aux := by
-  rw [HMat.onSet_add, hd.aux_sup_left h, sup_comm, hd.symm.aux_sup_left k]
-
 lemma OK.add (h : b.OK Q) (k : c.OK R) (hd : b.Apart c) :
     (b⊔c).OK (Q+R) := by
   refine ⟨hd.valid, (h.width.mono (axes_mono le_sup_left)).add
@@ -239,10 +230,6 @@ lemma sq_eq : p.sq = HMat.diagId p.fr.mark := QMat.sq_unitRow _
 
 lemma width_sq : p.sq.Width p.fr.mark := p.sq_eq ▸ HMat.Width.diagId _
 
-lemma step_sq : p.sq.Step := p.sq_eq ▸ HMat.Step.axis _
-
-lemma sq_nonneg : 0 ≤ p.sq := p.step_sq.nonneg
-
 lemma pd_sq : p.sq.PosDefOn p.fr.mark := p.sq_eq ▸ HMat.posDefOn_diagId _
 
 lemma step_ray (c) : (p.ray c).Step := by
@@ -268,25 +255,7 @@ lemma ok_ray (c) {w : ℚ} (h : 0 < w) : p.OK (w • p.ray c) w :=
   p.ok ((p.width_ray c).rat_smul w)
     (by rw [HMat.onSet_rat_smul, p.mark_ray]) h
 
-lemma ok_sq {w : ℚ} (h : 0 < w) : p.OK (w • p.sq) w := by
-  simpa only [ray_zero] using p.ok_ray 0 h
-
 variable {p} {w w' r : ℚ}
-
-lemma OK.rat_smul (h : p.OK Q w) (hr : 0 < r) : p.OK (r • Q) (r*w) :=
-  p.ok (h.ok.width.rat_smul r)
-    (by rw [HMat.onSet_rat_smul, h.mark, smul_smul])
-    (mul_pos hr h.pos)
-
-lemma OK.add (h : p.OK Q w) (k : p.OK R w') : p.OK (Q+R) (w+w') :=
-  p.ok (h.ok.width.add k.ok.width)
-    (by rw [HMat.onSet_add, h.mark, k.mark, add_smul])
-    (add_pos h.pos k.pos)
-
-lemma OK.sub (h : p.OK Q w) (k : p.OK R w') (hw : w' < w) : p.OK (Q-R) (w-w') :=
-  p.ok (h.ok.width.sub k.ok.width)
-    (by rw [HMat.onSet_sub, h.mark, k.mark, sub_smul])
-    (sub_pos.mpr hw)
 
 lemma OK.sub_ray (h : p.OK Q w) (c) (hr : r < w) : p.OK (Q-r • p.ray c) (w-r) :=
   p.ok (h.ok.width.sub ((p.width_ray c).rat_smul _))

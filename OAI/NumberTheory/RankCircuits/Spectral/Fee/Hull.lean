@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -156,16 +157,6 @@ lemma core_iff {x : I → V.Pt} (lx : Legal x) {Y} : Y ≤ core x ↔ ∀ i, Y �
 
 lemma core_le {x : I → V.Pt} (lx : Legal x) (i : I) : core x ≤ x i :=
   (core_spec lx).1 ⟨_,rfl⟩
-
-lemma hull_box {x : I → V.Pt} (lx : Legal x) {b} (h : ∀ i, (x i).box b) :
-    (hull x).box b := by
-  obtain ⟨i⟩ := (inferInstance : Nonempty I)
-  exact ⟨(h i).1.trans (le_hull lx i), (hull_iff lx).mpr fun j => (h j).2⟩
-
-lemma core_box {x : I → V.Pt} (lx : Legal x) {b} (h : ∀ i, (x i).box b) :
-    (core x).box b := by
-  obtain ⟨i⟩ := (inferInstance : Nonempty I)
-  exact ⟨(core_iff lx).mpr (fun j => (h j).1), (core_le lx i).trans (h i).2⟩
 
 variable {B : Arena G} [B.BoxCompact] {W : B.Obj}
 

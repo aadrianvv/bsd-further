@@ -51,12 +51,4 @@ theorem Reg.cell_iso_mono (x : W.Reg A X) (y : W.Reg A Y) (l : X ≤ Y)
     inf_eq_left.mpr y.le] at h
   wt
 
-theorem Reg.cell_iso_epi (x : W.Reg A X) (y : W.Reg A Y) (l : X ≤ Y)
-    {p : W.C.Arr} (hp : p :ₒ B ⟶ A) (e : p.Epi) (b : W.Bundle B) :
-    ∃ g, (g :ₒ W.cell A X Y ⟶ W.cell B ((W.η.arr p).comap X) ((W.η.arr p).comap Y)) ∧
-      g.Iso := by
-  have h := x.cell_iso_span y l (by wt) hp B.mono_id e (by rw [Ob.im_id]; wt) b
-  rwₒ [Sheet.Map.arr_id, Ob.map_id, Ob.map_id, inf_of_le_left, inf_of_le_left] at h
-  exact h
-
 end OAI.NumberTheory.BSD.RADCOM.Coh

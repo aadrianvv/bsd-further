@@ -32,10 +32,6 @@ def showboat (p : Pano z) : z.High.Pt :=
   z.forward.map' ((R.bow p).clip (topS.res amplitude))
     ⟨_,by rtrop only,Pt.clip_box _ (by rtrop only)⟩
 
-@[legal] theorem legal_showboat : Legal R.showboat := by
-  unfold showboat bow tack pair clocks
-  legal
-
 /-- Horizontal convention. -/
 def phon (p : Pano z) : z.High.Pt := R.showboat (pan true p)
 

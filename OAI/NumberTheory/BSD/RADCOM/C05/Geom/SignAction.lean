@@ -46,10 +46,6 @@ theorem signFlag_comm :
     (show ∀ x : ZMod 2, x + x = 0 by decide) (a i)
   rw [← signFlag_add, h, signFlag_zero]
 
-theorem signFlag_box (f : ∀ i, (s.part i).Flag) :
-    s.signFlag a (s.boxFlag f) = s.boxFlag f :=
-  atCut_ext fun t => by rw [(s.via_signFlag a).cut, atCut_boxFlag, map_diagSign_box]
-
 theorem dispSign_nonneg : 0 ≤ s.dispSign x a := dist_nonneg
 
 @[simp] theorem dispSign_zero : s.dispSign x 0 = 0 := by simp [dispSign_eq]

@@ -61,7 +61,4 @@ lemma twinOrder_second (b : Bool) (rev : Bool → Bool) (i : Fin m) :
 
 def twinNode (t : Bool → ℤ) (a : Twin m) : ℤ := a.2 + t a.1
 
-def graphM (m : ℕ) (x : ℤ) : Matrix (Twin m) (Fin m) ℤ :=
-  interpM m (twinNode (fun b => if b then x else 0))
-
 end OAI.NumberTheory.RankCircuits.Pas

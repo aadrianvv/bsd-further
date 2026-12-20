@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Badge
@@ -80,16 +81,6 @@ theorem climb_small (h : R.Banked T X) {a b}
     (by rw [e]; trop) (by trop) pr y hy
   rw [e] at s
   rtrop [R.spray_nonneg X (mark a y) (mark b y),ball_cast z.E]
-
-theorem badge_coarse (h : R.Banked T X) {j} (s : Jet j) {b} (hb : T.High b)
-    (heat : T.heat b ≤ 1) :
-    (R.spray X (T.badge j) (T.badgeAt b j)).val ≼ drip + T.heat b := by
-  have p := h.climb_small hb.1 hb.2 heat (j • T.y) (fun r ar rb => by
-    have b1 := hb.2
-    have e : T.High r := ⟨ar,by standardize with rb b1; exact dvd_trans rb b1⟩
-    exact e.batten s)
-  have nn : 0 ≤ T.heat b := by trop [T.heat_unfold b,T.heat_eq]
-  unfold badge badgeAt; trop
 
 end Banked
 end Reef

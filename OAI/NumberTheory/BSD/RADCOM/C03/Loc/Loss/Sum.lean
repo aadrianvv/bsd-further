@@ -95,11 +95,6 @@ theorem defect_le_total (p : 0 ≤ h) : v.defect h f ≤ v.totalDefect f :=
 theorem totalDefect_nonneg : 0 ≤ v.totalDefect f :=
   (v.defect_nonneg le_rfl t b).trans (v.defect_le_total t b le_rfl)
 
-theorem tendsto_defect :
-    Tendsto (fun h : Set.Ici (0 : ℝ) => v.defect h f) atTop (𝓝 (v.totalDefect f)) :=
-  tendsto_atTop_ciSup (fun h _ l => v.defect_mono h.prop l t b)
-    ⟨_, Set.forall_mem_range.mpr (fun h => v.defect_le_loss h.prop t b)⟩
-
 end
 
 section
@@ -122,19 +117,6 @@ end
 end Place
 
 open Filter Topology
-
-section
-variable (v : ι → W.Place) (c : Pairwise fun i j => (v i).Coprime (v j))
-  (t : f.tgt = B) (b : W.Bundle B)
-include c t b
-
-theorem sum_totalDefect_le (s : Finset ι) :
-    ∑ i ∈ s, (v i).totalDefect f ≤ W.loss f :=
-  le_of_tendsto' (tendsto_finsetSum s fun i _ => (v i).tendsto_defect t b)
-    (fun h => sum_defect_le s v (fun _ => h) (fun _ _ _ _ n => c n)
-      (fun _ _ => h.prop) t b)
-
-end
 
 section
 variable (v : ι → W.Place) (c : Pairwise fun i j => (v i).Coprime (v j))

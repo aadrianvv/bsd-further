@@ -35,9 +35,6 @@ theorem rowsOn_ne_zero_iff (i : ι) (j : κ) :
     A.rowsOn s i j ≠ 0 ↔ i ∈ s ∧ A i j ≠ 0 := by
   simp [rowsOn_apply]
 
-@[simp] theorem rowsOn_univ : A.rowsOn Set.univ = A := by
-  exact ext fun _ _ => by simp [rowsOn_apply]
-
 @[simp] theorem rowsOn_empty : A.rowsOn ∅ = 0 := by
   exact ext fun _ _ => by simp [rowsOn_apply]
 
@@ -145,9 +142,6 @@ theorem colsOn_ne_zero_iff (i : ι) (j : κ) :
     A.colsOn s i j ≠ 0 ↔ j ∈ s ∧ A i j ≠ 0 := by
   simp [colsOn_apply]
 
-@[simp] theorem colsOn_univ : A.colsOn Set.univ = A := by
-  exact ext fun _ _ => by simp [colsOn_apply]
-
 @[simp] theorem colsOn_empty : A.colsOn ∅ = 0 := by
   exact ext fun _ _ => by simp [colsOn_apply]
 
@@ -218,14 +212,6 @@ theorem Rows.colsOn {a} (h : A.Rows a) : (A.colsOn s).Rows a :=
 
 theorem Cols.colsOn {b} (h : A.Cols b) : (A.colsOn s).Cols b :=
   fun _ _ p => h ((colsOn_ne_zero_iff ..).mp p).2
-
-theorem EntriesIn.colsOn {S : Type} [SetLike S ℍ] [ZeroMemClass S ℍ] {U : S}
-    (h : A.EntriesIn U) : (A.colsOn s).EntriesIn U := by
-  intro i j
-  rw [colsOn_apply]
-  split
-  · exact h _ _
-  · exact zero_mem _
 
 end
 

@@ -52,24 +52,6 @@ theorem crop_ext {f g : X.crop a b ⟶ₕ Z}
   obtain ⟨x,rfl⟩ := ((X.rollIm a).obj.rollIm b).proj_surjective y
   exact h x
 
-theorem crop_comp (f : Y ⟶ₕ Z) (g : X ⟶ₕ Y) :
-    (f.comp g).crop a b = (f.crop a b).comp (g.crop a b) := by
-  apply crop_ext
-  intro x
-  rw [comp_apply, crop_proj, crop_proj, crop_proj]
-  apply congrArg
-  apply (Z.rollIm a).inc_injective
-  simp [onCrop]
-
-theorem crop_add (f g : X ⟶ₕ Y) :
-    (f+g).crop a b = f.crop a b + g.crop a b := by
-  apply crop_ext
-  intro x
-  rw [add_apply, crop_proj, crop_proj, crop_proj, ← apply_add]
-  apply congrArg
-  apply (Y.rollIm a).inc_injective
-  simp [onCrop]
-
 theorem Injective.quo_prefix {B m n} {f : X ⟶ₕ Y} (hf : f.Injective)
     (hx : X.Free B m) (hy : Y.Free B n) :
     (f.quoMap _ _ (f.carries_rollIm b)).Injective := by
@@ -91,19 +73,6 @@ theorem Injective.crop {B m n} {f : X ⟶ₕ Y} (hf : f.Injective)
   apply (X.rollIm a).inc_injective
   apply hf
   simpa only [onCrop, inc_subMap] using congrArg (fun x => (Y.rollIm a).inc x) e
-
-theorem Surjective.crop {f : X ⟶ₕ Y} (hf : f.Surjective) : (f.crop a b).Surjective := by
-  intro s y
-  obtain ⟨y,rfl⟩ := ((Y.rollIm a).obj.rollIm b).proj_surjective y
-  have e : (Y.rollIm a).inc y ∈ₕ f.image (X.rollIm a) := by
-    rw [image_rollIm, hf.range]
-    exact (Y.rollIm a).inc_mem _
-  obtain ⟨x,hx,g⟩ := mem_image.mp e
-  refine ⟨X.cropProj a b ((X.rollIm a).inObj x hx), ?_⟩
-  rw [crop_proj]
-  apply congrArg
-  apply (Y.rollIm a).inc_injective
-  simpa [onCrop]
 
 end Hom
 end OAI.NumberTheory.RankCircuits.HX

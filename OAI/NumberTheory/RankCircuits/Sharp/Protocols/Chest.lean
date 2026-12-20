@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Batches
@@ -85,10 +86,6 @@ omit [NumberField K]
 
 theorem comp (h : Cubic w X) (f : β → α) : Cubic w (X ∘ f) :=
   fun _ => h _
-
-theorem mono (h : Cubic u X) (le : u ≤ v) : Cubic v X := by
-  intro a i σ
-  lcash only [le,h a i σ]
 
 
 theorem neg (h : Cubic w X) : Cubic w (-X) := by

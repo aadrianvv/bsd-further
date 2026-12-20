@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -121,9 +122,6 @@ theorem charge_forced (P : a.D → k.space.Sub) (i) (l : Legal P := by legal) :
       a.p i * a.avg fun d => a.mean i fun o => a.fee (P (a.force i o d)) i (g.gate i o) := by
   rw [a.born i _ (fun d h => by rw [mask_charge,a.state_off g h,fee_top])]
   simp only [mask_charge,state_force]
-
-omit [Soundness] in
-@[simp] theorem avg_const (c) : a.avg (fun _ => c) = c := Trial.avg_const _ _
 
 theorem pay_collect (c) (P : a.D → k.space.Sub) (l : Legal P := by legal) :
     a.avg (fun d => a.b.pay (a.masks g d) c (P d)) =

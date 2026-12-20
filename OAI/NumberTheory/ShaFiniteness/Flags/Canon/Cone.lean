@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Canon.Full
@@ -172,9 +173,6 @@ theorem posScale_chord (r : I) (hr : 0 < (r : ℝ)) (x : Space L) :
 
 def expand (s : ℝ) (x : Space L) : Space L :=
   if hs : 0 < s then posScale hs x else 0
-
-@[simp] theorem expand_zero (s : ℝ) : expand s (0 : Space L) = 0 := by
-  simp [expand, posScale_zero]
 
 theorem expand_mul (hs : 0 ≤ s) (ht : 0 ≤ t) (x : Space L) :
     expand (s*t) x = expand s (expand t x) := by

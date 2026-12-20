@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Paired.Anti.Clash
 public import OAI.NumberTheory.BSD.RADCOM.C06.Paired.Anti.Spectator
@@ -35,9 +36,6 @@ private def pull (u) := (L.cross H f u).comap (L.cyl H u)
 local notation "v" => W.place m.p
 
 lemma killed_y (hd : 0 ≤ m.d) (u) : (v).Killed m.d (L.y.obj u) :=
-  (v).killed_red hd _
-
-lemma killed_z (hd : 0 ≤ m.d) : (v).Killed m.d L.z :=
   (v).killed_red hd _
 
 lemma killed_arena (hd : 0 ≤ m.d) (u) : (v).Killed m.d (L.arena.obj u) :=

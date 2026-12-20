@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Arsenal
@@ -113,18 +114,11 @@ lemma zero : XPush (0 : XCfg S K α) 0 0 := by
 lemma pull (h : XPush x y z) (f : β → α) : XPush (pull f x) (pull f y) (pull f z) :=
   fun r hr => by simpa only [pull_scale] using (h r hr).pull f
 
-lemma prod (h : XPush x y z) {x' y' z' : XCfg S K β} (g : XPush x' y' z') :
-    XPush (x.prod x') (y.prod y') (z.prod z') :=
-  (h.pull _).add (g.pull _)
-
 lemma shift (h : XPush x y z) (s t : ℝ) :
     XPush (shift s x) (shift t y) (shift (s+t) z) := by
   intro r hr
   rw [scale_shift, scale_shift, ← mean hr s t]
   exact mix_shiftX (h r hr) ..
-
-lemma shift_left (h : XPush x y z) (s : ℝ) : XPush (XCfg.shift s x) y (XCfg.shift s z) := by
-  simpa using h.shift s 0
 
 lemma core (f : α → β) (s t : ℝ) :
     XPush (record (K := K) (S.core s) f) (record (S.core t) f) (record (S.core (s+t)) f) := by
@@ -132,12 +126,6 @@ lemma core (f : α → β) (s t : ℝ) :
   rw [scale_record, scale_record, Scene.smul_core (inv_pos.mpr (sub_pos.mpr hr.2)).le,
     Scene.smul_core (inv_pos.mpr hr.1).le, ← mean hr s t]
   exact .record _ (.core ..)
-
-lemma mask (b : Band) (f : α → 𝓞 K) (s t u v : ℝ) :
-    XPush (mask (S := S) b f s t) (mask b f u v) (mask b f (s+u) (t+v)) := by
-  intro r hr
-  rw [scale_mask, scale_mask, ← mean hr s u, ← mean hr t v]
-  exact .mask
 
 end XPush
 
@@ -371,16 +359,10 @@ lemma along (x : XShot C Ω) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     Adv (scale s x) (scale t x) (scale (s+t) x) :=
   ⟨XPush.along _ hs ht,add_mul ..⟩
 
-lemma stationary (x : XShot C Ω) : Adv x (scale 0 x) x := by
-  simpa using along x zero_le_one le_rfl
-
 lemma zero : Adv (0 : XShot C Ω) 0 0 := ⟨XPush.zero, (add_zero _).symm⟩
 
 lemma shift (h : Adv x y z) (s t : ℝ) : Adv (shift s x) (shift t y) (shift (s+t) z) :=
   ⟨h.push.shift s t,h.q⟩
-
-lemma shift_left (h : Adv x y z) (s : ℝ) : Adv (XShot.shift s x) y (XShot.shift s z) :=
-  ⟨h.push.shift_left _,h.q⟩
 
 lemma pull (h : Adv x y z) (f : Ω' → Ω) : Adv (pull f x) (pull f y) (pull f z) :=
   ⟨h.push.pull _,h.q⟩

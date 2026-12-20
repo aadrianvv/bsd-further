@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.GroupTheory.Perm.ViaEmbedding
 public import OAI.NumberTheory.EllipticRank.Oscillator.Bulk
@@ -70,9 +71,6 @@ theorem extendBits_send (β x) : r.extendBits β (r.send x) = r.send (β x) := b
 
 theorem addr_boost (α i) : r.addr (r.boost α i) = α (r.addr i) := by standardize; simp
 theorem guest_boost (α i) : r.guest (r.boost α i) = r.guest i := by standardize; simp
-
-@[simp] theorem boost_one : r.boost 1 = 1 := by
-  exact HEquiv.ext fun i => r.ext_coord (by simp [addr_boost]) (by simp [guest_boost])
 
 theorem boost_mul (α δ) : r.boost (α * δ) = r.boost α * r.boost δ :=
   HEquiv.ext fun _ => r.ext_coord (by simp [addr_boost]) (by simp [guest_boost])

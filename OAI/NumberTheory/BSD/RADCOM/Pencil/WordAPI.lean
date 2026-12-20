@@ -48,9 +48,6 @@ variable (F) (r : ℝ)
 @[simp] theorem tag_supp : (F.tag r).supp = F.supp := rfl
 @[simp] theorem tag_dom : (F.tag r).dom = F.dom := rfl
 @[simp] theorem tag_obj (u) : (F.tag r).obj u = (F.obj u).tag r := rfl
-theorem tag_map (u v s) :
-    (F.tag r).map u v s = (F.obj v).enter r ⊚ F.map u v s ⊚ ((F.obj u).enter r).inv :=
-  F.relabelTo_map (Ob.tgt_enter ..) (Ob.tgt_enter ..) _
 
 theorem isoOn_tag (D) : F.IsoOn (F.tag r) (fun u => (F.obj u).enter r) D :=
   F.isoOn_relabelTo (fun _ _ => Ob.enter_on ..) (fun _ _ => Ob.iso_enter ..)
@@ -64,12 +61,6 @@ theorem colors_tag : (F.tag r).Colors {r} :=
 variable {F}
 
 variable [T.BasicLaws]
-
-theorem Act.tag (h : F.Act) : (F.tag r).Act :=
-  (F.isoOn_tag r _).symm.act_congr h rfl rfl
-
-theorem Lex.tag (h : F.Lex) : (F.tag r).Lex :=
-  (F.isoOn_tag r _).symm.lex_congr h rfl rfl
 
 theorem Ex.tag (h : F.Ex) : (F.tag r).Ex :=
   (F.isoOn_tag r _).symm.ex_congr h rfl rfl
@@ -89,9 +80,6 @@ theorem Linear.tag (h : F.Linear) : (F.tag r).Linear :=
 
 theorem Fine.tag (h : F.Fine) : (F.tag r).Fine :=
   ⟨h.ex.tag r, h.linear.tag r, h.nonempty⟩
-
-theorem Sound.tag (h : F.Sound V) (hv : KClosed V) : (F.tag r).Sound V :=
-  ⟨h.fine.tag r, h.all.tag r hv⟩
 
 end
 
@@ -120,12 +108,6 @@ theorem sound [T.Laws] [Laws] (hv : WordClosed V)
   ⟨⟨hh, lh, j.nonempty hf.nonempty hg.nonempty⟩,
     j.all hh.toLex hf.board.cofinal hg.board.cofinal hv.toKClosed
       (fun _ hu _ hv' => hv.mul (hf.all hu) (hg.all hv'))⟩
-
-theorem prod [T.Laws] [Laws] [C.Reg] [C.Compatible KB]
-    (hv : WordClosed V) (hf : F.Sound V) (hg : G.Sound V)
-    (hd : Disjoint F.supp G.supp) : (F.prod G).Sound V :=
-  let h := hv.ready hf hg hd
-  hv.sound hf hg h.product.toJoint (h.ex hf.ex hg.ex) h.linear
 
 end WordClosed
 
@@ -284,13 +266,6 @@ theorem WordInput.strict_small [T.BasicLaws] [C.Compatible KB]
 namespace WordInput
 
 variable [WordService] [T.Laws] [C.Reg] [C.Compatible KB]
-
-theorem word_input (h : WordInput P color S V) : WordInput (word P color) color S V :=
-  h.congr (word_empty ..) (fun _ _ => word_singleton ..)
-
-theorem word_idem (h : WordInput P color S V) :
-    word (word P color) color S = word P color S :=
-  h.word_input.word_fixed h.word_strict
 
 theorem word_supp (h : WordInput P color S V) :
     (word P color S).supp = S.biUnion fun i => (P {i}).supp := by

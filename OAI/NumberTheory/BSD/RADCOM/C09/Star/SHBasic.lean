@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Star.SoftHard
@@ -142,12 +143,6 @@ def rate (R K τ : ℝ) := K + (1 + max τ 0)*R
 /-- Hard constraint over an upper domain. -/
 def gate (B : W.C.Ob) (C : W.G.Cut) (A : W.C.Ob) (J Y : W.G.Cut) :=
   Y * topCut A ⊓ W.cyl B A C J
-
-lemma gate_mono {C J} (hle : X ≤ Y) : gate B C A J X ≤ gate B C A J Y :=
-  inf_le_inf_right _ (mul_le_mul' hle le_rfl)
-
-lemma gate_le {C J} (hy : Y ≤ topCut B) : gate B C A J Y ≤ topCut (B * A) :=
-  inf_le_left.trans (mul_topCut hy le_rfl)
 
 lemma gate_eq {C J} (hy : Y ≤ topCut B) (hc : C ≤ topCut B) (hj : J ≤ topCut A) :
     gate B C A J Y = (Y ⊓ C) * topCut A ⊔ Y * J := by

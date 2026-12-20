@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Gate
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Wire
@@ -41,9 +42,6 @@ variable [Lat W] [Blocks W] (e : K × I ≃ J)
 
 lemma lay_le (x y : K → Row W A I) : lay e x ≤ lay e y ↔ ∀ k, x k ≤ y k := by
   rw [lay, lay, le_act_iff, stack_le_iff]
-
-lemma lay_mono {x y : K → Row W A I} (h : ∀ k, x k ≤ y k) : lay e x ≤ lay e y :=
-  (lay_le e x y).mpr h
 
 @[simp] lemma lay_anchor (r : ℝ) :
     lay e (fun _ => (anchor r : Row W A I)) = anchor r := by simp [lay]
@@ -90,10 +88,6 @@ def deco (e : I ≃ J) (g : I → (A ⟶ᵍ B)) :
 
 lemma deco_id (e : I ≃ J) :
     deco e (fun _ => F.id A) = F.rowsPerm A I J e := by rw [deco, ctrl_id, F.id_seq]
-
-lemma deco_seq (e : I ≃ J) (g : I → (A ⟶ᵍ B)) (f : J ≃ K) (h : J → (B ⟶ᵍ C)) :
-    deco e g ≫ᵍ deco f h = deco (e.trans f) (fun i => g i ≫ᵍ h (e i)) :=
-  F.faithful (by simp [Frame.forall_pack, forall_write])
 
 lemma deco_refl (I : Slots) (A : F) :
     deco (I := I) (J := I) (.refl _) (fun _ => F.id A) = F.id _ :=

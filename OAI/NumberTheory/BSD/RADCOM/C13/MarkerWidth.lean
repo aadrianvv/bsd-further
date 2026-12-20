@@ -25,18 +25,6 @@ variable {ι : Type*} [Fintype ι] (y r : ι → ℕ) (a b t : ι → ℚ)
 theorem centerWidth_zero_left :
     centerWidth y r 0 t = 0 := by simp [centerWidth]
 
-theorem centerWidth_add :
-    centerWidth y r (a+b) t = centerWidth y r a t + centerWidth y r b t := by
-  simp [centerWidth, add_smul, sum_add_distrib]
-
-theorem centerWidth_sub :
-    centerWidth y r (a-b) t = centerWidth y r a t - centerWidth y r b t := by
-  simp [centerWidth, sub_smul, sum_sub_distrib]
-
-theorem centerWidth_smul (s : ℚ) :
-    centerWidth y r (s • a) t = s • centerWidth y r a t := by
-  simp [centerWidth, smul_sum, smul_smul]
-
 @[simp] theorem diagWidth_zero :
     diagWidth y 0 = 0 := by simp [diagWidth]
 
@@ -47,10 +35,6 @@ theorem diagWidth_add :
 theorem diagWidth_sub :
     diagWidth y (a-b) = diagWidth y a - diagWidth y b := by
   simp [diagWidth, sub_smul, sum_sub_distrib]
-
-theorem diagWidth_smul (s : ℚ) :
-    diagWidth y (s • a) = s • diagWidth y a := by
-  simp [diagWidth, smul_sum, smul_smul]
 
 theorem centerWidth_onSet (s : Set ℕ) (hy : ∀ i, y i ∈ s) (hr : ∀ i, r i ∉ s) :
     (centerWidth y r a t).onSet s = diagWidth y a := by
@@ -95,19 +79,9 @@ theorem diagWidth_update (i : ι) (c : ℚ) :
   simpa only [update_self] using
     diagWidth_change y a (update a i c) i (fun _ h => (update_of_ne h ..).symm)
 
-theorem centerWidth_single (i : ι) (c : ℚ) :
-    centerWidth y r (Pi.single i c) t =
-      c • (unitRow (y i) - t i • unitRow (r i)).sq := by
-  simp [Pi.single, centerWidth_update, centerWidth_zero_left]
-
 theorem diagWidth_single (i : ι) (c : ℚ) :
     diagWidth y (Pi.single i c) = c • (unitRow (y i)).sq := by
   simp [Pi.single, diagWidth_update]
-
-theorem centerWidth_add_single (i : ι) (c : ℚ) :
-    centerWidth y r (a + Pi.single i c) t = centerWidth y r a t +
-      c • (unitRow (y i) - t i • unitRow (r i)).sq := by
-  rw [centerWidth_add, centerWidth_single]
 
 theorem diagWidth_add_single (i : ι) (c : ℚ) :
     diagWidth y (a + Pi.single i c) = diagWidth y a +
@@ -121,19 +95,9 @@ variable {d : ℕ} (M : Marks d) (a w a' w' t : Fin d → ℚ)
 
 @[simp] theorem diag_zero : M.diag 0 0 = 0 := by simp [diag]
 
-theorem diag_add :
-    M.diag (a+a') (w+w') = M.diag a w + M.diag a' w' := by
-  simp only [diag, diagWidth_add]
-  exact add_add_add_comm ..
-
 theorem diag_sub :
     M.diag (a-a') (w-w') = M.diag a w - M.diag a' w' := by
   simp only [diag, diagWidth_sub]
-  exact sub_add_sub_comm ..
-
-theorem center_sub :
-    M.center (a-a') (w-w') t = M.center a w t - M.center a' w' t := by
-  simp only [center, centerWidth_sub]
   exact sub_add_sub_comm ..
 
 theorem diag_update_y (i : Fin d) (c : ℚ) :

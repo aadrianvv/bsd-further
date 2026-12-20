@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Rates
@@ -115,10 +116,6 @@ lemma add (h : T.Window k z ε x) (h' : T.Window k z ε y) : T.Window k z ε (x+
 
 lemma sub (h : T.Window k z ε x) (h' : T.Window k z ε y) : T.Window k z ε (x-y) := by
   intro p g; rw [map_sub]; exact (h p g).sub (h' p g)
-
-lemma sum {I : Type*} {x : I → R.A} {s : Finset I}
-    (h : ∀ i ∈ s, T.Window k z ε (x i)) : T.Window k z ε (∑ i ∈ s, x i) := by
-  intro p g; rw [map_sum]; exact Port.sum _ (fun i hi => h i hi p g)
 
 end Window
 

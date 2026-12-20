@@ -196,10 +196,6 @@ lemma Tight.shift (h : Tight L ⊤) (hD : Primary p D) (ha : Attain p a) :
     Tight (Witt.shift L a) ⊤ :=
   (h.len_spec.shift hD ha).tight
 
-lemma shift_inf (hD : Primary p D) (ha : Attain p a) :
-    shift (L ⊓ U) a = shift L a ⊓ shift U a :=
-  Submodule.map_inf _ (hD.shift_inj ha)
-
 namespace Rows
 
 lemma full_le (hD : Primary p D) (l : Rows p D) (a : ℝ)

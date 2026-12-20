@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Silk.Bridge
 public import Mathlib.RingTheory.Nakayama
@@ -75,21 +76,5 @@ lemma Local.krull_mem (l : Local R m) (h : Noeth R R)
     (f : FG R M) (n : Over R N) (a : ∀ t : ℕ, x ∈ N + m ^ t * M) : x ∈ N := by
   obtain ⟨y,_,_,_⟩ := l.box.krull_mem h l.pocket f n a
   silk [y⁻¹]
-
-lemma Local.krull (l : Local R m) (h : Noeth R R)
-    (f : FG R M) (n : Over R N) : (⨅ t : ℕ, N + m ^ t * M) = N :=
-  le_antisymm (fun _ g => l.krull_mem h f n (Span.mem_iInf.mp g))
-    (le_iInf fun _ => le_sup_left)
-
-/-- Uniform precision correction. -/
-lemma Box.correct (r : Box R) (h : Noeth R R) (p : Pocket R I)
-    (f : FG R L) (m : Over R M) (n : Over R N) :
-    ∃ k : ℕ, ∀ t : ℕ, M ⊓ (N + I ^ (k+t) * L) ≤ (M ⊓ N) + I ^ t * M := by
-  obtain ⟨k,e⟩ := r.artinRees h p f (show Over R (M + N) by silk)
-  refine ⟨k, fun t x hx => ?_⟩
-  obtain ⟨a,ha,d⟩ := Span.mem_add_iff.mp (Span.mem_inf.mp hx).2
-  have : x - a ∈ I ^ t * M + I ^ t * N := by silk [e t]
-  obtain ⟨b,hb,_⟩ := Span.mem_add_iff.mp this
-  silk [sub_right_comm x a b]
 
 end OAI.NumberTheory.RankCircuits.XL.Silk

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Basic
 
@@ -134,10 +135,6 @@ theorem sub (h : W.Integral A B f) (k : W.Integral A B g) :
     W.Integral A B (f - g) :=
   (sub_both h k).1
 
-theorem lift_sub (h : W.Integral A B f) (k : W.Integral A B g) :
-    W.lift A B (f - g) = (W.lift A B f) - (W.lift A B g) :=
-  (sub_both h k).2
-
 theorem mono_lift (h : W.Integral A B f) :
     (W.lift A B f).Mono ↔ f.Mono :=
   (h.left.mono_iff (W.src_lift A B f)).symm.trans (by rw [h.eta_lift])
@@ -188,11 +185,6 @@ theorem inv (h : W.Isom A B f) : W.Isom B A f.inv := by
   apply W.isom h.right (by wt) h.iso_lift.inv
   rw [W.η.arr_invT h.iso_lift, h.eta_lift]
 
-theorem lift_inv (h : W.Isom A B f) :
-    W.lift B A f.inv = (W.lift A B f).inv := by
-  apply W.lift_eq h.right h.left (by wt)
-  rw [W.η.arr_invT h.iso_lift, h.eta_lift]
-
 variable [W.Strict]
 
 theorem eq (h : W.Isom A B (W.η.ob A).id) : A = B := by
@@ -233,12 +225,6 @@ theorem transport_id (ha : W.Bundle A) :
     W.transport A (W.η.ob A).id = A :=
   (W.isom_id ha).transport_eq
 
-theorem transport_comp (ha : W.Bundle A)
-    (hf : f.src = W.η.ob A) (mid : f.tgt = g.src) (i : f.Iso) (j : g.Iso) :
-    W.transport A (g ⊚ f) = W.transport (W.transport A f) g := by
-  have h := W.transport_isom ha hf i
-  exact ((W.transport_isom h.right (mid.symm.trans h.on.tgt) j).comp h).transport_eq
-
 end
 
 /-! ## Order relation -/
@@ -261,9 +247,6 @@ theorem incl_self (ha : W.Bundle A) : W.incl A A = A.id := W.lift_id ha
 variable {W}
 
 theorem Bundle.below (ha : W.Bundle A) : W.Below A A := ⟨W.integral_id ha⟩
-
-@[simp] theorem below_self : W.Below A A ↔ W.Bundle A :=
-  ⟨fun h => h.left, Bundle.below⟩
 
 namespace Below
 

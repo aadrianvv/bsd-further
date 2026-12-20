@@ -120,10 +120,6 @@ lemma Lim.gap (hp : Lim p a) (hq : Lim q b) :
     Tendsto (fun t => gap (p t) (q t)) atTop (𝓝 (gap a b)) :=
   hp.len_diff (hp.inf hq)
 
-lemma Lim.call (hp : Lim p a) (hq : Lim q b) (s : ℝ) :
-    Tendsto (fun t => call (p t) (q t) s) atTop (𝓝 (call a b s)) :=
-  hq.gap (hp.shift s)
-
 end
 
 end Tra

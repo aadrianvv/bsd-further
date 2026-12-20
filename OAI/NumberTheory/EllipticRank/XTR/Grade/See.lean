@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Metric
 public import OAI.NumberTheory.EllipticRank.XTR.Sector
@@ -25,17 +26,11 @@ def see := s.downMap.map
 @[legal] theorem legal_downMap : Legal (@downMap G κ C) := by unfold downMap; legal
 @[legal] theorem legal_see : Legal (@see G κ C) := by unfold see; legal
 
-theorem see_mono : Monotone s.see := s.downMap.map_mono
-
 variable (X Y : V.Flag)
 
-@[simp] theorem see_const (a ma) : s.see (V.const a ma) = s.obj.const a ma :=
-  s.downMap.map_const ..
 @[simp] theorem see_zero : s.see 0 = 0 := s.downMap.map_zero
 @[simp] theorem cut_see (t) : (s.see X).cut t = s.down (X.cut t) := rfl
 
-@[simp] theorem see_shift (a ma) : s.see (X.shift a ma) = (s.see X).shift a ma :=
-  s.downMap.map_shift ..
 @[simp] theorem see_scale (a ma) : s.see (X.scale a ma) = (s.see X).scale a ma :=
   s.downMap.map_scale ..
 

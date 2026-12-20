@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.LocalOps
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Retract
@@ -30,9 +31,6 @@ variable (P : Press F)
 lemma mul (D : ℕ) {x : KB} (hx : x ∈ F) (y : KB) : P.r D (x*y) = x * P.r D y :=
   (P.r D).map_smul (⟨x,hx⟩ : F) y
 
-lemma mul' (D : ℕ) (x : KB) {y : KB} (hy : y ∈ F) : P.r D (x*y) = P.r D x * y := by
-  rw [mul_comm, P.mul D hy, mul_comm]
-
 lemma eq (D : ℕ) {x : KB} (hx : x ∈ F) : P.r D x = x := by
   simpa [P.one] using P.mul D hx 1
 
@@ -58,13 +56,6 @@ lemma left {A : X.Mat Y} (ha : Based F (entries A)) (B : Z.Mat X) :
   ext i j
   simp only [run_apply, Mat.comp_apply, Matrix.mul_apply, map_sum]
   exact Finset.sum_congr rfl fun k _ => P.mul D (h (entry_mem A i k)) _
-
-lemma right (A : X.Mat Y) {B : Z.Mat X} (hb : Based F (entries B)) :
-    P.run (A ⊚ₘ B) ≈ₘ P.run A ⊚ₘ B := by
-  filter_upwards [hb.eventually_mem] with D h
-  ext i j
-  simp only [run_apply, Mat.comp_apply, Matrix.mul_apply, map_sum]
-  exact Finset.sum_congr rfl fun k _ => P.mul' D _ (h (entry_mem B k j))
 
 variable {p : Nat.Primes} {v w : Abs (some p)}
 
@@ -112,14 +103,6 @@ lemma down_left {A : X.Mat Y} (ha : A.Good F) (B : Z.Mat X) :
   apply (((P.left ha.based B).whiskerRight _).whiskerLeft _).trans
   rw [Mat.comp_assoc, ← Mat.comp_assoc Y.id, ← Mat.comp_assoc A]
   exact (ha.id_comp.trans ha.comp_id.symm).whiskerRight _
-
-lemma down_right (A : X.Mat Y) {B : Z.Mat X} (hb : B.Good F) :
-    P.down (A ⊚ₘ B) ≈ₘ P.down A ⊚ₘ B := by
-  change (P.run _).sandwich ≈ₘ (P.run A).sandwich ⊚ₘ B
-  unfold Mat.sandwich
-  apply (((P.right A hb.based).whiskerRight _).whiskerLeft _).trans
-  simp only [Mat.comp_assoc]
-  exact ((hb.comp_id.trans hb.id_comp.symm).whiskerLeft _).whiskerLeft _
 
 lemma down_local {c : ℝ} {A : X.Mat Y} (hx : X.Good F) (hy : Y.Good F)
     (e : X.grade = Y.grade) (h : Low v c (entries A)) :

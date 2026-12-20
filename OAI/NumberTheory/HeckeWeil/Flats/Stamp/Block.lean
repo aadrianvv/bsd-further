@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Stamp.Term
 
@@ -66,10 +67,6 @@ structure Good (B : Block M r) (N L H : ℕ) : Prop where
   charge (j) : M.charge (B.packed j) ≤ B.reserve + N * ((B.leaf j).lo + ((B.leaf j).hi : ℝ))
 
 variable {B : Block M r} {s s' N N' L H : ℕ}
-
-lemma Fits.mono (h : B.Fits s) (le : s ≤ s') : B.Fits s' :=
-  ⟨h.mass.trans le, h.card.trans le, fun j => (h.width j).trans le,
-    fun j => (h.exponent j).trans le, fun j => (h.lo j).trans le, fun j => (h.hi j).trans le⟩
 
 lemma Good.mono (h : B.Good N L H) (le : N ≤ N') : B.Good N' L H where
   pos := h.pos

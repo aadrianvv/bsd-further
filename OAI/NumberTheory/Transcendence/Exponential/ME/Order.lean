@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Exponential.ME.Ramanujan
@@ -122,9 +123,6 @@ lemma holo (h : InQ f g) : MDiff f := by
 
 lemma const (c : ℂ) : InQ (fun _ => c) (fun _ => c) :=
   ⟨fun _ => analyticAt_const, fun _ => rfl⟩
-
-lemma add (h : InQ f g) (h' : InQ f' g') : InQ (f + f') (g + g') :=
-  ⟨fun hq => (h.an hq).add (h'.an hq), fun z => congrArg₂ (· + ·) (h.eq z) (h'.eq z)⟩
 
 lemma mul (h : InQ f g) (h' : InQ f' g') : InQ (f * f') (g * g') :=
   ⟨fun hq => (h.an hq).mul (h'.an hq), fun z => congrArg₂ (· * ·) (h.eq z) (h'.eq z)⟩
@@ -279,11 +277,6 @@ namespace Vanish
 
 variable {v : Option ℍ} {m n : ℕ} {f g : ℍ → ℂ}
 
-lemma of_le (hmn : m ≤ n) (h : Vanish v n f) : Vanish v m f := by
-  cases v with
-  | none => exact LogQ.of_le hmn h
-  | some _ => exact ⟨h.1, le_trans (by exact_mod_cast hmn) h.2⟩
-
 lemma of_log (v : Option ℍ) (h : LogQ 0 f) : Vanish v 0 f := by
   cases v
   · exact h
@@ -315,22 +308,6 @@ lemma pow (h : Vanish v n f) (k : ℕ) : Vanish v (n * k) (f ^ k) := by
   induction k with
   | zero => rw [mul_zero, pow_zero]; exact const 1
   | succ k ih => rw [Nat.mul_succ, pow_succ]; exact ih.mul h
-
-lemma serre (k : ℂ) (h : Vanish v n f) : Vanish v (n - 1) (serreDerivative k f) := by
-  cases v with
-  | none => exact LogQ.of_le (Nat.sub_le ..) (LogQ.serre k h)
-  | some z =>
-    refine ⟨serreDerivative_mdifferentiable _ h.1, ?_⟩
-    cases n with
-    | zero => simp
-    | succ n =>
-      have hpos : 0 < ord z f := lt_of_lt_of_le (by simp) h.2
-      have h0 : f z = 0 := by
-        by_contra he
-        exact hpos.ne' ((ord_eq_zero h.1).mpr he)
-      have hh := h.2
-      rw [← ord_serre k h.1 h0, Nat.cast_add, Nat.cast_one] at hh
-      exact (WithTop.add_le_add_iff_right (by simp : (1 : ℕ∞) ≠ ⊤)).mp hh
 
 variable {α : Type*}
 

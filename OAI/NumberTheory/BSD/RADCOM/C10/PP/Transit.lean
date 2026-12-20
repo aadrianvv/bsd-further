@@ -28,9 +28,6 @@ namespace Term
 theorem lamp_mono (h : U ≤ V) (W : s.N.Ob) : U.lamp W ≤ V.lamp W :=
   map_mono (amp_mono h W) _ _
 
-@[simp] theorem lamp_bot (W : s.N.Ob) : (⊥ : Term s P X).lamp W = ⊥ := by
-  rw [lamp, amp_bot, map_bot]
-
 @[simp] theorem lamp_top (W : s.N.Ob) : (⊤ : Term s P X).lamp W = ⊤ := by
   rw [lamp, amp_top, map_top_of_epi (swap_on ..) (epi_swap ..)]
 
@@ -51,13 +48,6 @@ theorem lamp_map (U : Term s P X) {f : s.N.Arr} (hf : f :ₒ X ⟶ Y) (W : s.N.O
     (U.map Y f).lamp W = (U.lamp W).map (W * Y) (W.id * f) := by
   rwₒ [lamp, amp_map U hf, lamp,
     map_map (Y := Y * W), map_map (Y := W * X), swap_nat_on hf (show W.id :ₒ W ⟶ W by wt)]
-
-theorem map_mul_id_lamp_of_epi (U : Term s P X)
-    {V W : s.N.Ob} {f : s.N.Arr} (hf : f :ₒ V ⟶ W) (he : f.Epi) :
-    (U.lamp V).map (W * X) (f * X.id) = U.lamp W := by
-  rwₒ [lamp, map_map (Y := V * X), ← swap_nat_on (show X.id :ₒ X ⟶ X by wt) hf,
-    ← map_map (Y := X * W), U.map_id_mul_amp_of_epi hf he]
-  rfl
 
 theorem amp_lamp (U : Term s P X) (W V : s.N.Ob) :
     (U.lamp W).amp V = ((U.amp V).lamp W).cast (mul_assoc ..).symm := by
@@ -155,11 +145,6 @@ theorem demote_mono {M N : Term s Q X} (h : M ≤ N) :
     M.demote t α ≤ N.demote t α := by
   apply le_of_pair_left t α; intro c d j
   rw [j.eval_demote, j.eval_demote]; exact h d
-
-theorem demote_inf (M N : Term s Q X) :
-    (M ⊓ N).demote t α = M.demote t α ⊓ N.demote t α := by
-  apply ext_pair_left t α; intro c d j
-  rw [eval_inf, j.eval_demote, j.eval_demote, j.eval_demote, eval_inf]
 
 theorem exit_mono {M N : Term s Q X} (h : M ≤ N) (W : s.N.Ob) (p : s.N.Arr) :
     M.exit t α W p ≤ N.exit t α W p :=

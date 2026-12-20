@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Peer
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Ren.Laws
@@ -76,10 +77,6 @@ lemma Fine.rename (p : F.Fine) (h : AxisBij f s F.supp) :
   obtain ⟨q,hq⟩ := (p.domain.eventually_diag p.nonempty).exists
   exact ⟨q • HMat.diagId s, (HMat.Width.diagId s).rat_smul q, by
     rw [HMat.ren_rat_smul,h.diag]; exact hq⟩
-
-lemma Peer.rename (p : F.Peer G) (h : AxisBij f s F.supp) :
-    (F.ren s f).Peer (G.ren s f) :=
-  p.ren h.clr h.maps (p.left.rename h).nonempty (p.right.rename (p.supp ▸ h)).nonempty
 
 lemma Fine.peer_ren_congr (p : F.Fine) (h : AxisBij f s F.supp) (e : Set.EqOn f g s) :
     (F.ren s f).Peer (F.ren s g) :=

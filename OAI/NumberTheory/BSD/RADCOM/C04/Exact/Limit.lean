@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Square
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.Defs
@@ -61,8 +62,6 @@ def rf : (UP U (fun _ => W.R P)).Map (V.R P) :=
 instance : (L.rf P).Total := (L.rfPackage P).total
 instance : (L.rf P).PP := (L.rfPackage P).pp
 instance : (L.rf P).LengthPreserving := (L.rfPackage P).lp
-
-abbrev RLink := (L.rf P).UPLink
 
 end Coh.Limit
 

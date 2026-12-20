@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.North.Axis
 public import OAI.NumberTheory.RankCircuits.XL.Reef.Weave
@@ -22,8 +23,6 @@ lemma root_ok (p : Nat.Primes) (k : ℕ) : zeta (p.val^k) ^ (p.val^k) = 1 :=
 
 lemma token_pow (k) (v w : Lane p) : token k v w ^ (p.val^k) = 1 := by
   rw [token,pow_right_comm,root_ok,one_pow]
-
-@[simp] lemma token_zero (k) (v : Lane p) : token k v 0 = 1 := by simp [token,area]
 
 lemma token_add (k) (v w z : Lane p) : token k v (w+z) = token k v w * token k v z := by
   have : area v (w+z) = area v w + area v z := by

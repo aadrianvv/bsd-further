@@ -240,9 +240,6 @@ lemma geoconvex_capped : Geoconvex {x : X | Capped x} :=
 
 lemma geoconvex_tight : Geoconvex {x : X | Tight x} := geoconvex_capped.closure
 
-lemma Tight.chord (hx : Tight x) (hy : Tight y) (t : I) : Tight (chord x y t) :=
-  geoconvex_tight hx hy t
-
 lemma Tight.of_between (hx : Tight x) (hz : Tight z) (h : x ≤ y) (k : y ≤ z) : Tight y := by
   have h' : Tight (x ⊔ y ⊓ z) := by
     refine map_mem_closure₂ (f := fun a b => a ⊔ y ⊓ b) ?_ hx hz ?_
@@ -297,9 +294,6 @@ lemma Tight.eq_of_d1 (hx : Tight x) (hy : Tight y) (h : d1 x y = 0) : x = y := b
 lemma Tight.eq_of_len (hx : Tight x) (hy : Tight y) (h : x ≤ y) (k : len y ≤ len x) :
     x = y :=
   hx.eq_of_d1 hy ((d1_of_le h).trans (sub_eq_zero.mpr (k.antisymm (len_mono h))))
-
-lemma Tight.le_of_gap (hx : Tight x) (hy : Tight y) (h : gap x y ≤ 0) : x ≤ y :=
-  inf_eq_left.mp ((hx.inf hy).eq_of_len hx inf_le_left (sub_nonpos.mp h))
 
 end
 
@@ -373,9 +367,6 @@ lemma Tight.dil (hx : Tight x) (s : ℝ) : Tight (dil s x) := by
   exact fun _ h => Capped.dil h s
 
 lemma Capped.cadd (hx : Capped x) (hy : Capped y) : Capped (cadd x y) :=
-  (hx.chord hy halfTime).dil 2
-
-lemma Tight.cadd (hx : Tight x) (hy : Tight y) : Tight (cadd x y) :=
   (hx.chord hy halfTime).dil 2
 
 /-- Squared norm satisfies the valuation identity. Compare squared norms of

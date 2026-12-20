@@ -165,20 +165,6 @@ lemma cut_opt (t) : cut d.opt t = d.hi t := by
 
 lemma opt_cut (t) : d.Opt t (cut d.opt t) := by rw [h.cut_opt]; exact h.full.hi_opt _
 
-lemma cadd_bound (hx : d.Adm x) (hy : d.Adm y) :
-    d.Adm (cadd x y) ∧ d.fd x + d.fd y ≤ d.fd (cadd x y) := by
-  obtain ⟨u, hu, htu, hdu⟩ := h.approx hx
-  obtain ⟨v, hv, htv, hdv⟩ := h.approx hy
-  exact h.fClosed.limit (htu.cadd htv) (hdu.add hdv) (.of_forall fun n =>
-    ⟨h.adm (h.finReg_cadd (hu n) (hv n)), h.le_fd_cadd (hu n) (hv n)⟩)
-
-lemma chord_bound (hx : d.Adm x) (hy : d.Adm y) (t : I) :
-    d.Adm (chord x y t) ∧
-    (1 - (t : ℝ)) * d.fd x + t * d.fd y ≤ d.fd (chord x y t) := by
-  rw [chord_eq_cadd]
-  simpa [h.fd_dil (sub_nonneg.mpr t.2.2), h.fd_dil t.2.1] using
-    h.cadd_bound (h.adm_dil hx (1 - (t:ℝ))) (h.adm_dil hy t)
-
 lemma closed_superlevel (r : ℝ) : IsClosed {x | d.Adm x ∧ r ≤ d.fd x} :=
   h.fClosed.preimage (continuous_id.prodMk continuous_const)
 
@@ -187,11 +173,6 @@ lemma eventually_fd_lt {r} (hr : d.fd x < r) :
   filter_upwards [(h.closed_superlevel r).isOpen_compl.eventually_mem
     (show x ∉ {x | d.Adm x ∧ r ≤ d.fd x} from fun he => hr.not_ge he.2)] with y hy ha
   exact lt_of_not_ge fun he => hy ⟨ha, he⟩
-
-lemma measurableSet_adm [MeasurableSpace (F L)] [OpensMeasurableSpace (F L)] :
-    MeasurableSet {x | d.Adm x} := by
-  simp_rw [h.adm_iff_gapCost]
-  exact h.lower_gapCost.measurable (measurableSet_singleton ∞).compl
 
 end EGood
 

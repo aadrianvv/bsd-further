@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Basic
 
@@ -64,12 +65,6 @@ theorem van_sum_iff :
 theorem jet_of_van_sum (i : ι) (hv : E.Van P (ord i) (∑ j, c j • s j)) :
     E.jet P (ord i) (∑ j, c j • s j) = c i * E.jet P (ord i) (s i) :=
   h.jet_sum_aux i (h.van_sum_iff.mp hv)
-
-theorem linearIndependent : LinearIndependent A s := by
-  rw [Fintype.linearIndependent_iff]
-  intro c hc i
-  have hv : E.Van P (ord i + 1) (∑ j, c j • s j) := by rw [hc]; exact van_zero
-  exact h.van_sum_iff.mp hv i (Nat.lt_succ_self _)
 
 end JetTri
 end OAI.NumberTheory.BSD.RADCOM.Curve

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Hist
 
@@ -15,7 +16,6 @@ namespace Hist
 
 @[simp] theorem len_empty : empty.len = 0 := by standardize; rfl
 @[simp] theorem retire_empty : empty.retire = 0 := by standardize; rfl
-@[simp] theorem fresh_empty (r) : empty.Fresh r := by standardize; simp
 
 variable (h : Hist)
 @[simp] theorem len_snoc (c) : (h.snoc c).len = h.len + 1 := by standardize; simp
@@ -26,7 +26,6 @@ open Classical in
 @[simp] theorem fresh_snoc (c r) :
     (h.snoc c).Fresh r ↔ h.Fresh r ∧ r ≠ c.row := by standardize; simp
 
-@[simp] theorem empty_prefix : empty.Prefix h := by standardize; simp
 @[simp] theorem refl : h.Prefix h := by standardize; simp
 @[simp] theorem snoc_prefix (c) : h.Prefix (h.snoc c) := by standardize; simp
 @[simp] theorem take_prefix (n) : (h.take n).Prefix h := by standardize; exact List.take_prefix ..
@@ -71,8 +70,6 @@ theorem Prefix.before_take (p : h.Prefix g) {n} (hn : h.len ≤ n) : h.Prefix (g
   standardize with p hn
   obtain ⟨_,rfl⟩ := p
   simp [List.take_append,List.take_of_length_le hn]
-
-@[simp] theorem ok_empty : empty.OK := by unfold OK; rw [len_empty]; xrtrop +cash
 
 theorem OK.of_prefix (o : g.OK) (p : h.Prefix g) : h.OK :=
   p.len_le.trans o

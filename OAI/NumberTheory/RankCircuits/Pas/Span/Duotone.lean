@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Span.Acoustics
@@ -25,10 +26,6 @@ variable {V} {u : SlotDriver z} {s : Slot} {p : HPrime}
 lemma Backed.launch (h : V.Backed u) (d : Landing z s p .canon) :
     V.launch d = z.main.dyHome s p .canon (V.cold u s) :=
   ((Caravan.taxi h d).dy _).symm
-
-lemma Backed.reach (h : V.Backed u) {e} (r : Hold z s p e) :
-    V.reach r = z.main.engrave s p e (V.cold u s) :=
-  (Caravan.engrave h r.landing ..).symm
 
 end Voice
 

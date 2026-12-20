@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Tuning
@@ -80,7 +81,6 @@ def next (h : j.Open) : Layer p := ⟨j.val+1,h⟩
 theorem next_lift (h) : (j.next h).lift = 4*j.lift := pow_succ' _ _
 
 theorem next_Q (h) : (j.next h).Q = 4*j.Q := by rw [Q,Q,next_lift,mul_assoc]
-theorem next_W (h) : (j.next h).W = 4*j.W := by rw [W,W,next_lift,mul_assoc]
 theorem next_echo (h) : ((j.next h).echo : ℝ) = 4^8 * j.echo := by
   rw [echo_eq,echo_eq,next_lift,mul_pow]
 

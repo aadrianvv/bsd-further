@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Paint
@@ -86,8 +87,6 @@ theorem tax_covers (s : Slot) : z.K0 * s.self + s.mu * s.nu ≤ z.tax s := by
   have mu : s.mu ≤ s.t := mul_le_of_le_one_right (by trop) s.ell_lt.le
   have := mul_le_mul_of_nonneg_right mu s.nu_pos.le
   trop
-
-theorem tax_std (s : Slot) : z.tax s ≼ s.self := by trop
 
 end
 

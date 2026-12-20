@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.HSlice
@@ -22,23 +23,6 @@ variable {X Y : C.Obj}
 
 namespace On
 variable {P : RadialView X} {Q : RadialView Y} {U V : X.Sub}
-
-theorem hl_mono_at (p : P.On s.a s.b) (hs : s.Warm g G) (h : U ⊆ₐ[g] V) :
-    (P.hl s U).val ≤ₐ[g.v] (P.hl s V).val := by
-  rtrop [p.hl_leak hs.inRange U V, h.tiny]
-
-theorem hl_congr_at (p : P.On s.a s.b) (hs : s.Warm g G) (h : U ≡ₐ[g] V) :
-    (P.hl s U).val =ₐ[g.v] (P.hl s V).val := by
-  trop [p.hl_mono_at hs h.1,p.hl_mono_at hs h.2]
-
-theorem eq_of_hl_at (p : P.On s.a s.b) (hs : s.Warm g G) (h : U ⊆ₐ[g] V)
-    (e : (P.hl s V).val ≤ₐ[g.v] (P.hl s U).val) : U ≡ₐ[g] V := by
-  apply h.eq_of_approx_dim
-  have e₁ := p.hl_slope_lower hs.inRange (show U ⊓ V ≤ V from inf_le_right)
-  have e₂ := p.hl_slope_upper hs.inRange (show U ⊓ V ≤ U from inf_le_left)
-  have := h.tiny
-  unfold Obj.Sub.leak at this
-  rtrop [s.b_le]
 
 theorem hl_slice_at (p : P.On s.a s.b) (hs : s.Warm g G)
     {x y : ℝˢ} (c : s.Cell x y) (hu : U ≤ (P.slice x y).range) (m : g.Mod U.dim.val) :
@@ -82,12 +66,6 @@ theorem hl'_eq (u : P.Split g U) (p : P.On s.a s.b) (hs : s.Warm g G) :
     refine le_trans ?_ (hx i)
     rw [Obj.Sub.leak, inf_comm _ U, (p.proj _).inf_image]
   rtrop [p.hl'_le U,(u x).tiny]
-
-theorem hl_modular (u : P.Split g U) (v : P.Split g V) (p : P.On s.a s.b) (hs : s.Warm g G) :
-    (P.hl s (U ⊓ V)).val + (P.hl s (U ⊔ V)).val =ₐ[g.v]
-      (P.hl s U).val + (P.hl s V).val := by
-  rtrop [p.hl_submod U V,p.hl'_supermod U V,u.hl'_eq p hs,v.hl'_eq p hs,
-    p.hl'_le (U ⊓ V),p.hl'_le (U ⊔ V)]
 
 theorem hl_slice_add (u : P.Split g U) (p : P.On s.a s.b) (hs : s.Warm g G)
     {x m y : ℝˢ} (xm : x ≤ m) (my : m ≤ y) :

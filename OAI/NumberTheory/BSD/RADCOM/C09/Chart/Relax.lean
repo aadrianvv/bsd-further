@@ -261,23 +261,6 @@ theorem isom (ha : L A a l) (hb : L B b m) (p : l.Arr m fs f)
     (le_of_tendsto_of_tendsto (h.tendsto_d hb) (h.tendsto_d ha)
       ((ev.and h.laws).mono fun _ hi => (hi.1.d_eq hi.2).le))
 
-/-- Preservation of tightness if and only if kernel and image recover. -/
-theorem tight_iff (ha : L A a l) (hb : L B b m) (p : l.Arr m fs f)
-    (ev : ∀ᶠ i in U, (ci i).Tight (a i) (b i) (fs i)) :
-    c.Tight A B f ↔
-      c.Recover ci A a l (fun i => (fs i).ker) f.ker ∧
-      c.Recover ci B b m (fun i => (fs i).im) f.im := by
-  constructor
-  · intro hf
-    exact ((h.relax ha).lower_two (h.relax hb) p.ker p.im
-      ((ev.and h.laws).mono fun _ hi => hi.1.ker hi.2)
-      ((ev.and h.laws).mono fun _ hi => hi.1.im hi.2)
-      (h.tendsto_d ha) (ev.mono fun _ hi => hi.deg_ker_im.ge)).2.2.2 hf.deg_ker_im.le
-  · rintro ⟨rk, ri⟩
-    exact ⟨h.integral ha hb p (ev.mono fun _ hi => hi.toIntegral),
-      tendsto_nhds_unique (rk.lim.add ri.lim)
-        ((h.tendsto_d ha).congr' (ev.mono fun _ hi => hi.deg_ker_im.symm))⟩
-
 end Relax
 end Chart
 end OAI.NumberTheory.BSD.RADCOM

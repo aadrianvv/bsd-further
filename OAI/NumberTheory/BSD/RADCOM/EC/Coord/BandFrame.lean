@@ -172,11 +172,6 @@ theorem axisInsert_axis :
 @[expose] def axisFrame : Frame E.world (Fin n) :=
   (((color i).curve E).bandFrame n).along (E.axis KB color i) (E.axisInsert i)
 
-theorem axisFrame_sec (j) :
-    (E.axisFrame i n).sec j =
-      (E.axis KB color i).comap (((color i).curve E).band KB n j) := by
-  rw [axisFrame, Frame.along_sec, bandFrame_sec]
-
 theorem axisFrame_synth (x) :
     (E.axisFrame i n).synth x =
       (E.axis KB color i).comap (((color i).curve E).bandSec KB n x) := by
@@ -266,16 +261,6 @@ variable {X : Space KB} [X.GalStable] [X.Group]
 variable {f : FinFrame X} {E : Curve} {L : Line X} {g D : ℕ} {C : ℝ}
 
 theorem «for» (h : f.Good E L g C D) : f.frame.For L := h.toFor
-
-theorem over (h : f.Good E L g C D) : f.frame.Over iField := h.toOver
-
-theorem mono (h : f.Good E L g C D) {C' : ℝ} (hle : C ≤ C') :
-    f.Good E L g C' D where
-  toFor := h.toFor
-  toOver := h.toOver
-  loss v := (h.loss v).mono (E.clip_mono _ (Real.exp_le_exp.mpr
-    (mul_le_mul_of_nonneg_right hle (by positivity))))
-  size_le := h.size_le.trans (mul_le_mul_of_nonneg_right hle (by positivity))
 
 theorem loss_good (h : f.Good E L g C D) {p} (hp : E.Good p) (v : Abs (some p)) :
     f.frame.Loss v L 1 := by

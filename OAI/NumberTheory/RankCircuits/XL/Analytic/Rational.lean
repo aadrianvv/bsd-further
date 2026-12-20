@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.RealPlace
@@ -212,9 +213,6 @@ lemma unique (h : Reads N x s) (h' : Reads N x t) : s = t :=
 lemma eq (h : Reads N x s) (h' : Reads N y s) : x = y :=
   qxp_inj (h.trans h'.symm)
 
-lemma const (c : ℂ) : Reads N (constX c) (HahnSeries.C c) := by
-  rw [Reads, qxp_constX, widen_C]
-
 lemma add (h : Reads N x s) (h' : Reads N y t) : Reads N (x+y) (s+t) := by
   rw [Reads, map_add, map_add, h, h']
 
@@ -229,10 +227,6 @@ lemma inv (h : Reads N x s) : Reads N x⁻¹ s⁻¹ := by
 
 lemma div (h : Reads N x s) (h' : Reads N y t) : Reads N (x/y) (s/t) := by
   rw [Reads, map_div₀, map_div₀, h, h']
-
-lemma expand (h : Reads N x s) (d : ℕ+) :
-    Reads (N * d) x (LaurentSeries.expand d s) := by
-  rw [Reads, widen_expand, h]
 
 lemma coeff (h : Reads N x s) (i : ℤ) :
     (qxp x).coeff (expn N i) = s.coeff i := by

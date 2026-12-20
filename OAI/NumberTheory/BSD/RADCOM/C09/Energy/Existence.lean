@@ -52,14 +52,6 @@ end Wave
 
 namespace Packet
 
-lemma exists_small_left (G : QGroup) (q : ℍ) {ε : ℝ} (hε : 0 < ε) (a : ℝ) :
-    ∃ p : Packet, p.q = q ∧ p.b = 8 * ‖q‖ ∧ p.δ < ε ∧ p.comass < ε ∧
-      (p.profile G).support ⊆ Z.t ⁻¹' Iio a := by
-  obtain ⟨w,hq,hb,hd,hm,rfl⟩ := Wave.exists_small_left q hε a
-  refine ⟨w.packet, ?_⟩
-  simpa [hq,hb,hd,hm] using
-    (w.support_profile_subset G).trans (preimage_mono Ioo_subset_Iio_self)
-
 lemma exists_small_right (G : QGroup) (q : ℍ) {ε : ℝ} (hε : 0 < ε) (a : ℝ) :
     ∃ p : Packet, p.q = q ∧ p.b = 8 * ‖q‖ ∧ p.δ < ε ∧ p.mass < ε ∧
       (p.profile G).support ⊆ Z.t ⁻¹' Ioi a := by

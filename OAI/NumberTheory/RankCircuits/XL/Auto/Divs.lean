@@ -161,8 +161,6 @@ lemma coin_add (m : ℕ) :
 
 lemma coin_succ : p.val • coin p (n + 1) = coin p n := by simpa using coin_add p n 1
 
-@[simp] lemma coin_zero : coin p 0 = 0 := by simp [coin, reduce_zero_iff]
-
 lemma coin_one_ne_zero : coin p 1 ≠ 0 := by
   intro h
   have := addOrderOf_coin p 1

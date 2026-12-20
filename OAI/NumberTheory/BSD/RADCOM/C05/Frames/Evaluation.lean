@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Defs
@@ -73,25 +74,11 @@ theorem avg_eval_pair (s t : Param m) (h₁ : s.1 ⬝ᵥ t.1 = 0) (h₂ : s.2 �
 @[expose] def initCol (w : Col r (m+1)) : Col r m :=
   (fun i ↦ w.1 i.castSucc, fun i ↦ w.2 i.castSucc)
 
-@[expose] def lastCol (w : Col r (m+1)) : Param r :=
-  (w.1 (Fin.last m), w.2 (Fin.last m))
-
 @[simp] theorem initCol_snoc (w : Col r m) (z : Param r) :
     initCol (snoc w z) = w := by simp [initCol,snoc]
 
-@[simp] theorem lastCol_snoc (w : Col r m) (z : Param r) :
-    lastCol (snoc w z) = z := by simp [lastCol,snoc]
-
-@[simp] theorem snoc_initCol (w : Col r (m+1)) :
-    snoc (initCol w) (lastCol w) = w := by
-  apply Prod.ext <;> funext i <;>
-    cases i using Fin.lastCases <;> simp [initCol,lastCol,snoc]
-
 @[fun_prop] theorem pleasant_initCol : Pleasant (initCol : Col r (m+1) → _) := by
   unfold initCol; fun_prop
-
-@[fun_prop] theorem pleasant_lastCol : Pleasant (lastCol : Col r (m+1) → _) := by
-  unfold lastCol; fun_prop
 
 @[fun_prop] theorem pleasant_snoc :
     Pleasant (fun x : Col r m × Param r ↦ snoc x.1 x.2) := by

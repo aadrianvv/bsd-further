@@ -58,10 +58,6 @@ def ofCOI (he : CompleteOrthogonalIdempotents e) : Selector R α where
     rw [← mul_assoc, mul_coi_sum he, mul_coi_sum he]
     by_cases h : i ∈ s <;> by_cases g : i ∈ t <;> simp [h, g, mul_coi_sum he]
 
-@[simp] theorem ofCOI_singleton (he : CompleteOrthogonalIdempotents e) (a) :
-    ofCOI he {a} = e a := by
-  simp [ofCOI]
-
 end COI
 
 theorem eq_of_left [Finite α] {x y : R}
@@ -107,13 +103,6 @@ theorem mix_mul (f g : α → R) (hf : ∀ a, Commute (P {a}) (f a)) :
     rw [P.left_mix, (hf a).left_comm, ← mul_assoc (P {a}), P.left_mix, (hf a).eq,
       mul_assoc, P.left_mix]
 
-theorem commutes_mix {f : α → R} (hf : ∀ a, P.Commutes (f a)) :
-    P.Commutes (P.mix f) := by
-  intro s
-  let := Fintype.ofFinite α
-  rw [P.mix_eq]
-  exact Commute.sum_right _ _ _ fun i _ ↦ (P.commute _ _).mul_right (hf i s)
-
 theorem mix_indicator (s : Set α) (f : α → R) :
     P.mix (s.indicator f) = P s * P.mix f :=
   P.eq_of_left fun i ↦ by
@@ -157,10 +146,6 @@ def eval (k : Type*) [CommRing k] [Algebra k R] : (α → k) →ₐ[k] R :=
 
 theorem ofPi_eval : ofPi (P.eval k) = P := P.ofPi_combine _ _
 
-theorem eval_apply (f) : P.eval k f = P.mix (fun a ↦ algebraMap k R (f a)) := rfl
-
-theorem eval_const (x) : P.eval k (fun _ ↦ x) = algebraMap k R x := P.mix_const _
-
 theorem left_eval (f a) : P {a} * P.eval k f = P {a} * algebraMap k R (f a) :=
   P.left_mix _ _
 
@@ -176,9 +161,6 @@ theorem coi : CompleteOrthogonalIdempotents (fun a ↦ μ.e a a) where
   complete := μ.sum
 
 def selector : Selector R α := Selector.ofCOI μ.coi
-
-@[simp] theorem selector_singleton (a) : μ.selector {a} = μ.e a a :=
-  Selector.ofCOI_singleton _ _
 
 end MatrixUnits
 end OAI.NumberTheory.BSD.RADCOM

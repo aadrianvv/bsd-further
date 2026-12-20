@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Diagram.RackMap
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Basic
@@ -25,15 +26,6 @@ theorem Valid.app (hx : X.Valid) (z : C.Center) :
   comm e := (z.natural_on (hx e)).symm
 
 variable [C.Linear K]
-
-theorem Valid.sca (hx : X.Valid) (a : K) :
-    X.IsHom X fun i => (X.obj i).sca a :=
-  hx.app (Linear.scalar a)
-
-theorem IsHom.smul {f} (hf : X.IsHom Y f) (a : K) :
-    X.IsHom Y fun i => a • f i where
-  on i := (hf.on i).smul a
-  comm e := by rw [Arr.smul_comp, Arr.comp_smul, hf.comm]
 
 end Table
 

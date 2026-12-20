@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Dial
 public import OAI.NumberTheory.EllipticRank.Housing.Bounds
@@ -59,5 +60,3 @@ macro_rules
   `(tactic| as_aux_lemma => mcash $c:optConfig only [$ts,*] unfold
       [Env.delta, Env.guard, Env.margin, Env.dust, half, v,
        Inv.Scale.dust, Inv.Scale.fee, $ds,*])
-
-example : d.v ≤ d.s * d.half := by gpay geometry d

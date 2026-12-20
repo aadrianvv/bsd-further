@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Ops
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Descend
@@ -70,24 +71,12 @@ theorem Typed.inl (h : W.Typed D) (h' : W'.Typed D) :
     rw [plus_d, plus_inl (h.on hA hp).src (h'.on hA hp).src,
       (h.on hA hp).tgt, (h'.on hA hp).tgt]
 
-theorem MarkTyped.inl (h : W.MarkTyped D P m) (h' : W'.MarkTyped D P m') :
-    m.Intertwine D P (m.plus m') (fun A => (W.X A).inl (W'.X A)) := by
-  intro A H x hA hH hx
-  rw [MarkMap.plus, plus_inl (h.on hA hH hx).src (h'.on hA hH hx).src,
-    (h.on hA hH hx).tgt, (h'.on hA hH hx).tgt]
-
 theorem Typed.inr (h : W.Typed D) (h' : W'.Typed D) :
     W'.Hom D (W.plus W') (fun A => (W.X A).inr (W'.X A)) where
   on _ := by simp
   comm hA hp := by
     rw [plus_d, plus_inr (h.on hA hp).src (h'.on hA hp).src,
       (h.on hA hp).tgt, (h'.on hA hp).tgt]
-
-theorem MarkTyped.inr (h : W.MarkTyped D P m) (h' : W'.MarkTyped D P m') :
-    m'.Intertwine D P (m.plus m') (fun A => (W.X A).inr (W'.X A)) := by
-  intro A H x hA hH hx
-  rw [MarkMap.plus, plus_inr (h.on hA hH hx).src (h'.on hA hH hx).src,
-    (h.on hA hH hx).tgt, (h'.on hA hH hx).tgt]
 
 end Projections
 

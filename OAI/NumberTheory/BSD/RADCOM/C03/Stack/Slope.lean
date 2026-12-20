@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Stack.Amp
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.CohLaw
@@ -18,12 +19,6 @@ theorem Stable.hi [Finite I] {s : W.G.Stack I} (h : W.Stable s a A) (t) :
   le_antisymm
     ((s.le_box_iff (h.eta ▸ h.bundle.hi_le_full t)).mpr fun i => (h.pr i).map_hi t)
     (s.box_le_iff.mpr fun i => (h.inc i).map_hi t)
-
-theorem Stable.lo [Finite I] {s : W.G.Stack I} (h : W.Stable s a A) (t) :
-    W.lo A t = s.box (fun i => W.lo (a i) t) :=
-  le_antisymm
-    ((s.le_box_iff (h.eta ▸ h.bundle.lo_le_full t)).mpr fun i => (h.pr i).map_lo t)
-    (s.box_le_iff.mpr fun i => (h.inc i).map_lo t)
 
 theorem Stable.slope [Fintype I] {s : W.G.Stack I} (h : W.Stable s a A) :
     W.slope A = ∑ i, W.slope (a i) := by

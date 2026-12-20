@@ -90,11 +90,6 @@ lemma onSet (hu : u.PD s) (h : t ⊆ s) : (u.onSet t).PD t :=
   ⟨⟨hu.allowed.onSet _, on_onSet_coe ..⟩,
     (posDefOn_onSet _ _ subset_rfl).mpr (hu.pd.mono h)⟩
 
-lemma of_add_left (w : (u+v).PD (s ∪ t)) (hu : u.On s) (hv : v.On t)
-    (hd : Disjoint s t) : u.PD s := by
-  have := w.onSet Finset.subset_union_left
-  rwa [onSet_add, hu.onSet_eq, hv.onSet_eq_zero hd.symm, add_zero] at this
-
 variable {f : ℕ → ℕ}
 
 lemma ren (hu : u.PD s) (hf : ∀ i ∈ s, color (f i) = color i) (hi : Set.InjOn f s) :

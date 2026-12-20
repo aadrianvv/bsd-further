@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Triangle
@@ -154,8 +155,6 @@ variable {t : r.Triangle} {w : Watch K Ω} {X : Trio (Ω → K)}
 
 def post (t : r.Triangle) (b : r.Pair) :=
   (t.left.output b.1).thenDo (t.right.output b.2)
-
-lemma post_length (t : r.Triangle) (b) : (t.post b).length = 2 := rfl
 
 lemma Fits.sum (h : t.Fits w X) :
     ∑ b, (t.post b).act _ (w.tri n p X) = w.tri n p X := by

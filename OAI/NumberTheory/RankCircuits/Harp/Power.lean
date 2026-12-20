@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -44,10 +45,6 @@ theorem noise_pow_shift (a : Soft u) (hn : topS.Mod n) (X k) :
     show u^(i+1) = u^i*u by standardize; exact pow_succ ..,sub_le_iff_le_add',← Pt.shift_shift]
   refine (z.noise_mul (a.pow (by trop)) a X (X.shift (topS.res i * k)) _).trans ?_
   rw [noise_shift]
-
-theorem Transmits.pow_shift {z : Archive} [z.Ukulele] {u X k} (h : z.Transmits u X (X.shift k))
-    (hn : topS.Mod n) : z.Transmits (u^n) X (X.shift (topS.res n * k)) :=
-  ⟨h.soft.pow (by trop),by cash [z.noise_pow_shift h.soft hn X k,h.noise]⟩
 
 theorem noise_pow (a : Soft u) (hn : topS.Mod n) (X) :
     z.noise (u^n) X X ≤ topS.res n * z.noise u X X := by

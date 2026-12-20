@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Face
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Kinds
@@ -112,12 +113,6 @@ variable (F G : Face) (H K : HMat ℕ) (k : Kinds) (s : Finset ℕ)
 @[simp] theorem lane_freeze : (c.freeze F H).lane = fun i => (c.lane i).freeze F H := rfl
 @[simp] theorem lane_shift : (c.shift H).lane = fun i => (c.lane i).shift H := rfl
 
-@[simp] theorem support_zero : (0 : Carrier C).Support k s :=
-  fun i => Empty.elim i
-
-@[simp] theorem support_single : l.single.Support k s ↔ l.Support k s :=
-  ⟨(· ()), fun h _ => h⟩
-
 @[simp] theorem support_family :
     (family f).Support k s ↔ ∀ i, (f i).Support k s := Iff.rfl
 
@@ -188,10 +183,6 @@ variable (u : Ev α) (F G : Face) (H K : HMat ℕ) (s : Finset ℕ) (A : HMat �
 @[simp] theorem freeze_empty : u.freeze ∅ H = u.shift H := by funext _ _ _; simp
 
 @[simp] theorem shift_zero : u.shift 0 = u := by funext _ _ _; simp
-
-theorem freeze_freeze :
-    (u.freeze F H).freeze G K = u.freeze (F ∪ G) (H + K) := by
-  funext _ _ _; simp [Finset.union_assoc, add_assoc]
 
 theorem shift_shift : (u.shift H).shift K = u.shift (H + K) := by
   funext _ _ _; simp [add_assoc]

@@ -63,10 +63,6 @@ end HMat
 
 namespace QMat
 
-lemma TintRay.tint_colsScale {x : QRow ℕ} {c} (h : x.TintRay c) (u : Set ℕ) (r : ℚ) :
-    (x.colsScale u r).TintRay c :=
-  (h.colsOn _).add ((h.colsOn _).rat_smul _)
-
 variable {ι κ : Type} {x : QMat ι κ} {s t : Finset κ}
 
 lemma Cols.colsScale_self (h : x.Cols t) (r : ℚ) : x.colsScale t r = r • x := by
@@ -114,42 +110,13 @@ variable {A B : DiffOp (HMat ℕ)}
 
 namespace Weight
 
-lemma zero : (0 : DiffOp (HMat ℕ)).Weight t k := fun _ => by simp
-lemma one : (1 : DiffOp (HMat ℕ)).Weight t 0 := fun _ => by simp
-
-lemma add (ha : A.Weight t k) (hb : B.Weight t k) : (A+B).Weight t k :=
-  fun _ => by rw [map_add, ha, hb, smul_add]
-
-lemma neg (ha : A.Weight t k) : (-A).Weight t k := fun _ => by rw [map_neg, ha, smul_neg]
-
-lemma sub (ha : A.Weight t k) (hb : B.Weight t k) : (A-B).Weight t k :=
-  fun _ => by rw [map_sub, ha, hb, smul_sub]
-
 lemma smul (ha : A.Weight t k) (a : ℝ) : (a • A).Weight t k :=
   fun _ => by rw [map_smul, ha, smul_comm]
 
 lemma mul (ha : A.Weight t k) (hb : B.Weight t l) : (A*B).Weight t (k+l) :=
   fun _ => by rw [map_mul, ha, hb, smul_mul_smul_comm, pow_add]
 
-lemma pow (ha : A.Weight t k) (n : ℕ) : (A^n).Weight t (k*n) :=
-  fun _ => by rw [map_pow, ha, smul_pow, pow_mul]
-
 variable {ι : Type*} {I : Finset ι} {f : ι → DiffOp (HMat ℕ)}
-
-lemma sum (h : ∀ i ∈ I, (f i).Weight t k) : (∑ i ∈ I, f i).Weight t k := by
-  intro r
-  rw [map_sum, Finset.smul_sum]
-  exact Finset.sum_congr rfl fun i hi => h i hi r
-
-lemma prod (k : ι → ℕ) (h : ∀ i ∈ I, (f i).Weight t (k i)) :
-    (∏ i ∈ I, f i).Weight t (∑ i ∈ I, k i) := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => rw [Finset.prod_empty, Finset.sum_empty]; exact one
-  | @insert i I hi ih =>
-    rw [Finset.prod_insert hi, Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).mul
-      (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
 lemma d_in {X : HMat ℕ} (hx : X.On t) : (d X).Weight t 2 := by
   intro r
@@ -190,13 +157,6 @@ lemma Pins.scaleBlk (hp : p.Pins s) (t : Finset ℕ) (r : ℚ) : (scaleBlk t r p
   rw [Poly.scaleBlk]
   exact hp.comp _ fun X hx hs => ⟨_, hx.tint_scale t r, hs.scale t r,
     fun _ => by rw [HMat.scaleL_apply, HMat.inner_scale]⟩
-
-lemma Shell.scaleBlk (hp : p.Shell s) (t : Finset ℕ) (r : ℚ) : (scaleBlk t r p).Shell s := by
-  refine ⟨hp.pins.scaleBlk t r, fun hx => ?_⟩
-  rw [Poly.scaleBlk]
-  apply Along.comp
-  rw [HMat.scaleL_apply, HMat.scale_sq]
-  exact hp.along (hx.tint_colsScale _ _)
 
 lemma smul_scaleBlk (ha : A.Weight t k) (p : Poly (HMat ℕ)) (r : ℚ) :
     A • scaleBlk t r p = (r:ℝ)^k • scaleBlk t r (A • p) := by
@@ -240,43 +200,11 @@ lemma weight_of_pos
 namespace Weight
 
 lemma zero : (0 : Poly (HMat ℕ)).Weight t k := fun _ _ => by simp
-lemma one : (1 : Poly (HMat ℕ)).Weight t 0 := fun _ _ => by simp
-
-lemma add (hp : p.Weight t k) (hq : q.Weight t k) : (p+q).Weight t k :=
-  fun _ _ => by rw [add_apply, add_apply, hp, hq, mul_add]
-
-lemma neg (hp : p.Weight t k) : (-p).Weight t k :=
-  fun _ _ => by rw [neg_apply, neg_apply, hp, mul_neg]
-
-lemma sub (hp : p.Weight t k) (hq : q.Weight t k) : (p-q).Weight t k :=
-  fun _ _ => by rw [sub_apply, sub_apply, hp, hq, mul_sub]
-
-lemma smul (hp : p.Weight t k) (a : ℝ) : (a • p).Weight t k :=
-  fun _ _ => by rw [smul_apply, smul_apply, hp, mul_left_comm]
-
-lemma mul (hp : p.Weight t k) (hq : q.Weight t l) : (p*q).Weight t (k+l) :=
-  fun _ _ => by rw [mul_apply, mul_apply, hp, hq, pow_add, mul_mul_mul_comm]
-
-lemma sum {ι : Type*} {I : Finset ι} {f : ι → Poly (HMat ℕ)}
-    (h : ∀ i ∈ I, (f i).Weight t k) : (∑ i ∈ I, f i).Weight t k := by
-  intro r W
-  rw [sum_apply, sum_apply, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i hi => h i hi r W
-
 lemma union (hs : p.Weight s k) (ht : p.Weight t l) (hd : Disjoint s t) :
     p.Weight (s ∪ t) (k+l) := by
   intro r W
   rw [Finset.coe_union, HMat.scale_union _ (Finset.disjoint_coe.mpr hd), ht, hs, pow_add,
     mul_comm _ ((r:ℝ)^l), mul_assoc]
-
-lemma shift (hp : p.Weight t k) (hw : W.On s) (hd : Disjoint s t) :
-    (shift W p).Weight t k := by
-  intro r U
-  rw [shift_apply, shift_apply, ← hp, HMat.scale_add, hw.scale_disjoint hd]
-
-lemma sign (hp : p.Weight t k) (he : Even k) (W : HMat ℕ) :
-    p (W.scale t (-1)) = p W := by
-  rw [hp, Rat.cast_neg, Rat.cast_one, he.neg_one_pow, one_mul]
 
 lemma apply_zero (hp : p.Weight t k) (hk : k ≠ 0)
     (hw : W.On s) (hd : Disjoint s t) : p W = 0 := by
@@ -365,10 +293,6 @@ lemma Weight.homog (hw : p.Weight t (2*k)) (hp : p.Pins t) : p.Homog k := by
     Rat.cast_natCast, ← HMat.smul_pull, hp.apply_clip, hp.apply_clip, pow_mul] at h
   exact h
 
-lemma Homog.weight (hh : p.Homog k) (hp : p.Pins t) : p.Weight t (2*k) := by
-  refine (weight_iff_on hp).mpr fun r W hw => ?_
-  rw [hw.scale_self, ← Rat.cast_smul_eq_qsmul ℝ, hh, Rat.cast_pow, pow_mul]
-
 lemma Sunny.weight_cofinal (h : p.Sunny W) (hp : p.Shell s)
     (hw : W.On s) (he : ∀ r : ℚ, W.scale t r = W)
     (hb : ∀ U : HMat ℕ, U.On s → W ≤ U →
@@ -426,20 +350,6 @@ lemma Sunny.weight_diag (h : p.Sunny W) (hp : p.Shell (s ∪ t))
   rw [mul_assoc, mul_comm ((u:ℝ)^k), pow_mul, ← mul_pow, ← Rat.cast_pow,
     ← Rat.cast_mul]
   exact hc _ (by positivity)
-
-lemma Sunny.homog_of_diag (h : p.Sunny 0) (hp : p.Shell t)
-    (hb : ∃ C : ℝ, ∀ v : ℚ, 0 < v → p (v • HMat.diagId t) ≤ C * (v:ℝ)^k) :
-    p.Homog k := by
-  have hs : p.Shell (∅ ∪ t) := by simpa
-  exact (h.weight_diag hs (HMat.on_zero ∅) (by simp) (fun _ _ => by simpa)).homog hp.pins
-
-lemma Sunny.zero_of_diag (h : p.Sunny W) (hp : p.Shell t) (hw : W.On t)
-    (hb : ∃ᶠ u : ℚ in atTop, p (u • HMat.diagId t) ≤ 0) : p = 0 := by
-  refine (IsCone.above hw).ext hp.pins .zero ?_
-  intro U hu
-  obtain ⟨u, hn, hu'⟩ := (hb.and_eventually (eventually_le_diagId hu.1.on)).exists
-  rw [zero_apply]
-  exact le_antisymm (((h.mono hu.2).le hp hu').trans hn) (h hu.2)
 
 end Poly
 end Eul

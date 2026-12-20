@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Spherical
@@ -102,11 +103,6 @@ def localSpace : Submodule ℤ_[p] X where
   zero_mem' := Localized.zero
   add_mem' := Localized.add
   smul_mem' _ _ h := Localized.smul h _
-
-lemma Localized.sum {ι : Type*} {s : Finset ι} {f : ι → X}
-    (h : ∀ i ∈ s, Localized p t (f i)) :
-    Localized p t (∑ i ∈ s, f i) :=
-  (localSpace p t X).sum_mem h
 
 section
 

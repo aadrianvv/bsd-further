@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Sum
@@ -121,10 +122,6 @@ theorem copi_apply [s.q.Small I] {f : ∀ i, A i ⟶ₕ X} {x : (Πₕ i, A i).E
 @[simp] theorem copi_single {f : ∀ i, A i ⟶ₕ X} {i : I} {x : (A i).El s}
     (hA : Legal A := by legal) (hf : Legal f := by legal) :
     copi f (single A i x) = f i x := by rw [← comp_apply,copi_comp_single]
-
-theorem copi_eta (f : (Πₕ i, A i) ⟶ₕ X) (hA : Legal A := by legal) :
-    copi (fun i => f.comp (single A i)) = f :=
-  pi_left_ext (fun _ => copi_comp_single ..)
 
 theorem copi_comp_pi {f : ∀ i, A i ⟶ₕ Y} {g : ∀ i, X ⟶ₕ A i}
     (hA : Legal A := by legal) (hf : Legal f := by legal) (hg : Legal g := by legal) :

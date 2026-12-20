@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Obs
 public import OAI.NumberTheory.RankCircuits.NSA.IPredTelescope
@@ -182,7 +183,6 @@ attribute [simp] Coherent.subtotal_empty
 variable [K.Coherent]
 
 @[legal] theorem legal_Arr_prod : Legal (@Arr.prod K) := by legal
-@[legal] theorem legal_swap : Legal (@swap K) := by legal
 @[legal] theorem legal_add : Legal (@add K) := by legal
 @[legal] theorem legal_sub : Legal (@sub K) := by legal
 @[legal] theorem legal_block : Legal (fun I [K.Ar I] => @block K I) := by legal

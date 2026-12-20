@@ -18,15 +18,6 @@ theorem exists_table [F.Full] {N : Net} {Y : D.Table N} (hy : Y.Valid)
   choose f t a using fun e => F.arr_surj (by wt) (by wt) (ht e)
   exact ⟨⟨x, f⟩, t, rfl, Table.ext (funext hx) (funext a)⟩
 
-theorem table_inj [F.Faithful] {N : Net} {X Y : C.Table N}
-    (hx : X.Valid) (hy : Y.Valid)
-    (h : X.obj = Y.obj) (e : F.table X = F.table Y) : X = Y := by
-  refine Table.ext h (funext fun i => ?_)
-  refine (F.arr_inj ?_ (by wt) (by wt)).mp (congrArg (fun Z => Z.arr i) e)
-  constructor
-  · rw [hx.src, hy.src, h]
-  · rw [hx.tgt, hy.tgt, h]
-
 theorem isEquiv_of_surjective [D.Reg] [F.PP] [F.Full] [F.Reflects]
     (surj : Function.Surjective F.ob) : F.IsEquiv where
   ess_surj Y := by

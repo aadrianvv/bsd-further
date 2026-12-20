@@ -42,17 +42,10 @@ variable [Unique ι] (X : C.Ob)
 @[simp] theorem unique_inc : (unique ι X).inc = fun _ => X.id := rfl
 @[simp] theorem unique_pr : (unique ι X).pr = fun _ => X.id := rfl
 
-theorem unique_box (U : ι → C.Cut) : (unique ι X).box U = U default ⊓ X.full := by
-  let := Fintype.ofFinite ι
-  simp [box_eq, Finset.univ_unique, map_id]
-
 @[simp] theorem single_total : (single X).total = X := rfl
 @[simp] theorem single_part : (single X).part = fun _ => X := rfl
 @[simp] theorem single_inc : (single X).inc = fun _ => X.id := rfl
 @[simp] theorem single_pr : (single X).pr = fun _ => X.id := rfl
-
-theorem single_box (U : Unit → C.Cut) : (single X).box U = U () ⊓ X.full :=
-  unique_box ..
 
 end
 

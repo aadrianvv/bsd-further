@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.ScoreSector.Defs
@@ -54,9 +55,6 @@ lemma add (h : L.IsScore w) (h' : L.IsScore w') :
 lemma sub (h : L.IsScore w) (h' : L.IsScore w') :
     L.IsScore (fun x => w x - w' x) := fun _ _ _ _ e => by
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, h e, h' e]
-
-lemma neg (h : L.IsScore w) : L.IsScore (fun x => -w x) := fun _ _ _ _ e => by
-  rw [Finset.sum_neg_distrib, Finset.sum_neg_distrib, h e]
 
 lemma const_mul (h : L.IsScore w) (c : ℝ) : L.IsScore (fun x => c * w x) := fun _ _ _ _ e => by
   rw [← Finset.mul_sum, ← Finset.mul_sum, h e]
@@ -117,9 +115,6 @@ lemma score_const (t : Trial L) (c : ℝ) (a : t.A) :
 lemma score_add (t : Trial L) (w w' : X → ℝ) (a : t.A) :
     t.score (fun x => w x + w' x) a = t.score w a + t.score w' a :=
   Finset.sum_add_distrib
-
-lemma Flat.add (h : t.Flat w) (h' : t.Flat w') : t.Flat (fun x => w x + w' x) :=
-  fun a b => by rw [score_add, score_add, h a b, h' a b]
 
 lemma Hist.read_eq [CommMonoid K] (h : t.Hist) (hT : L.Pure T) (a b : t.A) :
     t.read T a = t.read T b := hT.prod_of_sameHist (h a b)
@@ -204,10 +199,6 @@ lemma sector_equiv {U : Y → K} {u : Y → ℝ} (e : X ≃ Y) (he : L.Local M e
   le_antisymm (P.sector_le_of_pull he hT hw) <|
     P.sector_le_of_pull he.symm (fun _ => by rw [hT, e.apply_symm_apply])
       (fun _ => by rw [hw, e.apply_symm_apply])
-
-lemma sector_comap (L : Layout S X) (w : X → ℝ) (T : X → K) (e : Y ≃ X) :
-    P.sector (L.comap e) (fun y => w (e y)) (fun y => T (e y)) = P.sector L w T :=
-  P.sector_equiv e (L.local_comap e) (fun _ => rfl) (fun _ => rfl)
 
 lemma sector_const_score [Finite X] (L : Layout S X) (c : ℝ) (hT : T ≠ 0) :
     P.sector L (fun _ => c) T = ↑(P.real L T + c) := by

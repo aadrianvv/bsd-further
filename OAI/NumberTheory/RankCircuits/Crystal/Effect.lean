@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Bead
 
@@ -17,11 +18,6 @@ def Effect (a : s.Pole) (x : s.G → s.G) (n D C : ℕ) :=
   ∃ b, ∀ d < s.M^2, (crystal b).Pull d x ((crystal a).soft n) (d*D+C)
 
 variable {a a' : s.Pole} {x y : s.G → s.G} {n D C D' C' : ℕ}
-
-theorem Effect.inflate (hx : Effect a x n D C) (d : D ≤ D') (c : C ≤ C') :
-    Effect a x n D' C' :=
-  let ⟨b,h⟩ := hx
-  ⟨b,fun i hi => (h i hi).inflate (Nat.add_le_add (Nat.mul_le_mul_left _ d) c)⟩
 
 theorem effect_id (a : s.Pole) : Effect a id n 1 0 :=
   ⟨a,fun d _ => by rw [mul_one,add_zero];exact pull fun h => h.soft⟩

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -40,10 +41,6 @@ variable (F : Cab z)
 theorem mast (k) : Projected z (fun s => F.torch.mast s k) where
   legal := by legal
   across hs _ h := (Pas.link_res z (by trop) h).mast ..
-
-theorem gun (k) : Projected z (fun s => F.torch.gun s k) where
-  legal := by legal
-  across hs _ h := (Pas.link_res z (by trop) h).gun ..
 
 theorem swing {m} (x : Pas.HP z.Spect (HFin m)) (w) :
     Projected z (fun s => F.torch.swing s x w) where

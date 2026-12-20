@@ -42,11 +42,6 @@ lemma cyclHat_zeta (g : GQ) (n : ℕ) [NeZero n] :
   rw [cyclHat_exponent g _ hc]
   exact hc
 
-lemma cyclHat_pow (g : GQ) {x : QB} (hx : x ^ n = 1) :
-    g x = x ^ (UnitHat.res n (cyclHat g) : ZMod n).val := by
-  obtain ⟨i,_,rfl⟩ := (primitive_zeta (NeZero.ne n)).eq_pow_of_pow_eq_one hx
-  rw [map_pow, cyclHat_zeta, pow_right_comm]
-
 lemma cyclHat_pow_complex (g : Gal(ℂ/ℚ)) {x : ℂ} (hx : x ^ n = 1) :
     g x = x ^ (UnitHat.res n (cyclHat (resC g)) : ZMod n).val := by
   obtain ⟨i,_,rfl⟩ := ((primitive_zeta (NeZero.ne n)).map_of_injective arch.injective).eq_pow_of_pow_eq_one hx

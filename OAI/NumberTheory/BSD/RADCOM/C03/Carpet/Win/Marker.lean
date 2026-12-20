@@ -42,8 +42,6 @@ instance : Preorder (W.Mark s) where
   le_refl _ := ⟨le_rfl, le_rfl⟩
   le_trans _ _ _ h g := ⟨h.1.trans g.1, g.2.trans h.2⟩
 
-lemma le_iff {p q : W.Mark s} : p ≤ q ↔ p.x ≤ q.x ∧ q.t ≤ p.t := Iff.rfl
-
 lemma le_of_gt {p q : W.Mark s} (h : q.t < p.t) : p ≤ q :=
   ⟨(W.Q.full_dyed _).opt_le q.opt p.opt h, h.le⟩
 
@@ -110,8 +108,6 @@ lemma allowed : (m.lens hw).Allowed m.mesh :=
   (m.lens hw).allowed_of_opt m.p.opt m.q.opt hw m.small
 
 @[instance_reducible] def ballot := (m.lens hw).ballot (m.allowed hw)
-
-lemma tolerance : (m.ballot hw).tol = m.mesh := rfl
 
 lemma lower : m.q.t ≤ (m.lens hw).price :=
   (m.lens hw).price_lower m.q.opt

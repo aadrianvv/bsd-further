@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.AR.WBT
 
@@ -25,9 +26,6 @@ variable {Y : Type*} [WBT Y] {t : ℝ}
 
 lemma nonneg (x : Win Y t) : 0 ≤ x.val :=
   (anchor_zero (X := Y)) ▸ x.cap.1
-
-lemma upper (x : Win Y t) (ht : 0 ≤ t) : x.val ≤ anchor t :=
-  by simpa only [max_eq_left ht] using x.cap.2
 
 lemma tight (x : Win Y t) : Tight x.val :=
   x.cap.capped.tight
@@ -98,8 +96,6 @@ end
 @[simp] lemma val_inf (x y : Win Y t) : (x ⊓ y).val = x.val ⊓ y.val := rfl
 
 @[simp] lemma len_val (x : Win Y t) : len x.val = len x := rfl
-
-lemma uniformContinuous_val : UniformContinuous (val : Win Y t → Y) := aux
 
 variable {s : ℝ}
 

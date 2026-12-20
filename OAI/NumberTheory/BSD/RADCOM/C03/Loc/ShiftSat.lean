@@ -40,10 +40,6 @@ theorem Place.reg_shift :
     W.Comm (v.shift t A) (v.shift t B) :=
   (v.isLine t).comm h
 
-theorem Place.comm_shift :
-    W.Comm (v.shift t A) (v.shift t B) ↔ W.Comm A B :=
-  ⟨fun h => by simpa only [shift_neg_shift] using h.shift v (-t), fun h => h.shift v t⟩
-
 @[wt] theorem Saturated.shift (h : W.Saturated A U) :
     W.Saturated (v.shift t A) (v.shiftCut t U) where
   le := v.shiftCut_le_full t h.le
@@ -62,24 +58,6 @@ theorem post_shift (x : W.Reg A X) :
 theorem deg_shift (x : W.Reg A X) :
     W.deg (v.shift t A) X = W.deg A X + v.weight * t * len X := by
   rw [shift, (v.isLine t).deg_mul x, v.d_line]
-
-theorem formGap_shift (h : W.Comm A B) :
-    W.formGap (v.shift t A) (v.shift t B) = W.formGap A B :=
-  (v.isLine t).formGap_mul h
-
-theorem band_shift (A B) :
-    W.band (v.shift t A) (v.shift t B) = v.shift t (W.band A B) := by
-  rwₒ [band, band, incl_shift, shift_quot, shiftCut_im]
-
-theorem bandProj_shift (A B) :
-    W.bandProj (v.shift t A) (v.shift t B) = v.shiftArr t (W.bandProj A B) := by
-  rwₒ [bandProj, bandProj, incl_shift, shiftArr_proj, shiftCut_im]
-
-theorem bandForm_shift (A B U) :
-    W.bandForm (v.shift t A) (v.shift t B) (v.shiftCut t U) =
-      v.shift t (W.bandForm A B U) := by
-  have : (W.bandProj A B).src = B := Ob.src_proj ..
-  rwₒ [bandForm, bandForm, bandProj_shift, shift_sub, shiftCut_comap]
 
 end Place
 end OAI.NumberTheory.BSD.RADCOM.Coh

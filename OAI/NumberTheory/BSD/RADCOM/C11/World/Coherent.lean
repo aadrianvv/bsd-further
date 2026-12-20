@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Probe
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Analysis
@@ -189,12 +190,6 @@ theorem single_phase (h : Coherent G) (q r : I → UQuat) (i : I)
     (x : I × Fin 2 → ℝ) (hx : ∀ j, x j ≠ 0 → j.1 = i) :
     (G q).quad x = (G r).quad x :=
   h.rotate q r ((r i)⁻¹ * q i) x (fun j hj => by rw [hx j hj]; group)
-
-theorem unique [Subsingleton I] (h : Coherent G) (q r : I → UQuat) :
-    G q = G r := by
-  cases isEmpty_or_nonempty I
-  · exact congrArg G (Subsingleton.elim ..)
-  exact Form.ext_quad fun x => h.single_phase q r (Classical.ofNonempty) x (by subsingleton)
 
 theorem trace (h : Coherent G) (q r : I → UQuat) :
     Form.dot 1 (G q) = Form.dot 1 (G r) := by

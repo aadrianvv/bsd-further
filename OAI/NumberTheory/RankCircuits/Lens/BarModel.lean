@@ -31,15 +31,9 @@ theorem bot (h : BarModel B R) : R ⊥ = ⊥ := by
 theorem ambient (h : BarModel B R) : Y.Free B X.dim := by
   simpa [h.top] using h.free ⊤
 
-theorem nonneg (h : BarModel B R) : 0 ≤ B := h.ambient.nonneg
-
 theorem leak (h : BarModel B R) (U : X.Sub) (t : G.R) :
     (R U).leak (Y.rollIm t) = min (max t 0) B * U.dim :=
   (h.free U).leak_rollIm h.ambient t
-
-theorem roll (h : BarModel B R) (U : X.Sub) (t : G.R) :
-    R U ⊓ Y.rollIm t = (R U).roll t :=
-  (h.free U).inf_rollIm h.ambient t
 
 theorem leak_le (h : BarModel B R) (q : Y.rollIm t ≤ Q) (t0 : 0 ≤ t) (U : X.Sub) :
     (R U).leak Q ≤ t * U.dim := by
@@ -80,11 +74,6 @@ theorem image_mono (h : BarModel B R) (q : Y.rollIm t ≤ f.ker)
   rw [Sub.leAt_eye]
   have q' : Y.rollIm (max t 0) ≤ f.ker := (Y.rollIm_anti (le_max_left ..)).trans q
   rtrop [h.leak_image q' (le_max_right ..) U V,e.tiny,(f.image (R U)).leak_nonneg (f.image (R V))]
-
-theorem image_congr (h : BarModel B R) (q : Y.rollIm t ≤ f.ker)
-    (tm : g.Mod t.val) {U V : X.Sub} (e : U ≡ₐ[g] V) :
-    f.image (R U) ≡ₐ[g] f.image (R V) :=
-  ⟨h.image_mono q tm e.1,h.image_mono q tm e.2⟩
 
 end BarModel
 end OAI.NumberTheory.RankCircuits.Square

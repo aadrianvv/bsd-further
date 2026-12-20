@@ -160,17 +160,6 @@ theorem diagInd_inter : s.diagInd (A ∩ B) = s.diagInd A ⊚ s.diagInd B := by
   refine Arr.ext (by wt) (by wt) fun x => s.el_ext (by wt) (by wt) fun i => ?_
   by_cases i ∈ A <;> simp [comp_apply, pr_diagInd_apply, *]
 
-theorem diagSign_diagInd : s.diagSign a ⊚ s.diagInd A = s.diagInd A ⊚ s.diagSign a := by
-  refine Arr.ext (by wt) (by wt) fun x => s.el_ext (by wt) (by wt) fun i => ?_
-  by_cases i ∈ A <;> simp [comp_apply, pr_diagSign_apply, pr_diagInd_apply, *]
-
-theorem diagSign_comm :
-    s.diagSign a ⊚ s.diagSign b = s.diagSign b ⊚ s.diagSign a := by
-  rw [← diagSign_add, add_comm, diagSign_add]
-
-@[simp] theorem diagInd_univ : s.diagInd Set.univ = s.total.id := by
-  simp [diagInd]
-
 @[simp] theorem diagInd_empty : s.diagInd ∅ = s.total.zero s.total := by
   refine Arr.ext (by wt) (by wt) fun x => s.el_ext (by wt) (by wt) fun i => ?_
   simp [pr_diagInd_apply]
@@ -191,10 +180,5 @@ theorem diagSign_congr {a b : ι → ZMod 2} (h : ∀ i, 0 < (s.part i).rk → a
     s.diagSign a = s.diagSign b := by
   refine Arr.ext (by wt) (by wt) fun x => s.el_ext_pos (by wt) (by wt) fun i hi => ?_
   rw [pr_diagSign_apply, pr_diagSign_apply, h i hi]
-
-theorem diagInd_congr {A B : Set ι} (h : ∀ i, 0 < (s.part i).rk → (i ∈ A ↔ i ∈ B)) :
-    s.diagInd A = s.diagInd B := by
-  refine Arr.ext (by wt) (by wt) fun x => s.el_ext_pos (by wt) (by wt) fun i hi => ?_
-  simp only [pr_diagInd_apply, h i hi]
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Stack

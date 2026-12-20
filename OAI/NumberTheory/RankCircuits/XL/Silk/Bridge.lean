@@ -39,16 +39,6 @@ def Pocket.ideal (p : Pocket R I) (r : Box R) : Ideal r.ring where
 lemma Pocket.mem_ideal (p : Pocket R I) (r : Box R) {x : r.ring} :
     x ∈ p.ideal r ↔ (x : F) ∈ I := Iff.rfl
 
-lemma UnitAt.isUnit (u : UnitAt R x) (r : Box R) :
-    IsUnit (⟨x,u.mem⟩ : r.ring) := by
-  exact isUnit_iff_exists_inv.mpr ⟨⟨_,u.inv_mem⟩, Subtype.ext (mul_inv_cancel₀ u.ne)⟩
-
-lemma Box.isUnit_iff (r : Box R) (x : r.ring) : IsUnit x ↔ UnitAt R (x : F) := by
-  refine ⟨fun h => ?_, fun g => g.isUnit r⟩
-  obtain ⟨y,e⟩ := isUnit_iff_exists_inv.mp h
-  have : (x : F) * (y : F) = 1 := congrArg Subtype.val e
-  silk [show (x : F) ∈ R from x.prop, show (y : F) ∈ R from y.prop]
-
 namespace Box
 variable (r : Box R)
 

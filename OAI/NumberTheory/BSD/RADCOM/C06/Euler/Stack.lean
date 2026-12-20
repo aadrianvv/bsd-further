@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Stack.Defs
@@ -155,13 +156,6 @@ private lemma gram_aux (hy : Y.Valid) (hν : AdditiveOn P ν)
     exact h.prod_ep hν rg rf (he hg rg) (fun i => he (hf i) (rf i))
       hs hd hg.nonempty hz.nonempty
   exact (Eul.gram_sum hsum W).trans (Finset.sum_congr rfl (fun i _ => by rw [hs i]; rfl))
-
-lemma gram {J : PSys} (hy : Y.Tuned J P ν)
-    (hg : G.Sound P) (hf : ∀ i, (F i).Sound P)
-    (hs : ∀ i, G.supp = (F i).supp) (hd : ∀ i, G.dom ⊆ (F i).dom) (W) :
-    G.gram Y ν W = ∑ i, (F i).gram Y ν W :=
-  h.gram_aux hy.valid hy.additiveOn (fun hk => hy.ready hk) (fun hx => hy.closed hx)
-    hg hf hs hd W
 
 lemma gram_rank [C.Length] [C.Biexact] (hy : Y.Valid)
     (hg : G.Fine) (hf : ∀ i, (F i).Fine)

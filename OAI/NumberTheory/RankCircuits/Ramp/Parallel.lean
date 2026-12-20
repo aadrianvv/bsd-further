@@ -35,17 +35,4 @@ theorem tail_translation (a : g.R) :
 
 variable {X Y} {q : Scale} {X' Y' : V.Pt}
 
-theorem parallel
-    (x : q.Tiny (X'.d (X+Z)).val)
-    (y : q.Tiny (Y'.d (Y+Z)).val)
-    (m : q.Mod (X.d Y).val)
-    (d : (X'.d Y').val ^ 2 =ₐ[q.v] (X.d Y).val ^ 2) (a : g.R) :
-    (X'.tail Y' a).val =ₐ[q.v] (X.tail Y a).val := by
-
-  have : (X'.d Y').val ^ 2 =ₐ[q.v] ((X + Z).d (Y + Z)).val ^ 2 := by
-    unfold AlmostEq
-    rw [sq_sub_sq]
-    rtrop [X'.abs_d_sub_pair (X + Z) Y' (Y + Z)]
-  rtrop [tail_translation X Y Z a, X'.abs_tail_sub Y' (X + Z) (Y + Z) a]
-
 end OAI.NumberTheory.RankCircuits.Ramp

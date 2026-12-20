@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -73,10 +74,6 @@ namespace Wire
 
 variable {M : S.Machine X} {N : S.Machine Y} {P : S.Machine Z}
   {f : X ⟶ₕ Y} {g : Y ⟶ₕ Z}
-
-lemma comp (n : Wire N P g) (m : Wire M N f) : Wire M P (g.comp f) :=
-  ⟨n.epi.comp m.epi,n.link.comp m.link,fun t => by
-    rw [Hom.image_comp]; exact (ee_image _ (m.cut t)).trans (n.cut t)⟩
 
 lemma cancel (m : Wire M N f) (w : Wire M P (g.comp f)) : Wire N P g :=
   ⟨fun _ z => let ⟨x,e⟩ := w.epi z; ⟨_,(g.comp_apply _ _).symm.trans e⟩,m.link.cancel m.epi w.link,

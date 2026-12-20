@@ -44,9 +44,6 @@ theorem meets_mono (h : x ≤ y) (hf : ∀ i, f i ≤ g i) : meets x f ≤ meets
 theorem meets_eq [Nonempty ι] (x : α) (f : ι → α) : meets x f = x ⊓ ⨅ i, f i :=
   eq_of_forall_le_iff (fun z => by rw [le_meets_iff, le_inf_iff, le_ciInf_iff (by bddDefault)])
 
-@[simp] theorem meets_bot (f : ι → α) : meets ⊥ f = ⊥ :=
-  eq_bot_iff.mpr (meets_le_self ..)
-
 @[simp] theorem meets_empty [IsEmpty ι] (x : α) (f : ι → α) : meets x f = x :=
   eq_of_forall_le_iff (by simp)
 

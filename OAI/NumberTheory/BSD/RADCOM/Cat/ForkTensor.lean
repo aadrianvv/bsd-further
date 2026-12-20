@@ -66,11 +66,6 @@ def mulRight (s : C.Fork) (X : C.Ob) : C.Fork where
 
 attribute [wt] mulRight_left mulRight_right mulRight_total
 
-theorem box_mul [C.Rectangle]
-    (hu : U ≤ s.left.full) (hv : V ≤ s.right.full) (hw : W ≤ X.full) :
-    s.box U V * W = (s.mulRight X).box (U * W) (V * W) := by
-  rwₒ [box_eq, sup_mul_cut, box_eq, mulRight_i0, mulRight_i1, map_mul_id, map_mul_id]
-
 theorem mat_mul (h : s.Fits t a b c d) (hf : f :ₒ X ⟶ Y) :
     s.mat t a b c d * f =
       (s.mulRight X).mat (t.mulRight Y) (a*f) (b*f) (c*f) (d*f) := by

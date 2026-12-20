@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Fee.Flags
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Generic
@@ -78,10 +79,6 @@ omit [BackAPI] in
   rw [cut_shift]
   exact hx.regular _
 
-@[wt] theorem clip (hx : W.StepF A x) (a b : ℝ) : W.StepF A (x.clip a b) := by
-  rw [clip_eq hx.host]
-  exact (hx.inf (hx.bundle.step_anchor _)).sup (hx.bundle.step_anchor _)
-
 @[wt] theorem smul (hx : W.StepF A x) (a : ℝ) : W.StepF A (a • x) := by
   rcases le_or_gt a 0 with h|h
   · rw [x.smul_nonpos h, hx.host]
@@ -93,14 +90,6 @@ omit [BackAPI] in
 @[wt] theorem mix (hx : W.StepF A x) (hy : W.StepF A y) (t : I) : W.StepF A (x.mix y t) := by
   rw [mix_eq (hx.host.trans hy.host.symm)]
   exact (hx.smul _).add (hy.smul _)
-
-theorem joinF {s : Finset ι} {z : ι → W.G.Back.NFlag} (hs : s.Nonempty)
-    (hz : ∀ i ∈ s, W.StepF A (z i)) :
-    W.StepF A ((W.H A).joinF s z) := by
-  have hu := fun i hi => (hz i hi).host
-  refine ⟨⟨rfl, fun t => ?_⟩, simple_joinF hs hu (fun i hi => (hz i hi).simple)⟩
-  rw [cut_joinF hs hu, ← Finset.sup'_eq_sup hs]
-  exact Finset.sup'_induction hs _ (fun _ x _ y => x.sup y) (fun i hi => (hz i hi).regular t)
 
 theorem act (hx : W.StepF A x) (hf : f :ₒ A.back ⟶ B.back) (i : f.Iso) (b : W.Bundle B) :
     W.StepF B ((W.Harr f).act x) := by
@@ -161,10 +150,6 @@ omit [BackAPI] in
   refine ⟨⟨hx.host, fun t => ?_⟩, hx.simple.shift a⟩
   rw [cut_shift]
   exact hx.free _
-
-@[wt] theorem clip (hx : W.TestF A x) (a b : ℝ) : W.TestF A (x.clip a b) := by
-  rw [clip_eq hx.host]
-  exact (hx.inf (hx.neutral.test_anchor _)).sup (hx.neutral.test_anchor _)
 
 @[wt] theorem smul (hx : W.TestF A x) (a : ℝ) : W.TestF A (a • x) := by
   rcases le_or_gt a 0 with h|h

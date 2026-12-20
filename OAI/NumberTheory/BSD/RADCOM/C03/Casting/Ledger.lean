@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Symbol
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Tally
@@ -36,8 +37,6 @@ instance : Lattice (Ledger X) :=
   inferInstanceAs (Lattice ((a : c.g.G) → Chip c.S (c.g.R a) (X.Slot a)))
 instance : BoundedOrder (Ledger X) :=
   inferInstanceAs (BoundedOrder ((a : c.g.G) → Chip c.S (c.g.R a) (X.Slot a)))
-
-lemma le_iff {x y : Ledger X} : x ≤ y ↔ ∀ a, x a ≤ y a := Iff.rfl
 
 @[simp] lemma bot_apply (a) : (⊥ : Ledger X) a = ⊥ := rfl
 @[simp] lemma top_apply (a) : (⊤ : Ledger X) a = ⊤ := rfl

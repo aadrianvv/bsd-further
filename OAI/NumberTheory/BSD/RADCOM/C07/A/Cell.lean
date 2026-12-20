@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.BoxBasic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -22,7 +23,6 @@ def cc (I : Band) : Set ℝ := Icc I.lo I.hi
 
 variable {I J : Band}
 
-theorem mem_cc {t : ℝ} : t ∈ I.cc ↔ I.lo ≤ t ∧ t ≤ I.hi := Iff.rfl
 theorem compact_cc : IsCompact I.cc := isCompact_Icc
 theorem cc_mono (h : I ≤ J) : I.cc ⊆ J.cc := Icc_subset_Icc h.1 h.2
 theorem oc_subset_cc : I.oc ⊆ I.cc := Ioc_subset_Icc_self
@@ -95,8 +95,6 @@ instance : PartialOrder Cell where
 
 variable {c} {d : Cell}
 
-theorem le_def : c ≤ d ↔ c.box ≤ d.box ∧ d.u ≤ c.u := Iff.rfl
-
 theorem floor_le : c.floor ≤ c.box := ⟨le_rfl, c.u_le⟩
 
 @[simp] theorem band_floor : c.floor.band = c.band := rfl
@@ -118,9 +116,6 @@ theorem closed_mono (h : c ≤ d) : c.closed ⊆ d.closed :=
   prod_mono (Band.cc_mono h.1.1) (Icc_subset_Icc h.2 h.1.2)
 theorem half_mono (h : c ≤ d) : c.half ⊆ d.half :=
   prod_mono (Band.oc_subset_oc.mpr h.1.1) (Ioc_subset_Ioc h.2 h.1.2)
-
-@[gcongr] theorem box_mono (h : c ≤ d) : c.box ≤ d.box := h.1
-@[gcongr] theorem u_anti (h : c ≤ d) : d.u ≤ c.u := h.2
 
 variable {I J : Band}
 

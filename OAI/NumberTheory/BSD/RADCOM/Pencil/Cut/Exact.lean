@@ -34,12 +34,6 @@ lemma Ex.flatCut_full (h : F.Ex) : F.FlatCut F.full where
   toLexCut := F.lexCut_full
   generate hu hv _ hs hp := generate_full_iff.mpr (h.epi hu (h.on_step hu hv) hs hp)
 
-lemma Lex.ex_of_flatCut_full (h : F.Lex) (hx : F.FlatCut F.full) : F.Ex where
-  toLex := h
-  epi hu hd hs hp :=
-    let hv := h.add_step hu hd hs
-    generate_full_iff.mp (hx.generate hu hv (h.add_step hv hd hs) hs hp)
-
 /-! ## Kernel and image -/
 
 namespace HomOn
@@ -182,11 +176,6 @@ lemma Stable.sub_epi_iff (h : F.Stable X)
   rw [← h.incl.generate_im_iff_epi hv hw hp (F.mono_incl ..)]
   simp only [Generate, h.im_incl hv, h.im_incl hw]
 
-lemma Lex.lexCut_of_sub (hf : F.Lex) (h : F.Stable X) (hs : (F.sub X).Lex) :
-    F.LexCut X :=
-  (h.incl.lexCut_im_of_mono (fun _ _ => F.mono_incl ..) hs hf (fun _ hu => hu)).congr
-    (fun _ hu => h.im_incl hu)
-
 lemma Lex.flatCut_of_sub (hf : F.Lex) (h : F.Stable X) (hs : (F.sub X).Ex) :
     F.FlatCut X :=
   (h.incl.flatCut_im_of_mono (fun _ _ => F.mono_incl ..) hs hf (fun _ hu => hu)).congr
@@ -206,29 +195,12 @@ lemma FlatCut.sub (h : F.FlatCut X) (hf : F.Lex) : (F.sub X).Ex :=
   h.incl.ex_of_mono (fun _ _ => F.mono_incl ..) hf.toDomain (fun _ hu => hu) hf
     (h.congr (fun _ hu => (h.im_incl hu).symm))
 
-lemma Lex.lexCut_iff (hf : F.Lex) (h : F.Stable X) :
-    F.LexCut X ↔ (F.sub X).Lex :=
-  ⟨fun hx => hx.sub hf, hf.lexCut_of_sub h⟩
-
-lemma Lex.flatCut_iff (hf : F.Lex) (h : F.Stable X) :
-    F.FlatCut X ↔ (F.sub X).Ex :=
-  ⟨fun hx => hx.sub hf, hf.flatCut_of_sub h⟩
-
 end
 
 /-! ## The canonical projection -/
 
 section
 variable [C.Coker]
-
-lemma Stable.lexCut_of_quot (h : F.Stable X) (hq : (F.quot X).Separated) :
-    F.LexCut X :=
-  (h.proj.lexCut_ker hq (fun _ hu => hu)).congr (fun _ hu => h.ker_proj hu)
-
-lemma Stable.flatCut_of_quot (h : F.Stable X) (hf : F.Ex) (hq : (F.quot X).Lex) :
-    F.FlatCut X :=
-  (h.proj.flatCut_ker_of_epi (fun _ _ => F.epi_proj ..) hf hq (fun _ hu => hu)).congr
-    (fun _ hu => h.ker_proj hu)
 
 variable [T.BasicLaws]
 

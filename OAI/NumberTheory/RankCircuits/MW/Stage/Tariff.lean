@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.Fields
 public import OAI.NumberTheory.RankCircuits.Place.API
@@ -119,7 +120,6 @@ theorem cost_one : (0 : Tariff k).Cost 1 := by
   standardize
   simpa using Divisor.cost_prin (1 : k.K)
 
-@[simp] theorem prin_one : prin (1 : k.K) = 0 := by standardize; simp
 @[simp] theorem prin_inv : prin x⁻¹ = -prin x := by standardize; simp
 
 theorem cost_arch {r} : (arch r).Cost x ↔ NF.Whole x ∧ (0 ≤ r → NF.home x ≤ r) ∧ (x ≠ 0 → 0 ≤ r) := by

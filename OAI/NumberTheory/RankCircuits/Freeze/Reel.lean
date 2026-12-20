@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Freeze.Keys
 
@@ -11,7 +12,6 @@ variable {E : Env}
 
 variable (J : Job E)
 
-abbrev Ax := Grid J.d
 abbrev End := Grid J.d →+ Grid J.d
 abbrev Aut := AddAut (Grid J.d)
 
@@ -55,7 +55,6 @@ variable {J} {L : Type*} (R : Reel J L)
 @[simp] theorem hor_zero : R.hor 0 = 1 := by simpa using R.hor_add 0 0
 @[simp] theorem ver_zero : R.ver 0 = 1 := by simpa using R.ver_add 0 0
 @[simp] theorem pitch_zero : R.pitch 0 = 1 := by simpa using R.pitch_add 0 0
-@[simp] theorem spin_zero : R.spin 0 = 1 := by simpa using R.spin_add 0 0
 
 /-- The action used in `Keys`. -/
 def raw (p : Board J) : Equiv.Perm L :=

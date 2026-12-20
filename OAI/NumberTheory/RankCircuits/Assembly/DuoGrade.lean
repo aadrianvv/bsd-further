@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -39,13 +40,6 @@ namespace Square.Curve.Bundle
 
 variable {t : Roof G} {c : Curve C H t} {V' W' : HPrime → H.Obj}
 variable (a : c.Bundle V V') (b : c.Bundle W W')
-
-theorem dy_prod [c.Sound] (p) :
-    (a ×ᵥ b).dy p (X.prod Y) = (a.dy p X).prod (b.dy p Y) := by
-  by_cases h : p ∈ t.primes
-  · ext1; simp [cut_dy _ h,red_prod _ _ h]
-  · simp [dy,h]
-
 
 variable [C.Compact] [c.Graded]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Cat
@@ -76,10 +77,6 @@ variable {A : Atom I} {B : Atom I'} {f : I ↪ I'} (e : AtomEmb f A B) (s : Fees
 lemma sprPlug (j : A.spr.J) (r : ℝ) :
     s.sprPlug B.spr (e.spr j) r = s.sprPlug A.spr j r :=
   e.pins.sprPlug ..
-
-lemma indPlug (k : A.K) (l r : ℝ) :
-    s.indPlug (B.ind (e.ind k)) l r = s.indPlug (A.ind k) l r := by
-  rw [e.verts, Fees.indPlug_map]
 
 end AtomEmb
 

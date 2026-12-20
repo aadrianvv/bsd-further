@@ -63,10 +63,6 @@ def Chainable (f : C.Fil γ) : Prop :=
 
 theorem Chain.chainable [LinearOrder γ] (hf : f.Chain) : f.Chainable := ⟨_, hf⟩
 
-theorem Chainable.valid (hf : f.Chainable) : f.Valid := by
-  obtain ⟨_, h⟩ := hf
-  exact h.toValid
-
 theorem Valid.chainable (hf : f.Valid) (c : FChain (Set.Iic f.base.full)) (e : γ ≃ c.ι)
     (hl : ∀ i, f.lo i = (c.lo (e i)).val)
     (hh : ∀ i, f.hi i = (c.hi (e i)).val) : f.Chainable := by

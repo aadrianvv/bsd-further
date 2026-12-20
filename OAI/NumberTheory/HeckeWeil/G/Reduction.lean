@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Proto
 
@@ -97,8 +98,6 @@ lemma shift (x : S.X A) (t : ℝ) : h (shift x t) = h x := by
   simpa using Reduction.shift (T := T) (s := s) (AR.shift x t) (-t)
 
 lemma anchor (A) (t : ℝ) : h (anchor t : S.X A) = 0 := (H.shift _ _).trans (H.zero A)
-
-lemma dev (x : S.X A) : h (dev x) = h x := H.shift ..
 
 lemma mix (I : Slots) (g : I.GLQ) (x : S.X (S.F.copy I ▣ A)) :
     h (mix I g x) = h x := by

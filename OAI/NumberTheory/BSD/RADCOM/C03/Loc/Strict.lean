@@ -30,10 +30,6 @@ theorem shift_plus (A B : W.C.Ob) :
     v.shift t (A ⊞ B) = v.shift t A ⊞ v.shift t B :=
   (v.shiftMap t).ob_plusT A B
 
-theorem shiftArr_plus (f g : W.C.Arr) :
-    v.shiftArr t (f ⊞ g) = v.shiftArr t f ⊞ v.shiftArr t g :=
-  (v.shiftMap t).arr_plusT f g
-
 theorem shift_sub (u : U ≤ A.full) :
     v.shift t (A.sub U) = (v.shift t A).sub (v.shiftCut t U) :=
   (v.shiftMap t).ob_subT u
@@ -41,10 +37,6 @@ theorem shift_sub (u : U ≤ A.full) :
 theorem shift_quot (u : U ≤ A.full) :
     v.shift t (A.quot U) = (v.shift t A).quot (v.shiftCut t U) :=
   (v.shiftMap t).ob_quotT u
-
-theorem shiftArr_proj (u : U ≤ A.full) :
-    v.shiftArr t (A.proj U) = (v.shift t A).proj (v.shiftCut t U) :=
-  (v.shiftMap t).arr_projT u
 
 theorem shift_tag (A : W.C.Ob) (r) :
     v.shift t (A.tag r) = (v.shift t A).tag r :=

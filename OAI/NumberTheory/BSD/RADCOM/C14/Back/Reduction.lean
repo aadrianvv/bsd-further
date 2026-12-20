@@ -19,9 +19,6 @@ variable {A B : W.C.Ob} {f g : W.C.Back.Arr}
 @[simp] theorem front_bred (A) : (v.bred h A).front = v.red h A :=
   Ob.front_back _
 
-@[simp] theorem front_bredArr (f) : (v.bredArr h f).front = v.redArr h f.front :=
-  Arr.front_back _
-
 @[simp] theorem bredArr_back (f) : v.bredArr h f.back = (v.redArr h f).back := by
   rw [bredArr, Arr.front_back]
 
@@ -69,9 +66,6 @@ theorem bredArr_add (p : f.Par g) :
 
 variable {U V : W.C.Back.Cut}
 
-omit [BackAPI] in
-@[simp] theorem front_bline (s) : (v.bline s).front = v.line (-s) := Ob.front_back _
-
 @[simp, wt] theorem bline_zero : v.bline 0 = 1 := by
   rw [bline, neg_zero, v.zero, Ob.back_one]
 
@@ -88,10 +82,6 @@ theorem bline_add (s t) : v.bline (s+t) = v.bline s * v.bline t := by
   rw [← bline_add, neg_add_cancel, bline_zero]
 
 variable {D : W.C.Back.Ob}
-
-@[simp, wt] theorem bline_mul_neg_mul (s D) :
-    v.bline s * (v.bline (-s) * D) = D := by
-  rw [← mul_assoc, bline_mul_neg, one_mul]
 
 @[simp, wt] theorem bline_neg_mul_mul (s D) :
     v.bline (-s) * (v.bline s * D) = D := by

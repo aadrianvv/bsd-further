@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Shades
 
@@ -160,13 +161,6 @@ lemma Knot.cover (k : x.Knot) (m : A.Minimal)
     (sep : ∀ i j, line A.n (f i) = line A.n (f j) → i = j) :
     x.Bar (∏ i, A.rib (f i)) (fun s => ∃ i, line A.n s.1 = line A.n (f i)) :=
   Bar.product _ _ (fun _ => k.bar m _) fun _ _ _ a b => sep _ _ (a.symm.trans b)
-
-lemma Knot.complete (k : x.Knot) (m : A.Minimal)
-    {ι : Type*} [Fintype ι] (f : ι → Kq q)
-    (sep : ∀ i j, line A.n (f i) = line A.n (f j) → i = j)
-    (cov : ∀ g, ∃ i, line A.n g = line A.n (f i)) :
-    x.R * ⌜∏ i, A.rib (f i)⌝ = x.R * ⌜A.z⌝ :=
-  (k.cover m f sep).eq x.z_bar (fun _ => iff_true_intro (cov _))
 
 end Point
 end Page

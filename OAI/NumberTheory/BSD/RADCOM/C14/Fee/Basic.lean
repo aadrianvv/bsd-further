@@ -63,11 +63,6 @@ section
 variable [W.Metric] {x y : W.G.Back.NFlag}
 
 omit [BackAPI] in
-theorem RegularF.feeF_nonneg (hx : W.RegularF A x) (a : W.Register A) (ht : 0 < T) :
-    0 ≤ W.feeF T A x :=
-  integral_nonneg (fun t => (hx.regular t).fee_nonneg a ht)
-
-omit [BackAPI] in
 theorem FreeF.feeF (hx : W.FreeF A x) (T) : W.feeF T A x = 0 := by
   simp [Coh.feeF, (hx.free _).fee]
 
@@ -102,12 +97,6 @@ theorem StepF.feeF_add (hx : W.StepF A x) (hy : W.StepF A y)
   exact (hh hx).spread_cadd_le (hh hy)
     ⟨fun _ h _ k => Regular.sup h k, fun _ h _ k => Regular.inf h k⟩
     (W.fee_bot ..) (fun _ h _ k => Regular.fee_submod h k a ht)
-
-omit [BackAPI] in
-theorem feeF_shift (W : Coh) [W.Metric] (T A) (x : W.G.Back.NFlag) (t) :
-    W.feeF T A (x.shift t) = W.feeF T A x := by
-  simp_rw [feeF, NFlag.cut_shift]
-  exact integral_sub_right_eq_self (fun r => W.fee T A (x.cut r)) _
 
 theorem Neutral.feeF_smul (a : W.Neutral A) (hx : x.host = W.H A)
     {c : ℝ} (hc : 0 ≤ c) (T) :

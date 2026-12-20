@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.VertAction
@@ -56,14 +57,6 @@ theorem of_whole (h : VertAction z v) (gd : g ≤ z.d)
   rw [Sub.leAt_eye]
   rtrop [((v (z.scalar x)).image U).leak_nonneg U,(stable c cw (by trop)).tiny]
 
-theorem image_eq (s : ScalarStableFor z v g U)
-    (h : VertAction z v) (gd : g ≤ z.d)
-    {c : z.k.K} (m : g.Mod (z.price (z.scalar c))) (p : c ≠ 0) :
-    (v (z.scalar c)).image U ≡ₐ[g] U := by
-  refine (s c m).eq_of_approx_dim ?_
-  rw [(h.scalar_bijective (by trop) p).1.dim_image]
-  trop
-
 theorem pow (s : ScalarStableFor z v g U)
     {p : HPrime} {e : ℤˢ} (m : g.Mod (z.fare p e)) :
     (v (z.powMat p e)).image U ⊆ₐ[g] U := by
@@ -102,28 +95,6 @@ theorem slice_inf (s : ScalarStableFor z v g U)
 end ScalarStableFor
 
 namespace StableFor
-
-theorem vert_image (s : StableFor z P v g U)
-    (h : RadialAction z P v) (gd : g ≤ z.d) {A} (a : z.Cheap A) :
-    StableFor z P v g ((v A).image U) :=
-  ⟨s.split.image (h.comm a),s.scalar.vert_image h.toVertAction gd a⟩
-
-theorem vert_preimage (s : StableFor z P v g U)
-    (h : RadialAction z P v) (gd : g ≤ z.d) {A} (a : z.Cheap A) :
-    StableFor z P v g ((v A).preimage U) :=
-  ⟨s.split.preimage (h.comm a),s.scalar.vert_preimage h.toVertAction gd a⟩
-
-theorem slice_image (s : StableFor z P v g U)
-    (h : RadialAction z P v) (gd : g ≤ z.d) {a b}
-    (on : P.On a b) (x y : ℝˢ) :
-    StableFor z P v g ((P.slice x y).image U) :=
-  ⟨s.split.slice on x y,s.scalar.slice_image h gd x y⟩
-
-theorem slice_inf (s : StableFor z P v g U)
-    (h : RadialAction z P v) (gd : g ≤ z.d) {a b}
-    (on : P.On a b) (x y : ℝˢ) :
-    StableFor z P v g (U ⊓ (P.slice x y).range) :=
-  s.inf (by simpa using top.slice_image h gd on x y)
 
 end StableFor
 end OAI.NumberTheory.RankCircuits.Square

@@ -102,12 +102,6 @@ instance : F.inverse.IsEquiv := inferInstanceAs F.inverseData.lift.IsEquiv
   | single Y V v => exact F.isId_compare.cut F.inverseData.respects_compare (by wt) v
   | sup _ _ h k => rw [cut_sup, cut_sup, h, k]
 
-@[simp] theorem inverse_cut (U) : F.inverse.cut (F.cut U) = U := by
-  induction U using Cut.induction_sup with
-  | single X U u =>
-    rwₒ [← F.cut_inj (F.dom_all X), cut_inverse]
-  | sup _ _ h k => rw [cut_sup, cut_sup, h, k]
-
 instance [C.Reg] [D.Reg] [F.StrictSub] : F.inverse.StrictSub where
   incl _ _ _ _ _ :=
     F.arr_bijective.injective (by rwₒ [arr_inverse, arr_incl, ob_inverse, cut_inverse])
@@ -135,12 +129,6 @@ theorem split_inverse (X Y) :
     F.split (F.inverse.ob X) (F.inverse.ob Y) ⊚ F.arr (F.inverse.split X Y) = (X * Y).id :=
   (F.isId_compare.split F.inverseData.monoidal_compare (X := X) (Y := Y)
     (by wt) (by wt)).trans (D.idMap.split_id (by wt) (by wt))
-
-theorem inverse_unit : F.inverse.unit ⊚ F.inverse.arr F.unit = 1 := by
-  apply F.arr_bijective.injective
-  rwₒ [arr_comp, arr_inverse, ← id_one, arr_id]
-  apply F.iso_unit.mono.cancel (by wt) (by wt)
-  rwₒ [← comp_assoc, unit_inverse, ← id_one, id_comp, comp_id]
 
 instance [F.StrictMul] : F.inverse.StrictMul where
   unit_one := by

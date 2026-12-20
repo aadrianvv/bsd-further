@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Algebra.BigOperators.Pi
@@ -137,9 +138,6 @@ def fixed (Q : Subgroup G) : AddSubgroup A where
   zero_mem' := fun _ _ ↦ map_zero _
   add_mem' ha hb g h := by rw [map_add,ha g h,hb g h]
   neg_mem' ha g h := by rw [map_neg,ha g h]
-
-lemma mem_fixed (Q : Subgroup G) (a : A) :
-    a ∈ r.fixed Q ↔ ∀ g ∈ Q, r g a = a := .rfl
 
 def delta (g : G) : A →+ A := r g - .id _
 lemma delta_apply (g : G) (a : A) : r.delta g a = r g a - a := rfl

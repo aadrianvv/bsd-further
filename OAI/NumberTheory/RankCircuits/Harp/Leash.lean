@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -31,9 +32,6 @@ theorem power_notch_step {i} (hi : i < tiltEnd) :
     checkPower (notch (i+1)) = checkPower (notch i) + checkPower (notch i) := by
   rw [power_notch hi.le,power_notch (by standardize with hi; omega)]
   standardize; rw [pow_succ]; simp; omega
-
-theorem power_notch_zero : checkPower (notch 0) = 1 := by
-  rw [power_notch (by standardize; omega)]; standardize; simp
 
 theorem mod_checkPower (i) : heightS.Mod (checkPower i) := by trop [checkPower_bound i]
 

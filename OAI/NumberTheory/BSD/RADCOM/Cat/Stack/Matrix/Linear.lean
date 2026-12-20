@@ -21,23 +21,10 @@ variable {C : Sheet} {W : C.Ob} {ι κ ρ τ : Type*}
     [Finite ι] [Finite κ] [Finite ρ] [Finite τ]
     {K : Type*} [Field K]
 
-namespace Stack
-variable [C.Linear K] (s : C.Stack ι) (t : C.Stack κ) (a : K)
-
-end Stack
-
 namespace Ob
 open Arr
 variable (W)
 variable (f : ρ → ι) (g : τ → κ)
-
-theorem sel_opCol (p : ι → W.End) :
-    W.sel f ⊚ W.opCol p = W.opCol (p ∘ f) :=
-  W.sel_lift f W _
-
-theorem opRow_scatter (p : ι → W.End) :
-    W.opRow p ⊚ W.scatter f = W.opRow (p ∘ f) :=
-  W.desc_scatter f W _
 
 section
 variable (M : Matrix ι κ W.End)
@@ -54,11 +41,6 @@ theorem opMat_scatter :
   rw [W.eq_opMat_iff _ ⟨rfl,rfl⟩]
   intro i j
   rw [comp_assoc, scatter_inc, pr_opMat_inc]
-  rfl
-
-theorem opMat_submatrix :
-    W.opMat (M.submatrix f g) = W.sel f ⊚ W.opMat M ⊚ W.scatter g := by
-  rw [opMat_scatter, sel_opMat]
   rfl
 
 end

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.ResTest
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Basic
@@ -45,10 +46,6 @@ theorem Sq.map_ker (h : Sq a b f g) (i : f.Iso) (m : g.Mono) :
 
 variable [C.Length]
 
-theorem Sq.len_le (h : Sq a b f g) (m : f.Mono) : len a.ker ≤ len b.ker := by
-  rw [← m.len_map (by rw [h.top.1]; wt : a.ker ≤ _)]
-  exact len_mono h.map_ker_le
-
 theorem Sq.len_eq (h : Sq a b f g) (i : f.Iso) (m : g.Mono) :
     len a.ker = len b.ker := by
   rw [← h.map_ker i m, i.mono.len_map (by rw [h.top.1]; wt)]
@@ -88,11 +85,6 @@ theorem Laws.d_resHom (h : W.Laws D) {p : Wall ℤ} (hp : D.Step p) (hA : D.Vali
   on hF := h.typed.d hF hA hp
   comm hF hG e := (h.res_d hF hG e hA hp).symm
 
-theorem Laws.mark_resHom (h : W.Laws D) {H t} (hH : D.Allows H)
-    (ht : t ∈ T.H H) (hA : D.Valid A) :
-    ResHom D.Node W A W (A + H) (fun F => W.mark F H A t) where
-  on hF := h.typed.mark hF hA hH ht
-  comm hF hG e := (h.res_mark hF hG e hA hH ht).symm
 end
 
 end Grid
@@ -102,10 +94,6 @@ open Grid ResSq
 namespace ResTest
 
 variable {τ : ResTest}
-
-theorem Valid.mono {e : Face → Prop} (h : τ.Valid d) (g : ∀ ⦃F⦄, d F → e F) :
-    τ.Valid e :=
-  ⟨fun i => g (h.src i), fun j => g (h.tgt j), @h.refines⟩
 
 theorem Valid.freeze {e : Face → Prop} {F : Face} (h : τ.Valid d)
     (g : ∀ ⦃G⦄, d G → e (F ∪ G)) :
@@ -186,12 +174,6 @@ theorem naturalitySq (h : τ.Valid d) (hf : ResHom d W A V B f) :
   ⟨by wt, by wt, h.matrix_naturality hf⟩
 
 variable [C.Length]
-
-theorem len_le (h : τ.Valid d) (hf : ResHom d W A V B f)
-    (m : ∀ ⦃F⦄, d F → (f F).Mono) :
-    τ.len W A ≤ τ.len V B :=
-  (h.naturalitySq hf).len_le <|
-    Stack.mono_diag _ _ (fun i => hf.on (h.src i)) (fun i => m (h.src i))
 
 theorem len_eq (h : τ.Valid d) (hf : ResHom d W A V B f)
     (i : ∀ ⦃F⦄, d F → (f F).Iso) :

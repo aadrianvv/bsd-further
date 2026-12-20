@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Pass
@@ -69,14 +70,6 @@ lemma Tuned.draft_wheel_mul (hd : b.Tuned d) (hG : G.Mod (Q 1000000))
       ← hd.mul (T.mul Ni) (vol_volExtra.pass p m),
       ← hd.mul (Nj.mul T) (vol_volExtra.pass p m),
       shift_slide hx hmEE]
-
-lemma Tuned.draft_wheel (hd : b.Tuned d) (hG : G.Mod (Q 1000000))
-    (hx : hpOrth p x) (hm : m ≤ volLong)
-    (ht : (t:ℝˢ) ≼ₐ[pasFuel] Igneous.shearBase) :
-    Draft (b.shift p (iconst S t))
-      (b.wheel d x (hpNode p))
-      (b.wheel d x (hpNode p + iconst S t)) := by
-  simpa only [one_smul] using hd.draft_wheel_mul hG hx hm ht 1 (by push_cast; trop)
 
 end Board
 end OAI.NumberTheory.RankCircuits.Pas

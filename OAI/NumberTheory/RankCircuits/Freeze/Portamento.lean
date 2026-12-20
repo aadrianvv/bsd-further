@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Lobe
@@ -55,12 +56,6 @@ theorem below : BelowPrice (fun p => R.ear side (std p)) x
   have b := h.price tr n.toGlint j (ns_std p)
   rw [HPanel.price_std,Scale.res_std] at b
   exact b.le
-
-theorem calibrated (hx : x ≠ 0) :
-    HCalibrated (R.ear side) (std x)
-      (z.rowQuery (R.lane side) (pound c v) T η) :=
-  (Mine.calibrated_of_slope (h.mirror side).mirror hx (h.below tr n j)
-     (h.slope tr n j hx)).extend (h.mirror side) hx (fun _ b => (h.price tr n.toGlint j b).le)
 
 theorem burst (hx : x ≠ 0) (p) :
     Mine.Burst (R.ear side (std p)) (p.price x)

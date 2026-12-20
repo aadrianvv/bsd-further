@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Lock.Ready
@@ -68,9 +69,6 @@ structure Tower (C : P.Cabinet) (μ : P.Mask) (x : State W) (d : ℝ) : Prop whe
   below {y : State W} : x.Below d y → Ready C μ y d
 
 namespace Tower
-
-theorem ready (t : Tower C μ x d) : Ready C μ x d :=
-  t.below (x.below_refl.mono t.nn)
 
 end Tower
 

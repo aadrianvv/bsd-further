@@ -106,10 +106,6 @@ lemma pow (h : Anchor f) (n : ℕ) : Anchor (fun s ↦ f s ^ n) := by
   | zero => simpa using one
   | succ n ih => simpa only [pow_succ] using ih.mul h
 
-lemma ne (h : Anchor f) {s : ℂ} (hs : s.re = 3/2) : f s ≠ 0 :=
-  let ⟨_,i⟩ := h
-  norm_pos_iff.mp ((Real.exp_pos _).trans_le (i _ hs))
-
 end Anchor
 
 lemma gamma_line {s : ℂ} (hs : s.re = 3/2) :

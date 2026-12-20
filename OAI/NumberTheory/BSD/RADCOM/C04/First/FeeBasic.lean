@@ -38,9 +38,6 @@ lemma fee_submod :
 lemma fee_sup_le : fee U T (fun i => x i ⊔ x' i) ≤ fee U T x + fee U T x' :=
   le_add_self.trans (fee_submod U x x')
 
-lemma fee_inf_le : fee U T (fun i => x i ⊓ x' i) ≤ fee U T x + fee U T x' :=
-  le_self_add.trans (fee_submod U x x')
-
 end
 
 variable (r : ∀ i, Arrow ((T i).arith (d i) w) ((T i).arith (e i) u))
@@ -63,10 +60,5 @@ lemma fee_map (h : ∀ᶠ i in U, (r i).Mono) :
     fee U T (fun i => (r i).map (x i)) = fee U T x := by
   refine le_antisymm (fee_map_le U r x) (le_trans ?_ (fee_comap_le U r _))
   exact (fee_congr (h.mono fun _ hi => (hi.comap_map _).symm)).le
-
-lemma fee_comap (h : ∀ᶠ i in U, (r i).Epi) :
-    fee U T (fun i => (r i).comap (y i)) = fee U T y := by
-  refine le_antisymm (fee_comap_le U r y) (le_trans ?_ (fee_map_le U r _))
-  exact (fee_congr (h.mono fun _ hi => (hi.map_comap _).symm)).le
 
 end OAI.NumberTheory.BSD.RADCOM.First

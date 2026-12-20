@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.Stamp
@@ -44,7 +45,5 @@ theorem hiSlot_eq :
   stampSlot_eq (by trop)
 
 attribute [trop_trigger HB.a, trop_trigger HB.ell, trop_trigger Slot.t] hiSlot_eq
-
-theorem good_hi : hiSlot.Good (QS 10000000) := by trop
 
 end OAI.NumberTheory.RankCircuits.Igneous

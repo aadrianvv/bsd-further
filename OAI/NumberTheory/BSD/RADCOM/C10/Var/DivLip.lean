@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Var.DivBasic
@@ -135,10 +136,6 @@ lemma HasDivAt.smul (h : HasDivAt F t x) (r : ℝ) :
 lemma HasDivAt.neg (h : HasDivAt F t x) : HasDivAt (fun y => -F y) (-t) x := by
   simpa using h.smul (-1)
 
-lemma HasDivAt.sub (h : HasDivAt F t x) (k : HasDivAt G u x) :
-    HasDivAt (fun y => F y - G y) (t - u) x := by
-  simp only [sub_eq_add_neg]; exact h.add k.neg
-
 lemma HasDivAt.sum {ι : Type*} {s : Finset ι} {F : ι → E → E} {c : ι → ℝ}
     (h : ∀ i ∈ s, HasDivAt (F i) (c i) x) :
     HasDivAt (fun y => ∑ i ∈ s, F i y) (∑ i ∈ s, c i) x := by
@@ -149,9 +146,6 @@ lemma HasDivAt.sum {ι : Type*} {s : Finset ι} {F : ι → E → E} {c : ι →
     simp only [Finset.sum_insert hi]
     exact HasDivAt.add (h _ (by simp)) (ih fun j hj => h _ (by simp [hj]))
 
-lemma HasDivAt.congr (h : HasDivAt F t x) (he : F =ᶠ[𝓝 x] G) :
-    HasDivAt G t x :=
-  ⟨h.1.congr_of_eventuallyEq he.symm, by rw [← he.fderiv_eq, h.2]⟩
 end
 
 lemma HasDivAt.rankOne {x : E} {L : E →L[ℝ] ℝ} (h : HasFDerivAt c L x) (v : E) :

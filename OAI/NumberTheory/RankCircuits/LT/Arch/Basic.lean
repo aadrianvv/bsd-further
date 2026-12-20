@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
@@ -83,14 +84,6 @@ def onPos (α : GL2 ℝ → ℂ) (g : GL2 ℝ) : ℂ :=
 end Arch
 
 namespace Knob
-
-/-- Unnormalized real kernel: sum of even and odd parts. -/
-def realKernel (h : Knob) : GL2 ℝ → ℂ :=
-  recipe h h.realEven (onPos (fun _ ↦ 1)) + recipe h h.realOdd (onPos spin)
-
-/-- Unnormalized complex kernel. -/
-def complexKernel (h : Knob) : GL2 ℂ → ℂ :=
-  recipe h h.complexEven (fun _ ↦ 1)
 
 /-- Desired total mass after normalization (not the target eigenvalue). -/
 def mass (h : Knob) : ℝ := ∫ t, Real.exp (-t / 2) * h.curve t

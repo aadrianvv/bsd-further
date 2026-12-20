@@ -59,10 +59,6 @@ variable {M p} {V A F : Pen T D.C} {ta tw : ℚ} (h : Panel M V p ta tw A F)
 
 include h
 
-lemma tail_sub : tail p ta tw ⊆ A.dom := by
-  rw [h.core.dom]
-  exact mixedDom.mono_free (Finset.empty_subset _)
-
 include ha hw
 
 lemma diag_mem : (marks p).diag a w ∈ A.dom :=
@@ -75,11 +71,6 @@ lemma diag_mem_full : (marks p).diag a w ∈ F.dom :=
 
 lemma center_mem (t) : (marks p).center a w t ∈ F.dom :=
   h.ambient.both.mem (h.ambient.marks.center_mem ha hw t)
-
-lemma add_diag_mem {u : HMat ℕ} (hu : u.Width {va}) :
-    u + (marks p).diag a w ∈ A.dom := by
-  rw [add_comm]
-  exact h.core.mem (mixedDom.add_free (h.core.mixed (h.diag_mem ha hw)) h.core.disjoint hu)
 
 lemma add_diag_obj {u : HMat ℕ} (hu : u.Width {va}) :
     A.obj (u + (marks p).diag a w) =

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Many
 
@@ -61,7 +62,6 @@ def va : ℕ := 6
 @[simp] theorem ξ_ne_va (n : ℕ) : ξ n ≠ va := by unfold ξ va; omega
 @[simp] theorem μ_ne_va (l : Lane a) (r : Fin 4) : μ l r ≠ va := by unfold μ va; omega
 
-@[simp] theorem va_ne_ξ (n : ℕ) : va ≠ ξ n := (ξ_ne_va _).symm
 @[simp] theorem va_ne_μ (l : Lane a) (r : Fin 4) : va ≠ μ l r := (μ_ne_va _ _).symm
 
 variable (p : Fin d → Post a)
@@ -126,11 +126,8 @@ open C13
 
 def marks : Marks d := ⟨y, fun j => (p j).z, va, fun j => μ (p j).lane⟩
 
-theorem marks_Y : (marks p).Y = y := rfl
-theorem marks_Z : (marks p).Z = fun j => (p j).z := rfl
 theorem marks_vl : (marks p).vl = va := rfl
 theorem marks_mu : (marks p).mu = fun j => μ (p j).lane := rfl
-theorem marks_vr : (marks p).vr = fun j => (p j).u := rfl
 theorem marks_Ys : (marks p).Ys = Y d := rfl
 theorem marks_Zs : (marks p).Zs = (frames p).mark := (frames_mark p).symm
 

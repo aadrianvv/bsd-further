@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.FA.Bay
@@ -26,10 +27,6 @@ lemma fee_submod (hx : B.cost x ≠ ⊤) (hy : B.cost y ≠ ⊤) :
   exact ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hx, hy⟩) (B.good.submod ..)
 
 lemma fee_eq_zero (hx : B.cost x = 0) : B.fee x = 0 := by simp [fee, hx]
-
-lemma fee_inf (hx : B.cost x ≠ ⊤) (hy : B.cost y ≠ ⊤) :
-    B.fee (x ⊓ y) ≤ B.fee x + B.fee y :=
-  (le_add_of_nonneg_right (B.fee_nonneg _)).trans (fee_submod hx hy)
 
 lemma fee_sup (hx : B.cost x ≠ ⊤) (hy : B.cost y ≠ ⊤) :
     B.fee (x ⊔ y) ≤ B.fee x + B.fee y :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.NMarker
@@ -35,9 +36,5 @@ abbrev vertex (i : SlotV) : Pen T W.C :=
 tensor product of vertical slot and horizontal literal objects. -/
 abbrev slot (B : Box) (w : ℝ) : Pen T W.C :=
   v.vertex z (.slot B w)
-
-theorem joint_supp : (v.joint z).supp = v.y ∪ z := rfl
-theorem vertex_supp (i) : (v.vertex z i).supp = v.y ∪ z := rfl
-theorem slot_supp (B w) : (v.slot z B w).supp = v.y ∪ z := rfl
 
 end OAI.NumberTheory.BSD.RADCOM.VMark

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Grid.Matrix
@@ -54,7 +55,5 @@ theorem hm_injective : Function.Injective (hm (I := I) (R := R)) := by
 
 @[simp] theorem hm_one : hm (1 : HGL I R) = 1 := by standardize; rfl
 theorem hm_mul (x y : HGL I R) : hm (x*y) = hm x * hm y := by standardize; rfl
-
-example : Legal (fun (I : Obj.{0}) [HIdx I] (x : HGL I R) => hm (x⁻¹*x)) := by legal
 
 end OAI.NumberTheory.RankCircuits.NSA

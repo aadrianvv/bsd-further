@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Align
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Slice
@@ -108,16 +109,6 @@ theorem of_epi (h : Align l s n u) (d : Near U t v)
   obtain ⟨_, _, k⟩ := d.exists_align c
   exact k.links (.refl _) (.of_epi (h.arr k o r hf) hg epi)
 
-theorem of_mono (h : Align m t p v) (d : Near U s u)
-    (o : ∀ᶠ i in (U : Filter ι), (s i).Over (t i) (j i) (f i))
-    (r : ∀ᶠ i in (U : Filter ι), (u i).Over (v i) (j i) (g i))
-    (hf : l.Arr m f a) (hg : n.Arr p g a) (mono : a.Mono) :
-    Align l s n u := by
-  have c : Compat l s := ⟨d.src,
-    (o.and hf.host).mono fun _ e => e.2.src.symm.trans e.1.obj.src⟩
-  obtain ⟨_, _, k⟩ := d.exists_align c
-  exact k.links (.refl _) (.of_mono (k.arr h o r hf) hg mono)
-
 theorem image (h : Align l s m t)
     (o : ∀ᶠ i in (U : Filter ι), (s i).Over (u i) (j i) (f i))
     (r : ∀ᶠ i in (U : Filter ι), (t i).Over (v i) (j i) (g i))
@@ -147,22 +138,6 @@ theorem post {y : D.Ob} (h : Align l s m t)
     (hl : a :ₒ l.tgt ⟶ y) (hm : a :ₒ m.tgt ⟶ y) (i : a.Iso) :
     Align (l.post hl i) s (m.post hm i) t :=
   h.relink (l.arr_post hl i) (m.arr_post hm i)
-
-theorem postHost (h : Align l s m t)
-    (src : ∀ᶠ i in (U : Filter ι), (j i).src = (s i).host)
-    (mono : ∀ᶠ i in (U : Filter ι), (j i).Mono) :
-    Align l (fun i => (s i).postHost (j i)) m (fun i => (t i).postHost (j i)) := by
-  refine h.image (j := j) (g := fun i => (m.src i).id) ?_ ?_ (.of_forall fun _ => Ob.iso_id _)
-    (.of_forall fun _ => Ob.iso_id _)
-    (.of_forall fun _ => (Slice.hi_postHost ..).symm)
-    (.of_forall fun _ => (Slice.hi_postHost ..).symm) (.id l) (by
-      rw [h.eq]; exact .id m)
-  · filter_upwards [h.src.eq,h.near.src,src,mono] with i e v s m
-    rw [e]
-    exact v.over_postHost s m
-  · filter_upwards [h.tgt.eq,h.near.tgt,h.near.host,src,mono] with i e v d s m
-    rw [e]
-    exact v.over_postHost (s.trans d) m
 
 /-! ## Graph test -/
 
@@ -236,29 +211,6 @@ theorem flatten {s' t' : ∀ i, (C i).Slice} {z : D.Slice}
     apply d.congr
     filter_upwards [hs,ht] with i f g
     rw [(f.plus g).push, f.host]
-
-theorem of_slices {z : D.Slice} (a : l.Slices m s z) (b : l.Slices n t z) :
-    Align m s n t := by
-  have cl : Compat l (fun i => (l.src i).whole) :=
-    ⟨.of_forall fun _ => by wt, .of_forall fun _ => rfl⟩
-  refine (refl cl).flatten ?_ ?_ a b
-  · filter_upwards [a.src_host, a.src] with i e v
-    rw [e]
-    exact v.whole_flatten
-  · filter_upwards [b.src_host, b.src] with i e v
-    rw [e]
-    exact v.whole_flatten
-
-theorem slices [F.Total] {z : D.Slice}
-    (h : Align m s n t) (a : l.Slices m s z) :
-    l.Slices n t z := by
-  have src := (a.src_host.and h.near.host).mono fun _ e => e.1.trans e.2
-  obtain ⟨z', g⟩ := l.exists_slices n h.tgt.valid src h.tgt.eq
-  have lo : z.lo = z'.lo := dist_eq_zero.mp (tendsto_nhds_unique (a.lo.dist g.lo) h.near.lo)
-  have hi : z.hi = z'.hi := dist_eq_zero.mp (tendsto_nhds_unique (a.hi.dist g.hi) h.near.hi)
-  obtain ⟨p, _, b⟩ := l.exists_slices_of h.tgt.valid a.tgt src a.tgt_host
-    (by rw [lo]; exact g.lo) (by rw [hi]; exact g.hi)
-  exact b.links (.refl l) ((of_slices a b).unique h)
 
 end Align
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Endpt

@@ -99,12 +99,6 @@ theorem divisible (h : ∃ d : ℤ, x - y = 2 ^ n * d) : Near n x y :=
 @[refl] theorem refl (x : ℚ) : Near n x x :=
   small (by rw [sub_self, abs_zero]; positivity)
 
-theorem symm (h : Near n x y) : Near n y x := by
-  obtain ⟨d, hd⟩ := h
-  use -d
-  rw [Int.cast_neg, show y - x - 2 ^ n * -(d : ℚ) = -(x - y - 2 ^ n * d) by ring, abs_neg]
-  exact hd
-
 theorem add_right (h : Near n x y) (z : ℚ) : Near n (x + z) (y + z) := by
   unfold Near
   rw [add_sub_add_right_eq_sub]

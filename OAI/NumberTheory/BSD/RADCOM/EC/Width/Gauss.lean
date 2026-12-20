@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Rotation
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.GroupSpace
@@ -83,11 +84,6 @@ theorem additive : i.hom.Additive := fun R P Q => proj_add (i.map (algebraMap A 
 theorem hom_comp_hom {Y : Space A} (f : Y ⟶ aux.X A) :
     (f ≫ i.hom) ≫ i.hom = -f := by simp [Category.assoc]
 
-@[simp] theorem neg_hom : (-i).hom = -i.hom := by
-  apply Hom.ext
-  intro R x
-  simp
-
 end
 
 section
@@ -104,17 +100,6 @@ variable (P : aux.Point F)
 
 @[simp] theorem toProj_point : (j.point P).toProj = j.proj P.toProj :=
   toProj_project_symm _
-
-@[simp] theorem point_affine (x y : F) (h : aux.On x y) :
-    j.point (aux.affine x y h) = aux.affine _ _ (j.on h) := by
-  apply Point.toProj_injective
-  simp
-
-@[simp] theorem x_point : (j.point P).x = -P.x := by
-  induction P using aux.cases (F := F) <;> simp
-
-@[simp] theorem y_point : (j.point P).y = j.val * P.y := by
-  induction P using aux.cases (F := F) <;> simp
 
 @[simp] theorem neg_point : (-j).point P = -(j.point P) := by
   apply Point.toProj_injective

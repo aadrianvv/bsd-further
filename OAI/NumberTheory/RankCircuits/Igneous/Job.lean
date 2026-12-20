@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import Mathlib.Analysis.Complex.ExponentialBounds
 public import OAI.NumberTheory.RankCircuits.EC.Atlas
@@ -82,6 +83,4 @@ theorem master_pos : 0 < master E := by
     log_gap_lt (master_pos E) (by trop) ?_ ?_ ?_⟩ <;>
     simp only [log_master, log_expJ, Nat.reduceAdd] <;> trop
 
-example : pencilWidth < master E := by trop
-example : (master E)^4 < expJ 8 := by trop
 end OAI.NumberTheory.RankCircuits.Igneous

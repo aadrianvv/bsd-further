@@ -160,19 +160,6 @@ lemma P_tr_le (hb : Φ.Code A b) (hp : p.Nonneg) (hc : ∀ i, Φ.Code A (p.tgt i
   simpa [hb.neutral.tr_bot Φ] using
     (hb.neutral.code_bot Φ).P_tr_Icc hb bot_le hp hc z t
 
-lemma P_tr_ge (ha : Φ.Code A a) (hp : p.Nonneg) (hc : ∀ i, Φ.Code A (p.tgt i))
-    (z : Z G) (t : ℝ) :
-    ((W.D A).restrict (Φ.tr A a z ≤ ·)).P (Φ.trPens A p z) (z.R * t) =
-      z.R * ((W.D A).restrict (a ≤ ·)).P p t := by
-  have := ha.P_tr_Icc (ha.neutral.code_full Φ) ha.le hp hc z t
-  rwa [ha.neutral.tr_full Φ, Coh.restrict_Icc_full, Coh.restrict_Icc_full] at this
-
-
-lemma cap_tr (hx : Φ.Code A x) (z : Z G) (t : ℝ) :
-    W.cap A (Φ.tr A x z) (z.R * t) = z.R * W.cap A x t := by
-  simpa only [Coh.cap,Deg.cap_eq_P,Φ.trPens_empty] using
-    hx.P_tr_le Pens.empty_nonneg (by simp) z t
-
 lemma H_tr_Icc (ha : Φ.Code A a) (hb : Φ.Code A b) (hab : a ≤ b)
     (z : Z G) (t : ℝ) :
     ((W.D A).restrict (· ∈ Icc (Φ.tr A a z) (Φ.tr A b z))).H (z.R * t) =
@@ -184,12 +171,6 @@ lemma H_tr_le (hb : Φ.Code A b) (z : Z G) (t : ℝ) :
     ((W.D A).restrict (· ≤ Φ.tr A b z)).H (z.R * t) =
       z.R * ((W.D A).restrict (· ≤ b)).H t := by
   simpa [Φ.trPens_empty] using hb.P_tr_le Pens.empty_nonneg (by simp) z (-t)
-
-lemma H_tr_ge (ha : Φ.Code A a) (z : Z G) (t : ℝ) :
-    ((W.D A).restrict (Φ.tr A a z ≤ ·)).H (z.R * t) =
-      z.R * ((W.D A).restrict (a ≤ ·)).H t := by
-  simpa [Φ.trPens_empty] using ha.P_tr_ge Pens.empty_nonneg (by simp) z (-t)
-
 
 lemma popt_tr_Icc (ha : Φ.Code A a) (hb : Φ.Code A b) (hab : a ≤ b)
     (hp : p.Nonneg) (hc : ∀ i, Φ.Code A (p.tgt i)) (hx : Φ.Code A x)

@@ -47,10 +47,6 @@ theorem Slot.Awake.reads {s : Slot z} (h : s.Awake) :
 
 theorem Tok.Active.awake (h : t.Active) : t.slot.Awake := ⟨_,h,rfl⟩
 
-theorem Tok.Active.rate_le (h : t.Active) : t.slot.rate ω ≤ z.G.res t.size :=
-  (h.awake.reads ω).le (reads_const h.size) (Stage.sound_single h.awake).on
-    fun w hw => by rw [iconst_apply]; exact (Tok.rate_margin _ hw).2
-
 namespace Stage
 
 @[internal] def rateRead (c : Stage z) : Oracle.Read :=

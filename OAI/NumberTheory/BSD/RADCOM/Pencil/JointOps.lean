@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.ProdDefs
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Pull
@@ -58,9 +59,6 @@ lemma Joint.tensR (h : H.Joint F G) (X : C.Ob) :
   map hu hu' hv hv' hs ht := by
     rw [tensR_map, h.map hu hu' hv hv' hs ht, mul_assoc]
     rfl
-
-lemma Product.tensL (h : H.Product F G) (X : C.Ob) :
-    (H.tensL X).Product (F.tensL X) G := ⟨h.toJoint.tensL X, h.dom⟩
 
 lemma Product.tensR (h : H.Product F G) (X : C.Ob) :
     (H.tensR X).Product F (G.tensR X) := ⟨h.toJoint.tensR X, h.dom⟩

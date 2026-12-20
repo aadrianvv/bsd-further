@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Score.Reindex
 
@@ -128,10 +129,6 @@ lemma sc_pi {I : Type} [Fintype I] {A : I → Type} [∀ i, Finite (A i)]
   · exact r.2 ⟨j, e⟩
 termination_by Fintype.card I
 decreasing_by exact Fintype.card_subtype_lt (x := i) (· rfl)
-
-lemma sc_power (hs : V.Score s) (T : X → K) (n : ℕ) :
-    P.score (V.pow n) (tsumScore s n) (tpow T n) = n • P.score V s T := by
-  simpa [View.pow, tpow] using! P.sc_pi (fun _ : Fin n => hs) (fun _ => T)
 
 lemma sc_smul (hs : V.Score s) (a : K) (T : X → K) :
     P.score V s (a • T) = C.scalar a + P.score V s T := by

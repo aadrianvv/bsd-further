@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Config.Syntax
@@ -118,10 +119,6 @@ theorem valid_id : (record (K := K) p (@id α)).Valid :=
 
 theorem valid_iff : x.Valid ↔ x.Sep ∧ x.Good :=
   ⟨fun h => ⟨h.sep,h.good⟩,fun h => ⟨h.1,h.2⟩⟩
-
-theorem valid_move_record (q : S.Site) :
-    (x + record p f).Valid ↔ (x + record q f).Valid := by
-  simp [valid_iff, sep_iff]
 
 @[simp] theorem holds_record : (record (K := K) p f).Holds p f :=
   fun _ _ h => h ⟨p, Setoid.ker f⟩ (by simp) rfl
@@ -247,10 +244,6 @@ theorem Holds.shift (h : x.Holds p f) (d) : (shift d x).Holds (Scene.shift d p) 
   fun _ _ hab => h fun r hr he =>
     hab ⟨Scene.shift d r.site, r.eqv⟩ (Multiset.mem_map.mpr ⟨r,hr,rfl⟩) (congrArg (Scene.shift d) he)
 
-theorem Holds.scale (h : x.Holds p f) (d) : (scale d x).Holds (d • p) f :=
-  fun _ _ hab => h fun r hr he =>
-    hab ⟨d • r.site,r.eqv⟩ (Multiset.mem_map.mpr ⟨r,hr,rfl⟩) (congrArg (d • ·) he)
-
 
 variable {t : ℝ} {z : Config S K α}
 
@@ -291,9 +284,5 @@ theorem Mix.good (h : Mix t x y z) (ht : t ∈ Set.Icc 0 1)
   | add _ _ ix iy =>
     rw [good_add] at hx hy ⊢
     exact ⟨ix hx.1 hy.1, iy hx.2 hy.2⟩
-
-theorem Mix.valid (h : Mix t x y z) (ht : t ∈ Set.Icc 0 1)
-    (hx : x.Valid) (hy : y.Valid) : z.Valid :=
-  ⟨fun _ _ hab => hx.sep (h.same.2.mpr hab), h.good ht hx.good hy.good⟩
 
 end OAI.NumberTheory.RankCircuits.Config

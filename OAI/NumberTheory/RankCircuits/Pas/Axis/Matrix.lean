@@ -95,14 +95,6 @@ lemma infM_mul (M N : Matrix A A R) :
     x.infM (M*N) = x.infM M * x.infM N :=
   x.vary_mul _ _ (free_const N)
 
-/-- Bundled inflation by a constant matrix. -/
-def infHom [DecidableEq S] [DecidableEq A] : Matrix A A R →+* Matrix S S R where
-  toFun := x.infM
-  map_one' := x.vary_one
-  map_zero' := x.vary_zero
-  map_add' _ _ := x.vary_add _ _
-  map_mul' := x.infM_mul
-
 variable [Fintype B] {x} {y : Port S B}
 
 /--

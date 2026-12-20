@@ -34,49 +34,13 @@ the inner spaces coincide. Also a coisometry or isometry leg
 
 variable {A : QMat ι κ} {B : QMat κ η}
 
-theorem pinv_mul_of_rowProj_eq (he : A.rowProj = B.colProj) :
-    (A * B).pinv = B.pinv * A.pinv := by
-  have ha : A * B * (B.pinv * A.pinv) = A.colProj := by
-    rw [← mul_assoc, mul_assoc A, mul_pinv_self, ← he, mul_rowProj, mul_pinv_self]
-  have hb : B.pinv * A.pinv * (A * B) = B.rowProj := by
-    rw [mul_assoc, ← mul_assoc A.pinv, pinv_mul_self, he, colProj_mul, pinv_mul_self]
-  exact IsPinv.pinv_eq
-    ⟨by rw [ha, ← mul_assoc, colProj_mul],
-      by rw [hb, ← mul_assoc, rowProj_mul_pinv],
-      by rw [ha, adj_colProj],
-      by rw [hb, adj_rowProj]⟩
-
 end Product
 
 section Gram
 
 variable (A : QMat ι κ)
 
-theorem pinv_adj_mul_self : (A.adj * A).pinv = A.pinv * A.pinv.adj := by
-  rw [pinv_mul_of_rowProj_eq (rowProj_adj _), pinv_adj]
-
-theorem pinv_mul_adj_self : (A * A.adj).pinv = A.pinv.adj * A.pinv := by
-  rw [pinv_mul_of_rowProj_eq (colProj_adj _).symm, pinv_adj]
-
-theorem pinv_gram_left : (A.adj * A).pinv * A.adj = A.pinv := by
-  rw [pinv_adj_mul_self, mul_assoc, ← adj_mul, mul_pinv_self, adj_colProj, pinv_mul_colProj]
-
-theorem pinv_gram_right : A.adj * (A * A.adj).pinv = A.pinv := by
-  rw [pinv_mul_adj_self, ← mul_assoc, ← adj_mul, pinv_mul_self, adj_rowProj, rowProj_mul_pinv]
-
 variable {A}
-
-theorem IsFullCol.pinv_eq [Finite κ] (h : A.IsFullCol) :
-    A.pinv = (A.adj * A)⁻¹ * A.adj := by
-  have hg : (A.adj * A).IsFullCol := by
-    rwa [← QMat.rowSpace_eq_top, rowSpace_gram, QMat.rowSpace_eq_top]
-  rw [← pinv_eq_inv hg.isUnit, pinv_gram_left]
-
-theorem IsFullRow.pinv_eq [Finite ι] (h : A.IsFullRow) :
-    A.pinv = A.adj * (A * A.adj)⁻¹ := by
-  have hg : (A * A.adj).IsFullRow := by
-    rwa [← QMat.colSpace_eq_top, colSpace_gram, QMat.colSpace_eq_top]
-  rw [← pinv_eq_inv hg.isUnit, pinv_gram_right]
 
 end Gram
 end QMat

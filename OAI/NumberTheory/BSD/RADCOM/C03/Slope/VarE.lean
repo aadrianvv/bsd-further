@@ -63,20 +63,6 @@ theorem VarE_eq {m : ℝ} (h : a.moment = a.mass * m) :
 
 @[simp] theorem VarE_zero : VarE 0 = 0 := by simp [VarE]
 
-@[simp] theorem VarE_one : VarE 1 = 0 := by simp [VarE]
-
-@[simp] theorem VarE_shift (a : SLaw) (t : ℝ) : (a.shift t).VarE = a.VarE := by
-  let m := a.moment / a.mass
-  have hm : a.moment = a.mass * m := a.moment_mul_mass_div
-  have : (a.shift t).moment = (a.shift t).mass * (m+t) := by
-    rw [moment_shift, mass_shift, hm, mul_add]
-  rw [VarE_eq_center this, VarE_eq_center hm, shift_shift,
-    show t + -(m+t) = -m by ring]
-
-@[simp] theorem VarE_dirac (t) : VarE (dirac t) = 0 := by
-  simpa only [shift, one_mul, VarE_one] using VarE_shift 1 t
-
-
 private theorem VarE_mul_infinite (ha : ¬a.Square) (hb : b ≠ 0) :
     (a*b).VarE = a.VarE * b.mass + a.mass * b.VarE := by
   have h : ¬(a*b).Square := fun e => ha (square_left_of_mul e hb)

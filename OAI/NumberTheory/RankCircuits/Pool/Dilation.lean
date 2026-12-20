@@ -33,11 +33,6 @@ theorem nowe (t : G.R) :
   layer s
   exact h.leak _ _
 
-theorem nd₁ :
-    (f.map X).nd₁ (f.map Y) ≤ d * X.nd₁ Y := by
-  simpa only [Flag.nowe,Arena.Pt.d₁,Flag.nd₁,mul_add]
-    using add_le_add (h.nowe X Y 0) (h.nowe Y X 0)
-
 theorem nd_sq :
     (f.map X).nd (f.map Y) ^ 2 ≤ d * X.nd Y ^ 2 :=
   Arena.Pt.d_sq_le_of_owe_le_mul _ _ _ _ h.nonneg

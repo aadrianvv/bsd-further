@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Dense
 
@@ -57,12 +58,6 @@ variable (L M) (φ : A →+* B) (x : X (.self A))
 @[simp] theorem mapAct_zero : (0 : Line X).mapAct φ x = 1 := rfl
 @[simp] theorem mapAct_add : (L+M).mapAct φ x = L.mapAct φ x * M.mapAct φ x := rfl
 @[simp] theorem mapAct_neg : (-L).mapAct φ x = (L.mapAct φ x)⁻¹ := rfl
-@[simp] theorem mapAct_sub : (L-M).mapAct φ x = L.mapAct φ x / M.mapAct φ x :=
-  sub_act _ _ _
-@[simp] theorem mapAct_nsmul (n : ℕ) : (n • L).mapAct φ x = L.mapAct φ x ^ n :=
-  nsmul_act _ _ _
-@[simp] theorem mapAct_zsmul (n : ℤ) : (n • L).mapAct φ x = L.mapAct φ x ^ n :=
-  zsmul_act _ _ _
 @[simp] theorem mapAct_pull (f : Y ⟶ X) (y : Y (.self A)) :
     (L.pull f).mapAct φ y = L.mapAct φ (f y) := rfl
 end

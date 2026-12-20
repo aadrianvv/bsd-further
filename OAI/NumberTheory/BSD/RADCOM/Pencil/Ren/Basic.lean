@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Ren.Defs
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Pull
@@ -35,12 +36,6 @@ lemma renAdd_dom_eq_pull (F : Pen T C) (S f b) :
   rw [mem_renAdd_dom, mem_pull]
   exact and_congr_right fun hu => by rw [hu.on.ren_eq]
 
-lemma All.renAdd {R} (h : F.All R) (S f b) : (F.renAdd S f b).All R :=
-  fun _ hu => h hu.2
-
-lemma All.ren {R} (h : F.All R) (S f) : (F.ren S f).All R :=
-  fun _ hu => h hu.2
-
 variable [T.BasicLaws]
 
 lemma eqOn_renAdd_pull (F : Pen T C) (hf : ∀ i ∈ S, color (f i) = color i) (b) :
@@ -58,14 +53,6 @@ lemma Linear.renAdd [C.Linear KB] (h : F.Linear) (S f b) :
 
 lemma Linear.ren [C.Linear KB] (h : F.Linear) (S f) : (F.ren S f).Linear := by
   simpa using h.renAdd S f 0
-
-lemma Act.renAdd (h : F.Act) (hf : ∀ i ∈ S, color (f i) = color i) (b) :
-    (F.renAdd S f b).Act :=
-  (F.eqOn_renAdd_pull hf b).act_congr (h.pull S (.selectOn hf) b) rfl (F.renAdd_dom_eq_pull ..)
-
-lemma Act.ren (h : F.Act) (hf : ∀ i ∈ S, color (f i) = color i) :
-    (F.ren S f).Act := by
-  simpa using h.renAdd hf 0
 
 lemma Lex.renAdd (h : F.Lex) (hf : ∀ i ∈ S, color (f i) = color i)
     (hm : Set.MapsTo f S F.supp) (b) : (F.renAdd S f b).Lex :=
@@ -97,11 +84,6 @@ lemma EqOn.renAdd (h : F.EqOn G D) (hf : ∀ i ∈ S, color (f i) = color i) (b)
     (by rw [add_sub_add_right_eq_sub]
         exact T.ren_mem_on_at hs (hw.width hu).on (hw.width hv).on hf)
 
-lemma EqOn.ren (h : F.EqOn G D) (hf : ∀ i ∈ S, color (f i) = color i)
-    (hw : Widths S E) (he : ∀ ⦃u⦄, u ∈ E → u.ren f ∈ D) :
-    (F.ren S f).EqOn (G.ren S f) E := by
-  simpa using h.renAdd hf 0 hw (by simpa)
-
 lemma HomOn.renAdd (h : F.HomOn G a D) (hf : ∀ i ∈ S, color (f i) = color i) (b)
     (hw : Widths S E) (he : ∀ ⦃u⦄, u ∈ E → u.ren f + b ∈ D) :
     (F.renAdd S f b).HomOn (G.renAdd S f b) (fun u => a (u.ren f + b)) E where
@@ -110,26 +92,9 @@ lemma HomOn.renAdd (h : F.HomOn G a D) (hf : ∀ i ∈ S, color (f i) = color i)
     (by rw [add_sub_add_right_eq_sub]
         exact T.ren_mem_on_at hs (hw.width hu).on (hw.width hv).on hf)
 
-lemma HomOn.ren (h : F.HomOn G a D) (hf : ∀ i ∈ S, color (f i) = color i)
-    (hw : Widths S E) (he : ∀ ⦃u⦄, u ∈ E → u.ren f ∈ D) :
-    (F.ren S f).HomOn (G.ren S f) (fun u => a (u.ren f)) E := by
-  simpa using h.renAdd hf 0 hw (by simpa)
-
 lemma Hom.renAdd (h : F.Hom G a) (hf : ∀ i ∈ S, color (f i) = color i) (b) :
     (F.renAdd S f b).Hom (G.renAdd S f b) (fun u => a (u.ren f + b)) :=
   HomOn.renAdd h hf b ⟨fun hu => hu.1.1⟩ (fun _ hu => ⟨hu.1.2,hu.2.2⟩)
-
-lemma Hom.ren (h : F.Hom G a) (hf : ∀ i ∈ S, color (f i) = color i) :
-    (F.ren S f).Hom (G.ren S f) (fun u => a (u.ren f)) := by
-  simpa using h.renAdd hf 0
-
-lemma Iso.renAdd (h : F.Iso G a) (hf : ∀ i ∈ S, color (f i) = color i) (b) :
-    (F.renAdd S f b).Iso (G.renAdd S f b) (fun u => a (u.ren f + b)) :=
-  ⟨Hom.renAdd h.toHomOn hf b, fun hu => h.isIso ⟨hu.1.2,hu.2.2⟩⟩
-
-lemma Iso.ren (h : F.Iso G a) (hf : ∀ i ∈ S, color (f i) = color i) :
-    (F.ren S f).Iso (G.ren S f) (fun u => a (u.ren f)) := by
-  simpa using h.renAdd hf 0
 
 end Pen
 end OAI.NumberTheory.BSD.RADCOM

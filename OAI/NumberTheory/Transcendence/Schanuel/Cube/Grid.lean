@@ -197,11 +197,6 @@ lemma core_twice : N r b ≤ 2*core r b := by
   unfold core
   omega
 
-lemma core_pos : 0 < core r b := by
-  have := N_pos r b
-  have := core_twice r b
-  omega
-
 lemma core_L : core r b + L r b = N r b := by
   have := twice_L_le r b
   unfold core; omega

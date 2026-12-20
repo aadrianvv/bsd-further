@@ -16,21 +16,10 @@ namespace OAI.NumberTheory.BSD.RADCOM.Cones
 variable {Λ : Type*} {s s' : Finset ℕ} {p : Pairing Λ}
   {B B' b : Box} {r : Grant Λ} {t : Test} {a : Atom} {e f : Event}
 
-theorem Pairing.Valid.mono {Y Z Y' Z' : Finset ℕ}
-    (h : p.Valid Y Z) (l : Y ⊆ Y') (r : Z ⊆ Z') :
-    p.Valid Y' Z' :=
-  ⟨h.left.trans l, fun i hi => r (h.right i hi), h.inj⟩
-
 namespace Test
 
 theorem Valid.mono (h : t.Valid B s) (hs : s ⊆ s') : t.Valid B s' :=
   ⟨h.sub.trans hs, h.price⟩
-
-theorem Valid.self (h : t.Valid B s) : t.Valid B t.s :=
-  ⟨Finset.Subset.refl _, h.price⟩
-
-@[simp] theorem valid_mk {pr : Price} : Valid ⟨s, pr⟩ B s' ↔ s ⊆ s' ∧ pr.Valid B.band :=
-  ⟨fun h => ⟨h.sub, h.price⟩, fun h => ⟨h.1,h.2⟩⟩
 
 end Test
 
@@ -41,12 +30,6 @@ theorem Valid.mono (h : r.Valid B s) (hs : s' ⊆ s) : r.Valid B s' :=
 
 theorem Valid.mono_box (h : r.Valid B s) (hb : B ≤ B') : r.Valid B' s :=
   ⟨h.sub.trans hb, h.y, h.z⟩
-
-theorem Valid.self (h : r.Valid B s) : r.Valid r.b s :=
-  ⟨le_rfl, h.y, h.z⟩
-
-@[simp] theorem valid_empty : r.Valid B ∅ ↔ r.b ≤ B :=
-  ⟨fun h => h.sub, fun h => ⟨h, by simp, by simp⟩⟩
 
 @[simp] theorem cost_empty (r : Grant Λ) (v : ℝ) : r.cost ∅ v = 0 := by simp [cost]
 
@@ -130,9 +113,6 @@ namespace Event
 theorem Valid.mono (h : e.Valid B s) (hs : s ⊆ s') : e.Valid B s' :=
   fun _ ha => (h _ ha).mono hs
 
-theorem Valid.subset (h : e.Valid B s) (hf : f.vars ⊆ e.vars) : f.Valid B s :=
-  fun _ ha => h _ (hf ha)
-
 @[simp] theorem valid_var : Valid (.var a) B s ↔ a.Valid B s := by simp [Valid]
 @[simp] theorem valid_top : Valid .top B s := by simp [Valid]
 @[simp] theorem valid_bot : Valid .bot B s := by simp [Valid]
@@ -142,19 +122,14 @@ theorem Valid.subset (h : e.Valid B s) (hf : f.vars ⊆ e.vars) : f.Valid B s :=
 @[simp] theorem valid_inf : Valid (.inf e f) B s ↔ e.Valid B s ∧ f.Valid B s := by
   simp [Valid, or_imp, forall_and]
 
-theorem Valid.sup (he : e.Valid B s) (hf : f.Valid B s) : Valid (.sup e f) B s :=
-  valid_sup.mpr ⟨he,hf⟩
 theorem Valid.inf (he : e.Valid B s) (hf : f.Valid B s) : Valid (.inf e f) B s :=
   valid_inf.mpr ⟨he,hf⟩
 
 @[simp] theorem valid_cone : (cone t).Valid B s ↔ t.Valid B s := valid_var
 @[simp] theorem valid_box : (box b).Valid B s ↔ b ≤ B := valid_var
-@[simp] theorem valid_coneConst {p l : ℝ} :
-    (coneConst s' p l).Valid B s ↔ (Test.const s' p l).Valid B s := valid_cone
 
 @[simp] theorem allows_var : Allows (.var a) r ↔ a.Allows r := Iff.rfl
 @[simp] theorem allows_top : Allows .top r := trivial
-@[simp] theorem allows_bot : ¬ Allows .bot r := id
 @[simp] theorem allows_sup : Allows (.sup e f) r ↔ e.Allows r ∨ f.Allows r := Iff.rfl
 @[simp] theorem allows_inf : Allows (.inf e f) r ↔ e.Allows r ∧ f.Allows r := Iff.rfl
 @[simp] theorem allows_cone : (cone t).Allows r ↔ t.Allows r := Iff.rfl

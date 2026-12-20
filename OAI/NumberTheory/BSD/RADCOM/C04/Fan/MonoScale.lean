@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.Rank
 public import OAI.NumberTheory.BSD.RADCOM.Rank.On.MonoScale
@@ -55,21 +56,10 @@ theorem sup_packetMeet (hu : FanStable lo hi a P u) (s d) :
   · rw [← sub_le_sub_iff_left (r' hi'), h'.rank_sup_packetMeet hr'.toIsValOn hu', hf.coscale m,
       h.rank_sup_packetMeet hr hu, hf.coscale hu.mem, mul_assoc]
 
-theorem inf_packetMeet (hu : FanStable lo hi a P u) (s d) :
-    f (u ⊓ packetMeet hi P s d) = f u ⊓ packetMeet hi' P' s d := by
-  rw [← hf.map_packetMeet hr hr' h h' hp]
-  apply hf.inf_of_sup hr hr' hu.mem (h.packetMeet_mem ..)
-  rw [hf.sup_packetMeet hr hr' h h' hp hu, hf.map_packetMeet hr hr' h h' hp]
-
 theorem sup_packet (hu : FanStable lo hi a P u) (i t) :
     f (u ⊔ P i t) = f u ⊔ P' i t := by
   simpa only [h.packetMeet_singleton, h'.packetMeet_singleton] using
     hf.sup_packetMeet hr hr' h h' hp hu {i} (fun _ => t)
-
-theorem inf_packet (hu : FanStable lo hi a P u) (i t) :
-    f (u ⊓ P i t) = f u ⊓ P' i t := by
-  simpa only [h.packetMeet_singleton, h'.packetMeet_singleton] using
-    hf.inf_packetMeet hr hr' h h' hp hu {i} (fun _ => t)
 
 end
 
@@ -87,11 +77,6 @@ theorem isFanFam :
   stable hi hj ne g t := by
     rw [← hp _ hj]
     exact hf.fanStable hr hr' (h.fan hi) (fan _ hi) (hp _ hi) (h.stable hi hj ne g t)
-
-theorem famStable (hu : FamStable lo hi C a P u) :
-    FamStable lo' hi' C a P' (f u) :=
-  ⟨hf.mem hu.mem, fun hi =>
-    hf.fanStable hr hr' (h.fan hi) (fan _ hi) (hp _ hi) (hu.stable hi)⟩
 
 theorem map_packetRect (hu : FamStable lo hi C a P u) {S : Finset ι} (hs : ↑S ⊆ C) (g d) :
     f (packetRect u P S g d) = packetRect (f u) P' S g d := by

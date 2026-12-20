@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Defs
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
@@ -322,10 +323,6 @@ private theorem raw_map_affine (f : R →+* S) (x y : R) (h : E.On x y) :
 @[simp] theorem map_affine (f : R →+* S) (x y : R) (h : E.On x y) :
     (affine x y h).map f = affine (f x) (f y) (on_map f x y h) :=
   (map_eq' _ _ (raw_map_affine f x y h)).1
-
-@[simp] theorem factor_affine (f : R →+* S) (x y : R) (h : E.On x y) :
-    (affine x y h).factor f = 1 :=
-  Units.ext (map_eq' _ _ (raw_map_affine f x y h)).2
 
 variable {F : Type} [Field F]
 

@@ -18,43 +18,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.KernelPrice
 variable {G : QGroup}
 
 
-lemma regular_congr {k k' : KernelPrice G}
-    (he : ∀ ⦃P : Profile G⦄, P.Lsc → ∀ w, k.cost w P = k'.cost w P) {P : Profile G} :
-    k.Regular P ↔ k'.Regular P := by
-  constructor
-  · intro h
-    refine ⟨h.lsc, fun w => ?_⟩
-    rw [← he h.lsc]
-    exact h.finite w
-  · intro h
-    refine ⟨h.lsc, fun w => ?_⟩
-    rw [he h.lsc]
-    exact h.finite w
-
-lemma basic_congr {k k' : KernelPrice G} [hk : k.Basic]
-    (he : ∀ ⦃P : Profile G⦄, P.Lsc → ∀ w, k.cost w P = k'.cost w P) : k'.Basic where
-  nonneg hp w := by rw [← he hp]; exact Basic.nonneg hp w
-  eq_zero hp _ hw := by rw [← he hp]; exact Basic.eq_zero hp hw
-  zero w := by rw [← he lsc_zero]; exact Basic.zero _
-  lower hp w := by rw [← he hp]; exact Basic.lower hp w
-  rt hp w z := by rw [← he hp, ← he (hp.rt z)]; exact Basic.rt hp w z
-  ltv hp w z := by rw [← he hp, ← he (hp.ltv z)]; exact Basic.ltv hp w z
-  scale hp w _ hr := by rw [← he hp, ← he (hp.scale _)]; exact Basic.scale hp w hr
-  regular hp _ hw hc := by
-    rw [← he hp] at hc
-    exact (regular_congr he).mp (Basic.regular hp hw hc)
-  regular_sup := by
-    intro _ _
-    simp only [← regular_congr he]
-    exact Basic.regular_sup
-  regular_inf := by
-    intro _ _
-    simp only [← regular_congr he]
-    exact Basic.regular_inf
-  exists_thin ε h := by
-    simp only [← regular_congr he]
-    exact Basic.exists_thin ε h
-
 variable (k : KernelPrice G) [k.Basic]
 
 lemma regular_zero : k.Regular 0 :=
@@ -63,9 +26,6 @@ lemma regular_zero : k.Regular 0 :=
 variable {k} {P Q : Profile G}
 
 namespace Regular
-
-lemma sup (h : k.Regular P) (h' : k.Regular Q) : k.Regular (P ⊔ Q) := Basic.regular_sup h h'
-lemma inf (h : k.Regular P) (h' : k.Regular Q) : k.Regular (P ⊓ Q) := Basic.regular_inf h h'
 
 omit [k.Basic] in
 private lemma ne_top_mul (h : k.Regular P) (w : ℝ) {a : ℝ} (ha : 0 ≤ a) :
@@ -77,11 +37,6 @@ private lemma ne_top_mul (h : k.Regular P) (w : ℝ) {a : ℝ} (ha : 0 ≤ a) :
 lemma rt (h : k.Regular P) (z : Z G) : k.Regular (P.rt z) := by
   refine ⟨h.lsc.rt z, fun w => ?_⟩
   rw [Basic.rt h.lsc]
-  exact h.ne_top_mul w z.R_pos.le
-
-lemma ltv (h : k.Regular P) (z : Z G) : k.Regular (P.ltv z) := by
-  refine ⟨h.lsc.ltv z, fun w => ?_⟩
-  rw [Basic.ltv h.lsc]
   exact h.ne_top_mul w z.R_pos.le
 
 lemma scale (h : k.Regular P) (a : ℝ) : k.Regular (P.scale a) := by

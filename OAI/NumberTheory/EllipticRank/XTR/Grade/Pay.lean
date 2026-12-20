@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Grade.Moment
 
@@ -16,9 +17,6 @@ namespace Flag
 variable (X Y Z W : V.Flag)
 
 def bend := (X.mid Y).pair Z - (X.pair Z + Y.pair Z) / 2
-@[legal] theorem legal_bend : Legal (@bend G κ C) := by unfold bend; legal
-
-theorem bend_nonneg : 0 ≤ X.bend Y Z := sub_nonneg.mpr (mid_pair ..)
 
 theorem cat_mid :
     (X.mid Y).d Z ^ 2 + 2 * X.bend Y Z =

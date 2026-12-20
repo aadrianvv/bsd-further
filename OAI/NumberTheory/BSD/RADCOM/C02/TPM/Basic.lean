@@ -45,21 +45,6 @@ lemma mass_na {T : X → v.L} (hT : T ≠ 0) (hn : v.na)
   · exact ciSup_le h
   · exact (v.av.pos hx).trans_le (le_ciSup (Set.finite_range (fun x => v.av (T x))).bddAbove x)
 
-lemma mass_le {T : X → v.L} (hT : T ≠ 0)
-    {d : ℝ} (h : ∀ x, v.av (T x) ≤ Real.exp d) :
-    v.mass T ≤ d + Real.log (Nat.card X) := by
-  obtain ⟨x,hx⟩ := Function.ne_iff.mp hT
-  have : Nonempty X := ⟨x⟩
-  have hc : (1:ℝ) ≤ Nat.card X := by exact_mod_cast Nat.card_pos
-  by_cases hn : v.na
-  · exact (v.mass_na hT hn h).trans (le_add_of_nonneg_right (Real.log_nonneg hc))
-  let := Fintype.ofFinite X
-  rw [mass, ite_eq_right hn, finsum_eq_sum_of_fintype, Real.log_le_iff_le_exp,
-    Real.exp_add, Real.exp_log (zero_lt_one.trans_le hc)]
-  · simpa [Nat.card_eq_fintype_card, mul_comm (Real.exp d)] using
-      Finset.sum_le_sum (s := Finset.univ) (fun x _ => h x)
-  · exact Finset.sum_pos' (fun _ _ => v.av.nonneg _) ⟨x, Finset.mem_univ x, v.av.pos hx⟩
-
 lemma fin_mass_nonpos (p : FinPlace K) {T : X → K} (hT : ∀ x, IsIntegral ℤ (T x)) :
     (fin p).mass (p.2 ∘ T) ≤ 0 := by
   by_cases h : p.2 ∘ T = 0
@@ -136,18 +121,6 @@ lemma tendsto_real : Tendsto (fun i : B.Packet v => (i.1 : ℝ)) s.f atTop :=
 def typical : Typical u (B.μ v) :=
   ⟨s.f, s.fst, s.nonnull⟩
 
-lemma tendsto_zero {g : B.Packet v → ℝ}
-    (hb : ∀ᶠ t in u.toFilter, Mean.Bounded (fun p => g ⟨t,p⟩))
-    (hn : ∀ᶠ t in u.toFilter, ∀ p, 0 ≤ g ⟨t,p⟩)
-    (hz : Tendsto (fun t => (B.μ v t).avg (fun p => g ⟨t,p⟩)) u (𝓝 0)) :
-    Tendsto g s.f (𝓝 0) :=
-  s.typical.tendsto_zero hb hn hz
-
 end Sample
-
-lemma Cloud.tendsto_mean (C : Cloud B u) {g : B.Packet v → ℝ} (hg : Controlled u g)
-    {h : Sample B u v → ℝ} (hs : ∀ s : Sample B u v, Tendsto g s.f (𝓝 (h s))) :
-    Tendsto (fun t => (B.μ v t).avg (fun p => g ⟨t,p⟩)) u (𝓝 ((C.mean v).avg h)) := by
-  simpa only [(hs _).limUnder_eq] using C.disintegrate v g hg
 
 end OAI.NumberTheory.BSD.RADCOM.TPM

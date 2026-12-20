@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Primitives
 public import OAI.NumberTheory.RankCircuits.Rich.Tokens
@@ -130,10 +131,6 @@ namespace RichRules
     (h : Reward f) : Reward (fun i => g i * f i) :=
   h.mul_left k n
 
-@[rich 1000] theorem mul_reward_right (n : ∀ i, 0 ≤ g i) (k : Global g)
-    (h : Reward f) : Reward (fun i => f i * g i) :=
-  h.mul_right k n
-
 @[rich] theorem div_reward (n : ∀ i, 0 ≤ g i)
     (k : Global (fun i => (g i)⁻¹))
     (h : Reward f) : Reward (fun i => f i / g i) := by
@@ -156,38 +153,6 @@ namespace RichRules
     (h : TwoWay f) : TwoWay (fun i => g i * f i) :=
   h.mul_left k
 
-@[rich 1000] theorem mul_twoway_right (k : Global g)
-    (h : TwoWay f) : TwoWay (fun i => f i * g i) :=
-  h.mul_right k
-
 @[rich] theorem div_twoway (k : Global (fun i => (g i)⁻¹))
     (h : TwoWay f) : TwoWay (fun i => f i / g i) := by
   simpa only [div_eq_mul_inv] using h.mul_right k
-
-@[rich 999] theorem mul_reward_left_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
-    (h : Penalty f) : Reward (fun i => g i * f i) := by
-  simpa only [neg_mul_neg] using h.reward_neg.mul_left k.neg (fun i => neg_nonneg.mpr (n i))
-
-@[rich 998] theorem mul_reward_right_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
-    (h : Penalty f) : Reward (fun i => f i * g i) := by
-  simpa only [neg_mul_neg] using h.reward_neg.mul_right k.neg (fun i => neg_nonneg.mpr (n i))
-
-@[rich 999] theorem mul_penalty_left_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
-    (h : Reward f) : Penalty (fun i => g i * f i) := by
-  simpa only [neg_mul_neg] using h.penalty_neg.mul_left k.neg (fun i => neg_nonneg.mpr (n i))
-
-@[rich 998] theorem mul_penalty_right_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
-    (h : Reward f) : Penalty (fun i => f i * g i) := by
-  simpa only [neg_mul_neg] using h.penalty_neg.mul_right k.neg (fun i => neg_nonneg.mpr (n i))
-
-@[rich 998] theorem div_reward_nonpos (n : ∀ i, g i ≤ 0)
-    (k : Global (fun i => (g i)⁻¹))
-    (h : Penalty f) : Reward (fun i => f i / g i) := by
-  simp only [div_eq_mul_inv]
-  exact mul_reward_right_nonpos (fun i => inv_nonpos.mpr (n i)) k h
-
-@[rich 998] theorem div_penalty_nonpos (n : ∀ i, g i ≤ 0)
-    (k : Global (fun i => (g i)⁻¹))
-    (h : Reward f) : Penalty (fun i => f i / g i) := by
-  simp only [div_eq_mul_inv]
-  exact mul_penalty_right_nonpos (fun i => inv_nonpos.mpr (n i)) k h

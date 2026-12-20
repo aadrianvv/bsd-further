@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Defs
 
@@ -50,11 +51,6 @@ attribute [instance] API.rules
 variable [W.Metric] [Rules W]
 
 export Rules (cost_bound slope semi free map mul sup join)
-
-theorem iSup {A : W.C.Ob} {t : ℝ}
-    {ι : Sort*} {f : ι → W.G.Back.Cut} (ha : W.Bundle A)
-    (h : ∀ i, W.Affordable A t (f i)) : W.Affordable A t (⨆ i, f i) :=
-  join (Set.range f) ha (by rintro _ ⟨i, rfl⟩; exact h i)
 
 theorem bot {A : W.C.Ob} (ha : W.Bundle A) (t : ℝ) : W.Affordable A t ⊥ := by
   have h := join (t := t) ∅ ha (by simp)

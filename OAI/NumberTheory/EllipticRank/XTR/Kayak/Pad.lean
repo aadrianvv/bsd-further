@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Slot
 
@@ -39,11 +40,6 @@ theorem pad_balanced (S : Mask) : Balanced (pad S) := by
 
 @[internal] def act (g : HPerm Vertex) : HPerm World :=
   ★(Equiv.prodCongr g (Equiv.refl _))
-
-theorem pad_reads (S : Mask) (x x' y : Vertex)
-    (h : ∀ r i, i ∈ S → x r i = x' r i) :
-    pad S (ipair x y) = pad S (ipair x' y) := by
-  standardize with h; funext r i; dsimp; split <;> simp_all
 
 theorem pad_relabel {S T : Mask} (p : HPerm Col) (h : himage p S ⊆ T) :
     ∃ q : HPerm Col, ∀ z r i, i ∉ T \ himage p S →

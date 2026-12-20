@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Simulate.Spec
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Builder.DisplayAPI
@@ -31,10 +32,5 @@ theorem cut_box [C.PureRects] (x : P.Cut A) (y : P.Cut B) :
     PureRects.exchange (F.cut_full _) (F.cut_full _)]
 
 end Realizes
-
-/-- Biproduct on cuts under a strict display. -/
-theorem cut_plus (h : F.Strict) (x : P.Cut A) (y : P.Cut B) :
-    F.cut (P.plus x y) = (F.obj A).box (F.obj B) (F.cut x) (F.cut y) := by
-  rw [plus, block, F.cut_sup, F.cut_map, F.cut_map, h.arr_inl, h.arr_inr]; rfl
 
 end OAI.NumberTheory.BSD.RADCOM.Carpet

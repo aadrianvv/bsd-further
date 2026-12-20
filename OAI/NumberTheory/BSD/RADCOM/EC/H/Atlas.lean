@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Basic
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Spec
@@ -122,17 +123,6 @@ def ChartAffine (f : Y' ⟶ X.base φ) : Prop :=
 def ChartAffine' (f : Y ⟶ X) : Prop :=
   ChartAffine (φ := RingHom.id A) f
 
-lemma ChartAffine'.iff (f : Y ⟶ X) : ChartAffine' f ↔
-    ∀ ⦃U : X.Sub⦄, U.IsChart → (U.pull f).space.IsAffine := .rfl
-
-lemma Sub.IsChart.pre {U : X.Sub} (h : U.IsChart) {f : Y' ⟶ X.base φ}
-    (hf : ChartAffine f) : ((U.base φ).pull f).IsChart :=
-  ⟨(h.basic.base φ).pull f,hf h⟩
-
-lemma Sub.IsChart.pull {U : X.Sub} (h : U.IsChart) {f : Y ⟶ X}
-    (hf : ChartAffine' f) : (U.pull f).IsChart :=
-  ⟨h.basic.pull f,hf h⟩
-
 lemma Atlas.pre (h : Atlas T) {f : Y' ⟶ X.base φ}
     (hf : ChartAffine f) : Atlas (fun i => ((T i).base φ).pull f) :=
   ⟨(h.toBasicCover.base φ).pull f, fun i => hf (h.chart i)⟩
@@ -140,16 +130,6 @@ lemma Atlas.pre (h : Atlas T) {f : Y' ⟶ X.base φ}
 lemma Atlas.pull (h : Atlas T) {f : Y ⟶ X}
     (hf : ChartAffine' f) : Atlas (fun i => (T i).pull f) :=
   h.pre hf
-
-lemma ChartAffine.comp {f : Y' ⟶ X.base φ} {ψ : B →+* C} {Z : Space C}
-    {g : Z ⟶ Y'.base ψ} (hf : ChartAffine f) (hg : ChartAffine g) :
-    ChartAffine (φ := ψ.comp φ) (g ≫ f.base ψ) :=
-  fun _ h => hg (h.pre hf)
-
-lemma ChartAffine'.comp {f : Y ⟶ X} {Z : Space A}
-    {g : Z ⟶ Y} (hf : ChartAffine' f) (hg : ChartAffine' g) :
-    ChartAffine' (g ≫ f) :=
-  fun _ h => hg (h.pull hf)
 
 lemma ChartAffine'.iso (e : Y ≅ X) : ChartAffine' e.hom :=
   fun U h => h.affine.of_iso (U.pullIso e).symm
@@ -203,10 +183,6 @@ lemma Opens.nsmul (h : L.Opens U) {m : ℕ} (hm : 0 < m) : (m • L).Opens U := 
   obtain ⟨n,hn,s,hs,rfl⟩ := h
   exact ⟨n,hn,s ^ m,by rw [smul_comm]; exact pow_mem hs m, (D_pow hs hm.ne').symm⟩
 
-lemma Opens.of_nsmul {m : ℕ} (h : (m • L).Opens U) (hm : 0 < m) : L.Opens U := by
-  obtain ⟨n,hn,s,hs,rfl⟩ := h
-  exact ⟨n*m,Nat.mul_pos hn hm,s,by rwa [mul_smul],rfl⟩
-
 lemma Opens.add (h : L.Opens U) {M : Line X} {V : X.Sub} (k : M.Opens V) :
     (L+M).Opens (U ⊓ V) := by
   obtain ⟨m,hm,s,hs,rfl⟩ := h; obtain ⟨n,hn,t,ht,rfl⟩ := k
@@ -215,11 +191,6 @@ lemma Opens.add (h : L.Opens U) {M : Line X} {V : X.Sub} (k : M.Opens V) :
     exact mul_mem (pow_mem hs n) (pow_mem ht m), ?_⟩
   rw [← D_pow hs hn.ne', ← D_pow ht hm.ne', ← D_mul]
   rfl
-
-lemma Opens.inf (h : L.Opens U) {V : X.Sub} (k : L.Opens V) : L.Opens (U ⊓ V) := by
-  apply Opens.of_nsmul (m := 2) _ (by decide)
-  rw [two_smul]
-  exact h.add k
 
 namespace AmpleCover
 
@@ -248,9 +219,6 @@ lemma mono (h : L.AmpleCover) {M : Line X}
 
 lemma nsmul (h : L.AmpleCover) {m : ℕ} (hm : 0 < m) : (m • L).AmpleCover :=
   h.mono fun _ k => k.nsmul hm
-
-lemma of_nsmul {m : ℕ} (h : (m • L).AmpleCover) (hm : 0 < m) : L.AmpleCover :=
-  h.mono fun _ k => k.of_nsmul hm
 
 end AmpleCover
 end Line

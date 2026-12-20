@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.MixedDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.CostDefs
@@ -54,16 +55,6 @@ def Joint (ta tw : ℚ) (N : HMat ℕ → W.G.Cut) : Prop :=
   ∃ (ι : Type) (_ : Finite ι) (X : ι → HMat ℕ → W.G.Cut),
     (∀ i, Primary M B ta tw (X i)) ∧
     ∀ u ∈ B.dom, N u = meets (B.gen.full u) fun i => X i u
-
-lemma joint [W.Metric] {ta tw : ℚ} {N : HMat ℕ → W.G.Cut}
-    {ι : Type*} [Finite ι] (X : ι → HMat ℕ → W.G.Cut)
-    (hX : ∀ i, Primary M B ta tw (X i))
-    (hN : ∀ u ∈ B.dom, N u = meets (B.gen.full u) fun i => X i u) :
-    Joint M B ta tw N := by
-  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
-  refine ⟨Fin n, inferInstance, X ∘ e.symm, fun _ => hX _, fun u hu => ?_⟩
-  rw [hN u hu]
-  exact (meets_comp_surjective _ (fun i => X i u) e.symm.surjective).symm
 
 /-- Module-level hypotheses. -/
 structure Background (ta tw : ℚ) (ν ρ : ℝ) : Prop extends B.Ex where

@@ -30,16 +30,6 @@ theorem pondSq_project :
 end Arena.Obj
 
 
-namespace HX.Chart
-open HX.Obj
-variable (V : C.Chart g) {X Y : V.carrier.Flag}
-
-theorem small_chordSq (hx : X.Fits g) (hy : Y.Fits g) : V.Small (X.chordSq Y) := by
-  rw [Flag.chordSq_eq,two_mul]
-  rtrop only [V.small_pair hx hy,V.small_pair hx hx,V.small_pair hy hy]
-
-end HX.Chart
-
 namespace HX.Obj.Flag
 open Piece.Layer
 variable {V W : C.Obj} {X : V.Flag} {Y : W.Flag}

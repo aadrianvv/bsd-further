@@ -40,33 +40,17 @@ lemma A_rat (hx : p.Index E x) : (p.A x).EntriesIn qRat :=
 
 @[simp] lemma A_zero : p.A 0 = (p.R : ℝ) • HMat.diagId p.axes := by simp [A]
 
-@[simp] lemma w_zero : p.w 0 = p.W := by simp [w]
-
 lemma A_congr (h : x.1 = y.1) : p.A x = p.A y := by rw [A, h]; rfl
 
 lemma w_congr (h : x.2 = y.2) : p.w x = p.w y := by rw [w, h]; rfl
 
-lemma span_congr (h : x.1 = y.1) : p.span x = p.span y := by
-  funext v
-  rw [span, p.A_congr h]
-  rfl
-
 lemma ρ_congr (h : x.1 = y.1) : p.ρ x = p.ρ y := by rw [ρ, p.A_congr h]; rfl
-
-lemma A_anti : Antitone p.A :=
-  fun _ _ h => sub_le_sub_left (WI.wt_mono h.1) _
-
-lemma w_anti : Antitone p.w :=
-  fun _ _ h => sub_le_sub_left (DI.wt_strictMono.monotone h.2) _
 
 lemma ρ_nonneg (x) : 0 ≤ p.ρ x :=
   mul_nonneg p.scale_pos.le (HMat.detP_nonneg _)
 
 lemma ρ_pos_iff : 0 < p.ρ x ↔ (p.A x).PosDefOn p.axes := by
   rw [ρ, mul_pos_iff_of_pos_left p.scale_pos, HMat.detP_pos, HMat.posDef_restr_iff]
-
-lemma ρ_eq_zero_iff : p.ρ x = 0 ↔ ¬ (p.A x).PosDefOn p.axes := by
-  rw [← p.ρ_pos_iff, not_lt, le_antisymm_iff, and_iff_left (p.ρ_nonneg x)]
 
 @[simp] lemma ρ_zero : p.ρ 0 = (p.W : ℝ)⁻¹ := by
   have hR : 0 < (p.R : ℝ) := Nat.cast_pos.mpr p.Rpos
@@ -82,34 +66,13 @@ lemma live_iff (hx : p.Index E x) :
 
 lemma Live.ρ_pos {p} (h : Live p E x) : 0 < p.ρ x := p.ρ_pos_iff.mpr h.pd
 
-lemma Live.mono {p} (hy : Live p E y) (hx : p.Index E x) (h : x ≤ y) : p.Live E x :=
-  ⟨hx, hy.pd.of_le (p.A_anti h), hy.pos.trans_le (p.w_anti h)⟩
-
 variable (x) (l : Nat.Primes) (v : QRow ℕ) (j : ℤ) (t : ℝ)
-
-@[simp] lemma A_digit : p.A (x + TI.digit l t) = p.A x :=
-  p.A_congr (by simp)
-
-@[simp] lemma w_digit : p.w (x + TI.digit l t) = p.w x - t := by
-  simp [w_add]
-
-@[simp] lemma span_digit : p.span (x + TI.digit l t) = p.span x :=
-  p.span_congr (by simp)
-
-@[simp] lemma ρ_digit : p.ρ (x + TI.digit l t) = p.ρ x :=
-  p.ρ_congr (by simp)
 
 @[simp] lemma w_wall : p.w (x + TI.wall v j t) = p.w x :=
   p.w_congr (by simp)
 
-@[simp] lemma w_wall' : p.w (x + TI.wall' v j t) = p.w x := by
-  rw [TI.wall'_apply, w_wall]
-
 @[simp] lemma A_wall : p.A (x + TI.wall v j t) = p.A x - t • v.sq := by
   simp [A_add]
-
-@[simp] lemma A_wall' : p.A (x + TI.wall' v j t) = p.A x - t • v.sq := by
-  rw [A_add, ← TI.wt_fst, TI.wt_wall']
 
 variable {p x l t}
 
@@ -137,9 +100,6 @@ lemma norm_eq_of_smul (hv : v.EntriesIn qRat) (hv' : v'.EntriesIn qRat)
 end OAI.NumberTheory.BSD.RADCOM.QMat
 
 namespace OAI.NumberTheory.BSD.RADCOM.C04
-
-lemma FA.Probe.neg {s} {v} (hv : FA.Probe s v) : FA.Probe s (-v) :=
-  ⟨hv.toPrimitive.neg, QMat.cols_neg.mpr hv.cols⟩
 
 namespace TI
 variable {v v' : QRow ℕ} {r : ℝ}
@@ -169,9 +129,6 @@ end OAI.NumberTheory.BSD.RADCOM.C04
 namespace OAI.NumberTheory.BSD.RADCOM.C04.FA.Triple
 
 variable {E : Curve} (p : Triple) {x : TI} {v : QRow ℕ}
-
-lemma span_rat (hx : p.Index E x) (hv : v.EntriesIn qRat) : RatReal (p.span x v) :=
-  (p.A_rat hx).ratReal_span hv _
 
 @[simp] lemma span_neg (x) (v) : p.span x (-v) = p.span x v :=
   HMat.span_neg ..

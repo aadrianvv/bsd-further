@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Input
 public import OAI.NumberTheory.EllipticRank.Oracle.Eval
@@ -74,11 +75,6 @@ theorem eval_on {t} (ht : z.Needs t)
   obtain ⟨w,d,l⟩ := z.optimistic_on ω ht (hf.sub hg)
   rw [Oracle.Observer.eval_sub, Arr.sub_apply] at l
   trop [h w d]
-
-theorem eval_mono (hf : Oracle.Bounded f) (hg : Oracle.Bounded g)
-    (h : ∀ w, z.Good w → f w ≤ₐ[z.G.v] g w) :
-    ω.eval f ≤ₐ[z.G.v] ω.eval g :=
-  z.eval_on ω z.needs_empty hf hg fun w d => h w ((z.good_iff w).mpr d)
 
 theorem optimistic (hf : Oracle.Bounded f) :
     ∃ w, z.Good w ∧ ω.eval f ≤ₐ[z.G.v] f w := by

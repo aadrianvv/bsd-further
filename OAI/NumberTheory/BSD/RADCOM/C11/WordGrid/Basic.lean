@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.WordGrid.Defs
 import OAI.NumberTheory.BSD.RADCOM.C11.WordGrid.Reindex
@@ -15,14 +16,6 @@ variable {g : WordGrid W α Λ} (hg : g.Valid)
 variable {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
 
 include hg
-
-theorem pair (e : Unit ⊕ Unit ≃ I) :
-    (g.word I).IsProd g.letter g.letter
-      (pairCoord e α) (pairLabel e Λ) (W.wordSplit e).inv := by
-  have h := (hg.split e).reindex hg.unary hg.unary
-  rw [← Ob.id_mul, Arr.comp_id] at h
-  · exact h
-  · rw [Arr.src_inv, (W.wordSplit_on e).tgt, W.word_unary]
 
 theorem append {J : Type} [Fintype J] [DecidableEq J] [Nonempty J]
     (e : J ⊕ Unit ≃ I) :

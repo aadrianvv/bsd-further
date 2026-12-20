@@ -28,9 +28,6 @@ lemma add (hs : L.LE v s a) (ht : L.LE v t a) : L.LE v (s+t) (archLoss r 2 * a) 
   fun x => (L.size_add_le ..).trans <|
     mul_le_mul_of_nonneg_left (max_le (hs x) (ht x)) (archLoss_nonneg _ (by norm_num))
 
-lemma sub (hs : L.LE v s a) (ht : L.LE v t a) : L.LE v (s-t) (archLoss r 2 * a) := by
-  rw [sub_eq_add_neg]; exact hs.add ht.neg
-
 lemma smul (hs : L.LE v s a) {c : KB} (h : v.abs c ≤ b) : L.LE v (c • s) (b*a) :=
   fun x => by rw [size_smul]; exact mul_le_mul h (hs x) (L.size_nonneg ..) ((v.abs.nonneg _).trans h)
 
@@ -51,42 +48,12 @@ lemma pow (hs : L.LE v s a) (n : ℕ) : (n • L).LE v (s^n) (a^n) :=
 
 variable {p : Nat.Primes} {v : Abs (some p)}
 
-lemma add' (hs : L.LE v s a) (ht : L.LE v t a) : L.LE v (s+t) a := by
-  simpa using hs.add ht
-
-lemma sub' (hs : L.LE v s a) (ht : L.LE v t a) : L.LE v (s-t) a := by
-  simpa using hs.sub ht
-
 end LE
 
 namespace Small
 variable {p : Nat.Primes} {v : Abs (some p)}
 
 lemma mem (hs : L.Small v s) : s ∈ L.sects := hs.1
-lemma le (hs : L.Small v s) : L.LE v s 1 := hs.2
-
-lemma zero : L.Small v 0 := ⟨Submodule.zero_mem _, .zero zero_le_one⟩
-
-lemma neg (hs : L.Small v s) : L.Small v (-s) :=
-  ⟨Submodule.neg_mem _ hs.mem, hs.le.neg⟩
-
-
-lemma add (hs : L.Small v s) (ht : L.Small v t) : L.Small v (s+t) :=
-  ⟨Submodule.add_mem _ hs.mem ht.mem, hs.le.add' ht.le⟩
-
-lemma sub (hs : L.Small v s) (ht : L.Small v t) : L.Small v (s-t) :=
-  ⟨Submodule.sub_mem _ hs.mem ht.mem, hs.le.sub' ht.le⟩
-
-lemma smul (hs : L.Small v s) {c : KB} (h : v.abs c ≤ 1) : L.Small v (c • s) :=
-  ⟨L.sects.smul_of_tower_mem _ hs.mem, by simpa using hs.le.smul h⟩
-
-lemma one : (0 : Line X).Small v 1 := ⟨one_mem, .one⟩
-
-lemma mul (hs : L.Small v s) (ht : M.Small v t) : (L+M).Small v (s*t) :=
-  ⟨mul_mem hs.mem ht.mem, by simpa using hs.le.mul ht.le⟩
-
-lemma pow (hs : L.Small v s) (n : ℕ) : (n • L).Small v (s^n) :=
-  ⟨pow_mem hs.mem n, by simpa using hs.le.pow n⟩
 
 end Small
 
@@ -131,9 +98,6 @@ lemma smul (hs : L.Nice s a) {c : KB}
   rw [add_comm, Real.exp_add, archLoss_mul]
   exact (hs.le v).smul (h v)
 
-lemma one : (0 : Line X).Nice 1 0 :=
-  ⟨one_mem, fun _ => by rw [Real.exp_zero, archLoss_one]; exact .one⟩
-
 lemma mul (hs : L.Nice s a) (ht : M.Nice t b) :
     (L+M).Nice (s*t) (a+b) :=
   ⟨mul_mem hs.mem ht.mem, fun v => by
@@ -149,8 +113,6 @@ end AG.Line
 namespace Curve
 
 variable (E : Curve) {A B : HMat ℕ}
-
-@[simp] lemma wLine_zero : E.wLine 0 = 0 := width_zero ..
 
 lemma wLine_add (h : B.Standard True color) :
     E.wLine (A+B) = E.wLine A + E.wLine B := width_add _ _ h
@@ -271,25 +233,6 @@ lemma add (hs : Good A s a) (ht : Good A t a) : Good A (s+t) a where
       simpa using archLoss_le_kCost r (by decide : 0 < 2)
     exact (h.add j).mono (mul_le_mul_of_nonneg_right h2 (mul_nonneg (kCost_nonneg ..) hf))
 
-lemma sub (hs : Good A s a) (ht : Good A t a) : Good A (s-t) a := by
-  rw [sub_eq_add_neg]
-  exact hs.add ht.neg
-
-lemma smul (hs : Good A s a) (c : KB) : Good A (c • s) a where
-  allowed := hs.allowed
-  mem := hs.mem.mono fun _ h => Submodule.smul_of_tower_mem _ c h
-  over := by
-    obtain ⟨F,hF⟩ := hs.over
-    obtain ⟨G,hG⟩ := NF.exists_mem c
-    exact ⟨F⊔G, hF.mono fun _ h => (h.mono le_sup_left).smul
-      ((le_sup_right (a := F) (b := G)) hG)⟩
-  bound := by
-    obtain ⟨n,hn,h⟩ := hs.bound
-    obtain ⟨m,hm,j⟩ := Abs.exists_le_kCost c
-    refine ⟨m*n, mul_pos hm hn, h.mono fun _ h r v => ?_⟩
-    rw [kCost_mul, mul_assoc]
-    exact (h v).smul (j _ v)
-
 lemma pow (hs : Good A s a) (n : ℕ) : Good (n • A) (s^n) (n*a) := by
   induction n with
   | zero => simpa using (Good.one (E := E))
@@ -297,24 +240,7 @@ lemma pow (hs : Good A s a) (n : ℕ) : Good (n • A) (s^n) (n*a) := by
     rw [pow_succ, succ_nsmul, Nat.cast_succ, add_mul, one_mul]
     exact ih.mul hs
 
-lemma sum {ι : Type*} {s : Finset ι} {f : ι → LitMult E}
-    (ha : A.Allowed) (h : ∀ i ∈ s, Good A (f i) a) :
-    Good A (∑ i ∈ s, f i) a :=
-  Finset.sum_induction _ (fun x => Good A x a) (fun _ _ => add) (zero ha) h
 
-
-
-lemma prod {ι : Type*} {s : Finset ι} {f : ι → LitMult E}
-    {A : ι → HMat ℕ} {a : ι → ℝ}
-    (h : ∀ i ∈ s, Good (A i) (f i) (a i)) :
-    Good (∑ i ∈ s, A i) (∏ i ∈ s, f i) (∑ i ∈ s, a i) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simpa using (Good.one (E := E))
-  | insert b s hb ih =>
-    rw [Finset.sum_insert hb, Finset.sum_insert hb, Finset.prod_insert hb]
-    rw [Finset.forall_mem_insert] at h
-    exact h.1.mul (ih h.2)
 
 lemma of_nice (ha : A.Allowed)
     (ho : ∃ F : NF, ∀ᶠ D in divFilter, (s D).Over F)
@@ -357,19 +283,11 @@ lemma add (hs : Adm A s) (ht : Adm A t) : Adm A (s+t) := by
 lemma sub (hs : Adm A s) (ht : Adm A t) : Adm A (s-t) := by
   rw [sub_eq_add_neg]; exact hs.add ht.neg
 
-lemma smul (hs : Adm A s) (c : KB) : Adm A (c • s) :=
-  hs.imp fun _ h => h.smul c
-
 lemma mul (hs : Adm A s) (ht : Adm B t) : Adm (A+B) (s*t) :=
   hs.elim fun _ h => ht.elim fun _ j => (h.mul j).adm
 
 lemma pow (hs : Adm A s) (n : ℕ) : Adm (n • A) (s^n) :=
   hs.elim fun _ h => (h.pow _).adm
-
-lemma sum {ι : Type*} {s : Finset ι} {f : ι → LitMult E}
-    (ha : A.Allowed) (h : ∀ i ∈ s, Adm A (f i)) :
-    Adm A (∑ i ∈ s, f i) :=
-  Finset.sum_induction _ _ (fun _ _ => add) (zero ha) h
 
 
 lemma prod {ι : Type*} {s : Finset ι} {f : ι → LitMult E}

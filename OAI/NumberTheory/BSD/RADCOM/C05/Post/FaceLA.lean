@@ -60,11 +60,6 @@ theorem mono (h : D.IsFace F) (le : D ≤ D') : D'.IsFace F where
   pos := h.pos
   rank := h.rank
 
-theorem of_steps (h : D.IsFace F)
-    (hp : ∀ ⦃p : Wall ℤ⦄, p ∈ F → D'.Step p) :
-    D'.IsFace F :=
-  ⟨hp, h.pos, h.rank⟩
-
 theorem subset (h : D.IsFace G) (le : F ⊆ G) : D.IsFace F where
   step _ hp := h.step (le hp)
   pos _ hp := h.pos (le hp)
@@ -86,13 +81,6 @@ theorem of_insert [DecidableEq (Wall ℤ)] (h : D.IsFace (insert p F)) :
 
 theorem cost_nonneg (h : D.IsFace F) : 0 ≤ F.cost :=
   Finset.sum_nonneg fun p hp => smul_nonneg (h.pos hp).le p.v.sq_nonneg
-
-theorem cost_mono (h : D.IsFace G) (le : F ⊆ G) : F.cost ≤ G.cost :=
-  Finset.sum_le_sum_of_subset_of_nonneg le (fun p hp _ => smul_nonneg (h.pos hp).le p.v.sq_nonneg)
-
-theorem wt_le (h : D.IsFace F) (hp : p ∈ F) : p.wt ≤ F.cost := by
-  rw [← Face.cost_singleton]
-  exact h.cost_mono (Finset.singleton_subset_iff.mpr hp)
 
 theorem v_ne (h : D.IsFace F) (hp : p ∈ F) : p.v ≠ 0 := by
   intro e
@@ -184,17 +172,6 @@ theorem addWall (h : D.IsFace F) (hp : D.Step p) (ht : 0 < p.t)
   exact disjoint_rowSpace_row.mpr (fun e => (hv e).elim)
 
 end
-
-theorem eq_of_rowLE (h : D.IsFace F) (hp : p ∈ F) (hq : q ∈ F)
-    (le : p.v.RowLE q.v) : p = q := by
-  classical
-  by_contra ne
-  exact h.not_rowLE_erase hp (le.trans ((h.erase p).rowLE
-    (Finset.mem_erase.mpr ⟨Ne.symm ne, hq⟩)))
-
-theorem eq_of_v_eq (h : D.IsFace F) (hp : p ∈ F) (hq : q ∈ F) (e : p.v = q.v) :
-    p = q :=
-  h.eq_of_rowLE hp hq (by rw [e])
 
 end IsFace
 

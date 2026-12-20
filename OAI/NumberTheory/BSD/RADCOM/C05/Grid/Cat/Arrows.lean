@@ -61,10 +61,6 @@ theorem Iso.wall (h : W.Iso D V f) (n : D.Node F) :
   toHom := h.toHom.wall n
   iso := h.iso n
 
-theorem Hom.intertwine (h : W.Hom D V f) (n : D.Node F) :
-    MarkMap.Intertwine (T := T) (W.mark F) D.toWallDom D.Allows (V.mark F) (f F) :=
-  fun _ _ _ => h.mark n
-
 /-! ## Hom arithmetic -/
 
 theorem Hom.congr (h : W.Hom D V f) (d : D.Closed)
@@ -200,24 +196,9 @@ theorem Stable.congr (h : W.Stable D U) (d : D.Closed)
   le n a := k n a ▸ h.le n a
   map s := by rw [← k s.srcF s.srcA, ← k s.tgtF (s.tgtA d)]; exact h.map s
 
-theorem Stable.bot (W : Grid T C) (D : GridDom) : W.Stable D (fun _ _ => ⊥) where
-  le _ _ := bot_le
-  map _ := by rw [map_bot]
-
 theorem Stable.full (w : W.Typed D) : W.Stable D (fun F A => (W.X F A).full) where
   le _ _ := le_rfl
   map s := by have := w s; wt
-
-theorem Stable.inf (u : W.Stable D U) (p : W.Stable D P) :
-    W.Stable D (fun F A => U F A ⊓ P F A) where
-  le n a := inf_le_left.trans (u.le n a)
-  map s := le_inf ((map_mono _ inf_le_left).trans (u.map s))
-    ((map_mono _ inf_le_right).trans (p.map s))
-
-theorem Stable.sup (u : W.Stable D U) (p : W.Stable D P) :
-    W.Stable D (fun F A => U F A ⊔ P F A) where
-  le n a := sup_le (u.le n a) (p.le n a)
-  map s := by rw [map_sup]; exact sup_le_sup (u.map s) (p.map s)
 
 theorem Hom.map (h : W.Hom D V f) (u : W.Stable D U) :
     V.Stable D (fun F A => (f F A).map (U F A)) where
@@ -234,10 +215,6 @@ theorem Hom.comap (h : W.Hom D V f) (d : D.Closed) (w : W.Typed D) (u : V.Stable
     have := h.tgt d s
     rwₒ [← map_le_iff_le_comap, ← map_comp, h.comm s, map_comp, map_comap]
     exact (map_mono _ inf_le_right).trans (u.map s)
-
-theorem Hom.ker (h : W.Hom D V f) (d : D.Closed) (w : W.Typed D) :
-    W.Stable D (fun F A => (f F A).ker) :=
-  h.comap d w (.bot ..)
 
 theorem Hom.im (h : W.Hom D V f) : V.Stable D (fun F A => (f F A).im) where
   le n a := by have := h.on n a; wt
@@ -261,16 +238,6 @@ theorem Stable.incl (u : W.Stable D U) (w : W.Typed D) :
   on _ _ := by rw [Grid.incl, sub_X]; wt
   comm s := by rw [sub_arrow]; exact (w s).incl_subMap (u.map s)
 
-theorem Hom.subMap (h : W.Hom D V f) (d : D.Closed) (w : W.Typed D) (v : V.Typed D)
-    (u : W.Stable D U) (p : V.Stable D P)
-    (le : ∀ ⦃F A⦄, D.Node F → D.Valid A → (f F A).map (U F A) ≤ P F A) :
-    (W.sub U).Hom D (V.sub P) (fun F A => (f F A).subMap (U F A) (P F A)) := by
-  refine (p.incl v).cancel_mono d (v.sub P) (fun _ _ _ _ => incl_mono ..)
-    (fun _ _ n a => (h.on n a).subMap ..) ?_
-  apply (h.comp (u.incl w)).congr d
-  intro F A n a
-  exact ((h.on n a).incl_subMap (le n a)).symm
-
 end
 
 section
@@ -288,16 +255,6 @@ theorem Stable.proj (u : W.Stable D U) (w : W.Typed D) :
     W.Hom D (W.quot U) (W.proj U) where
   on _ _ := by rw [Grid.proj, quot_X]; wt
   comm s := by rw [quot_arrow]; exact ((w s).quotMap_proj (u.map s)).symm
-
-theorem Hom.quotMap (h : W.Hom D V f) (d : D.Closed) (w : W.Typed D) (v : V.Typed D)
-    (u : W.Stable D U) (p : V.Stable D P)
-    (le : ∀ ⦃F A⦄, D.Node F → D.Valid A → (f F A).map (U F A) ≤ P F A) :
-    (W.quot U).Hom D (V.quot P) (fun F A => (f F A).quotMap (U F A) (P F A)) := by
-  refine (u.proj w).cancel_epi (w.quot U) (fun _ _ _ _ => proj_epi ..)
-    (fun _ _ n a => (h.on n a).quotMap ..) ?_
-  apply ((p.proj v).comp h).congr d
-  intro F A n a
-  exact ((h.on n a).quotMap_proj (le n a)).symm
 
 end
 
@@ -369,12 +326,6 @@ theorem Hom.tensorRight (h : W.Hom D V f) (d : D.Closed) (w : W.Typed D) (v : V.
     have := h.tgt d s
     rwₒ [tensorRight_arrow, tensorRight_arrow, ← comp_mul_comp, ← comp_mul_comp,
       h.comm s, comp_id, id_comp]
-
-theorem Iso.tensorRight (h : W.Iso D V f) (d : D.Closed) (w : W.Typed D) (v : V.Typed D)
-    (hr : r :ₒ X ⟶ Y) (ir : r.Iso) :
-    (W.tensorRight X).Iso D (V.tensorRight Y) (fun F A => f F A * r) where
-  toHom := h.toHom.tensorRight d w v hr
-  iso n a := (h.iso n a).mul ir
 
 theorem Iso.swapRight (w : W.Typed D) (X : C.Ob) :
     (W.tensorRight X).Iso D (W.tensorLeft X) (fun F A => (W.X F A).swap X) where

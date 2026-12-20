@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Basic
@@ -46,9 +47,6 @@ lemma Rough.push {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup 
   filter_upwards [r] with g hg
   rw [← push_point hp, ← push_mul _ _ hp, ← push_sub]
   exact hg.push _
-
-lemma Rough.zero (t : GL2 F → G) : (0 : Amp G).Rough t :=
-  ⟨0, le_rfl, ∅, isCompact_empty, Eventually.of_forall fun _ ↦ by simpa using bound_zero _⟩
 
 lemma Rough.smul (h : A.Rough t) (c : ℂ) : (c • A).Rough t := by
   simpa using h.mul (c • 1)

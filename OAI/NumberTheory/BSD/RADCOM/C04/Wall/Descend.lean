@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.MarkBasic
 
@@ -184,16 +185,6 @@ theorem markLaws_mono [T.BasicLaws]
   have := h.on hB
   exact (e hB).cancel (by wt) (by wt) (mo l h i)
 
-theorem markLinear_mono [T.BasicLaws] [C.Linear KB]
-    (h : W.Hom D W' f) (e : ∀ ⦃A⦄, D.Valid A → (f A).Mono)
-    (i : m.Intertwine D P m' f)
-    (h0 : P 0) (u : W.MarkTyped D P m) (l : W'.MarkLinear D m') :
-    W.MarkLinear D m := by
-  apply markLinear_test h0 u
-  intro A a b hA ta tb ep mo
-  have := h.on hA
-  exact (e hA).cancel (by wt) (by wt) (mo l h i)
-
 private theorem nz_of_epi (h : W.Hom D W' f) (hA : D.Valid A)
     (e : (f A).Epi) (nz : (W'.X A).full ≠ ⊥) : (W.X A).full ≠ ⊥ := by
   intro eq
@@ -256,8 +247,6 @@ variable (h : W.Iso D W' f)
 include h
 
 theorem epi (hA : D.Valid A) : (f A).Epi := (h.iso hA).epi
-theorem mono (hA : D.Valid A) : (f A).Mono := (h.iso hA).mono
-
 theorem laws (dc : D.Closed) (t : W'.Typed D) (l : W.Laws D) : W'.Laws D :=
   h.toHom.laws_epi (fun _ => h.epi) dc t l
 

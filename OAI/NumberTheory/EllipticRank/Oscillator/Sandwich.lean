@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Extrema
 public import OAI.NumberTheory.RankCircuits.NSA.RAvg
@@ -19,12 +20,6 @@ theorem ravg_trap (f : I → g.R) (l : Legal f := by legal) :
 
 theorem ravg_tiny {f : I → g.R} {a : Scale} (h : ∀ i, a.Tiny (f i).val)
     (_ag : a ≤ g := by trop) (l : Legal f := by legal) : a.Tiny (ravg f).val := by
-  obtain ⟨i,j,_,_⟩ := ravg_trap f l
-  rtrop [h i, h j]
-
-theorem ravg_near {f : I → g.R} {a : Scale} {x : ℝˢ}
-    (h : ∀ i, (f i).val =ₐ[a.v] x)
-    (_ag : a ≤ g := by trop) (l : Legal f := by legal) : (ravg f).val =ₐ[a.v] x := by
   obtain ⟨i,j,_,_⟩ := ravg_trap f l
   rtrop [h i, h j]
 

@@ -86,15 +86,6 @@ variable {h}
 theorem killed_iff (p : 0 ≤ h) : v.Killed h A ↔ v.power h A = ⊥ :=
   ⟨fun e => e.power, fun e => ⟨p,e⟩⟩
 
-theorem killed_iff_incoming (p : 0 ≤ h) :
-    v.Killed h A ↔ v.incoming h A = (v.shift (-h) A).zero A := by
-  rw [v.killed_iff p, power, eq_zero_iff_im (v.incoming_on ..)]
-
-theorem killed_iff_outgoing (p : 0 ≤ h) :
-    v.Killed h A ↔ v.outgoing h A = A.zero (v.shift h A) := by
-  rw [v.killed_iff_incoming p, ← v.shiftArr_inj h,
-    ← outgoing_eq_shiftArr, shiftArr_zero_arr, shift_shift_neg]
-
 @[wt] theorem killed_zero (p : 0 ≤ h) : v.Killed h 0 :=
   ⟨p, le_bot_iff.mp ((v.power_le ..).trans_eq full_zero)⟩
 
@@ -104,14 +95,6 @@ theorem killed_iff_outgoing (p : 0 ≤ h) :
 
 namespace Killed
 variable {v}
-
-theorem incoming (a : v.Killed h A) :
-    v.incoming h A = (v.shift (-h) A).zero A :=
-  (v.killed_iff_incoming a.nonneg).mp a
-
-theorem outgoing (a : v.Killed h A) :
-    v.outgoing h A = A.zero (v.shift h A) :=
-  (v.killed_iff_outgoing a.nonneg).mp a
 
 theorem tor (a : v.Killed h A) : W.Tor A := by
   rw [W.tor_iff, ← v.eta_power a.nonneg, a.power, W.η.cut_bot]
@@ -175,21 +158,6 @@ variable {v} in
   ⟨fun a => ⟨a.of_mono (by wt) (mono_inl A B), a.of_mono (by wt) (mono_inr A B)⟩,
     fun p => p.1.plus p.2⟩
 
-@[simp] theorem killed_shift (w : W.Place) (t) :
-    v.Killed h (w.shift t A) ↔ v.Killed h A :=
-  ⟨fun a => by simpa only [shift_neg_shift] using a.shift w (-t),
-    fun a => a.shift w t⟩
-
-theorem killed_exact (ex : Exact f g)
-    (a : v.Killed h f.src) {k} (b : v.Killed k g.tgt) :
-    v.Killed (h+k) f.tgt := by
-  refine ⟨add_nonneg a.nonneg b.nonneg, ?_⟩
-  have le : v.power k f.tgt ≤ f.im := ex.eq.symm ▸ b.le_ker ⟨ex.mid.symm, rfl⟩
-  rw [v.power_add a.nonneg b.nonneg]
-  apply le_bot_iff.mp
-  refine le_trans (mul_le_mul_right le _) ?_
-  rw [← v.map_power h (f := f) rfl, a.power, map_bot]
-
 theorem killed_quot_iff (p : 0 ≤ h) (u : U ≤ A.full) :
     v.Killed h (A.quot U) ↔ v.power h A ≤ U := by
   rwₒ [v.killed_iff p, ← v.map_power_of_epi h (A.proj_on U) (A.epi_proj U),
@@ -243,25 +211,5 @@ theorem common (a : v.Local A) (b : v.Local B) :
 end Local
 
 @[simp, wt] theorem local_zero : v.Local 0 := (v.killed_zero (le_refl 0)).isLocal
-
-@[simp] theorem local_plus :
-    v.Local (A ⊞ B) ↔ v.Local A ∧ v.Local B :=
-  ⟨fun a => ⟨a.of_mono (by wt) (mono_inl A B), a.of_mono (by wt) (mono_inr A B)⟩,
-    fun p => p.1.plus p.2⟩
-
-@[simp] theorem local_shift (w : W.Place) (t) :
-    v.Local (w.shift t A) ↔ v.Local A := by
-  simp only [Local, killed_shift]
-
-theorem local_exact (ex : Exact f g)
-    (a : v.Local f.src) (b : v.Local g.tgt) : v.Local f.tgt := by
-  obtain ⟨_, a⟩ := a
-  obtain ⟨_, b⟩ := b
-  exact (v.killed_exact ex a b).isLocal
-
-theorem local_shortExact (ex : ShortExact f g) :
-    v.Local f.tgt ↔ v.Local f.src ∧ v.Local g.tgt :=
-  ⟨fun h => ⟨h.of_mono (by wt) ex.mono, h.of_epi ⟨ex.mid.symm,rfl⟩ ex.epi⟩,
-    fun p => v.local_exact ex.toExact p.1 p.2⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place

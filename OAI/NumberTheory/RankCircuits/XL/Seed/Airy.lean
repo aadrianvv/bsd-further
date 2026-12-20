@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Duet
@@ -152,13 +153,6 @@ lemma Airy.duet_right (e : s.Airy Q) (ord : Nat.card Q = p) (h : Pale p B) (r : 
   refine Eq.trans ?_ (hm (f x))
   exact Finset.sum_congr rfl fun g _ ↦ by
     rw [duet_apply,AddMonoidHom.comp_apply,(duet_fix _ _).mp (hf _ (Q.inv_mem g.2))]
-
-lemma Airy.pull (e : s.Airy Q) (u : r.Sync s i) (bij : Bijective i) :
-    r.Airy Q := by
-  intro a ha
-  obtain ⟨x,hx⟩ := e (u.map_fixed ha)
-  obtain ⟨y,rfl⟩ := bij.surjective x
-  exact ⟨y,bij.injective ((u.map_sweep Q y).trans hx)⟩
 
 lemma Airy.push (e : r.Airy Q) (u : r.Sync s i) (bij : Bijective i) :
     s.Airy Q := by

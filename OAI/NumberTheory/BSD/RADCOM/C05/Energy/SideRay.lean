@@ -167,15 +167,6 @@ lemma tendsto_opt_side_above (f : ι → F L) (ha : 0 ≤ a)
 
 variable {b : Side v ι}
 
-lemma tendsto_s_side_ray (f : ι → F L) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    Tendsto (fun t : ℝ => (d.side f (a+t•b)).s)
-      (𝓝[>] 0) (𝓝 ((d.side f a).s)) := by
-  apply h.tendsto_s_side_above f ha
-  · filter_upwards [self_mem_nhdsWithin] with t ht
-    exact le_add_of_nonneg_right (smul_nonneg (show 0<t from ht).le hb)
-  · have ht : Tendsto (fun t => t) (𝓝[>] (0:ℝ)) (𝓝 0) := tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
-    simpa using (ht.smul (tendsto_const_nhds (x := b))).const_add a
-
 end EGrowth
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

@@ -46,10 +46,6 @@ theorem diagHom_inc (i) :
     (s.diagHom t f).arr ⊚ s.inc i = t.inc i ⊚ (f i).arr :=
   s.diag_inc t (fun i => (f i).on) i
 
-theorem pr_diagHom (i) :
-    t.pr i ⊚ (s.diagHom t f).arr = (f i).arr ⊚ s.pr i :=
-  s.pr_diag t (fun i => (f i).on) i
-
 def diagEnd : (∀ i, (s.part i).End) →+* s.total.End where
   toFun := s.diagHom s
   map_one' := s.diagHom_one
@@ -90,16 +86,11 @@ namespace Hom
 
 variable (f f' : X.Hom Y) (g : Y.Hom Z)
 
-theorem cols_eq : f.cols ι = (X.colsStack ι).diagHom (Y.colsStack ι) (fun _ => f) := rfl
-
 @[simp] theorem cols_zero : (0 : X.Hom Y).cols ι = 0 :=
   (X.colsStack ι).diagHom_zero (Y.colsStack ι)
 
 theorem cols_add : (f + f').cols ι = f.cols ι + f'.cols ι :=
   (X.colsStack ι).diagHom_add (Y.colsStack ι) (fun _ => f) (fun _ => f')
-
-@[simp] theorem cols_neg : (-f).cols ι = -(f.cols ι) :=
-  (X.colsStack ι).diagHom_neg (Y.colsStack ι) (fun _ => f)
 
 @[simp] theorem cols_one : (1 : X.End).cols ι = 1 :=
   (X.colsStack ι).diagHom_one
@@ -109,14 +100,6 @@ theorem cols_comp : (g.comp f).cols ι = (g.cols ι).comp (f.cols ι) :=
 
 theorem cols_mul (a b : X.End) : (a * b).cols ι = a.cols ι * b.cols ι :=
   cols_comp ι b a
-
-theorem cols_inc (i) :
-    (f.cols ι).arr ⊚ (X.colsStack ι).inc i = (Y.colsStack ι).inc i ⊚ f.arr :=
-  (X.colsStack ι).diagHom_inc (Y.colsStack ι) (fun _ => f) i
-
-theorem pr_cols (i) :
-    (Y.colsStack ι).pr i ⊚ (f.cols ι).arr = f.arr ⊚ (X.colsStack ι).pr i :=
-  (X.colsStack ι).pr_diagHom (Y.colsStack ι) (fun _ => f) i
 
 variable {K : Type*} [Field K] [C.Linear K]
 

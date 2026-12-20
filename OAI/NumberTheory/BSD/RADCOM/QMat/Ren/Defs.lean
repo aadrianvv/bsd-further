@@ -264,12 +264,6 @@ theorem On.ren_congr {A : QMat ι ι} (h : A.On s) {f f' : ι → γ}
     (A.ren f g).adj = A.adj.ren g f := by
   rw [ren, adj_renR, adj_renL, renL_renR]
 
-theorem ren_id_left (A : QMat ι κ) (g : κ → γ) :
-    A.ren id g = A.renR g := by rw [ren, renL_id]
-
-theorem ren_id_right (A : QMat ι κ) (f : ι → γ) :
-    A.ren f id = A.renL f := by rw [ren, renR_id]
-
 @[simp] theorem ren_id (A : QMat ι κ) : A.ren id id = A := by simp [ren]
 
 @[simp] theorem ren_ren {ε ζ : Type} (A : QMat ι κ) (f : ι → γ) (g : κ → δ)
@@ -306,22 +300,9 @@ def renRLinear (g : κ → δ) : QMat ι κ →ₗ[ℝ] QMat ι δ where
     (0 : QMat ι κ).renR g = 0 :=
   map_zero (renRLinear (ι := ι) g)
 
-@[simp] theorem renR_neg (A : QMat ι κ) (g : κ → δ) :
-    (-A).renR g = - A.renR g :=
-  map_neg (renRLinear g) A
-
 @[simp] theorem renR_sub (A B : QMat ι κ) (g : κ → δ) :
     (A-B).renR g = A.renR g - B.renR g :=
   map_sub (renRLinear g) A B
-
-@[simp] theorem renR_rat_smul (q : ℚ) (A : QMat ι κ) (g : κ → δ) :
-    (q • A).renR g = q • A.renR g :=
-  map_rat_smul (renRLinear g) q A
-
-@[simp] theorem renR_sum {α : Type*} (s : Finset α) (A : α → QMat ι κ)
-    (g : κ → δ) :
-    (∑ i ∈ s, A i).renR g = ∑ i ∈ s, (A i).renR g :=
-  map_sum (renRLinear g) A s
 
 def renLLinear (f : ι → γ) : QMat ι κ →ₗ[ℝ] QMat γ κ where
   toFun A := A.renL f
@@ -334,23 +315,6 @@ def renLLinear (f : ι → γ) : QMat ι κ →ₗ[ℝ] QMat γ κ where
 @[simp] theorem renL_zero (f : ι → γ) :
     (0 : QMat ι κ).renL f = 0 :=
   map_zero (renLLinear (κ := κ) f)
-
-@[simp] theorem renL_neg (A : QMat ι κ) (f : ι → γ) :
-    (-A).renL f = - A.renL f :=
-  map_neg (renLLinear f) A
-
-@[simp] theorem renL_sub (A B : QMat ι κ) (f : ι → γ) :
-    (A-B).renL f = A.renL f - B.renL f :=
-  map_sub (renLLinear f) A B
-
-@[simp] theorem renL_rat_smul (q : ℚ) (A : QMat ι κ) (f : ι → γ) :
-    (q • A).renL f = q • A.renL f :=
-  map_rat_smul (renLLinear f) q A
-
-@[simp] theorem renL_sum {α : Type*} (s : Finset α) (A : α → QMat ι κ)
-    (f : ι → γ) :
-    (∑ i ∈ s, A i).renL f = ∑ i ∈ s, (A i).renL f :=
-  map_sum (renLLinear f) A s
 
 def renLinear (f : ι → γ) (g : κ → δ) : QMat ι κ →ₗ[ℝ] QMat γ δ where
   toFun A := A.ren f g

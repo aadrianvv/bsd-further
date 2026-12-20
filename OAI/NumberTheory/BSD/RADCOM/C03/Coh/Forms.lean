@@ -29,16 +29,11 @@ theorem Comm.eta (h : W.Comm A B) : W.η.ob A = W.η.ob B := h.on.tgt
 
 theorem Comm.r (h : W.Comm A B) : W.r A = W.r B := by rw [Coh.r,Coh.r,h.eta]
 
-theorem formDist_comm (W : Coh) (A B) : W.formDist A B = W.formDist B A :=
-  add_comm _ _
-
 variable [W.Strict]
 
 theorem Below.comm (h : W.Below A B) : W.Comm A B := ⟨h.toIntegral.rational⟩
 
 theorem Bundle.comm (a : W.Bundle A) : W.Comm A A := a.below.comm
-
-@[simp] theorem comm_self : W.Comm A A ↔ W.Bundle A := ⟨fun h => h.left, Bundle.comm⟩
 
 private theorem inv_id {S : Sheet} [S.Ab] (Z : S.Ob) : Z.id.inv = Z.id :=
   Z.iso_id.inv_eq_of_left rfl (Arr.comp_id rfl)
@@ -58,13 +53,8 @@ theorem trans (k : W.Comm B C) : W.Comm A C := by
   rw [Arr.id_comp h.on.tgt] at r
   exact ⟨r⟩
 
-theorem gap_nonneg : 0 ≤ W.formGap A B := h.pole_nonneg
-
 theorem gap_le_iff : W.formGap A B ≤ 0 ↔ W.Below A B :=
   h.pole_le_iff.trans ⟨Below.mk,Below.toIntegral⟩
-
-theorem gap_zero_iff : W.formGap A B = 0 ↔ W.Below A B :=
-  h.pole_zero_iff.trans ⟨Below.mk,Below.toIntegral⟩
 
 theorem gap_triangle (k : W.Comm B C) :
     W.formGap A C ≤ W.formGap A B + W.formGap B C := by
@@ -72,46 +62,7 @@ theorem gap_triangle (k : W.Comm B C) :
   rw [Arr.id_comp h.on.tgt, add_comm] at le
   exact le
 
-theorem gap_symm :
-    W.formGap B A = W.formGap A B + (W.d B - W.d A) := by
-  rw [formGap, formGap, ← h.pole_inv (by wt), inv_id, h.eta]
-
-theorem d_le_gap : W.d A - W.d B ≤ W.formGap A B := by
-  linarith [h.gap_symm, h.symm.gap_nonneg]
-
-theorem dist_nonneg : 0 ≤ W.formDist A B :=
-  add_nonneg h.gap_nonneg h.symm.gap_nonneg
-
-theorem gap_le_dist : W.formGap A B ≤ W.formDist A B :=
-  le_add_of_nonneg_right h.symm.gap_nonneg
-
-theorem d_le_dist : |W.d A - W.d B| ≤ W.formDist A B := by
-  have l := h.d_le_gap.trans h.gap_le_dist
-  have r := h.symm.d_le_gap.trans h.symm.gap_le_dist
-  rw [W.formDist_comm] at r
-  exact abs_le.mpr ⟨by linarith, l⟩
-
-theorem dist_triangle (k : W.Comm B C) :
-    W.formDist A C ≤ W.formDist A B + W.formDist B C := by
-  unfold formDist
-  linarith [h.gap_triangle k, k.symm.gap_triangle h.symm]
-
 end Comm
-
-theorem Below.formGap (h : W.Below A B) : W.formGap A B = 0 := h.comm.gap_zero_iff.mpr h
-
-theorem Below.formGap_symm (h : W.Below A B) : W.formGap B A = W.d B - W.d A := by
-  rw [h.comm.gap_symm,h.formGap,zero_add]
-
-theorem Below.formDist (h : W.Below A B) : W.formDist A B = W.d B - W.d A := by
-  rw [Coh.formDist,h.formGap,h.formGap_symm,zero_add]
-
-theorem Bundle.formGap_self (a : W.Bundle A) : W.formGap A A = 0 := a.below.formGap
-
-theorem Comm.eq_of_dist_le (h : W.Comm A B) (le : W.formDist A B ≤ 0) : A = B := by
-  have k := h.gap_le_iff.mp (h.gap_le_dist.trans le)
-  rw [W.formDist_comm] at le
-  exact k.antisymm (h.symm.gap_le_iff.mp (h.symm.gap_le_dist.trans le))
 
 theorem Below.comm_left (h : W.Below A C) (k : W.Below B C) : W.Comm A B :=
   h.comm.trans k.comm.symm
@@ -178,12 +129,6 @@ include h
 theorem below_meet : W.Below C (W.meet A B) ↔ W.Below C A ∧ W.Below C B :=
   ⟨fun x => ⟨x.trans h.meet_left, x.trans h.meet_right⟩, fun x => x.1.meet x.2⟩
 
-theorem meet_comm : W.meet A B = W.meet B A :=
-  (h.meet_right.meet h.meet_left).antisymm (h.symm.meet_right.meet h.symm.meet_left)
-
-theorem join_comm : W.join A B = W.join B A :=
-  (h.symm.join_right.join h.symm.join_left).antisymm (h.join_right.join h.join_left)
-
 theorem domain_eq : W.domain A B (W.η.ob A).id = W.meet A B :=
   (h.glb.1.meet h.glb.2.1).antisymm (h.glb.2.2 _ h.meet_left h.meet_right)
 
@@ -205,9 +150,6 @@ theorem d_join : W.d (W.join A B) = W.d B + W.formGap A B := by
 theorem valuation : W.d (W.join A B) + W.d (W.meet A B) = W.d A + W.d B := by
   rw [h.d_join, h.d_meet]; ring
 
-theorem dist_eq : W.formDist A B = W.d (W.join A B) - W.d (W.meet A B) := by
-  rw [formDist,h.gap_join,h.symm.gap_meet,← h.meet_comm]; ring
-
 theorem integral_meet :
     W.Integral C (W.meet A B) f ↔ W.Integral C A f ∧ W.Integral C B f := by
   refine ⟨fun i => ⟨i.grow h.meet_left,i.grow h.meet_right⟩,fun ⟨i,j⟩ => ?_⟩
@@ -224,15 +166,6 @@ theorem epi_join :
     ((W.incl A (W.join A B)).copair (W.incl B (W.join A B))).Epi := by
   rw [← h.codomain_eq]
   exact h.epi_lift_copair
-
-theorem im_meet :
-    ((W.incl (W.meet A B) A).pair (W.incl (W.meet A B) B)).im =
-      W.sat (A ⊞ B) (W.η.ob A).id.graph := by
-  rw [h.sat_graph, h.domain_eq, incl, incl, h.meet_left.eta]
-
-theorem meet_mono (x : W.Below A C) (y : W.Below B D) :
-    W.Below (W.meet A B) (W.meet C D) :=
-  (h.meet_left.trans x).meet (h.meet_right.trans y)
 
 end Comm
 
@@ -267,31 +200,14 @@ theorem gap_im :
   rw [Charge.gap, ← h.im_meet k, h.charge_im, (h.meet_below k).charge_im,
     (h.comm_left k).gap_meet]
 
-theorem d1_im :
-    W.charge.d1 (W.incl A C).im (W.incl B C).im = W.formDist A B := by
-  rw [Charge.d1, h.gap_im k, k.gap_im h, Coh.formDist]
-
 end Below
 
 namespace FullCut
 variable {U V : W.C.Cut} (h : W.FullCut A U) (k : W.FullCut A V)
 include h k
 
-theorem comm : W.Comm (A.sub U) (A.sub V) := h.below.comm_left k.below
-
-theorem meet_sub : W.meet (A.sub U) (A.sub V) = A.sub (U ⊓ V) := by
-  rw [← (h.below.meet_below k.below).im_inj (h.inf k).below, h.below.im_meet k.below,
-    h.im_incl, k.im_incl, (h.inf k).im_incl]
-
-theorem join_sub : W.join (A.sub U) (A.sub V) = A.sub (U ⊔ V) := by
-  rw [← (h.below.join k.below).im_inj (h.sup k).below, h.below.im_join k.below,
-    h.im_incl, k.im_incl, (h.sup k).im_incl]
-
 theorem formGap : W.formGap (A.sub U) (A.sub V) = W.charge.gap U V := by
   rw [← h.below.gap_im k.below, h.im_incl, k.im_incl]
-
-theorem formDist : W.formDist (A.sub U) (A.sub V) = W.charge.d1 U V := by
-  rw [← h.below.d1_im k.below, h.im_incl, k.im_incl]
 
 end FullCut
 
@@ -299,18 +215,6 @@ namespace Below
 
 variable (h : W.Below A B)
 include h
-
-theorem meet_left : W.meet A B = A :=
-  h.comm.meet_left.antisymm (h.left.below.meet h)
-
-theorem meet_right : W.meet B A = A :=
-  h.comm.meet_comm.symm.trans h.meet_left
-
-theorem join_right : W.join A B = B :=
-  (h.join h.right.below).antisymm h.comm.join_right
-
-theorem join_left : W.join B A = B :=
-  h.comm.join_comm.symm.trans h.join_right
 
 end Below
 
@@ -320,29 +224,6 @@ namespace Rational
 
 variable (r : W.Rational A B f)
 include r
-
-theorem change_left (h : W.Comm A C) : W.Rational C B f := by
-  have k := r.comp h.symm.toRational
-  rwa [Arr.comp_id (r.on.src.trans h.eta)] at k
-
-theorem change_right (h : W.Comm B C) : W.Rational A C f := by
-  have k := h.toRational.comp r
-  rwa [Arr.id_comp r.on.tgt] at k
-
-theorem change (h : W.Comm A C) (k : W.Comm B D) : W.Rational C D f :=
-  (r.change_left h).change_right k
-
-theorem pole_left (h : W.Comm A C) :
-    W.pole C B f ≤ W.pole A B f + W.formGap C A := by
-  have le := r.pole_comp h.symm.toRational
-  rw [Arr.comp_id (r.on.src.trans h.eta)] at le
-  exact le
-
-theorem pole_right (h : W.Comm B C) :
-    W.pole A C f ≤ W.pole A B f + W.formGap B C := by
-  have le := h.pole_comp r
-  rw [Arr.id_comp r.on.tgt, add_comm] at le
-  exact le
 
 end Rational
 
@@ -357,16 +238,8 @@ theorem host_iff : W.Host A X ↔ W.Host B X :=
 theorem reg_iff : W.Reg A X ↔ W.Reg B X :=
   h.meet_left.reg_iff.symm.trans h.meet_right.reg_iff
 
-theorem visible_iff : W.Visible A X ↔ W.Visible B X :=
-  h.meet_left.visible_iff.symm.trans h.meet_right.visible_iff
-
 variable (x : W.Reg A X)
 include x
-
-theorem deg_le_gap : W.deg A X - W.deg B X ≤ W.formGap A B := by
-  rw [h.gap_meet]
-  have y := h.meet_left.reg_iff.mpr x
-  linarith [h.meet_left.deg_diff_le y, h.meet_right.deg_le y]
 
 end Comm
 end OAI.NumberTheory.BSD.RADCOM.Coh

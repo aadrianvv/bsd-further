@@ -95,9 +95,4 @@ lemma tendsto {ι : Type*} {l : Filter ι} {f : ι → GL2 R} {x : GL2 R} :
 
 variable {S : Type*} [CommRing S] [TopologicalSpace S] [IsTopologicalRing S] {f : R →+* S}
 
-omit [TopologicalSpace R] [IsTopologicalRing R] [TopologicalSpace S] [IsTopologicalRing S] in
-lemma coords_comp_map :
-    coords ∘ GL2.map f = Prod.map f (Prod.map f (Prod.map f (Prod.map f f))) ∘ coords := by
-  ext; all_goals simp [coords]
-
 end OAI.NumberTheory.RankCircuits.LT.GL

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Wire
@@ -36,9 +37,6 @@ instance : Ready SignType := .equiv signEquiv
 lemma Gates.truth {α β : Type} [Finite α] [Bus α] [Finite (Pin α)] [Bus β] [Finite (Pin β)]
     (f : α → β) : Gates f (64 * (1 + Nat.card α) * (width β + width α)) := by
   wire; oom
-
-@[wire_rule] lemma Gates.neg_sign : Gates (fun s : SignType => -s) 65536 :=
-  (truth _).le (by oom)
 
 @[wire_rule] lemma Gates.mul_sign :
     Gates (fun p : SignType × SignType => p.1 * p.2) 65536 :=

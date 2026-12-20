@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Letter
 public import OAI.NumberTheory.BSD.RADCOM.C11.Word.Equiv
@@ -85,10 +86,6 @@ variable {w : Words W U}
 
 theorem ZeroTotal.pull (h : w.ZeroTotal) (f : V → U) :
     (w.pull f).ZeroTotal :=
-  fun p => h (f ∘ p)
-
-theorem Nonpos.pull (h : w.Nonpos) (f : V → U) :
-    (w.pull f).Nonpos :=
   fun p => h (f ∘ p)
 
 theorem Scalars.pull {K : Type*} [Field K] [C.Linear K]

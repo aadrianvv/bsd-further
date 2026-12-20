@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Shape
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Mask
@@ -33,9 +34,6 @@ structure Pairing (P : HMat ℕ) : Prop where
 
 @[simp] theorem I_part (c : Bool) : (s.part c).I = s.I.onSet (k ⁻¹' {c}) := rfl
 
-@[simp] theorem part_zero (c : Bool) : (0 : Shape k).part c = 0 :=
-  I_injective (HMat.onSet_zero _)
-
 @[simp] theorem part_add (c : Bool) : (s + t).part c = s.part c + t.part c :=
   I_injective (HMat.onSet_add ..)
 
@@ -53,26 +51,9 @@ theorem part_add_part_not (c : Bool) : s.part c + s.part (!c) = s := by
 @[simp] theorem mono_part (c : Bool) : (s.part c).Mono c :=
   part_idem ..
 
-@[simp] theorem mono_zero (c : Bool) : (0 : Shape k).Mono c :=
-  part_zero ..
-
 variable {s t} {c d : Bool}
 
 theorem Mono.part_eq (h : s.Mono c) : s.part c = s := h
-
-theorem Mono.add (h : s.Mono c) (g : t.Mono c) : (s + t).Mono c := by
-  rw [Mono, part_add, h.part_eq, g.part_eq]
-
-theorem Mono.part_of_ne (h : s.Mono c) (hne : c ≠ d) : s.part d = 0 := by
-  have he : (k ⁻¹' {c}) ∩ (k ⁻¹' {d}) = ∅ :=
-    Set.eq_empty_iff_forall_notMem.mpr fun i hi =>
-      hne ((show k i = c from hi.1).symm.trans hi.2)
-  rw [← h.part_eq]
-  apply I_injective
-  rw [I_part, I_part, HMat.onSet_onSet, he, HMat.onSet_empty, I_zero]
-
-theorem Mono.part_not (h : s.Mono c) : s.part (!c) = 0 :=
-  h.part_of_ne (by cases c <;> decide)
 
 end Shape
 
@@ -108,10 +89,6 @@ theorem facePart_disjoint (F G : Face) :
   cases c <;> contradiction
 
 @[simp] theorem facePart_empty : k.facePart c ∅ = ∅ := Finset.filter_empty _
-
-@[simp] theorem facePart_idem (F : Face) :
-    k.facePart c (k.facePart c F) = k.facePart c F := by
-  ext; simp
 
 theorem facePart_eq_self (F : Face) :
     k.facePart c F = F ↔ ∀ p ∈ F, k.rayKind p.v = c :=

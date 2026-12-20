@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Principal
@@ -59,14 +60,6 @@ lemma exists_res_mem {x : UnitHat} {U : Set UnitHat} (h : U ∈ 𝓝 x) :
 end UnitHat
 
 namespace KA
-
-lemma exists_res_mem {x : KA} {U : Set KA} (h : U ∈ 𝓝 x) :
-    ∃ (N : ℕ) (_ : NeZero N), ∀ y, res N y = res N x → y ∈ U := by
-  apply exists_res_mem_aux h
-  · exact fun N _ => isClosed_eq (continuous_res N) continuous_const
-  · intro N M _ _ d y e
-    rw [← cast_res d, ← cast_res d, e]
-  · exact fun _ => ext_res
 
 end KA
 

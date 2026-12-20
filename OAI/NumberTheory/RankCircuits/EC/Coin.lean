@@ -61,9 +61,6 @@ lemma slack_le : E.slack w ≤ J.coin w := by
 lemma loss_full : w.loss J.fullN ≤ J.coin w :=
   E.loss_le_allow w (by positivity) J.full_exp
 
-lemma loss_d : w.loss J.d ≤ J.coin w := by
-  mist only [J.d_le_full,J.loss_full w]
-
 @[mist_rule rhs] lemma coin_slack :
     E.slack w ≤ J.coin w ∧ 1 ≤ J.coin w :=
   ⟨J.slack_le w, J.one_le_coin w⟩
@@ -118,12 +115,6 @@ lemma zeta_grid (hp : P ∈ grid J.fullN) : w.v (E.T.zeta P) ≤ J.coin w ^ 6 :=
     (by positivity) (fun i _ ↦ J.slope_grid w ((grid _).nsmul_mem hp i) hp)
   rw [e,mem_grid.mp hp,Theta.zeta_zero,Finset.card_range,zero_sub] at bound
   mist only [bound,J.loss_full w,J.two_v_full w]
-
-lemma xy_grid (hp : P ∈ grid J.fullN) :
-    w.v (E.T.x P) ≤ J.coin w ^ 5 ∧ w.v (E.T.y P) ≤ J.coin w ^ 11 := by
-  rcases eq_or_ne P 0 with rfl|ne
-  · rw [Theta.x_zero,Theta.y_zero]; mist only
-  mist only [E.delta_xy w P,J.delta_grid w hp ne]
 
 lemma psi_grid {z u} (hp : pr u + pr z ∈ grid J.fullN) :
     w.v (E.T.psi z u) ≤ J.coin w := by

@@ -137,12 +137,6 @@ lemma finite_sects_reg (a : X.IsAffine) : Module.Finite X.Reg V.sects := by
   have := Module.Finite.equiv (freeSectReg X (Fin n)).symm
   exact Module.Finite.of_surjective (ΓmapReg hf) (fun x => ⟨_,Γmap_left_inverse hf hg e x⟩)
 
-lemma projective_sects_reg (a : X.IsAffine) : Module.Projective X.Reg V.sects := by
-  obtain ⟨n,f,hf,g,hg,e⟩ := V.retract a
-  have := Module.Projective.of_equiv (freeSectReg X (Fin n)).symm
-  exact Module.Projective.of_split (ΓmapReg hg) (ΓmapReg hf)
-    (LinearMap.ext (Γmap_left_inverse hf hg e))
-
 lemma finite_sects_affine (a : X.IsAffine) [Module.Finite A X.Reg] :
     Module.Finite A V.sects :=
   let _ := V.finite_sects_reg a
@@ -157,34 +151,6 @@ lemma projective_sects_affine (a : X.IsAffine) [Module.Projective A X.Reg] :
     have := Module.Projective.of_equiv' (freeSect X (Fin n)).symm
     exact Module.Projective.of_split (Γmap hg) (Γmap hf)
       (LinearMap.ext (Γmap_left_inverse hf hg e))
-
-def ΓpullReg (u : Y ⟶ X) :
-    V.sects →ₛₗ[u.reg.toRingHom] (V.pull u).sects where
-  toFun := V.Γpull u
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-lemma isBC_ΓpullReg (a : X.IsAffine) (u : Y ⟶ X) : IsBC (V.ΓpullReg u) := by
-  obtain ⟨n,f,hf,g,hg,e⟩ := V.retract a
-  have freeBC : IsBC ((free X (Fin n)).ΓpullReg u) :=
-    IsBC.of_pi (fun _ => IsBC.ringHom u.reg.toRingHom)
-      (freeSectReg X (Fin n)) (freeSectReg Y (Fin n)) (fun _ _ => rfl)
-  refine freeBC.retract (ΓmapReg hg) (ΓmapReg hf)
-    (ΓmapReg (comap_mem u hg)) (ΓmapReg (comap_mem u hf))
-    (Γmap_left_inverse hf hg e) ?_ ?_ ?_
-  · exact Γmap_left_inverse (comap_mem u hf) (comap_mem u hg)
-      (by rw [← Matrix.map_mul,e,Mat.map_one])
-  · exact fun x => Subtype.ext (Matrix.map_mul (L := g) (M := x.val) (f := u.comap)).symm
-  · exact fun x => Subtype.ext (Matrix.map_mul (L := f) (M := x.val) (f := u.comap)).symm
-
-lemma Γpull_surjective (a : X.IsAffine) (u : Y ⟶ X) (h : Surjective u.reg) :
-    Surjective (V.Γpull u) := (V.isBC_ΓpullReg a u).surjective h
-
-def ΓevalReg {R} (x : X R) :
-    V.sects →ₛₗ[(evalReg x).toRingHom] Matrix m Unit R where
-  toFun := V.Γeval x
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
 
 end Bundle
 
@@ -251,37 +217,6 @@ end Bundle
 namespace Line
 
 variable (L : Line X)
-
-lemma finite_sects_reg (a : X.IsAffine) : Module.Finite X.Reg L.sects :=
-  let _ := L.bundle.finite_sects_reg a
-  Module.Finite.equiv L.sectsEquivReg.symm
-
-lemma projective_sects_reg (a : X.IsAffine) : Module.Projective X.Reg L.sects :=
-  let _ := L.bundle.projective_sects_reg a
-  Module.Projective.of_equiv' L.sectsEquivReg.symm
-
-lemma finite_pt (L : Line (pt A)) : Module.Finite A L.sects :=
-  let _ := L.bundle.finite_pt
-  Module.Finite.equiv L.sectsEquiv.symm
-
-lemma projective_pt (L : Line (pt A)) : Module.Projective A L.sects :=
-  let _ := L.bundle.projective_pt
-  Module.Projective.of_equiv' L.sectsEquiv.symm
-
-lemma isBC_Γbase (a : X.IsAffine) (φ : A →+* B) : IsBC (L.Γbase φ) :=
-  (L.bundle.isBC_Γbase a φ).of_eqv L.sectsEquiv (L.base φ).sectsEquiv (fun _ => rfl)
-
-def ΓpullReg (u : Y ⟶ X) :
-    L.sects →ₛₗ[u.reg.toRingHom] (L.pull u).sects where
-  toFun := L.Γpull u
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-lemma isBC_ΓpullReg (a : X.IsAffine) (u : Y ⟶ X) : IsBC (L.ΓpullReg u) :=
-  (L.bundle.isBC_ΓpullReg a u).of_eqv L.sectsEquivReg (L.pull u).sectsEquivReg (fun _ => rfl)
-
-lemma Γpull_surjective (a : X.IsAffine) (u : Y ⟶ X) (h : Surjective u.reg) :
-    Surjective (L.Γpull u) := (L.isBC_ΓpullReg a u).surjective h
 
 end Line
 

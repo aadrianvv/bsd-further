@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Tunnel.Rails
@@ -46,11 +47,6 @@ theorem lowCost_floor {X} (h : X.Fits gS) :
 theorem roof_of_express {x y c} (e : (z.express l).Ticket x y c) :
     (z.roofTube l).Ticket x y c := by
   exact e
-
-/-- Audience invariant at probe precision. -/
-def Paused (X : (z.main.X hiSlot).Flag) :=
-  ∀ (P : z.SpectMat), NF.OK P → NF.ht P / z.main.n ≤ (Q 38000000)⁻¹ →
-    (QS 36000001).Tiny (X.leak (z.hear P) X).val
 
 theorem express_witness {x y} (e : (z.express l).Link x y) {a}
     (m : gS.Mod a) (n : 0 ≤ a) (h : x.box (gS.res a)) :

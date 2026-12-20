@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Law
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Probe
@@ -26,11 +27,6 @@ def correction [Finite σ] (e : QEuler σ) : Corr (QCol σ) where
 def amp [Finite σ] (e : QEuler σ) (I : Type) [Fintype I]
     (A : (W.word I).Col) : QEuler (I × σ) :=
   (Nat.card A.I : ℝ) • e.word I
-
-theorem correction_on [Finite σ] (e : QEuler σ)
-    {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
-    (p : I → QCol σ) (A : (W.word I).Col) :
-    e.correction.on p A = e.amp I A (combine p).cov (combine p).cov := rfl
 
 end QEuler
 

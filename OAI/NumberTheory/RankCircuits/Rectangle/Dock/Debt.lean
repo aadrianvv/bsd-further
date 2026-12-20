@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.Wind
@@ -16,9 +17,6 @@ namespace Params
 variable [PrismAPI] (z : Params) {p : HPrime}
 
 variable {z} {K L M N : z.soil p}
-
-lemma Link.refl (K : z.soil p) : z.Link K K := by
-  standardize; intro; exact Linked.refl _
 
 lemma Link.symm (h : z.Link K L) : z.Link L K := by
   standardize with h; exact fun c => (h c).symm

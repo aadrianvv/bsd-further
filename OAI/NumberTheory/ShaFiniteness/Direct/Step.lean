@@ -11,18 +11,6 @@ universe u
 variable {L : Type u} [RankLat L] {ι : Type} [Fintype ι]
 variable (b : Blocks L ι) [FlagTheory.{u}]
 
-lemma Fits.dist_sq_add_diff {b : Blocks L ι} {x y z}
-    (hx : b.Fits x) (hy : b.Fits y) (hz : b.Fits z) (s : ι → ℝ) (η : ℝ) :
-    dist (b.add x s) (b.add z (η • s)) ^ 2 - dist (b.add y s) (b.add z (η • s)) ^ 2 =
-      (dist x z ^ 2 - dist y z ^ 2) +
-      2 * (1 - η) * (pair x (b.flag s) - pair y (b.flag s)) := by
-  rw [(b.fits_add _ _).dist_sq (b.fits_add _ _), (b.fits_add _ _).dist_sq (b.fits_add _ _),
-    hx.dist_sq hz, hy.dist_sq hz, hx.pair_eq (b.fits_flag _), hy.pair_eq (b.fits_flag _)]
-  simp_rw [← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [restr_add, restr_flag, dist_sq_shift_both, Pi.smul_apply, smul_eq_mul, pair_anchor]
-  ring
-
 variable [LinearOrder ι]
 
 omit [FlagTheory.{u}] in
@@ -43,9 +31,6 @@ lemma fits_grF (x : F L) : b.Fits (b.grF x) := by
 lemma Fits.grF {b : Blocks L ι} {x} (hx : b.Fits x) : b.grF x = x :=
   cut_ext fun t => (b.cut_grF ..).trans (hx t).grade
 
-lemma mono_grF : Monotone b.grF :=
-  b.grade_grade.toPush.push_mono
-
 lemma dist_sq_grF (x y : F L) : dist (b.grF x) (b.grF y) ^ 2 ≤ dist x y ^ 2 :=
   (b.grade_grade.toPush.dist_push_sq_le x y).trans_eq (one_mul _)
 
@@ -54,20 +39,5 @@ variable (s : ι → ℝ) (T : F L → F L)
 /-- One descent step with offset `s`. -/
 def step (x : F L) :=
   b.add (b.grF (halfChord (b.add x s) (T (b.add x s)))) (-s)
-
-lemma fits_step (x : F L) : b.Fits (b.step s T x) := b.fits_add _ _
-
-lemma add_step (x : F L) :
-    b.add (b.step s T x) s = b.grF (halfChord (b.add x s) (T (b.add x s))) := by
-  rw [step, add_add, neg_add_cancel, (b.fits_grF _).add_zero]
-
-lemma mono_step (h : Monotone T) : Monotone (b.step s T) :=
-  fun _ _ le => b.mono_add _ (b.mono_grF (chord_mono (b.mono_add _ le) (h (b.mono_add _ le)) _))
-
-lemma step_anchor (t : ℝ) (h : T (shift (b.flag s) t) = shift (b.flag s) t) :
-    b.step s T (anchor t) = anchor t := by
-  rw [← add_anchor] at h
-  rw [step, h, halfChord_self, (b.fits_add _ _).grF,
-    add_add, add_neg_cancel, (b.fits_anchor _).add_zero]
 
 end OAI.NumberTheory.ShaFiniteness.Blocks

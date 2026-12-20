@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Narrow
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Defs
@@ -128,10 +129,6 @@ theorem narrow_mul_widen (U V : (D).Cut) : (U.widen * V.widen).Narrow P := by
     | single Y V v =>
       rw [← Reg.incl_im X U u, ← Reg.incl_im Y V v]
       exact narrow_im_mul _ _
-
-theorem Cut.Narrow.mul {U V : C.Cut} (u : U.Narrow P) (v : V.Narrow P) :
-    (U * V).Narrow P :=
-  narrow_mul_widen (U.narrow u) (V.narrow v)
 
 section Rectangle
 

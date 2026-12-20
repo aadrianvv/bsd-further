@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Analytic.Constructions
@@ -36,11 +37,6 @@ def LambertData.Y (L : LambertData) (q u v : ℂ) : ℂ :=
   u * L.S q u - v * L.S q v
 
 variable {q u : ℂ}
-
-lemma LambertDomain.next (h : LambertDomain q u) : LambertDomain q (u*q) := by
-  refine ⟨h.1, fun n => ?_⟩
-  rw [mul_assoc, ← pow_succ']
-  exact h.2 _
 
 lemma lambertDomain_ball (hq : ‖q‖ < 1) (hu : ‖u‖ < 1) : LambertDomain q u := by
   refine ⟨hq, fun n e => ?_⟩

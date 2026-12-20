@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Spare
@@ -20,9 +21,6 @@ namespace Hist
 
 def Zone (a : Hist) (i : ℕ) (h : Hist) : Prop :=
   a.Prefix h ∧ h.len ≤ a.len + chipN i
-
-theorem zone_self (a i) : Zone a i a :=
-  ⟨Hist.refl _,by xrtrop +cash⟩
 
 variable {a : Hist} {i j : ℕ}
 

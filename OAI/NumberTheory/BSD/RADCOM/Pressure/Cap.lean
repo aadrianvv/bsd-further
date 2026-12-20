@@ -47,10 +47,6 @@ lemma cap_inf (D : Deg L ℝ) (hy : ∀ z, D.Reg z → z ≤ y) (x : L) :
     ext (fun z => and_iff_left_of_imp (hy z)) (fun _ => rfl)
   rw [← cap_restrict, e]
 
-lemma Same.cap {E : Deg L ℝ} (h : D.Same E) (x : L) (t : ℝ) :
-    D.cap x t = E.cap x t := by
-  rw [cap_eq_H, cap_eq_H, (h.restrict _).H]
-
 variable [OrderBot L] [LenZero L]
 
 section Basic
@@ -68,12 +64,6 @@ lemma cap_le_iff :
     D.cap x t ≤ c ↔ ∀ y, D.Reg y → y ≤ x → D.deg y + t * len y ≤ c := by
   rw [cap_eq_H, (h.cap_feasible x).H_le_iff]
   simp [score]
-
-lemma lt_cap_iff :
-    c < D.cap x t ↔ ∃ y, D.Reg y ∧ y ≤ x ∧ c < D.deg y + t * len y := by
-  rw [← not_le, h.cap_le_iff]
-  push Not
-  rfl
 
 lemma le_cap (hy : D.Reg y) (l : y ≤ x) (t : ℝ) :
     D.deg y + t * len y ≤ D.cap x t :=
@@ -198,18 +188,6 @@ lemma tendsto_cap_sub_iff :
   · rintro ⟨hx,rfl⟩
     exact h.tendsto_cap_sub hx
 
-lemma le_cap_sub_iff :
-    (∀ t, 0 ≤ t → c ≤ D.cap x t - t * len x) ↔ D.Reg x ∧ c ≤ D.deg x := by
-  constructor
-  · intro k
-    have k' := (eventually_ge_atTop (0 : ℝ)).mono k
-    by_cases hx : D.Reg x
-    · exact ⟨hx,ge_of_tendsto (h.tendsto_cap_sub hx) k'⟩
-    · obtain ⟨_,hg,hl⟩ := (k'.and
-        ((h.tendsto_cap_sub_atBot hx).eventually (eventually_lt_atBot c))).exists
-      exact (hl.not_ge hg).elim
-  · exact fun ⟨hx,le⟩ t _ => le.trans (h.deg_le_cap hx t)
-
 end Recovery
 
 open scoped DistRank
@@ -236,26 +214,15 @@ lemma cap_le_iff :
     W.cap A x t ≤ c ↔ ∀ y, W.Reg A y → y ≤ x → W.deg A y + t * len y ≤ c :=
   h.good.cap_le_iff
 
-lemma lt_cap_iff :
-    c < W.cap A x t ↔ ∃ y, W.Reg A y ∧ y ≤ x ∧ c < W.deg A y + t * len y :=
-  h.good.lt_cap_iff
-
 lemma le_cap (hy : W.Reg A y) (l : y ≤ x) (t : ℝ) :
     W.deg A y + t * len y ≤ W.cap A x t :=
   h.good.le_cap hy l t
-
-lemma deg_le_cap (hx : W.Reg A x) (t : ℝ) :
-    W.deg A x ≤ W.cap A x t - t * len x :=
-  h.good.deg_le_cap hx t
 
 lemma cap_nonneg (x : W.G.Cut) (t : ℝ) : 0 ≤ W.cap A x t :=
   h.good.cap_nonneg x t
 
 lemma cap_bot (t : ℝ) : W.cap A ⊥ t = 0 :=
   h.good.cap_bot t
-
-lemma cap_le_H (x : W.G.Cut) (t : ℝ) : W.cap A x t ≤ (W.D A).H (-t) :=
-  h.good.cap_le_H x t
 
 lemma cap_mono (l : x ≤ y) (t : ℝ) :
     W.cap A x t ≤ W.cap A y t :=
@@ -267,9 +234,6 @@ lemma monotone_cap (x : W.G.Cut) : Monotone (W.cap A x) :=
 lemma convexOn_cap (x : W.G.Cut) : ConvexOn ℝ univ (W.cap A x) :=
   h.good.convexOn_cap x
 
-lemma lipschitz_cap (x : W.G.Cut) : LipschitzWith (len x).toNNReal (W.cap A x) :=
-  h.good.lipschitz_cap x
-
 lemma continuous_cap (x : W.G.Cut) : Continuous (W.cap A x) :=
   h.good.continuous_cap x
 
@@ -279,12 +243,6 @@ lemma abs_sub_cap (x : W.G.Cut) (s t : ℝ) :
 
 lemma antitone_sub_cap (x : W.G.Cut) : Antitone (fun t => W.cap A x t - t * len x) :=
   h.good.antitone_sub_cap x
-
-lemma add_cap_le_iff :
-    W.cap A x s + W.cap A y t ≤ c ↔
-      ∀ a, W.Reg A a → a ≤ x → ∀ b, W.Reg A b → b ≤ y →
-      (W.deg A a + s * len a) + (W.deg A b + t * len b) ≤ c :=
-  h.good.add_cap_le_iff
 
 lemma cap_sort (x y : W.G.Cut) (l : s ≤ t) :
     W.cap A x s + W.cap A y t ≤ W.cap A (x ⊓ y) s + W.cap A (x ⊔ y) t :=
@@ -304,10 +262,6 @@ lemma tendsto_cap_sub_atBot (hx : ¬ W.Reg A x) :
 lemma tendsto_cap_sub_iff :
     Tendsto (fun t => W.cap A x t - t * len x) atTop (𝓝 c) ↔ W.Reg A x ∧ W.deg A x = c :=
   h.good.tendsto_cap_sub_iff
-
-lemma le_cap_sub_iff :
-    (∀ t, 0 ≤ t → c ≤ W.cap A x t - t * len x) ↔ W.Reg A x ∧ c ≤ W.deg A x :=
-  h.good.le_cap_sub_iff
 
 lemma exists_cap (x : W.G.Cut) (t : ℝ) :
     ∃ y, W.Reg A y ∧ y ≤ x ∧ W.deg A y + t * len y = W.cap A x t :=

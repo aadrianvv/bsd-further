@@ -147,10 +147,6 @@ def entry : C.Arr :=
 def secArr : C.Arr :=
   P.gaugeCols s.site ⊚ s.entry P T
 
-theorem secArr_on :
-    s.secArr P T :ₒ W.cols (s.src T) ⟶ W.cols s.ambient :=
-  ⟨rfl,rfl⟩
-
 theorem secArr_eq :
     s.secArr P T =
       (W.groupCols (s.block T)).diag (W.groupCols (fun i => (s.S i : Type)))

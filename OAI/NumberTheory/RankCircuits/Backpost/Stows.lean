@@ -42,9 +42,6 @@ theorem symm : t.symm.Stows M L :=
 theorem smul (b : g.R) : t.Stows (b • L) (b • M) :=
   ⟨h.toCarries.smul b,fun a p => (h.inflate a p).smul b⟩
 
-theorem add {L' M'} (k : t.Stows L' M') : t.Stows (L+L') (M+M') :=
-  ⟨h.toCarries.add k.toCarries,fun a p => (h.inflate a p).add (k.inflate a p)⟩
-
 /-- Lower bounds shuttle exactly despite nonzero ticket prices.
 Try the competitor at each smaller price. -/
 theorem return_trip (w : Weights) {X : Pin → V.Pt} {Y : Pin → W.Pt} {c : Pin → g.R}

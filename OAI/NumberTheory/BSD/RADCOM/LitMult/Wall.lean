@@ -187,7 +187,6 @@ lemma un_some (x) :
 
 
 lemma form_none : d.form E i none = d.pencil E i false := rfl
-lemma form_zero : d.form E i (some 0) = d.pencil E i true := rfl
 
 lemma form_some (x) :
     d.form E i (some x) =

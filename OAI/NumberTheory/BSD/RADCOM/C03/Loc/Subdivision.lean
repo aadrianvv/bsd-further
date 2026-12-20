@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Red
 
@@ -124,13 +125,6 @@ theorem up_reduce (A) :
     v.up h k A ⊚ v.shiftArr (h-k) (v.reduce h A) =
       v.reduce k A ⊚ v.incoming (k-h) A := (up_rule ..).2
 
-@[simp] theorem up_self (A) : v.up h h A = (v.red h A).id := by
-  have z := v.up_reduce h h A
-  rwₒ [sub_self, shiftArr_zero, incoming_zero, comp_id] at z
-  have m : h - h = 0 := sub_self _
-  apply (v.epi_reduce h A).cancel (by wt) (by wt)
-  rwₒ [z, id_comp]
-
 theorem up_redArr (hf : f :ₒ A ⟶ B) :
     v.up h k B ⊚ v.shiftArr (h-k) (v.redArr h f) =
       v.redArr k f ⊚ v.up h k A := by
@@ -140,13 +134,6 @@ theorem up_redArr (hf : f :ₒ A ⟶ B) :
   rw [← neg_sub k h, v.incoming_nat _ hf, ← comp_assoc,
     ← v.redArr_reduce _ hf, comp_assoc, neg_sub]
   rw [comp_assoc (v.redArr _ _) (v.up ..), up_reduce]
-
-theorem up_mul (A B : W.C.Ob) :
-    v.up h k (A * B) = v.up h k A * B.id := by
-  apply (v.epi_shiftArr_of_epi (h-k) (v.epi_reduce h (A * B))).cancel (by wt) ?_
-  · rwₒ [up_reduce, reduce_mul, incoming_mul,
-      reduce_mul, shiftArr_mul, ← comp_mul_comp, ← comp_mul_comp, up_reduce]
-  · rw [tgt_shiftArr, tgt_reduce, red_mul, shift_mul]; wt
 
 theorem mul_up (A B : W.C.Ob) :
     v.up h k (A * B) = A.id * v.up h k B := by
@@ -181,22 +168,6 @@ theorem im_up (p : 0 ≤ h) (le : h ≤ k) (A) :
 theorem exact_up_down (p : 0 ≤ h) (le : h ≤ k) (A) :
     Exact (v.up h k A) (v.down k (k-h) A) :=
   ⟨by wt, (v.im_up p le A).trans (v.ker_down ..).symm⟩
-
-/-- Naturality for shortening by taking trace on initial interval. -/
-theorem up_nat (p : 0 ≤ h) (le : h ≤ k)
-    (hf : f :ₒ v.red k A ⟶ v.red k B) :
-    v.up h k B ⊚ v.shiftArr (h-k) (v.redArr h f) =
-      f ⊚ v.up h k A := by
-  apply (v.epi_shiftArr_of_epi (h-k) (v.epi_down k h A)).cancel
-  · rw [tgt_shiftArr, v.tgt_down p le, src_comp, src_shiftArr, src_redArr,
-        hf.src, v.red_red_of_le p le]
-  · wt
-  · have m : (v.down k h A).tgt = (v.redArr h f).src := by
-      rw [v.tgt_down p le, src_redArr, hf.src, v.red_red_of_le p le]
-    rwₒ [comp_assoc, ← v.shiftArr_comp _ m, ← v.down_nat h hf,
-      shiftArr_comp, ← comp_assoc, v.up_down p le,
-      comp_assoc, v.up_down p le,
-      ← v.incoming_nat _ hf, neg_sub]
 
 @[wt] theorem mono_up (p : 0 ≤ h) (le : h ≤ k) (a : W.Bundle A) :
     (v.up h k A).Mono := by

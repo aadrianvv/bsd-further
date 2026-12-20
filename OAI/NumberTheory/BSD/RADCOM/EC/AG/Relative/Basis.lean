@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Faithful
@@ -53,12 +54,6 @@ lemma fiberEquivOf_eval {L' : Line (T.base q.φ)} (hL : q.fiber L = L')
     (h.fiberEquivOf q hL c).val x = (e.map (q.evalAt x) * c) () () := by
   subst L'
   exact h.fiberEquiv_eval q c x
-
-lemma fiberEquivOf_eval_at {L' : Line (T.base q.φ)} (hL : q.fiber L = L')
-    (c : Matrix m Unit R) (x : Y ⟶ T) :
-    (h.fiberEquivOf q hL c).val (show T.base q.φ (LR.self R) from x (q.test _)) =
-      ((e.map (x.pair (𝟙 _)).comap).map q.now * c) () () :=
-  h.fiberEquivOf_eval q hL c _
 
 section
 

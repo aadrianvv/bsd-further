@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Scale
@@ -76,7 +77,5 @@ theorem hlog_N0_trigger : hlog (N0 : ℝˢ) = 128 * hlog (n : ℝˢ) := by
 @[trop_trigger hnatCast]
 theorem ballast_trigger : (ballast : ℝˢ) = (N0 : ℝˢ) ^ 200 :=
   hnatCast_pow _ _
-
-example : 1 ≺ₐ[(ballast : ℝˢ)] Ej 1 ∧ 1 ≺ (n : ℝˢ) := by trop
 
 end OAI.NumberTheory.EllipticRank.Geo

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Mount
@@ -81,8 +82,6 @@ lemma Open.grows {f m} (hx : x.Open h a) (g : x.Grows f m y') (vy : y'.valid) :
   rw [hc, ← Scene.shift_core]
   exact ((hx.held.shift m).pull f).add
 
-lemma Sub.refl (x : XSession S v Ω) : x.Sub x := ⟨⟨0,by simp⟩,⟨0,by simp⟩⟩
-
 lemma Sub.trans (a : x.Sub y) (b : y.Sub z) : x.Sub z := by
   obtain ⟨⟨d,d'⟩,u,u'⟩ := a
   obtain ⟨⟨e,e'⟩,w,w'⟩ := b
@@ -103,31 +102,14 @@ lemma Open.sub (hx : x.Open h a) (q : x.Sub y) (vy : y.valid) : y.Open h a := by
 lemma ask_sub (x : XSession S v Ω) (us) : x.Sub (x.ask us) :=
   ⟨⟨0, by simp [ask]⟩,⟨us,rfl⟩⟩
 
-lemma put_sub (x : XSession S v Ω) (d) : x.Sub (x.put d) :=
-  ⟨⟨d,rfl⟩,⟨0,by simp [put]⟩⟩
-
 lemma ask_add (x : XSession S v Ω) (us rs) :
     x.ask (us+rs) = (x.ask us).ask rs := by simp [ask, add_assoc]
 
-lemma put_add (x : XSession S v Ω) (d e) :
-    x.put (d+e) = (x.put d).put e := by simp [put, add_assoc]
-
 @[simp] lemma ask_zero (x : XSession S v Ω) : x.ask 0 = x := by simp [ask]
-@[simp] lemma put_zero (x : XSession S v Ω) : x.put 0 = x := by simp [put]
 
 lemma valid_ask (hx : x.valid) {us : Exams S v Ω} (hu : ∀ t ∈ us, t.XHeld x.c) :
     (x.ask us).valid :=
   ⟨hx.config, fun t ht => (Multiset.mem_add.mp ht).elim (hx.held t) (hu t)⟩
-
-private lemma all_add {p : S.Site} {c d : XCfg S K Ω} {L : Type} {w : Word S L Ω}
-    (h : w.All (c.Holds p)) : w.All ((c+d).Holds p) := by
-  induction w with
-  | leaf => exact Holds.add h
-  | add _ _ i j | mul _ _ i j => exact ⟨i h.1,j h.2⟩
-  | cut _ _ _ _ i => exact i h
-
-lemma valid_put (hx : x.valid) {d : XCfg S K Ω} (hd : d.Good) : (x.put d).valid :=
-  ⟨hx.config.add hd, fun t ht => all_add (hx.held t ht)⟩
 
 end
 

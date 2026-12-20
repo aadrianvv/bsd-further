@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Tensor
 public import OAI.NumberTheory.BSD.RADCOM.Cat.FreeUl
@@ -101,9 +102,5 @@ lemma returns_all {α : Sort*} [Small.{0} (PLift α)] {P : C.Ret U → α → Pr
   have : ∀ᶠ r in C.returns U, ∀ x : PLift α, P r x.down :=
     forall_returns' fun x => h x.down
   exact this.mono fun _ hr x => hr ⟨x⟩
-
-example (U : Ultrafilter ι) {α : Type*} [Small.{0} α] (p : α → Prop) (f : α → C.Arr) :
-    ∀ᶠ r in C.returns U, ∀ x, p x → r.Keeps (f x) :=
-  returns_all fun _ => returns_all fun _ => eventually_keeps ..
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet

@@ -140,12 +140,6 @@ lemma Global.prim (ha : A.Global g) (hx : X.Basic) (hy : Y.Basic)
 lemma Prim.congr (ha : A.Prim g) (e : A ≈ₘ A') : A'.Prim g :=
   (ha.global.congr e).prim ha.src ha.tgt (ent_same ha.whole e)
 
-lemma Prim.mono (ha : A.Prim g) (le : g ≤ h) : A.Prim h :=
-  (ha.global.mono le).prim ha.src ha.tgt ha.whole
-
-lemma Prim.eventually (ha : A.Prim g) : ∀ᶠ (F : NF) in g.viaNF, A.Prim F :=
-  ha.global.eventually.mono fun _ h => h.prim ha.src ha.tgt ha.whole
-
 lemma prim_zero (hx : X.Basic) (hy : Y.Basic) (hd : X.grade = Y.grade) :
     (0 : X.Mat Y).Prim g :=
   (global_zero (hx.good g) (hy.good g) hd).prim hx hy ent_zero
@@ -197,18 +191,9 @@ instance : Domains (Mold.Basic) (fun A => A.Prim g) where
   copair := Prim.copair
   move := prim_move
 
-lemma Prim.sub (ha : A.Prim g) (ha' : A'.Prim g) :
-    (A-A').Prim g :=
-  Domains.sub (adm := fun A => A.Prim g) ha ha'
-
 lemma Prim.smul {x : ℕ → KB} (ha : A.Prim g) (hx : (num x).Prim g) :
     (x • A).Prim g :=
   Domains.smul (adm := fun A => A.Prim g) hx ha
-
-lemma Prim.both {B : Z.Mat T} (ha : A.Prim g) (hb : B.Prim g)
-    (hd : X.grade = Z.grade) :
-    (A.both B).Prim g :=
-  Domains.both (adm := fun A => A.Prim g) ha hb hd
 
 lemma prim_fst (hx : X.Basic) (hy : Y.Basic) (hd : X.grade = Y.grade) :
     (fst X Y).Prim g :=

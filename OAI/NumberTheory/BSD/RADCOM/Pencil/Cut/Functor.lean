@@ -64,19 +64,6 @@ lemma Separated.slice (h : F.Separated) {S} (hs : S ⊆ F.supp) (b) :
       rw [slice_col]
       exact h.mono hu.2 (hon.mono hs) hd hj }
 
-lemma Separated.shift (h : F.Separated) (b) :
-    (F.shift b).Separated :=
-  h.slice (Finset.Subset.refl _) b
-
-lemma Stable.shift (h : F.Stable X) (b) :
-    (F.shift b).Stable (fun u => X (u+b)) := h.slice ..
-
-lemma LexCut.shift (h : F.LexCut X) (b) :
-    (F.shift b).LexCut (fun u => X (u+b)) := h.slice ..
-
-lemma FlatCut.shift (h : F.FlatCut X) (b) :
-    (F.shift b).FlatCut (fun u => X (u+b)) := h.slice ..
-
 /-! ## Pushforward -/
 
 variable (L : C.Map D)
@@ -172,15 +159,6 @@ section
 variable [L.Reflects] (hd : F.All L.Dom)
 include hd
 
-lemma push_separated : (F.push L).Separated ↔ F.Separated := by
-  refine ⟨fun h => ?_, fun h => h.push L hd⟩
-  exact { h.toDomain, (push_act L hd).mp h.toAct with
-    mono hu hon hs hp := by
-      have hv : _ ∈ F.dom := h.add_step hu hon hs
-      have := (push_col_mono_iff L (hd hu) (hd hv)).mp (h.mono hu hon hs hp)
-      unfold All at hd
-      exact (L.mono_arr_iff (by wt) (by wt)).mp this }
-
 variable (hle : ∀ u ∈ F.dom, X u ≤ (F.obj u).full)
 include hle
 
@@ -208,32 +186,6 @@ lemma push_flatCut :
 end
 
 /-! ### Strict push of subquotients -/
-
-lemma Stable.push_sub [C.Reg] [D.Reg] [L.StrictSub] (hx : F.Stable X)
-    (hd : F.All L.Dom) (he : (F.sub X).All L.Dom) :
-    ((F.sub X).push L).EqOn ((F.push L).sub (fun u => L.cut (X u))) F.dom where
-  obj hu := L.ob_sub (hd hu) (he hu) (hx.le hu)
-  map hu hv hs := by
-    apply L.arr_subMap (hx.action hu hv hs)
-    · rw [src_map]; exact hd hu
-    · rw [tgt_map]; exact hd hv
-    · rw [src_map]; exact he hu
-    · rw [tgt_map]; exact he hv
-    · rw [src_map]; exact hx.le hu
-    · rw [tgt_map]; exact hx.le hv
-
-lemma Stable.push_quot [C.Coker] [D.Coker] [L.StrictQuot] (hx : F.Stable X)
-    (hd : F.All L.Dom) (he : (F.quot X).All L.Dom) :
-    ((F.quot X).push L).EqOn ((F.push L).quot (fun u => L.cut (X u))) F.dom where
-  obj hu := L.ob_quot (hd hu) (he hu) (hx.le hu)
-  map hu hv hs := by
-    apply L.arr_quotMap (hx.action hu hv hs)
-    · rw [src_map]; exact hd hu
-    · rw [tgt_map]; exact hd hv
-    · rw [src_map]; exact he hu
-    · rw [tgt_map]; exact he hv
-    · rw [src_map]; exact hx.le hu
-    · rw [tgt_map]; exact hx.le hv
 
 variable [C.Ab] [D.Ab] [L.StrictSub] [L.StrictQuot] {Y : HMat ℕ → C.Cut}
 

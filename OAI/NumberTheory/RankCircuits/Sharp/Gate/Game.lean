@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Boxes
@@ -182,11 +183,6 @@ lemma mono (hx : Integer a x) (h : a ≤ b) : Integer b x := by
 
 lemma zero : Integer a (0 : Ω → K) :=
   fun _ => ⟨0,by simp,by simpa using (exp_pos a).le⟩
-
-lemma neg (hx : Integer a x) : Integer a (-x) := by
-  intro i
-  obtain ⟨z,e,g⟩ := hx i
-  exact ⟨-z,by simp [e],by simpa⟩
 
 
 lemma sub (hx : Integer a x) (hy : Integer a y) : Integer (a+1) (x-y) := by

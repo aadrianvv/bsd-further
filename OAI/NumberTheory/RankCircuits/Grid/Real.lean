@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Grid.GL
@@ -29,18 +30,11 @@ section Cast
 @[simp] theorem hzm_apply (A : HMatrix I J ℤ) (i : I) (j : J) :
     hzm A i j = (A i j : ℝˢ) := by standardize; rfl
 
-@[simp] theorem hzv_zero : hzv (0 : I ⟶ᵢ ℤˢ) = 0 := by standardize; simp
-@[simp] theorem hzv_add (x y : I ⟶ᵢ ℤˢ) : hzv (x+y) = hzv x + hzv y := by standardize; simp
-@[simp] theorem hzv_sub (x y : I ⟶ᵢ ℤˢ) : hzv (x-y) = hzv x - hzv y := by standardize; simp
 @[simp] theorem hzv_smul (x : I ⟶ᵢ ℤˢ) (k : ℤˢ) : hzv (k • x) = (k:ℝˢ) • hzv x := by
   standardize; exact Frames.zv_zsmul ..
 
 theorem hzv_hmvec [HIdx J] (A : HMatrix I J ℤ) (x : J ⟶ᵢ ℤˢ) :
     hzv (hmvec A x) = hmvec (hzm A) (hzv x) := by standardize; exact Frames.zv_mulVec ..
-
-theorem hzm_mul [HIdx J] (A : HMatrix I J ℤ) (B : HMatrix J K ℤ) :
-    hzm (A*B) = hzm A * hzm B := by
-  standardize; ext; simp [Matrix.mul_apply]
 
 variable [HIdx I]
 @[internal] def hzg (g : HGL I ℤ) : HGL I ℝ := ★ᵢ[I](Frames.zg g)

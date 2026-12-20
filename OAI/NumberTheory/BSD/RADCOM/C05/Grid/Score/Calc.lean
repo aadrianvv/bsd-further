@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Pencil
@@ -51,8 +52,6 @@ def entry (f : Diff X Y) : Y.ι → X.ι → C.Arr := f.test.entry W A
 
 def arr (f : Diff X Y) : C.Arr :=
   (X.atWidth W A).mat (Y.atWidth W A) (f.entry W A)
-
-theorem arr_eq (f : Diff X Y) : f.arr W A = f.test.matrix W A := rfl
 
 theorem on (f : Diff X Y) :
     f.arr W A :ₒ (X.atWidth W A).total ⟶ (Y.atWidth W A).total :=

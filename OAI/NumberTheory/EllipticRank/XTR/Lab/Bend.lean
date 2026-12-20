@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Bay
 
@@ -27,9 +28,6 @@ structure Gentle (p : G.R) (f : Curve G) (d : ℝˢ) : Prop where
 namespace Gentle
 variable {f : Curve G} {d} (h : f.Gentle p d)
 include h
-
-theorem nn : 0 ≤ d := by
-  trop only [h.lip (show 0 ≤ 1 by trop), f.mono (show 0 ≤ 1 by trop)]
 
 theorem mod : G.Mod d := by rtrop only [h.small]
 
@@ -140,9 +138,6 @@ theorem Cal.bend (m : F.Cal X) : F.Cal (X.bend f) :=
 
 theorem Beam.bend (b : F.Beam X X') : F.Beam (X.bend f) (X'.bend f.flip) :=
   ⟨b.fst.bend h,b.snd.bend h.flip,fun t => (b.splits t).bend_r h b.opp t.mild⟩
-
-theorem Span.bend (b : F.Span X) : F.Span (X.bend f) :=
-  (b.choose_spec.bend h).span
 
 end Bay
 end OAI.NumberTheory.RankCircuits.XTR.Lab

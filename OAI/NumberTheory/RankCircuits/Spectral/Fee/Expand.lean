@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Shrink
@@ -60,15 +61,6 @@ variable [A.BoxCompact]
 theorem tight (h : Expand S X Y) (c : ∀ i ∈ S, ∀ Z, L (i Z) = L Z) {b} :
     L.Tight b X → L.Tight b Y :=
   h.keep _ (fun i hi _ p => p.image i (c i hi)) (fun _ _ p _ hz => tight_join hz p)
-
-theorem hull {I : NSA.Obj.{0}} [G.Small I] [Nonempty I] (f : I → V.Aut)
-    (move : ∀ i, f i ∈ S) (id : ∃ i, f i = 1)
-    (lf : Legal f := by legal) :
-    Expand S X (Pt.hull (fun i => f i X)) := by
-  obtain ⟨i,hi⟩ := id
-  have j := Pt.hull_spec (x := fun i => f i X) (by legal)
-  exact ⟨j.1 ⟨i, by beta_reduce; rw [hi]; rfl⟩, fun _ t u hp =>
-    u _ (Set.range_nonempty _) (Set.forall_mem_range.mpr fun i => t _ (move i) _ hp) _ j⟩
 
 end Expand
 

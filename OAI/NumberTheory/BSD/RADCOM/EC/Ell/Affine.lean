@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Double
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Space
@@ -54,25 +55,8 @@ def ringLift (f : A →+* B) (x y : B) (h : E.On x y) : E.Coord A →+* B :=
   rw [← Double.incl_C]
   simp [ringLift]
 
-theorem ringHom_ext {f g : E.Coord A →+* B}
-    (hc : ∀ a, f (algebraMap A _ a) = g (algebraMap A _ a))
-    (hx : f (E.coordX A) = g (E.coordX A))
-    (hy : f (E.coordY A) = g (E.coordY A)) :
-    f = g :=
-  Double.ringHom_ext_poly hc hx hy
-
 def map (E : Curve) (f : A →+* B) : E.Coord A →+* E.Coord B :=
   ringLift ((algebraMap B _).comp f) _ _ (E.on_coord B)
-
-@[simp] theorem map_X (f : A →+* B) : map E f (E.coordX A) = E.coordX B :=
-  ringLift_X ..
-
-@[simp] theorem map_Y (f : A →+* B) : map E f (E.coordY A) = E.coordY B :=
-  ringLift_Y ..
-
-@[simp] theorem map_algebraMap (f : A →+* B) (a : A) :
-    map E f (algebraMap A _ a) = algebraMap B _ (f a) :=
-  ringLift_algebraMap ..
 
 variable [Algebra A B]
 

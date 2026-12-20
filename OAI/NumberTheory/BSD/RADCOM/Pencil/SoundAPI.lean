@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Sound
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Domain
@@ -33,10 +34,6 @@ lemma Fine.pushT [L.Total] (h : F.Fine) : (F.push L).Fine :=
 lemma Sound.push (h : F.Sound P) (hd : ∀ X, P X → L.Dom X)
     (hr : ∀ X, P X → R (L.ob X)) : (F.push L).Sound R :=
   (h.fine.push L (fun _ hu => hd _ (h.all hu))).sound fun _ hu => hr _ (h.all hu)
-
-lemma Sound.pushT [L.Total] (h : F.Sound P) (hr : ∀ X, P X → R (L.ob X)) :
-    (F.push L).Sound R :=
-  h.push L (fun _ _ => L.dom_all _) hr
 
 end Push
 
@@ -152,10 +149,6 @@ variable [T.BasicLaws]
 lemma pull (hq : FitsPull S F.supp Q) (hne : (F.pull S Q b).dom.Nonempty) :
     (F.pull S Q b).Sound P :=
   (h.fine.pull hq hne).sound fun _ hu => h.all hu.2
-
-lemma ren (hf : ∀ i ∈ S, color (f i) = color i) (hm : Set.MapsTo f S F.supp)
-    (hne : (F.ren S f).dom.Nonempty) : (F.ren S f).Sound P :=
-  (h.fine.ren hf hm hne).sound fun _ hu => h.all hu.2
 
 lemma renAdd (hf : ∀ i ∈ S, color (f i) = color i) (hm : Set.MapsTo f S F.supp)
     (hne : (F.renAdd S f b).dom.Nonempty) : (F.renAdd S f b).Sound P :=

@@ -52,9 +52,6 @@ theorem mem_axes {a : Arity g} {i} : i ∈ a.axes ↔ (g i).2 < a.counts (g i).1
   · intro h
     exact ⟨_,(Nat.zero_le _ |>.trans_lt h).ne',_,h,g.symm_apply_apply i⟩
 
-@[simp] theorem axes_zero : (0 : Arity g).axes = ∅ := by
-  ext; simp [mem_axes]
-
 def up (a : Arity g) : ℕ ↪ ℕ where
   toFun i := g.symm ((g i).1, a.counts (g i).1 + (g i).2)
   inj' i j h := by
@@ -203,9 +200,6 @@ theorem braid_eq_one
   (a.braid_on b).ext (FPerm.on_one _) (a.axes_cases b
     (fun i hi => (braid_left a b hi).trans (hb i hi))
     (fun i hi => (braid_right a b hi).trans (ha i hi).symm))
-
-@[simp] theorem braid_zero : a.braid 0 = 1 := by apply braid_eq_one <;> simp
-@[simp] theorem zero_braid : (0 : Arity g).braid a = 1 := by apply braid_eq_one <;> simp
 
 end Arity
 

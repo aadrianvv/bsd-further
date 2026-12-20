@@ -68,63 +68,6 @@ end grid
 
 variable {S : Finset ℕ} {q : ℚ} {u v d : HMat ℕ} {ι : Type} {c : ι → T.A}
 
-lemma Cover.next (hc : Cover T S d c)
-    (hf : Domain F.supp F.dom) (hs : S ⊆ F.supp)
-    (hu : u ∈ F.dom) (he : v-u = d) : v ∈ F.dom := by
-  subst d
-  exact hf.upper hu
-    (by simpa using (hc.width.mono hs).add (hf.width hu))
-    (sub_nonneg.mp hc.nonneg)
-
 variable [C.Reg] [T.BasicLaws]
-
-lemma Cover.detect (hc : Cover T S d c) (hx : F.LexCut X)
-    (hf : F.Lex) (hs : S ⊆ F.supp)
-    (hu : u ∈ F.dom) (he : v-u = d)
-    {x : C.El} (hm : x ∈ (F.obj u).full) (hi : ∀ i, F.map u v (c i) x ∈ X v) :
-    x ∈ X u := by
-  subst d
-  have hv := hc.next hf.toDomain hs hu rfl
-  have hw : v+(v-u) ∈ F.dom := hc.next hf.toDomain hs hv (by simp)
-  rw [← hx.im_incl hv] at hi
-  simp only [Arr.mem_im, src_incl] at hi
-  choose y hy eq using hi
-  have hc' i : c i ∈ T.H (v+(v-u)-v) := by simpa using hc.mem i
-  rw [← hx.im_incl hu, Arr.mem_im, src_incl]
-  obtain ⟨z,hz,h⟩ := hc.lift (hx.sub hf) hs hu rfl y hy (by
-    intro i j
-    have := F.incl_on X (v+(v-u))
-    apply (F.mono_incl X (v+(v-u))).inj (by wt) (by wt)
-    rw [← hx.incl.natural_apply hv hw (hc' i), ← hx.incl.natural_apply hv hw (hc' j),
-      eq, eq,
-      hf.map_comp_apply hu hv hw (hc.mem j) (hc' i),
-      hf.map_comp_apply hu hv hw (hc.mem i) (hc' j), mul_comm])
-
-  refine ⟨z,hz, sub_eq_zero.mp ?_⟩
-  apply hc.inj hf hs hu rfl
-  · have := F.incl_on X u
-    wt
-  · intro i
-    rw [map_sub, hx.incl.natural_apply hu hv (hc.mem i), h, eq, sub_self]
-
-lemma GenCover.generate [Fintype ι] (hc : GenCover T S q d c) (hx : F.FlatCut X)
-    (hf : F.Lex) (hs : S ⊆ F.supp)
-    (hr : u - q • diagId S ∈ F.dom) (he : v-u = d) :
-    ∀ y ∈ X v, ∃ x : ι → C.El, (∀ i, x i ∈ X u) ∧
-      ∑ i, F.map u v (c i) (x i) = y := by
-  subst d
-  have hu := hf.toDomain.grid.of_reserve hs hc.pos.le hr
-  have hv : v ∈ F.dom := hf.upper hu
-    (by simpa using (hc.width.mono hs).add (hf.width hu)) (sub_nonneg.mp hc.nonneg)
-  rw [← hx.im_incl hv]
-  intro y hy
-  rw [Arr.mem_im, src_incl] at hy
-  obtain ⟨z,hz,rfl⟩ := hy
-  obtain ⟨x,_,rfl⟩ := hc.surj (hx.sub hf) hs hr rfl z hz
-  refine ⟨(fun i => F.incl X u (x i)), fun i => ?_, ?_⟩
-  · rw [← hx.im_incl hu]
-    exact Arr.apply_mem_im ..
-  · rw [map_sum]
-    exact Finset.sum_congr rfl fun i _ => hx.incl.natural_apply hu hv (hc.mem i) _
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

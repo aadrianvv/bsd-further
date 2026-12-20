@@ -67,9 +67,6 @@ lemma Tint.trans (h : Tint K a b) (g : Tint K b c) : Tint K a c := by
 lemma Tint.iff (h : Tint K a b) : Hue a K ↔ Hue b K :=
   tint_zero.symm.trans ((Iff.intro h.symm.trans h.trans).trans tint_zero)
 
-lemma Tint.iff_right (h : Tint K a b) (c) : Tint K c a ↔ Tint K c b :=
-  ⟨fun t => t.trans h,fun t => t.trans h.symm⟩
-
 lemma Tint.add {d} (h : Tint K a b) (g : Tint K c d) : Tint K (a+c) (b+d) := by
   rw [Tint,add_sub_add_comm]; exact Hue.add h g
 
@@ -81,9 +78,6 @@ open Rod
 variable (r t : z.Pen p)
 
 section
-lemma _root_.OAI.NumberTheory.RankCircuits.Square.Params.Rod.paint_zero : r.paint (0 : z.Dye p o) = 0 := funext (fun _ => r.hit_zero)
-lemma _root_.OAI.NumberTheory.RankCircuits.Square.Params.Rod.paint_add (a b : z.Dye p o) : r.paint (a+b) = r.paint a + r.paint b :=
-  funext (fun _ => r.hit_add ..)
 
 variable (a b)
 lemma _root_.OAI.NumberTheory.RankCircuits.Square.Params.Rod.paint_sub : r.paint (a-b) = r.paint a - r.paint b :=

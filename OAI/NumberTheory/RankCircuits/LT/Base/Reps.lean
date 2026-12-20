@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Good
 public import OAI.NumberTheory.RankCircuits.LT.Base.Scale
@@ -20,8 +21,6 @@ open Metric IsUltrametricDist
 private def pick (s : Set v.F) : v.F := if 0 ∈ s then 0 else if h : s.Nonempty then h.choose else 0
 
 def round (x : v.F) : v.F := v.pick (ball x 1)
-
-@[simp] lemma round_zero : v.round 0 = 0 := by simp [round, pick]
 
 lemma round_ball (x : v.F) : x ∈ ball (v.round x) 1 := by
   rw [mem_ball_comm]
@@ -53,8 +52,6 @@ def reps : Finset v.F := v.finite_reps.toFinset
 lemma mem_reps {x : v.F} : x ∈ v.reps ↔ ‖x‖ ≤ 1 ∧ v.round x = x := by simp [reps]
 
 lemma reps_norm {x : v.F} (hx : x ∈ v.reps) : ‖x‖ ≤ 1 := (v.mem_reps.mp hx).1
-
-@[simp] lemma zero_mem_reps : 0 ∈ v.reps := by simp [mem_reps]
 
 lemma round_mem {x : v.F} (hx : ‖x‖ ≤ 1) : v.round x ∈ v.reps :=
   v.mem_reps.mpr ⟨v.ball_int (mem_ball_comm.mp (v.round_ball x)) hx, v.round_round x⟩

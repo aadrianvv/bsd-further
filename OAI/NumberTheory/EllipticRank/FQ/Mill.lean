@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Ore
 public import OAI.NumberTheory.EllipticRank.QBar.Base
@@ -79,12 +80,3 @@ abbrev useOre {a} (x : z.Ore a) (_ : z.Fine x) := m.ingot x
 @[legal] theorem legal_useOre : Legal (@useOre z m) := m.legal_ingot
 
 end Mill
-
-@[legal] theorem Input.legal_meanRoll (z : Input) [z.G.Small z.Ω] : Legal z.meanRoll := by
-  unfold meanRoll
-  simp only [div_eq_mul_inv]
-  have sumLegal : Legal (Scale.sum (G := z.G) (I := z.Ω)) := by
-    let : HFinite z.Ω := z.G.small_hFinite z.Ω
-    legal_intro J f hf
-    exact plot_reval (K := fun _ : J => z.Ω) (by legal) (by legal) hf
-  legal

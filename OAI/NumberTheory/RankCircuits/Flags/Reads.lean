@@ -38,11 +38,6 @@ theorem _root_.OAI.NumberTheory.RankCircuits.Arena.Pt.lift_raw {V : (C.views g).
 
 theorem reads_zero : V.Reads 0 0 := by rtrop
 
-theorem reads_unit : V.Reads V.unit 1 := by
-  rw [Reads,Chart.Small,Chart.read,Chart.rel,div_self V.pos.ne']; rtrop
-
-theorem reads_zero_iff {x} : V.Reads x 0 ↔ V.Tiny x := by rtrop
-
 theorem reads_iff {x a} : V.Reads x a ↔ g.Tiny ((V.rel x).val - a.val) := by rtrop
 
 variable {V} {x y : G.R} {a b : g.R}

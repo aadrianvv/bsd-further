@@ -100,11 +100,6 @@ theorem dress_spec (hx : v.Dom A X) (p : 0 ≤ h) (hy : v.Dom B Y) :
       v.spec h (A * B) (W.cyl A B X Y) :=
   (hx.spec_cross p hy).symm
 
-theorem spec_cyl (hx : v.Dom A X) (p : 0 ≤ h) (hy : v.Dom B Y) :
-    v.spec h (A * B) (W.cyl A B X Y) =
-      (v.red h A).cross (v.red h B) (v.spec h A X) (v.spec h B Y) :=
-  (hx.dress_spec p hy).symm
-
 end Dom
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place

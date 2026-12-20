@@ -37,28 +37,11 @@ def op : Matrix I I R →+ R where
 
 lemma op_apply (A : Matrix I I R) : m.op A = ∑ i, ∑ j, A i j * m.e i j := rfl
 
-lemma op_mul_e (A : Matrix I I R) (i j : I) :
-    m.op A * m.e i j = ∑ k, A k i * m.e k j := by
-  classical
-  simp [op_apply, Finset.sum_mul, mul_assoc, m.mul, mul_ite]
-
 lemma e_mul_op (A : Matrix I I R) (hc : ∀ i j k l, Commute (m.e i j) (A k l)) (i j : I) :
     m.e i j * m.op A = ∑ k, A j k * m.e i k := by
   classical
   rw [op_apply, Finset.sum_comm]
   simp [Finset.mul_sum, fun k l => (hc i j k l).left_comm, m.mul, mul_ite]
-
-lemma e_mul_op_mul_e (A : Matrix I I R)
-    (hc : ∀ i j k l, Commute (m.e i j) (A k l)) (i j k l : I) :
-    m.e i j * m.op A * m.e k l = A j k * m.e i l := by
-  classical
-  rw [m.e_mul_op A hc]
-  simp [Finset.sum_mul, mul_assoc, m.mul, mul_ite]
-
-lemma entry_from_op (A : Matrix I I R)
-    (hc : ∀ i j k l, Commute (m.e i j) (A k l)) (j k : I) :
-    ∑ i, m.e i j * m.op A * m.e k i = A j k := by
-  simp only [m.e_mul_op_mul_e A hc, ← Finset.mul_sum, m.sum, mul_one]
 
 lemma op_mul (A B : Matrix I I R) (hc : ∀ i j k l, Commute (m.e i j) (B k l)) :
     m.op (A * B) = m.op A * m.op B := by
@@ -66,23 +49,7 @@ lemma op_mul (A B : Matrix I I R) (hc : ∀ i j k l, Commute (m.e i j) (B k l)) 
   simp only [Finset.sum_mul, Matrix.mul_apply, mul_assoc, m.e_mul_op B hc, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
 
-lemma commute_op (A : Matrix I I R) {x : R} (he : ∀ i j, Commute x (m.e i j))
-    (hc : ∀ i j, Commute x (A i j)) : Commute x (m.op A) := by
-  refine Commute.sum_right _ _ _ ?_
-  intro i _
-  refine Commute.sum_right _ _ _ ?_
-  exact fun j _ => (hc i j).mul_right (he i j)
-
 variable [DecidableEq I]
-
-@[simp]
-lemma op_single (i j : I) (x : R) :
-    m.op (Matrix.single i j x) = x * m.e i j := by
-  rw [op_apply, Finset.sum_eq_single i]
-  · simp [single_apply, ite_mul]
-  · intro k _ h
-    simp [Ne.symm h]
-  · simp
 
 lemma op_diagonal (f : I → R) :
     m.op (diagonal f) = ∑ i, f i * m.e i i := by
@@ -117,40 +84,12 @@ variable (hc : ∀ i j s, Commute (m.e i j) (B s))
 lemma act_apply (A : Matrix I I S) :
     m.act B hc A = ∑ i, ∑ j, B (A i j) * m.e i j := rfl
 
-lemma act_eq (A : Matrix I I S) :
-    m.act B hc A = m.op (A.map B) := rfl
-
-@[simp]
-lemma act_single (i j : I) (x : S) :
-    m.act B hc (Matrix.single i j x) = B x * m.e i j := by
-  have h : (Matrix.single i j x).map B = Matrix.single i j (B x) := by
-    ext
-    simp [single_apply, apply_ite B]
-  rw [m.act_eq, h, m.op_single]
-
 lemma act_diagonal (f : I → S) :
     m.act B hc (diagonal f) = ∑ i, B (f i) * m.e i i := by
   simp [act_apply, diagonal_apply, apply_ite B, ite_mul]
 
-@[simp]
-lemma act_scalar (x : S) :
-    m.act B hc (scalar I x) = B x := by
-  rw [scalar_apply, act_diagonal, ← Finset.mul_sum, m.sum, mul_one]
-
-lemma act_mul_e (A : Matrix I I S) (i j : I) :
-    m.act B hc A * m.e i j = ∑ k, B (A k i) * m.e k j :=
-  m.op_mul_e (A.map B) i j
-
 lemma e_mul_act (A : Matrix I I S) (i j : I) :
     m.e i j * m.act B hc A = ∑ k, B (A j k) * m.e i k :=
   m.e_mul_op (A.map B) (fun _ _ _ _ => hc ..) i j
-
-lemma e_mul_act_mul_e (A : Matrix I I S) (i j k l : I) :
-    m.e i j * m.act B hc A * m.e k l = B (A j k) * m.e i l :=
-  m.e_mul_op_mul_e (A.map B) (fun _ _ _ _ => hc ..) i j k l
-
-lemma entry_from_act (A : Matrix I I S) (j k : I) :
-    ∑ i, m.e i j * m.act B hc A * m.e k i = B (A j k) :=
-  m.entry_from_op (A.map B) (fun _ _ _ _ => hc ..) j k
 
 end OAI.NumberTheory.BSD.RADCOM.MatrixUnits

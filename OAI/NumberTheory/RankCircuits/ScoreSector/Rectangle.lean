@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
@@ -29,9 +30,6 @@ def layout (h : L.Rectangle s) : Layout S s where
     exact ⟨⟨y, h ⟨x, x.property⟩ y (fun a => ⟨f a, (f a).property, hy a⟩)⟩, hy⟩
 
 lemma local_val (h : L.Rectangle s) : h.layout.Local L Subtype.val := fun _ _ _ => id
-
-lemma supp_subset (h : L.Rectangle s) : h.layout.supp ⊆ L.supp :=
-  fun _ ⟨x,y,hxy⟩ => ⟨x,y,hxy⟩
 
 end Rectangle
 end OAI.NumberTheory.Transcendence.Tensor.Layout

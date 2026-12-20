@@ -29,7 +29,6 @@ lemma glow_add (x y : Phase) : glow (x+y) = glow x * glow y := rfl
 lemma glow_neg (x : Phase) : glow (-x) = conj (glow x) := Circle.coe_inv_eq_conj _
 lemma glow_nsmul (n : ℕ) (x : Phase) : glow (n • x) = glow x ^ n := by simp [glow]
 @[simp] lemma norm_glow (x : Phase) : ‖glow x‖ = 1 := by simp [glow]
-lemma glow_ne (x : Phase) : glow x ≠ 0 := by simp [glow]
 @[simp] lemma glow_eq_one {x : Phase} : glow x = 1 ↔ x = 0 := by
   rw [← glow_zero, glow_injective.eq_iff]
 

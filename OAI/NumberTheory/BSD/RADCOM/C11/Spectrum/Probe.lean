@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Probe
@@ -50,10 +51,6 @@ def probeVec (x : QCol I) (z : Fin 2 → ℤ) (ij : I × Fin 2) : ℝ :=
 
 def colProbe (x : QCol I) (z : Fin 2 → ℤ) : I → PProbe :=
   PProbe.arr (probePhase x) (probeVec x z)
-
-abbrev fstProbe (x : QCol I) := colProbe x fstDir
-abbrev sndProbe (x : QCol I) := colProbe x sndDir
-abbrev bothProbe (x : QCol I) := colProbe x bothDir
 
 @[simp]
 lemma colProbe_qs (x : QCol I) (z) :

@@ -260,14 +260,5 @@ theorem stable_of_sup [Infinite Λ] (hr : IsStrictOn lo hi r) (hu : u ∈ Icc lo
   rw [hr.gap_eq_sup hu (h.mem i t)]
   linarith only [h.rank hr.toIsValOn i ht, bd i t ht]
 
-theorem stable_of_inf (hr : IsStrictOn lo hi r) (hu : u ∈ Icc lo hi)
-    (bd : ∀ i, ∀ t ∈ Icc 0 a,
-      (r u - r lo) * (1 - t / a) ≤ r (u ⊓ P i t) - r lo) :
-    FanStable lo hi a P u := by
-  apply h.stable_of_gap hr hu
-  intro i t ht
-  rw [rankGap]
-  linarith only [bd i t ht]
-
 end IsFan
 end OAI.NumberTheory.BSD.RADCOM

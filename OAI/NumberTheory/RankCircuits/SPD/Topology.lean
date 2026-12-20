@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SPD.Metric
@@ -100,11 +101,6 @@ theorem continuous_gl : Continuous (gl (n := n)) := by
   exact ⟨continuous_mat, by simp_rw [← gl_inv, val_gl]; exact continuous_mat.comp continuous_inv⟩
 
 @[fun_prop]
-theorem continuous_scale {f : α → SPD n} {r : α → ℝ} (hf : Continuous f) (hr : Continuous r) :
-    Continuous fun i => (f i).scale (r i) := by
-  rw [← continuous_mat_iff]; simp only [mat_scale]; fun_prop
-
-@[fun_prop]
 theorem continuous_diagE : Continuous (diagE (n := n)) := by
   rw [← continuous_mat_iff]; simp only [mat_diagE]; fun_prop
 
@@ -132,49 +128,6 @@ theorem chord_two (p q : SPD n) :
   rw [gl_pull, star_gl, gl_inv]
   simp only [flat, gl_pull, diagE_zero, gl_one, two_smul ℝ b, gl_diagE_add]
   simp [mul_assoc]
-
-private theorem continuous_chord_seg {f g : α → SPD n} (hf : Continuous f) (hg : Continuous g)
-    {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
-    Continuous fun i => (f i).chord (g i) t := by
-  apply continuous_iff_continuousAt.mpr
-  intro i
-  apply tendsto_of_dsq
-  let x := (f i).chord (g i) t
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_
-    (fun j => dsq_nonneg ..) (fun j => dsq_cat (f j) (g j) x ht)
-  have e : (1-t)*(f i).dsq x + t*(g i).dsq x - t*(1-t)*(f i).dsq (g i) = 0 := by
-    unfold x
-    rw [dsq_chord_right, chord_comm, dsq_chord_right, dsq_comm (g i)]
-    ring
-  rw [← e]
-  exact Continuous.tendsto (by fun_prop) i
-
-private theorem continuous_chord_const {f g : α → SPD n} (hf : Continuous f) (hg : Continuous g)
-    (t : ℝ) : Continuous fun i => (f i).chord (g i) t := by
-  wlog ht : 0 ≤ t generalizing t f g
-  · simp_rw [fun i => chord_comm (f i) (g i) t]
-    exact this hg hf _ (by linarith)
-  obtain ⟨k,hk⟩ := pow_unbounded_of_one_lt t (by norm_num : (1:ℝ) < 2)
-  induction k generalizing t with
-  | zero => exact continuous_chord_seg hf hg ⟨ht, by simpa using hk.le⟩
-  | succ k ih =>
-    have e (i) : (f i).chord (g i) t = (f i)⁻¹.pull ((f i).chord (g i) (t/2)).gl := by
-      have h := chord_chord (f i) (g i) 0 (t/2) 2
-      rw [chord_zero, chord_two, show (1-(2:ℝ))*0 + 2*(t/2) = t by ring] at h
-      exact h.symm
-    rw [pow_succ] at hk
-    simp_rw [e]
-    exact continuous_pull hf.inv (continuous_gl.comp (ih (t/2) (by positivity) (by linarith)))
-
-@[fun_prop]
-theorem continuous_chord {f g : α → SPD n} {t : α → ℝ}
-    (hf : Continuous f) (hg : Continuous g) (ht : Continuous t) :
-    Continuous fun i => (f i).chord (g i) (t i) := by
-  apply continuous_iff_continuousAt.mpr
-  intro i
-  refine ((continuous_chord_const hf hg (t i)).tendsto i).congr_dist ?_
-  simp only [dist_chord]
-  simpa using (show Continuous fun j => |t j - t i| * dist (f j) (g j) by fun_prop).tendsto i
 
 /-! ## Properness -/
 open scoped Matrix.Norms.Frobenius

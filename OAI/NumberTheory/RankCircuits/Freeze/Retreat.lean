@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Column
@@ -116,20 +117,5 @@ variable {E} {t u : ℝˢ} {Γ : Gamma E}
 theorem Ready.tracks (h : Ready E t Γ) (ht : |t| ≤ clockCap) (i : Pixel E) :
     Tracks t (Γ i) (beacon E i) :=
   (h i).tracks ht (by rw [beacon_norm]; trop)
-
-theorem Ready.retreat_exists (h : Ready E t Γ)
-    (ht : |t| ≤ clockCap) (hu : |u| ≤ clockCap) (gap : u + 1 ≤ t)
-    {a : HGL Marker ℝ} (det : |hdet (hm a)| = 1) (m : Mild gS a)
-    (aim : ∀ i, hexp ((u-t)/2) • swing (wide a) (beacon E i) = beacon E i) :
-    ∃ Γ', Ready E u Γ' ∧ MostTiles (fun b =>
-      ∀ i, Γ' i b = pullPole (follow a) (Γ i) b) := by
-  obtain ⟨Γ',e⟩ : ∃ Γ' : Gamma E, ∀ i, Γ' i = retreat u (Γ i) (beacon E i) a := by
-    have v : ∀ (A B : Type) (f : A → B), ∃ g : A → B, ∀ i, g i = f i :=
-      fun _ _ f => ⟨f, fun _ => rfl⟩
-    standardize; apply v
-  refine ⟨Γ',fun i => ?_,(mostTiles_frameGood det).mono (fun b hb i => ?_)⟩
-  · rw [e]
-    exact (h i).retreater ht hu gap (by rw [beacon_norm]; trop) det m (aim i)
-  · rw [e]; exact retreat_good _ _ _ _ _ hb
 
 end OAI.NumberTheory.RankCircuits.Igneous.Freeze

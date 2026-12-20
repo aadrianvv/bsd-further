@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Volume.Pair
@@ -45,9 +46,6 @@ variable (A B : Flank L)
 
 lemma mono {X Y : L} (h : X ≤ Y) (hy : Y ≤ A.host) : A.cyl X ≤ A.cyl Y :=
   (le_sup_left (b := A.cyl Y)).trans (by rw [← A.join (h.trans hy) hy, sup_eq_right.mpr h])
-
-lemma loss_nonneg {X : L} (h : A.good X) : 0 ≤ A.loss X :=
-  ge_of_tendsto' (A.tends h) (fun _ => gap_nonneg _ _)
 
 lemma loss_mono {X Y : L} (hx : A.good X) (hy : A.good Y) (h : X ≤ Y) :
     A.loss X ≤ A.loss Y :=

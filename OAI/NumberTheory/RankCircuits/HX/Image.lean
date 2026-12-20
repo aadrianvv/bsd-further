@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Hom
@@ -185,13 +186,6 @@ theorem lift_image (f : ∀ i, X i ⟶ₕ Y i) (U : ∀ i, (X i).Sub)
   have t := Sub.lift_dom (fun i => ((U i).prod ⊤ ⊓ (f i).graph).inv) y
     (by simpa [hx_mem] using h)
   simpa using t
-
-theorem lift_range (f : ∀ i, X i ⟶ₕ Y i) (y : ∀ i, (Y i).El s)
-    (h : ∀ i, y i ∈ₕ (f i).range)
-    (hX : Legal X := by legal) (hY : Legal Y := by legal)
-    (hf : Legal f := by legal) (hy : Legal y := by legal) :
-    ∃ x : ∀ i, (X i).El s, Legal x ∧ ∀ i, f i (x i) = y i := by
-  simpa using lift_image f (fun _ => ⊤) y h
 
 end Hom
 end OAI.NumberTheory.RankCircuits.HX

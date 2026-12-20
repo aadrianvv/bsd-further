@@ -28,11 +28,6 @@ abbrev fuse [Fintype R] (x : Flight S (R → K)) (y : Flight S (R × A → K)) :
     Flight S (A → K) :=
   x.join y (fun u v a => ∑ r, u r * v (r, a))
 
-abbrev contract (dir : Plane) (J : ℝ) [Fintype R]
-    (x : Flight Plane (R → K)) (y : Flight Plane (R × A → K)) :
-    Flight Plane (A → K) :=
-  (x.move (· - J • dir)).fuse y
-
 end Flight
 
 open Layout
@@ -56,9 +51,6 @@ abbrev airLegs (sites : τ → S) (L : Layout τ) : Flight S (D.Let L) :=
 abbrev airOpen (sites : τ → S) (g : D.Air S K L) : Flight S K :=
   (D.airLegs sites L).join g (fun a x => x a)
 
-abbrev airRename (e : Hom L M) (g : D.Air S K L) : D.Air S K M :=
-  g.rows (e.relabel D.alpha).symm
-
 variable [Field K]
 
 abbrev airProd (g : D.Air S K L) (h : D.Air S K M) : D.Air S K (L ++ₗ M) :=
@@ -77,10 +69,6 @@ abbrev airMarkAt (o b : S) (g : D.Air S K L) : D.Air S K L :=
 
 abbrev airMark (a : ℝ) (g : D.Air Plane K L) : D.Air Plane K L :=
   D.airMarkAt 0 (D.spot a) g
-
-omit [Field K] in
-lemma gene_airRename (e : Hom L M) (g : D.Air Plane K L) (k : ℕ) :
-    (D.airRename e g).gene k = D.rename e (g.gene k) := rfl
 
 lemma gene_airMark (a : ℝ) (g : D.Air Plane K L) (k : ℕ) :
     (D.airMark a g).gene k = D.mark a (g.gene k) := rfl
@@ -106,10 +94,6 @@ omit [Field K] in
 lemma push_airOpen (sites : τ → S) (g : D.Air S K L) :
     (D.airOpen sites g).push f d = D.airOpen (f ∘ sites) (g.push f d) := by
   rw [airOpen, airOpen, Flight.push_join, push_airLegs]
-
-omit [Field K] in
-lemma push_airRename (e : Hom L M) (g : D.Air S K L) :
-    (D.airRename e g).push f d = D.airRename e (g.push f d) := rfl
 
 lemma push_airMarkAt (o b : S) (g : D.Air S K L) :
     (D.airMarkAt o b g).push f d = D.airMarkAt (f o) (f b) (g.push f d) := by

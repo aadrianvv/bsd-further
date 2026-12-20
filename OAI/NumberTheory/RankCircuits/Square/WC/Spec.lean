@@ -119,10 +119,6 @@ theorem spec_zero (hp : p ∈ t.primes) :
     a.Spec b p 0 0 :=
   (a.arrow_zero b).spec hp
 
-theorem spec_fst (hp : p ∈ t.primes) :
-    (a ×ᵥ b).Spec a p (Hom.fst ..) (Hom.fst ..) :=
-  (a.arrow_fst b).spec hp
-
 theorem spec_snd (hp : p ∈ t.primes) :
     (a ×ᵥ b).Spec b p (Hom.snd ..) (Hom.snd ..) :=
   (a.arrow_snd b).spec hp
@@ -141,10 +137,6 @@ theorem neg {f f'} (hf : a.Spec b p f f') : a.Spec b p (-f) (-f') := by
 theorem sub {f f' g g'} (hf : a.Spec b p f f') (hg : a.Spec b p g g') :
     a.Spec b p (f-g) (f'-g') := by
   simpa only [sub_eq_add_neg] using hf.add hg.neg
-
-theorem copair {f f' g g'} (hf : a.Spec c p f f') (hg : b.Spec c p g g') :
-    (a ×ᵥ b).Spec c p (f.copair g) (f'.copair g') :=
-  (hf.comp (a.spec_fst b hf.mem)).add (hg.comp (a.spec_snd b hf.mem))
 
 theorem via_epi {g g' f f'} (hg : a.Spec b p g g')
     (hs : g'.Surjective)

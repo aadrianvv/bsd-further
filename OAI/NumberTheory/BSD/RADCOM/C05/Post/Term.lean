@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Carrier
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.World
@@ -125,13 +126,7 @@ variable {ι : Type} [Fintype ι]
 
 @[simp] theorem X_single (l : Lane C) : l.single.X W = l.X W := rfl
 
-theorem stack_single (l : Lane C) (s F A) :
-    l.single.stack W s F A = Stack.single (l.X W s F A) := rfl
-
 @[simp] theorem X_zero : (0 : Carrier C).X W = fun _ _ _ => 0 := rfl
-
-theorem stack_family (l : ι → Lane C) (s F A) :
-    (family l).stack W s F A = Sheet.stack (fun i => (l i).X W s F A) := rfl
 
 @[simp] theorem X_plus (d : Carrier C) (s F A) :
     (c ⊞ d).X W s F A = c.X W s F A ⊞ d.X W s F A := rfl
@@ -175,9 +170,6 @@ theorem Lane.Valid.single {l : Lane C} (h : l.Valid W s) :
 theorem Carrier.Valid.plus (h : c.Valid W s) (g : d.Valid W s) :
     (c ⊞ d).Valid W s :=
   ⟨(Carrier.support_plus ..).mpr ⟨h.support, g.support⟩, h.has⟩
-
-theorem Carrier.valid_zero (h : W.Has s) : (0 : Carrier C).Valid W s :=
-  ⟨Carrier.support_zero _ _, h⟩
 
 theorem Carrier.valid_family {ι : Type} [Fintype ι] {l : ι → Lane C}
     (h : W.Has s) (hl : ∀ i, (l i).Valid W s) : (family l).Valid W s :=

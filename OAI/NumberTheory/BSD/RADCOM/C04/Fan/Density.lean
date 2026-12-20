@@ -147,12 +147,4 @@ theorem packet_le_of_rat {i} (hu : lo ≤ u)
 
 end IsFan
 
-open OAI.NumberTheory.HeckeWeil.AR in
-theorem IsFan.continuous_packet {K : Type*} [RankLat K] [Infinite Λ]
-    {lo hi : K} {P : Λ → ℝ → K} (h : IsFan lo hi a P) (i) :
-    Continuous (P i) := by
-  have hr := IsValOn.ofLen h.le
-  exact h.continuous_of_dist hr (fun x hx y hy => (hr.dist_eq_gap hx hy).trans
-    (dist_eq_d1 x y).symm) i
-
 end OAI.NumberTheory.BSD.RADCOM

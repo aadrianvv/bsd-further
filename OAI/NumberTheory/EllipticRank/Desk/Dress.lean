@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Shade
 
@@ -108,8 +109,6 @@ def inverse (a : Dress r f) (h : f.Bijective) : Dress r (f.inv h) :=
 @[legal] theorem legal_copair : Legal (@copair z m r) := by unfold copair; legal
 
 @[legal] theorem legal_neg : Legal (@neg z m r) := by unfold neg; legal
-
-@[legal] theorem legal_inverse : Legal (@inverse z m r) := by unfold inverse; legal
 
 variable {I : NSA.Obj.{0}} [z.G.Small I]
 

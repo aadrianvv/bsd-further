@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -69,10 +70,6 @@ theorem Quiet.add (hx : C.Quiet g x) (hy : C.Quiet g y) : C.Quiet g (x+y) := by
   have h : logHt ((x+y) i) ≤ logHt (x i) + logHt (y i) + std (Real.log 2) := by
     standardize; exact ht_add_le ..
   trop [hx i,hy i,logHt_nn ((x+y) i)]
-
-theorem Quiet.sub (hx : C.Quiet g x) (hy : C.Quiet g y) : C.Quiet g (x-y) := by
-  rw [show x-y = x + -y by standardize; rw [sub_eq_add_neg]]
-  exact hx.add hy.neg
 
 
 theorem Quiet.pow (hx : C.Quiet g x) {n : ℕˢ} (hn : g.Mod n) : C.Quiet g (x^n) := by

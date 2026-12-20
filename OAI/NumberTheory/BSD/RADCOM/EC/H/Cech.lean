@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Cx
 public import Mathlib.Data.Fin.Tuple.Basic
@@ -182,10 +183,6 @@ def cx : Cx R where
   obj n := F.Term (n+1)
   d n := F.δ (n+1)
   dd x := F.δ_sq x
-
-lemma δ_zero (c : F.Term 0) (w : Word ι 1) :
-    F.δ _ c w = F.res (range_tail w) (c (Fin.tail w)) := by
-  rw [δ_val,alt,F.atWord_val _ (range_tail w)]
 
 abbrev fst (w : Word ι 2) : Word ι 1 := cons (w 0) (Fin.tail (Fin.tail w))
 

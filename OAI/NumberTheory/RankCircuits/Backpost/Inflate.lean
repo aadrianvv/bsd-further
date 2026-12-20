@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Tube
@@ -88,31 +89,8 @@ def inflate (t : Tube V W) (a : g.R) (p : 0 < a) : Tube V W where
   pays _ x hx := pays_inflate (fun _ => t) (fun _ => a) (fun _ => p) x hx
   pays' _ x hx := pays_inflate (fun _ => t.symm) (fun _ => a) (fun _ => p) x hx
 
-@[legal] theorem legal_inflate : Legal (@inflate _ A B) := by
-  legal_intro I v lv w lw t lt a la p lp
-  apply plot
-  · intro J r x lx
-    exact runs_inflate (fun j => t (r j)) (fun j => a (r j)) (fun j => p (r j)) x
-      (by legal) (by legal) (by legal) (by legal) lx
-  · intro J r y ly
-    exact runs_inflate (fun j => (t (r j)).symm) (fun j => a (r j)) (fun j => p (r j)) y
-      (by legal) (by legal) (by legal) (by legal) ly
-  · intro _ r x hx
-    exact pays_inflate (fun j => t (r j)) (fun j => a (r j)) (fun j => p (r j)) x hx
-  · intro _ r x hx
-    exact pays_inflate (fun j => (t (r j)).symm) (fun j => a (r j)) (fun j => p (r j)) x hx
-
 theorem inflate_ticket (t : Tube V W) {a} (p : 0 < a) {x y c} (h : t.Ticket x y c) :
     (t.inflate a p).Ticket x y (a*c) := ⟨_,h,rfl⟩
-
-theorem inflate_Link (t : Tube V W) {a} (p : 0 < a) {x y} :
-    (t.inflate a p).Link x y ↔ t.Link x y := by
-  constructor
-  · rintro ⟨c,h,e⟩
-    have : c = 0 := by cash
-    subst c; exact h
-  · intro h
-    simpa using t.inflate_ticket p h
 
 end Tube
 end OAI.NumberTheory.RankCircuits.Arena

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Block
 
@@ -25,9 +26,6 @@ lemma tendsto_ratio (S : Row d) :
   rw [← Module.finrank_pi KB]
   exact_mod_cast Submodule.finrank_le _
 
-lemma ratio_nonneg (S : Row d) : 0 ≤ S.ratio :=
-  ge_of_tendsto' S.tendsto_ratio fun _ => by positivity
-
 lemma ratio_bot : ratio (⊥ : Row d) = 0 :=
   tendsto_nhds_unique (tendsto_ratio _) (by simp)
 
@@ -54,19 +52,12 @@ lemma ratio_sup_add_inf (S R : Row d) :
   rw [← add_div, ← add_div, ← Nat.cast_add, ← Nat.cast_add,
     Pi.sup_apply, Pi.inf_apply, Submodule.finrank_sup_add_finrank_inf_eq]
 
-lemma image_bot (A : IMat d e) : image ⊥ A = ⊥ :=
-  funext fun _ => Submodule.map_bot _
-
 lemma image_top (A : IMat d e) : image ⊤ A = A.row :=
   funext fun _ => (Submodule.map_top _).trans (range_vecMulLinear _)
 
 lemma image_mono (h : ∀ᶠ i in limFilter, S i ≤ R i) (A : IMat d e) :
     ∀ᶠ i in limFilter, S.image A i ≤ R.image A i :=
   h.mono fun _ h => Submodule.map_mono h
-
-lemma image_sup (S R : Row d) (A : IMat d e) :
-    image (S ⊔ R) A = S.image A ⊔ R.image A :=
-  funext fun _ => Submodule.map_sup ..
 
 lemma image_zero (S : Row d) : S.image (0 : IMat d e) = ⊥ := by
   funext i
@@ -153,10 +144,6 @@ end IMat
 
 namespace Row
 
-lemma Good.congr (hS : S.Good K) (h : ∀ᶠ i in limFilter, S i = R i) : R.Good K := by
-  obtain ⟨e,A,a,hA,ha⟩ := hS
-  exact ⟨_, A, _, hA, (ha.and h).mono fun _ h => h.1.trans h.2⟩
-
 lemma good_bot : Good (⊥ : Row d) K := by
   rw [← IMat.row_zero (d := d)]
   exact (IMat.small_zero (a := 0)).good
@@ -211,15 +198,6 @@ variable {P Q : ℝ → Row d}
 lemma restrict (hP : Portrait K h P) {h'} (hh : h' ≤ h) : Portrait K h' P :=
   ⟨fun hu => hP.good ⟨hu.1, hu.2.trans hh⟩, fun hu huv hv => hP.anti hu huv (hv.trans hh)⟩
 
-lemma congr (hP : Portrait K h P)
-    (heq : ∀ u ∈ Set.Ioc 0 h, ∀ᶠ i in limFilter, P u i = Q u i) :
-    Portrait K h Q := by
-  refine ⟨fun hu => (hP.good hu).congr (heq _ hu), ?_⟩
-  intro u v hu huv hv
-  filter_upwards [heq u ⟨hu, huv.trans hv⟩, heq v ⟨hu.trans_le huv, hv⟩,
-    hP.anti hu huv hv] with i hu' hv' h'
-  rwa [← hu', ← hv']
-
 lemma sup (hP : Portrait K h P) (hQ : Portrait K h Q) : Portrait K h (P ⊔ Q) := by
   refine ⟨fun hu => (hP.good hu).sup (hQ.good hu), ?_⟩
   intro u v hu huv hv
@@ -233,10 +211,6 @@ lemma image (hP : Portrait K h P) (hA : A.Small K a) :
 /-- Extend the dimension function to the left end. -/
 @[expose] def graph (P : ℝ → Row d) (u : ℝ) : ℝ :=
   if 0 < u then (P u).ratio else d.ratio
-
-lemma antitoneOn (hP : Portrait K h P) :
-    AntitoneOn (fun u => (P u).ratio) (Set.Ioc 0 h) :=
-  fun _ hu _ hv huv => Row.ratio_mono (hP.anti hu.1 huv hv.2)
 
 lemma antitoneOn_graph (hP : Portrait K h P) : AntitoneOn (graph P) (Set.Icc 0 h) := by
   intro u hu v hv huv

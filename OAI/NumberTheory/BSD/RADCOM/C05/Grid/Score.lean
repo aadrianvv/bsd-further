@@ -170,20 +170,11 @@ theorem filtration [T.BasicLaws] [C.Ab] [C.Ranked]
     v.nonneg
   linarith
 
-omit [C.Linear KB] in
-theorem iso (v : S.Balanced s) {Z f} (i : W.Iso (s.dom false) Z f) (m : ℝ) :
-    S.eval W m = S.eval Z m := by
-  rw [eval, eval, ResTest.Valid.len_iso v.valid i v.width]
-
 variable [C.Tensor] [C.Rectangle] [C.ProductLength] {X : C.Ob}
 
 theorem tensorLeft (v : S.Balanced s) (g : W.IsGrid s false m) (hx : X.rk ≠ 0) :
     S.eval (W.tensorLeft X) (X.rk * m) = S.eval W m := by
   rw [eval, eval, ResTest.Valid.len_tensorLeft v.valid g.typed v.width, mul_div_mul_left _ _ hx]
-
-theorem tensorRight (v : S.Balanced s) (g : W.IsGrid s false m) (hx : X.rk ≠ 0) :
-    S.eval (W.tensorRight X) (m * X.rk) = S.eval W m := by
-  rw [eval, eval, ResTest.Valid.len_tensorRight v.valid g.typed v.width, mul_div_mul_right _ _ hx]
 
 end Balanced
 end ScoreTest

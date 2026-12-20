@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Subspace
@@ -76,15 +77,6 @@ lemma Near.lim_point (hx : Near U x o) :
   unfold point
   rw [dite_eq_left hx]
   exact hx.lim_pt
-
-lemma Lim.point_eq {a : UL U o} (hx : Lim x a) :
-    point U o x = a :=
-  hx.bounded.lim_point.unique hx
-
-lemma Near.of_le_lim {a : UL U o} (hx : Lim x a)
-    {f : ι → ℝ} {r} (hf : Tendsto f U (𝓝 r))
-    (hle : ∀ᶠ i in (U : Filter ι), Dist.dist (y i) (x i) ≤ f i) : Near U y o :=
-  (Near.of_le_tendsto hf hle).trans hx.bounded
 
 lemma Lim.dist_tendsto_zero {a : UL U o} (hx : Lim x a) (hy : Lim y a) :
     Tendsto (fun i => Dist.dist (x i) (y i)) U (𝓝 0) :=
@@ -175,13 +167,6 @@ lemma Lim.dilConst (hx : Lim x a) (t : ℝ) :
   hx.map _ (by simpa using! Near.refl (0 : ∀ i, X i) (U := U))
     (.of_forall fun _ _ _ => (dist_dil_all ..).le)
 
-lemma Lim.dil (hx : Lim x a) {s : ι → ℝ} {t}
-    (hs : Tendsto s U (𝓝 t)) :
-    Lim (fun i => dil (s i) (x i)) (dil t a) := by
-  apply (hx.dilConst t).congr_dist
-  simp_rw [dist_dil_self_all]
-  simpa using ((hs.max (tendsto_const_nhds (x := 0))).const_sub (max t 0)).abs.mul hx.size
-
 instance [Free U] : Cone (Ultra U X) where
   dil_nonpos ht a := (a.lim_rep.dilConst _).eq lim_zero fun _ => dil_nonpos ht _
   dil_one a := (a.lim_rep.dilConst _).eq a.lim_rep fun _ => dil_one _
@@ -192,10 +177,6 @@ instance [Free U] : Cone (Ultra U X) where
     ((a.lim_rep.dist b.lim_rep).const_mul _) fun _ => dist_dil ht ..
   dist_dil_self ht hs a := unique_real ((a.lim_rep.dilConst _).dist (a.lim_rep.dilConst _))
     (a.lim_rep.size.const_mul _) fun _ => dist_dil_self ht hs ..
-
-lemma Lim.cadd [Free U] {b : Ultra U X} (hx : Lim x a) (hy : Lim y b) :
-    Lim (fun i => cadd (x i) (y i)) (cadd a b) :=
-  (hx.chord hy (tendsto_const_nhds (x := halfTime))).dilConst _
 
 end
 
@@ -337,19 +318,10 @@ lemma Lim.gap (hx : Lim x a) (hy : Lim y b) :
     Tendsto (fun i => gap (x i) (y i)) U (𝓝 (gap a b)) :=
   hx.len_diff (hx.inf hy)
 
-lemma Lim.d1 (hx : Lim x a) (hy : Lim y b) :
-    Tendsto (fun i => d1 (x i) (y i)) U (𝓝 (d1 a b)) :=
-  (hx.gap hy).add (hy.gap hx)
-
 lemma Lim.call (hx : Lim x a) (hy : Lim y b)
     {s : ι → ℝ} {t} (hs : Tendsto s U (𝓝 t)) :
     Tendsto (fun i => call (x i) (y i) (s i)) U (𝓝 (call a b t)) :=
   hy.gap (hx.shift hs)
-
-lemma Lim.clip {a : Ultra U X} (hx : Lim x a)
-    {s r : ι → ℝ} {t u} (hs : Tendsto s U (𝓝 t)) (hr : Tendsto r U (𝓝 u)) :
-    Lim (fun i => clip (x i) (s i) (r i)) (clip a t u) :=
-  (hx.inf (lim_anchor hr)).sup (lim_anchor hs)
 
 end
 

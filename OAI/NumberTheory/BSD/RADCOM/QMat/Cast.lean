@@ -56,10 +56,6 @@ variable [Finite κ]
     ofMap φ (-A) = -ofMap φ A :=
   ext fun i j => map_neg φ (A i j)
 
-@[simp] theorem ofMap_sub (A B : Matrix ι κ R) :
-    ofMap φ (A-B) = ofMap φ A - ofMap φ B := by
-  simp only [sub_eq_add_neg, ofMap_add, ofMap_neg]
-
 theorem ofMap_injective (h : Function.Injective φ) :
     Function.Injective (ofMap φ : Matrix ι κ R → QMat ι κ) :=
   fun _ _ e => Matrix.ext fun i j => h (congrArg (fun M => M i j) e)
@@ -105,9 +101,6 @@ variable [Finite κ]
 @[simp] theorem ofInt_neg (A : Matrix ι κ ℤ) : ofInt (-A) = -ofInt A :=
   ofMap_neg _ _
 
-@[simp] theorem ofInt_sub (A B : Matrix ι κ ℤ) : ofInt (A-B) = ofInt A - ofInt B :=
-  ofMap_sub _ _ _
-
 @[simp] theorem adj_ofInt (A : Matrix ι κ ℤ) : (ofInt A).adj = ofInt Aᵀ :=
   ext fun i j => star_intCast (A j i)
 
@@ -116,9 +109,6 @@ theorem ofInt_injective : Function.Injective (ofInt : Matrix ι κ ℤ → QMat 
 
 @[simp] theorem ofInt_inj {A B : Matrix ι κ ℤ} : ofInt A = ofInt B ↔ A = B :=
   ofInt_injective.eq_iff
-
-@[simp] theorem ofInt_eq_zero {A : Matrix ι κ ℤ} : ofInt A = 0 ↔ A = 0 := by
-  rw [← ofInt_zero, ofInt_inj]
 
 theorem exists_ofInt_iff (A : QMat ι κ) :
     (∃ M, ofInt M = A) ↔ ∀ i j, ∃ x : ℤ, (x : ℍ) = A i j :=
@@ -134,38 +124,10 @@ variable [Finite ι]
 def ofRat [Finite κ] (A : Matrix ι κ ℚ) : QMat ι κ :=
   ofMap (Rat.castHom ℍ) A
 
-@[simp] theorem ofRat_one [DecidableEq ι] :
-    ofRat (1 : Matrix ι ι ℚ) = 1 :=
-  ofMap_one _
-
 variable [Finite κ]
 
 @[simp] theorem ofRat_apply (A : Matrix ι κ ℚ) (i j) :
     ofRat A i j = (A i j : ℍ) := rfl
-
-@[simp] theorem ofRat_zero : ofRat (0 : Matrix ι κ ℚ) = 0 :=
-  ofMap_zero _
-
-@[simp] theorem ofRat_add (A B : Matrix ι κ ℚ) : ofRat (A+B) = ofRat A + ofRat B :=
-  ofMap_add _ _ _
-
-@[simp] theorem ofRat_neg (A : Matrix ι κ ℚ) : ofRat (-A) = -ofRat A :=
-  ofMap_neg _ _
-
-@[simp] theorem ofRat_sub (A B : Matrix ι κ ℚ) : ofRat (A-B) = ofRat A - ofRat B :=
-  ofMap_sub _ _ _
-
-@[simp] theorem adj_ofRat (A : Matrix ι κ ℚ) : (ofRat A).adj = ofRat Aᵀ :=
-  ext fun i j => star_ratCast (A j i)
-
-theorem ofRat_injective : Function.Injective (ofRat : Matrix ι κ ℚ → QMat ι κ) :=
-  ofMap_injective _ (Rat.castHom ℍ).injective
-
-@[simp] theorem ofRat_inj {A B : Matrix ι κ ℚ} : ofRat A = ofRat B ↔ A = B :=
-  ofRat_injective.eq_iff
-
-@[simp] theorem ofRat_eq_zero {A : Matrix ι κ ℚ} : ofRat A = 0 ↔ A = 0 := by
-  rw [← ofRat_zero, ofRat_inj]
 
 theorem exists_ofRat_iff (A : QMat ι κ) :
     (∃ M, ofRat M = A) ↔ A.EntriesIn qRat :=
@@ -203,23 +165,11 @@ variable [Finite κ]
 @[simp] theorem ofReal_add (A B : Matrix ι κ ℝ) : ofReal (A+B) = ofReal A + ofReal B :=
   ofMap_add _ _ _
 
-@[simp] theorem ofReal_neg (A : Matrix ι κ ℝ) : ofReal (-A) = -ofReal A :=
-  ofMap_neg _ _
-
-@[simp] theorem ofReal_sub (A B : Matrix ι κ ℝ) : ofReal (A-B) = ofReal A - ofReal B :=
-  ofMap_sub _ _ _
-
 @[simp] theorem adj_ofReal (A : Matrix ι κ ℝ) : (ofReal A).adj = ofReal Aᵀ :=
   ext fun i j => Quaternion.star_coe (A j i)
 
 theorem ofReal_injective : Function.Injective (ofReal : Matrix ι κ ℝ → QMat ι κ) :=
   ofMap_injective _ (algebraMap ℝ ℍ).injective
-
-@[simp] theorem ofReal_inj {A B : Matrix ι κ ℝ} : ofReal A = ofReal B ↔ A = B :=
-  ofReal_injective.eq_iff
-
-@[simp] theorem ofReal_eq_zero {A : Matrix ι κ ℝ} : ofReal A = 0 ↔ A = 0 := by
-  rw [← ofReal_zero, ofReal_inj]
 
 theorem exists_ofReal_iff (A : QMat ι κ) :
     (∃ M, ofReal M = A) ↔ A.EntriesIn qReal :=
@@ -238,38 +188,10 @@ variable [Finite ι]
 def ofComplex [Finite κ] (A : Matrix ι κ ℂ) : QMat ι κ :=
   ofMap Quaternion.ofComplex.toRingHom A
 
-@[simp] theorem ofComplex_one [DecidableEq ι] :
-    ofComplex (1 : Matrix ι ι ℂ) = 1 :=
-  ofMap_one _
-
 variable [Finite κ]
 
 @[simp] theorem ofComplex_apply (A : Matrix ι κ ℂ) (i j) :
     ofComplex A i j = (A i j : ℍ) := rfl
-
-@[simp] theorem ofComplex_zero : ofComplex (0 : Matrix ι κ ℂ) = 0 :=
-  ofMap_zero _
-
-@[simp] theorem ofComplex_add (A B : Matrix ι κ ℂ) : ofComplex (A+B) = ofComplex A + ofComplex B :=
-  ofMap_add _ _ _
-
-@[simp] theorem ofComplex_neg (A : Matrix ι κ ℂ) : ofComplex (-A) = -ofComplex A :=
-  ofMap_neg _ _
-
-@[simp] theorem ofComplex_sub (A B : Matrix ι κ ℂ) : ofComplex (A-B) = ofComplex A - ofComplex B :=
-  ofMap_sub _ _ _
-
-@[simp] theorem adj_ofComplex (A : Matrix ι κ ℂ) : (ofComplex A).adj = ofComplex Aᴴ :=
-  ext fun i j => (coeComplex_star (A j i)).symm
-
-theorem ofComplex_injective : Function.Injective (ofComplex : Matrix ι κ ℂ → QMat ι κ) :=
-  ofMap_injective _ Quaternion.ofComplex.toRingHom.injective
-
-@[simp] theorem ofComplex_inj {A B : Matrix ι κ ℂ} : ofComplex A = ofComplex B ↔ A = B :=
-  ofComplex_injective.eq_iff
-
-@[simp] theorem ofComplex_eq_zero {A : Matrix ι κ ℂ} : ofComplex A = 0 ↔ A = 0 := by
-  rw [← ofComplex_zero, ofComplex_inj]
 
 theorem exists_ofComplex_iff (A : QMat ι κ) :
     (∃ M, ofComplex M = A) ↔ A.EntriesIn qComplex :=
@@ -295,10 +217,6 @@ theorem ofReal_map_int (A : Matrix ι κ ℤ) :
 @[simp] theorem ofReal_smul (r : ℝ) (A : Matrix ι κ ℝ) :
     ofReal (r • A) = r • ofReal A :=
   ext fun i j => map_smul (Algebra.linearMap ℝ ℍ) r (A i j)
-
-@[simp] theorem ofComplex_smul (r : ℝ) (A : Matrix ι κ ℂ) :
-    ofComplex (r • A) = r • ofComplex A :=
-  ext fun i j => map_smul Quaternion.ofComplex.toLinearMap r (A i j)
 
 end
 

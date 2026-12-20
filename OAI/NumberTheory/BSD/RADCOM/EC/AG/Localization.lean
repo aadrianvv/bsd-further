@@ -277,27 +277,4 @@ lemma exists_extend (b : X.Bounded) (hs : s ∈ L.sects)
 
 end Line
 
-namespace Bundle
-
-lemma small_hom (b : X.Bounded) (V : Bundle X m) (W : Bundle X n) :
-    Small.{0} (V.hom W) := by
-  obtain ⟨ι,R,x,hx⟩ := b
-  apply small_of_injective (f := fun f : V.hom W => fun i => f.val.map (Fn.eval (x i)))
-  intro f g e
-  apply Subtype.ext
-  apply Mat.fn_ext
-  intro S y
-  obtain ⟨u,rfl⟩ := hx y
-  apply Mat.cancel_right (V.unit ⟨u,x⟩)
-  dsimp only at e
-  rw [mem_hom_grid.mp f.property, mem_hom_grid.mp g.property, e]
-
-lemma small_sects (b : X.Bounded) (V : Bundle X m) : Small.{0} V.sects := small_hom b _ _
-
-end Bundle
-
-lemma Line.small_sects (b : X.Bounded) (M : Line X) : Small.{0} M.sects :=
-  let _ := M.bundle.small_sects b
-  small_of_injective M.sectsEquiv.injective
-
 end OAI.NumberTheory.BSD.RADCOM.AG

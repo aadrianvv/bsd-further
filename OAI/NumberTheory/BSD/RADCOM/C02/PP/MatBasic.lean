@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.Mat
 public import Mathlib.Algebra.Module.LinearMap.Basic
@@ -69,9 +70,6 @@ def pre (g : Mat A B) : Mat B C →ₗ[ℚ] Mat A C where
 
 @[simp] lemma comp_sub (f : Mat B C) (g h : Mat A B) :
     f ⋄ (g - h) = f ⋄ g - f ⋄ h := map_sub (post f) g h
-
-lemma sum_comp {I : Type*} (s : Finset I) (f : I → Mat B C) (h : Mat A B) :
-    (∑ i ∈ s, f i) ⋄ h = ∑ i ∈ s, f i ⋄ h := map_sum (pre h) f _
 
 lemma comp_sum {I : Type*} (f : Mat B C) (s : Finset I) (g : I → Mat A B) :
     f ⋄ (∑ i ∈ s, g i) = ∑ i ∈ s, f ⋄ g i := map_sum (post f) g _
@@ -251,9 +249,6 @@ def pair (f : Mat Z A) (g : Mat Z B) : Mat Z (A.sum B) :=
 
 @[simp] lemma snd_pair (f : Mat Z A) (g : Mat Z B) : snd ⋄ f.pair g = g := by simp [pair]
 
-lemma pair_comp (f : Mat C A) (g : Mat C B) (h : Mat Z C) :
-    f.pair g ⋄ h = (f ⋄ h).pair (g ⋄ h) := by simp [pair]
-
 @[simp] lemma fst_pair_assoc (f : Mat C A) (g : Mat C B) (h : Mat Z C) :
     fst ⋄ f.pair g ⋄ h = f ⋄ h := by rw [← assoc, fst_pair]
 
@@ -285,9 +280,6 @@ def diag (f : Mat A C) (g : Mat B D) : Mat (A.sum B) (C.sum D) :=
   unfold diag
   apply ext_into <;> simp
 
-@[simp] lemma diag_inl_assoc (f : Mat A C) (g : Mat B D) (h : Mat Z A) :
-    f.diag g ⋄ inl ⋄ h = inl ⋄ f ⋄ h := by rw [← assoc, diag_inl, assoc]
-
 @[simp] lemma snd_diag (f : Mat A C) (g : Mat B D) :
     snd ⋄ f.diag g = g ⋄ snd :=
   snd_pair ..
@@ -299,9 +291,6 @@ def diag (f : Mat A C) (g : Mat B D) : Mat (A.sum B) (C.sum D) :=
     f.diag g ⋄ inr = inr ⋄ g := by
   unfold diag
   apply ext_into <;> simp
-
-@[simp] lemma diag_inr_assoc (f : Mat A C) (g : Mat B D) (h : Mat Z B) :
-    f.diag g ⋄ inr ⋄ h = inr ⋄ g ⋄ h := by rw [← assoc, diag_inr, assoc]
 
 @[simp] lemma id_diag_id : (id : Mat A A).diag (id : Mat B B) = id :=
   ext_into (by simp) (by simp)
@@ -384,13 +373,6 @@ lemma assoc_natural (f : Mat A D) (g : Mat B E) (h : Mat C F) :
   ext
   rw [gate_comp_apply, comp_gate_apply, prod_apply, prod_apply, prod_apply, prod_apply,
     mul_assoc]
-  rfl
-
-lemma runit_natural (f : Mat A B) :
-    gate (.runit B) ⋄ f ⊡ id = f ⋄ gate (.runit A) := by
-  ext
-  rw [gate_comp_apply, comp_gate_apply, prod_apply, id_val, Matrix.one_apply,
-    ite_eq_left (Subsingleton.elim _ _), mul_one]
   rfl
 
 end Mat

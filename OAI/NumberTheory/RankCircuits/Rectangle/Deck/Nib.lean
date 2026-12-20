@@ -62,9 +62,6 @@ open Classical
 lemma nib_one : z.nib (p := p) 1 = 1 := by
   astd; funext; rw [Atlas.nib,float_one,penNib_one]; rfl
 
-lemma nib_mul (M N) : z.nib (p := p) (M*N) = z.nib M * z.nib N := by
-  astd; funext; rw [Atlas.nib,float_mul,penNib_mul]; rfl
-
 lemma nib_pow (q e) : z.nib (p := p) (z.powMat q e) = (z.jib q e).pen := by
   astd; funext; rw [Atlas.nib,float_pow,penNib_smul,penNib_one]; rfl
 

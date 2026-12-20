@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Land
@@ -28,10 +29,6 @@ lemma link_scalar {c : z.main.k.K} (hs : z.main.Live s) (hc : z.main.Cheap (z.ma
 namespace Neat
 variable {f f' : (z.main.X s).Aut}
 
-lemma one : Neat (1 : (z.main.X s).Aut) := fun _ _ => Across.one _
-lemma inv (h : Neat f) : Neat f⁻¹ := fun _ hj => (h hj).inv
-lemma mul (h : Neat f) (k : Neat f') : Neat (f*f') := fun _ hj => (h hj).mul (k hj)
-
 lemma stable (hf : Neat f) {g : Scale} (hs : z.main.Live s) (hg : g ≤ z.main.d)
     {U} (h : z.main.Stable s g U) :
     z.main.Stable s g (f.hom.image U) :=
@@ -43,8 +40,6 @@ variable (T : Torch z) (s : Slot) {m : ℕˢ} (x : HP z.Spect (HFin m))
 lemma cold (u) : Neat (T.cold s u) := fun _ h => h.cold T u
 lemma gun (k) : Neat (T.gun s k) := cold ..
 lemma mast (k) : Neat (T.mast s k) := cold ..
-lemma yaw (k) : Neat (T.yaw s k) := cold ..
-lemma shift (k) : Neat ((z.helm s).shift x k) := fun _ h => h.shift ..
 lemma roll (k) : Neat (T.roll s x k) := fun _ h => h.roll ..
 lemma swing (w) : Neat (T.swing s x w) := roll ..
 
@@ -99,11 +94,6 @@ lemma taxi_gun {k} (hk : LoadsRaw k) :
 lemma taxi_mast {k} (hk : LoadsRaw k) :
     d.Taxi (T.mast s k) (d.deck.mast T k) :=
   d.taxi_cold T (hk.safe_flag T)
-
-lemma taxi_yaw (k) :
-    d.Taxi (T.yaw s k) (d.deck.yaw T k) :=
-  d.taxi_cold T (T.pivot_safe k)
-
 
 lemma spec_seat {P} (h : LoadsMat P) :
     (A).Spec (A) p ((z.helm s).seat P) (d.deck.helm.seat P) :=

@@ -40,13 +40,6 @@ theorem op_rational_iff (i) : P.Rational c F ↔ P.Rational (cs i) F :=
 
 variable [Nonempty ι]
 
-theorem op_integral (hs : ∀ i, P.Integral (cs i) F) : P.Integral c F :=
-  fun a => h.integral fun i => hs i a
-
-theorem op_pure {f : X ⟶ Y} {e : P.Edge f} (hs : ∀ i, P.Pure (cs i) F e) :
-    P.Pure c F e :=
-  fun a => h.integral fun i => hs i a
-
 variable [C.Ab] {q : S.Shapes}
 
 theorem op_good (hs : ∀ i, P.Good (cs i) q F) : P.Good c q F where
@@ -84,10 +77,6 @@ theorem free_probe (p) : (c.probe p).free = c.free.probe p := by
 theorem matrixLaw_free_iff :
     c.free.MatrixLaw ↔ ∀ p, (c.probe p).free.Law :=
   forall_congr' fun p => by rw [c.free_probe]
-
-theorem MatrixLaw.free [FreeTheory] [C.Ab] {c : Chart S (Form v)} (h : c.MatrixLaw) :
-    c.free.MatrixLaw :=
-  c.matrixLaw_free_iff.mpr fun p => FreeTheory.law (h p)
 
 end Chart
 

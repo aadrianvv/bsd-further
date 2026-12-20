@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Law
@@ -171,19 +172,6 @@ theorem IsPredicate.legal {A : Obj} {p : A → Prop} (h : IsPredicate p) : Legal
 theorem plot_ibox {I : Probe} {A : I → Obj} {x : ∀ i, A i} (h : Plot x) :
     Plot (fun i => ibox (x i)) :=
   (plot_internal _).mpr h
-
-theorem Legal.dinternal {A : Obj.{u}} [Testable A] {B : A ⟶ᵢ fixed (Type v)}
-    {x : ∀ a, B a} (h : Legal x) :
-    ∃ g : DArr B, x = g := by
-  have hx : Legal (fun a => ibox (x a)) :=
-    legal_fun fun _ _ hr => plot_ibox (h.map hr)
-  obtain ⟨f,hf⟩ := hx.internal
-  have t : ∀ a, ∃ y : B a, ibox y = f a := fun a => ⟨x a,congrFun hf a⟩
-  obtain ⟨g,hg⟩ : ∃ g : DArr B, ∀ a, ibox (g a) = f a := by
-    standardize with t
-    choose g hg using t
-    exact ⟨g,hg⟩
-  exact ⟨g,funext fun a => ibox_inj ((congrFun hf a).trans (hg a).symm)⟩
 
 -- For automation
 theorem legal_auto {α : Sort u} {S : Space} [Law α S] [AllLegal α]

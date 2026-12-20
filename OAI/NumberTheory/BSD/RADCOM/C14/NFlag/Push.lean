@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Geometry
@@ -73,9 +74,6 @@ theorem smul (hx : x.host = X) (a : ℝ) :
 theorem shift (hx : x.host = X) (a : ℝ) :
     φ (x.shift a) = (φ x).shift a := by to_push; exact p.embed.toPush.pushF_shift ..
 
-theorem clip (hx : x.host = X) (a b : ℝ) :
-    φ (x.clip a b) = (φ x).clip a b := by to_push; exact p.embed.toPush.pushF_clip ..
-
 theorem anchor (h : X' = X) (a : ℝ) :
     φ (X'.anchor a) = Y.anchor a := by to_push; exact p.embed.toPush.pushF_anchor ..
 
@@ -109,22 +107,13 @@ theorem inCap {a b : ℝ} (hx : x.host = X) (hs : x.InCap a b) :
 theorem mean_mul (hx : x.host = X) :
     (φ x).mean = c * x.mean := by to_push; exact p.embed.len_pushF ..
 
-theorem law_mul (hx : x.host = X) :
-    (φ x).law = ENNReal.ofReal c • x.law := by to_push; exact p.embed.marginal_pushF ..
-
 theorem displ_mul (hx : x.host = X) (hy : y.host = X) :
     (φ x).displ (φ y) = ENNReal.ofReal c • x.displ y := by
   to_push
   exact p.embed.displ_pushF ..
 
-theorem pair_mul (hx : x.host = X) (hy : y.host = X) :
-    (φ x).pair (φ y) = c * x.pair y := by to_push; exact p.embed.pair_pushF ..
-
 theorem gap_mul (hx : x.host = X) (hy : y.host = X) :
     (φ x).gap (φ y) = c * x.gap y := by to_push; exact p.embed.gap_pushF ..
-
-theorem call_mul (hx : x.host = X) (hy : y.host = X) (t : ℝ) :
-    (φ x).call (φ y) t = c * x.call y t := by to_push; exact p.embed.call_pushF ..
 
 theorem d₁_mul (hx : x.host = X) (hy : y.host = X) :
     (φ x).d₁ (φ y) = c * x.d₁ y := by
@@ -138,15 +127,6 @@ theorem d₂_mul (hx : x.host = X) (hy : y.host = X) :
   to_push
   exact p.embed.dist_pushF_sq ..
 
-theorem joinF (h : X' = X) {ι : Type*} {s : Finset ι} {g : ι → C.NFlag}
-    (hs : s.Nonempty) (hg : ∀ i ∈ s, (g i).host = X) :
-    φ (X'.joinF s g) = Y.joinF s (fun i => φ (g i)) := by
-  subst X'
-  have hk : ∀ i ∈ s, (φ (g i)).host = Y := fun i hi => p.host (hg i hi)
-  rw [eq_at Y (p.host rfl) rfl, p.valAt rfl, valAt_joinF hs hg,
-    Finset.apply_sup'_eq_sup'_comp hs _ p.embed.pushF_sup, valAt_joinF hs hk]
-  exact Finset.sup'_congr hs rfl fun i hi => (p.valAt (hg i hi)).symm
-
 omit p
 variable (q : Push 1 f φ)
 include q
@@ -154,27 +134,15 @@ include q
 theorem mean (hx : x.host = X) : (φ x).mean = x.mean := by
   rw [q.mean_mul hx, one_mul]
 
-theorem law (hx : x.host = X) : (φ x).law = x.law := by
-  rw [q.law_mul hx, ENNReal.ofReal_one, one_smul]
-
 theorem displ (hx : x.host = X) (hy : y.host = X) :
     (φ x).displ (φ y) = x.displ y := by
   rw [q.displ_mul hx hy, ENNReal.ofReal_one, one_smul]
-
-theorem pair (hx : x.host = X) (hy : y.host = X) :
-    (φ x).pair (φ y) = x.pair y := by rw [q.pair_mul hx hy, one_mul]
-
-theorem gap (hx : x.host = X) (hy : y.host = X) :
-    (φ x).gap (φ y) = x.gap y := by rw [q.gap_mul hx hy, one_mul]
 
 theorem d₁ (hx : x.host = X) (hy : y.host = X) :
     (φ x).d₁ (φ y) = x.d₁ y := by rw [q.d₁_mul hx hy, one_mul]
 
 theorem d₂ (hx : x.host = X) (hy : y.host = X) :
     (φ x).d₂ (φ y) = x.d₂ y := by rw [q.d₂_mul hx hy, Real.sqrt_one, one_mul]
-
-theorem call (hx : x.host = X) (hy : y.host = X) (t : ℝ) :
-    (φ x).call (φ y) t = x.call y t := by rw [q.call_mul hx hy, one_mul]
 
 theorem inj (hx : x.host = X) (hy : y.host = X) (h : φ x = φ y) :
     x = y := by

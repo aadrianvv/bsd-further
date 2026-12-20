@@ -63,14 +63,6 @@ theorem cellKer_congr {y : ι → G → L} (h : ∀ i ∈ I, ∀ g, x i g = y i 
     cellKer lo x I g = cellKer lo y I g :=
   fjoin_congr fun i _ => h i i.property _
 
-omit [Finite G] in
-theorem cellKer_upper (hu : lo ≤ u) :
-    cellKer u (fun i g => u ⊔ x i g) I g = u ⊔ cellKer lo x I g :=
-  eq_of_forall_ge_iff fun v => by
-    rw [sup_le_iff, cellKer_le_iff, cellKer_le_iff]
-    exact ⟨fun ⟨huv,h⟩ => ⟨huv,hu.trans huv,fun i => le_sup_right.trans (h i)⟩,
-      fun ⟨huv,_,h⟩ => ⟨huv,fun i => sup_le huv (h i)⟩⟩
-
 theorem cellAtom_le_of_ne (i : I) {a} (hne : g i ≠ a) :
     cellAtom hi x I g ≤ x i a :=
   (cellAtom_le _ _ _ _ i).trans (kerSet_le _ _ hne.symm)
@@ -83,15 +75,6 @@ theorem cellAtom_le_cellKer {g'} (hne : g ≠ g') :
 end Cell
 
 namespace FamKerStable
-
-theorem reindex (hu : FamKerStable lo hi s x u) {t : Set κ} (f : κ → ι)
-    (hf : MapsTo f t s) :
-    FamKerStable lo hi t (x ∘ f) u :=
-  ⟨hu.mem, fun hi => hu.stable (hf hi)⟩
-
-theorem subset (hu : FamKerStable lo hi s x u) (ht : t ⊆ s) :
-    FamKerStable lo hi t x u :=
-  hu.reindex id ht
 
 theorem sup (hu : FamKerStable lo hi s x u) (hv : FamKerStable lo hi s x v) :
     FamKerStable lo hi s x (u ⊔ v) :=
@@ -150,10 +133,6 @@ theorem famStable (hj : j ∈ s) (g) : FamKerStable lo hi s x (x j g) := by
   · exact (h.part hi).stable g
   · exact h.stable hi hj hne g
 
-theorem reindex {t : Set κ} (f : κ → ι) (hf : MapsTo f t s) :
-    KernelPartFam lo hi t (x ∘ f) :=
-  ⟨h.le, fun hi => h.part (hf hi), fun hi hj _ g => (h.famStable (hf hj) g).stable (hf hi)⟩
-
 omit [IsModularLattice L] in
 theorem subset (ht : t ⊆ s) : KernelPartFam lo hi t x :=
   ⟨h.le, fun hi => h.part (ht hi), fun hi hj => h.stable (ht hi) (ht hj)⟩
@@ -162,22 +141,6 @@ theorem lower (hu : FamKerStable lo hi s x u) :
     KernelPartFam lo u s (fun i g => u ⊓ x i g) :=
   ⟨hu.mem.1, fun hi => (h.part hi).lower (hu.stable hi),
     fun hi hj _ g => (hu.lower_iff.mpr ⟨hu.inf (h.famStable hj g), inf_le_left⟩).stable hi⟩
-
-theorem stable_upper_iff (hu : FamKerStable lo hi s x u) :
-    FamKerStable u hi s (fun i g => u ⊔ x i g) v ↔ FamKerStable lo hi s x v ∧ u ≤ v := by
-  constructor
-  · intro hv
-    exact ⟨⟨⟨hu.mem.1.trans hv.mem.1, hv.mem.2⟩, fun hi =>
-      (((h.part hi).stable_upper_iff (hu.stable hi)).mp (hv.stable hi)).1⟩, hv.mem.1⟩
-  · rintro ⟨hv,hle⟩
-    exact ⟨⟨hle, hv.mem.2⟩, fun hi =>
-      ((h.part hi).stable_upper_iff (hu.stable hi)).mpr ⟨hv.stable hi, hle⟩⟩
-
-theorem upper (hu : FamKerStable lo hi s x u) :
-    KernelPartFam u hi s (fun i g => u ⊔ x i g) :=
-  ⟨hu.mem.2, fun hi => (h.part hi).upper (hu.stable hi),
-    fun hi hj _ g =>
-      ((h.stable_upper_iff hu).mpr ⟨hu.sup (h.famStable hj g), le_sup_left⟩).stable hi⟩
 
 theorem stable_kerSet (hi' : i ∈ s) (t) : FamKerStable lo hi s x (kerSet hi (x i) t) :=
   h.stable_hi.kerSet fun g _ => h.famStable hi' g
@@ -294,22 +257,6 @@ theorem kerSet_eval_singleton (i : I) (a) :
     (le_kerSet hm.2 (fun g hg => ?_))
   rw [← show g i = a from hg]
   exact le_cellKer ..
-
-theorem kerSet_eval (i : I) (t) :
-    kerSet hi (cellKer lo x I) {g | g i ∈ t} = kerSet hi (x i) t :=
-  kerSet_preimage (fun g : I → G => g i) (h.kerSet_eval_singleton hI i) t
-
-theorem kerSet_lower (hu : FamKerStable lo hi s x u) (c) :
-    kerSet u (cellKer lo (fun i a => u ⊓ x i a) I) c =
-      u ⊓ kerSet hi (cellKer lo x I) c := by
-  rw [← (h.kerStable_cell hI hu).lower_kerSet]
-  exact kerSet_congr fun _ _ => h.cellKer_lower hu hI _
-
-theorem kerSet_upper (hu : FamKerStable lo hi s x u) (c) :
-    kerSet hi (cellKer u (fun i a => u ⊔ x i a) I) c =
-      u ⊔ kerSet hi (cellKer lo x I) c := by
-  rw [← (h.cell hI).upper_kerSet (h.kerStable_cell hI hu)]
-  exact kerSet_congr fun _ _ => cellKer_upper _ _ _ _ hu.mem.1
 
 end KernelPartFam
 

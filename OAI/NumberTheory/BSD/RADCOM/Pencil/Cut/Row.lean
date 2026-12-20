@@ -19,51 +19,24 @@ open Sheet
 variable {T : Tower} {C : Sheet} (F : Pen T C)
 variable (u v : HMat ℕ) (s t : T.A)
 
-/-- Column from u to v. -/
-def colMap : C.Arr :=
-  (F.map u v s).pair (F.map u v t)
-
 /-- Signed row from u to v. -/
 def rowMap : C.Arr :=
   (-F.map u v t).copair (F.map u v s)
-
-@[simp, wt] lemma src_colMap : (F.colMap u v s t).src = F.obj u := by unfold colMap; wt
-
-@[simp, wt] lemma tgt_colMap :
-    (F.colMap u v s t).tgt = F.obj v ⊞ F.obj v := by unfold colMap; wt
 
 @[simp, wt] lemma src_rowMap :
     (F.rowMap u v s t).src = F.obj u ⊞ F.obj u := by unfold rowMap; wt
 
 @[simp, wt] lemma tgt_rowMap : (F.rowMap u v s t).tgt = F.obj v := by unfold rowMap; wt
 
-lemma colMap_on : F.colMap u v s t :ₒ F.obj u ⟶ (F.obj v ⊞ F.obj v) := by wt
 lemma rowMap_on : F.rowMap u v s t :ₒ (F.obj u ⊞ F.obj u) ⟶ F.obj v := by wt
 
 
-lemma col_eq_colMap (d) : F.col u d s t = F.colMap u (u+d) s t := rfl
-
 lemma row_eq_rowMap (d) : F.row u d s t = F.rowMap (u+d) (u+d+d) s t := rfl
-
-lemma colMap_eq_col : F.colMap u v s t = F.col u (v-u) s t := by
-  rw [col_eq_colMap, add_sub_cancel]
 
 lemma rowMap_eq_row : F.rowMap u v s t = F.row (u-(v-u)) (v-u) s t := by
   rw [row_eq_rowMap, sub_add_cancel, add_sub_cancel]
 
-lemma rowMap_zip (x y) :
-    F.rowMap u v s t ((F.obj u).zip (F.obj u) x y) =
-      -F.map u v t x + F.map u v s y := by
-  rwₒ [rowMap, Arr.copair_zip, Arr.neg_apply]
-
 variable {F u v s t} {G : Pen T C} {a : HMat ℕ → C.Arr} {D : Set (HMat ℕ)}
-
-lemma HomOn.colMap (ha : F.HomOn G a D) (hu : u ∈ D) (hv : v ∈ D)
-    (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (v-u)) :
-    G.colMap u v s t ⊚ a u = (a v ⊞ a v) ⊚ F.colMap u v s t := by
-  have := ha.on hu; have := ha.on hv
-  rwₒ [Pen.colMap, Pen.colMap, Arr.pair_comp, Arr.plus_pair,
-    ha.natural hu hv hs, ha.natural hu hv ht]
 
 lemma HomOn.rowMap (ha : F.HomOn G a D) (hu : u ∈ D) (hv : v ∈ D)
     (hs : s ∈ T.H (v-u)) (ht : t ∈ T.H (v-u)) :

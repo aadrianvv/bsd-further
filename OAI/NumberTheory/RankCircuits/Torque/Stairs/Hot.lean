@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -20,8 +21,6 @@ open Params Chassis Sheets Plates Trial Factory
 variable (z : Station) (s : Slot) (p : HPrime) (m : Mode)
 
 def suffixY (r : ℝˢ) : (z.Y s p m).Sub := (z.resY s (s.thin r) p m).ker
-
-@[legal] lemma legal_suffixY : Legal z.suffixY := by unfold suffixY; legal
 
 end Station
 end OAI.NumberTheory.RankCircuits.Square

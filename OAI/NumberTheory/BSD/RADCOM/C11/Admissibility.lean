@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.WordOps
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.SheetDefs
@@ -25,10 +26,6 @@ def evalL : (W.word I).columnShell.Free :=
 
 def evalD : Deg C.Cut ℝ :=
   (w.chart p).free.D (P.evalL w p L)
-
-@[simp]
-theorem obj_evalL : (P.evalL w p L).obj = W.word I :=
-  Op.eta_objL ((W.word I).columnShell.freeStrict _)
 
 theorem Valid.ok_evalL {P : WordOps W} {w : Words W U} (h : P.Valid w) :
     ((W.word I).columnShell.free (w.chart p).Reg).Ok (P.evalL w p L) :=
@@ -61,9 +58,6 @@ theorem mono {L : Label (W.word I).End α} {K : Label (W.word I).End β}
 theorem map {L : Label (W.word I).End α} (h : P.Adm w L)
     (f : α → β) : P.Adm w (L.map f) :=
   h.mono <| by rintro _ ⟨E,rfl⟩; exact L.event_map_mem _ _
-
-theorem fst {L : Label (W.word I).End (α × β)} (h : P.Adm w L) : P.Adm w L.fst := h.map _
-theorem snd {L : Label (W.word I).End (α × β)} (h : P.Adm w L) : P.Adm w L.snd := h.map _
 
 end Adm
 end OAI.NumberTheory.BSD.RADCOM.C11.WordOps

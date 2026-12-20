@@ -47,11 +47,6 @@ theorem gain_le_codom (f : C.Arr) (U : C.Cut) {V : C.Cut} (hv : V ≤ f.tgt.full
   rw [gain_cok]
   exact sub_le_sub (len_mono (sup_le (f.map_le_full _) hv)) le_rfl
 
-theorem gain_comp (f : C.Arr) (U : C.Cut) {b : C.Arr} (hb : f.tgt = b.src) (V : C.Cut) :
-    (b ⊚ f).gain U V = f.gain U (b.comap V) := by
-  rwₒ [gain, map_comp, b.gap_map]
-  rfl
-
 theorem gain_cross (f a : C.Arr) {b : C.Arr} (hb : f.tgt = b.src) :
     f.gain a.im b.ker = len (b ⊚ f ⊚ a) := by
   rwₒ [gain, ← b.len_map, ← im_comp, ← im_comp]
@@ -62,9 +57,6 @@ end Arr
 namespace Fork
 
 variable (s : C.Fork)
-
-theorem rk_total : s.total.rk = s.left.rk + s.right.rk := by
-  simpa only [s.tgt_i0, s.src_i0, s.tgt_p1] using s.shortExact0.rk_eq
 
 theorem len_split {U : C.Cut} (hu : U ≤ s.total.full) :
     len U = len (s.p1.map U) + len (s.i0.comap U) := by
@@ -202,10 +194,6 @@ theorem adequate_start (f : C.Arr) (X : C.Ob) (U V : C.Cut) :
   rw [show boostRate 0 = 1 by norm_num [boostRate], one_mul]
   exact (sub_le_self _ (gain_nonneg ..)).trans
     ((min_le_right ..).trans (sub_le_self _ V.len_nonneg))
-
-theorem Adequate.mono (h : f.Adequate X U V δ) {ε : ℝ} (k : δ ≤ ε) :
-    f.Adequate X U V ε :=
-  LE.le.trans h (mul_le_mul_of_nonneg_right k X.rk_nonneg)
 
 theorem Adequate.transport (h : f.Adequate X U V δ)
     (hf : f :ₒ X ⟶ X) (hu : U ≤ X.full) (hv : V ≤ X.full)

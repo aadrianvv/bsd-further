@@ -16,8 +16,6 @@ variable {d : ℕ} (S : Stock d)
 theorem weight_univ : S.weight Set.univ = ∑ᶠ x, (S.place x).payload := by
   simp [weight]
 
-@[simp] theorem weight_empty : S.weight ∅ = 0 := by simp [weight]
-
 theorem weight_sum (X : Set S.slot) : S.weight X = ∑ᶠ x : X, (S.place x).payload := by
   rw [finsum_set_coe_eq_finsum_mem (f:=fun x => (S.place x).payload)]
   exact finsum_congr fun x => (finsum_eq_indicator_apply _ _ x).symm
@@ -45,12 +43,6 @@ theorem indicator_nonneg (X : Set S.slot) (x) :
 
 theorem weight_nonneg (X : Set S.slot) : 0 ≤ S.weight X :=
   FS.nonneg (hf.indicator_nonneg v X)
-
-theorem weight_pos {X : Set S.slot} (h : X.Nonempty) : 0 < S.weight X := by
-  obtain ⟨x,hx⟩ := h
-  have hh := FS.single_le (hf.indicator_nonneg v X) x
-  rw [Set.indicator_of_mem hx] at hh
-  exact (hf.payload_pos v x).trans_le hh
 
 theorem weight_mono : Monotone S.weight := by
   intro X Y h

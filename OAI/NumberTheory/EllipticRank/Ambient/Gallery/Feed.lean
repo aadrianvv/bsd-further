@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Gallery.Cable
@@ -31,8 +32,6 @@ abbrev rc (x : z.Pool R) : z.C.Zone R := z.press.ingot x
 
 abbrev combine (x : z.Pool R) (y : z.Pool S) : z.Pool (Knobs.prod (K := z.feed.knobs) R S) :=
   z.feed.prodOre x y
-
-@[legal] theorem legal_combine : Legal (@combine z) := by unfold combine; legal
 
 lemma feed_lot (k) : z.Feed (z.lot k) :=
   ⟨z.lot_fine k, by gstd; exact P.cue_lot F k⟩
@@ -84,11 +83,6 @@ abbrev gather (x : ∀ i, z.Pool (W i))
     (hw : Legal W := by legal) (hx : Legal x := by legal) :
     z.Pool (Knobs.pi (K := z.feed.knobs) W) :=
   orePi x hw hx
-
-@[legal] theorem legal_gather :
-    Legal (fun (W : I → z.Reg) (x : ∀ i, z.Pool (W i)) (hW : Legal W) (hx : Legal x) =>
-      z.gather x hW hx) :=
-  legal_orePi
 
 lemma projects_eval (x : ∀ i, z.Pool (W i)) (i)
     (hw : Legal W := by legal) (hx : Legal x := by legal) :

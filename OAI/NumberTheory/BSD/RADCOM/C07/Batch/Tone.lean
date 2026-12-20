@@ -50,9 +50,6 @@ def den (w : Width) : ℝ := 8 * w.a * w.c
 def dy (w : Width) : ℚ := (1/100) * w.a
 def dz (w : Width) : ℚ := (1/100) * w.c
 
-lemma den_pos (w : Width) : 0 < w.den :=
-  mul_pos (mul_pos (by norm_num) (by exact_mod_cast w.a_pos)) (by exact_mod_cast w.c_pos)
-
 lemma dy_pos (w : Width) : 0 < w.dy := mul_pos (by norm_num) w.a_pos
 
 lemma dz_pos (w : Width) : 0 < w.dz := mul_pos (by norm_num) w.c_pos
@@ -114,8 +111,6 @@ end Score
 theorem toneAxis_on {j} (hj : j ∈ s) (y) : (toneAxis j y).On s :=
   ((HMat.on_diagId _).rat_smul y).mono (Finset.singleton_subset_iff.mpr hj)
 
-@[simp] theorem Draw.bump_zero (t : Draw) : t.bump 0 0 = 0 := by simp [bump]
-
 namespace Tuned
 variable (g : Tuned t s)
 include g
@@ -167,10 +162,6 @@ variable (w : Width)
 
 theorem signal_div (f : Bool → ℝ) (k : ℝ) :
     w.signal (fun b => f b / k) = w.signal f / k := by
-  unfold signal; ring
-
-theorem signal_mul (k : ℝ) (f : Bool → ℝ) :
-    w.signal (fun b => k * f b) = k * w.signal f := by
   unfold signal; ring
 
 theorem glow_div (f : ℚ → ℚ → ℝ) (k : ℝ) :

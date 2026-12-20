@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.BoxDefs
@@ -175,29 +176,6 @@ theorem isHom_rf {m : SlotV → C.Arr}
     | .slot B e => (slot B).comm e
     | .eval B w => eval B w
     | .res B A w => res B A w
-
-theorem ext_radial
-    (obj : ∀ w, X.obj w = Y.obj w)
-    (rad : ∀ p u v, X.rad p u v = Y.rad p u v) : X = Y :=
-  Table.ext (funext obj) (funext fun _ ↦ rad ..)
-
-theorem ext_rf
-    (tape : F.tape = F'.tape)
-    (slot : ∀ B, F.slot B = F'.slot B)
-    (eval : ∀ B w, F.eval B w = F'.eval B w)
-    (res : ∀ B A w, F.res B A w = F'.res B A w) :
-    F = F' := by
-  apply Table.ext
-  · funext v
-    cases v with
-    | tape w => exact congrArg (fun X : C.Radial ↦ X.obj w) tape
-    | slot B w => exact congrArg (fun X : C.Radial ↦ X.obj w) (slot B)
-  · funext e
-    cases e with
-    | tape e => exact congrArg (fun X : C.Radial ↦ X.arr e) tape
-    | slot B e => exact congrArg (fun X : C.Radial ↦ X.arr e) (slot B)
-    | eval B w => exact eval B w
-    | res B A w => exact res B A w
 
 end Table
 

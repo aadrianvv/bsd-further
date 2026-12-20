@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
@@ -45,11 +46,6 @@ namespace Valid
 variable (h : Y.Valid)
 include h
 
-lemma fine_single (e : Edge) : (Y {e}).Fine := h.fine (.singleton e)
-
-lemma supp_single (e : Edge) : (Y {e}).supp = e.supp :=
-  (h.supp (.singleton e)).trans (footprint_singleton e)
-
 lemma disjoint {s : Finset ℕ} (hf : Fresh s S) : Disjoint s (Y S).supp :=
   h.supp hf.batch ▸ hf.disjoint
 
@@ -84,12 +80,6 @@ lemma shell (hs : Batch S) : (Y.J S).Shell (footprint S) :=
 
 lemma ep_rank (hs : Batch S) {W} (hw : W ∈ (Y S).dom) :
     Y.J S W = ((Y S).obj W).rk := (h.fine hs).ep_rank hw
-
-lemma positive : PositiveAt ∅ Y.J 0 where
-  «on» := by simp
-  sunny hs := Poly.Sunny.of_eps (HMat.diagId (footprint _)) fun ε hε => by
-    rw [zero_add]
-    exact (h.fine hs.batch).sunny_rank (h.diag_mem hs.batch hε)
 
 variable [C.Rectangle] [C.ProductLength]
 

@@ -95,8 +95,6 @@ lemma fits_mix (x : ι → F L) : b.Fits (b.mix x) := by
 
 lemma fits_flag (s : ι → ℝ) : b.Fits (b.flag s) := b.fits_mix _
 
-lemma fits_add (x : F L) (s : ι → ℝ) : b.Fits (b.add x s) := b.fits_mix _
-
 lemma cut_flag (s : ι → ℝ) (t : ℝ) : cut (b.flag s) t = b.mask {i | t ≤ s i} := by
   classical
   simp [flag, cut_mix, cut_anchor, mask_eq_glue]
@@ -104,37 +102,7 @@ lemma cut_flag (s : ι → ℝ) (t : ℝ) : cut (b.flag s) t = b.mask {i | t ≤
 @[simp] lemma fits_anchor (t : ℝ) : b.Fits (anchor t) := by
   intro _; rw [cut_anchor]; split <;> simp
 
-@[simp] lemma fits_zero : b.Fits 0 := by
-  intro _; rw [cut_zero]; split <;> simp
-
 lemma Fits.mix_const {b : Blocks L ι} {x} (hx : b.Fits x) : b.mix (fun _ => x) = x :=
   cut_ext fun t => (cut_mix ..).trans (hx t)
-
-lemma Fits.ext {b : Blocks L ι} {x y} (hx : b.Fits x) (hy : b.Fits y)
-    (h : ∀ i t, b.block i ⊓ cut x t = b.block i ⊓ cut y t) : x = y :=
-  cut_ext fun t => (hx t).ext (hy t) fun i => h i t
-
-lemma Fits.shift {b : Blocks L ι} {x} (hx : b.Fits x) (s : ℝ) : b.Fits (shift x s) := by
-  intro t; rw [cut_shift]; apply hx
-
-lemma mono_mix : Monotone b.mix := by
-  intro x y h; apply le_iff_cut.mpr
-  intro t; rw [cut_mix, cut_mix]
-  exact b.mono_glue fun i => cut_mono (h i) _
-
-lemma mix_mix (x : ι → ι → F L) :
-    b.mix (fun i => b.mix (x i)) = b.mix fun i => x i i := by
-  apply (b.fits_mix _).ext (b.fits_mix _)
-  intro _ _; simp [cut_mix]
-
-lemma shift_mix (x : ι → F L) (s : ℝ) :
-    shift (b.mix x) s = b.mix (fun i => shift (x i) s) := by
-  apply cut_ext; intro _; simp [cut_shift, cut_mix]
-
-lemma add_add (x : F L) (s t : ι → ℝ) : b.add (b.add x s) t = b.add x (s+t) := by
-  unfold add; simp [shift_mix, mix_mix, shift_shift]
-
-lemma Fits.add_zero {b : Blocks L ι} {x} (hx : b.Fits x) : b.add x 0 = x := by
-  simp [add, hx.mix_const]
 
 end OAI.NumberTheory.ShaFiniteness.Blocks

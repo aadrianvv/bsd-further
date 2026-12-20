@@ -65,15 +65,6 @@ theorem const_mul (hf : Layered f) (c : ℝ) : Layered (fun x => c * f x) := by
 theorem sub (hf : Layered f) (hg : Layered g) : Layered (fun x => f x - g x) := by
   simpa only [sub_eq_add_neg, neg_one_mul] using hf.add (hg.const_mul (-1))
 
-theorem sum {ι : Type*} {s : Finset ι} {g : ι → X → ℝ}
-    (h : ∀ i ∈ s, Layered (g i)) : Layered (fun x => ∑ i ∈ s, g i x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact zero
-  | @insert i s hi ih =>
-    simp only [Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
 theorem pair_left (y : X) : Layered (fun x => pair x y) :=
   fun x => ⟨integrable_layer_pair x y, integral_layer_pair x y⟩
 

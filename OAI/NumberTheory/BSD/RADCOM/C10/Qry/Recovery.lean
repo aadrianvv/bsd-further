@@ -341,9 +341,6 @@ lemma top : r.Ach μ d x Y (d.core r.limit * Y.full) 0 :=
   fun _ hy => ((r.pool_stable μ hd x).sound hy.fits).top
     ((r.pool_stable μ hd x).shadow.times hy)
 
-lemma bot : r.Ach μ d x Y ⊥ 0 :=
-  fun _ hy => ((r.pool_stable μ hd x).sound hy.fits).bot
-
 lemma inf (hv : r.Ach μ d x Y V g) (ha : r.Ach μ d x Y A h) :
     r.Ach μ d x Y (V ⊓ A) (g+h) :=
   fun _ hy => (((r.pool_stable μ hd x).sound hy.fits).inf_sup (hv hy) (ha hy)).1

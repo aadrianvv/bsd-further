@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C06.QGram.Tensor
@@ -77,8 +78,6 @@ def rowPairLin : QRow ι →ₗ[ℝ] QRow ι →ₗ[ℝ] ℍ where
 
 @[simp] lemma rowPair_zero_left : A.rowPair 0 x = 0 := map_zero (A.rowPairLin.flip x)
 @[simp] lemma rowPair_zero_right : A.rowPair x 0 = 0 := map_zero (A.rowPairLin x)
-@[simp] lemma rowPair_neg_left : A.rowPair (-x) y = -A.rowPair x y := map_neg (A.rowPairLin.flip y) x
-@[simp] lemma rowPair_neg_right : A.rowPair x (-y) = -A.rowPair x y := map_neg (A.rowPairLin x) y
 
 @[simp] lemma rowPair_sub_left : A.rowPair (x-y) z = A.rowPair x z - A.rowPair y z :=
   map_sub (A.rowPairLin.flip z) x y
@@ -130,16 +129,9 @@ lemma sub (h : x.RealRay c s) (k : y.RealRay c s) : (x-y).RealRay c s := by
   rw [sub_eq_add_neg]
   exact h.add k.neg
 
-lemma rat_smul (h : x.RealRay c s) (r : ℚ) : (r • x).RealRay c s := by
-  simpa only [Rat.cast_smul_eq_qsmul] using h.smul (r : ℝ)
-
 lemma mul {P : QMat ℕ ℕ} (h : x.RealRay c s) (hp : P.Tint) (hr : P.EntriesIn qReal)
     (hc : P.Cols t) : (x*P).RealRay c t :=
   ⟨h.tint.mul hp, h.real.mul hr, hc.mul x⟩
-
-lemma unitRow_mul {P : QMat ℕ ℕ} (hp : P.Tint) (hr : P.EntriesIn qReal)
-    (hc : P.Cols t) (i : ℕ) : (unitRow i * P).RealRay (color i) t :=
-  (unit (Finset.mem_singleton_self i)).mul hp hr hc
 
 lemma decomp (h : x.RealRay c s) :
     x = ∑ i ∈ s with color i = c, (x () i).re • unitRow i := by

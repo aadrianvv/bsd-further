@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Frame.Positions
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
@@ -83,7 +84,6 @@ lemma pen_dom (p) : (F.pen p).dom = box p := rfl
 @[simp] lemma pen_map (p) : (F.pen p).map = F.map := rfl
 
 @[simp] lemma pd_supp (p) : (F.pd p).supp = marks p := rfl
-lemma pd_dom (p) : (F.pd p).dom = Pen.pdDom (marks p) := rfl
 @[simp] lemma mem_pd_dom (p u) : u ∈ (F.pd p).dom ↔ u.PD (marks p) := Iff.rfl
 @[simp] lemma pd_obj (p u) : (F.pd p).obj u = F.obj (u - base p) := rfl
 @[simp] lemma pd_map (p u v) :

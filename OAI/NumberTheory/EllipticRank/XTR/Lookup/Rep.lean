@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lookup.Local
 public import OAI.NumberTheory.EllipticRank.XTR.Lookup.H
@@ -60,16 +61,9 @@ variable {I U : Obj.{0}} {n : ℕˢ}
 
 instance : CoeFun (Patch I U) (fun _ => I → U) := ⟨Patch.eval⟩
 
-theorem patch_injective (e : Patch I U) : Function.Injective e := by
-  unfold Function.Injective; standardize; exact e.injective
-
 /-- Recoder acting within patch. -/
 @[internal] def implant (e : Patch I U) (g : HPerm (Packet I)) : HPerm (Packet U) :=
   ★(Local.localize e g)
-
-theorem implant_off (e : Patch I U) (g) (x u) (h : ∀ i, u ≠ e i) :
-    implant e g x u = x u := by
-  standardize with h; exact Local.off _ _ (by rintro ⟨i,rfl⟩; exact h i rfl)
 
 /-- Many-copy patch. -/
 abbrev FieldPatch (n : ℕˢ) (I U : Obj.{0}) := Patch (HFin n ×ᵢ I) U
@@ -93,13 +87,6 @@ theorem echo_word (e : FieldPatch n I U) (g) : echo e g = hword (echo_path e g) 
 
 theorem echo_off (e : FieldPatch n I U) (g x u) (h : ∀ j i, u ≠ slotAt e j i) :
     echo e g x u = x u := by standardize with h; exact Local.echo_off _ _ _ _ h
-
-theorem echo_at (e : FieldPatch n I U) (g x j) (z : Packet I)
-    (h : ∀ i, x (slotAt e j i) = z i) (i) :
-    echo e g x (slotAt e j i) = g z i := by
-  standardize with h
-  have k : Local.peek (Local.row e j) x = z := funext h
-  exact k ▸ Local.echo_at ..
 
 /-- For a target menu element implanted in a patch and preserving the read partition
 there, jointly permute data and (large) reading to allow implementing that transformation

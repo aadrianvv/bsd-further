@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Price
@@ -26,10 +27,6 @@ def resolution (u : Job E) (c : ℕ) (y : Z) : Z :=
 
 @[internal] def resolve (c : ℕˢ) (y : Hy Z) : Hy Z :=
   ★[u := job E](resolution E u c y)
-
-theorem resolve_zsmul (c : ℕˢ) (j : ℤˢ) (y : Hy Z) :
-    resolve E c (j • y) = j • resolve E c y := by
-  standardize; exact smul_comm ..
 
 private theorem exists_lift (u : Job E) (v : Ray E) :
     ∃ y, pr y ∈ E.level u.d ∧

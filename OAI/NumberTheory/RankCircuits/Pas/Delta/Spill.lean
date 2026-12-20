@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.PondView
@@ -77,10 +78,6 @@ lemma root {a b k : G.R} (pb : 0 ≤ b) (p : 0 ≤ c)
   change a ≤ₐ[k] d
   trop only [h,l]
 
-
-lemma ntail :
-    X.ntail Y 0 ≤ₐ[G.res g.v] c.sqrt * X'.ntail Y' 0 :=
-  root (Pt.tail_nonneg ..) h.nn h.ntail_sq
 
 lemma nd (k : Spill g c Y X Y' X') :
     X.nd Y ≤ₐ[G.res g.v] c.sqrt * X'.nd Y' :=

@@ -56,15 +56,6 @@ lemma Range.zero (h : z.Range x s) (hx : x < 0) : s = 0 := by
 lemma Timbre.add (h : z.Timbre c f) (k : z.Timbre c g) : z.Timbre c (f+g) :=
   fun v => (h v).add (k v)
 
-lemma Timbre.neg (h : z.Timbre c f) : z.Timbre c (-f) :=
-  fun v => (h v).by_eq fun _ _ => congrArg Neg.neg
-
-lemma Timbre.left (h : z.Timbre c f) : z.Timbre (c.prod d) (f ∘ Prod.fst) :=
-  fun v => (hue_prod ..).mpr ((hue_fst _ _ _ (fun a => f a v)).mpr (h v))
-
-lemma Timbre.right (h : z.Timbre c f) : z.Timbre (d.prod c) (f ∘ Prod.snd) :=
-  fun v => (hue_prod ..).mpr ((hue_snd _ _ _ (fun a => f a v)).mpr (h v))
-
 lemma timbre_of {i} {f : z.theater.P.flow.Sym (c.desk i) → z.Song r}
     (h : ∀ v, Hue z.chart (Kit.item c i) (z.aperture v) (fun a => f a v)) :
     z.Timbre c (f ∘ c.sym i) :=

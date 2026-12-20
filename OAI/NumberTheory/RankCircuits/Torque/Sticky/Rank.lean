@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Tactic.LinearCombination
@@ -22,8 +23,6 @@ def IsSign (x : ℝ) := x = 1 ∨ x = -1
 lemma IsSign.abs {x} (h : IsSign x) : |x| = 1 := by rcases h with rfl | rfl <;> simp
 lemma IsSign.square {x} (h : IsSign x) : x^2 = 1 := by rcases h with rfl | rfl <;> norm_num
 lemma IsSign.le {x} (h : IsSign x) : x ≤ 1 := (le_abs_self _).trans h.abs.le
-lemma IsSign.ge {x} (h : IsSign x) : -1 ≤ x := (abs_le.mp h.abs.le).1
-
 /-- Labels depending on batch, velocity and jitter. -/
 abbrev Label := Bin → ℝ → ℝ → ℝ
 

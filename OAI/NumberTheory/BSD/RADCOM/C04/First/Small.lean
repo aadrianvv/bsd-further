@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Matrix
 import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Bounds
@@ -32,18 +33,6 @@ section Algebra
 lemma mul_assoc (A : IMat d e) (B : IMat e f) (C : IMat f g) :
     (A.mul B).mul C = A.mul (B.mul C) :=
   funext fun _ => Matrix.mul_assoc _ _ _
-
-lemma mul_add (A : IMat d e) (B C : IMat e f) :
-    A.mul (B + C) = A.mul B + A.mul C :=
-  funext fun _ => Matrix.mul_add _ _ _
-
-lemma add_mul (A B : IMat d e) (C : IMat e f) :
-    mul (A + B) C = A.mul C + B.mul C :=
-  funext fun _ => Matrix.add_mul _ _ _
-
-@[simp] lemma mul_neg (A : IMat d e) (B : IMat e f) :
-    A.mul (-B) = -(A.mul B) :=
-  funext fun _ => Matrix.mul_neg _ _
 
 @[simp] lemma neg_mul (A : IMat d e) (B : IMat e f) :
     mul (-A) B = -(A.mul B) :=
@@ -129,20 +118,8 @@ lemma Covers.small (hc : Covers A B C)
     (hA : A.Small K a) (hB : B.Small K a) : C.Small K a :=
   ⟨hc.integral hA.toIntegral hB.toIntegral, hc.bound hA.bound hB.bound⟩
 
-lemma Over.congr (hA : A.Over K) (h : ∀ᶠ i in limFilter, A i = A' i) : A'.Over K :=
-  (Covers.of_eq h).over hA hA
-
-lemma Integral.congr (hA : A.Integral K) (h : ∀ᶠ i in limFilter, A i = A' i) : A'.Integral K :=
-  (Covers.of_eq h).integral hA hA
-
-lemma ArchBound.congr (hA : A.ArchBound a) (h : ∀ᶠ i in limFilter, A i = A' i) : A'.ArchBound a :=
-  (Covers.of_eq h).bound hA hA
-
 lemma Small.congr (hA : A.Small K a) (h : ∀ᶠ i in limFilter, A i = A' i) : A'.Small K a :=
   (Covers.of_eq h).small hA hA
-
-lemma IntegralAt.congr (hA : A.IntegralAt K p) (h : ∀ᶠ i in limFilter, A i = A' i) : A'.IntegralAt K p :=
-  (Covers.of_eq h).integralAt hA hA
 
 end Transfer
 
@@ -183,11 +160,6 @@ lemma IntegralAt.add (hA : A.IntegralAt K p) (hA' : A'.IntegralAt K p) :
   filter_upwards [hA.local_le, hA'.local_le] with i ha hb v j k
   rw [Pi.add_apply, Matrix.add_apply, map_add]
   exact (IsUltrametricDist.norm_add_le_max ..).trans (max_le (ha ..) (hb ..))
-
-lemma IntegralAt.neg (hA : A.IntegralAt K p) : IntegralAt K (-A) p := by
-  refine ⟨hA.over.neg, ?_⟩
-  filter_upwards [hA.local_le] with i ha v j k
-  simpa using ha v j k
 
 lemma IntegralAt.mul {B : IMat e f} (hA : A.IntegralAt K p) (hB : B.IntegralAt K p) :
     (A.mul B).IntegralAt K p := by

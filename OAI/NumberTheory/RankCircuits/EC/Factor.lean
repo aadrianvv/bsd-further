@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Division
 
@@ -177,14 +178,6 @@ instance : generic.NeBot := NeBot.mono inferInstance (punctured_le_generic 0)
 lemma generic_psi_ne (T : Theta) (a) : ∀ᶠ x in generic, T.psi a x ≠ 0 :=
   (generic_ne (-pr a)).mono fun x hx e ↦ hx
     (eq_neg_of_add_eq_zero_left ((T.psi_eq_zero a x).mp e))
-
-lemma Theta.Sec.generic_ne {T : Theta} {d z f} (hf : T.Sec d z f) (ne : f ≠ 0) :
-    ∀ᶠ x in generic, f x ≠ 0 := by
-  obtain ⟨n,a,l,c,_,_,_,hc,e⟩ := hf.factor ne
-  filter_upwards [eventually_all.mpr (fun i ↦ generic_psi_ne T (a i))] with x hx
-  rw [e]
-  exact mul_ne_zero (mul_ne_zero hc (pow_ne_zero _ (phase.ne_zero _ _)))
-    (Finset.prod_ne_zero_iff.mpr fun i _ ↦ hx i)
 
 lemma Theta.Sec.ext_generic {T : Theta} {d z f g} (hf : T.Sec d z f) (hg : T.Sec d z g)
     (h : f =ᶠ[generic] g) : f = g :=

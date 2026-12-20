@@ -145,9 +145,6 @@ variable (q : Primes)
 @[simp] lemma qrat_upper (x : ℚ) :
     qrat q (QG.upper x) = GL2.upper ↑x := GL2.map_upper _ _
 
-@[simp] lemma qrat_lower (x : ℚ) :
-    qrat q (QG.lower x) = GL2.lower ↑x := GL2.map_lower _ _
-
 @[simp] lemma qrat_scalar (u : ℚˣ) :
     qrat q (QG.scalar u) = GL2.scalar (Units.map (Rat.castHom ℚ_[q]) u) :=
   GL2.map_scalar _ _

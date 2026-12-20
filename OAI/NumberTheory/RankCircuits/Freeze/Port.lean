@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SPD.Berth
@@ -103,10 +104,6 @@ theorem slot_active (i : Pixel E) :
   standardize with h h'
   exact Fin.ext ((h.2.2.1 _).trans (h'.2.2.1 _).symm)
 
-theorem slot_zone (i : PortI E) : slot E k i ∈ zone E k := by
-  standardize
-  exact (Berth.mem_support _).mpr (.inl ⟨i,rfl⟩)
-
 theorem zone_live (h : k ≤ retireMax) (j : Marker) (hj : j ∈ zone E k) :
     hval j + k < markerCount := by
   have f := fits E k
@@ -146,9 +143,6 @@ abbrev Pilot := HGL (PortI E) ℝ
   ★[p := berth E k](p.lift g)
 
 @[simp] theorem install_zero : install E k 0 = 0 := by standardize; simp
-
-@[simp] theorem install_slot (x : Lights E) (i : PortI E) :
-    install E k x (slot E k i) = x i := by standardize; simp
 
 theorem install_single (i : PortI E) (s : ℝˢ) :
     install E k (hsingle i s) = hsingle (slot E k i) s := by
@@ -201,9 +195,6 @@ variable {E g}
 theorem Fair.inv (h : Fair E g) : Fair E g⁻¹ :=
   h.map' Inv.inv (by fun_prop) (by standardize; rfl)
 
-theorem Fair.mul {a : Pilot E} (h : Fair E g) (ha : Fair E a) : Fair E (g*a) :=
-  (h.pair ha).map' (fun p => p.1*p.2) (by fun_prop) (by standardize; rfl)
-
 open scoped Matrix.Norms.Frobenius
 
 theorem Fair.frob (h : Fair E g) : hfrob (hm g) ≼ 1 :=
@@ -255,9 +246,6 @@ theorem balance_sq (x : Lights E) :
   rw [← r.1]
   simp only [dotProduct, ← sq]
   exact Berth.sq_balance _ _
-
-theorem balance_add (x y : Lights E) : balance E k (x+y) = balance E k x + balance E k y := by
-  standardize; apply Berth.balance_add
 
 theorem balance_smul (a : ℝˢ) (x : Lights E) : balance E k (a • x) = a • balance E k x := by
   standardize; apply Berth.balance_smul

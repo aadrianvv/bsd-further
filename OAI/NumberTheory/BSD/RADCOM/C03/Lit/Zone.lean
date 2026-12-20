@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Bill
 
@@ -54,9 +55,6 @@ lemma eventually_over (S : Zone r) : ∀ᶠ (F : NF) in atTop, S.Over F :=
 lemma Over.restr (hS : S.Over F) {v w : Abs r} (e : v.restr F = w.restr F) :
     v ∈ S ↔ w ∈ S := hS e
 
-lemma Over.lift (hS : S.Over F) (v : Abs r) : (v.restr F).lift ∈ S ↔ v ∈ S :=
-  hS.restr (by simp)
-
 def zip (f : Prop → Prop → Prop) (S T : Zone r) : Zone r where
   carrier := {v | f (v ∈ S) (v ∈ T)}
   field := by
@@ -89,17 +87,8 @@ variable {v : Abs r}
 @[simp] lemma over_top : (⊤ : Zone r).Over g := fun _ _ _ => Iff.rfl
 @[simp] lemma over_bot : (⊥ : Zone r).Over g := fun _ _ _ => Iff.rfl
 
-lemma Over.sup (hS : S.Over g) (hT : T.Over g) : (S ⊔ T).Over g :=
-  fun _ _ e => or_congr (hS e) (hT e)
-
 lemma Over.inf (hS : S.Over g) (hT : T.Over g) : (S ⊓ T).Over g :=
   fun _ _ e => and_congr (hS e) (hT e)
-
-lemma Over.compl (hS : S.Over g) : (Sᶜ).Over g :=
-  fun _ _ e => not_congr (hS e)
-
-lemma Over.sdiff (hS : S.Over g) (hT : T.Over g) : (S \ T).Over g :=
-  hS.inf hT.compl
 
 lemma disjoint_iff : Disjoint S T ↔ ∀ ⦃v : Abs r⦄, v ∈ S → v ∉ T := by
   rw [disjoint_iff_inf_le]
@@ -217,9 +206,6 @@ lemma weight_nonneg (S : Zone r) : 0 ≤ S.weight :=
 
 lemma weight_pos (h : S ≠ ⊥) : 0 < S.weight :=
   weight_bot (r := r) ▸ weight_strictMono (bot_lt_iff_ne_bot.mpr h)
-
-lemma weight_le_one (S : Zone r) : S.weight ≤ 1 := by
-  simpa using weight_strictMono.monotone (show S ≤ ⊤ from le_top)
 
 end Zone
 

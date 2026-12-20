@@ -60,54 +60,8 @@ lemma line_zero (hp : p.Homog k) (x : E) : line 0 x p = X^k * C (p x) :=
 
 lemma const (hp : p.Homog 0) (x : E) : p x = p 0 := by simpa using (hp 0 x).symm
 
-lemma eq_algebraMap (hp : p.Homog 0) : p = algebraMap ℝ _ (p 0) := by
-  ext x
-  rw [algebraMap_apply]
-  exact hp.const x
-
 lemma at_zero (hp : p.Homog k) (hk : k ≠ 0) : p 0 = 0 := by
   simpa [zero_pow hk] using hp 0 0
-
-lemma zero : (0 : Poly E).Homog k := fun _ _ => by simp
-
-lemma add (hp : p.Homog k) (hq : q.Homog k) : (p+q).Homog k :=
-  fun r x => by simp [hp r x, hq r x, mul_add]
-
-lemma neg (hp : p.Homog k) : (-p).Homog k :=
-  fun r x => by simp [hp r x]
-
-lemma sub (hp : p.Homog k) (hq : q.Homog k) : (p-q).Homog k := by
-  rw [sub_eq_add_neg]; exact hp.add hq.neg
-
-lemma smul (hp : p.Homog k) (a : ℝ) : (a • p).Homog k :=
-  fun r x => by rw [smul_apply, smul_apply, hp r x, mul_left_comm]
-
-lemma sum {ι : Type*} {s : Finset ι} {f : ι → Poly E}
-    (h : ∀ i ∈ s, (f i).Homog k) : (∑ i ∈ s, f i).Homog k := by
-  intro r x
-  rw [sum_apply, sum_apply, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i hi => h i hi r x
-
-lemma mul (hp : p.Homog k) (hq : q.Homog l) : (p*q).Homog (k+l) := by
-  intro r x
-  rw [mul_apply, mul_apply, hp r x, hq r x, pow_add, mul_mul_mul_comm]
-
-lemma comp (hp : p.Homog k) (L : F →L[ℝ] E) : (Poly.comp L p).Homog k :=
-  fun _ _ => by rw [comp_apply, map_smul, hp, comp_apply]
-
-lemma lin (L : E →L[ℝ] ℝ) : (Poly.lin L).Homog 1 := fun _ _ => by simp
-
-lemma eq_tangent (hp : p.Homog 1) (x : E) : p x = p.tangent 0 x := by
-  rw [tangent_apply, ← coeff_one_line, hp.line_zero, coeff_mul_C]
-  simp
-
-lemma eq_lin (hp : p.Homog 1) : p = Poly.lin (p.tangent 0) := by
-  ext x
-  rw [lin_apply]
-  exact hp.eq_tangent x
-
-lemma d_eq_zero (hp : p.Homog 0) (v : E) : d v • p = 0 := by
-  rw [hp.eq_algebraMap, d_const]
 
 lemma d (hp : p.Homog (k+1)) (v : E) : (d v • p).Homog k := by
   apply homog_of_infinite (Set.Ioi_infinite (0 : ℝ))
@@ -122,24 +76,10 @@ lemma d (hp : p.Homog (k+1)) (v : E) : (d v • p).Homog k := by
     map_smul, smul_assoc, smul_apply, pow_succ', mul_assoc] at he'
   exact he'
 
-lemma d' (hp : p.Homog k) (v : E) : (Eul.d v • p).Homog (k-1) := by
-  cases k with
-  | zero => rw [hp.d_eq_zero]; exact .zero
-  | succ k => exact hp.d v
-
 lemma d_self (hp : p.Homog k) (x : E) : (Eul.d x • p) x = k * p x := by
   have : (Eul.d x • p) x = (line 0 x (Eul.d x • p)).eval 1 := by simp
   rw [this, ← derivative_line, hp.line_zero, derivative_mul, derivative_X_pow]
   simp
-
-lemma prod_d {ι : Type*} (s : Finset ι) (v : ι → E) (hp : p.Homog k) :
-    ((∏ i ∈ s, Eul.d (v i)) • p).Homog (k - s.card) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa
-  | @insert i s hi ih =>
-    rw [Finset.prod_insert hi, mul_smul, Finset.card_insert_of_notMem hi, ← Nat.sub_sub]
-    exact ih.d' _
 
 end Homog
 
@@ -151,11 +91,6 @@ lemma d_pow_apply (p : Poly E) (v x : E) (n : ℕ) :
     rw [pow_succ, mul_smul, ih, ← derivative_line, coeff_derivative, Nat.factorial_succ]
     push_cast
     ring
-
-lemma Homog.d_pow (hp : p.Homog k) (x y : E) : (Eul.d x ^ k • p) y = k.factorial * p x := by
-  have h : (Eul.d x ^ k • p).Homog 0 := by simpa using hp.prod_d (Finset.range k) (fun _ => x)
-  rw [h.const, d_pow_apply, hp.line_zero, coeff_mul_C]
-  simp
 
 end Poly
 

@@ -88,9 +88,6 @@ lemma okF {N} (h : b.n₀ ≤ N) : f.OK (b.courtF N).shape (b.mF N) :=
 lemma twentyF {N} (h : b.n₀ ≤ N) : (20:ℚ) < b.mF N :=
   b.twenty.trans_le (by exact_mod_cast h.trans (b.final_cheap h).lower)
 
-lemma okK {N} (h : b.n₀ ≤ N) : k.OK (b.courtK N).shape (b.mK N) :=
-  k.ok_ray c (by exact_mod_cast (b.key_cheap h).pos)
-
 /-- A cut aligned to all final cuts. -/
 def Bond (P : HMat ℕ) (U : W.G.Back.Cut) : Prop :=
   ∀ {N}, b.n₀ ≤ N → M.Align k f P (b.courtF N).shape U (b.final N) 1

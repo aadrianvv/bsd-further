@@ -86,9 +86,6 @@ def map (f : X → Y) (h : ∀ (γ : QG) x, f (γ • x) = γ • f x)
 @[simp] lemma map_apply (f : X → Y) (h) (s : Sect X) (g) :
     map f h s g = f (s g) := rfl
 
-lemma map_shift (f : X → Y) (h) (a : GA) (s : Sect X) :
-    map f h (a • s) = a • map f h s := rfl
-
 def map₂ (f : X → X → X)
     (h : ∀ (γ : QG) x y, f (γ • x) (γ • y) = γ • f x y)
     (s t : Sect X) : Sect X where

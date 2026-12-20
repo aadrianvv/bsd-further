@@ -37,12 +37,6 @@ lemma move_leg (L : Layout S X) (T : X × Y → K) (a b : S) :
   rw [← unit_dist p a b]
   exact (QPrice.ofUnitPrice p).move_leg L T a b
 
-lemma move_on (L : Layout I X) (T : X → K) (f g : I → S) (s : Finset I)
-    (h : ∀ i ∈ L.supp, i ∉ s → f i = g i) :
-    |p.real (L.map f) T - p.real (L.map g) T| ≤
-      ∑ i ∈ s, W {f i,g i} * Real.log (Nat.card (L.Leg i)) := by
-  simpa only [unit_dist] using! (QPrice.ofUnitPrice p).move_on L T f g s h
-
 lemma move_le (L : Layout I X) (T : X → K) (f g : I → S)
     {d : ℝ} (hd : ∀ i ∈ L.supp, W {f i,g i} ≤ d) :
     |p.real (L.map f) T - p.real (L.map g) T| ≤ d * Real.log (Nat.card X) := by

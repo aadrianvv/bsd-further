@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Restrict
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Laws
@@ -53,11 +54,6 @@ theorem Iso.restrict (L : W.Iso E W' f) (h : D ≤ E) :
     W.Iso D W' f where
   toHom := L.toHom.restrict h
   iso hf hv := L.iso (h.node hf) (h.valid hv)
-
-theorem Stable.restrict {U} (L : W.Stable E U) (h : D ≤ E) :
-    W.Stable D U where
-  le hf hv := L.le (h.node hf) (h.valid hv)
-  map he := L.map (h.active he)
 
 theorem Cuts.restrict (L : W.Cuts E) (h : D ≤ E) : W.Cuts D :=
   fun _ _ _ hf hfp hv hp => L (h.node hf) (h.node hfp) (h.valid hv) (h.step hp)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Sort.Pass
 public import OAI.NumberTheory.HeckeWeil.Flats.Wire
@@ -17,10 +18,6 @@ def reorder [LinearOrder α] (keys : Fin n → α) (data : Fin n → β) :=
 
 /-- Original index at each sorted position. -/
 def sortIdx [LinearOrder α] (keys : Fin n → α) : Fin n → Fin n := Tuple.sort keys
-
-/-- Sorted position of each index. -/
-def sortRank [LinearOrder α] (keys : Fin n → α) : Fin n → Fin n :=
-  (Tuple.sort keys).symm
 
 namespace Bitonic
 
@@ -171,17 +168,5 @@ variable [LinearOrder α] [Bus α] [Bus β] [Finite (Pin α)] [Finite (Pin β)]
     Gates (@sortIdx n α _) (sortCost n (k + width α + width (Fin n))) := by
   change Gates (fun x : Fin n → α => reorder x id) _
   wire [cmp]; simp
-
-omit [Bus α] [Finite (Pin α)] in
-theorem sortRank_eq (keys : Fin n → α) : sortRank keys = sortIdx (sortIdx keys) := by
-  unfold sortRank sortIdx
-  rw [Tuple.sort_perm]
-  rfl
-
-@[wire_rule] theorem Gates.sortRank_wire {k : ℕ}
-    (cmp : Gates (fun p : α × α => p.1 ≤ p.2) k) :
-    Gates (@sortRank n α _) (2 ^ (shield 32) * sortCost n (k + width α)) := by
-  rw [funext sortRank_eq]
-  wire [cmp]; oom
 
 end OAI.NumberTheory.HeckeWeil.Flats

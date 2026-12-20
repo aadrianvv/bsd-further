@@ -64,14 +64,6 @@ theorem nd :
   have e := hw.nd_sq X Y
   constructor <;> cash
 
-theorem nd₁ :
-    (z.weave s X).nd₁ (z.weave s Y) ≤ z.G.res (s.b/s.a) * X.nd₁ Y ∧
-    X.nd₁ Y ≤ z.G.res (s.b/s.a) * (z.weave s X).nd₁ (z.weave s Y) := by
-  unfold Flag.nd₁ Arena.Pt.d₁
-  constructor <;> rw [mul_add]
-  · exact add_le_add (hw.nowe X Y _).1 (hw.nowe Y X _).1
-  · exact add_le_add (hw.nowe X Y _).2 (hw.nowe Y X _).2
-
 omit hw in
 theorem abs_ratio {x y : z.G.R} (h : x ≤ z.G.res (s.b/s.a) * y ∧ y ≤ z.G.res (s.b/s.a) * x) :
     |x-y| ≤ (z.G.res (s.b/s.a) - 1) * y := by

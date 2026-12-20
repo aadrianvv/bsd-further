@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Geode
@@ -111,11 +112,6 @@ theorem burst_of_slope (m : Mirror Y) (hx : x ≠ 0)
   rw [Loss.envelope_eq,Loss.smul_apply,max_eq_left (by positivity)]
   rw [Pt.d_comm]
   exact slope_bound m hx u h q _
-
-theorem calibrated_of_slope (m : Mirror Y) (hx : x ≠ 0)
-    (u : BelowPrice Y x J) (h : TangentSlope Y x J) :
-    Calibrated Y x J :=
-  calibrated_of_burst m hx u (burst_of_slope m hx u h)
 
 end Mine
 end OAI.NumberTheory.RankCircuits.Igneous.Freeze

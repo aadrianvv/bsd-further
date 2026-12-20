@@ -138,11 +138,5 @@ theorem d1_echelon [C.Length] (hu : U ≤ s.total.full) (hv : V ≤ s.total.full
 theorem dist_echelon [C.Length] (hu : U ≤ s.total.full) (hv : V ≤ s.total.full) :
     dist (s.echelon U) (s.echelon V) ≤ dist U V := s.d1_echelon hu hv
 
-theorem echelon_preserves (t : C.Stack ι) {f : C.Arr} (hf : f :ₒ s.total ⟶ t.total)
-    (hn : ∀ i, f ⊚ s.proj i = t.proj i ⊚ f) (h : f.map U ≤ V) :
-    f.map (s.echelon U) ≤ t.echelon V :=
-  s.echelon_rel t (fun u v => f.map u ≤ v) h fun i _ _ =>
-    (s.proj_proj i).pinch_preserves (t.proj_proj i) hf (hn i)
-
 end Stack
 end OAI.NumberTheory.BSD.RADCOM.Sheet

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Good
 
@@ -142,14 +143,5 @@ lemma lunit_comp_num (ha : A.Good g) (x : ℕ → KB) :
     Y.lunit ⊚ₘ (num x).ten A ≈ₘ (x • A) ⊚ₘ X.lunit := by
   rw [num_smul, Mat.smul_ten, Mat.comp_smul, Mat.smul_comp]
   exact (lunit_comp ha).smul _
-
-lemma runit_comp_num (ha : A.Good g) (x : ℕ → KB) :
-    Y.runit ⊚ₘ A.ten (num x) ≈ₘ (x • A) ⊚ₘ X.runit := by
-  rw [num_smul, Mat.ten_smul, Mat.comp_smul, Mat.smul_comp]
-  exact (runit_comp ha).smul _
-
-lemma swap_swap (hx : X.Good g) (hy : Y.Good g) :
-    Y.swap X ⊚ₘ X.swap Y ≈ₘ (X*Y).id :=
-  (Move.swap X Y).symm_mat (hx.mul hy) (hy.mul hx)
 
 end OAI.NumberTheory.BSD.RADCOM.Mold

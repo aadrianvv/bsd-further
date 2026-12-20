@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Core
@@ -61,7 +62,6 @@ def wheel : X.Aut := b.turn d drive x z
 def move : X.Aut := b.synth d drive x z
 def glide (f : S ⟶ᵢ fixed ℝ) : X.Aut := b.move d x (tickMany f)
 
-@[legal] theorem legal_wheel : Legal (@wheel G _ C) := by unfold wheel; legal
 @[legal] theorem legal_move : Legal (@move G _ C) := by unfold move; legal
 @[legal] theorem legal_glide : Legal (@glide G _ C) := by unfold glide; legal
 

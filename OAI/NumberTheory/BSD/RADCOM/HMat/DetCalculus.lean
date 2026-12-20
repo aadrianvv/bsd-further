@@ -110,9 +110,6 @@ theorem _root_.HasDerivAt.hmat_det {f : ℝ → HMat ι} {f' : HMat ι} {x : ℝ
     HasDerivAt (fun y => (f y).det) ((f x).det * ⟪(f x)⁻¹, f'⟫_ℝ) x :=
   (hasFDerivAt_det h).comp_hasDerivAt x hf
 
-@[fun_prop] theorem PosDef.contDiffAt_detP (h : A.PosDef) : ContDiffAt ℝ n detP A :=
-  (contDiffAt_det h.isUnit).congr_of_eventuallyEq (h.eventually.mono (fun _ p => p.detP_eq))
-
 theorem PosDef.hasFDerivAt_detP (h : A.PosDef) :
     HasFDerivAt detP (A.detP • innerSL ℝ A⁻¹) A := by
   rw [h.detP_eq]

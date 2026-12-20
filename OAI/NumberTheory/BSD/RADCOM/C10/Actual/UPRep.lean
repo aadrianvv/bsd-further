@@ -32,15 +32,7 @@ lemma Fits.rep (h : Fits U x) : RepOb x (ob U x) := ⟨h, rfl⟩
 lemma RepOb.congr (hx : RepOb x X) (h : ∀ᶠ i in (U : Filter ι), x i = y i) : RepOb y X :=
   ⟨hx.fits.congr h, (ob_congr h).symm.trans hx.eq⟩
 
-lemma RepOb.eq_of_eq (hx : RepOb x X) (hy : RepOb y Y)
-    (h : ∀ᶠ i in (U : Filter ι), x i = y i) : X = Y := by
-  rw [← hx.eq, ← hy.eq]
-  exact ob_congr h
-
 lemma FitsArr.rep (h : FitsArr U f) : RepArr f (arr U f) := ⟨h, rfl⟩
-
-lemma RepArr.congr (hx : RepArr f F) (h : ∀ᶠ i in (U : Filter ι), f i = g i) : RepArr g F :=
-  ⟨hx.fits.congr h, (arr_congr h).symm.trans hx.eq⟩
 
 lemma RepArr.eq_of_eq (hx : RepArr f F) (hy : RepArr g G)
     (h : ∀ᶠ i in (U : Filter ι), f i = g i) : F = G := by
@@ -96,10 +88,6 @@ lemma RepArr.comp (hg : RepArr g G) (hf : RepArr f F) :
 lemma RepOb.exists_rep (X : (UP U C).Ob) : ∃ x, RepOb x X := by
   obtain ⟨x, h, e⟩ := ob_lift X
   exact ⟨x, h, e⟩
-
-lemma RepCut.exists_rep (A : (UP U C).Cut) : ∃ a, RepCut a A := by
-  obtain ⟨a, h, e⟩ := cut_lift A
-  exact ⟨a, h, e⟩
 
 lemma RepCut.lift_le (ha : RepCut a A) (h : B ≤ A) :
     ∃ b, (∀ i, b i ≤ a i) ∧ RepCut b B := by

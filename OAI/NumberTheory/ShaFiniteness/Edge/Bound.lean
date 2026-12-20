@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Edge.Moment
@@ -132,13 +133,6 @@ lemma of_le (hn : rate X = 1) (hr : 0 < r) (h : y ≤ shift x d) : Bnd x y r d :
 
 lemma self (hn : rate X = 1) (hr : 0 < r) (x : X) : Bnd x x r 0 :=
   of_le hn hr (by rw [shift_zero])
-
-omit [LawTheory X] in
-lemma gaussian (hr : 0 < r) {v : NNReal} (h : displ x y = gaussianReal 0 v) :
-    Bnd x y r (v / (2*r)) := by
-  refine ⟨hr, ?_⟩
-  rw [h, show (v:ℝ)/(2*r)/r = v * r⁻¹^2 / 2 by ring]
-  exact Moment.gaussian ..
 
 end Bnd
 end OAI.NumberTheory.ShaFiniteness.Edge

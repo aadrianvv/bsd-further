@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Unary.Gear
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Ren.Defs
@@ -90,7 +91,6 @@ variable (S : Finset ℕ) (H : Pen T C) (n : ℕ)
 def swing : Pen T C :=
   (H.renAdd S r.send (r.geo.offset n)).tensR (g.P n)
 
-theorem swing_supp : (g.swing S H n).supp = S := rfl
 theorem mem_swing (d) : d ∈ (g.swing S H n).dom ↔ d.Width S ∧ r.swing n d ∈ H.dom := Iff.rfl
 theorem swing_obj (d) : (g.swing S H n).obj d = H.obj (r.swing n d) * g.P n := rfl
 theorem swing_map (d d' s) : (g.swing S H n).map d d' s =

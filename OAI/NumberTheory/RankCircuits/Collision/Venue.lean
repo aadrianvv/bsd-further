@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -23,9 +24,6 @@ structure Room (g : Scale) (V : C.Obj) : Prop where
 
 lemma Room.unit_eq (h : Room g V) : V.volumeUnit = V.dim :=
   V.volumeUnit_eq (by rtrop only [h.lower, h.small, V.dim_nonneg])
-
-lemma Room.mass (h : Room g V) : V.unitView.mass = 1 :=
-  V.mass_volView _ h.unit_eq
 
 /-- Room plus seat accounting. -/
 structure Venue (g : Scale) (b : Board S V) : Prop extends Room g V where

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Sand.Frame
 public import OAI.NumberTheory.BSD.RADCOM.EC.Metric.Canon
@@ -35,14 +36,6 @@ lemma mul (h : Paid E ok L s a) (k : Paid E ok M t b) :
     rw [Line.size_mul, allowance_add]
     exact mul_le_mul (h.size v x) (k.size v x)
       (Line.size_nonneg ..) (allowance_pos ..).le
-
-lemma pow (h : Paid E ok L s a) (n : ℕ) :
-    Paid E ok (n • L) (s^n) (n*a) where
-  mem := Line.pow_mem h.mem n
-  field hF := (h.field hF).pow n
-  size v x := by
-    rw [Line.size_pow, allowance_nsmul]
-    exact pow_le_pow_left₀ (Line.size_nonneg ..) (h.size v x) _
 
 lemma prod {ι : Type*} {S : Finset ι} {L : ι → Line X} {s : ι → X.Fn} {a : ι → ℝ}
     (h : ∀ i ∈ S, Paid E ok (L i) (s i) (a i)) :

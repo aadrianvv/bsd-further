@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Pulse
@@ -126,8 +127,6 @@ lemma multiple_L : z.multiple z.L = 1 := by unfold multiple; exact div_self (by 
 lemma density_nonneg (X Y : z.Land p I) (c : z.Cell p) : 0 ≤ z.density X Y c := by
   refine div_nonneg (div_nonneg ?_ (by trop)) (by trop)
   standardize; exact c.P.len_nonneg ..
-
-@[legal] lemma legal_density : Legal (@density _ z) := by legal
 
 @[legal] lemma legal_vol : Legal (@vol _ z) := by
   have e : @vol _ z = fun {p I} (X Y : z.Land p I) =>

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Arr
 
@@ -33,17 +34,5 @@ theorem sub_self_zero (f : C.Arr) : f - f = f.src.zero f.tgt := by
   refine Arr.ext rfl rfl (fun x => ?_)
   rw [sub_apply (Par.refl f), sub_self]
   rfl
-
-theorem sub_sum_par (p : f.Par g) (q : h.Par k) (r : f.Par h) :
-    f + h - (g + k) = (f - g) + (h - k) := by
-  refine Arr.ext rfl rfl (fun x => ?_)
-  rw [sub_apply (show (f + h).Par (g + k) from ⟨p.1,p.2⟩),
-    add_apply (show (f - g).Par (h - k) from ⟨r.1,r.2⟩), sub_apply p, sub_apply q,
-    add_apply r, add_apply (p.symm.trans (r.trans q)), add_sub_add_comm]
-
-theorem neg_pair_sub (p : f.Par g) : -f - -g = g - f := by
-  refine Arr.ext p.1 p.2 (fun x => ?_)
-  rw [sub_apply (show (-f).Par (-g) from ⟨p.1,p.2⟩), sub_apply p.symm,
-    neg_apply, neg_apply, neg_sub_neg]
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Arr

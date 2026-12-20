@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RTrop
 
@@ -22,12 +23,6 @@ lemma sub (p : Carry x a) (q : Carry y b) : Carry (x-y) (a-b) := by
   rw [sub_sub_sub_comm]
   exact Scale.Tiny.sub p q
 
-lemma add (p : Carry x a) (q : Carry y b) : Carry (x+y) (a+b) := by
-  unfold Carry; rw [Scale.R.val_add,Scale.R.val_add]
-  change _ - _ ≺ₐ[_] 1
-  rw [add_sub_add_comm]
-  exact Scale.Tiny.add p q
-
 lemma mul (p : Carry x a) (q : Carry y b) : Carry (x*y) (a*b) := by
   unfold Carry at *
   have : x.val*y.val =ₐ[G.v] a.val*y.val := by
@@ -40,7 +35,6 @@ lemma res (le : G ≤ H) {r : ℝˢ} (hr : G.Mod r) :
     Carry (H.res r) (G.res r) := by unfold Carry; rtrop
 
 lemma one : Carry (1 : H.R) (1 : G.R) := by unfold Carry; rtrop
-lemma zero : Carry (0 : H.R) (0 : G.R) := by unfold Carry; rtrop
 lemma ofNat (n : ℕ) [n.AtLeastTwo] :
     Carry (ofNat(n) : H.R) (ofNat(n) : G.R) := by unfold Carry; rtrop
 

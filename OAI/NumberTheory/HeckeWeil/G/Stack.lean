@@ -149,10 +149,6 @@ lemma center_dev_iff (x : W A) :
   unfold size
   constructor <;> intro h <;> linarith
 
-lemma Center.dev_center {x : W A} (hx : Center x) : Center (G.dev x) := by rwa [hx.dev]
-
-lemma center_iff_dev (x : W A) : Center x ↔ Center (dev x) ∧ len x = 0 :=
-  ⟨fun h => ⟨h.dev_center, h.len_zero⟩, fun ⟨h, e⟩ => by simpa [dev, e] using h⟩
 end
 
 lemma center_dev_stack {x : I → W A} (h : ∀ i, Center (dev (x i))) :

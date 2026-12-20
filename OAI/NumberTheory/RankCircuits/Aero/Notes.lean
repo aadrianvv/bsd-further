@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Stamp
@@ -30,11 +31,6 @@ variable [Finite α] [Nonempty α] {x : Config S K α}
     notes (K:=K) P (record p f) = stamp P p f := by
   simp [notes]
   exact stamp_congr _ (by simp [Quotient.eq])
-
-@[simp] lemma notes_pull [Finite β] [Nonempty β] (g : β → α) (x : Config S K α) :
-    notes P (pull g x) = pre g (notes P x) := by
-  induction x using Config.induction_on
-  all_goals simp [*, mask]
 
 /-- Record data agreement at a site. -/
 def concurs (x : Config S K α) (p : S.Site) (a b : α) :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Config.Basic
@@ -109,18 +110,11 @@ lemma zero : Push (0 : Config S K α) 0 0 := by
 lemma pull (h : Push x y z) (f : β → α) : Push (pull f x) (pull f y) (pull f z) :=
   fun r hr => by simpa only [pull_scale] using (h r hr).pull f
 
-lemma prod (h : Push x y z) {x' y' z' : Config S K β} (g : Push x' y' z') :
-    Push (x.prod x') (y.prod y') (z.prod z') :=
-  (h.pull _).add (g.pull _)
-
 lemma shift (h : Push x y z) (s t : ℝ) :
     Push (shift s x) (shift t y) (shift (s+t) z) := by
   intro r hr
   rw [scale_shift, scale_shift, ← mean hr s t]
   exact mix_shift (h r hr) ..
-
-lemma shift_left (h : Push x y z) (s : ℝ) : Push (Config.shift s x) y (Config.shift s z) := by
-  simpa using h.shift s 0
 
 lemma core (f : α → β) (s t : ℝ) :
     Push (record (K := K) (S.core s) f) (record (S.core t) f) (record (S.core (s+t)) f) := by
@@ -128,12 +122,6 @@ lemma core (f : α → β) (s t : ℝ) :
   rw [scale_record, scale_record, Scene.smul_core (inv_pos.mpr (sub_pos.mpr hr.2)).le,
     Scene.smul_core (inv_pos.mpr hr.1).le, ← mean hr s t]
   exact .record _ (.core ..)
-
-lemma mask (b : Band) (f : α → 𝓞 K) (s t u v : ℝ) :
-    Push (mask (S := S) b f s t) (mask b f u v) (mask b f (s+u) (t+v)) := by
-  intro r hr
-  rw [scale_mask, scale_mask, ← mean hr s u, ← mean hr t v]
-  exact .mask
 
 end Push
 

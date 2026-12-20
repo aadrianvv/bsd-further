@@ -36,20 +36,6 @@ theorem Free.inf_roll (u : U.Free B m) (v : V.Free B k) (h : U ≤ V) (t : G.R) 
   rw [sub_sub_cancel] at e e'
   rw [← e', ← inf_assoc, inf_eq_left.mpr h,e]
 
-/-- Free kernel and free image gives free extension, assuming still killed at B. -/
-theorem free_of_ker_image (f : X ⟶ₕ Y) (u : (U ⊓ f.ker).Free B m)
-    (v : (f.image U).Free B k) (e : U.roll B = ⊥) :
-    U.Free B (m+k) := by
-  apply free_of_lower u.nonneg _ e
-  · intro t ht tb
-    have h := dim_mono (show (U ⊓ f.ker).roll t ≤ U.roll t ⊓ f.ker from
-      le_inf (roll_mono _ inf_le_left) ((roll_le_self ..).trans inf_le_right))
-    rw [u.dim_roll] at h
-    have d := v.dim_roll t
-    rw [dim_roll_image,leak] at d
-    cash
-  · rw [mul_add, ← u.dim, ← v.dim, f.dim_inf_ker_add_image]
-
 /-- Free middle and free kernel gives free image. -/
 theorem Free.image (u : U.Free B m) (f : X ⟶ₕ Y) (v : (U ⊓ f.ker).Free B k) :
     (f.image U).Free B (m-k) where
@@ -105,15 +91,6 @@ theorem depth_quo (U : X.Sub) (t : G.R) :
 theorem Free.quo (u : U.Free B m) (h : X.Free B k) : U.quo.Free B (k-m) := by
   have := h.image U.proj (k:=m) (by simpa)
   rwa [Hom.image_top,U.proj_surjective.range] at this
-
-theorem Free.mass_eq (u : U.Free B m) (h : U.dim = B * k) : U.Free B k := by
-  apply free_of_interval u.nonneg
-  intro t t0 tb
-  rw [u.dim_roll]
-  cash [u.dim]
-
-theorem Free.div (u : U.Free B m) : U.Free B (U.dim/B) :=
-  u.mass_eq (by cash [u.dim])
 
 /-- Direct summands of a free bar. -/
 theorem free_of_summand (w : (U ⊔ V).Free B k) (disj : U ⊓ V = ⊥) (dim : U.dim = B*m) :

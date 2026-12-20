@@ -16,9 +16,6 @@ namespace Ctx
 @[simp] theorem height_nil : (Ctx.nil F).height = 0 := by
   unfold height; exact Finset.sum_of_isEmpty _
 
-@[simp] theorem height_single (d : F.Desk) : (Ctx.single d).height = F.ht d := by
-  unfold height; rw [Fintype.sum_unique]
-
 @[simp] theorem height_prod (c c' : F.Ctx) :
     (c.prod c').height = c.height + c'.height := by
   rw [height, Fintype.sum_sum_type]; rfl
@@ -57,11 +54,6 @@ instance : AddLeftMono (Deck F A) := by
   intro _ _ f z
   rw [add_map, add_map, add_assoc, add_assoc]
   exact h _ _
-
-theorem prod_mono {x x' : Deck F A} {y y' : Deck F B} (h : x ≤ x') (k : y ≤ y') :
-    x.prod y ≤ x'.prod y' := by
-  rw [prod_eq, prod_eq]
-  exact add_le_add (map_mono _ h) (map_mono _ k)
 
 @[simp] theorem nonneg [Laws F] (x : Deck F A) : 0 ≤ x := by
   intro _ _ f z

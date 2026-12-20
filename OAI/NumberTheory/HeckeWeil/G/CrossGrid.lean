@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.ArrayBar
 public import OAI.NumberTheory.HeckeWeil.G.Padding
@@ -42,8 +43,6 @@ lemma rate_nonneg (hx : IsInd x) (b : Bool) :
   · simpa [rateAt] using len_mono hx.1
   · apply sub_nonneg.mpr
     simpa [Lat.rate_one] using len_mono hx.2.1
-
-lemma len_nonneg (hx : IsInd x) : 0 ≤ len x := rate_nonneg hx false
 
 lemma _root_.OAI.NumberTheory.HeckeWeil.G.Dup.Pad.flow_ind (p : Pad A B) (hx : IsInd x) :
     IsInd (p.flow x) :=

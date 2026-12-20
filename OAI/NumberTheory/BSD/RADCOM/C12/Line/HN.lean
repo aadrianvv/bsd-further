@@ -65,12 +65,6 @@ theorem call_le (p : D.HasPencil) (l) (t : ℝ) :
   exact ((W.integral_eta (h.bundle l) (a.plus a) (F.col_on ..)).tailLE
     (W.η.mono_arrT (h.shortExact l D hs hu b).mono)).callLE t
 
-theorem upper (p : D.HasPencil) {t} (k : (W.slope (F.obj (l+D))).Upper t) :
-    (W.slope (F.obj l)).Upper t := by
-  have a := h.call_le p l t
-  rw [k.call, mul_zero] at a
-  exact (SLaw.upper_iff ..).mpr (a.antisymm (SLaw.call_nonneg ..))
-
 theorem lower (p : D.HasPencil) {t} (k : (W.slope (F.obj l)).Lower t) :
     (W.slope (F.obj (l+D))).Lower t := by
   obtain ⟨s,hs,u,hu,b⟩ := p

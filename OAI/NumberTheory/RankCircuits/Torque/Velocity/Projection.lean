@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Velocity.Tilt
@@ -145,9 +146,6 @@ def Twin.plane (h : Twin R A.render) : Plane P where
     refine ⟨⟨h.left.aim_zero,fun x y c => by rw [d,d,A.flat.move]⟩,?_⟩
     intro x t
     rw [← h.left.aim_zero,d,d,A.flat.base,A.flat.speed]
-
-lemma Twin.render (h : Twin R A.render) (p : PL f) : h.plane.render f = R f :=
-  (h.left.render (fun _ => rfl) p).symm
 
 lemma Chart.same (h : Chart R) {S : Label → P}
     (mono : ∀ {f g}, PL f → PL g → f ≤ g → S f ≤ S g)

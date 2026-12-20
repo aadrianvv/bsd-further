@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Ultra
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
@@ -55,7 +56,6 @@ theorem ext {x y : L.TLink} (hs : x.src = y.src) (ht : x.tgt = y.tgt)
   cases x; cases y
   cases hs; cases ht; cases hn; cases hp; cases hq; rfl
 
-theorem tor_src : ∀ᶠ i in U, (W i).Tor (x.src i) := x.frac.host.mono fun _ h => h.1
 theorem tor_tgt : V.Tor x.tgt := x.frac.tor
 
 /-- A cut and its limit, defined by pulling back to the numerator bundle. -/

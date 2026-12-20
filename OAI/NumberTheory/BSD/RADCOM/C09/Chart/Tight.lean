@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Additive
 import Mathlib.Tactic.LinearCombination
@@ -164,13 +165,6 @@ theorem Rational.change_tgt (hf : c.Rational A B f) (hc : c.Law)
     c.Rational A C f := by
   have eq : X = S.η B := e.on.src
   exact id_comp (hf.on.tgt.trans eq.symm) ▸ e.toRational.comp hc hf
-
-theorem Rational.change_src (hf : c.Rational A B f) (hc : c.Law)
-    (e : c.Isom A C X.id) :
-    c.Rational C B f := by
-  have eq : X = S.η A := e.on.src
-  refine comp_id (hf.on.src.trans eq.symm) ▸ ?_
-  exact hf.comp hc (e.symm hc).toRational
 
 theorem Integral.change_tgt (hf : c.Integral A B f) (hc : c.Law)
     (e : c.Isom B C X.id) :

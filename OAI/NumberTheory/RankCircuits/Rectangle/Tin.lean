@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Band
 
@@ -41,10 +42,6 @@ theorem in_put {x} (i : X x) : In x (put i) :=
 theorem inj_put (x : ℝ) : Function.Injective (@put x) :=
   fun _ _ h => Fin.ext (Int.ofNat_inj.mp h)
 
-
-theorem In.surj {x n} (h : In x n) : ∃ i : X x, put i = n :=
-  ⟨⟨n.toNat,Nat.lt_ceil.mpr (by rw [← Int.cast_natCast,Int.toNat_of_nonneg h.1]; exact h.2)⟩,
-    Int.toNat_of_nonneg h.1⟩
 
 theorem In.abs {x n} (h : In x n) : |(n : ℝ)| < exp x :=
   (abs_of_nonneg (show (0:ℝ) ≤ n by exact_mod_cast h.1)).symm ▸ h.2

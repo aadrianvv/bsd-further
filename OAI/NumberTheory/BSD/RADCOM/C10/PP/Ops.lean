@@ -45,10 +45,6 @@ theorem comap_mono (h : U ≤ U') (Y : s.N.Ob) (f : s.N.Arr) :
     (⊥ : Term s P X).map Y f = ⊥ :=
   le_bot_iff.mp (map_le_iff_le_comap.mpr bot_le)
 
-@[simp] theorem comap_top (Y : s.N.Ob) (f : s.N.Arr) :
-    (⊤ : Term s P X).comap Y f = ⊤ :=
-  top_le_iff.mp (map_le_iff_le_comap.mp le_top)
-
 theorem map_sup (U V : Term s P X) (Y : s.N.Ob) (f : s.N.Arr) :
     (U ⊔ V).map Y f = U.map Y f ⊔ V.map Y f := by
   apply eq_of_forall_ge_iff
@@ -158,10 +154,6 @@ theorem map_inf_of_mono (U V : Term s P X) (hf : f :ₒ X ⟶ Y) (hm : f.Mono) :
   rw [← map_inf_comap, comap_map_of_mono V hf hm]
 
 end Map
-
-theorem comap_sup_of_epi (U V : Term s P Y) (hf : f :ₒ X ⟶ Y) (he : f.Epi) :
-    (U ⊔ V).comap X f = U.comap X f ⊔ V.comap X f := by
-  rw [← comap_sup_map, map_comap_of_epi V hf he]
 
 instance : IsModularLattice (Term s P X) where
   sup_inf_le_assoc_of_le y _ h c := sup_inf_le_assoc_of_le (y.eval c) (h c)

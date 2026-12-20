@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.DL.LabelTest
 public import OAI.NumberTheory.RankCircuits.XL.DL.Echo
@@ -106,14 +107,6 @@ theorem whistle_project (p : IntertwiningMap r s) (x) :
     p (whistle r x) = whistle s (p x) := by
   simp [whistle_apply,map_bite,p.isIntertwining]
 
-theorem upSum_project (p : IntertwiningMap r s) (x) :
-    p (upSum r x) = upSum s (p x) := by
-  simp [upSum,LinearMap.sum_apply,p.isIntertwining]
-
-theorem ringSum_project (p : IntertwiningMap r s) (g d θ x) :
-    p (ringSum (r g) d θ x) = ringSum (s g) d θ (p x) := by
-  simp [ringSum,LinearMap.sum_apply,← map_pow,p.isIntertwining]
-
 def Upper (r : Representation K (G q) V) (x : V) : Prop :=
   ∀ a, r (upper a) x = x
 
@@ -124,17 +117,6 @@ namespace Strings
 
 variable {S : Strings q}
 
-theorem Test.through {θ} (h : S.Test r θ)
-    (i : IntertwiningMap s r) (inj : Function.Injective i) :
-    S.Test s θ := by
-  intro x e
-  apply inj
-  rw [hide,ringSum_project,map_zero]
-  apply h
-  intro g
-  rw [scan,End.mul_apply,← i.isIntertwining,← ringSum_project,← upSum_project]
-  exact (congrArg i (e g)).trans (map_zero _)
-
 
 variable [CharZero K] [IsAlgClosed K]
 
@@ -144,14 +126,6 @@ structure Accord (S : Strings q) (r : Representation K (G q) V) (t : K) : Prop w
   point (N : Noble K q) (i : IntertwiningMap N.r r) :
     Function.Injective i → N.point S = t
   flat (x : V) : Flat r x → r S.D x + r S.D⁻¹ x = t • x
-
-theorem Test.accord {θ} (h : S.Test r θ)
-    (root : θ ^ (q.val ^ 2 - 1) = 1)
-    (plain : Plain r)
-    (flat : ∀ x, Flat r x → r S.D x + r S.D⁻¹ x = (θ + θ⁻¹) • x) :
-    S.Accord r (θ + θ⁻¹) := by
-  rw [period] at root
-  exact ⟨plain,fun N i e => N.test_point S (h.through i e) root,flat⟩
 
 theorem noble_upper (N : Noble K q) (S : Strings q) {x} (u : Upper N.r x) :
     N.r S.D x + N.r S.D⁻¹ x = N.point S • x := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Proof.Stage
@@ -24,9 +25,6 @@ structure Agree (r q : Grant Λ) (s : Finset ℕ) : Prop where
   z ⦃i⦄ : i ∈ s → r.z i = q.z i
 
 variable {s t : Finset ℕ} {r q : Grant Λ} {i : ℕ}
-
-theorem Agree.mono (h : Agree r q s) (hs : t ⊆ s) : Agree r q t :=
-  ⟨fun _ hi => h.g (hs hi), fun _ hi => h.y (hs hi), fun _ hi => h.z (hs hi)⟩
 
 theorem Agree.cost (h : Agree r q s) (v) : r.cost s v = q.cost s v :=
   Grant.cost_congr (fun _ hi => h.y hi) (fun _ hi => h.z hi) v

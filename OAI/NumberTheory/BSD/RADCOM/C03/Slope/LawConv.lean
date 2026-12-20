@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Law
 
@@ -62,14 +63,6 @@ lemma put_mul (t) : (a * b).put t = ∫ x, b.put (t - x) ∂a.μ := by
 lemma put_mul_int (t) : Integrable (fun x ↦ b.put (t - x)) a.μ := by
   simpa only [put, ← sub_sub] using (a.prod_int b ((a * b).put_int t)).integral_prod_left
 
-lemma dev_mul (t) : (a * b).dev t = ∫ x, b.dev (t - x) ∂a.μ := by
-  rw [dev, a.integral_mul_iter b ((a * b).dev_int t)]
-  simp only [dev, show ∀ x y, x + y - t = y - (t - x) by intros; ring]
-
-lemma dev_mul_int (t) : Integrable (fun x ↦ b.dev (t - x)) a.μ := by
-  simpa only [dev, show ∀ x y, x + y - t = y - (t - x) by intros; ring]
-    using (a.prod_int b ((a * b).dev_int t)).integral_prod_left
-
 lemma call_mul_le (s t) :
     (a * b).call (s + t) ≤ a.call s * b.mass + a.mass * b.call t := by
   rw [call, integral_mul _ _ ((a * b).call_int _), call, call,
@@ -84,11 +77,6 @@ lemma put_mul_le (s t) :
     (a * b).put (s + t) ≤ a.put s * b.mass + a.mass * b.put t := by
   simpa only [← reflect_mul, call_reflect, ← neg_add, neg_neg, mass_reflect]
     using a.reflect.call_mul_le b.reflect (-s) (-t)
-
-lemma dev_mul_le (s t) :
-    (a * b).dev (s + t) ≤ a.dev s * b.mass + a.mass * b.dev t := by
-  simp only [← call_add_put]
-  exact (add_le_add (a.call_mul_le b s t) (a.put_mul_le b s t)).trans_eq (by ring)
 
 lemma le_call_mul (s) (ht : b.mass * t ≤ b.moment) :
     a.call s * b.mass ≤ (a * b).call (s + t) := by
@@ -145,13 +133,6 @@ lemma trans (h : a.CallLE b) (h' : b.CallLE c) : a.CallLE c :=
 lemma antisymm (h : a.CallLE b) (h' : b.CallLE a) : a = b :=
   call_ext fun _ ↦ le_antisymm (h _) (h' _)
 
-lemma add (h : a.CallLE b) (k : c.CallLE d) : (a + c).CallLE (b + d) := by
-  intro t; rw [call_add, call_add]; exact add_le_add (h _) (k _)
-
-lemma smul (h : a.CallLE b) (r : ℝ≥0) : (r • a).CallLE (r • b) := by
-  intro t; rw [call_smul, call_smul]
-  exact mul_le_mul_of_nonneg_left (h _) r.coe_nonneg
-
 lemma mul_right (h : a.CallLE b) (c : SLaw) : (a * c).CallLE (b * c) := by
   rw [mul_comm a, mul_comm b]; exact h.mul_left _
 
@@ -170,16 +151,6 @@ variable {a b : SLaw} {c d : SLaw}
 lemma rfl : a.PutLE a := fun _ ↦ le_rfl
 lemma trans (h : a.PutLE b) (h' : b.PutLE c) : a.PutLE c :=
   fun _ ↦ le_trans (h _) (h' _)
-lemma antisymm (h : a.PutLE b) (h' : b.PutLE a) : a = b :=
-  put_ext fun _ ↦ le_antisymm (h _) (h' _)
-
-lemma add (h : a.PutLE b) (k : c.PutLE d) : (a + c).PutLE (b + d) := by
-  intro t; rw [put_add, put_add]; exact add_le_add (h _) (k _)
-
-lemma smul (h : a.PutLE b) (r : ℝ≥0) : (r • a).PutLE (r • b) := by
-  intro t; rw [put_smul, put_smul]
-  exact mul_le_mul_of_nonneg_left (h _) r.coe_nonneg
-
 lemma mul_right (h : a.PutLE b) (c : SLaw) : (a * c).PutLE (b * c) := by
   rw [mul_comm a, mul_comm b]; exact h.mul_left _
 
@@ -193,9 +164,6 @@ variable {a b}
 
 lemma CallLE.reflect (h : a.CallLE b) : a.reflect.PutLE b.reflect := by
   intro t; simpa only [put_reflect] using h (-t)
-lemma PutLE.reflect (h : a.PutLE b) : a.reflect.CallLE b.reflect := by
-  intro t; simpa only [call_reflect] using h (-t)
-
 lemma callLE_iff_putLE (hm : a.mass = b.mass) (hM : a.moment = b.moment) :
     a.CallLE b ↔ a.PutLE b := by
   unfold CallLE PutLE
@@ -217,11 +185,6 @@ lemma CallLE.moment (h : a.CallLE b) (hm : a.mass = b.mass) : a.moment ≤ b.mom
   rw [hm] at this
   linarith [h t, b.parity t]
 
-lemma PutLE.mass (h : a.PutLE b) : a.mass ≤ b.mass := by
-  simpa using h.reflect.mass
-lemma PutLE.moment (h : a.PutLE b) (hm : a.mass = b.mass) : b.moment ≤ a.moment := by
-  simpa using h.reflect.moment (by simpa)
-
 lemma CallLE.upper (h : a.CallLE b) (hb : b.Upper t) : a.Upper t :=
   (a.upper_iff _).mpr (le_antisymm ((h t).trans_eq hb.call) (a.call_nonneg t))
 lemma PutLE.lower (h : a.PutLE b) (hb : b.Lower t) : a.Lower t :=
@@ -240,9 +203,6 @@ end
 @[simp] lemma shift_zero : a.shift 0 = a := by simp [shift]
 @[simp] lemma shift_shift (s t) : (a.shift s).shift t = a.shift (s + t) := by
   simp [shift, mul_assoc]
-lemma shift_mul_shift (s t) : a.shift s * b.shift t = (a * b).shift (s+t) := by
-  unfold shift; rw [mul_mul_mul_comm, dirac_mul]
-
 @[simp] lemma μ_shift (t) : (a.shift t).μ = a.μ.map (· + t) := Measure.conv_dirac ..
 
 instance : NoZeroDivisors SLaw where
@@ -252,10 +212,6 @@ lemma scale_mul_scale {s t : ℝ} (h : 0 ≤ s) :
     a.scale s * b.scale t = (a * b).scale (s * t) := by
   unfold scale; rw [Real.toNNReal_mul h, mul_smul, smul_mul_assoc,
     mul_comm a, smul_mul_assoc, mul_comm b]
-
-lemma normalize_mul : (a * b).normalize = a.normalize * b.normalize := by
-  unfold normalize
-  rw [mass_mul, mul_inv, scale_mul_scale a b (inv_nonneg.mpr a.mass_nonneg)]
 
 @[simp] lemma μ_dilate (c) : (a.dilate c).μ = a.μ.map (c * ·) := rfl
 @[simp] lemma mass_dilate (c) : (a.dilate c).mass = a.mass := mass_map ..
@@ -275,23 +231,10 @@ lemma dev_dilate (c t) : (a.dilate c).dev (c * t) = |c| * a.dev t := by
   rw [dilate, dev_map, dev, ← integral_const_mul]
   congr 1; funext x; rw [← mul_sub, abs_mul]
 
-@[simp] lemma dilate_mul (c) : (a * b).dilate c = a.dilate c * b.dilate c :=
-  ext (Measure.map_conv_addMonoidHom (c • AddMonoidHom.id ℝ)
-    (show Measurable (c * ·) by fun_prop))
-
 lemma dilate_neg (c) : a.dilate (-c) = (a.dilate c).reflect := by
   apply ext
   rw [μ_dilate, μ_reflect, μ_dilate, Measure.map_map (by fun_prop) (by fun_prop)]
   simp [Function.comp_def]
-
-@[simp] lemma dilate_dilate (c d) : (a.dilate c).dilate d = a.dilate (d * c) := by
-  apply ext
-  rw [μ_dilate, μ_dilate, μ_dilate, Measure.map_map (by fun_prop) (by fun_prop)]
-  simp [Function.comp_def, mul_assoc]
-
-@[simp] lemma dilate_one : a.dilate 1 = a := by
-  apply ext
-  simp
 
 lemma callLE_dirac (t) (h : a.mass * t ≤ a.moment) : ((dirac t).scale a.mass).CallLE a := by
   intro s

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Lantern.Seed
@@ -33,10 +34,6 @@ theorem node_seed (p : Permit) : z.Node p z.seed :=
 theorem Node.visored {z : Archive} [z.Ukulele] [z.Printer] {p : Permit} {X : z.Z.Pt} (h : z.Node p X) :
     X.box (visor + visor) :=
   h.box z.box_seed
-
-example : visor + visor ≤ topS.res seedCap := by rtrop
-
-example : Legal z.spark := by legal
 
 end Archive
 end OAI.NumberTheory.RankCircuits

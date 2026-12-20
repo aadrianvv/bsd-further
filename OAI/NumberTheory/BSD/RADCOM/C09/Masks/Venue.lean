@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Masks.Estimate
@@ -79,9 +80,6 @@ lemma host_obj : host v.obj = v.c.full * host v.X :=
 
 lemma bundle [L.Ready] (hx : W.Bundle v.X) : W.Bundle v.obj :=
   v.c.bundle.mul hx
-
-lemma neutral [L.Ready] (hx : W.Neutral v.X) : W.Neutral v.obj :=
-  v.c.neutral.mul hx
 
 lemma bundle_rem [L.Ready] (hx : W.Bundle v.X) (i) : W.Bundle (v.rem i) :=
   (v.c.erase i).bundle.mul hx

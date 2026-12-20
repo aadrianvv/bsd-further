@@ -48,7 +48,6 @@ def Fuel.fire : Score E := f.total (ign E)
 def Fuel.mock : Score E := f.total (proxy E)
 
 @[legal] theorem Fuel.legal_fire : Legal (fun f : Fuel => f.fire E) := by unfold fire total; legal
-@[legal] theorem Fuel.legal_mock : Legal (fun f : Fuel => f.mock E) := by unfold mock total; legal
 
 theorem Fuel.total_uses (P : Note E → Prop) (g : Row → ℝˢ → Score E)
     (h : ∀ r t, f.Has r t → (g r t).Uses P) : (f.total g).Uses P := by
@@ -95,7 +94,5 @@ theorem score_uses (d : Tag) :
     exact (uses_flash E r t j).mono fun i s => ⟨r,by simp,s⟩
 
 end Tag
-
-example : Legal (fun f : Fuel => (Tag.burn f 1).score E) := by legal
 
 end OAI.NumberTheory.RankCircuits.Hearth

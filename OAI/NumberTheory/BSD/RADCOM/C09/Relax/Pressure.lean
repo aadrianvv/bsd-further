@@ -31,21 +31,12 @@ structure Pass (l : Filter ι) (R : (∀ i, L i) → M → Prop)
 
 namespace Pass
 
-theorem empty : Pass l R (fun _ => .empty) .empty :=
-  ⟨fun k => k.elim, fun k => k.elim⟩
-
 theorem single (ht : Tendsto ts l (𝓝 t)) (hx : R xs x) :
     Pass l R (fun i => .single (ts i) (xs i)) (.single t x) :=
   ⟨fun _ => ht, fun _ => hx⟩
 
 variable (hp : Pass l R ps p)
 include hp
-
-theorem nonneg [l.NeBot] (hw : ∀ᶠ i in l, (ps i).Nonneg) : p.Nonneg :=
-  fun k => ge_of_tendsto (hp.w k) (hw.mono fun _ hi => hi k)
-
-theorem mass [Fintype κ] : Tendsto (fun i => (ps i).mass) l (𝓝 p.mass) :=
-  tendsto_finsetSum _ fun k _ => hp.w k
 
 theorem append (hq : Pass l R qs q) :
     Pass l R (fun i => (ps i).append (qs i)) (p.append q) where
@@ -59,20 +50,6 @@ theorem append (hq : Pass l R qs q) :
 theorem push (ht : Tendsto ts l (𝓝 t)) (hx : R xs x) :
     Pass l R (fun i => (ps i).push (ts i) (xs i)) (p.push t x) :=
   hp.append (.single ht hx)
-
-theorem scale (ht : Tendsto ts l (𝓝 t)) :
-    Pass l R (fun i => (ps i).scale (ts i)) (p.scale t) :=
-  ⟨fun k => ht.mul (hp.w k), hp.tgt⟩
-
-theorem reindex (g : κ' → κ) :
-    Pass l R (fun i => (ps i).reindex g) (p.reindex g) :=
-  ⟨fun k => hp.w (g k), fun k => hp.tgt (g k)⟩
-
-theorem map {L' : ι → Type*} {M' : Type*} {R' : (∀ i, L' i) → M' → Prop}
-    {f : ∀ i, L i → L' i} {F : M → M'}
-    (h : ∀ ⦃xs x⦄, R xs x → R' (fun i => f i (xs i)) (F x)) :
-    Pass l R' (fun i => (ps i).map (f i)) (p.map F) :=
-  ⟨hp.w, fun k => h (hp.tgt k)⟩
 
 end Pass
 end Pens
@@ -107,12 +84,6 @@ end Pens.Pass
 
 namespace Deg
 
-theorem recover_penalize_iff (h : ValCone l us u R) (hp : Pens.Pass l R ps p) :
-    Recover l R (fun i => (d i).penalize (ps i)) (D.penalize p) xs x ↔
-    Recover l R d D xs x :=
-  recover_plus (f := fun i y => -(ps i).loss y) (F := fun y => -p.loss y)
-    (fun hx => (hp.loss h hx).neg)
-
 namespace Relaxed
 
 variable (h : Relaxed U us u R d D)
@@ -139,13 +110,6 @@ theorem tendsto_pinCost {ss : ι → ℝ} {s : ℝ}
     Tendsto (fun i => (d i).pinCost (xs i) (ts i) (ss i)) U (𝓝 (D.pinCost x t s)) :=
   (ht.mul (h.cone.tendsto_len_one hx)).sub
     (h.tendsto_P (.single (ht.add hs) hx) ht)
-
-theorem popt (hp : Pens.Pass U R ps p) (ht : Tendsto ts U (𝓝 t))
-    (hx : R xs x) (hopt : ∀ᶠ i in U, (d i).POpt (ps i) (ts i) (xs i)) :
-    Recover U R d D xs x ∧ D.POpt p t x := by
-  obtain ⟨r,o⟩ := (h.penalize hp).opt hx ht.neg
-    (hopt.mono fun _ hi => (popt_iff_opt _ _).mp hi)
-  exact ⟨(recover_penalize_iff h.cone hp).mp r, (popt_iff_opt _ _).mpr o⟩
 
 end Relaxed
 

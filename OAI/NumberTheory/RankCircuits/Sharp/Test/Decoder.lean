@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Channel
@@ -48,10 +49,6 @@ lemma ink_iff (x : α → 𝓞 K) :
   refine (d.noise.on_iff x).trans (Iff.trans ?_ (d.silence x))
   simp only [d.noise_mem]
   exact ⟨fun h n F U c p => h F U c p n, fun h F U c p n => h n F U c p⟩
-
-lemma like_iff (x y : α → 𝓞 K) :
-    d.hue.Like (u.hear x) (u.hear y) ↔ u.w.Quiet (x - y) := by
-  rw [Stage.Hue.Like, ← map_sub,d.ink_iff]
 
 /-! ## Layer ultrapowers -/
 

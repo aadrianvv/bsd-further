@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Rotation
 /-!
@@ -152,11 +153,6 @@ lemma mul_θ (m n x) : Z.tau m * R.θ n x = R.θ (n-m) x := by
 lemma preserve_window (n) : MeasurePreserving (R.θ n) B.β (R.window n) :=
   ⟨R.measurable_θ n, rfl⟩
 
-lemma preserve_band (n a b) :
-    MeasurePreserving (R.θ n) (B.β.restrict (B.band n a b))
-      ((R.window n).restrict (Z.t ⁻¹' Icc a b)) :=
-  (R.preserve_window n).restrict_preimage (Z.measurable_t measurableSet_Icc)
-
 lemma preserve_mul_window (m n) :
     MeasurePreserving (Z.tau m * ·) (R.window n) (R.window (n-m)) := by
   have hm : Measurable (fun z : Z G ↦ Z.tau m * z) := by fun_prop
@@ -191,17 +187,6 @@ lemma U_le : g.U.toFilter ≤ atTop := g.time
 lemma tendsto_t :
     Tendsto (fun i ↦ logPrime i.2.1 - i.1) g.u.toFilter (𝓝 g.z.t) :=
   (Z.continuous_t.tendsto _).comp g.tendsto
-
-lemma tendsto_log : Tendsto (fun i ↦ logPrime i.2.1) g.u.toFilter atTop := by
-  simpa only [sub_add_cancel] using g.tendsto_t.add_atTop g.time
-
-lemma tendsto_prime : Tendsto (fun i ↦ i.2.1) g.u.toFilter cofinite := by
-  refine le_cofinite_iff_eventually_ne.mpr fun p ↦ ?_
-  rw [eventually_map]
-  filter_upwards [g.tendsto_log.eventually (eventually_gt_atTop (logPrime p))]
-  intro i hi heq
-  rw [heq] at hi
-  exact lt_irrefl _ hi
 
 lemma eventually_band {a b : ℝ} (h : g.z.t ∈ Ioo a b) :
     ∀ᶠ i in g.u.toFilter, i.2 ∈ B.band i.1 a b :=

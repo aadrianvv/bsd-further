@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -25,16 +26,6 @@ variable (u : q.Run)
 
 def credit (i) := q.game.avg (u.tip i)
 def burden (i) := q.game.avg (u.statement i)
-
-theorem chip_nonneg (t i e) : 0 ≤ u.chip t i e := q.game.reward_nonneg ..
-
-theorem tip_nonneg (i e) : 0 ≤ u.tip i e := by
-  unfold tip; focus_sum
-  exact fun _ => u.chip_nonneg ..
-
-theorem credit_nonneg (i) : 0 ≤ u.credit i := by
-  unfold credit; focus_sum
-  exact u.tip_nonneg i
 
 private theorem slot (i) :
     q.field.area (fun t => q.α i * q.game.avg (u.slip t i))

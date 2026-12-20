@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
 public import OAI.NumberTheory.EllipticRank.FQ.Good
@@ -60,7 +61,6 @@ namespace Stage
 @[internal] def idx (c : Stage z) : Obj.{0} := ★(c.I)
 instance (c : Stage z) : HFinite c.idx := by standardize; infer_instance
 
-@[internal] def alphabet (c : Stage z) : Obj.{0} := ★(c.Ω)
 @[internal] def atSlot (c : Stage z) (i : c.idx) : Slot z := ★(c.slot i)
 
 /-- Working-size context of active tokens (no auxiliary slots). -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Grid
 
@@ -33,20 +34,11 @@ lemma scales (A) : Scales (@e.cut A) 1 :=
 lemma inf (x y : P.Cut A) : e.cut (x ⊓ y) = e.cut x ⊓ e.cut y :=
   (e.scales A).inf x y
 
-lemma mono (A) : Monotone (@e.cut A) :=
-  (e.scales A).mono
-
-lemma le_iff (x y : P.Cut A) : e.cut x ≤ e.cut y ↔ x ≤ y :=
-  (e.scales A).le_iff one_ne_zero x y
-
 lemma dist_cut (x y : P.Cut A) : dist (e.cut x) (e.cut y) = dist x y := by
   rw [(e.scales A).dist_eq, mul_one]
 
 lemma isometry (A) : Isometry (@e.cut A) :=
   Isometry.of_dist_eq e.dist_cut
-
-lemma injective (A) : Function.Injective (@e.cut A) :=
-  (e.isometry A).injective
 
 lemma comap (f : S.Hom A B) (y) :
     e.cut (P.comap f y) = Q.comap f (e.cut y) :=
@@ -55,39 +47,6 @@ lemma comap (f : S.Hom A B) (y) :
 lemma graph (f : S.Hom A B) : e.cut (P.graph f) = Q.graph f := by
   rw [Carpet.graph, map, top]
   rfl
-
-lemma block (i : S.Hom A C) (j : S.Hom B C) (x y) :
-    e.cut (P.block i j x y) = Q.block i j (e.cut x) (e.cut y) := by
-  rw [Carpet.block, sup, map, map]
-  rfl
-
-lemma plus (x : P.Cut A) (y : P.Cut B) :
-    e.cut (P.plus x y) = Q.plus (e.cut x) (e.cut y) :=
-  e.block ..
-
-lemma left (A) (y : P.Cut B) :
-    e.cut (P.left A y) = Q.left A (e.cut y) := by
-  rw [Carpet.left, map, right]
-  rfl
-
-lemma box (x : P.Cut A) (y : P.Cut B) :
-    e.cut (P.box x y) = Q.box (e.cut x) (e.cut y) := by
-  rw [Carpet.box, inf, right, left]
-  rfl
-
-lemma strip (x x' : P.Cut A) (y : P.Cut B) :
-    e.cut (P.strip x x' y) = Q.strip (e.cut x) (e.cut x') (e.cut y) := by
-  rw [Carpet.strip, sup, right, box]
-  rfl
-
-lemma elbow (x x' : P.Cut A) (y y' : P.Cut B) :
-    e.cut (P.elbow x x' y y') = Q.elbow (e.cut x) (e.cut x') (e.cut y) (e.cut y') := by
-  rw [Carpet.elbow, sup, box, box]
-  rfl
-
-lemma orth (x : P.Cut A) (y : P.Cut B) :
-    Q.Orth (e.cut x) (e.cut y) ↔ P.Orth x y := by
-  rw [Orth, Orth, ← box, len_cut, len_cut, len_cut]
 
 def refl (P : Carpet S) : P.Emb P where
   cut x := x

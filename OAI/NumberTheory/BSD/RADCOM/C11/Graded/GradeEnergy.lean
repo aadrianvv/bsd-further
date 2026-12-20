@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.EmbedDegree
 import OAI.NumberTheory.BSD.RADCOM.C11.Graded.EmbedTransfer
@@ -26,17 +27,6 @@ private lemma sum_energy :
   rw [show (d.grade c).charge (c.center s) 1 = _ from charge_central _ _ _]
   rw [energy_wprod _ (fun i => (hd.eBase_layerD hr i).shift _)]
   simp
-
-private lemma shift_energy :
-    ((d.grade c).charge (c.center s) 1).energy =
-      (d.grade c).energy + ((∑ i, (s i * (d.deg (c.hi i) - d.deg (c.lo i)) +
-        c.mass i * s i ^ 2 / 2) : ℝ) : EReal) := by
-  have t :
-      ((d.grade c).charge (c.center s) 1).energy =
-        (d.grade c).energy + (((d.grade c).fd (c.center s) + size (c.center s)^2/2 : ℝ) : EReal) :=
-    energy_charge_central _ (hd.eBase_layerD hr) s
-  rw [t, hd.fd_center hr s, c.size_center_sq, Finset.sum_div, ← Finset.sum_add_distrib]
-  rfl
 
 end
 
@@ -72,14 +62,6 @@ public theorem energy_gradeFil (hg : g.Same (d.gradeFil f s)) :
       ∑ i, (((d ↾ₗ f.base).layerD hf.fchain i).shift (s i)).energy := by
   rw [bases hf hg]
   exact sum_energy hd ((filters_iff ..).mp hr) s
-
-public theorem energy_gradeFil_shift [inst : Fintype γ]
-    (hu : up.Same (d.gradeFil f 0)) (hg : g.Same (d.gradeFil f s)) :
-    (g ↾ₗ f.gr).energy = (up ↾ₗ f.gr).energy +
-      ((∑ i, (s i * (d.deg (f.hi i) - d.deg (f.lo i)) +
-        (len (f.hi i) - len (f.lo i)) * s i ^ 2 / 2) : ℝ) : EReal) := by
-  rw [bases hf hg, base0 hf hu]
-  exact (Subsingleton.elim hf.fchain.finite inst) ▸ shift_energy hd ((filters_iff ..).mp hr) s
 
 end grade
 

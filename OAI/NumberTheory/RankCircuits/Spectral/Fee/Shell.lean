@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: HX sig param.
@@ -98,16 +99,5 @@ def shell : Loss V where
 
 theorem tracks_shell (p : X.Fits g) :
     Tracks (E.D X) (E.shell (V.drop e X)) := E.tracks_chip p
-
-theorem invariant_shell (u : V.carrier.Aut)
-    (h : ∀ X, E.D ((V.refine e).act u X) = E.D X) (x) :
-    E.shell (V.act u x) = E.shell x := by
-  obtain ⟨X,a,rfl⟩ := V.drop_onto e x
-  rw [← V.drop_act e a]
-  have b : ((V.refine e).act u X).Fits g :=
-    let ⟨_,m,q⟩ := a; ⟨_,m,(((V.refine e).act u).box ..).mpr q⟩
-  have t := E.tracks_shell b
-  rw [h] at t
-  rtrop only [t,E.tracks_shell a]
 
 end OAI.NumberTheory.RankCircuits.Arena.Envelope

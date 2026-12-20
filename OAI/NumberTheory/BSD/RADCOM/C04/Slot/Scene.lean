@@ -107,13 +107,8 @@ theorem wtL_of_ker {f : W.C.Arr} (t : f.src = s.room w)
 /-! ## Moving by the radix -/
 
 @[wt] theorem valid : s.F.Valid := s.ok.valid
-@[wt] theorem bundle (i) : W.Bundle (s.F.obj i) := s.ok.bundle i
 
 abbrev slopeArr (u v) := s.pl.redArr s.D ((s.F.slot s.M).rad s.p u v)
-
-theorem slopeArr_on (u v) :
-    s.slopeArr u v :ₒ s.room u ⟶ s.room v :=
-  s.pl.redArr_on _ ((s.ok.valid.slot _).rad ..)
 
 def move (u : ℝ) (x : s.L w) : s.L u :=
   L.of ((s.slopeArr u w).comap x.cut) (by wt)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Swing.Back
@@ -33,8 +34,6 @@ def net (t : ℝ) (r : O.Term → ℝ) (U : O.Term) : ℝ :=
 def budget (t : ℝ) : ℝ := Q.size + |Q.b - t|
 
 lemma size_nn : 0 ≤ Q.size := Finset.sum_nonneg fun _ _ => Q.nonneg _
-
-lemma budget_nn (t) : 0 ≤ Q.budget t := add_nonneg Q.size_nn (abs_nonneg _)
 
 variable {r r' : O.Term → ℝ} {U V : O.Term}
 

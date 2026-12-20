@@ -211,10 +211,6 @@ def recolor (a : Ctx P) (u : a.I ↪ ℕ) (v : a.P.J ↪ ℕ) : Ctx P :=
 def reIso (a : Ctx P) (u : a.I ↪ ℕ) (v : a.P.J ↪ ℕ) : a.Iso (a.recolor u v) :=
   ⟨a.toDesk.reIso u v, rfl⟩
 
-@[simp] theorem recolor_weighs (a : Ctx P) (u : a.I ↪ ℕ) (v : a.P.J ↪ ℕ) (X : HMat I) :
-    (a.recolor u v).Weighs X ↔ a.Weighs X :=
-  ⟨fun h => ⟨h.pos,h.free,h.covariance⟩, fun h => ⟨h.pos,h.free,h.covariance⟩⟩
-
 theorem exists_iso_colors_uses (a : Ctx P) (α : P.J ↪ ℕ) (S : Finset ℕ) :
     ∃ b : Ctx P, Nonempty (a.Iso b) ∧ b.colors = α ∧ b.Uses S := by
   obtain ⟨v,hv,hu⟩ := extend_fresh a.incl.pin α S.finite_toSet

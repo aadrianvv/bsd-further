@@ -109,12 +109,6 @@ lemma H_joint (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : Joint H q a :=
 lemma R_joint (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : Joint R q a :=
   analyticAt_snd.mul (H_joint hq ha).deriv.ana
 
-lemma S_joint (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : Joint S q a :=
-  analyticAt_snd.mul (R_joint hq ha).deriv.ana
-
-@[simp] lemma R_zero (q) : R q 0 = 0 := zero_mul _
-@[simp] lemma S_zero (q) : S q 0 = 0 := zero_mul _
-
 lemma ne_next (hq : ‖q‖ < 1) (ha : P q a ≠ 0) :
     1-a ≠ 0 ∧ P q (a*q) ≠ 0 := by
   rw [P_rec hq] at ha
@@ -157,12 +151,6 @@ lemma r_double (ha : 1-a ≠ 0) (hb : 1+a ≠ 0) : r a + r (-a) = 4 * r (a^2) :=
   rw [sub_neg_eq_add, show 1-a^2 = (1-a)*(1+a) by ring]
   field_simp
   ring
-
-lemma R_zero_q (ha : 1-a ≠ 0) : R 0 a = r a := by
-  rw [R_rec (by simp) (by rwa [zero_P]), mul_zero, R_zero, add_zero]
-
-lemma S_zero_q (ha : 1-a ≠ 0) : S 0 a = s a := by
-  rw [S_rec (by simp) (by rwa [zero_P]), mul_zero, S_zero, add_zero]
 
 end Poch
 

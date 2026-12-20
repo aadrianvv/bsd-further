@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Desk.Frame
@@ -93,7 +94,6 @@ theorem recovery (U) : ∃ V, A.Reaches U V := by
   rw [A.delta_mul,A.frame.image_symm_image]
   cash only [h.reclip (l:=t.fast) D.k.le] unfold [deg,bump]
 
-theorem raw_top : A.raw ⊤ = D.mult * A.a.vol := by simp [raw]
 theorem raw_bot : A.raw ⊥ = 0 := by simp [raw]
 
 

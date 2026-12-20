@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.Fields
 
@@ -36,10 +37,6 @@ theorem Clears.home (h : Clears A b r) : home b ≤ r := by
 theorem Clears.ht (h : Clears A b r) : ht (b • A) ≤ r := by
   standardize with h
   exact h.row
-
-theorem Clears.nonneg (h : Clears A b r) : 0 ≤ r := by
-  standardize with h
-  exact h.nonneg
 
 theorem Clears.price (h : Clears A b r) : price A ≤ r := by
   standardize with h

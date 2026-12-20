@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -59,13 +60,6 @@ include v
 lemma bound (hs : s.Mod z.u) :
     |((k.bank s).dg F : ℝˢ)| ≤ₐ[z.u.v] k.debit s r := by
   trop only [v.price,v.nonneg,k.bank_upper hs v.box]
-
-lemma ticket (hs : s.Good z.u) :
-    |((k.bank s).height F : ℝˢ)| ≤ₐ[z.u.v] k.toll s r := by
-  have d := z.dim_X (s := s) (by trop)
-  have u := (z.X s).volumeUnit_eq (by rw [d]; rtrop only [hs])
-  rw [height,u,d]
-  xrtrop only [hs,v.bound hs.1]
 
 end Voucher
 end SQ.Fixture

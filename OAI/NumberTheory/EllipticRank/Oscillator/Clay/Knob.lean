@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Budget
 public import OAI.NumberTheory.EllipticRank.XTR.Cert
@@ -15,7 +16,6 @@ set_option synthInstance.maxSize 4096
 open Igneous.Radio
 
 @[internal, trop_unfold] def alpha : ℝˢ := U ^ 512 / hsqrt (aepBatch : ℝˢ)
-@[brief] theorem brief_alpha (b : Budget) : Brief b alpha := by brief
 
 abbrev Temp (E : EC.Env) := XTR.Temp (Button E)
 

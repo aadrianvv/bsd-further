@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.HX.Finite
@@ -81,41 +82,6 @@ E.g. `rw [f.apply_sum]`, not `rw [Hom.apply_sum]`.
 `simp [lemma]` works differently and can sometimes also need `@lemma`
 (with discharger). With `apply` it's usually better to `refine`.
 -/
-
-example (f : ∀ i, X ⟶ₕ A i) (hA : Legal A) (hf : Legal f)
-    (x : X.El s) (i : I) : (Hom.pi f x).eval i = f i x := by
-  rw [Hom.eval_pi]
-
-
-example (f : ∀ i, X ⟶ₕ A i) (hA : Legal A) (hf : Legal f)
-    (g : Y ⟶ₕ X) :
-    (Hom.pi f).comp g = Hom.pi (fun i => (f i).comp g) := by
-  ext; simp (disch := licit)
-
-example (U : I → X.Sub) (W : X.Sub) (hU : Legal U)
-    (h : ∀ i, U i ≤ W) : (⋁ₕ i, U i) ≤ W :=
-  Sub.join_le h
-
-example [s.q.Small I] (x : (Πₕ i, A i).El s)
-    (U : ∀ i, (A i).Sub) (hA : Legal A) (hU : Legal U)
-    (hx : x ∈ₕ Sub.pi U) (i : I) : x.eval i ∈ₕ U i :=
-  (Sub.mem_pi ..).mp hx i
-
-example (f : X ⟶ₕ Y) (U : I → X.Sub) (hU : Legal U) :
-    f.image (⋀ₕ i, U i) ≤ ⋀ₕ i, f.image (U i) := by
-  rw [Sub.le_iff]
-  intro y hy
-  obtain ⟨x,hx,rfl⟩ := Hom.mem_image.mp hy
-  rw [Sub.mem_meet] at hx ⊢
-  exact fun i => f.mem_image_of_mem (hx i)
-
-example (f : (Πₕ i, A i) ⟶ₕ X) (hA : Legal A)
-    (h : ∀ i, f.comp (Hom.single A i) = 0) :
-    f = 0 := by
-  refine Hom.pi_left_ext ?_
-  intro i
-  rw [h]; ext; simp
-
 
 /-!
 ## By file

@@ -77,10 +77,6 @@ theorem points_apply (P : E.Point F) {R : LR F} (o : pt F R) :
     value (E.points F P) = P.toProj :=
   value_ofValue (X := E.X F) P.toProj
 
-@[simp] theorem toProj_points_symm (p : pt F ⟶ E.X F) :
-    ((E.points F).symm p).toProj = value p :=
-  toProj_project_symm (value p)
-
 theorem base_points [E.Smooth L] (φ : F →+* L) (P : E.Point F) :
     (E.points F P).base φ = E.points L (E.map φ P) := by
   apply Space.Hom.ext

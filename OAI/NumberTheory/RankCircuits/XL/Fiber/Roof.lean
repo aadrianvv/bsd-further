@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Sky
 public import OAI.NumberTheory.RankCircuits.XL.Silk.Adj
@@ -187,13 +188,6 @@ lemma clearB (hx : x ∈ A.F) (j : ∀ s : Sail q, s.w x ≤ 1) :
   rintro w ⟨(⟨r,rfl⟩|⟨s,rfl⟩),h⟩ pole
   · exact A.pinch p r h
   exact (pole.not_ge (j s)).elim
-
-omit p in
-lemma live_seat (r : Seat q) : Live A.F r.w := by
-  by_cases h : r.w (axis q) ≤ 1
-  · obtain ⟨x,b,u,e⟩ := A.pinch (axis_param q) r h
-    exact ⟨x,A.B_le _ b,u.ne,e⟩
-  exact ⟨_,(inverse_axis q).field A,(inverse_axis q).ne,by mist only [h]⟩
 
 end Page
 end OAI.NumberTheory.RankCircuits.XL.Fiber

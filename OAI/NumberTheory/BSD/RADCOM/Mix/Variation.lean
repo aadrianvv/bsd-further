@@ -47,13 +47,6 @@ theorem OK.le_energy (hq : b.OK Q) (hp : P.On b.aux) (hle : P ≤ Q) :
   rw [energy, inner_gram_eq_tr, inner_gram_eq_tr]
   exact HMat.tr_mono (HMat.pull_mono _ (hq.pd.le_elimOn hp hq.valid.disj hle))
 
-/-- Any choice of marker variables provides an upper bound for the energy. -/
-theorem OK.energy_le (hq : b.OK Q) {X : QMat ℕ (Fin a × Fin 4)}
-    (hx : ∀ i ∈ b.aux, ∀ j, X i j = b.incidence i j) :
-    b.energy Q ≤ (Q.pull X).tr := by
-  rw [energy, inner_gram_eq_tr, ← hq.elimOn_on.pull_congr hx]
-  exact HMat.tr_mono (HMat.pull_mono _ hq.pd.elimOn_le)
-
 theorem OK.energy_mono (hq : b.OK Q) (hp : b.OK P) (hle : Q ≤ P) :
     b.energy Q ≤ b.energy P :=
   hp.le_energy hq.elimOn_on (hq.pd.elimOn_le.trans hle)

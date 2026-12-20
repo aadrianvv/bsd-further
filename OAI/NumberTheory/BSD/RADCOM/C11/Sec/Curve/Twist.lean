@@ -84,7 +84,6 @@ def along (b : Γ) (n : ℤ) : Twist :=
   ⟨_, _, H.isTwist.pull_stepM b n⟩
 
 @[simp] lemma deg_along (b n) : (H.along b n).deg = H.deg * n^2 := rfl
-lemma L_along (b n) : (H.along b n).L = H.L.pull (stepM b n) := rfl
 
 def move (b : Γ) : Twist := H.along b 1
 

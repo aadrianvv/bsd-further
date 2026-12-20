@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Marks
 
@@ -15,25 +16,11 @@ variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 variable {I J K : NSA.Obj.{0}} [Testable I] [Nonempty I] [Testable J] [Nonempty J]
 variable [Testable K] [Nonempty K]
 
-theorem variance_reindex {p : J ⟶ᵢ I} (h : Balanced p)
-    (F : I → V.Flag) (l : Legal F := by legal) :
-    variance (fun j => F (p j)) = variance F := by
-  unfold variance; symm
-  rw [← h.reindex _]
-  congr; funext j; rw [← h.reindex _]
-
 theorem variance_equiv (e : HEquiv J I) (F : I → V.Flag) (l : Legal F := by legal) :
     variance (fun j => F (e j)) = variance F := by
   unfold variance; symm
   rw [← ravg_equiv e _]
   congr; funext j; rw [← ravg_equiv e _]
-
-theorem edge_reseed {g : K ⟶ᵢ J} (h : Balanced g)
-    (p : Net I J) (q : Net I K) (eq : ∀ k, q k = p (g k))
-    (F : I → V.Flag) (l : Legal F := by legal) :
-    edge q F = edge p F := by
-  unfold edge; symm; rw [← h.reindex _]
-  simp_rw [eq]
 
 theorem edge_equiv (e : HEquiv J I)
     (p : Net I K) (q : Net J K) (eq : ∀ k j, p k (e j) = e (q k j))

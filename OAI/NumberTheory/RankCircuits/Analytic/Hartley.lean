@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Place
@@ -61,32 +62,6 @@ theorem norm_le_har {σ : Arch K} {x : 𝓞 K} {r : ℝ}
     (h : |har σ x| ≤ r) (h' : |har (star σ) x| ≤ r) :
     ‖σ x‖ ≤ r := norm_le_hart h h'
 
-/-- Assemble real coordinates into complex values. -/
-def unhart (σ : Arch K) : (Arch K → ℝ) →+ ℂ where
-  toFun y := ⟨(y σ + y (star σ))/2, (y σ - y (star σ))/2⟩
-  map_zero' := by apply Complex.ext <;> simp
-  map_add' := by intros; apply Complex.ext <;> simp <;> ring
-
-theorem unhart_hart (σ : Arch K) (x : K) :
-    unhart σ (fun τ ↦ hart τ x) = σ x := by
-  apply Complex.ext <;> simp [unhart, hart_star] <;> rw [hart_def] <;> ring
-
-theorem unhart_har (σ : Arch K) (x : 𝓞 K) :
-    unhart σ (fun τ ↦ har τ x) = σ x := unhart_hart ..
-
-theorem norm_unhart_sq (σ : Arch K) (y : Arch K → ℝ) :
-    ‖unhart σ y‖ ^ 2 = (y σ ^ 2 + y (star σ) ^ 2) / 2 := by
-  simp [unhart, Complex.sq_norm, Complex.normSq_apply]
-  ring
-
-theorem norm_unhart_le {σ : Arch K} {y : Arch K → ℝ} {r : ℝ}
-    (h : |y σ| ≤ r) (h' : |y (star σ)| ≤ r) :
-    ‖unhart σ y‖ ≤ r := by
-  apply le_of_sq_le_sq _ ((abs_nonneg _).trans h)
-  rw [norm_unhart_sq]
-  linarith [sq_le_sq' (abs_le.mp h).1 (abs_le.mp h).2,
-    sq_le_sq' (abs_le.mp h').1 (abs_le.mp h').2]
-
 variable [NumberField K]
 
 private theorem sum_avg_star (f : Arch K → ℝ) :
@@ -113,10 +88,6 @@ theorem sum_weight_hart_sq (x : K) (w : Arch K → ℝ) (hw : ∀ σ, w (star σ
   intro σ _
   rw [norm_sq_hart, hw]
   ring
-
-omit [NumberField K] in
-theorem arch_star_ne [IsTotallyComplex K] (σ : Arch K) : star σ ≠ σ :=
-  ComplexEmbedding.isReal_iff.not.mp (IsTotallyComplex.complexEmbedding_not_isReal σ)
 
 variable (K)
 

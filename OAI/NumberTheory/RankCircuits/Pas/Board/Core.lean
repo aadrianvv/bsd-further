@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Board.Matrix
@@ -103,7 +104,6 @@ lemma weaken {ok' : zMat S → Prop} (hc : ∀ {P}, zHt P ≼ 1 → ok' P)
 lemma slim : b.Covers (fun P => zHt P ≼ 1) := h.weaken id h.cheap
 
 lemma ok_zero : ok 0 := h.cheap (by rw [zHt_zero]; trop)
-lemma ok_one : ok 1 := h.cheap (by rw [zHt_one]; trop)
 
 lemma zero : b.seat 0 = 0 := by simpa using (h.add h.ok_zero h.ok_zero).symm
 

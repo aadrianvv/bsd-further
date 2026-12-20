@@ -23,9 +23,6 @@ variable (E : Curve) {A : Type} [CommRing A] [E.Smooth A] (I : OptI A)
 @[simp] theorem deck_zero (W : HMat ι) (s : (E.powX A c).Fn) : E.deck I c W 0 s = s :=
   Line.shift_zero ..
 
-@[simp] theorem deck_zero_width (t : pt A ⟶ E.powX A c) (s : (E.powX A c).Fn) :
-    E.deck I c 0 t s = (translate t).comap s := by simp [deck]
-
 variable [CubeLaw] {c} {d : κ → Color} {W V : HMat ι} {g : Prop}
   {n : ℕ} {t u : pt A ⟶ E.powX A c}
 
@@ -113,43 +110,5 @@ theorem row_thetaDeck (hn : 0 < n) (ht : n • t = 0)
   exact (E.ready_lower I hn hw).cpull_shift_nsmul
     ((a.curve E).ready_theta_deg _ _) hf
     (by rw [e]; exact E.ready_row I hv (even_two_mul _)) ht s
-
-omit [CubeLaw] in
-private theorem comap_shift {X Y : Space A}
-    [Space.Group X] [Space.Group Y] [X.ProperConnected]
-    {L M : Line X} {P Q : Line Y} {f : X ⟶ Y}
-    (hf : f.Additive)
-    (h : (L - M.pull (n • 𝟙 _)).Ready 0)
-    (k : (P - Q.pull (n • 𝟙 _)).Ready 0)
-    (hl : P.pull f = L) (hm : Q.pull f = M)
-    {t : pt A ⟶ X} (ht : n • t = 0) (s : Y.Fn) :
-    f.comap (P.shift (Q.pull (n • 𝟙 _)) (t ≫ f) s) =
-      L.shift (M.pull (n • 𝟙 _)) t (f.comap s) := by
-  subst L M
-  have hr : (Q.pull f - Q.pull f).Ready 0 := by rw [sub_self]; exact .zero
-  simpa only [Line.cpull_pull] using h.cpull_shift_nsmul k hf hr ht s
-
-theorem deck_congr (hn : 0 < n) (h : (W.lower n).Standard g c)
-    {s : Finset ι} (hs : W.On s) (ht : n • t = 0) (hu : n • u = 0)
-    (he : ∀ i ∈ s, t ≫ E.axis A c i = u ≫ E.axis A c i)
-    {v} (hv : v ∈ (E.width I c W).sects) :
-    E.deck I c W t v = E.deck I c W u v := by
-  let f := E.lin I c c (QMat.diagId s)
-  have hf : f.Additive := E.lin_additive ..
-  have hs' : (W.lower n).On s := hs.smul _
-  have hp (r) (hr : n • r = 0) :
-      f.comap (E.deck I c W (r ≫ f) v) = E.deck I c W r v := by
-    have hr' : n • (r ≫ f) = 0 := by rw [← hf.nsmul_comp, hr, hf.zero_comp]
-    have e : f.comap v = v := E.width_sect_diagId I c hs hv
-    have hl (V : HMat ι) (hV : V.On s) : (E.width I c V).pull f = E.width I c V := by
-      unfold f; rw [pull_width_diagId, hV.pull_diagId]
-    have hw := E.ready_lower I hn h
-    rw [E.deck_eq I hn h hr', E.deck_eq I hn h hr, comap_shift hf hw hw
-        (hl _ hs) (hl _ hs') hr, e]
-  have e : t ≫ f = u ≫ f := by
-    unfold f
-    rw [lin_diagId, ← Category.assoc, ← Category.assoc]
-    exact congrArg (· ≫ _) (axes_ext fun i : s => he i i.property)
-  rw [← hp _ ht, ← hp _ hu, e]
 
 end OAI.NumberTheory.BSD.RADCOM.Curve

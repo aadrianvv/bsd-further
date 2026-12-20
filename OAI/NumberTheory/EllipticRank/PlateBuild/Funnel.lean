@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.PlateBuild.Stage
 
@@ -50,11 +51,6 @@ lemma funnel_yes (t : Rack D) (m : Line T) (P : T.ix → Prop)
   · rw [cell_out _ _ _ (fun s => e (h s))]
     have u (k) : line t k ≠ m j := fun z => e (by rw [←z]; exact row_mem ..)
     simp [funnel,u]
-
-lemma funnel_no (t : Rack D) (m : Line T) (P : T.ix → Prop)
-    (x : Sigil p A) (i j) (y : ¬ P j) (hq : Legal P := by legal) :
-    ((form (line t) x).comp (funnel t m P hq)) i j = 0 := by
-  simp [MatZ.comp_entry,funnel,y]
 
 abbrev insertAll (t : Rack D) (m : Line T) : Arr T (span t) := funnel t m (fun _ => True)
 

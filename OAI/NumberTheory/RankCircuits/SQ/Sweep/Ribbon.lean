@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -21,9 +22,6 @@ variable [Soundness]
 open Rail
 
 def web (i) (X : q.Card i) := z.weave (q.s i) X
-
-omit [Soundness] in
-@[legal] theorem legal_web : Legal q.web := by unfold web; legal
 
 open scoped Foam
 

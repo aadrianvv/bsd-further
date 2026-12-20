@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Grade
@@ -54,10 +55,6 @@ theorem pole_inverse (f : X ⟶ₕ Y) (g : Y ⟶ₕ X)
   rw [e] at h
   unfold pole
   rtrop -triggers only [h]
-
-theorem pole_inv (f : X ⟶ₕ Y) (hi : f.Bijective) (k : t.Speed := t.fast) :
-    b.pole a (f.inv hi) k =ₐ[t.h.v] a.pole b f k + b.vol k - a.vol k := by
-  rtrop -triggers only [a.pole_inverse b f (f.inv hi) (by ext; simp) (by ext; simp) k]
 
 private def switch (X Y Z R : C.Obj) :
     (X ×ₕ Y) ×ₕ Z ×ₕ R ⟶ₕ (X ×ₕ Z) ×ₕ Y ×ₕ R :=
@@ -136,10 +133,6 @@ theorem pole_neg (f : X ⟶ₕ Y) (k : t.Speed := t.fast) :
   rw [neg_neg] at h
   rtrop -triggers only [h,aux f]
 
-theorem pole_sub (f g : X ⟶ₕ Y) (k : t.Speed := t.fast) :
-    a.pole b (f-g) k ≤ₐ[t.h.v] a.pole b f k + a.pole b g k := by
-  rw [sub_eq_add_neg]
-  rtrop -triggers only [a.pole_add b f (-g) k, a.pole_neg b g k]
 end Curve.Bundle
 end OAI.NumberTheory.RankCircuits.Square
 

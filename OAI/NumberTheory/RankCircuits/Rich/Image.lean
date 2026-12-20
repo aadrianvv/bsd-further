@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Zone
 public import OAI.NumberTheory.RankCircuits.HX.Image
@@ -41,8 +42,6 @@ include hx hy hr
 
 @[rich] theorem rich_inv : Richly (fun i => (R i).inv) := by unfold inv; rich
 
-@[rich] theorem rich_vert : Richly (fun i => (R i).vert) := by unfold vert; rich
-
 @[rich] theorem rich_ker : Richly (fun i => (R i).ker) := by unfold ker; rich
 
 include hu in
@@ -53,12 +52,6 @@ include hv in
   unfold relPreimage; rich
 
 include hz
-
-@[rich] theorem rich_after {S : ∀ i, (Y i ×ₕ Z i).Sub} (hs : Richly S) :
-    Richly (fun i => (S i).after (R i)) := by unfold after; rich
-
-@[rich] theorem rich_pair {S : ∀ i, (X i ×ₕ Z i).Sub} (hs : Richly S) :
-    Richly (fun i => (R i).pair (S i)) := by unfold pair; rich
 
 end Obj.Sub
 
@@ -76,8 +69,6 @@ include hv in
 @[rich] theorem rich_ker : Richly (fun i => (f i).ker) := by unfold ker; rich
 
 @[rich] theorem rich_range : Richly (fun i => (f i).range) := by unfold range; rich
-
-@[rich] theorem twoway_rank : TwoWay (fun i => (f i).rank) := by unfold rank; rich
 
 end Hom
 end OAI.NumberTheory.RankCircuits.HX

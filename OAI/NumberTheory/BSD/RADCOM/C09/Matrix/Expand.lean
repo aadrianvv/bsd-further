@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Block
 
@@ -39,12 +40,6 @@ def expandMat (a : ℕ) (f : L → J) (D : HMat (J ⊕ K)) : HMat (L ⊕ K) :=
   HMat.block (sprBlock a f D.ul) (sprMap f * D.ur) D.lr
 
 variable (a : ℕ) (f : L → J) (D : HMat (J ⊕ K))
-
-@[simp] theorem ul_expandMat :
-    (expandMat a f D).ul = sprBlock a f D.ul := by simp [expandMat]
-
-@[simp] theorem ur_expandMat :
-    (expandMat a f D).ur = sprMap f * D.ur := by simp [expandMat]
 
 @[simp] theorem lr_expandMat :
     (expandMat a f D).lr = D.lr := by simp [expandMat]

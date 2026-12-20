@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Ramp.Invoice
@@ -118,25 +119,5 @@ theorem mask_draw (ht : |t| ≤ clockCap) (u : ℝˢ) (up : 0 ≤ u) (w : u ≤ 
   obtain ⟨lo,hi⟩ := maskP_bounds E r ht
   simpa only [hu] using
     draw_lower E (q:=maskP E r (t-u)) (by trop) hi (by trop) (by trop)
-
-theorem trialP_bounds (ht : |t| ≤ clockCap) :
-    3*W ≤ trialP E r t ∧ trialP E r t ≤ heightN E (rowLevel r) * bitMass E := by
-  trop [maskP_bounds E r ht]
-
-theorem trial_debit (ht : |t| ≤ clockCap) :
-    invoice E (trialP E r t) (heightN E (rowLevel r)) ≤ demand E r t + U^1040 := by
-  obtain ⟨lo,hi⟩ := maskP_bounds E r ht
-  exact invoice_debit E (by trop) hi (by trop) (by trop)
-
-theorem trial_stroke (ht : |t| ≤ clockCap) (u : ℝˢ) (up : 0 ≤ u) (w : u ≤ 4*T) :
-    |stroke E (trialP E r t) (trialP E r (t-u)) (heightN E (rowLevel r))
-      - u^2| ≤ u^2 / U^65 + 1 := by
-  obtain ⟨lo,hi⟩ := trialP_bounds E r ht
-  have hu : trialP E r t - trialP E r (t-u) = u := by rw [trialP_shift]; ring
-  have ord : trialP E r (t-u) ≤ trialP E r t := by trop
-  have d := (draw_lower E lo hi ord (by trop)).trans (draw_le E ord _)
-  have s := stroke_upper E lo hi ord (by trop)
-  rw [hu] at s d
-  cash
 
 end OAI.NumberTheory.RankCircuits.Ramp

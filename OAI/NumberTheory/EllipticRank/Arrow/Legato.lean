@@ -40,18 +40,6 @@ theorem image (h : f.Links a b) {U : X.Sub} (k : a.image U ≤ U) :
   rw [← Hom.image_comp, ← h, Hom.image_comp]
   exact f.image_mono k
 
-theorem preimage (h : f.Links a b) {U : Y.Sub} (k : b.image U ≤ U) :
-    a.image (f.preimage U) ≤ f.preimage U := by
-  rw [Hom.image_le_iff]
-  intro x hx
-  rw [Hom.mem_preimage,h.app]
-  exact k (b.mem_image_of_mem (Hom.mem_preimage.mp hx))
-
-theorem graph (h : f.Links a b) :
-    (a.prod b).image f.graph ≤ f.graph := by
-  rw [Hom.image_le_iff]
-  simp [El.forall_pair,h.app]
-
 theorem epi_graph (h : f.Links a b) (hf : f.Surjective) :
     (f.prod f).image a.graph = b.graph := by
   ext t; simp [El.exists_pair, mem_image, h.app, El.ext_iff]

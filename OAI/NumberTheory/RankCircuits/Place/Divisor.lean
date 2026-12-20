@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Place.Product
@@ -90,7 +91,6 @@ def eval (v : Place K) : Divisor K →+ ℝ where
 
 @[simp] lemma sub_apply : (a-b) v = a v - b v := map_sub (eval v) a b
 @[simp] lemma nsmul_apply (n : ℕ) : (n • a) v = n • a v := map_nsmul (eval v) n a
-@[simp] lemma zsmul_apply (n : ℤ) : (n • a) v = n • a v := map_zsmul (eval v) n a
 @[simp] lemma sum_apply {ι : Type*} (s : Finset ι) (f : ι → Divisor K) :
     (∑ i ∈ s, f i) v = ∑ i ∈ s, f i v := map_sum (eval v) f s
 
@@ -124,8 +124,6 @@ instance : Lattice (Divisor K) :=
 
 instance : IsOrderedAddMonoid (Divisor K) :=
   Function.Injective.isOrderedAddMonoid val (fun _ _ => rfl) .rfl
-
-lemma le_iff : a ≤ b ↔ ∀ v, a v ≤ b v := .rfl
 
 @[simp] lemma sup_apply : (a ⊔ b) v = max (a v) (b v) := rfl
 @[simp] lemma inf_apply : (a ⊓ b) v = min (a v) (b v) := rfl
@@ -195,11 +193,6 @@ lemma prin_apply (x : K) (v : Place K) : prin x v = log (v.abs x) := rfl
 @[simp] lemma prin_inv (x : K) : prin (x⁻¹) = -prin x := by ext; simp [prin_apply]
 @[simp] lemma prin_pow (x : K) (n : ℕ) : prin (x^n) = n • prin x := by
   ext; simp [prin_apply, log_pow]
-
-lemma prin_mul {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) : prin (x*y) = prin x + prin y := by
-  ext v
-  rw [prin_apply, map_mul, log_mul (v.abs.pos hx).ne' (v.abs.pos hy).ne']
-  rfl
 
 lemma cost_iff {a : Divisor K} {x : K} (hx : x ≠ 0) : a.Cost x ↔ prin x ≤ a :=
   forall_congr' fun v => (log_le_iff_le_exp (v.abs.pos hx)).symm
@@ -350,9 +343,6 @@ lemma ht_sum_le {ι : Type*} (s : Finset ι) (x : ι → K) :
 lemma ht_add_le (x y : K) : ht (x+y) ≤ ht x + ht y + log 2 := by
   simpa using ht_sum_le Finset.univ ![x,y]
 
-lemma ht_sub_le (x y : K) : ht (x-y) ≤ ht x + ht y + log 2 := by
-  simpa [sub_eq_add_neg] using ht_add_le x (-y)
-
 lemma Divisor.bill_natCast (n : ℕ) : bill (n:K) = arch (log n) := by
   ext v
   cases v with
@@ -364,12 +354,5 @@ lemma Divisor.bill_natCast (n : ℕ) : bill (n:K) = arch (log n) := by
       (by simpa using finEmb_norm_le_one v.2 n)
 
 lemma ht_natCast (n : ℕ) : ht (n:K) = log n := by simp [ht_eq, bill_natCast]
-
-lemma ht_intCast (n : ℤ) : ht (n:K) = log n := by
-  cases n with
-  | ofNat => simpa using ht_natCast _
-  | negSucc n =>
-    rw [Int.negSucc_eq, Int.cast_neg, ht_neg, Int.cast_neg, log_neg_eq_log]
-    exact_mod_cast ht_natCast (K:=K) (n+1)
 
 end OAI.NumberTheory.RankCircuits

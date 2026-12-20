@@ -110,10 +110,6 @@ lemma energy_le : d.energy ≤ e.energy :=
 lemma eFin (g : e.Small) : d.EFin :=
   ⟨h.source, (h.energy_le.trans_lt (lt_top_iff_ne_top.mpr g)).ne⟩
 
-lemma s_le (g : e.Small) : d.s ≤ e.s := by
-  rw [← EReal.coe_le_coe_iff, (h.eFin g).coe_s, (show e.EFin from ⟨h.target, g⟩).coe_s]
-  exact h.energy_le
-
 lemma dist_opt (g : e.Small) :
     dist e.opt (pushF f d.opt)^2 / 2 ≤ e.s - d.s := by
   have ke : e.EFin := ⟨h.target, g⟩
@@ -236,9 +232,6 @@ lemma deg_cat {x} (hx : c.CanCat x) :
     d.deg (c.cat x) = (d.grade c).deg x := by
   rw [← h.deg_grade_aligned (c.aligned_cat x), hx.grade_cat]
 
-lemma reg_cat {x} (hx : (d.grade c).Reg x) : d.Reg (c.cat x) :=
-  c.cat_mem (D := {a | d.Reg a}) h.bot hx
-
 lemma finReg_cat {x} (hx : c.CanCatF x) (hf : (d.grade c).FinReg x) :
     d.FinReg (c.catF x) :=
   hx.simpleOn_catF hf h.bot
@@ -248,14 +241,6 @@ lemma slab_cat {x} (hx : c.CanCatF x) :
   funext t
   rw [slab, slab, hx.cut_catF, h.deg_cat (hx t), h.deg_grade_top]
 
-lemma adm_cat {x} (hx : c.CanCatF x) (ha : (d.grade c).Adm x) :
-    d.Adm (c.catF x) where
-  ae := by
-    filter_upwards [ha.ae] with t ht
-    rw [hx.cut_catF]
-    exact h.reg_cat ht
-  integrable := h.slab_cat hx ▸ ha.integrable
-
 lemma fd_cat {x} (hx : c.CanCatF x) :
     d.fd (c.catF x) = (d.grade c).fd x := by
   rw [fd, fd]
@@ -263,16 +248,6 @@ lemma fd_cat {x} (hx : c.CanCatF x) :
 
 variable (hc : d.ChainReg c)
 include hc
-
-lemma adm_grade_aligned {x} (hx : c.AlignedF x) (ha : d.Adm x) :
-    (d.grade c).Adm (c.gradeF x) where
-  ae := by
-    filter_upwards [ha.ae] with t ht
-    rw [c.cut_gradeF]
-    exact h.grade_reg hc ht
-  integrable := by
-    rw [← h.slab_cat hx.canCatF, hx.catF_gradeF]
-    exact ha.integrable
 
 variable [IsOrderedAddMonoid V] [IsOrderedModule ℝ V]
 

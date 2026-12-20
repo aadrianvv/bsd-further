@@ -131,14 +131,6 @@ lemma Fs_pos [Finite X] (s : X → ℝ) {T : X → K} (h : T ≠ 0) : 0 < C.Fs s
 lemma F_pos [Finite X] {T : X → K} (h : T ≠ 0) : 0 < C.F T := by
   rw [← Fs_zero_score]; exact C.Fs_pos 0 h
 
-lemma op_nonneg (A : Matrix Y X K) : 0 ≤ C.op A :=
-  Real.iSup_nonneg fun _ => div_nonneg (C.F_nonneg _) (C.F_nonneg _)
-
-lemma op_le {a : ℝ} (ha : 0 ≤ a) (A : Matrix Y X K)
-    (h : ∀ x, C.F (mv A x) ≤ a * C.F x) :
-    C.op A ≤ a :=
-  Real.iSup_le (fun x => div_le_of_le_mul₀ (C.F_nonneg _) ha (h x)) ha
-
 lemma toll_le {a : ℝ} (ha : 0 ≤ a) (A : Matrix Y X K) (s : X → ℝ) (t : Y → ℝ)
     (h : ∀ x, C.Fs t (mv A x) ≤ a * C.Fs s x) :
     C.toll s t A ≤ C.charge a :=

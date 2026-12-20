@@ -28,9 +28,6 @@ structure SettledFor (P : RadialView V) (v : z.mat → V ⟶ₕ V)
   scalar : ScalarSettledFor z v g X
 
 
-/-- Stable under vertical scalar actions, in integrated leakage. -/
-abbrev Station.ScalarSettled (s : Slot) := ScalarSettledFor z (z.ver s)
-
 /-- Stable in integrated leakage. -/
 abbrev Station.Settled (s : Slot) := SettledFor z (z.rad s) (z.ver s)
 

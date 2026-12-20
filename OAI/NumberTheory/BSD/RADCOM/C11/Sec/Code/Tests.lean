@@ -144,10 +144,6 @@ theorem via_range : s.via (Set.range e) Y = s.tests e (fun _ ↦ Y) := by
 omit [C.Length] [C.Complete] in
 @[simp] theorem via_univ : s.via Set.univ Y = s.through Y := rfl
 
-@[simp] theorem via_empty : s.via ∅ Y = s.obj.full := by
-  refine eq_of_forall_le_iff fun _ ↦ ?_
-  simp [le_via_iff]
-
 theorem via_union (S' : Set T) :
     s.via (S ∪ S') Y = s.via S Y ⊓ s.via S' Y := by
   refine eq_of_forall_le_iff fun _ ↦ ?_
@@ -160,10 +156,6 @@ private theorem le_comap_iff (f : C.Arr) :
   rw [← and_iff_right_of_imp (show A ≤ f.comap Y → A ≤ f.src.full from
     fun h ↦ h.trans (f.comap_le_full _))]
   exact and_congr_right fun h ↦ (Arr.map_le_iff_le_comap h).symm
-
-@[simp] theorem via_singleton (t : T) : s.via {t} Y = (s.ev t).comap Y := by
-  refine eq_of_forall_le_iff fun _ ↦ ?_
-  simp [le_via_iff, le_comap_iff]
 
 theorem tests_eq [Finite ι] :
     s.tests e U = (s.evs e).comap ((V.colsStack ι).box U) := by
@@ -178,17 +170,6 @@ theorem map_evs_tests [Finite ι] :
 
 theorem tests_bot [Finite ι] : s.tests e (fun _ ↦ ⊥) = (s.evs e).ker := by
   rw [tests_eq, Stack.box_bot, Arr.comap_bot]
-
-theorem mem_tests [Finite ι] (x) :
-    x ∈ s.tests e U ↔ x ∈ s.obj.full ∧ ∀ i, s.ev (e i) x ∈ U i := by
-  have hx : s.evs e x ∈ (V.colsStack ι).total.full := (s.evs e).apply_mem _
-  simp only [tests_eq, Arr.mem_comap, src_evs, Stack.mem_box, hx, pr_evs_apply, true_and]
-
-theorem mem_via (hS : S.Finite) (x) :
-    x ∈ s.via S Y ↔ x ∈ s.obj.full ∧ ∀ t ∈ S, s.ev t x ∈ Y := by
-  let := hS.fintype
-  rw [via, mem_tests]
-  exact and_congr Iff.rfl Subtype.forall
 
 variable {s S}
 

@@ -21,14 +21,6 @@ namespace Levels
 
 namespace Supports
 
-lemma inf (hx : g.Supports x) (hy : g.Supports y) : g.Supports (x ⊓ y) := by
-  intro _ _ h
-  rw [cut_inf, cut_inf, hx h, hy h]
-
-lemma sup (hx : g.Supports x) (hy : g.Supports y) : g.Supports (x ⊔ y) := by
-  intro _ _ h
-  rw [cut_sup, cut_sup, hx h, hy h]
-
 end Supports
 
 lemma tendsto_of_samples {ι : Type*} {l : Filter ι} {u : ι → X}

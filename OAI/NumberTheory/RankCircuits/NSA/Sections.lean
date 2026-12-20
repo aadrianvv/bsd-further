@@ -80,10 +80,4 @@ theorem Legal.sections {x : ∀ i, A i} (hx : Legal x) :
     ∃ y : ISections A, ∃ h, x = evalSec y h :=
   ⟨packSec x hx, hx.family, funext fun _ => (eval_pack_sec ..).symm⟩
 
-@[legal] theorem legal_evalSec :
-    Legal (@evalSec.{u,v}) := by legal
-
-@[legal] theorem legal_packSec :
-    Legal (@packSec.{u,v}) := by legal
-
 end OAI.NumberTheory.RankCircuits.NSA

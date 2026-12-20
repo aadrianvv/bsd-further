@@ -174,15 +174,6 @@ lemma mem_adj_inv (nx : x ≠ 0) (s : ⌜x⌝ * M ≤ M) :
   rw [mem_adj_twist (inv_ne_zero nx) (by simpa)]
   exact exists_congr fun n => by silk [inv_pow x n]
 
-def powSet (x : F) : Set F := Set.range fun n : ℕ => x ^ n
-
-lemma Box.powSet (r : Box R) (nx : x ≠ 0) (hx : x ∈ R) : Denom R (powSet x) where
-  box := r
-  le := by rintro _ ⟨n,rfl⟩; exact r.pow_mem hx n
-  one := ⟨0,pow_zero x⟩
-  mul := by rintro _ _ ⟨m,rfl⟩ ⟨n,rfl⟩; exact ⟨m+n,pow_add ..⟩
-  ne := by rintro _ ⟨n,rfl⟩; exact pow_ne_zero n nx
-
 lemma FG.twist (r : Box R) (nx : x ≠ 0) (h : FG R M)
     (n : Over (Silk.adj R x⁻¹) N) (le : M ≤ Silk.adj N x) :
     ∃ d : ℕ, ∀ k ≥ d, M ≤ ⌜x ^ k⌝ * N := by

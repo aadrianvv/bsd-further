@@ -59,10 +59,6 @@ theorem dir_row_one {g : Prop} (hv : v.Integral g (fun _ => a) c) (hi : v () i =
   have hc : a = c i := hv.color (show v () i ≠ 0 by rw [hi]; exact one_ne_zero)
   rw [hc, dir_row, hi, scalar_one, colorId_self, Category.id_comp]
 
-theorem dir_row_zero (hi : v () i = 0) :
-    dir E A a c i ≫ E.row I b c v = 0 := by
-  rw [dir_row, hi, scalar_zero, Hom.comp_zero]
-
 variable {E' : Curve} [E'.Smooth A] {X : Space A} [X.Group]
 
 theorem cartier_direction {d : E.X A ⟶ X} (hd : d.Additive) {u} (hu : Moved d u) : X.Cartier u :=

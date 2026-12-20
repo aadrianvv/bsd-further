@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Perm.Dispersion
@@ -113,13 +114,5 @@ theorem GoodWidth.restrict (hp : P.GoodWidth K γ n)
     have hb := loss_bound hK hg (Nat.cast_nonneg n) (by positivity) card
     linarith [mul_le_mul_of_nonneg_right hb hp.pos.le,
       hp.width_ge.trans (P.pooledWidth_le_restrict τ l r n h hp.bound)]
-
-omit [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] in
-theorem event_restrict (h : ∀ s, 0 < (P.X.part s).rk → ∀ j, P.π s (l j) = r (τ s j))
-    (i j : J) :
-    (PermObj.mk P.X τ P.F).event i j = P.event (l i) (r j) :=
-  P.X.diagInd_congr fun s hs => by
-    change τ s i = j ↔ P.π s (l i) = r j
-    rw [h s hs, r.injective.eq_iff]
 
 end OAI.NumberTheory.BSD.RADCOM.PermObj

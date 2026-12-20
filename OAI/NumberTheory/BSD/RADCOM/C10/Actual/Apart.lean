@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Actual.Arrows
@@ -76,8 +77,5 @@ lemma board_apart {A : Atom I} {B : Atom I'} {t : I ↪ ℕ} {t' : I' ↪ ℕ}
     (s.board t A).Apart (s.board t' B) :=
   ((s.anc_apart ha).mul_right (s.anc_apart_panel ..)).mul_left
     ((s.anc_apart_panel ..).symm.mul_right (s.panel_apart hp ht))
-
-lemma board_apart_extra (t : I ↪ ℕ) (A : Atom I) (Y : s.N.Ob) (k) :
-    (s.board t A).Apart (Y.tag (s.extra k)) := by kit_apart
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Kit

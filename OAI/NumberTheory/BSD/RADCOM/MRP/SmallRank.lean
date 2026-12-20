@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Shear
 public import Mathlib.Analysis.Real.Sqrt
@@ -33,11 +34,6 @@ def rows (P : Pack C I) (u : I → Bool) : L P :=
 
 def cols (P : Pack C I) (v : I → Bool) : R P :=
   fun j => if v j then 1 else 0
-
-omit [C.Tensor] in
-theorem rows_sq (u : I → Bool) : rows P u * rows P u = rows P u := by
-  funext i
-  cases h : u i <;> simp [rows, h]
 
 omit [C.Tensor] in
 theorem cols_sq (u : I → Bool) : cols P u * cols P u = cols P u := by

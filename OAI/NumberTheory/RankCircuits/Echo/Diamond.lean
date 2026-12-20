@@ -44,8 +44,6 @@ variable {r : Aperture}
 def Sees (r : Aperture) (z : Station) (s t : Slot) :=
   r.Fits z s ∧ r.Fits z t ∧ paired z.toParams s t r.p
 
-@[legal] theorem legal_Sees : Legal (fun r => Sees r z) := by unfold Sees; legal
-
 theorem Sees.matched (h : r.Sees z s t) {i : Obs z.G}
     {a : (z.Y s r.p .canon).El i} {b : (z.Y t r.p .canon).El i}
     (e : z.lo s t r.p a = z.hi s t r.p b) : r.shutter z s a = r.shutter z t b := by
@@ -71,8 +69,6 @@ theorem Sees.lo_surj (h : r.Sees z s t) : (z.lo s t r.p).Surjective := by
 open Classical in
 def iris (r : Aperture) (z : Station) (s t : Slot) : z.Lens s t r.p ⟶ₕ r.chamber z :=
   if h : r.Sees z s t then (z.lo s t r.p).epiDesc (r.shutter z s) h.lo_surj h.descends else 0
-
-@[legal] theorem legal_iris : Legal (fun r => iris r z) := by unfold iris; legal
 
 theorem Sees.iris_lo (h : r.Sees z s t) :
     (r.iris z s t).comp (z.lo s t r.p) = r.shutter z s := by

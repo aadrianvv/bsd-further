@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Port
@@ -86,7 +87,6 @@ theorem _root_.OAI.NumberTheory.RankCircuits.Square.Params.Valid.worn {m} (h : z
 
 theorem worn_canon (z : Station) : z.Worn .canon := z.valid_canon.worn
 theorem worn_sep (z : Station) : z.Worn .sep := z.valid_sep.worn
-theorem worn_ratio (z : Station) : z.Worn .ratio := z.valid_ratio.worn
 
 theorem Worn.twist (h : z.Worn M) (p : HPrime) {e} (he : z.d.Mod (z.load e)) :
     z.Worn (M.twist p e) := by
@@ -106,12 +106,6 @@ theorem under_refl (z : Station) (s : Slot) (M : Swatch) : z.Under s M M :=
 
 theorem Under.trans (h : z.Under s M N) {O} (k : z.Under s N O) :
     z.Under s M O := fun p hp => (h p hp).trans (k p hp)
-
-theorem Under.twist (h : z.Under s M N) (p e) :
-    z.Under s (M.twist p e) (N.twist p e) := by
-  intro q hq; rw [Swatch.twist_at,Swatch.twist_at]; split
-  · exact (h q hq).twist e
-  · exact h q hq
 
 theorem under_sep (z : Station) (s : Slot) : z.Under s .canon .sep :=
   fun _ _ => z.sub_shape Mode.sep.shape_min (by simp) _ _

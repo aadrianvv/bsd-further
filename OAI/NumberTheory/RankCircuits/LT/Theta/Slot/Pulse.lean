@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Theta.Slot.Core
 
@@ -93,10 +94,6 @@ lemma norm_q_le (x : t.J v) : ‖t.q v x‖ ≤ ‖x‖^2 := by
 
 lemma q_zero : t.q v 0 = 0 :=
   norm_eq_zero.mp (le_antisymm (by simpa using t.norm_q_le v 0) (norm_nonneg _))
-
-lemma q_neg (x : t.J v) : t.q v (-x) = t.q v x := by
-  apply t.ι_inj v
-  rw [ι_q,ι_q,map_neg,neg_mul_neg]
 
 lemma NA_post (x : t.J v) :
     t.NA (t.post v x) = v.place.post (t.q v x) := by

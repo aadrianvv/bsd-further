@@ -82,11 +82,6 @@ def liftAlg (f : R →ₐ[A] S) (y : S) (h : y^2 = f m) : Double m →ₐ[A] S :
     liftAlg f y h (incl m x) = f x :=
   lift_incl f.toRingHom y h x
 
-theorem algHom_ext {f g : Double m →ₐ[A] S}
-    (hincl : ∀ x, f (incl m x) = g (incl m x))
-    (hgen : f (gen m) = g (gen m)) : f = g :=
-  AlgHom.coe_ringHom_injective (ringHom_ext hincl hgen)
-
 end Algebra
 
 theorem domain [IsDomain R]

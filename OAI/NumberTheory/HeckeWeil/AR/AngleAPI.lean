@@ -33,11 +33,6 @@ theorem nonneg (x : L) (t) : 0 ≤ S x t := (h.bot t).ge.trans (h.mono bot_le t)
 theorem cap (x : L) (ht : 0 ≤ t) : InCap 0 t (S x t) :=
   ⟨by simpa using h.nonneg x t, (h.mono le_top t).trans (h.top ht).le⟩
 
-theorem capped (x : L) (t) : Capped (S x t) := by
-  rcases le_total 0 t with hp | hn
-  · exact (h.cap x hp).capped
-  · simp [h.nonpos x hn]
-
 theorem mono_time (x : L) : Monotone (S x) := by
   intro s t hst
   rcases le_total 0 s with hp | hn

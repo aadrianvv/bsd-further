@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Rank.On.Coh
 public import OAI.NumberTheory.BSD.RADCOM.Rank.On.Spec
@@ -250,12 +251,6 @@ theorem comap_cylinder (x : W.Host A X) (b' : W.Bundle B') (b : W.Bundle B)
     ((s.F.ob A).id * g).comap (s.sp A X * s.hi B) = s.sp A X * s.hi B' := by
   have h : g.comap ⊥ = ⊥ := m
   simpa only [h, mul_bot_cut, sup_bot_eq] using s.comap_cross x b' b t bot_le
-
-theorem mono_id_mul (a : W.Bundle A) (b' : W.Bundle B') (b : W.Bundle B)
-    (t : g :ₒ s.F.ob B' ⟶ s.F.ob B) (m : g.Mono) :
-    ((s.F.ob A).id * g).Mono := by
-  have e := s.comap_cylinder ⟨a,bot_le⟩ b' b t m
-  rwa [(s.monoScale a).lo, bot_mul_cut, bot_mul_cut] at e
 
 end CombStage
 end OAI.NumberTheory.BSD.RADCOM.Cones

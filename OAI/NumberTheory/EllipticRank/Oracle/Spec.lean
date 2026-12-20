@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.ResidueLaw
 public import OAI.NumberTheory.RankCircuits.NSA.Analytic
@@ -147,10 +148,6 @@ theorem Observer.of_around {p : Observer full → Prop} (h : ω.around.Eventuall
     p ω :=
   let ⟨_,_,g⟩ := h
   g _ (fun _ _ => rfl)
-
-theorem Observer.agree (ω : Observer full) (f : Read) :
-    ∀ᶠ t in ω.around, t.eval f = ω.eval f :=
-  ⟨_,fits_singleton (★(f) : Hy Reader), fun _ g => g f (by standardize; simp)⟩
 
 theorem Observer.agreeAll (ω : Observer full) [Testable I] (f : I ⟶ᵢ Read) :
     ∀ᶠ t in ω.around, ∀ i, t.eval (f i) = ω.eval (f i) := by

@@ -35,12 +35,6 @@ theorem spec_anyRect {R : Rect Λ} (hr : R.Valid B sh.axes) :
   (h.generic B w).spec_anyRect (h.loc B w hp hd).toUniform
     (carries_spec sh b p hd) (Coh.monoScaleOn_spec p hd b) hr
 
-theorem spec_rect {s : Finset ℕ} {r : Grant Λ} (hs : s ⊆ m.s) (hr : r.Valid B s) :
-    (W.place p).spec d (l.obj B w) ((l.net B w).rect m s r) =
-      (l.locNet B w p d).rect m s r :=
-  (h.generic B w).spec_rect (h.loc B w hp hd)
-    (carries_spec sh b p hd) (Coh.monoScaleOn_spec p hd b) hs hr
-
 variable [PairedThm.{u,1}]
 
 theorem spec_event {e : Event} (he : e.Valid B m.s) :
@@ -48,12 +42,6 @@ theorem spec_event {e : Event} (he : e.Valid B m.s) :
       (l.locNet B w p d).event B m e :=
   (h.generic B w).spec_event (h.loc B w hp hd)
     (carries_spec sh b p hd) (Coh.monoScaleOn_spec p hd b) he
-
-theorem spec_subbox {t : Test} (ht : t.Valid B m.s) (ha : A ≤ B) :
-    (W.place p).spec d (l.obj B w) ((l.net B w).cone A m t) =
-      (l.locNet B w p d).cone A m t :=
-  (h.generic B w).spec_subbox (h.loc B w hp hd)
-    (carries_spec sh b p hd) (Coh.monoScaleOn_spec p hd b) ht ha
 
 end Law
 end OAI.NumberTheory.BSD.RADCOM.Cones.Loom

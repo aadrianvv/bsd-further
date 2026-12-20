@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Rain
 public import OAI.NumberTheory.RankCircuits.EC.DiskInterpolation
@@ -17,9 +18,6 @@ local notation "ε" => r.w.v r.s
 abbrev wet : Set Pt := {P | ρ P < ε ^ 8}
 
 def Deep (P : Pt) : Prop := ρ P ≤ ε ^ 16
-
-lemma deep_zero : r.Deep 0 := by mist only unfold [Deep]
-lemma wet_zero : 0 ∈ r.wet := by show (_ : ℝ) < _; mist only [r.small]
 
 variable {P Q : Pt}
 

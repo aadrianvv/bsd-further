@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C06.EPoly.Along
@@ -37,9 +38,6 @@ lemma add (hp : p.Pins s) (hq : q.Pins s) : (p+q).Pins s :=
 
 lemma sub (hp : p.Pins s) (hq : q.Pins s) : (p-q).Pins s :=
   ⟨fun h => by rw [sub_apply, sub_apply, hp.same h, hq.same h]⟩
-
-lemma neg (hp : p.Pins s) : (-p).Pins s :=
-  ⟨fun h => by rw [neg_apply, neg_apply, hp.same h]⟩
 
 lemma mul (hp : p.Pins s) (hq : q.Pins s) : (p*q).Pins s :=
   ⟨fun h => by rw [mul_apply, mul_apply, hp.same h, hq.same h]⟩
@@ -83,17 +81,8 @@ lemma add (hp : p.Shell s) (hq : q.Shell s) : (p+q).Shell s :=
 lemma sub (hp : p.Shell s) (hq : q.Shell s) : (p-q).Shell s :=
   ⟨hp.pins.sub hq.pins, fun h => (hp.along h).sub (hq.along h)⟩
 
-lemma neg (hp : p.Shell s) : (-p).Shell s :=
-  ⟨hp.pins.neg, fun h => (hp.along h).neg⟩
-
 lemma smul (hp : p.Shell s) (r : ℝ) : (r • p).Shell s :=
   ⟨hp.pins.smul _, fun h => (hp.along h).smul _⟩
-
-lemma mono (hp : p.Shell s) (h : s ⊆ t) : p.Shell t :=
-  ⟨hp.pins.mono h, hp.along⟩
-
-lemma shift (hp : p.Shell s) (W : HMat ℕ) : (shift W p).Shell s :=
-  ⟨hp.pins.shift W, fun h => (hp.along h).shift W⟩
 
 lemma op (hp : p.Shell s) (A : DiffOp (HMat ℕ)) : (A • p).Shell s :=
   ⟨hp.pins.op A, fun h => (hp.along h).op A⟩
@@ -108,12 +97,7 @@ lemma here (hp : p.Sunny W) : 0 ≤ p W := hp le_rfl
 
 lemma mono (hp : p.Sunny W) (h : W ≤ V) : p.Sunny V := fun _ h' => hp (h.trans h')
 
-lemma zero : (0 : Poly (HMat ℕ)).Sunny W := fun _ _ => by simp
-
 lemma one : (1 : Poly (HMat ℕ)).Sunny W := fun _ _ => by simp
-
-lemma add (hp : p.Sunny W) (hq : q.Sunny W) : (p+q).Sunny W :=
-  fun _ h => by rw [add_apply]; exact add_nonneg (hp h) (hq h)
 
 lemma smul (hp : p.Sunny W) {r : ℝ} (hr : 0 ≤ r) : (r • p).Sunny W :=
   fun _ h => by rw [smul_apply]; exact mul_nonneg hr (hp h)
@@ -143,7 +127,6 @@ def On (A : DiffOp (HMat ℕ)) (s : Finset ℕ) : Prop :=
 namespace On
 variable {s t : Finset ℕ} {A B : DiffOp (HMat ℕ)}
 
-lemma zero : On 0 s := fun _ _ => map_zero _
 lemma one : On 1 s := fun _ _ => map_one _
 lemma mono (ha : A.On s) (h : s ⊆ t) : A.On t :=
   fun _ hf => ha fun x hx => hf x (hx.mono h)
@@ -157,25 +140,16 @@ lemma add (ha : A.On s) (hb : B.On s) : (A + B).On s :=
 lemma neg (ha : A.On s) : (-A).On s :=
   fun _ hf => by rw [map_neg, ha hf]
 
-lemma sub (ha : A.On s) (hb : B.On s) : (A - B).On s :=
-  fun _ hf => by rw [map_sub, ha hf, hb hf]
-
 lemma mul (ha : A.On s) (hb : B.On s) : (A * B).On s :=
   fun _ hf => by rw [map_mul, ha hf, hb hf]
 
 lemma smul (ha : A.On s) (r : ℝ) : (r • A).On s :=
   fun _ hf => by rw [map_smul, ha hf]
 
-lemma pow (ha : A.On s) (n : ℕ) : (A ^ n).On s :=
-  fun _ hf => by rw [map_pow, ha hf]
-
 variable {ι : Type*} {I : Finset ι} {f : ι → DiffOp (HMat ℕ)}
 
 lemma prod (hf : ∀ i ∈ I, (f i).On s) : (∏ i ∈ I, f i).On s :=
   fun _ hg => by rw [map_prod]; exact Finset.prod_congr rfl fun i hi => hf i hi hg
-
-lemma sum (hf : ∀ i ∈ I, (f i).On s) : (∑ i ∈ I, f i).On s :=
-  fun _ hg => by rw [map_sum]; exact Finset.sum_congr rfl fun i hi => hf i hi hg
 
 end On
 end DiffOp

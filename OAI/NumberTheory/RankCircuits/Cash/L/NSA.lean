@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash.L
@@ -36,10 +37,6 @@ instance hyperLaw : Law ℝˢ where
     std (x ^ y) = std x ^ std y :=
   by standardize; rfl
 
-@[lcash_rule lhs] theorem stdRpowFn (x y : ℝ) :
-    std (Real.rpow x y) = std x ^ std y :=
-  stdRpow x y
-
 @[lcash_rule] theorem exp (x : ℝˢ) :
     0 < hexp x ∧ hlog (hexp x) = x :=
   by standardize; exact Rules.exp x
@@ -56,14 +53,6 @@ instance hyperLaw : Law ℝˢ where
     (hsqrt x) = (hsqrt x) ∧ (hlog (hsqrt x) = hlog x / 2 ∨ x < 0) :=
   by standardize; exact Rules.sqrt x
 
-@[lcash_rule lhs] theorem rpow (x y : ℝˢ) :
-    (x ^ y = 1 ∨ y ≠ 0) ∧
-    (x ^ y = 0 ∨ x ≠ 0 ∨ y = 0) ∧
-    (x < 0 ∨ 0 ≤ x ^ y) ∧
-    (x ≤ 0 ∨ 0 < x ^ y) ∧
-    (x < 0 ∨ hlog (x ^ y) = y * hlog x) :=
-  by standardize; exact Rules.rpow x y
-
 @[lcash_rule lhs] theorem npow (x : ℝˢ) (n : ℕ) :
     (x ^ n = 1 ∨ (n : ℝˢ) ≠ 0) ∧
     (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝˢ) = 0) ∧
@@ -78,22 +67,6 @@ instance hyperLaw : Law ℝˢ where
     hlog (x ^ n) = n * hlog x :=
   by standardize; exact Rules.npow x n
 
-@[lcash_rule lhs] theorem zpow (x : ℝˢ) (n : ℤ) :
-    (x ^ n = 1 ∨ (n : ℝˢ) ≠ 0) ∧
-    (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝˢ) = 0) ∧
-    (x < 0 ∨ 0 ≤ x ^ n) ∧
-    (x = 0 ∨ x ^ n ≠ 0) ∧
-    hlog (x ^ n) = n * hlog x :=
-  by standardize; exact Rules.zpow x n
-
-@[lcash_rule lhs] theorem hzpow (x : ℝˢ) (n : ℤˢ) :
-    (x ^ n = 1 ∨ (n : ℝˢ) ≠ 0) ∧
-    (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝˢ) = 0) ∧
-    (x < 0 ∨ 0 ≤ x ^ n) ∧
-    (x = 0 ∨ x ^ n ≠ 0) ∧
-    hlog (x ^ n) = n * hlog x :=
-  by standardize; exact Rules.zpow x n
-
 @[lcash_rule lhs] theorem natGap (n : ℕ) :
     (n : ℝˢ) = 0 ∨ 1 ≤ (n : ℝˢ) :=
   by standardize; exact Rules.natGap n
@@ -101,11 +74,3 @@ instance hyperLaw : Law ℝˢ where
 @[lcash_rule lhs] theorem hnatGap (n : ℕˢ) :
     (n : ℝˢ) = 0 ∨ 1 ≤ (n : ℝˢ) :=
   by standardize; exact Rules.natGap n
-
-@[lcash_rule lhs] theorem intGap (n : ℤ) :
-    (n : ℝˢ) = 0 ∨ 1 ≤ (n : ℝˢ) ∨ (n : ℝˢ) ≤ -1 :=
-  by standardize; exact Rules.intGap n
-
-@[lcash_rule lhs] theorem hintGap (n : ℤˢ) :
-    (n : ℝˢ) = 0 ∨ 1 ≤ (n : ℝˢ) ∨ (n : ℝˢ) ≤ -1 :=
-  by standardize; exact Rules.intGap n

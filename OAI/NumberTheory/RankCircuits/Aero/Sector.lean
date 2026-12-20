@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Stamp
@@ -104,9 +105,6 @@ lemma bank_sum (F : Finset (Pair S)) (z : A) :
 
 lemma stock_bank (F : Finset (Pair S)) (z : A) : Stock (bank p F z) :=
   via_stock (stock_bundle ..)
-
-@[simp] lemma bank_empty (z : A) : bank p ∅ z = 0 :=
-  same (bundle_empty ..)
 
 @[simp] lemma bank_singleton (u : Pair S) (z : A) : bank p {u} z = port p u z :=
   same (bundle_singleton ..)

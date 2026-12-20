@@ -52,10 +52,6 @@ theorem Domain.add (h : Domain S D) (hu : u ∈ D) (hd : d.Width S) (hd₀ : 0 �
 theorem Domain.add_step (h : Domain S D) (hu : u ∈ D) (hd : d.On S) (hs : d.Step) :
     u+d ∈ D := h.add hu (hs.width hd) hs.nonneg
 
-theorem Domain.add_diag (h : Domain S D) (hu : u ∈ D) {q : ℚ} (hq : 0 ≤ q) :
-    u + q • diagId S ∈ D :=
-  h.add hu ((Width.diagId S).rat_smul q) (smul_nonneg hq (diagId_nonneg _))
-
 theorem Domain.grid (h : Domain S D) : Grid S D where
   width := h.width
   lower := h.lower

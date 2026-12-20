@@ -87,9 +87,6 @@ theorem lim_spec_reg (p : 0 ≤ h) (r : W.Reg A X) :
     spec := v.limSpec
     spec_reg := fun p r => (v.lim_spec_reg p r).trans (v.spec_reg p r) }
 
-theorem line_extend : v.extend.line = v.line := rfl
-theorem weight_extend : v.extend.weight = v.weight := rfl
-
 theorem extended_extend [W.Dense] : v.extend.Extended where
   spec_le p a := by
     obtain ⟨_, r, t⟩ := a.visible.approx

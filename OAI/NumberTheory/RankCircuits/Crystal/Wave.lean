@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: pointed observation in Pod.
 public import OAI.NumberTheory.RankCircuits.Crystal.Hue
@@ -38,13 +39,6 @@ abbrev ToneEnd (E : EC.Env) := EC.HGridEnd (masterN E)
 @[simp] lemma incline_v (g : ToneEnd E) (x) : caper (inclineBy g) x 1 = x 1 - g (x 0) := by
   standardize; rfl
 
-lemma plain_add (f g : Tone E) :
-    plain (f+g) = plain f + plain g := by standardize; exact Wire.plain_add ..
-
-lemma inclineBy_add (g k : ToneEnd E) :
-    inclineBy (g+k) = inclineBy g + inclineBy k := by
-  standardize; exact Wire.inclineBy_add ..
-
 lemma inclineBy_plain (g : ToneEnd E) (f : Tone E) :
     inclineBy g + plain f = plain f + inclineBy (EC.gridComp g (EC.gridEnd f)) := by
   standardize; exact Wire.inclineBy_plain ..
@@ -61,9 +55,6 @@ variable (a : Duet)
 
 @[internal] def block (ρ : Registry E) : Cord E := ★(Wire.block a ρ)
 
-lemma block_apply (ρ : Registry E) (j i) :
-    block a ρ j i = ρ (ipair (duetRow a i) j) := by standardize; rfl
-
 @[internal] def FlatOn (ρ : Registry E) : Prop := ★(Wire.block a ρ = 0)
 
 lemma flatOn_iff (ρ : Registry E) :
@@ -76,25 +67,11 @@ lemma flatOn_iff (ρ : Registry E) :
     thread a v (ipair (duetRow a i) j) = v j i := by
   standardize; exact Wire.thread_at ..
 
-lemma thread_out (v : Cord E) (k) (hk : ∀ i, duetRow a i ≠ k) (j) :
-    thread a v (ipair k j) = 0 := by
-  standardize with hk; exact Wire.thread_out _ _ hk _
-
 @[internal] def castCord (f : CoupleAut E) (v : Cord E) : Cord E := ★(Wire.castCord f v)
 lemma castCord_apply (f : CoupleAut E) (v) (j) :
     castCord f v j = caper f (v j) := by standardize; rfl
 
 variable (f g : CoupleAut E) (ρ : Registry E)
-
-lemma twirl_at (i j) :
-    twirl a f ρ (ipair (duetRow a i) j) = caper f (block a ρ j) i := by
-  standardize
-  exact congrFun (congrFun (Wire.twirl_block a f ρ) j) i
-
-lemma twirl_out (k) (hk : ∀ i, duetRow a i ≠ k) (j) :
-    twirl a f ρ (ipair k j) = ρ (ipair k j) := by
-  standardize with hk
-  rw [Wire.twirl_def, Pi.add_apply, Wire.thread_out _ _ hk, add_zero]
 
 /-- Deck spin, on lanes. -/
 @[internal] def spin : HPerm (Cell E) := ★(Wire.spin a f)
@@ -103,13 +80,6 @@ lemma spin_add : spin a (f+g) = spin a f * spin a g := by standardize; exact Wir
 
 @[simp] lemma spin_zero : spin a (0 : CoupleAut E) = 1 := by
   standardize; exact Wire.spin_zero ..
-
-@[simp] lemma spin_neg : spin a (-f) = (spin a f)⁻¹ := by
-  standardize; exact Wire.spin_neg ..
-
-lemma spin_shift :
-    spin a f * cellShift ρ = cellShift (twirl a f ρ) * spin a f := by
-  standardize; exact Wire.spin_shift ..
 
 lemma spin_thread (v) :
     spin a f * cellShift (thread a v) =
@@ -139,9 +109,5 @@ abbrev Note (E : EC.Env) (a : Duet) := Legs ⟶ᵢ Letter E (ifst a)
 @[internal] def note (x : Packet E) : Note E a := ★(Wire.note a x)
 
 @[internal] def playCell : HPerm (Packet E) := ★(Wire.playNote a f)
-
-lemma spin_obs (x) :
-    observe (spin a f x) = hearPod (playCell a f) (observe x) := by
-  standardize; exact Wire.spin_obs ..
 
 end OAI.NumberTheory.RankCircuits.Crystal.Deck

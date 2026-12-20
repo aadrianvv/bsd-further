@@ -87,11 +87,6 @@ theorem scale_mono : Monotone (scale u r) := by
   rw [quad_scale, quad_scale]
   exact h _
 
-@[simp] theorem scale_zero : (0 : HMat ι).scale u r = 0 := by simp [scale]
-
-theorem scale_nonneg {A : HMat ι} (h : 0 ≤ A) : 0 ≤ A.scale u r :=
-  (scale_zero u r).symm.le.trans (scale_mono u r h)
-
 @[simp] theorem scale_zero_eq_onSet : A.scale u 0 = A.onSet uᶜ := by simp [scale]
 
 @[simp] theorem scale_one : A.scale u 1 = A := by simp [scale]; abel
@@ -99,11 +94,6 @@ theorem scale_nonneg {A : HMat ι} (h : 0 ≤ A) : 0 ≤ A.scale u r :=
 theorem scale_add : (A+B).scale u r = A.scale u r + B.scale u r := by
   classical
   exact ext_apply fun _ _ => by simp only [mat_add, QMat.add_apply, scale_apply, smul_add]
-
-theorem scale_smul (z : ℚ) : (z • A).scale u r = z • A.scale u r := by
-  classical
-  exact ext_apply fun _ _ => by
-    simp only [mat_rat_smul, QMat.rat_smul_apply, scale_apply, smul_smul, mul_comm]
 
 theorem scale_scale (z : ℚ) : (A.scale u r).scale u z = A.scale u (z*r) := by
   classical
@@ -151,10 +141,6 @@ theorem On.scale_disjoint (h : A.On s) (ht : Disjoint s t) (r : ℚ) :
   have hst : (s : Set ι) ⊆ (t : Set ι)ᶜ :=
     Set.subset_compl_iff_disjoint_right.mpr (Finset.disjoint_coe.mpr ht)
   simp [HMat.scale, h.onSet_of_subset hst, h.onSet_eq_zero ht]
-
-theorem onSet_scale_disjoint (A : HMat ι) (h : Disjoint s t) (r : ℚ) :
-    (A.scale t r).onSet s = A.onSet s := by
-  rw [onSet_scale, (on_onSet_coe ..).scale_disjoint h]
 
 variable [DecidableEq ι]
 

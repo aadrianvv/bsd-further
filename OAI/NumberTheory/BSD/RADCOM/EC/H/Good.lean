@@ -201,10 +201,6 @@ end Line
 
 namespace Space.Projective
 
-lemma of_iso [h : X.Projective] (e : X ≅ Y) : Y.Projective := by
-  obtain ⟨_,hp⟩ := h.exists_polar
-  exact (hp.pull e.symm).projective
-
 instance base [h : X.Projective] (φ : A →+* B) : (X.base φ).Projective := by
   obtain ⟨_,hp⟩ := h.exists_polar
   exact (hp.base φ).projective

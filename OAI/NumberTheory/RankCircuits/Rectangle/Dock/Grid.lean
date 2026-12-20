@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.BowGrid
@@ -43,9 +44,6 @@ variable [PrismAPI] (z : Params) {p : HPrime}
 
 @[internal] def grid (i : ℕˢ) (d : z.Pulse p) (K : z.soil p) :=
   z.stroke 4 ◃ K ⊔ (z.ballast i ◃ K ⊔ z.gust d ◃ K)
-
-lemma grid_mono (i) (d : z.Pulse p) : Monotone (z.grid i d) :=
-  fun _ _ l => sup_le_sup (Wind.mono _ l) (sup_le_sup (Wind.mono _ l) (Wind.mono _ l))
 
 lemma grid_le (i) (d : z.Pulse p) (K) : z.grid i d K ≤ K :=
   sup_le (z.gust_le ..) (sup_le (z.ballast_le_nat ..) (z.gust_le ..))

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -25,10 +26,6 @@ def drop (s : Slot) (e : ℕˢ) (x : ℝˢ) : z.V x ⟶ₕ z.X s :=
 def dropY (s : Slot) (e : ℕˢ) (p : HPrime) (x : ℝˢ) :
     z.Vy x p ⟶ₕ z.Y s p (k.pad e p) :=
   (z.verY s p .canon (k.pad e p) (z.powMat k.p₀ (-(e : ℤˢ)))).comp (z.ey s p x)
-
-@[legal] theorem drop_legal_pad : Legal k.pad := by unfold pad; legal
-@[legal] theorem legal_drop : Legal k.drop := by unfold drop; legal
-@[legal] theorem legal_dropY : Legal k.dropY := by unfold dropY; legal
 
 variable {s : Slot} {e : ℕˢ} {x y : ℝˢ}
 

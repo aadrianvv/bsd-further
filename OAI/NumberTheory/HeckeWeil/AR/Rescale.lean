@@ -37,8 +37,6 @@ lemma factor_eq (hc : 0 < c) : factor c = c := ite_eq_left hc
 @[simp] lemma rescale_val (x : Rescale c X) : rescale c x.val = x := rfl
 
 lemma val_injective : Function.Injective (val : Rescale c X → X) := fun _ _ => Rescale.ext
-lemma rescale_injective (c : ℝ) : Function.Injective (rescale c : X → Rescale c X) :=
-  fun _ _ => congrArg val
 
 instance [Zero X] : Zero (Rescale c X) := ⟨⟨0⟩⟩
 @[simp] lemma val_zero [Zero X] : (0 : Rescale c X).val = 0 := rfl
@@ -130,18 +128,8 @@ instance : Cone (Rescale c X) where
   dist_dil ht x y := by rw [dist_rescale, dist_eq x, dist_dil ht, mul_left_comm]
   dist_dil_self ht hs x := by rw [dist_rescale, size_eq x, dist_dil_self ht hs, mul_left_comm]
 
-lemma rescale_dil (c : ℝ) (t : ℝ) (x : X) :
-    rescale c (dil t x) = dil t (rescale c x) := rfl
 @[simp] lemma val_dil (t : ℝ) (x : Rescale c X) :
     (dil t x).val = dil t x.val := rfl
-
-lemma rescale_cadd (c : ℝ) (x y : X) :
-    rescale c (cadd x y) = cadd (rescale c x) (rescale c y) := by
-  rw [cadd_eq, cadd_eq, rescale_dil, rescale_chord]
-
-@[simp] lemma val_cadd (x y : Rescale c X) :
-    (cadd x y).val = cadd x.val y.val :=
-  congrArg val (rescale_cadd c x.val y.val).symm
 
 end
 
@@ -201,10 +189,8 @@ lemma le_iff_val {x y : Rescale c X} : x ≤ y ↔ x.val ≤ y.val := Iff.rfl
 @[simp] lemma rescale_le_rescale {x y : X} : rescale c x ≤ rescale c y ↔ x ≤ y := Iff.rfl
 
 @[simp] lemma val_inf (x y : Rescale c X) : (x ⊓ y).val = x.val ⊓ y.val := rfl
-lemma rescale_inf (c : ℝ) (x y : X) : rescale c (x ⊓ y) = rescale c x ⊓ rescale c y := rfl
 
 @[simp] lemma val_sup (x y : Rescale c X) : (x ⊔ y).val = x.val ⊔ y.val := rfl
-lemma rescale_sup (c : ℝ) (x y : X) : rescale c (x ⊔ y) = rescale c x ⊔ rescale c y := rfl
 
 end
 

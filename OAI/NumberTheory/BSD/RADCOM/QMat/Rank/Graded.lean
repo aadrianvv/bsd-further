@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Rank.Inv
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Width
@@ -30,9 +31,6 @@ theorem Graded.pinv (h : A.Graded K c d) : A.pinv.Graded K d c :=
 
 theorem Graded.rowProj (h : A.Graded K c d) : A.rowProj.Graded K d d :=
   h.pinv.mul h
-
-theorem Graded.colProj (h : A.Graded K c d) : A.colProj.Graded K c c :=
-  h.mul h.pinv
 
 theorem Graded.inv [Finite ι] {B : QMat ι ι} {e : ι → C} (h : B.Graded K c e) :
     B⁻¹.Graded K e c := by

@@ -47,20 +47,6 @@ theorem compare_push : s.compare (s.push Y e he hi) = e :=
 theorem push_box (U : ι → C.Cut) : (s.push Y e he hi).box U = e.map (s.box U) := by
   simpa only [compare_push] using (s.map_compare_box (s.push Y e he hi) rfl U).symm
 
-theorem push_lift (X : C.Ob) (f : ι → C.Arr) :
-    (s.push Y e he hi).lift X f = e ⊚ s.lift X f := by
-  rw [lift, lift, comp_sumAll _ he]
-  rfl
-
-theorem push_desc (X : C.Ob) (f : ι → C.Arr) :
-    (s.push Y e he hi).desc X f = s.desc X f ⊚ e.inv := by
-  rw [desc, desc, sumAll_comp _ (show e.inv :ₒ Y ⟶ s.total by wt)]
-  rfl
-
-theorem push_diag (t : C.Stack ι) (f : ι → C.Arr) :
-    (s.push Y e he hi).diag t f = s.diag t f ⊚ e.inv := by
-  rw [diag_eq_desc, push_desc]; rfl
-
 end
 
 /-! Change parts -/

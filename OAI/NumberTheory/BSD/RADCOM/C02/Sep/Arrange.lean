@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Sep.Swap
@@ -112,9 +113,6 @@ lemma Range.good (h : x.Range m) : x.Good := ⟨_, h.spreads⟩
 lemma range_units (A E : Type) [Fintype A] [Fintype E] : (units A E).Range 0 :=
   ⟨fun _ => le_rfl, spreads_units A E⟩
 
-lemma Range.units_le (hx : x.Range 0) [Fintype A] [Fintype E] :
-    units A E ≤ x := hx.spreads.major (fun _ => le_rfl)
-
 lemma Range.perm (h : x.Range m) (e : A ≃ B) : (x.perm e).Range m :=
   ⟨h.dull, h.spreads.perm _⟩
 
@@ -142,8 +140,5 @@ lemma Range.iso {e} {y : QBox B E} (h : x.Range m) (k : x.Iso y e (.refl _)) :
   refine ⟨?_, (h.spreads.perm e).mono k.perm_relabel_le⟩
   obtain ⟨p,hp,_⟩ := k.symm
   exact fun c => (hp c).le.trans (h.dull _)
-
-lemma Range.shift_le (hx : x.Range m) (hy : y.Range m) : x.shift m ≤ y :=
-  hy.spreads.major fun c => by change x.s c + m ≤ m; linarith [hx.dull c]
 
 end OAI.NumberTheory.BSD.RADCOM.QBox

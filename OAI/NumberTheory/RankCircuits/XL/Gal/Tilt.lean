@@ -84,11 +84,6 @@ lemma tilt_rho (g : G) : (r.tilt u).rho g = turn u (r.rho g) := rfl
 
 lemma tilt_tr (g : G) : (r.tilt u).tr g = r.tr g := turn_trace u _
 
-lemma tilt_one : r.tilt 1 = r := ext fun _ => turn_one _
-
-lemma tilt_mul (v : (Mat (ZMod p))ˣ) : r.tilt (u*v) = (r.tilt v).tilt u :=
-  ext fun _ => turn_mul u v _
-
 lemma tilt_inv : (r.tilt u).tilt u⁻¹ = r := ext fun _ => turn_inv u _
 
 lemma tilt_irred : (r.tilt u).Irred ↔ r.Irred := by
@@ -172,11 +167,6 @@ def tilt : GRep p where
 lemma tilt_rho (g : GQ) : (V.tilt u).rho g = turn u (V.rho g) := rfl
 
 lemma tilt_tr (g : GQ) : (V.tilt u).tr g = V.tr g := turn_trace u _
-
-lemma tilt_one : V.tilt 1 = V := ext fun _ => turn_one _
-
-lemma tilt_mul (v : (Mat ℤ_[p])ˣ) : V.tilt (u*v) = (V.tilt v).tilt u :=
-  ext fun _ => turn_mul u v _
 
 lemma tilt_inv : (V.tilt u).tilt u⁻¹ = V := ext fun _ => turn_inv u _
 

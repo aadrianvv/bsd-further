@@ -41,9 +41,6 @@ theorem RelativeLaw.variance_eq (h : d.RelativeLaw) (hb : d.EBase) :
 theorem Full.variance_eq (h : d.Full) : d.variance = d.slope.VarE :=
   variance_eq_VarE h.eBase _ h.energy_eq h.mass h.moment
 
-theorem EFin.variance_eq (h : d.EFin) : d.variance = d.slope.VarE :=
-  variance_eq_VarE h.toEBase _ h.energy_eq h.slope_mass h.slope_moment
-
 end
 
 section Sheet

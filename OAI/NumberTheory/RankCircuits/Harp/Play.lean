@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Harp.Harp
@@ -49,14 +50,8 @@ theorem ringing_one : Ringing (1 : Line E) := by
 @[internal] def pluck (rod : Rod E) (f : GridM E ⟶ᵢ (field E).K) : Line E :=
   ★(Rack.pluck rod f)
 
-theorem shade_apply (c : Tile ⟶ᵢ (field E).K) (p : ToneSpace E) :
-    shade c p = c (ifst p) := by standardize; rfl
-
 theorem pluck_apply (rod : Rod E) (f : GridM E ⟶ᵢ (field E).K) (p) :
     pluck rod f p = f (rod p) := by standardize; rfl
-
-theorem ringing_hum (x : Stroke E) : Ringing (hum x) := by
-  standardize; exact Rack.hum_ne _
 
 theorem play_add (u v : Line E) : play (u+v) = play u + play v := by
   standardize; exact Rack.play_add ..
@@ -72,15 +67,6 @@ theorem play_zero : play (0 : Line E) = 0 := by standardize; exact Rack.play_zer
 
 theorem play_one : play (1 : Line E) = 1 := by
   standardize; exact @Rack.play_one _ _ _ (Classical.typeDecidableEq _)
-
-theorem play_hum (x : Stroke E) :
-    play (hum x) = (field E).pm (actorShift x) := by
-  standardize; ext; exact @Rack.play_hum _ _ _ (Classical.typeDecidableEq _) _ _ _
-
-theorem play_const (x : (field E).K) :
-    play (iconst (ToneSpace E) x) = NF.scalar (Actor E) x := by
-  standardize
-  exact @Rack.play_const _ _ _ (Classical.typeDecidableEq _) _
 
 private theorem full_of_inv {k : NF} {I : Obj} [i : HFinite I] {A B : k.mat I I}
     (hab : A * B = 1) (hba : B * A = 1) : NF.Full A := by

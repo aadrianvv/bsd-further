@@ -167,18 +167,6 @@ lemma ext_prod (h : J.fst = K.fst) (k : J.snd = K.snd) : J = K :=
     (by rintro _ _ rfl; rfl) (by rintro _ _ _ _ rfl rfl; rfl)
     (fun _ ↦ by rw [h]) (fun _ ↦ by rw [k]) s
 
-lemma commute_prod {z : R}
-    (h : ∀ s, Commute z (J.fst.event s)) (k : ∀ s, Commute z (J.snd.event s))
-    (s) : Commute z (J.event s) :=
-  J.event_induction_prod (Commute z)
-    (isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const))
-    (fun _ ih ↦ (Commute.one_right z).sub_right ih)
-    (fun _ _ ih jh ↦ ih.mul_right jh) h k s
-
-lemma commutes_prod {L : Label R γ}
-    (h : L.Commutes J.fst) (k : L.Commutes J.snd) : L.Commutes J :=
-  fun s ↦ commute_prod (h s) (k s)
-
 lemma pair_eq {L : Label R α} {M : Label R β}
     (h : J.fst = L) (k : J.snd = M) : L.pair M = J := by
   have e : (L.pair M).fst = L ∧ (L.pair M).snd = M :=
@@ -203,10 +191,6 @@ omit [RankedRing R] in
 lemma event_coord (i : ι) {s : Set (X i)} (hs : MeasurableSet s) :
     (J.coord i).event s = J.event ((fun x ↦ x i) ⁻¹' s) :=
   J.event_map (measurable_pi_apply i) hs
-
-omit [RankedRing R] in
-lemma commutes_coord (i j : ι) : (J.coord i).Commutes (J.coord j) :=
-  J.commutes_map _ _
 
 lemma gen_pi :
     generateFrom (⋃ i, {t | ∃ s, MeasurableSet s ∧ (fun x ↦ x i) ⁻¹' s = t}) =
@@ -244,14 +228,6 @@ lemma ext_pi (h : ∀ i, J.coord i = K.coord i) : J = K :=
     (by rintro _ _ rfl; rfl) (by rintro _ _ _ _ rfl rfl; rfl)
     (fun i _ ↦ by rw [h]) s
 
-lemma commute_pi {z : R}
-    (h : ∀ i s, Commute z ((J.coord i).event s))
-    (s) : Commute z (J.event s) :=
-  J.event_induction_pi (Commute z)
-    (isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const))
-    (.zero_right _) (fun _ ih ↦ (Commute.one_right z).sub_right ih)
-    (fun _ _ ih jh ↦ ih.mul_right jh) h s
-
 lemma pi_eq {M : ∀ i, Label R (X i)}
     (h : ∀ i, J.coord i = M i) : pi M = J := by
   have e : ∀ i, (pi M).coord i = M i :=
@@ -260,11 +236,6 @@ lemma pi_eq {M : ∀ i, Label R (X i)}
 
 @[simp] lemma pi_coord : pi J.coord = J :=
   pi_eq fun _ ↦ rfl
-
-lemma pi_map (L : Label R α) {f : ∀ i, α → X i}
-    (hf : ∀ i, Measurable (f i)) :
-    (pi fun i ↦ L.map (f i)) = L.map (fun x i ↦ f i x) :=
-  pi_eq fun i ↦ L.map_map (measurable_pi_apply i) (Measurable.of_eval hf)
 
 end Pi
 

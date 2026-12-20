@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Basic.Finite.Prod
@@ -57,9 +58,6 @@ theorem supp_map (f : S → S') : (L.map f).supp = f '' L.supp := by
     exact ⟨s, ⟨x,y,hn⟩, he⟩
   · rintro ⟨s,⟨x,y,h⟩,rfl⟩
     exact ⟨x,y, fun h' => h (h' s rfl)⟩
-
-theorem subsingleton_of_supp {L : Layout S X} (h : L.supp = ∅) : Subsingleton X :=
-  ⟨fun x y => L.separate fun _ => L.rel_of_notMem (by simp [h]) x y⟩
 
 /-- Support sites can be told apart by their agreement tests. -/
 theorem injOn_rel : Set.InjOn L.rel L.supp := by
@@ -127,10 +125,6 @@ theorem map_congr {f g : S → S'} (h : Set.EqOn f g L.supp) : L.map f = L.map g
     · exact a t ((h ht).symm.trans e)
     · exact L.rel_of_notMem ht x y
 
-theorem rel_map_of_injective (f : S → S') (hf : Function.Injective f) (s : S) (x y : X) :
-    (L.map f).rel (f s) x y ↔ L.rel s x y :=
-  ⟨fun h => h s rfl, fun h _ e => (hf e).symm ▸ h⟩
-
 /-! ## Local maps -/
 
 theorem local_id : L.Local L id := fun _ _ _ => id
@@ -144,10 +138,6 @@ theorem local_snd : (L.prod M).Local M Prod.snd := fun _ _ _ h => h.2
 theorem local_eval (i : I) : (pi D).Local (D i) (fun x => x i) := fun _ _ _ h => h i
 
 theorem local_comap (e : Y ≃ X) : (L.comap e).Local L e := fun _ _ _ => id
-
-theorem local_comap_symm (e : Y ≃ X) : L.Local (L.comap e) e.symm := by
-  intro s x y h
-  simpa
 
 theorem local_atom_iff (s : S) (f : X → Y) : L.Local (atom s Y) f ↔ L.At s f := by
   constructor
@@ -293,10 +283,6 @@ def legEquivOn [Nonempty X] (B : Set S) (hB : L.supp ⊆ B) :
 
 theorem local_legEquiv [Nonempty X] :
     L.Local (pi fun s => atom s (L.Leg s)) L.legEquiv :=
-  local_pi (fun s => (L.at_coord s).local_atom)
-
-theorem local_legEquivOn [Nonempty X] (B : Set S) (hB : L.supp ⊆ B) :
-    L.Local (pi fun s : B => atom (s:S) (L.Leg s)) (L.legEquivOn B hB) :=
   local_pi (fun s => (L.at_coord s).local_atom)
 
 end OAI.NumberTheory.Transcendence.Tensor.Layout

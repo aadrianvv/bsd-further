@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Zero
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Chart
@@ -84,21 +85,11 @@ lemma Hbase_Hpull (φ : A →+* B) (u : Y ⟶ X) (x : V.H n) :
 
 variable {V} {W : Bundle X p} {a : Matrix p m X.Fn}
 
-lemma Hpull_Hmap (u : Y ⟶ X) (ha : a ∈ V.hom W) (x : V.H n) :
-    W.Hpull u n (Hmap ha n x) = Hmap (comap_mem u ha) n (V.Hpull u n x) := by
-  have h := basic_fam X
-  rw [← toH_fam x, ← toH_map h, ← toH_pull h, ← toH_pull h,
-    ← toH_map (basic_pull h u), pull_map]
-
 lemma Hbase_Hmap (φ : A →+* B) (ha : a ∈ V.hom W) (x : V.H n) :
     W.Hbase φ n (Hmap ha n x) = Hmap (extend_mem φ ha) n (V.Hbase φ n x) := by
   have h := basic_fam X
   rw [← toH_fam x, ← toH_map h, ← toH_base h, ← toH_base h,
     ← toH_map (basic_base h φ), base_map]
-
-omit [X.Admissible] [Y.Admissible] in
-lemma Hpull_congr {u v : Y ⟶ X} (e : u = v) (x : V.H n) :
-    Hcongr (congrArg V.pull e) n (V.Hpull u n x) = V.Hpull v n x := by subst v; rfl
 
 end
 
@@ -112,9 +103,6 @@ lemma Hpull_bijective [X.Admissible] (e : Y ≅ X) (n : ℕ) :
 def HpullEquiv [X.Admissible] (e : Y ≅ X) (n : ℕ) :
     V.H n ≃ₗ[A] (V.pull e.hom).H n :=
   LinearEquiv.ofBijective _ (V.Hpull_bijective e n)
-
-lemma HpullEquiv_apply [X.Admissible] (e : Y ≅ X) (x : V.H n) :
-    V.HpullEquiv e n x = V.Hpull e.hom n x := rfl
 
 lemma kill_pow [X.Admissible] {L : Line X} {s : X.Fn} (hs : s ∈ L.sects)
     (x : V.H n) (h : V.Hpull (L.D hs).ι n x = 0) :
@@ -132,9 +120,6 @@ namespace Line
 
 variable (L : Line X)
 
-lemma H_subsingleton {T : ι → X.Sub} (h : Atlas T) (hn : Nat.card ι ≤ n) :
-    Subsingleton (L.H n) := L.bundle.H_subsingleton h hn
-
 lemma acyclic_of_affine (h : X.IsAffine) : L.Acyclic := L.bundle.acyclic_of_affine h
 
 lemma H_bounded [X.Admissible] : ∃ N, ∀ n, N ≤ n → Subsingleton (L.H n) := L.bundle.H_bounded
@@ -144,9 +129,6 @@ variable {M : Line X} {s : X.Fn}
 section
 
 variable [X.Admissible] [Y.Admissible] [Z.Admissible]
-
-lemma Hpull_id (x : L.H n) : L.Hpull (𝟙 X) n x = x :=
-  L.bundle.Hpull_id x
 
 lemma Hpull_Hpull (u : Y ⟶ X) (v : Z ⟶ Y) (x : L.H n) :
     (L.pull u).Hpull v n (L.Hpull u n x) = L.Hpull (v ≫ u) n x :=
@@ -165,17 +147,11 @@ lemma Hbase_Hpull (φ : A →+* B) (u : Y ⟶ X) (x : L.H n) :
 
 end
 
-lemma Hpull_congr {u v : Y ⟶ X} (e : u = v) (x : L.H n) :
-    Hcongr (congrArg L.pull e) n (L.Hpull u n x) = L.Hpull v n x := by subst v; rfl
-
 lemma Hpull_bijective [X.Admissible] (e : Y ≅ X) (n : ℕ) :
     Bijective (L.Hpull e.hom n) := L.bundle.Hpull_bijective e n
 
 def HpullEquiv [X.Admissible] (e : Y ≅ X) (n : ℕ) : L.H n ≃ₗ[A] (L.pull e.hom).H n :=
   L.bundle.HpullEquiv e n
-
-lemma HpullEquiv_apply [X.Admissible] (e : Y ≅ X) (x : L.H n) :
-    L.HpullEquiv e n x = L.Hpull e.hom n x := rfl
 
 variable {L}
 
@@ -186,11 +162,6 @@ lemma comap_mem_sub (u : Y ⟶ X) (hs : s ∈ (M-L).sects) :
 lemma extend_mem_sub (φ : A →+* B) (hs : s ∈ (M-L).sects) :
     X.extend φ s ∈ (M.base φ - L.base φ).sects :=
   (M-L).extend_mem φ hs
-
-lemma Hpull_Hmap [X.Admissible] [Y.Admissible] (u : Y ⟶ X)
-    (hs : s ∈ (M-L).sects) (x : L.H n) :
-    M.Hpull u n (Hmap hs n x) = Hmap (comap_mem_sub u hs) n (L.Hpull u n x) :=
-  Bundle.Hpull_Hmap u (bundle_hom hs) x
 
 lemma Hbase_Hmap [X.Admissible] (φ : A →+* B) (hs : s ∈ (M-L).sects) (x : L.H n) :
     M.Hbase φ n (Hmap hs n x) = Hmap (extend_mem_sub φ hs) n (L.Hbase φ n x) :=

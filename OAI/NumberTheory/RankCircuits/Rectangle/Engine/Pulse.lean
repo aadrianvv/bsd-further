@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Land
@@ -37,15 +38,6 @@ variable {z} (c : z.Cell p)
 
 @[trop_trigger height] lemma height_nonneg (d) : 0 ≤ c.height d :=
   div_nonneg (div_nonneg (mul_nonneg (by trop) (by trop)) (by trop)) (by trop)
-
-lemma height_mono {d e} : c.height d ≤ c.height e ↔ d ≤ e := by
-  rw [height,height, div_le_div_iff_of_pos_right (by trop),
-    div_le_div_iff_of_pos_right (by trop), mul_le_mul_iff_left₀ (by trop)]
-  standardize; exact_mod_cast Iff.rfl
-
-
-lemma height_add (d e) : c.height (d+e) = c.height d + c.height e := by
-  standardize; push_cast; ring
 
 end Cell
 

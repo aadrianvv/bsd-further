@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Chain
@@ -33,25 +34,6 @@ variable {P Q : Profile G}
 
 lemma Exhausts.tendsto {s : ℕ → Profile G} (h : Exhausts s P) : Tendsto s atTop (𝓝 P) :=
   tendsto_of_dominated P P (fun n => (h.below n).le) h.pointwise
-
-lemma CompactlyBelow.eventually {s : ℕ → Profile G} (h : Q ≪ₚ P) (hl : ∀ n, (s n).Lsc)
-    (hm : Monotone s) (ht : ∀ z, Tendsto (fun n => s n z) atTop (𝓝 (P z))) :
-    ∀ᶠ n in atTop, Q ≪ₚ s n := by
-  let U (n : ℕ) := {p : Z G × ℝ | p.2 < s n p.1}
-  have hm' : Monotone U := by
-    intro i j hij p hp
-    exact lt_of_lt_of_le hp (hm hij p.1)
-  have hc : closure Q.hypo ⊆ ⋃ n, U n := by
-    intro p hp
-    obtain ⟨n, hn⟩ := ((ht p.1).eventually (lt_mem_nhds (h hp).2)).exists
-    exact mem_iUnion.mpr ⟨n, hn⟩
-  obtain ⟨n, hn⟩ := Q.isCompact_closure_hypo.elim_directed_cover U
-    (fun n => (hl n).isOpen_under) hc hm'.directed_le
-  filter_upwards [eventually_ge_atTop n] with m hnm p hp
-  exact ⟨(h hp).1, hm' hnm (hn hp)⟩
-
-lemma Exhausts.cofinal {s : ℕ → Profile G} (h : Exhausts s P) (hq : Q ≪ₚ P) :
-    ∀ᶠ n in atTop, Q ≪ₚ s n := hq.eventually h.lsc h.mono h.pointwise
 
 namespace Layerable
 variable {test : Profile G → Prop}

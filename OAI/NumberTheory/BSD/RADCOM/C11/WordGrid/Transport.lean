@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.WordGrid.Reindex
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.ConjEndAlg
@@ -32,12 +33,6 @@ def post : Grid Y I Λ where
 theorem post_B (f) : (g.post φ).B f = φ (g.B f) := rfl
 theorem post_σ (a) : (g.post φ).σ a = φ (g.σ a) := rfl
 
-theorem post_lane : (g.post φ).lane = g.lane.post φ := rfl
-theorem post_mask : (g.post φ).mask = g.mask.post φ := rfl
-
-theorem post_zone (f) : (g.post φ).zone f = φ (g.zone f) := rfl
-theorem post_color (f) : (g.post φ).color f = φ (g.color f) := rfl
-
 end Post
 
 variable {J M : Type} (e : J ≃ I) (b : Λ ≃ M)
@@ -54,18 +49,6 @@ def relabel : Grid X J M where
     rw [g.σ_mul_B]
     simp only [Pi.sub_apply,Equiv.symm_apply_apply]
     rfl
-
-theorem relabel_B (u) :
-    (g.relabel e b).B u = g.B (fun w => u (b w.1, fun i => w.2 (e i))) := rfl
-
-theorem relabel_σ (a) :
-    (g.relabel e b).σ a = g.σ (fun i => a (e.symm i)) := rfl
-
-theorem reindex_relabel : g.Reindex (g.relabel e b) e b X.id where
-  on := ⟨rfl,rfl⟩
-  iso := by simp
-  σ _ := by simp [relabel_σ]
-  B _ := by simp [relabel_B]
 
 variable {Y : C.Ob} {f : C.Arr} (t : f :ₒ X ⟶ Y) (hf : f.Iso)
 

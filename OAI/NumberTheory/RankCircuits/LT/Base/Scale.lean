@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Transfer
 public import OAI.NumberTheory.RankCircuits.LT.Geo.Modulus
@@ -93,9 +94,3 @@ lemma measure_mul {x : B K r} (hx : IsUnit x) (s : Set (B K r)) :
   rw [mass_norm, Algebra.norm_apply]
   exact Geo.JacGround.image_det μ (f:=Algebra.lmul (Ground r) _ x)
     (by rw [← Algebra.norm_apply]; exact (hx.map _).ne_zero) s
-
-lemma map_mul_measure {x : B K r} (hx : IsUnit x) :
-    μ.map (x * ·) = ENNReal.ofReal x.mass⁻¹ • μ := by
-  rw [mass_norm, Algebra.norm_apply, ← norm_inv]
-  exact Geo.JacGround.map_det μ (f:=Algebra.lmul (Ground r) _ x)
-    (by rw [← Algebra.norm_apply]; exact (hx.map _).ne_zero)

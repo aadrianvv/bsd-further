@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Stage.Debit
@@ -58,7 +59,6 @@ theorem clip_eq {x} (h : S.r.Mod x) : S.clip x = z.G.res x := by
   rw [max_eq_right (by trop),min_eq_right (by trop)]
 
 def fee (D : Tariff z.k) := S.clip (S.amount D)
-@[legal] theorem legal_fee : Legal S.fee := by unfold fee; legal
 
 variable {S} {D E : Tariff z.k}
 theorem Modest.fee_eq (d : S.Modest D) : S.fee D = z.G.res (S.amount D) :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Flat
 public import OAI.NumberTheory.RankCircuits.Cash.Field
@@ -93,7 +94,6 @@ theorem seg_comm (t : g.R) : X.seg Y t = Y.seg X (1-t) := by
 
 @[simp] theorem tr_const (a : g.R) : (V.const a).tr = a * V.mass := by flat (0 : V.Pt); cash
 @[simp] theorem pair_const (a : g.R) : X.pair (V.const a) = a * X.tr := by flat X; cash
-@[simp] theorem const_pair (a : g.R) : (V.const a).pair X = a * X.tr := by flat X; cash
 @[simp] theorem tr_add : (X+Y).tr = X.tr + Y.tr := by flat X Y; cash
 @[simp] theorem tr_shift (a : g.R) : (X.shift a).tr = X.tr + a * V.mass := by flat X; cash
 @[simp] theorem tr_smul (t : g.R) : (t • X).tr = max t 0 * X.tr := by flat X; cash
@@ -175,11 +175,6 @@ theorem box.tail_zero {a b c : g.R} (h : X.box a) (k : Y.box b) (e : a+b+c ≤ 0
 
 theorem box.d_sq_le {a b : g.R} (h : X.box a) (k : Y.box b) :
     X.d Y ^ 2 ≤ (a+b) * X.d₁ Y := by flat X Y using h,k; cash
-
-theorem subsingleton_of_mass_zero (h : V.mass = 0) : Subsingleton V.Pt := by
-  constructor
-  intro X Y
-  flat X Y using h <;> cash
 
 end Pt
 end OAI.NumberTheory.RankCircuits.Arena

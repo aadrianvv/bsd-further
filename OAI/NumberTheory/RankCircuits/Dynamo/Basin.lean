@@ -39,8 +39,6 @@ theorem basin_self (a i) : Basin a i a :=
 
 @[simp] theorem ht_mk (h i) : (mk h i).ht = hval i := by standardize; rfl
 
-theorem run_edge (h c i) : (mk h i).Step (mk (h.snoc c) i) := Or.inr ⟨c,by simp⟩
-
 variable {a b d : Bay} {i j : ℕ}
 
 theorem After.trans (x : a.After b) (y : b.After d) : a.After d :=
@@ -83,9 +81,6 @@ theorem Basin.parent (x : a.Basin i b) (ne : b ≠ a) :
   exfalso
   apply ne
   standardize with t f; exact (Prod.ext f (Fin.ext t)).symm
-
-theorem Basin.mono (x : a.Basin i b) (g : i < j) : a.Basin j b :=
-  ⟨x.1, by xrtrop [x.2,chip_gap g]⟩
 
 /-- Cursor fee (span within basin). -/
 def fee (a : Bay) (i : ℕ) (b : Bay) :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.Yard.StageOps
@@ -136,8 +137,6 @@ def label : z.yard.Bundle X X' := a
 @[legal] theorem legal_label : Legal (@label z) := by
   legal_intro I X hX X' hX' a ha
   exact ha
-
-theorem prod_label : (a.label ×ᵥ b.label) = (a.prod b).label := rfl
 
 theorem mark (U : X.Sub) :
     a.label.mark U = z.height (a.cold.pull ⊥) - z.height (a.cold.pull U) := rfl

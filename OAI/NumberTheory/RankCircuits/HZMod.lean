@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Algebra
 public import Mathlib.Data.ZMod.Basic
@@ -35,10 +36,5 @@ instance : One (HZMod n) := ⟨★(1)⟩
 instance : Mul (HZMod n) := ⟨fun x y => ★(x * y)⟩
 
 @[internal] def HZMod.val {n : ℕˢ} (x : HZMod n) : ℕˢ := ★(x.val)
-
-theorem HZMod.card (h : n ≠ 0) : hcard (HZMod n) = n := by
-  standardize with h
-  let : NeZero n := ⟨h⟩
-  exact Nat.card_eq_fintype_card.trans (ZMod.card _)
 
 end OAI.NumberTheory.RankCircuits.NSA

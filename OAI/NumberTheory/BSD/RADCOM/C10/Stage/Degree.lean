@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Stage.Cost
@@ -42,46 +43,11 @@ theorem F_le_neg_h (U : Term s P Y) (ht : 0 ≤ t) (hr : 0 ≤ r) :
 theorem h_nonpos (U : Term s P Y) : U.h X z ≤ 0 :=
   neg_nonneg.mp ((U.F_nonneg hx z le_rfl le_rfl).trans (U.F_le_neg_h hx z le_rfl le_rfl))
 
-theorem h_zero (U : Term s P Y) : U.h X 0 = 0 :=
-  le_antisymm (U.h_nonpos hx 0) ((BReached.zero U X).le_h hx)
-
 omit [s.StarLaw] [s.PPRank] in
 theorem h_eq {U : Term s P Y} {d}
     (hf : Tendsto (fun t => U.F X z t t) atTop (𝓝 (-d))) :
     U.h X z = d :=
   neg_injective (tendsto_nhds_unique (U.tendsto_F_term hx z) hf)
-
-theorem h_bot : (⊥ : Term s P Y).h X z = 0 :=
-  h_eq hx z (by
-    rw [neg_zero]
-    exact tendsto_const_nhds.congr' ((eventually_ge_atTop 0).mono fun _ ht =>
-      (F_bot hx z ht ht).symm))
-
-theorem h_top : (⊤ : Term s P Y).h X z = 0 :=
-  h_eq hx z (by
-    rw [neg_zero]
-    exact tendsto_const_nhds.congr' ((eventually_ge_atTop 0).mono fun _ ht =>
-      (F_top hx z ht ht).symm))
-
-omit [s.PPRank] in
-theorem h_supermod (U V : Term s P Y) :
-    U.h X z + V.h X z ≤ (U ⊓ V).h X z + (U ⊔ V).h X z := by
-  rw [← neg_le_neg_iff, neg_add, neg_add]
-  exact le_of_tendsto_of_tendsto
-    ((tendsto_F_term _ hx z).add (tendsto_F_term _ hx z))
-    ((tendsto_F_term _ hx z).add (tendsto_F_term _ hx z))
-    ((eventually_ge_atTop 0).mono fun _ ht => U.F_submod hx z V ht ht)
-
-theorem h_scale (U : Term s P Y) {c : ℝ} (hc : 0 ≤ c) :
-    U.h X (c • z) = c^2 * U.h X z := by
-  rcases hc.eq_or_lt with hc | hc
-  · rw [← hc, zero_smul, h_zero hx, sq, zero_mul, zero_mul]
-  apply neg_injective
-  refine tendsto_nhds_unique ((U.tendsto_F_term hx (c • z)).comp
-    (tendsto_id.const_mul_atTop (show 0 < c^2 from pow_pos hc _))) ?_
-  rw [← mul_neg]
-  exact ((U.tendsto_F_term hx z).const_mul _).congr'
-    ((eventually_ge_atTop 0).mono fun _ ht => (U.F_scale hx z ht ht hc).symm)
 
 theorem h_amp (U : Term s P Y) (Z : s.N.Ob) :
     (U.amp Z).h X z = U.h X z * Z.rk := by
@@ -133,31 +99,10 @@ theorem spread_h (U : S.Tpl) :
 
 variable [s.StarLaw]
 
-theorem h_supermod (U V : S.Tpl) :
-    S.h Z x U + S.h Z x V ≤ S.h Z x (U ⊓ V) + S.h Z x (U ⊔ V) :=
-  Spread.le S.r_pos ((S.spread_h hZ x _).add (S.spread_h hZ x _))
-    ((S.spread_h hZ x _).add (S.spread_h hZ x _)) fun ω =>
-      U.h_supermod (S.cov_legal hZ ω) _ V
-
 variable [s.PPRank]
 
 theorem h_nonpos (U : S.Tpl) : S.h Z x U ≤ 0 :=
   Spread.le S.r_pos (S.spread_h hZ x U) .zero fun ω => U.h_nonpos (S.cov_legal hZ ω) _
-
-theorem h_bot : S.h Z x ⊥ = 0 :=
-  Spread.congr S.r_pos (S.spread_h hZ x _) .zero fun ω => Term.h_bot (S.cov_legal hZ ω) _
-
-theorem h_top : S.h Z x ⊤ = 0 :=
-  Spread.congr S.r_pos (S.spread_h hZ x _) .zero fun ω => Term.h_top (S.cov_legal hZ ω) _
-
-theorem h_zero (U : S.Tpl) : S.h Z 0 U = 0 :=
-  Spread.congr S.r_pos (S.spread_h hZ _ U) .zero fun ω => by
-    rw [QMat.mul_zero, U.h_zero (S.cov_legal hZ ω)]
-
-theorem h_scale (U : S.Tpl) {c : ℝ} (hc : 0 ≤ c) :
-    S.h Z (c • x) U = c^2 * S.h Z x U :=
-  Spread.congr S.r_pos (S.spread_h hZ _ U) ((S.spread_h hZ x U).const_mul _) fun ω => by
-    rw [QMat.mul_smul, U.h_scale (S.cov_legal hZ ω) _ hc]
 
 variable [s.PPLL]
 

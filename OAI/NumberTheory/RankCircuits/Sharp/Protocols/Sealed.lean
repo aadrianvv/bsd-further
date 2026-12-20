@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Chest
@@ -96,9 +97,6 @@ theorem cube : x.Cube w := h.2
 
 theorem narrow {c : Band} (sub : c ⊆ b) : Sealed ι c m w x :=
   ⟨h.marked.narrow sub,h.2⟩
-
-theorem mono (le : w ≤ v) : Sealed ι b m v x :=
-  ⟨h.1,h.cubic.mono le⟩
 
 theorem copy [Spectrum.WAPI] [IsGalois ℚ K] {y} (c : x.Copy y) : Sealed ι b m w y :=
   ⟨c.tagged h.1,c.cube h.2⟩

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Iteration.Flatten
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Diag
@@ -105,16 +106,6 @@ theorem Dive.mul (h : Dive ν o e x g A R) (k : Dive ν o e' x' g' A' R') :
 theorem Along.tgt (h : Along o e x R) : R.g.tgt = e.tgt := by
   rw [← h.link, o.tgt_link]
   exact R.b.eta_tgt.symm
-
-theorem Along.rep (h : Along o e x R) :
-    UP.Fits NW.ul x ∧ UP.ob NW.ul x = e.src := by
-  rw [← h.link]
-  exact (o.src_link R x).mp h.board
-
-theorem Run.rep (h : Run ν o e x g A B) :
-    UP.Fits NW.ul x ∧ UP.ob NW.ul x = e.src :=
-  let ⟨a⟩ := h
-  a.along.rep
 
 theorem Run.bundle (h : Run ν o e x g A B) :
     D.Bundle B ∧ D.η.ob B = e.tgt := by

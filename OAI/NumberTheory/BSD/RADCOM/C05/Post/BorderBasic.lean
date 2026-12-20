@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Border
 import OAI.NumberTheory.BSD.RADCOM.HMat.Basic
@@ -22,12 +23,6 @@ theorem mono (h : k.Cross s t M) (hs : s ⊆ r) (ht : t ⊆ u) : k.Cross r u M :
 theorem add (h : k.Cross s t M) (g : k.Cross s t N) : k.Cross s t (M+N) :=
   ⟨h.rows.add g.rows, h.cols.add g.cols, h.graded.add g.graded⟩
 
-theorem sub (h : k.Cross s t M) (g : k.Cross s t N) : k.Cross s t (M-N) :=
-  ⟨h.rows.sub g.rows, h.cols.sub g.cols, h.graded.sub g.graded⟩
-
-theorem neg (h : k.Cross s t M) : k.Cross s t (-M) :=
-  ⟨QMat.rows_neg.mpr h.rows, QMat.cols_neg.mpr h.cols, h.graded.neg⟩
-
 theorem smul (h : k.Cross s t M) (c : ℝ) : k.Cross s t (c • M) :=
   ⟨h.rows.smul _, h.cols.smul _, h.graded.smul_of_mem (fun _ => coe_mem_qReal _)⟩
 
@@ -40,9 +35,6 @@ theorem mul (h : k.Cross s t M) (g : k.Cross r u N) : k.Cross s u (M*N) :=
 
 theorem mul_pin (h : k.Cross s t M) (g : k.Pin r b x) : k.Pin s b (M*x) :=
   ⟨h.rows.mul _, h.graded.mul g.graded⟩
-
-theorem entries (h : k.Cross s t M) : M.EntriesIn qReal :=
-  h.graded.mem
 
 @[simp] theorem diagId : k.Cross s s (.diagId s) :=
   ⟨by simp, by simp, .diagId _⟩
@@ -63,17 +55,11 @@ theorem add (h : k.Pin s b x) (g : k.Pin s b y) : k.Pin s b (x+y) :=
 theorem sub (h : k.Pin s b x) (g : k.Pin s b y) : k.Pin s b (x-y) :=
   ⟨h.rows.sub g.rows, h.graded.sub g.graded⟩
 
-theorem neg (h : k.Pin s b x) : k.Pin s b (-x) :=
-  ⟨QMat.rows_neg.mpr h.rows, h.graded.neg⟩
-
 theorem smul (h : k.Pin s b x) (c : ℝ) : k.Pin s b (c • x) :=
   ⟨h.rows.smul _, h.graded.smul_of_mem (fun _ => coe_mem_qReal _)⟩
 
 theorem mul_adj (h : k.Pin s b x) (g : k.Pin t b y) : k.Cross s t (x*y.adj) :=
   ⟨h.rows.mul _, g.rows.adj.mul _, h.graded.mul g.graded.adj⟩
-
-theorem entries (h : k.Pin s b x) : x.EntriesIn qReal :=
-  h.graded.mem
 
 theorem unitCol {e} (he : e ∈ s) : k.Pin s (k e) (QMat.unitCol e) :=
   ⟨QMat.rows_unitCol he, .unitCol _⟩
@@ -164,9 +150,6 @@ namespace Border
 variable (B x y Z w) (t : ℝ)
 
 @[simp] theorem plusCov_μ : (B.plusCov x y t).μ = B.μ := rfl
-
-@[simp] theorem plusCov_zero : B.plusCov x y 0 = B := by
-  simp [plusCov]
 
 @[simp] theorem extend_μ (e) : (B.extend e x y t).μ = B.μ / t := rfl
 

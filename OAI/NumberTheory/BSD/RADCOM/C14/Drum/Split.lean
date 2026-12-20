@@ -209,15 +209,6 @@ theorem Calm.sup (x : D.Calm U) (h : D.Good) (y : D.Calm V) : D.Calm (U ⊔ V) w
     exact (le_add_of_nonneg_left ((x.stable _).inf h (y.stable _) |>.cost_nonneg h
       (by simp))).trans (((x.stable _).regular _).submod ((y.stable _).regular _))
 
-theorem Calm.of_le (h : D.Good) (x : ∀ B, D.Stable B (U B))
-    {f : Box → ℝ} (b : ∀ B, D.cost B (U B) B.mass ≤ f B)
-    (l : ∀ B : Box, Tendsto (fun t => f (B.translate t)) atBot (𝓝 0)) :
-    D.Calm U where
-  stable := x
-  low B := by
-    apply squeeze_zero (fun t => (x _).cost_nonneg h (by simp)) (fun t => ?_) (l B)
-    simpa only [Box.mass_translate] using b (B.translate t)
-
 omit [DrumAPI] in
 theorem Good.len_full (h : D.Good) (B w) : len (D.full B w) = D.ρ * B.mass := by
   rw [full_apply, ← Ob.rk, rk_H, h.rank_S]
@@ -288,11 +279,6 @@ theorem Stitched.mono {a b} (x : D.Stitched U a) (h : D.Good) (y : D.Stitched V 
     a ≤ b := by
   rw [← mul_le_mul_iff_right₀ h.pos, ← x.len_sample h 0, ← y.len_sample h 0]
   exact len_mono (l _ _)
-
-omit [DrumAPI] [BackAPI] in
-theorem Stitched.unique {a b} (x : D.Stitched U a) (h : D.Good) (y : D.Stitched U b) :
-    a = b :=
-  le_antisymm (x.mono h y le_rfl) (y.mono h x le_rfl)
 
 omit [DrumAPI] [BackAPI] in
 theorem Stitched.nonneg {a} (x : D.Stitched U a) (h : D.Good) : 0 ≤ a :=

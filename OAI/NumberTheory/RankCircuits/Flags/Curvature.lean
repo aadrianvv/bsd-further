@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Planes
 
@@ -98,8 +99,6 @@ theorem abs_d_sub_pair :
 theorem abs_norm_sub : |X.norm - Y.norm| ≤ X.d Y := X.abs_d_sub Y 0
 
 theorem d_le : X.d Y ≤ X.norm + Y.norm := by simpa using X.d_triangle 0 Y
-
-theorem norm_add : (X+Y).norm ≤ X.norm + Y.norm := by simpa using X.d_add 0 Y 0
 
 theorem d_add_right : (X+Z).d (Y+Z) ≤ X.d Y := by simpa using X.d_add Y Z Z
 

@@ -80,8 +80,6 @@ instance : Shift (Point p X) :=
 
 instance : Len (Point p X) := ⟨fun x => len x.showAt - len (p.tip X)⟩
 
-lemma length (x : Point p X) : len x = len x.showAt - len (p.tip X) := rfl
-
 lemma diff (x y : Point p X) : len x - len y = len x.showAt - len y.showAt :=
   sub_sub_sub_cancel_right _ _ _
 
@@ -243,9 +241,6 @@ lemma display_act {g : X ⟶ᵍ Y} {a : face X ⟶ᵍ face Y}
     (e : Fits (page X) (page Y) g a) (x : p.web X) :
     display (g ▷ᵍ x) = a ▷ᵍ display x :=
   (via_act g x).unique (Point.still x).regular (e.travel _)
-
-lemma display_ten (x : p.web X) (y : p.web Y) :
-    display (x ⊗ᵍ y) = (weave X Y).run (display x ⊗ᵍ display y) := rfl
 
 lemma display_surj (X : 𝓔) [Subsingleton X.lay.idx] :
     Function.Surjective (display : p.web X → _) :=

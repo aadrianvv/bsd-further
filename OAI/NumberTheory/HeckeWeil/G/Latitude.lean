@@ -110,13 +110,8 @@ def dev (x : W A) : W A := shift x (-len x)
 lemma center_dev [TrivialCenter W] (x : W A) : Center (dev x) :=
   TrivialCenter.center _ (len_dev _)
 
-lemma Center.dev (hx : Center x) : G.dev x = x := by simp [G.dev, hx.len_zero]
-
 @[simp] lemma dev_shift (x : W A) (t : ℝ) : dev (shift x t) = dev x := by
   simp [dev, len_shift, shift_shift]
-
-@[simp] lemma shift_dev (x : W A) : shift (dev x) (len x) = x := by
-  simp [dev, shift_shift]
 
 @[simp] lemma dev_zero : dev (0 : W A) = 0 := by simp [dev]
 
@@ -186,10 +181,6 @@ lemma ten_dil (x : W A) (y : W B) (s : ℝ) :
   intro t z
   simp only [d, ← chord_zero_left, ten_chord, ten_zero]
 
-lemma act_cadd (g : A ⟶ᵍ B) (x x' : W A) :
-    g ▷ᵍ cadd x x' = cadd (g ▷ᵍ x) (g ▷ᵍ x') := by
-  simp [cadd_eq, act_dil, act_chord]
-
 lemma ten_cadd (x x' : W A) (y y' : W B) :
     cadd x x' ⊗ᵍ cadd y y' = cadd (x ⊗ᵍ y) (x' ⊗ᵍ y') := by
   simp [cadd_eq, ten_dil, ten_chord]
@@ -200,9 +191,6 @@ lemma Center.dil (hx : Center x) (s : ℝ) : Center (AR.dil s x) := by
   unfold Center at *
   rw [ten_dil, size_dil h, size_dil h, mul_pow, hx]
   ring
-
-lemma Center.cadd (hx : Center x) (hx' : Center x') : Center (AR.cadd x x') :=
-  (hx.chord hx' _).dil _
 
 lemma dev_dil (x : W A) (s : ℝ) : dev (dil s x) = dil s (dev x) := by
   rcases le_total s 0 with h | h

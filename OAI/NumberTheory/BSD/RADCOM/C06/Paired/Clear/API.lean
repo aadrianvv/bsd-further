@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Paired.Clear.Defs
 
@@ -62,11 +63,6 @@ lemma bot (a : Floor L r A) : Cheap L r A (fun _ => ⊥) := by
   filter_upwards [a.neutral] with i n
   exact ⟨n.bundle.reg_bot, by simp [n.bundle.deg_bot]⟩
 
-lemma full (a : Floor L r A) : Cheap L r A (fun i => (W.η.ob (A i)).full) := by
-  apply of_lower a tendsto_const_nhds
-  filter_upwards [a.neutral] with i n
-  exact ⟨n.bundle.reg_full, by simp [n.eq]⟩
-
 lemma inf (x : Cheap L r A X) (y : Cheap L r A Y) (a : Floor L r A) :
     Cheap L r A (fun i => X i ⊓ Y i) := by
   have s := x.tends.add y.tends
@@ -120,10 +116,6 @@ private lemma both (f : W.G.Cut → W.G.Cut → W.G.Cut)
   apply le_trans (div_le_div_of_nonneg_right (lip ..) p.le)
   rw [add_div]
   exact (add_le_add l m).trans (add_halves ε).le
-
-lemma inf (x : AlmostCheap L r A X) (y : AlmostCheap L r A Y) (a : Floor L r A) :
-    AlmostCheap L r A (fun i => X i ⊓ Y i) :=
-  both (· ⊓ ·) dist_inf_le Cheap.inf x y a
 
 lemma sup (x : AlmostCheap L r A X) (y : AlmostCheap L r A Y) (a : Floor L r A) :
     AlmostCheap L r A (fun i => X i ⊔ Y i) :=

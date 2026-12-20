@@ -91,10 +91,6 @@ theorem debit_nominal (h : f.OK) : |f.debit E / 2 - f.nominal E| ≤ 2 * W^5 := 
   legal
 
 @[simp] theorem base_shift (a) : (f.shift a).base E = f.base E := by simp [base]
-theorem base_one (r t) : (one r t).base E = topS.res (stageBase E r) := by simp [base]
-theorem base_pair (r t s u) :
-    (pair r t s u).base E = (one r t).base E + (one s u).base E := by
-  simp only [base,nominal_one,nominal_pair]; rw [Scale.res_add (by trop) (by trop)]
 
 end Fuel
 end OAI.NumberTheory.RankCircuits.Hearth

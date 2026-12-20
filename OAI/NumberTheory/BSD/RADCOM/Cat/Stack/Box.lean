@@ -233,15 +233,6 @@ theorem map_compare_box (h : s.part = t.part) (U : ι → C.Cut) :
 
 /-! Other block maps -/
 
-theorem map_desc_box_le_iff (hf : ∀ i, f i :ₒ s.part i ⟶ X) :
-    (s.desc X f).map (s.box U) ≤ W ↔ ∀ i, (f i).map (U i) ≤ W := by
-  simp only [map_box_le_iff, desc_inc s hf]
-
-theorem map_lift_le_box_iff (hf : ∀ i, f i :ₒ X ⟶ s.part i) :
-    (s.lift X f).map W ≤ s.box U ↔ ∀ i, (f i).map W ≤ U i := by
-  rw [le_box_iff s (map_le_full _ _)]
-  simp only [← map_comp, pr_lift s hf]
-
 theorem map_box_le_box_iff [Finite κ] (v : C.Stack κ) {V : κ → C.Cut} (ha : a.tgt = v.total) :
     a.map (s.box U) ≤ v.box V ↔ ∀ j i, (v.pr j ⊚ a ⊚ s.inc i).map (U i) ≤ V j := by
   rw [le_box_iff v (ha ▸ map_le_full _ _)]

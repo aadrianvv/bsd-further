@@ -109,17 +109,6 @@ def cocycles : Submodule (ZMod p) (G → sl p) where
 
 lemma mem_cocycles {c : G → sl p} : c ∈ r.cocycles ↔ r.IsCocycle c := Iff.rfl
 
-def cobd : sl p →ₗ[ZMod p] (G → sl p) where
-  toFun x g := r.adj g x - x
-  map_add' x y := by
-    funext g
-    rw [Pi.add_apply, map_add, add_sub_add_comm]
-  map_smul' a x := by
-    funext g
-    rw [RingHom.id_apply, Pi.smul_apply, map_smul, smul_sub]
-
-lemma cobd_apply (x : sl p) (g : G) : r.cobd x g = r.adj g x - x := rfl
-
 lemma adj_continuous [IsTopologicalGroup G] (x : sl p) :
     Continuous (fun g => r.adj g x) :=
   ((r.continuous.mul continuous_const).mul (r.continuous.comp continuous_inv)).subtype_mk _

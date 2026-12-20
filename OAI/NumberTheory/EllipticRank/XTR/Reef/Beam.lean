@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Reef.Trio
 
@@ -67,7 +68,6 @@ variable {A : NSA.Obj.{0}} (p : Pier A)
 @[internal] def braid : HPerm (Packet A) := ★(p.braid)
 @[internal] def pair : HFinset A := ★({p.a,p.b})
 
-theorem ne12 : fst p ≠ snd p := by standardize; exact p.ab
 theorem ne3 : thd p ∉ pair p := by standardize; simp [p.ac.symm,p.bc.symm]
 theorem pair_size : HFinset.card (pair p) = 2 := by standardize; simp [p.ab]
 

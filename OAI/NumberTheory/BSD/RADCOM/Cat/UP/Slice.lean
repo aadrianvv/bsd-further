@@ -31,11 +31,6 @@ section
 variable (h : l.Slices m s t)
 include h
 
-theorem src_host : ∀ᶠ i in (U : Filter ι), l.src i = (s i).host := by
-  obtain ⟨_, a, _⟩ := h.mid
-  filter_upwards [a.host, h.src] with i ai vi
-  exact ai.tgt.symm.trans vi.i.tgt
-
 theorem src_obj : ∀ᶠ i in (U : Filter ι), m.src i = (s i).obj := by
   obtain ⟨_, _, a⟩ := h.mid
   filter_upwards [a.host, h.src] with i ai vi
@@ -63,10 +58,6 @@ theorem congr (e : ∀ᶠ i in (U : Filter ι), s i = s' i) : l.Slices m s' t :=
   obtain ⟨r, a, b⟩ := h.mid
   exact ⟨(e.and h.src).mono fun _ he => he.1 ▸ he.2, h.tgt,
     r, a.congr (e.mono fun _ hi => congrArg _ hi), b.congr (e.mono fun _ hi => congrArg _ hi)⟩
-
-theorem links (e : l.Same n) (d : m.Same p) : n.Slices p s t := by
-  obtain ⟨r, a, b⟩ := h.mid
-  exact ⟨h.src, h.tgt, r, a.same (.refl _) e, b.same (.refl _) d⟩
 
 variable [F.PP]
 
@@ -141,24 +132,7 @@ theorem act (hf : l.Arr n f a)
   have ov := h.over k hf hg o
   exact ⟨ov.span, ov.act.symm ▸ hg⟩
 
-theorem span (hf : l.Arr n f a)
-    (o : ∀ᶠ i in (U : Filter ι), (s i).Span (s' i) (f i)) :
-    t.Span t' a :=
-  (h.act k hf (o.mono fun _ oi => oi.over)).1
-
 end
-
-theorem same (h : l.Slices m s t) (k : l.Slices m s' t')
-    (e : ∀ᶠ i in (U : Filter ι), (s i).Same (s' i)) :
-    t.Same t' := by
-  have a := h.over k (.id_of l h.src_host) (.id_of m h.src_obj)
-    (e.mono fun _ ei => ei.over)
-  have b := k.over h (.id_of l k.src_host) (.id_of m k.src_obj)
-    (e.mono fun _ ei => ei.symm.over)
-  exact a.same (le_antisymm a.hi b.hi)
-
-theorem unique (h : l.Slices m s t) (k : l.Slices m s t') : t.Same t' :=
-  h.same k (h.src.mono fun _ hi => hi.same)
 
 theorem same_tgt (h : l.Slices m s t) (e : t.Same t') : l.Slices m s t' := by
   obtain ⟨r, _, tr, a, b⟩ := h.middle
@@ -253,21 +227,5 @@ theorem exists_slices_of (l : F.UPLink)
   have q := o.comp_id (p.inv_id j rfl)
   rw [j.comp_inv] at q
   exact q.same hi'
-
-theorem Slices.of_flatten (h : l.Slices m s t) (k : m.Slices n s' t')
-    (e : ∀ᶠ i in (U : Filter ι), (s i).Flatten (s' i) (s'' i))
-    (w : t.Flatten t' t'') :
-    l.Slices n s'' t'' := by
-  obtain ⟨v, q⟩ := l.exists_slices n (e.mono fun _ ei => ei.tot)
-    ((h.src_host.and e).mono fun _ hi => hi.1.trans hi.2.host.symm)
-    ((k.src_obj.and e).mono fun _ hi => hi.1.trans hi.2.obj.symm)
-  exact q.same_tgt ((h.flatten k q e).same w)
-
-theorem Slices.thenDo [∀ i, (C i).Reg] [D.Reg]
-    (h : l.Slices m s t) (k : m.Slices n s' t') :
-    l.Slices n (fun i => (s i).thenDo (s' i)) (t.thenDo t') := by
-  refine h.of_flatten k ?_ (h.tgt.flatten k.tgt (h.tgt_obj.symm.trans k.tgt_host))
-  filter_upwards [h.src, k.src, h.src_obj, k.src_host] with i a b c d
-  exact a.flatten b (c.symm.trans d)
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

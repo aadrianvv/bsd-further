@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Bake
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
@@ -121,14 +122,6 @@ theorem shows (hf : ∀ z, f z :ₒ A z ⟶ B z)
   refine ⟨hf, p, hp, fun z => ?_⟩
   obtain ⟨q,hq,e,r⟩ := all z
   rw [a.see_eq b (hf z) hq e, r]
-
-theorem zero : a.Has b (fun z => (A z).zero (B z)) := by
-  refine a.shows b (fun z => ⟨rfl,rfl⟩) (Pack.Graph.zero ..) fun z => ?_
-  refine ⟨(x.obj z).zero (y.obj z),⟨rfl,rfl⟩,?_,?_⟩
-  · have ha := a.on z
-    have hb := b.on z
-    rwₒ [comp_zero, zero_comp, ha.src, hb.tgt]
-  · rw [D.η.arr_zeroT, a.base, b.base]
 
 theorem fst : (a.plus b).Has a (fun z => (A z).fst (B z)) := by
   refine shows _ _ (fun z => ⟨rfl,rfl⟩) (Pack.Graph.fst ..) fun z => ?_

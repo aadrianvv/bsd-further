@@ -154,12 +154,6 @@ theorem frame_inj {M N} : P.frame Q M = P.frame Q N ↔ M = N :=
   ext
   simp
 
-theorem lift_injective : Function.Injective P.lift :=
-  Function.LeftInverse.injective P.drop_lift
-
-@[simp] theorem lift_inj {X Y} : P.lift X = P.lift Y ↔ X = Y :=
-  P.lift_injective.eq_iff
-
 @[simp] theorem col_apply (i x a b) :
     P.col i x (P.axis i a) b = x a := by
   rw [← proj_mul_apply, col_eq, ← QMat.mul_assoc, proj_mul_adj,
@@ -177,12 +171,6 @@ theorem col_apply_of_ne (hne : i ≠ j) (x a b) :
 
 @[simp] theorem read_col (i x) : P.read i (P.col i x) = x := by
   funext a; rw [read_eq, col_apply]; rfl
-
-theorem col_injective (i) : Function.Injective (P.col i) :=
-  Function.LeftInverse.injective (P.read_col i)
-
-@[simp] theorem col_inj {i x y} : P.col i x = P.col i y ↔ x = y :=
-  (P.col_injective i).eq_iff
 
 theorem frame_mul_col (M : BlockPair v w) (i x) :
     P.frame Q M * Q.col i x = P.col i ((M i) *ᵥ x) := by
@@ -221,10 +209,6 @@ theorem tr_lift_mul (X) (A : HMat ℕ) :
     ((P.lift X).mat * A.mat).tr = X.dot (P.drop A) :=
   (HMat.inner_eq_tr ..).symm.trans (P.inner_lift ..)
 
-@[simp] theorem inner_lift_lift (X Y) :
-    ⟪P.lift X, P.lift Y⟫ = X.dot Y := by
-  rw [inner_lift, drop_lift]
-
 @[simp] theorem lift_one : P.lift 1 = HMat.diagId P.axes := by
   apply HMat.ext_apply; intro a b
   by_cases ha : a ∈ P.axes
@@ -238,11 +222,6 @@ theorem tr_lift_mul (X) (A : HMat ℕ) :
       · simp [P.lift_apply_of_ne _ h, P.axis_ne h]
     rw [(P.on_lift _).2.eq_zero hb, HMat.mat_diagId, (QMat.cols_diagId _).eq_zero hb]
   rw [(P.on_lift _).1.eq_zero ha, HMat.mat_diagId, (QMat.rows_diagId _).eq_zero ha]
-
-theorem tr_lift (X) : (P.lift X).tr = X.dot 1 := by
-  rw [← P.inner_lift_lift, HMat.inner_eq_tr, lift_one, HMat.mat_diagId,
-    (P.on_lift _).2.mul_diagId]
-  rfl
 
 theorem quad_col (A) (i x) :
     (A : HMat ℕ).quad (P.col i x) = (P.drop A).ev i x x := by

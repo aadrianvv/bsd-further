@@ -18,7 +18,6 @@ variable (W : Coh) {A B : W.C.Ob} {X Y : W.G.Back.Cut}
 variable {f g : W.C.Back.Arr}
 
 @[wt 100] theorem H_eq (A : W.C.Ob) : W.H A = (W.η.ob A).back := rfl
-@[simp] theorem front_H (A) : (W.H A).front = W.η.ob A := Ob.front_back _
 
 @[simp] theorem Harr_back (f) : W.Harr f.back = (W.η.arr f).back := by
   rw [Harr, Arr.front_back]
@@ -87,9 +86,6 @@ variable [W.Strict]
   rwₒ [H, H, H, W.η.ob_mul, Ob.back_mul]
 
 @[simp, wt] theorem H_one : W.H 1 = 1 := by rw [H, W.η.ob_one, Ob.back_one]
-@[simp, wt] theorem H_plus (A B) : W.H (A ⊞ B) = W.H A ⊞ W.H B := by
-  rw [H, H, H, W.η.ob_plusT, Ob.back_plus]
-@[simp, wt] theorem H_zero : W.H 0 = 0 := by rw [H, W.η.ob_zero, Ob.back_zero]
 
 theorem Harr_mul (f g) : W.Harr (f * g) = W.Harr f * W.Harr g := by
   rwₒ [Harr, Harr, Harr, Arr.front_mul, W.η.arr_mul, Arr.back_mul]

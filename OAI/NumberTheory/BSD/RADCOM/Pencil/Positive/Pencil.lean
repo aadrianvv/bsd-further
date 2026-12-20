@@ -40,13 +40,6 @@ lemma Ex.pd (h : F.Ex) (hl : F.Linear) (hs : F.supp = s)
 
 namespace PD
 
-lemma slice (h : F.PD (s ∪ t)) (d : Disjoint s t) (hb : b.PD t) : (F.slice s b).PD s := by
-  have hs : s ⊆ F.supp := by rw [h.supp]; exact Finset.subset_union_left
-  refine ⟨h.ex.slice hs b, h.linear.slice _ _, rfl, ?_⟩
-  ext u
-  rw [mem_slice, mem_pdDom, h.mem_iff]
-  exact ⟨fun w => w.2.of_add_left w.1.on hb.on d, fun hu => ⟨hu.width, hu.add_union hb⟩⟩
-
 lemma prod_dom [C.Tensor] (h : F.PD s) (hg : G.PD t) (d : Disjoint s t) :
     (F.prod G).dom = pdDom (s ∪ t) := by
   rw [Pen.prod_dom, h.supp, hg.supp, h.dom, hg.dom, hull_boxDom_pdDom d]
@@ -64,12 +57,6 @@ lemma ren (h : F.PD t) (hf : ∀ i ∈ s, color (f i) = color i) (hb : Set.BijOn
   rw [mem_ren_dom, mem_pdDom, h.mem_iff]
   exact ⟨fun w => w.2.of_ren_of_bijOn w.1 hb,
     fun hu => ⟨hu.width, hu.ren_of_bijOn hf hb⟩⟩
-
-lemma of_eqOn (h : G.PD s) (he : F.EqOn G (pdDom s)) (hs : F.supp = s)
-    (hd : F.dom = pdDom s) : F.PD s := by
-  rw [← hd] at he
-  have hd' : F.dom = G.dom := hd.trans h.dom.symm
-  exact ⟨he.ex_congr h.ex (hs.trans h.supp.symm) hd', he.linear h.linear hd'.subset, hs, hd⟩
 
 end PD
 end OAI.NumberTheory.BSD.RADCOM.Pen

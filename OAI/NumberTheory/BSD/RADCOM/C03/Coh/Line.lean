@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Roof
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.IntMul
@@ -81,10 +82,6 @@ theorem lift_mul (h : W.Line L) {f} (i : W.Integral A B f) :
 
 theorem below (h : W.Line L) (i : W.Below A B) : W.Below (L * A) (L * B) :=
   h.bundle.below.mul i
-
-theorem incl_mul (h : W.Line L) (i : W.Below A B) :
-    W.incl (L * A) (L * B) = L.id * W.incl A B := by
-  rw [h.bundle.below.incl_mul i, W.incl_self h.bundle]
 
 end Line
 

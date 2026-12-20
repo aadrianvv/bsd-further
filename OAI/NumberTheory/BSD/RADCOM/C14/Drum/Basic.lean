@@ -193,12 +193,6 @@ theorem trim_on (p w u) :
 @[wt] theorem tgt_btrim (p w u) :
     (D.btrim p w u).tgt = (D.T u).back := (h.btrim_on ..).tgt
 
-@[wt] theorem src_trim (p w u) :
-    (D.trim p w u).src = W.H (D.T w) := (h.trim_on ..).src
-
-@[wt] theorem tgt_trim (p w u) :
-    (D.trim p w u).tgt = W.H (D.T u) := (h.trim_on ..).tgt
-
 theorem bdel_self {p} (hp : p ∈ D.primes) (B) (w) :
     D.bdel p B w w = (D.S B w).back.id := by
   simpa only [back_id] using! congrArg Arr.back ((h.rf.slot_laws B).rad_self hp w)

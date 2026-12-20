@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Chime
 public import OAI.NumberTheory.BSD.RADCOM.C06.QGram.API
@@ -63,12 +64,6 @@ def Diamond (t u : Draw) (p : HMat ℕ → ℝ) (W : HMat ℕ) : Prop :=
     p (W+dy+dz) - p (W+dy) - p (W+dz) + p W = 0
 
 namespace Diamond
-
-theorem scale {p : HMat ℕ → ℝ} (h : Diamond t u p W) (r : ℝ) :
-    Diamond t u (fun X => r * p X) W := by
-  intro a ha
-  dsimp only
-  rw [← mul_sub, ← mul_sub, ← mul_add, h a ha, mul_zero]
 
 open Chime
 

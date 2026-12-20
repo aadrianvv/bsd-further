@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Fork
 
@@ -76,8 +77,3 @@ theorem bake_long (a : ¬ d ≤ full) : bake d f = 0 := by simp [bake,a]
 
 theorem bake_const (a : d ≤ full) (x : V.Pt) : bake d (fun _ => x) = x :=
   Fired.bake a ⟨fun _ _ => x, ⟨by legal,by simp⟩, rfl, fun _ _ => rfl⟩
-
-@[simp] theorem bake_zero : bake (V:=V) d (fun _ => 0) = 0 := by
-  by_cases a : d ≤ full
-  · exact bake_const a _
-  · exact bake_long a

@@ -88,11 +88,6 @@ structure GradeLink (f : C.Fil γ) (d : Chart W.columnShell A) (s : γ → A)
 
 variable {B : Type*} [AddCommGroup B] [Module ℝ B]
 
-theorem map_grade (f : C.Fil γ) (d : Chart f.base.columnShell A) (s : γ → A)
-    (l : A →ₗ[ℝ] B) :
-    (d.grade f s).map l = (d.map l).grade f (fun i => l (s i)) := by
-  simp only [grade, map, Deg.map_gradeFil]
-
 theorem map_gradeAt (V : C.Ob) (f : C.Fil γ) (d : Chart W.columnShell A) (s : γ → A)
     (l : A →ₗ[ℝ] B) :
     (d.gradeAt V f s).map l = (d.map l).gradeAt V f (fun i => l (s i)) := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.FrameRealize
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Vertical
@@ -46,10 +47,6 @@ abbrev testD (A : (L.W I).Col) (Y : HMat (I × L.σ)) :=
 namespace Frame
 variable {L} {A : (L.W I).Col} {p} (h : L.Frame p A) {u : E.D.G.Cut}
 include h
-
-theorem vis : L.vis.mem A u ↔ E.Vis p u :=
-  let k := L.frame A
-  k.live.vis_iff h.live (k.isom h)
 
 theorem vertical : (L.vd A).Same (E.vertical p (L.tile I) (L.center I)) :=
   let k := L.frame A
@@ -105,10 +102,6 @@ theorem coord_hm (x : QCol (I × L.σ)) : L.coord (L.hm x) = x := rfl
 theorem deg (hu : (L.vd A).Reg u) (x) :
     (L.hor A x).deg u = ((L.vd A).deg u).quad x :=
   (L.degree hu (L.hm x)).symm
-
-theorem deg' (hu : (L.vd A).Reg u) (x) :
-    (L.quadD A x).deg u = (L.hor A x).deg u :=
-  (L.deg hu x).symm
 
 theorem dense (A : (L.W I).Col) :
     L.vis.lat A ⊆ closure {z | (L.display.cell A).d.Reg z} :=

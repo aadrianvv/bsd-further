@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Local.Galois
 public import OAI.NumberTheory.BSD.RADCOM.ST.Frob
@@ -48,9 +49,6 @@ namespace Curve
 variable (E : Curve)
 
 public section
-
-theorem hasse (hp : E.Good p) : E.tr p ^ 2 ≤ 4 * p.val :=
-  ((E.geo_good p).mpr hp).hasse
 
 theorem Good.not_dvd_two_pow {E : Curve} (hp : E.Good p) (k : ℕ) : ¬ p.val ∣ 2^k :=
   fun h => Nat.not_dvd_of_pos_of_lt (by decide) (lt_of_lt_of_le (by decide) hp.1)

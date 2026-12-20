@@ -101,8 +101,6 @@ structure Control (K : ℝ) (x : X) : Prop where
 
 theorem R_nonneg (x y J) : 0 ≤ D.R x y J := ENNReal.toReal_nonneg
 
-theorem rev_R (x y) : D.rev.R y x = D.R x y := rfl
-theorem rev_q (x y) : D.rev.q y x = D.q x y := rfl
 theorem rev_T (x y) : D.rev.T y x = D.T x y := rfl
 
 theorem rev_err (x y) : D.rev.err y x = D.err x y := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Line.Action
@@ -57,13 +58,6 @@ theorem lift (L M : AG.Line X) {s} (hs : s ∈ (M-L).sects) :
     (R.obj L).lift.Sq (R.obj M).lift (F.map L M s) (F'.map L M s) :=
   ((R.obj L).sq_iff (R.obj M) (F.map_on ..) (F'.map_on ..)).mpr (R.map L M hs)
 
-theorem projector : F'.Acts (i ⊚ p) :=
-  ⟨fun L => (R.obj L).projector, fun L M _ hs => (R.map L M hs).comm⟩
-
-theorem acts {f f'} (h : R.gen.Sq R.gen f f') (hf : F'.Acts f') : F.Acts f :=
-  ⟨fun L => (R.obj L).sub (R.obj L) (hf.integral L) h.retype, fun L M _ hs =>
-    ((R.square L M hs).comp h).eq_of_eq (h.comp (R.square L M hs)) (hf.comm L M hs)⟩
-
 theorem ex (h : F'.Ex) : F.Ex := by
   refine ⟨fun L => (R.obj L).left, ?_, ?_, ?_, ?_⟩
   · intro L
@@ -97,15 +91,6 @@ theorem linear [W.C.Linear KB] (h : F'.Linear) : F.Linear := by
   · rwₒ [sca_comp, comp_sca]
 
 attribute [local wt] src_map tgt_map
-
-theorem amp [W.Strict] {A A' j q} (S : W.IRetract A A' j q) :
-    (F.amp A).Retract (F'.amp A') (i*j) (p*q) := by
-  refine ⟨fun L => (R.obj L).mul S, ?_⟩
-  intro L M s hs
-  change Sheet.Retract.Sq _ _ (W.η.arr (F.map L M s * A.id))
-    (W.η.arr (F'.map L M s * A'.id))
-  rwₒ [W.η.arr_mul, W.η.arr_mul, W.η.arr_idT, W.η.arr_idT]
-  exact ((R.map L M hs).mul S.gen.sq_id).retype
 
 end Retract
 end Coh.LineAction

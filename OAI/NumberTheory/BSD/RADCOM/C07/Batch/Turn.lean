@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Gear
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Exact
@@ -257,13 +258,6 @@ theorem col_square (hu : u ∈ F.dom) (hv : v ∈ F.dom)
       F.map (u+p.d) (v+p.d) r (p.col F u x) := by
   rw [k.col_apply hu, k.col_apply hv, map_add,
     k.square_aux hf hu hv hr k.pencil.left, k.square_aux hf hu hv hr k.pencil.right]
-
-theorem plus_stable : F.Stable (p.plus F) where
-  le := k.le
-  action {u v r} hu hv hr := by
-    refine map_le_iff.mpr fun x hx => mem_ker.mpr ⟨?_, ?_⟩
-    · rw [(k.row_on hv).src]; exact (F.map_on ..).apply_mem x
-    · rw [k.row_square hf hu hv hr, (mem_ker.mp hx).2, map_zero]
 
 theorem stable_plus {q : Turn T C} (hq : q.Valid F)
     (a : ∀ u ∈ F.dom, (p.g u).Comm (q.g u)) :

@@ -15,28 +15,12 @@ variable {A B : HMat ℕ} {s t : Finset ℕ}
 
 namespace HMat
 
-lemma WallPD.real (ha : A.WallPD s) : A.EntriesIn qReal := ha.rat.mono (qRat_le _)
-
 lemma PD.wallPD (ha : A.PD s) (hr : A.EntriesIn qReal) : A.WallPD s :=
   ⟨ha, fun i j => (ha.allowed.graded_qRat hr).mem i j⟩
 
 lemma DP.wallPD (ha : A.DP s) : A.WallPD s := ha.toPD.wallPD ha.qReal
 
-lemma WallPD.rat_smul (ha : A.WallPD s) {q : ℚ} (hq : 0 < q) : (q • A).WallPD s :=
-  ⟨ha.toPD.rat_smul hq, ha.rat.rat_smul q⟩
-
 lemma WallPD.nonneg (ha : A.WallPD s) : 0 ≤ A := ha.toPD.nonneg
-
-lemma WallPD.add_nonneg (ha : A.WallPD s) (hw : B.Width s)
-    (hr : B.EntriesIn qRat) (hb : 0 ≤ B) : (A+B).WallPD s :=
-  ⟨ha.toPD.add_nonneg hw hb, ha.rat.add hr⟩
-
-lemma WallPD.add (ha : A.WallPD s) (hb : B.WallPD s) : (A+B).WallPD s :=
-  ha.add_nonneg hb.width hb.rat hb.nonneg
-
-lemma WallPD.add_union (ha : A.WallPD s) (hb : B.WallPD t) :
-    (A+B).WallPD (s ∪ t) :=
-  ⟨ha.toPD.add_union hb.toPD, ha.rat.add hb.rat⟩
 
 lemma WallPD.step (ha : A.WallPD s) {i} (hi : i ∈ s) {q : ℚ} (hq : 0 ≤ q) :
     (A + q • diagId {i}).WallPD s :=
@@ -48,8 +32,6 @@ lemma WallPD.lower (ha : A.WallPD s) :
   exact ⟨q, hq, h, ha.rat.sub ((DP.diagId _).wallPD.rat.rat_smul q)⟩
 
 lemma WallPD.diagId (s : Finset ℕ) : (diagId s).WallPD s := (DP.diagId s).wallPD
-
-lemma WallPD.zero : (0 : HMat ℕ).WallPD ∅ := DP.zero.wallPD
 
 end HMat
 

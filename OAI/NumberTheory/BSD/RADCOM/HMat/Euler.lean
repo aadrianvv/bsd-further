@@ -18,9 +18,6 @@ theorem ext {e f : QEuler ι} (h : ∀ X Y, e X Y = f X Y) : e = f :=
 
 def IsSymm (e : QEuler ι) : Prop := ∀ X Y, e X Y = e Y X
 
-theorem IsSymm.add {e f : QEuler ι} (he : e.IsSymm) (hf : f.IsSymm) : IsSymm (e + f) :=
-  fun X Y => congrArg₂ (·+·) (he X Y) (hf X Y)
-
 theorem IsSymm.sub {e f : QEuler ι} (he : e.IsSymm) (hf : f.IsSymm) : IsSymm (e - f) :=
   fun X Y => congrArg₂ (·-·) (he X Y) (hf X Y)
 
@@ -52,16 +49,6 @@ theorem pull_apply (A : QMat ι κ) (e : QEuler ι) (X Y : HMat κ) :
 theorem IsSymm.pull {e : QEuler ι} (he : e.IsSymm) (A : QMat ι κ) :
     IsSymm (pull A e) :=
   fun _ _ => he _ _
-
-theorem pull_pull (A : QMat ι κ) (B : QMat κ ν) (e : QEuler ι) :
-    pull B (pull A e) = pull (A * B) e := by
-  have h (X : HMat ν) : (X.push B).push A = X.push (A * B) :=
-    HMat.ext (by simp [QMat.mul_assoc])
-  exact ext fun X Y => by simp only [pull_apply, h]
-
-@[simp] theorem pull_one [Finite ι] (e : QEuler ι) : pull 1 e = e := by
-  have h (X : HMat ι) : X.push 1 = X := HMat.ext (by simp)
-  exact ext fun X Y => by simp only [pull_apply, h]
 
 theorem pull_cov (A : QMat ι κ) (e : QEuler ι) (x y : QCol κ) :
     pull A e x.cov y.cov = e (A * x).cov (A * y).cov := by
@@ -107,10 +94,6 @@ theorem pull_corr (A : QMat ι κ) (β : ℝ) (g : HMat ι) :
   rw [pull_apply, corr_apply, corr_apply, h, h, HMat.mat_pull,
     HMat.mat_push, HMat.mat_push, ← QMat.mul_assoc _ (A * Y.mat), QMat.tr_mul_comm]
   simp only [QMat.mul_assoc]
-
-@[simp] theorem corr_zero (β : ℝ) : corr β (0 : HMat ι) = 0 := by
-  apply ext
-  simp [corr_apply]
 
 /-- Additive extension to words. -/
 def word (I : Type) [Fintype I] [Finite ι] (e : QEuler ι) : QEuler (I × ι) :=

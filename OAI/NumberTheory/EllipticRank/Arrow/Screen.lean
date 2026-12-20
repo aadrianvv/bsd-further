@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Performance
 public import OAI.NumberTheory.EllipticRank.Arrow.Raw
@@ -81,8 +82,6 @@ set_option allowUnsafeReducibility true
 attribute [local reducible] padWire rawWire Pad FQ.Input.sz FQ.Input.reg
 
 theorem pad_sz : z.input.sz z.padWire = z.volume := by standardize; rfl
-
-theorem raw_sz : z.input.sz z.rawWire = z.width := by pstd; exact P.raw_vol _
 
 open HX
 

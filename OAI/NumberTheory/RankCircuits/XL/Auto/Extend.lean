@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.PathLoop
@@ -22,10 +23,6 @@ namespace Par
 
 variable {W : Type*} [AddCommGroup W] {N : ℕ} {f : QG → W} (p : Par N f)
 include p
-
-lemma mono {M : ℕ} (le : GammaQ M ≤ GammaQ N) : Par M f where
-  mul _ hx _ hy := p.mul _ (le hx) _ (le hy)
-  vanishes _ hx := p.vanishes _ (le hx)
 
 lemma eq_of_smul {γ δ : QG} (h : γ ∈ GammaQ N) (k : δ ∈ GammaQ N) (x : P)
     (e : γ • x = δ • x) : f γ = f δ := by

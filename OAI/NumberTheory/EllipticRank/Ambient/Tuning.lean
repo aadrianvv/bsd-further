@@ -21,7 +21,4 @@ theorem Playhouse.rebate (z : Playhouse) (v : View) :
   rw [δ]
   trop [v.range]
 
-theorem Playhouse.width_mod (z : Playhouse) :
-    z.finish.G.Mod (StageSize.rolls : ℝˢ) := by trop
-
 end OAI.NumberTheory.EllipticRank.Casting

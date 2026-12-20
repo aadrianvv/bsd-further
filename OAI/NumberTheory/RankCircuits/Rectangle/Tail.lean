@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.HotPage
@@ -21,16 +22,9 @@ variable {plain : Bool} (z : Plates plain)
 def tailY (s : Slot) (p : HPrime) (m : Mode) (i : ℕˢ) : (z.Y s p m).Sub :=
   (z.resY s (z.notch s i) p m).ker
 
-@[legal] theorem legal_tailY : Legal z.tailY := by unfold tailY; legal
-
 variable [HotPage z] {s : Slot} {p : HPrime} {m : Mode}
 variable (hs : z.Live s) (hp : z.Has p) (hm : z.Valid m)
 include hs hp hm
-
-theorem tailY_full {i} (h : s.m z.n ≤ i) : z.tailY s p m i = ⊥ := by
-  rw [tailY, z.notch_full s h, z.resY_self hs hp hm]
-  ext; simp
-
 
 theorem tailY_anti {i j} (h : i ≤ j) : z.tailY s p m j ≤ z.tailY s p m i := by
   intro _ x hx

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.DegreePi
@@ -61,28 +62,7 @@ theorem pole_sum_le {g : Scale} [g.Small I] (hg : g ≤ t.h)
   simp [F] at t₁
   rtrop -triggers only [t₁, a.pole_zero b k, hg]
 
-theorem pole_sum [t.h.Small I] (f : I → (X ⟶ₕ Y)) (k : t.Speed := t.fast)
-    (hf : Legal f := by legal) :
-    a.pole b (∑ₕ i, f i) k ≤ₐ[t.h.v] Scale.sum (fun i => a.pole b (f i) k) := by
-  have : Legal X' := a.legal_hot
-  have : Legal Y' := b.legal_hot
-  exact a.pole_sum_le b le_rfl f _ (fun _ => by rtrop -triggers only)
-
 variable [W.HasPi] [t.r.Small I] (α)
-
-theorem pole_coords (f : X ⟶ₕ Πₕ i, A i) (k : t.Speed := t.fast)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal) :
-    a.pole (pi α hA hA' hα) f k ≤ₐ[t.h.v]
-      Scale.sum (fun i => a.pole (α i) ((Hom.eval A i).comp f) k) := by
-  have : t.h.Small I := Scale.Small.mono (inferInstance : t.r.Small I) t.gaps.2.1.le
-  have : Legal X' := a.legal_hot
-  have h := a.pole_sum_le (pi α) le_rfl
-    (fun i => ((Hom.single A i).comp (Hom.eval A i)).comp f)
-    (fun i => a.pole (α i) ((Hom.eval A i).comp f) k) (k:=k)
-    (fun i => by rw [Hom.comp_assoc]; exact a.pole_before_arrow (arrow_single α i) _ k)
-  rw [← Hom.sum_comp f, Hom.sum_single_eval A, Hom.id_comp] at h
-  exact h
 
 theorem pole_cocoords (f : (Πₕ i, A i) ⟶ₕ X) (k : t.Speed := t.fast)
     (hA : Legal A := by legal) (hA' : Legal A' := by legal)
@@ -98,45 +78,7 @@ theorem pole_cocoords (f : (Πₕ i, A i) ⟶ₕ X) (k : t.Speed := t.fast)
   rw [← Hom.comp_sum f, Hom.sum_single_eval A, Hom.comp_id] at h
   exact h
 
-theorem pole_pi (f : ∀ i, X ⟶ₕ A i) (k : t.Speed := t.fast)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal) (hf : Legal f := by legal) :
-    a.pole (pi α hA hA' hα) (Hom.pi f) k ≤ₐ[t.h.v]
-      Scale.sum (fun i => a.pole (α i) (f i) k) := by
-  simpa (disch := licit) using a.pole_coords α (Hom.pi f) k
-
-theorem pole_copi (f : ∀ i, A i ⟶ₕ X) (k : t.Speed := t.fast)
-    (hA : Legal A := by legal) (hA' : Legal A' := by legal)
-    (hα : Legal α := by legal) (hf : Legal f := by legal) :
-    (pi α hA hA' hα).pole a (Hom.copi f) k ≤ₐ[t.h.v]
-      Scale.sum (fun i => (α i).pole a (f i) k) := by
-  simpa (disch := licit) using a.pole_cocoords α (Hom.copi f) k
-
 variable (I)
-
-theorem pole_diag (k : t.Speed := t.fast) :
-    a.pole (a.copow I) (Hom.diag I X) k =ₐ[t.h.v] 0 := by
-  have : Legal X' := a.legal_hot
-  have : t.h.Small I := Scale.Small.mono (inferInstance : t.r.Small I) t.gaps.2.1.le
-  have hd : Hom.diag I X = Hom.pi (fun _ : I => Hom.id X) := by ext; simp (disch := licit)
-  rw [hd]
-  unfold copow
-  have h := a.pole_pi (fun _ : I => a) (fun _ => Hom.id X) k
-  rw [Scale.sum_const (I:=I) (a.pole a (Hom.id X) k)] at h
-  rtrop only [h, a.pole_id k, t.h.small_mod I]
-
-theorem pole_codiag (k : t.Speed := t.fast) :
-    (a.copow I).pole a (Hom.codiag I X) k =ₐ[t.h.v] 0 := by
-  have : Legal X' := a.legal_hot
-  have : t.h.Small I := Scale.Small.mono (inferInstance : t.r.Small I) t.gaps.2.1.le
-  have hd : Hom.codiag I X = Hom.copi (fun _ : I => Hom.id X) := by
-    refine Hom.pi_left_ext (fun _ => ?_)
-    ext; simp (disch := licit)
-  rw [hd]
-  unfold copow
-  have h := a.pole_copi (fun _ : I => a) (fun _ => Hom.id X) k
-  rw [Scale.sum_const (I:=I) (a.pole a (Hom.id X) k)] at h
-  rtrop only [h, a.pole_id k, t.h.small_mod I]
 
 end Curve.Bundle
 end OAI.NumberTheory.RankCircuits.Square

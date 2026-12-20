@@ -28,8 +28,6 @@ def mold (A : HMat ℕ) : Mold :=
 abbrev frame (A : HMat ℕ) (D : ℕ) : Frame X ((F.mold A).ix D) :=
   (F.data A D).frame
 
-lemma projector (A D) : (F.mold A).id D = (F.frame A D).proj := rfl
-
 def join (A B : HMat ℕ) : Mold.Mat (F.mold A * F.mold B) (F.mold (A+B)) :=
   fun D => Matrix.of fun k ij =>
     (F.frame (A+B) D).coord ((F.frame A D).sec ij.1 * (F.frame B D).sec ij.2) k

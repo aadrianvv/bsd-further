@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Rich
 public import OAI.NumberTheory.RankCircuits.Rich.Space
@@ -83,6 +84,3 @@ attribute [rich high] isInternal_const
 @[rich 100] theorem Petit.predicate {p : I → Prop} (h : Petit p) : IsPredicate p := by
   obtain ⟨_,r,q,l,rfl⟩ := h.factor
   exact l.predicate.pull (isInternal_arr r)
-
-@[rich] theorem Boxed.isInternal_ibox {D : I → Obj} {x : ∀ i, D i}
-    (h : Boxed x) : IsInternal (fun i => ibox (x i)) := h

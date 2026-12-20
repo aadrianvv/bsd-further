@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Ramp.Profile
@@ -21,11 +22,6 @@ theorem sum_nonneg (x : I ⟶ᵢ ℝˢ) : 0 ≤ p.sum x := by
   have h := p.nonneg
   standardize with h
   exact Finset.sum_nonneg (fun _ _ => h _)
-
-@[simp] theorem sum_zero : p.sum (0 : I ⟶ᵢ ℝˢ) = 0 := by
-  have h := p.sq_zero
-  standardize with h
-  simp [h]
 
 @[simp] theorem sum_neg (x : I ⟶ᵢ ℝˢ) : p.sum (-x) = p.sum x := by
   have h := p.even

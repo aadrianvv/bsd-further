@@ -37,10 +37,6 @@ theorem shell (p : HPrime) (h : 0 < a) : SliceOK p a (a*p.num) := by
 theorem compl (r : SliceOK p a b) : SliceOK p b (a*p.num) :=
   (shell p r.1).right r.2.1 r.2.2
 
-theorem mul (r : SliceOK p a b) (h : 0 < c) : SliceOK p (a*c) (b*c) :=
-  ⟨mul_pos r.1 h,mul_le_mul_of_nonneg_right r.2.1 h.le,by
-    rw [mul_right_comm a]; exact mul_le_mul_of_nonneg_right r.2.2 h.le⟩
-
 theorem share_nonneg (r : SliceOK p a b) : 0 ≤ share p a b := by
   have h := (one_le_div r.1).mpr r.2.1
   refine div_nonneg ?_ p.log_pos.le

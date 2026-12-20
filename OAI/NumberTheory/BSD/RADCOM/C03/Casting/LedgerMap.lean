@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.LedgerTensor
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Braid
@@ -26,9 +27,6 @@ def map (f : Ribbon X Y) (x : Ledger X) : Ledger Y :=
 
 def comap (f : Ribbon X Y) (y : Ledger Y) : Ledger X :=
   mk fun a => Chip.comap (f a) (y a)
-
-lemma map_apply (f : Ribbon X Y) (x : Ledger X) (a) :
-    map f x a = Chip.map (f a) (x a) := rfl
 
 lemma gc (f : Ribbon X Y) : GaloisConnection (map f) (comap f) :=
   fun _ _ => forall_congr' fun a => Chip.gc (f a) _ _

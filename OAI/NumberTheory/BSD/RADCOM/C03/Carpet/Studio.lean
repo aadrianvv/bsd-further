@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Standard
 
@@ -85,10 +86,6 @@ lemma inv_iso (h : S.IsIso f) : S.IsIso h.inv := ⟨_, h.comp_inv, h.inv_comp⟩
 lemma cancel_left (h : S.IsIso f) {x y : S.Hom C A}
     (e : S.comp f x = S.comp f y) : x = y := by
   simpa only [← S.comp_assoc, h.inv_comp, S.id_comp] using congrArg (S.comp h.inv) e
-
-lemma cancel_right (h : S.IsIso f) {x y : S.Hom B C}
-    (e : S.comp x f = S.comp y f) : x = y := by
-  simpa only [S.comp_assoc, h.comp_inv, S.comp_id] using congrArg (S.comp · h.inv) e
 
 lemma comp {g : S.Hom B C} (hg : S.IsIso g) (hf : S.IsIso f) :
     S.IsIso (S.comp g f) :=

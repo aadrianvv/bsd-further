@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Install
@@ -28,13 +29,6 @@ theorem quad_after (hx : X.PosDef) (hr : (R.res X).PosDef) (u : QCol I) :
       X.quad u + (R.res X)⁻¹.quad (R.mat.adj * (X.mat * u)) := by
   rw [after_eq R hx hr]
   hmat
-
-theorem before_mat_mul_eq (hx : X.PosDef) {u : QCol I}
-    (h : R.mat.adj * (X.mat * u) = 0) :
-    (R.before X).mat * u = X.mat * u := by
-  rw [before_eq R hx]
-  hmat [h]
-
 
 theorem afterLink_map (f : I ↪ J) (Y : HMat J) (z : QCol J) :
     QMat.select f * ((R.map f).afterLink Y z) =

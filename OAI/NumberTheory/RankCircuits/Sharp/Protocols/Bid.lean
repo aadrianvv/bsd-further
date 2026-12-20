@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Swap
@@ -123,11 +124,6 @@ theorem payout :
   cash only [sr,b.recovery s h,b.liquid,
     mul_le_mul_of_nonneg_left s.expense b.units.2.1.le,
     congrArg (· * s.note.income) b.postage]
-
-theorem payout_settled (ok : b.Settled) :
-    w * s.sum.r ≤ w * x.ht + C + q * Δ + D * E + L * (Δ + E) :=
-  (le_add_of_nonneg_right (Finset.sum_nonneg fun i _ =>
-    ok i _ (s.shot i) (s.standby i))).trans (b.payout s h)
 
 end Bid
 

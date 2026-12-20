@@ -107,18 +107,6 @@ theorem vRecover_charges {xs x} :
 
 variable [PartialOrder V]
 
-theorem FlagRec.charges [CompleteSpace V]
-    {xs x} (hx : FlagRec C d D xs x)
-    (hd : ∀ᶠ i in l, (d i).EBase) (hD : D.EBase) :
-    FlagRec C (fun i => (d i).charges (f i) (a i)) (D.charges g A) xs x where
-  rep := hx.rep
-  reg := hx.reg
-  ev := hx.ev
-  lim := by
-    rw [(hD.adm hx.reg).fd_charges]
-    exact (hx.lim.add (tendsto_charge_sum hf ha hx.rep)).congr'
-      ((hd.and hx.ev).mono fun _ hi => ((hi.1.adm hi.2).fd_charges _ _).symm)
-
 variable [IsOrderedAddMonoid V]
 
 theorem VRelax.charges (h : VRelax l C.Rep d D) :
@@ -187,13 +175,6 @@ theorem base : D.EBase := h.relax.eBase h.net.base h.bot h.top
 
 theorem flagRec {x} (hx : D.FinReg x) : ∃ xs, FlagRec C d D xs x :=
   h.relax.flagRec h.net.base h.bot h.top hx
-
-theorem flagRec_indic {xs x} (hx : Recover u C.Rep d D xs x) :
-    FlagRec C d D (fun i => indic (xs i)) (indic x) :=
-  (vRecover_iff_recover.mpr hx).flagRec_indic h.net.base h.base
-
-theorem flagRec_anchor (s : ℝ) : FlagRec C d D (fun _ => anchor s) (anchor s) :=
-  (vRecover_iff_recover.mpr h.top).flagRec_anchor h.net.base h.base s
 
 theorem bound {b : ι → ℝ} {B : ℝ}
     (hd : ∀ᶠ i in u, (d i).EBound (b i)) (hb : Tendsto b u (𝓝 B)) : D.EBound B :=

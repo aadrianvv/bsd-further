@@ -190,21 +190,12 @@ variable (a : g.R)
   exact ((Obj.Projects.const V e m).leak f (Obj.Projects.const W e m)).eq
     (Obj.reads_zero _) (Flag.leak_const ..)
 
-@[simp] theorem leak_zero_zero : (0 : V.Pt).leak f (0 : W.Pt) = 0 := leak_const f 0
-
 @[simp] theorem leak_shift : (p.shift a).leak f (q.shift a) = p.leak f q := by
   obtain ⟨P,hp⟩ := p.lift_raw
   obtain ⟨Q,hq⟩ := q.lift_raw
   have e : g.Tiny (a.val - a.val) := by rtrop
   have m := V.up_val a
   exact ((hp.shift e m).leak f (hq.shift e m)).eq (hp.leak f hq) (Flag.leak_shift ..)
-
-theorem leak_clip : (p.clip a).leak f (q.clip a) ≤ p.leak f q := by
-  obtain ⟨P,hp⟩ := p.lift_raw
-  obtain ⟨Q,hq⟩ := q.lift_raw
-  have e : g.Tiny (a.val - a.val) := by rtrop
-  have m := V.up_val a
-  exact ((hp.clip e m).leak f (hq.clip e m)).le (hp.leak f hq) (Flag.leak_clip ..)
 
 @[simp] theorem leak_smul : (a • p).leak f (a • q) = max a 0 * p.leak f q := by
   obtain ⟨P,hp⟩ := p.lift_raw

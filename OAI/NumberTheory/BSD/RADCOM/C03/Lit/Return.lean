@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.CoordTheory
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Sat.Defs
@@ -8,17 +9,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 
 open Filter
-
-lemma near_here [CoordTheory] (W : Coh) [W.Here] [W.Dense] :
-    ∀ᶠ F in W.near, F.Here := by
-  suffices h : ∀ᶠ F in W.near, ∀ r t,
-      F.c.ob ((W.place r).line t) = (W.place r).line t from
-    h.mono fun F => CoordTheory.map_here F.toMap
-  apply W.near_forall
-  intro r
-  apply W.near_forall
-  intro t
-  exact W.near_c_ob _
 
 lemma near_lit {W : Coh} [W.Strict] {g : Ground} (L : W.Lit g) :
     ∀ᶠ F in W.near, F.PreservesLit L L := by
@@ -42,12 +32,6 @@ lemma near_coords [CoordTheory] (W : Coh) [W.Coords] [W.Dense] :
 namespace Strong.CompEq
 variable {U W V : Coh}
 
-lemma here [CoordTheory] [U.Here] [W.Here] [V.Here] [W.Dense]
-    {G : W.Strong V} {F : U.Strong W} {H : U.Strong V}
-    [F.Here] [H.Here] (h : G.CompEq F H) : G.Here :=
-  CoordTheory.map_here G.toMap (fun r t => by
-    rw [← (F.place r).line, h.c_ob, (H.place r).line])
-
 lemma lit [U.Strict] [W.Strict] [V.Strict]
     {G : W.Strong V} {F : U.Strong W} {H : U.Strong V}
     (h : G.CompEq F H)
@@ -68,14 +52,6 @@ end Strong.CompEq
 
 namespace Return
 variable [CoordTheory] {W V D : Coh} [D.Core] [D.Dense] [D.Trimmed] [D.TorComplete]
-
-lemma exists_here [W.Here] [W.Dense] [V.Here]
-    {F : W.Strong V} [F.Here] (r : Return F D) [r.roundtrip.Here] :
-    ∃ d : D.HereData, let := d.here; r.up.Here ∧ r.via.Here ∧ r.back.Here := by
-  obtain ⟨d,hd⟩ := CoordTheory.push_here r.up
-  let := d.here
-  have : r.up.Here := hd
-  exact ⟨d,hd,r.out.here,r.roundtrip_eq.here⟩
 
 lemma exists_coords [W.Coords] [W.Dense] [V.Coords]
     {F : W.Strong V} [F.Coords] (r : Return F D) [r.roundtrip.Coords] :

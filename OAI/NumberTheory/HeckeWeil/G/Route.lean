@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Ops
 public import OAI.NumberTheory.HeckeWeil.G.Recode
@@ -96,13 +97,6 @@ macro_rules
 
 section
 variable {F : Frame} {A B : F} {W : Web F} (g : A ⟶ᵍ B) (x : W A)
-
-example :
-    g ▷ᵍ x ⊗ᵍ x = F.swap _ _ ▷ᵍ (x ⊗ᵍ g ▷ᵍ x) := by
-  route_via F.swap _ _
-
-example :
-    g ▷ᵍ x ⊗ᵍ x = (g ⊠ᵍ F.id _) ▷ᵍ (x ⊗ᵍ x) := by route_via
 
 end
 

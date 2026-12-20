@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Tone
 public import OAI.NumberTheory.RankCircuits.XL.Auto.QGroup
@@ -106,15 +107,6 @@ theorem tri_B (h : g.m.c = 0) : rational g = Bmat g.m.a g.m.b g.m.d := by
 theorem Tone.lim_tri (h : g.m.c = 0) (f : Tone) :
     lim (g⁻¹ • f) = lim f * g.m.a / g.m.d := by
   rw [inv_smul_def, tri_B g h, lim_slash_B _ (tri_pos g h)]
-
-@[simp] theorem rational_upper (b : ℚ) : rational (QG.upper b) = Umat b := by
-  apply Units.ext; rw [rational_val, val_U]; simp
-
-@[simp] theorem rational_diagA (ha : 0 < a) : rational (QG.diagA a ha) = Bmat a 0 1 := by
-  apply Units.ext; rw [rational_val, val_B (by simpa)]; simp
-
-@[simp] theorem rational_diagD (hd : 0 < d) : rational (QG.diagD d hd) = Bmat 1 0 d := by
-  apply Units.ext; rw [rational_val, val_B (by simpa)]; simp
 
 end
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -82,24 +83,6 @@ theorem nowe_back (h : k.Portrait s X U) (g : k.Portrait s Y V) (m : k.f.Mod a.v
   rwa [k.height_shift, Station.weave_shift, Flag.nowe_shift, Flag.nowe_shift,
     zero_add, Scale.res_val] at t
 
-theorem nd₁ (h : k.Portrait s X U) (g : k.Portrait s Y V) :
-    (z.weave s U).nd₁ (z.weave s V) ≤ₐ[z.G.res k.f.v] X.nd₁ Y := by
-  rw [Flag.nd₁_eq_nowe, Flag.nd₁_eq_nowe]
-  trop only [h.nowe_zero hs g, g.nowe_zero hs h]
-
-theorem nd₁_back (h : k.Portrait s X U) (g : k.Portrait s Y V) :
-    X.nd₁ Y ≤ₐ[z.G.res k.f.v] (z.weave s U).nd₁ (z.weave s V)
-      + 2 * ((k.height X + k.height Y) / z.G.res s.nu) := by
-  rw [Flag.nd₁_eq_nowe, Flag.nd₁_eq_nowe]
-  have t := g.nowe_zero_back hs h
-  rw [add_comm (k.height Y)] at t
-  trop only [h.nowe_zero_back hs g, t]
-
-theorem ntail (h : k.Portrait s X U) (g : k.Portrait s Y V) (m : k.f.Mod a.val) :
-    (z.weave s U).ntail (z.weave s V) a ≤ₐ[z.G.res k.f.v] X.ntail Y a :=
-  Flag.ntail_le_approx (by trop only)
-    (h.weave_dist hs).left (g.weave_dist hs).left m (fun _ n _ => h.nowe hs g n)
-
 theorem nd (h : k.Portrait s X U) (g : k.Portrait s Y V) :
     (z.weave s U).nd (z.weave s V) ≤ₐ[z.G.res k.f.v] X.nd Y :=
   Flag.nd_le_approx (by trop only) (h.weave_dist hs).left (g.weave_dist hs).left
@@ -110,15 +93,6 @@ theorem nd_le (h : k.Portrait s X U) (g : k.Portrait s Y V) :
   have hw := k.weftOK hs
   xtrop only [h.nd hs g, (hw.nd U V).2, @Station.WeftOK.ratio_two z s,
     (z.weave s U).nd_nonneg (z.weave s V)]
-
-theorem nd₁_le (h : k.Portrait s X U) (g : k.Portrait s Y V) :
-    U.nd₁ V ≤ₐ[z.G.res k.f.v] 2 * X.nd₁ Y := by
-  have hw := k.weftOK hs
-  xtrop only [h.nd₁ hs g, (hw.nd₁ U V).2, @Station.WeftOK.ratio_two z s,
-    (z.weave s U).nd₁_nonneg (z.weave s V)]
-
-theorem unique (h : k.Portrait s X U) (g : k.Portrait s X V) : k.f.Tiny (U.nd V).val := by
-  rtrop only [h.nd_le hs g, X.nd_self, U.nd_nonneg V]
 
 variable {m : Scale}
 variable (h : k.Portrait s X U) (g : k.Portrait s Y V)
@@ -133,12 +107,6 @@ theorem nowe_low (ma : k.f.Mod a.val) :
     trop only [x, y, low]
   have v : z.G.res m.v ≼ₐ[z.G.res k.f.v] 1 := by rtrop only [le]
   trop only [h.nowe hs g ma, h.nowe_back hs g ma, v, t]
-
-theorem nd₁_low :
-    (z.weave s U).nd₁ (z.weave s V) =ₐ[z.G.res m.v] X.nd₁ Y := by
-  rw [Flag.nd₁_eq_nowe, Flag.nd₁_eq_nowe]
-  have mz : k.f.Mod (0:z.G.R).val := by rtrop only
-  trop only [h.nowe_low hs g le low x y mz, g.nowe_low hs h le low y x mz]
 
 theorem nd_low (fx : X.Fits m) (fy : Y.Fits m) :
     (z.weave s U).nd (z.weave s V) =ₐ[z.G.res m.v] X.nd Y :=

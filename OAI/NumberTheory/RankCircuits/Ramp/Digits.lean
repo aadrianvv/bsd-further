@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -49,16 +50,6 @@ theorem length_le {n : ℕˢ} {p : ℝˢ} (h : p ≤ n * bitMass E) : length E p
 @[trop_trigger theta] theorem theta_bounds (p : ℝˢ) (j : ℕˢ) :
     0 ≤ theta E p j ∧ theta E p j ≤ gain :=
   temp_bounds _
-
-theorem theta_eq (p : ℝˢ) (j : ℕˢ) :
-    theta E p j = gain *
-      ★[t:=tree, k:=opack (fun i => length E (p - stamp i))](
-        t.avg (fun i => if j < k i then 1 else 0)) := by
-  have h (i : ℕˢ) : j < length E (p - stamp i) ↔ stamp i ≤ p - bitDepth E j := by
-    rw [lt_length]; constructor <;> intro <;> cash
-  rw [theta,temp_eq]
-  standardize with h
-  simp_rw [h]
 
 @[trop_trigger due] theorem due_spec (p : ℝˢ) (j : ℕˢ) :
     due E p j = gain - theta E p j := rfl

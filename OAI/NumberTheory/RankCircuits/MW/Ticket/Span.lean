@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Diamond
@@ -18,25 +19,6 @@ variable {κC : HX.Sig G} {C : HX G κC} {B : Book C} {X Y Z : C.Obj} {T : C.Obj
 
 namespace Label
 open Ticket
-
-theorem sectionLE {a : B.Label X} {b : B.Label Y}
-    {f : X ⟶ₕ Y} {g} (h : b.Arrow a g) (e : f.comp g = Hom.id _) :
-    b.cut ⊤ ≤ a.send ⊤ f := by
-  refine Factor.le ⟨_,h,?_⟩
-  simp only [cut,send]
-  intro o x _
-  constructor
-  · simp
-  · rw [←e]; simp
-
-theorem CRT.span {b c d : B.Label X} (t : b.CRT c d)
-    {a : B.Label Y} {f : Y ⟶ₕ X}
-    (l : ∃ g, c.Arrow a g ∧ f.comp g = Hom.id _)
-    (r : ∃ g, d.Arrow a g ∧ f.comp g = Hom.id _) :
-    b.cut ⊤ ≤ a.send ⊤ f := by
-  obtain ⟨_,i,j⟩ := l
-  obtain ⟨_,k,s⟩ := r
-  exact LE.le.trans t (supLE (sectionLE i j) (sectionLE k s))
 
 theorem max_prod : (⊤ : X.Sub).prod (⊤ : Y.Sub) = ⊤ := by ext; simp
 

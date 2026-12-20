@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Transform
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.ProdMap
@@ -114,17 +115,6 @@ lemma gram_rank_pushT (hf : F.Fine) (W) :
     (F.push L).gram (Y.push L) Ob.rk W = F.gram Y Ob.rk W :=
   gram_congr (fun _ hS => prod_ep_rank_pushT L hf (hy.fine hS.batch) (hy.disjoint hS)) W
 
-lemma gram_rank_pushT_iso {Z : Tests T D} (hz : Z.Valid)
-    (h : ∀ S, Batch S → ∃ a, ((Y S).push L).Iso (Z S) a) (hf : F.Fine) (W) :
-    (F.push L).gram Z Ob.rk W = F.gram Y Ob.rk W := by
-  rw [← hy.gram_rank_pushT L hf]
-  symm
-  apply gram_congr
-  intro S hS
-  obtain ⟨_, ha⟩ := h S hS.batch
-  exact iso_prod_ep_rank (hf.pushT L) (hf.pushT L) ((hy.fine hS.batch).pushT L)
-    (hz.fine hS.batch) (hy.disjoint hS) rfl
-    ((hy.supp hS.batch).trans (hz.supp hS.batch).symm) (Iso.refl _) ha
 end Tests.Valid
 
 end OAI.NumberTheory.BSD.RADCOM

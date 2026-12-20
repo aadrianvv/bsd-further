@@ -105,8 +105,6 @@ lemma pull (h : BasicCover T) (f : Y ⟶ X) : BasicCover (fun i => (T i).pull f)
   ⟨h.finite, fun i => (h.basic i).pull f, h.covers.pull f⟩
 lemma base (h : BasicCover T) (φ : A →+* B) : BasicCover (fun i => (T i).base φ) :=
   ⟨h.finite, fun i => (h.basic i).base φ, h.covers.base φ⟩
-lemma top [Finite ι] [Nonempty ι] : BasicCover (fun _ : ι => (⊤ : X.Sub)) :=
-  ⟨inferInstance, fun _ => .top, .top⟩
 lemma inf (h : BasicCover T) {S : κ → X.Sub} (k : BasicCover S) :
     BasicCover (fun p : ι × κ => T p.1 ⊓ S p.2) :=
   have := h.finite
@@ -123,21 +121,6 @@ def Cartier (X : Space A) (s : X.Fn) : Prop :=
 namespace Cartier
 variable {s t : X.Fn}
 
-lemma of_isUnit (hs : IsUnit s) : X.Cartier s := fun R x =>
-  ⟨R, x, .id _ _, ⟨fun _ => id⟩, mapOne_id _, ((Fn.isUnit_iff s).1 hs x).isRegular⟩
-
-lemma one : X.Cartier 1 := of_isUnit isUnit_one
-
-lemma pow (hs : X.Cartier s) (n : ℕ) : X.Cartier (s^n) := by
-  intro R x
-  obtain ⟨S, y, f, hf, rfl, hy⟩ := hs x
-  exact ⟨S, y, f, hf, rfl, by rw [Fn.pow_apply]; exact hy.pow n⟩
-
-lemma mul_unit (hs : X.Cartier s) (ht : IsUnit t) : X.Cartier (s*t) := by
-  intro R x
-  obtain ⟨S, y, f, hf, rfl, hy⟩ := hs x
-  exact ⟨S, y, f, hf, rfl, hy.mul ((Fn.isUnit_iff t).1 ht y).isRegular⟩
-
 lemma iso (hs : X.Cartier s) (e : Y ≅ X) : Y.Cartier (e.hom.comap s) := by
   intro R x
   obtain ⟨S, y, f, hf, he, hy⟩ := hs (e.hom x)
@@ -149,13 +132,6 @@ lemma restrict (hs : X.Cartier s) {U : X.Sub} (h : U.Basic) :
   intro R x
   obtain ⟨S, y, f, hf, he, hy⟩ := hs x.1
   exact ⟨S, ⟨y, (h.mapOne_iff f y).mp (he.symm ▸ x.2)⟩, f, hf, Subtype.ext he, hy⟩
-
-lemma of_cover (h : Covers T) (hs : ∀ i, (T i).space.Cartier ((T i).ι.comap s)) :
-    X.Cartier s := by
-  intro R x
-  obtain ⟨i, hx⟩ := h x
-  obtain ⟨S, y, f, hf, he, hy⟩ := hs i (R := R) ⟨x,hx⟩
-  exact ⟨S, y.1, f, hf, congrArg Subtype.val he, hy⟩
 
 end Cartier
 end Space

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Dictionary
 
@@ -156,35 +157,6 @@ theorem common_zero {G : Type*} [AddMonoid G] {x : G} {n m : ℕ}
   have h := Nat.eq_one_of_dvd_coprimes co (addOrderOf_dvd_of_nsmul_eq_zero hx)
     (addOrderOf_dvd_of_nsmul_eq_zero hy)
   simpa using addOrderOf_dvd_iff_nsmul_eq_zero.mp (dvd_of_eq h)
-
-def triple (A : s.Basket) (g : s.G) :=
-  shift A (-g) + (A + shift A g)
-
-theorem primitive
-    (unit : s.p.Tight 0 s.M) (co : s.M.Coprime 6)
-    (ha : a ∈ A) (d : 6 * card A < s.M^2)
-    (sep : ∀ g h : s.G, g ≠ h → Disjoint (shift A g) (shift A h))
-    (bf : ∀ t, s.p.B 0 (f t))
-    (pair : ∀ g, g ≠ 0 → Approx n (triple A g) (diff g f)) :
-    ∃ c : ℂ, s.p.B 0 c ∧ Approx n A (f - c • s.η a) := by
-  have sep0 g (h : g ≠ 0) : Disjoint A (shift A g) := by simpa using sep 0 g h.symm
-  refine primitive_pair unit ha (by omega) sep0 bf ?_
-  intro g
-  rcases eq_or_ne g 0 with rfl|h
-  · rw [diff_zero]; exact mild_zero.approx
-  unfold triple at pair
-  have neg := neg_ne_zero.mpr h
-  have rev := ((pair (-g) neg).turn (by simp only [card_add,card_shift];omega) g).neg
-  simp only [neg_neg,shift_add,shift_shift, add_neg_cancel,shift_zero, ← diff_rev] at rev
-  refine (pair g h).chop rev ?_ (by simp only [card_add,card_shift];omega)
-  rw [disjoint_add_right,disjoint_add_right]
-  refine ⟨sep _ _ (fun e => h ?_),sep _ _ (fun e => h ?_), (sep0 _ neg).symm⟩
-  · exact common_zero (Grid.killed g)
-      (m:=3) (by rw [show (3:ℕ) • g = g+(g+g) by abel,←e]; simp)
-      (co.of_dvd_right (by decide))
-  · exact common_zero (Grid.killed g)
-      (m:=2) (by rw [two_smul]; exact neg_eq_iff_add_eq_zero.mp e)
-      (co.of_dvd_right (by decide))
 
 end Sheet
 end OAI.NumberTheory.RankCircuits.Crystal

@@ -139,9 +139,5 @@ lemma IsFrob.abs [IsGalois ℚ K]
   rw [abs_comp, abs_comp, AlgEquiv.restrictNormal_commutes] at hy
   exact hy
 
-@[simp] lemma abs_frob [IsGalois ℚ K] (v : AV K (some p)) (x : K) :
-    v.abs (v.frob x) = v.abs x :=
-  v.isFrob_frob.abs x
-
 end AV
 end OAI.NumberTheory.BSD.RADCOM

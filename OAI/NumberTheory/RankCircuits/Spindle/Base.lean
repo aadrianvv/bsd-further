@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.W.Xi
@@ -53,8 +54,6 @@ lemma mem (t : Ainf p) (h : phi f.val t = t) : ∃ x : Base p f, inc x = t :=
 def age (i : ℤ) : Base p f →+* Cp p := (ghost i).comp inc
 
 instance : Nontrivial (Base p f) := (age 0).domain_nontrivial
-
-lemma bound (x : Base p f) (i) : ‖age i x‖ ≤ 1 := norm_ghost_le ..
 
 
 lemma dvd_of_inc {x y : Base p f} (hr : IsRegular (inc x)) (h : inc x ∣ inc y) : x ∣ y := by

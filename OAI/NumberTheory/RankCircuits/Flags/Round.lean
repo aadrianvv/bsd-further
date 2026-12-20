@@ -75,8 +75,6 @@ end Pick
 def ends (s : Grain G) : s.Pick :=
   ⟨s.right,by legal,s.has_right⟩
 
-@[legal] theorem legal_ends : Legal (@ends G) := by unfold ends; legal
-
 instance {s : Grain G} : Inhabited s.Pick := ⟨s.ends⟩
 
 universe u
@@ -195,22 +193,6 @@ theorem Within.round_bounds (hx : X.Within s.lo s.hi)
     X.shift (-d) md.neg ≤ X.round p ∧ X.round p ≤ X.shift d md := by
   constructor <;> intro t <;> rw [cut_shift,hx.cut_round] <;>
     exact X.antitone (by trop [p.snap_bounds h t])
-
-theorem round_mono {X' : V.Flag} (h : X ≤ X') : X.round p ≤ X'.round p := by
-  intro t
-  rcases s.cases t with k | k | ⟨i,k⟩
-  · rw [(X'.round_on p).low k]; exact le_top
-  · rw [(X.round_on p).high k]; exact bot_le
-  · rw [X.round_cell p k,X'.round_cell p k]; exact h _
-
-theorem Within.round {a b} (hx : X.Within a b) (ha : a ∈ s) (hb : b ∈ s) :
-    (X.round p).Within a b := by
-  have ma := s.mod ha
-  have mb := s.mod hb
-  obtain ⟨l,r⟩ := (within_iff X a b ma mb).mp hx
-  exact (within_iff _ _ _ ma mb).mpr
-    ⟨by simpa [(on_const ha).round] using round_mono p l,
-     by simpa [(on_const hb).round] using round_mono p r⟩
 
 theorem _root_.OAI.NumberTheory.RankCircuits.HX.CutMap.map_round (f : CutMap V W) (X : V.Flag) (p : s.Pick) :
     f.map (X.round p) = (f.map X).round p :=

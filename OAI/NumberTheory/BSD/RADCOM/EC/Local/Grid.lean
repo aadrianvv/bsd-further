@@ -52,8 +52,6 @@ theorem grid_mono (h : n ∣ m) : E.grid n ≤ E.grid m := by
   intro P hp
   rw [mem_grid, Nat.mul_comm, mul_smul, E.mem_grid.mp hp, smul_zero]
 
-theorem mem_tors {P} : P ∈ E.tors ↔ IsOfFinAddOrder P := .rfl
-
 theorem mem_tors_grid {P} : P ∈ E.tors ↔ ∃ n, 0 < n ∧ P ∈ E.grid n :=
   isOfFinAddOrder_iff_nsmul_eq_zero
 
@@ -108,9 +106,6 @@ theorem gal_def : E.gal g P = E.map g.toAlgHom.toRingHom P := rfl
 
 @[simp] theorem gal_dyadic : E.gal g P ∈ E.dyadic ↔ P ∈ E.dyadic := by
   simp [mem_dyadic]
-
-@[simp] theorem gal_tors : E.gal g P ∈ E.tors ↔ P ∈ E.tors := by
-  simp [mem_tors_grid]
 
 end
 

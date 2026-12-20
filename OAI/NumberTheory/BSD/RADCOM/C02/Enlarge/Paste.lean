@@ -93,11 +93,6 @@ lemma dist_paste_l (x : base W A) (y y' : W (B ⌢ₘ L)) :
     dist (paste x y) (paste x y') = dist y y' := by
   rw [paste_eq, paste_eq, dist_act, dist_ten_l]
 
-lemma dist_paste_r (x x' : base W A) (y : W (B ⌢ₘ L)) :
-    dist (paste x y) (paste x' y) = dist x x' := by
-  rw [paste_eq, paste_eq, dist_act, dist_ten_r]
-  rfl
-
 lemma pad_zero : pad L (0 : base W A) = 0 := by
   rw [pad_eq, paste_zero, act_zero]
 
@@ -106,15 +101,6 @@ lemma pad_act (g : A ⟶ᵍ A') (h : Hom L M) (x : base W A) :
   route_paste
   mark_via ((𝓡).id _ ⊠ᵍ bend _ h)
   rw [act_par, act_zero, act_id]
-
-lemma pad_empty (x : base W A) : pad empty x = raw x := by
-  route_paste
-  mark_via ((𝓡).unitor _)
-  exact act_unitor ..
-
-lemma dist_pad (x y : base W A) :
-    dist (pad L x) (pad L y) = dist x y := by
-  rw [pad_eq, pad_eq, dist_act, dist_paste_r]
 
 lemma pad_paste (x : base W A) (y : base W B) :
     pad L (x ⊗ᵍ y) = paste x (pad L y) := by
@@ -140,38 +126,13 @@ lemma paste_capped {x : base W A} {y : W (B ⌢ₘ L)} (hx : Capped x) (hy : Cap
     Capped (paste x y) := by
   rw [paste_eq]; exact Capped.gact (Capped.gten (show Capped (raw x) from hx) hy) _
 
-lemma paste_mono {x x' : base W A} {y y' : W (B ⌢ₘ L)}
-    (hx : x ≤ x') (hy : y ≤ y') : paste x y ≤ paste x' y' := by
-  rw [paste_eq, paste_eq, le_act_iff]
-  exact ten_mono (show raw x ≤ raw x' from hx) hy
-
-lemma raw_inf (x x' : base W A) : raw (x ⊓ x') = raw x ⊓ raw x' := rfl
-
-lemma inf_paste (x x' : base W A) (y : W (B ⌢ₘ L)) :
-    paste (x ⊓ x') y = paste x y ⊓ paste x' y := by
-  simp [paste_eq, raw_inf, Lat.inf_ten, Lat.act_inf]
-
 lemma paste_inf (x : base W A) (y y' : W (B ⌢ₘ L)) :
     paste x (y ⊓ y') = paste x y ⊓ paste x y' := by
   simp [paste_eq, ten_inf, Lat.act_inf]
 
-lemma pad_inf (x x' : base W A) :
-    pad L (x ⊓ x') = pad L x ⊓ pad L x' := by
-  simp [pad_eq, inf_paste, Lat.act_inf]
-
-lemma raw_sup (x x' : base W A) : raw (x ⊔ x') = raw x ⊔ raw x' := rfl
-
-lemma sup_paste (x x' : base W A) (y : W (B ⌢ₘ L)) :
-    paste (x ⊔ x') y = paste x y ⊔ paste x' y := by
-  simp [paste_eq, raw_sup, Lat.sup_ten, Lat.act_sup]
-
 lemma paste_sup (x : base W A) (y y' : W (B ⌢ₘ L)) :
     paste x (y ⊔ y') = paste x y ⊔ paste x y' := by
   simp [paste_eq, ten_sup, Lat.act_sup]
-
-lemma pad_sup (x x' : base W A) :
-    pad L (x ⊔ x') = pad L x ⊔ pad L x' := by
-  simp [pad_eq, sup_paste, Lat.act_sup]
 
 lemma raw_shift (x : base W A) (t) : raw (shift x t) = shift (raw x) t := rfl
 

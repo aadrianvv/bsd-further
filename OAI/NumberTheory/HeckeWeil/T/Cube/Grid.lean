@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.Transcendence.Schanuel.Cube.Grid
 
@@ -24,10 +25,6 @@ def extent : ℝ := ∑ i, ‖v i‖
 
 omit [InnerProductSpace ℝ E] in
 lemma extent_nonneg : 0 ≤ extent v := sum_nonneg fun _ _ => norm_nonneg _
-
-omit [InnerProductSpace ℝ E] in
-lemma norm_le_extent (i : ι) : ‖v i‖ ≤ extent v :=
-  single_le_sum (f := fun i => ‖v i‖) (fun _ _ => norm_nonneg _) (mem_univ _)
 
 lemma pos_add (n : ℕ) (x y : ι → ℕ) : pos v n (x + y) = pos v n x + pos v n y := by
   simp [pos, add_div, add_smul, sum_add_distrib]

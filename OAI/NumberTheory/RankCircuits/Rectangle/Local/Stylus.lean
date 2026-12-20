@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Rack
 
@@ -30,9 +31,6 @@ lemma penNib_one [DecidableEq ι] : penNib (1 : Matrix ι ι P.F) = .id :=
 variable (P)
 def float (A : Matrix ι ι K) : Matrix ι ι P.F := A.map P.κ
 
-
-lemma float_mul (A B : Matrix ι ι K) : P.float (A*B) = P.float A * P.float B :=
-  Matrix.map_mul
 
 omit [Fintype ι] in
 lemma float_one [DecidableEq ι] : P.float (1 : Matrix ι ι K) = 1 :=

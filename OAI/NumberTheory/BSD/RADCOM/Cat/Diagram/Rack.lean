@@ -80,9 +80,6 @@ lemma table_liftOb {T : C.Table N} (h : P T) : R.table (R.liftOb T) = T := by
   rw [liftOb, dite_eq_left h]
   exact (R.exists_ob h).choose_spec
 
-@[simp] lemma liftOb_table (X : R.cat.Ob) : R.liftOb (R.table X) = X :=
-  R.table_injective (R.table_liftOb (R.property X))
-
 def raw (f : R.cat.Arr) (i : N.V) : C.Arr :=
   (R.pt i).arr f
 

@@ -19,15 +19,6 @@ variable [C.Tensor]
 @[simp] theorem one_unit : (1 : C.Weave ι).unit = 1 := rfl
 @[simp] theorem one_mul_map (s t) : (1 : C.Weave ι).mul s t = 1 := rfl
 
-@[wt] theorem good_one : (1 : C.Weave ι).Good where
-  unit_on := one_on
-  mul_on _ _ := by simp
-  unit_iso := iso_one
-  mul_iso _ := iso_one
-  comm _ := by simp [id_one]
-  unit_mul _ := by simp [id_one]
-  assoc _ _ _ := by simp [id_one]
-
 @[simp, wt] theorem mul_obj (S T : C.Weave ι) (s) :
     (S*T).obj s = S.obj s * T.obj s := rfl
 @[simp] theorem mul_unit (S T : C.Weave ι) :

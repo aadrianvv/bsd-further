@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Momentum.Homogeneous
@@ -95,14 +96,6 @@ lemma defectLaw_tail (ht : 0 < t) (hx : 0 < x) :
     defectLaw t (Ioi x) = ENNReal.ofReal (Theta.D (x / (t * √(2*π)))) := by
   rw [defectLaw, tail_map (by positivity), Theta.defect_tail (by positivity)]
 
-lemma defectLaw_small (ht : 0 < t) (hx : 0 < x) (h : 2 ≤ t * √(2*π) / x) :
-    defectLaw t (Iic x) ≤ ENNReal.ofReal (exp (-(t * √(2*π) / x))) := by
-  rw [← compl_Ioi, measure_compl measurableSet_Ioi (measure_ne_top _ _),
-    defectLaw_tail ht hx, measure_univ, ← ENNReal.ofReal_one,
-    ← ENNReal.ofReal_sub _ (Theta.D_nonneg (by positivity))]
-  apply ENNReal.ofReal_le_ofReal
-  simpa [inv_div] using Theta.D_error (show 0 < x / (t * √(2*π)) by positivity) (by rwa [inv_div])
-
 instance : IsProbabilityMeasure intervalLaw := by
   constructor
   simp [intervalLaw]
@@ -194,25 +187,8 @@ lemma homogeneousLaw_eq (ht : 0 < t) :
     rw [Theta.D, inv_div, scaleInv]
     field_simp; ring
 
-lemma map_radialLaw {a : ℝ} (ha : 0 < a) (ht : 0 < t) :
-    (radialLaw t).map (a * ·) = ENNReal.ofReal a • radialLaw (a*t) := by
-  refine eq_of_tail (ae_pos_map ha (ae_pos_radialLaw ht))
-    (ae_pos_smul _ (ae_pos_radialLaw (mul_pos ha ht))) ?_ ?_
-  · intro x hx
-    rw [tail_map ha, radialLaw_tail ht (div_pos hx ha)]
-    exact ENNReal.ofReal_lt_top
-  · intro x hx
-    rw [tail_map ha, radialLaw_tail ht (div_pos hx ha), Measure.smul_apply,
-      radialLaw_tail (mul_pos ha ht) hx, smul_eq_mul, ← ENNReal.ofReal_mul ha.le]
-    congr 1
-    field_simp
-
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-
-lemma map_ν {a : ℝ} (ha : 0 < a) (ht : 0 < t) :
-    (ν E t).map (a • ·) = ENNReal.ofReal a • ν E (a*t) := by
-  rw [ν, map_blend E ha.ne', map_radialLaw ha ht, blend_smul, ν]
 
 /-- Defect in momentum measure. -/
 def defect (t : ℝ) : Measure E :=
@@ -245,10 +221,6 @@ lemma ν_le_Λ (t) : ν E t ≤ Λ E := by
   rcases lt_or_ge 0 t with ht|ht
   · rw [Λ_eq E ht]; intro s; rw [Measure.add_apply]; exact le_self_add
   · rw [ν_of_nonpos E ht]; exact bot_le
-
-lemma ν_tail_lt_top (t) {s : ℝ} (hs : 0 < s) :
-    ν E t {x | s < ‖x‖} < ∞ :=
-  (ν_le_Λ E t _).trans_lt (Λ_tail_lt_top E hs)
 
 instance (t) : SigmaFinite (ν E t) :=
   ⟨⟨⟨spanningSets (Λ E), fun _ => trivial,

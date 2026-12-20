@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Stage.Fat
@@ -48,7 +49,6 @@ def tensor (M : Scale s) (W : s.N.Ob) (hW : 0 < W.rk) : Amp M (M.tensor W hW) wh
   toFat := .tensor _ _
   r_eq := rfl
 
-theorem refl_toFat (M : Scale s) : (refl M).toFat = .refl _ := rfl
 theorem trans_toFat (u : Amp M N) (v : Amp N P) :
     (u.trans v).toFat = u.toFat.trans v.toFat := rfl
 
@@ -56,10 +56,6 @@ theorem trans_toFat (u : Amp M N) (v : Amp N P) :
   Amp.ext (Fat.refl_trans u.toFat)
 @[simp] theorem trans_refl (u : Amp M N) : u.trans (.refl N) = u :=
   Amp.ext (Fat.trans_refl u.toFat)
-
-theorem trans_assoc (u : Amp M N) (v : Amp N P) (w : Amp P Q) :
-    (u.trans v).trans w = u.trans (v.trans w) :=
-  Amp.ext (Fat.trans_assoc u.toFat v.toFat w.toFat)
 
 theorem pos (u : Amp M N) : 0 < u.W.rk :=
   pos_of_mul_pos_right (u.r_eq ▸ N.r_pos) M.r_pos.le
@@ -126,12 +122,6 @@ theorem trans_amp (e : Ext S T) (f : Ext T T') : (e.trans f).amp = e.amp.trans f
   · rw [trans_geo, refl_geo, Geo.Ext.trans_refl]
   · rw [trans_amp, refl_amp, Scale.Amp.trans_refl]
 
-theorem trans_assoc (e : Ext S T) (f : Ext T T') (g : Ext T' T'') :
-    (e.trans f).trans g = e.trans (f.trans g) := by
-  apply Ext.ext
-  · exact e.geo.trans_assoc f.geo g.geo
-  · exact e.amp.trans_assoc f.amp g.amp
-
 /-- Extensions are similar when same on geometry and isomorphic on amplification. -/
 structure Sim (e f : Ext S T) : Prop where
   geo : e.geo = f.geo
@@ -145,12 +135,6 @@ theorem Sim.trans {e f g : Ext S T} (h : e.Sim f) (k : f.Sim g) : e.Sim g :=
 
 instance : Trans (Sim (S := S) (T := T)) Sim Sim := ⟨Sim.trans⟩
 
-theorem Sim.hcomp {e e' : Ext S T} {f f' : Ext T T'} (he : e.Sim e') (hf : f.Sim f') :
-    (e.trans f).Sim (e'.trans f') := by
-  constructor
-  · rw [trans_geo, trans_geo, he.geo, hf.geo]
-  · exact he.amp.hcomp hf.amp
-
 /-- Lift a template along an extension. -/
 def lift (e : Ext S T) (U : S.Tpl) : T.Tpl :=
   (U.lift e.geo.pe).fat e.amp.toFat
@@ -162,11 +146,7 @@ end Ext
     (g : Geo Ω' a') : Stage s Ω' a' :=
   ⟨g, S.toScale⟩
 
-/-- Change only scale. -/
-@[instance_reducible] def withScale (m : Scale s) : Stage s Ω a := ⟨S.toGeo, m⟩
-
 def geoExt {g : Geo Ω a} (e : S.toGeo.Ext g) : Ext S (S.withGeo g) := ⟨e, .refl _⟩
-def ampExt {m : Scale s} (u : S.toScale.Amp m) : Ext S (S.withScale m) := ⟨.refl _, u⟩
 
 end Stage
 end OAI.NumberTheory.BSD.RADCOM.C10

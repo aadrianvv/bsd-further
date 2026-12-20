@@ -85,11 +85,6 @@ private theorem express (hJ : 0 < J) {a : ℝ≥0∞} (ha : a ≠ 0) (hb : a ≠
   refine ⟨Real.log a.toReal * J, ?_⟩
   rw [mul_div_cancel_right₀ _ hJ.ne', Real.exp_log (ENNReal.toReal_pos ha hb), ENNReal.ofReal_toReal hb]
 
-public theorem exists_cast_of_ruler (hJ : 0 < J) (ha : ruler J x ≠ 0) (hb : ruler J x ≠ ∞) :
-    ∃ r, x = ↑(cast U r) := by
-  obtain ⟨_, he⟩ := express hJ ha hb
-  exact ⟨_, (ruler_eq hJ).mp he⟩
-
 public theorem ruler_mk (hJ : 0 < J) (U : Ultrafilter I) (f : I → ℝ) :
     Tendsto (fun i => ENNReal.ofReal (exp (f i / J))) U (𝓝 (ruler (U := U) J ↑(mk U f))) := by
   rw [tendsto_order]

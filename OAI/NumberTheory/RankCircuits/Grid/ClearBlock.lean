@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Grid.Clears
@@ -52,9 +53,6 @@ theorem clears_bundle [w : Nonempty S] {A : S ⟶ᵢ k.mat I I}
     Clears (k.bundle A) b r := by standardize with s i w h; exact clear_bundle h
 
 variable (I)
-
-theorem Clears.strand {A : k.mat S S} (h : Clears A b r) :
-    Clears (k.strand I A) b r := by standardize with s i h; exact h.strand _
 
 end NF
 end OAI.NumberTheory.RankCircuits.Square

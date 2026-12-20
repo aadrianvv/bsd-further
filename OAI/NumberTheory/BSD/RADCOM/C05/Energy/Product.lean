@@ -348,14 +348,6 @@ include g
 lemma eFin_layerD (i) : (d.layerD c i).EFin :=
   eFin_of_wprod (h.eBase_layerD hc) g i
 
-lemma s_grade :
-    (d.grade c).s = ∑ i, (d.layerD c i).s := by
-  simpa only [one_mul] using! s_wprod (fun _ => ⟨1, one_pos⟩) (h.eFin_layerD hc g)
-
-lemma opt_grade :
-    (d.grade c).opt = WProd.join fun i => (d.layerD c i).opt :=
-  opt_wprod _ (h.eFin_layerD hc g)
-
 lemma pair_opt_center (a : c.ι → ℝ) :
     pair (d.grade c).opt (c.center a) = (d.grade c).fd (c.center a) :=
   pair_opt_central _ (h.eFin_layerD hc g) a

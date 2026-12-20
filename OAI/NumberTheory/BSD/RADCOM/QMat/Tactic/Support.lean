@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -17,7 +18,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.QMatTac.Prf
 def rat (p n d : Nat) : ℝ := ((p : ℝ) - n) / (d + 1)
 
 theorem rat_nat (p : Nat) : rat p 0 0 = (p : ℝ) := by simp [rat]
-theorem rat_zero : rat 0 0 0 = 0 := by simp [rat]
 theorem rat_one : rat 1 0 0 = 1 := by simp [rat]
 
 -- Tests using Nat.beq, to receive the proof `true=true`

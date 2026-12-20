@@ -66,7 +66,6 @@ def split : PinSplit d.G.P d.R d.Q := Pins.split ..
 
 def emb : PinEmb S.P d.Q := d.e.pe.trans d.split.left
 theorem free_emb : d.emb.Free := d.free
-theorem emb_anc : d.emb.anc = d.e.pe.anc := rfl
 
 def tint : d.R.J ↪ ℕ :=
   ⟨_, (Countable.exists_injective_nat _).choose_spec⟩

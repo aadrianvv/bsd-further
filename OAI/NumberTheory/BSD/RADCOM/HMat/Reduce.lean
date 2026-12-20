@@ -40,9 +40,6 @@ theorem posDef_iff_reduce :
     D.PosDef ↔ D.ul.PosDef ∧ D.reduce.PosDef :=
   (iff_of_eq (congrArg PosDef (block_parts D).symm)).trans posDef_block_iff
 
-theorem PosDef.reduce (h : D.PosDef) : D.reduce.PosDef :=
-  (posDef_iff_reduce.mp h).2
-
 theorem detP_reduce [Finite J] (D : HMat (I ⊕ J)) :
     D.detP = D.ul.detP * D.reduce.detP :=
   (congrArg detP (block_parts D).symm).trans (detP_block ..)

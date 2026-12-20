@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Reef.Pt
 
@@ -53,9 +54,6 @@ lemma inv (h : v.Res x a) (ha : a ≠ 0) : v.Res x⁻¹ a⁻¹ := by
   obtain ⟨b,hb⟩ := H
   have hab := v.transfer (mul_inv_cancel₀ (h.ne ha)) (h.mul hb) v.one
   rwa [inv_eq_of_mul_eq_one_right hab]
-
-lemma div (hx : v.Res x a) (hy : v.Res y b) (hb : b ≠ 0) : v.Res (x/y) (a/b) := by
-  simpa only [div_eq_mul_inv] using hx.mul (hy.inv hb)
 
 lemma small_mul (hx : v.Res x 0) (hy : v.Bdd y) : v.Res (x*y) 0 := by
   obtain ⟨_,h⟩ := hy; simpa using hx.mul h
@@ -113,12 +111,6 @@ lemma quadratic (hx : v.Bdd x) (hy : v.Bdd y) (h : u^2 + x*u = y) : v.Bdd u := b
   have e : 1+x*u⁻¹ = y*u⁻¹*u⁻¹ := by rw [← h]; field_simp
   have H := v.transfer e (v.one.add (hx.mul_small hi)) ((hy.mul_small hi).small_mul hi.bdd)
   simp at H
-
-lemma quadratic_small (hx : v.Res x 0) (hy : v.Res y 0) (h : u^2 + x*u = y) :
-    v.Res u 0 := by
-  obtain ⟨b,hb⟩ := v.quadratic hx.bdd hy.bdd h
-  have : b = 0 := by simpa using v.transfer h ((hb.pow 2).add (hx.mul hb)) hy
-  exact this ▸ hb
 
 /-- Discharge ring-operation reduction (`Res`) goals. -/
 scoped macro "lagoon_res" : tactic =>

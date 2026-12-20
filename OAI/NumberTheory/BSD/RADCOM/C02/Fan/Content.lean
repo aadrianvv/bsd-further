@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Density
 public import OAI.NumberTheory.BSD.RADCOM.C02.Fan.Shell
@@ -43,11 +44,6 @@ lemma content_add (x y : Base) :
 lemma content_smul (s : ℝ) (x : Base) :
     A.content ι (s • x) = s * A.content ι x := by
   simp only [content, real_inner_smul_left, integral_const_mul, mul_left_comm _ s]
-
-def momentum : Base →ₗ[ℝ] ℝ where
-  toFun := A.content ι
-  map_add' := A.content_add ι
-  map_smul' := A.content_smul ι
 
 lemma wedge_shell_inner {a b : ℝ} (ha : 0 < a) (hb : a ≤ b)
     {S : Set Base} (hS : S = {q | |⟪r ι,q⟫| ∈ Ioo a b}) (d : Base) :
@@ -100,9 +96,6 @@ lemma content_r_nonneg : 0 ≤ A.content ι (r ι) :=
   A.content_nonneg ι _ (fun _ h => (A.r_pos h).le)
 
 variable {ι}
-
-lemma mass_nonneg (hi : slanted ι) : 0 ≤ A.mass ι :=
-  A.content_nonneg ι _ (fun _ h => by rw [inner_core]; exact (A.fst_pos hi h).le)
 
 lemma mass_le [Density] (hi : slanted ι) :
     A.mass ι ≤ A.hi * ((1+3*A.eps)*A.v/2) := by

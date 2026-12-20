@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Grow
 public import OAI.NumberTheory.BSD.RADCOM.Cat.ForkTensor
@@ -87,18 +88,7 @@ def pass : C.Arr := P.passL Q i * P.passR Q j
 @[wt] theorem tgt_passR : (P.passR Q j).tgt = (P*Q*bit).r j := by unfold passR; wt
 @[wt] theorem iso_passR : (P.passR Q j).Iso := by unfold passR; wt
 
-@[wt] theorem src_pass : (P.pass Q i j).src = (P*bit*Q).obj i j := by unfold pass; wt
 @[wt] theorem tgt_pass : (P.pass Q i j).tgt = (P*Q*bit).obj i j := by unfold pass; wt
-@[wt] theorem iso_pass : (P.pass Q i j).Iso := by unfold pass; wt
-
-private theorem pass_I {f : C.Arr} (h : f :ₒ 1 ⟶ 1 ⊞ 1) :
-    P.pass Q i j ⊚ P.grow (P*bit) Q i j ((P.l i).id * f * (P.r j).id) =
-      ((P*Q).l i).id * f * ((P*Q).r j).id := by
-  have k : (Q.l i).id :ₒ Q.l i ⟶ Q.l i := by wt
-  rwₒ [grow_mul, pass, ← comp_mul_comp, passR, id_comp, ← id_mul (P.r j), r_mul,
-    passL, mul_assoc (P.l i).id f, ← id_mul_comp,
-    swap_nat_on h k, swap_one_left, comp_id, l_mul, id_mul (P.l i),
-    mul_assoc (P.l i).id (Q.l i).id f]
 
 private theorem pass_P {f : C.Arr} (h : f :ₒ 1 ⊞ 1 ⟶ 1) :
     ((P*Q).l i).id * f * ((P*Q).r j).id ⊚ P.pass Q i j =
@@ -108,20 +98,10 @@ private theorem pass_P {f : C.Arr} (h : f :ₒ 1 ⊞ 1 ⟶ 1) :
     passL, l_mul, id_mul (P.l i), mul_assoc (P.l i).id (Q.l i).id, ← id_mul_comp,
     ← swap_nat_on h k, swap_one_left, id_comp, mul_assoc (P.l i).id f]
 
-theorem pass_i0 :
-    P.pass Q i j ⊚ P.grow (P*bit) Q i j (P.fork i j).i0 =
-      ((P*Q).fork i j).i0 :=
-  pass_I P Q i j (f := (1 : C.Ob).inl 1) (by wt)
-
 theorem p0_pass :
     ((P*Q).fork i j).p0 ⊚ P.pass Q i j =
       (P*bit).grow P Q i j (P.fork i j).p0 :=
   pass_P P Q i j (f := (1 : C.Ob).fst 1) (by wt)
-
-theorem pass_i1 :
-    P.pass Q i j ⊚ P.grow (P*bit) Q i j (P.fork i j).i1 =
-      ((P*Q).fork i j).i1 :=
-  pass_I P Q i j (f := (1 : C.Ob).inr 1) (by wt)
 
 theorem p1_pass :
     ((P*Q).fork i j).p1 ⊚ P.pass Q i j =

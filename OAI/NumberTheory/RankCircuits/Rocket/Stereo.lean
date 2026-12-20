@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rocket.Bounce
@@ -46,12 +47,6 @@ lemma smul {a : topS.R} {b : gS.R} (t : Tracks a b) :
     z.Simulcast l (a • L) (b • M) :=
   let ⟨⟨_,r,c⟩,_,n⟩ := g
   ⟨⟨_,r.smul t,c.smul b⟩,_,n.smul b⟩
-
-lemma add (g' : z.Simulcast l L' M') :
-    z.Simulcast l (L + L') (M + M') :=
-  let ⟨⟨_,r,c⟩,_,n⟩ := g
-  let ⟨⟨_,r',c'⟩,_,n'⟩ := g'
-  ⟨⟨_,r.add r',c.add c'⟩,_,n.add n'⟩
 
 lemma value (p : z.Exposed l x) : Tracks (L x) (M (z.onto l x)) := by
   obtain ⟨H,r,c⟩ := g.1

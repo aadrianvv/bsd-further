@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Hom
@@ -69,9 +70,6 @@ lemma Stable.sub (h : Stable a X) (k : Stable b X) : Stable (a-b) X := by
 lemma Stable.mul (h : Stable a X) (k : Stable b X) : Stable (a*b) X :=
   (act_mul a b X).le.trans ((act_mono a k).trans h)
 
-lemma Stable.sup (h : Stable a X) (k : Stable a Y) : Stable a (X ⊔ Y) :=
-  (act_sup a X Y).le.trans (sup_le_sup h k)
-
 lemma Stable.inf (h : Stable a X) (k : Stable a Y) : Stable a (X ⊓ Y) :=
   le_inf ((act_mono a inf_le_left).trans h) ((act_mono a inf_le_right).trans k)
 
@@ -86,9 +84,6 @@ def stabilizer (X : Lat V) : Subring V.End where
 lemma act_semi (h : SemiconjBy a b c) (X : Lat V) :
     act a (act b X) = act c (act a X) := by
   rw [← act_mul, h.eq, act_mul]
-
-lemma Stable.map (h : Stable b X) (hs : SemiconjBy a b c) : Stable c (act a X) :=
-  (act_semi hs X).ge.trans (act_mono a h)
 
 section Length
 variable [C.Length]
@@ -241,9 +236,6 @@ lemma grade_of_stable (h : Stable m.p X) : m.grade X = X := by
 
 @[simp] lemma grade_top : m.grade ⊤ = ⊤ :=
   m.grade_of_stable le_top
-
-@[simp] lemma grade_bot : m.grade ⊥ = ⊥ :=
-  m.grade_of_stable (act_bot _).le
 
 @[simp] lemma len_grade [C.Length] [C.Complete] (X : Lat V) :
     len (m.grade X) = len X := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.ZoomTerm
 public import OAI.NumberTheory.RankCircuits.Dynamo.Run
@@ -72,8 +73,6 @@ namespace Solo
 
 @[simp] theorem time_mk (t v) : (mk t v).time = clipTime t := by standardize; rfl
 @[simp] theorem site_mk (t v) : (mk t v).site = v := by standardize; rfl
-@[simp] theorem time_last (t) : (last t).time = clipTime t := time_mk ..
-@[simp] theorem site_last (t) : (last t).site = Zoom.final.terminal := site_mk ..
 theorem time_le (x : Solo) : |x.time| ≤ horizon := clipTime_le _
 end Solo
 

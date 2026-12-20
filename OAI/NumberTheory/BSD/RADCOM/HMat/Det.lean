@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Defs
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Rank.Defs
@@ -195,7 +196,5 @@ end HMat
 
 /-- Gram determinant of the columns. -/
 def QMat.vol (X : QMat κ ι) : ℝ := X.sq.det
-
-theorem QMat.vol_nonneg (X : QMat κ ι) : 0 ≤ X.vol := X.sq.det_nonneg
 
 end OAI.NumberTheory.BSD.RADCOM

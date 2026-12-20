@@ -54,9 +54,6 @@ def restrict (R : LR B) (f : A →+* B) : LR A where
 
 @[simp] lemma restrict_id (R : LR A) : R.restrict (.id A) = R := rfl
 
-lemma restrict_comp (R : LR C) (g : B →+* C) (f : A →+* B) :
-    R.restrict (g.comp f) = (R.restrict g).restrict f := rfl
-
 end LR
 
 /-- A map from a grid of tests to one. -/

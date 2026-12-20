@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Drum.Form
 public import OAI.NumberTheory.EllipticRank.Apex.Spirit
@@ -55,12 +56,6 @@ lemma add (tx : Colorful x) (tx' : Colorful x') (ty : Colorful y) :
   unfold beam
   rw [add_mul]
   exact proj_add j (tx.mul (ty.map fun d => (d.val : Bits k))) (tx'.mul (ty.map fun d => (d.val : Bits k)))
-
-lemma neg (tx : Colorful x) (ty : Colorful y) :
-    Agree (beam j (-x) y) (-(beam j x y)) := by
-  unfold beam
-  rw [neg_mul]
-  exact proj_neg j (tx.mul (ty.map fun d => (d.val : Bits k)))
 
 lemma mul (tx : Colorful x) (ty : Colorful y) (a : Bits k) :
     Agree (beam j (fun t => a * x t) y) (fun t => a * beam j x y t) := by

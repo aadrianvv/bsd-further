@@ -28,9 +28,6 @@ abbrev wharf (z : Archive) (s : Slot) := wharfAt z s le_rfl
 @[legal] theorem legal_wharfAt : Legal (wharfAt (g := g) z) := by
   unfold wharfAt; legal
 
-@[legal] theorem legal_wharf : Legal (wharf z) := by unfold wharf; legal
-
-
 namespace Torch
 
 /-- Action on slot arena. -/

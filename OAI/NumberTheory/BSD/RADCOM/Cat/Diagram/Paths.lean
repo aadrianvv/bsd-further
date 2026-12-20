@@ -119,15 +119,6 @@ def subst (X : C.Table M) (s : N.Subst M) : C.Table N where
   obj i := X.obj (s.vertex i)
   arr e := X.path (s.edge e)
 
-theorem Valid.subst {X : C.Table M} (hx : X.Valid) (s : N.Subst M) :
-    (X.subst s).Valid :=
-  fun e ↦ hx.on_path (s.edge e)
-
-theorem IsHom.subst {X Y : C.Table M} {m : M.V → C.Arr} (hm : X.IsHom Y m)
-    (s : N.Subst M) :
-    (X.subst s).IsHom (Y.subst s) (m ∘ s.vertex) :=
-  ⟨fun _ ↦ hm.on _, fun _ ↦ hm.comm_path _⟩
-
 theorem path_subst (X : C.Table M) (s : N.Subst M) (p : N.Path i j) :
     X.path (s.path p) = (X.subst s).path p := by
   induction p with

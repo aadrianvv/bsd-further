@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Behind
@@ -142,17 +143,6 @@ lemma Stock.send_price (hx : x.Stock) (f : α → β) (hd : 0 ≤ d) :
 
 variable [Finite Ω'] [Nonempty Ω']
 
-lemma Roll.H_prod (hx : x.Roll) {y : XReel C Ω' β} (hy : y.Roll)
-    {A B : Type} (f : α → A) (g : β → B) :
-    (x.prod y).H (Prod.map f g) = x.H f + y.H g := by
-  rw [H,H,H,← hx.price_prod hy .cold good_sendX good_sendX]
-  exact (hx.prod hy).price_match .cold good_sendX
-    (by simp [XCfg.prod,sendX]) (match_prodX ..).symm
-
-lemma Roll.e_prod (hx : x.Roll) {y : XReel C Ω' β} (hy : y.Roll) :
-    (x.prod y).e = x.e + y.e :=
-  hx.H_prod hy id id
-
 lemma Iso.H {y : XReel C Ω' β} {e E} (i : x.Iso y e E) (hy : y.Roll)
     {A : Type} (f : β → A) :
     x.H (f ∘ e) = y.H f := by
@@ -165,12 +155,6 @@ omit [NumberField K] in
 lemma send_injX {f : α → β} (hf : Function.Injective f) (d : ℝ) :
     sendX d f = (sendX d id : XCfg S K α) :=
   record_congr _ fun _ _ => hf.eq_iff
-
-lemma XReel.Iso.e [Finite Ω] [Nonempty Ω] [Finite Ω'] [Nonempty Ω']
-    {x : XReel C Ω α} {y : XReel C Ω' β} {e E} (i : x.Iso y e E) (hy : y.Roll) :
-    x.e = y.e := by
-  rw [XReel.e, XReel.H, ← send_injX e.injective]
-  exact i.H hy id
 
 end OAI.NumberTheory.RankCircuits.DeskTheory.Proof
 

@@ -46,12 +46,6 @@ theorem Blue.ward {t : Pick E} (h : Blue t) (p) :
   apply Job.ward_of_twoWay
   rw [Nat.cast_pow]; exact h p
 
-theorem Blue.inv_ward {t : Pick E} (h : Blue t) (p) :
-    Ward E (pebble E) 0 (pickRead t p)⁻¹ := by
-  standardize with h
-  apply Job.ward_of_twoWay
-  rw [Nat.cast_pow,map_inv₀]; exact (h p).inv
-
 theorem Blue.shield {t : Pick E} (h : Blue t) (u : Rod E) :
     Shielded (pebble E) 0 (probeLine u t) :=
   fun _ => by rw [probeLine,pluck_apply]; exact h.ward _

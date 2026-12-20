@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lookup.Compile
 public import OAI.NumberTheory.EllipticRank.XTR.Tape
@@ -20,37 +21,13 @@ variable {A S X Y : Obj.{0}} {m n : ℕˢ}
 @[internal] def hproduct (f : HFin n ⟶ᵢ A ⟶ᵢ HPerm X) (a : A) : HPerm X :=
   ★(word fun i => f i a)
 
-@[internal] def hdirty (p : HPerm S) : HPerm (S ×ᵢ X) :=
-  ★(dirty p)
-
 @[internal] def hask (p : S ⟶ᵢ HPerm X) : HPerm (S ×ᵢ X) :=
   ★(ask p)
 
 @[internal] def hpayload (p : HPerm X) : HPerm (S ×ᵢ X) :=
   ★(payload p)
 
-def HPres (k : X ⟶ᵢ Y) (strong : Bit) (p : HPerm X) :=
-  (∀ x y, k (p x) = k (p y) ↔ k x = k y) ∧
-    (strong = std true → ∀ x, k (p x) = k x)
-
-def HGate (k : X ⟶ᵢ Y) (strong : Bit) (f : A ⟶ᵢ HPerm (S ×ᵢ X)) :=
-  (∃ g : HPerm S, ∀ a, f a = 1 ∨ f a = hdirty g) ∨
-  (∃ q : S ⟶ᵢ HPerm X, (∀ s, HPres k strong (q s)) ∧ ∀ a, f a = hask q)
-
 abbrev hlength (m n : ℕˢ) := (4*n) * ((m+1) * (m+1+m))
-
-/-- Lift of compilation lemma. -/
-theorem hlookup [ia : HFinite A] [is : HFinite S] [ix : HFinite X]
-    (k : X ⟶ᵢ Y)
-    (a : hcard A ≤ 2^m) (s : 2^(m*(m+1)) ∣ hcard S)
-    (x : hcard X ≤ 2^n)
-    (strong : Bit) (p : A ⟶ᵢ HPerm X) (ok : ∀ i, HPres k strong (p i)) :
-    ∃ f : HFin (hlength m n) ⟶ᵢ A ⟶ᵢ HPerm (S ×ᵢ X),
-      (∀ i, HGate k strong (f i)) ∧ ∀ i, hproduct f i = hpayload (p i) := by
-  unfold HGate HPres
-  unfold HPres at ok
-  standardize with ia is ix a s x ok
-  exact lookup k a s x strong p ok
 
 /-- Suffix products for telescoping; g(i) = f(i) * g(i+1). -/
 @[internal] def hsuffix (f : HFin n ⟶ᵢ HPerm X) (i : ℕˢ) : HPerm X :=

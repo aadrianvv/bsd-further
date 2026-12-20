@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Iw.K
@@ -52,14 +53,6 @@ lemma FixedBall.eq_of (hx : FixedBall W n x) {a b} (h : a⁻¹ * b ∈ ball p n)
   calc
     _ = W (a * (a⁻¹ * b)) x := by rw [mul_inv_cancel_left]
     _ = _ := by rw [map_mul, End.mul_apply, hx _ h]
-
-lemma FixedBall.wheel (hx : FixedBall W n x) (g) : FixedBall W n (W g x) := by
-  intro a ha
-  rw [← End.mul_apply, ← map_mul]
-  apply hx.eq_of
-  rw [irel_iff_res]
-  have : Kq.res p n a = 1 := ha
-  rw [map_mul, this, one_mul]
 
 lemma Spin.extract (s : Spin W) (hp : 3 ≤ p.val) (x : H)
     {g} (hg : g ∈ ball p (n+2)) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.ScoreSector.Product
@@ -26,8 +27,6 @@ def embedBot : WithBot ℝ →+ EReal where
 @[simp] lemma embedBot_coe (x : ℝ) : embedBot x = x := rfl
 @[simp] lemma embedBot_le {x y : WithBot ℝ} : embedBot x ≤ embedBot y ↔ x ≤ y := by
   cases x <;> cases y <;> simp
-
-lemma embedBot_ne_top (x : WithBot ℝ) : embedBot x ≠ ⊤ := by cases x <;> simp
 
 end OAI.NumberTheory.RankCircuits.ScoreSector
 
@@ -96,22 +95,5 @@ lemma sector_delta [Finite X] [DecidableEq X] (hw : L.IsScore w) (x : X) :
   intro y hy
   simp at hy
   rw [hy]
-
-lemma sector_single [Finite X] [DecidableEq X] (hw : L.IsScore w) (x : X) (c : K) :
-    P.sector L w (fun y => if y = x then c else 0) = embedBot (logBot (v c) + ↑(w x)) := by
-  rw [P.sector_score_congr hw (.const L (w x)), P.sector_const_eq]
-  · rw [show (fun y => if y = x then c else 0) =
-      c • (fun y => if y = x then (1 : K) else 0) by ext; simp,
-      P.val_smul, P.val_delta, add_zero]
-  · intro y hy
-    simp at hy
-    rw [hy.1]
-
-lemma sector_le_soft_entry [Fintype X] (hs : s.Nonempty) (hL : L.supp ⊆ s)
-    (hw : L.IsScore w) (T : X → K) :
-    P.sector L w T ≤ embedBot (soft (W s) (fun x => logBot (v (T x)) + ↑(w x))) := by
-  have he : T = ∑ x, fun y => if y = x then T x else 0 := funext fun y => by simp
-  conv_lhs => rw [he]
-  exact P.sector_sum_le_soft hs hL hw fun x => (P.sector_single hw x _).le
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Price

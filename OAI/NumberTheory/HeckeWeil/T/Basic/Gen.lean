@@ -138,10 +138,6 @@ lemma Full.iso [Finite R] (hg : g.Full) {h : Gen K R} {e} (he : Iso g h e) :
     h.Full :=
   full_of_columns hg e (fun i x => (he.tensor i x).symm)
 
-lemma Full.card_le [Finite R] (hg : g.Full) : Nat.card R ≤ Nat.card g.X := by
-  let := Fintype.ofFinite R; let := Fintype.ofFinite g.X
-  simpa [Nat.card_eq_fintype_card] using LinearIndependent.fintype_card_le_finrank hg
-
 lemma Full.tensor_ne_zero [Nonempty R] (hg : g.Full) : g.tensor ≠ 0 := by
   intro he
   obtain ⟨i⟩ : Nonempty R := inferInstance

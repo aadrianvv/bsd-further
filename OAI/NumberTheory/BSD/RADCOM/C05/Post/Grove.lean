@@ -107,15 +107,8 @@ structure OK : Prop where
 theorem fresh_iff {i : G.Tree W} {u : G.Terms W} :
     (G.orchard W).Fresh i u ↔ Term W i.axes G.carrier u.val := Iff.rfl
 
-theorem r_eq (i : G.Tree W) (u : G.Terms W) :
-    (G.orchard W).r i u = i.border.mass i.axes u.val := rfl
-
 theorem d_eq (i : G.Tree W) (u : G.Terms W) :
     (G.orchard W).d i u = i.border.deg G.coords i.axes u.val := rfl
-
-theorem w_eq (a) :
-    (G.orchard W).w a =
-      G.root.border.mass G.root.axes ((G.carrier.lane a).full W) := rfl
 
 theorem g_eq (a) :
     (G.orchard W).g a =

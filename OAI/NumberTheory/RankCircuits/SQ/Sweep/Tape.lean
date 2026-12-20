@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -159,10 +160,6 @@ theorem over (i) {t} (h : q.wall i < t) : x.gate i t = ⊥ :=
 
 theorem mono (i) : Antitone (x.gate i) := fun _ _ h =>
   ⟨(x.T i).antitone h,(x.M i).antitone h⟩
-
-theorem aligned (i) {t u} (h : Together q.η t u) :
-    x.gate i t = x.gate i u :=
-  Prod.ext ((q.face i).equal (x.target i) h) ((q.face i).equal (x.stored i) h)
 
 theorem sound (p : x.Paid) (i t) :
     Sound (q.good_f i) (x.gate i t).1 (x.gate i t).2 :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 /- Changed for OAI.NumberTheory.EllipticRank (owe-letter realization). -/
 module
@@ -35,8 +36,6 @@ theorem div (a : Vivid u) (b : Vivid v) : Vivid (u/v) :=
   ⟨a.soft.div b.soft,a.ring.div b.ring⟩
 
 theorem one : Vivid (1 : Line E) := ⟨soft_one,ringing_one⟩
-
-theorem hum (x : Stroke E) : Vivid (hum x) := ⟨soft_hum _,ringing_hum _⟩
 
 theorem audition (a : Vivid u) : NF.Audition (play u) :=
   ⟨a.ring.full,a.soft.price⟩

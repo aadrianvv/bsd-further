@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.WBT
@@ -130,14 +131,6 @@ lemma call_chord (x y : X) (u : I) (s : ℝ) :
   have h := call_triangle x (chord x y u) y (u * s) ((1 - u) * s)
   rw [show u * s + (1 - u) * s = s by ring] at h
   linarith
-
-lemma call_chord' (x y : X) (u : I) (s : ℝ) :
-    call (chord x y u) x (u * s) = u * call y x s := by
-  have h := call_sub_rev x (chord x y u) (u * -s)
-  have h' := call_sub_rev x y (-s)
-  rw [call_chord, mul_neg, neg_neg, len_chord] at h
-  rw [neg_neg] at h'
-  linear_combination (u : ℝ) * h' - h
 
 end
 

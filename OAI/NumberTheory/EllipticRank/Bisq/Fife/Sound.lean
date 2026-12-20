@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Fife.Chop
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Knob
@@ -16,8 +17,6 @@ open scoped Rack
 variable {E : EC.Env}
 
 theorem tone : 0 < alpha := by trop
-
-theorem master : XTR.precision.Mod alpha ∧ XTR.precision.Mod alpha⁻¹ := by trop
 
 theorem coord {v : Temp E} (mv : Audible v) (i) : XTR.precision.Mod (v i) := by
   have e : hlog 2 * (v i)^2 ≤ XTR.sigma v (silence E)^2 := by

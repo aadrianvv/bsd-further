@@ -174,51 +174,10 @@ theorem pi_mono {x y : ∀ i, Deck F (A i)} (h : ∀ i, x i ≤ y i) :
   rw [pi_eq, pi_eq]
   exact Finset.sum_le_sum (fun i _ ↦ map_mono _ (h i))
 
-theorem pi_add (y : ∀ i, Deck F (A i)) :
-    pi (fun i ↦ x i + y i) = pi x + pi y := by
-  classical
-  simp only [pi_eq, add_map, Finset.sum_add_distrib]
-
-theorem pi_nsmul (n : ℕ) :
-    pi (fun i ↦ n • x i) = n • pi x := by
-  classical
-  simp only [pi_eq, nsmul_map, Finset.smul_sum]
-
 @[simp] theorem retime_pi (h) :
     (pi x).retime h = pi (fun i ↦ (x i).retime h) := by
   classical
   simp [pi_eq]
-
-theorem fullAt_pi {x : ∀ i, Deck F (A i)} {d}
-    (h : ∀ i, (x i).FullAt d) :
-    (pi x).FullAt d := by
-  choose c f inj eq using h
-  rw [funext eq, pi_mk]
-  refine ⟨_, _, ?_, rfl⟩
-  exact fun _ _ e ↦ funext fun i ↦ inj i (congrFun e i)
-
-theorem full_pi {x : ∀ i, Deck F (A i)} (h : ∀ i, (x i).Full) : (pi x).Full := by
-  rw [Full, retime_pi]
-  exact fullAt_pi h
-
-@[simp] theorem map_eval (i : I) :
-    (pi x).map (Pi.evalAddMonoidHom A i) = x i := by
-  classical
-  rw [pi_eq, sum_map, Finset.sum_eq_single i]
-  · rw [map_map, show (Pi.evalAddMonoidHom A i).comp (.single A i) = .id _ by ext; simp,
-        map_id]
-  · intro j _ h
-    rw [map_map, show (Pi.evalAddMonoidHom A i).comp (.single A j) = 0 by
-      ext; simp [h.symm], map_bot]
-  · simp
-
-
-theorem push_pi (f : ∀ i, A i → B i) :
-    (pi x).push (fun p i ↦ f i (p i)) = pi (fun i ↦ (x i).push (f i)) := by
-  choose c s g eq using fun i ↦ (x i).exists_mk
-  rw [← funext eq, pi_mk]
-  simp only [push_mk, pi_mk]
-  rfl
 
 variable [Laws F]
 
@@ -243,10 +202,6 @@ theorem rank_pi_exact {C : I → Type} (v d) (f : ∀ i, A i → C i) :
   exact rank_pi_exact (fun i ↦ (x i).retime (fun _ ↦ 0)) none 1 (fun _ ↦ id)
 
 
-@[simp] theorem defect_pi : (pi x).defect = ∑ i, (x i).defect := by
-  unfold defect
-  rw [← pi_add, ent_pi, ent_pi, Finset.sum_sub_distrib]
-
 end Deck
 
 /-! Independent powers -/
@@ -263,76 +218,13 @@ def rows (f : A →+ B) (I : Type) : (I → A) →+ (I → B) where
   map_zero' := funext fun _ ↦ map_zero f
   map_add' _ _ := funext fun _ ↦ map_add f _ _
 
-theorem rows_injective {f : A →+ B} (h : Function.Injective f) (I : Type) :
-    Function.Injective (rows f I) :=
-  fun _ _ e ↦ funext fun i ↦ h (congrFun e i)
-
 variable (I) (x y : Deck F A)
 
 theorem block_mono {x y : Deck F A} (h : x ≤ y) : x.block I ≤ y.block I :=
   pi_mono (fun _ ↦ h)
 
-theorem Full.block {x : Deck F A} (h : x.Full) : (x.block I).Full :=
-  full_pi (fun _ ↦ h)
-
-@[simp] theorem block_add : (x + y).block I = x.block I + y.block I :=
-  pi_add ..
-
-@[simp] theorem block_nsmul (n : ℕ) : (n • x).block I = n • x.block I :=
-  pi_nsmul ..
-
-@[simp] theorem map_rows (f : A →+ B) :
-    (x.block I).map (rows f I) = (x.map f).block I :=
-  push_pi (fun _ ↦ x) (fun _ : I ↦ ⇑f)
-
-@[simp] theorem block_flip : x.flip.block I = (x.block I).flip :=
-  (map_rows I x (-AddMonoidHom.id A)).symm
-
-@[simp] theorem retime_block (g) :
-    (x.block I).retime g = (x.retime g).block I := retime_pi ..
-
 @[simp] theorem ent_block [Laws F] :
     (x.block I).ent = Fintype.card I * x.ent := by simp [block]
-
-@[simp] theorem defect_block [Laws F] :
-    (x.block I).defect = Fintype.card I * x.defect := by simp [block]
-
-theorem rank_block_exact [Laws F] (v d) (f : A →+ B) :
-    (x.block I).rank v (.exact d (rows f I)) =
-      Fintype.card I * x.rank v (.exact d f) := by
-  simpa using! rank_pi_exact (fun _ ↦ x) v d (fun _ : I ↦ ⇑f)
-
-theorem block_prod_map (z : Deck F B) :
-    ∃ f : ((I → A) × (I → B)) →+ (I → A × B),
-      Function.Injective f ∧
-      ((x.block I).prod (z.block I)).map f = (x.prod z).block I := by
-  let f := (rows (.inl A B) I).coprod (rows (.inr A B) I)
-  refine ⟨f, ?_, ?_⟩
-  · have eval p i : f p i = (p.1 i, p.2 i) := by simp [f, rows]
-    intro p q h
-    have k i := congrFun h i
-    simp only [eval, Prod.mk.injEq] at k
-    exact Prod.ext (funext fun i ↦ (k i).1) (funext fun i ↦ (k i).2)
-  · rw [prod_coprod, map_rows, map_rows, prod_eq, block_add]
-
-theorem block_transpose (J : Type) [Fintype J] :
-    ∃ f : (I → J → A) →+ (J → I → A),
-      Function.Injective f ∧
-      ((x.block J).block I).map f = (x.block I).block J := by
-  classical
-  let f : (I → J → A) →+ (J → I → A) := ⟨⟨fun p j i ↦ p i j, rfl⟩, fun _ _ ↦ rfl⟩
-  refine ⟨f, ?_, ?_⟩
-  · exact fun _ _ h ↦ funext fun i ↦ funext fun j ↦ congrFun (congrFun h j) i
-  · simp only [block, pi_eq, sum_map, map_map]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun j _ ↦ Finset.sum_congr rfl (fun i _ ↦ ?_))
-
-    apply x.map_congr
-    intro a _
-    funext j' i'
-    change (Pi.single i (Pi.single j a) : I → J → A) i' j' =
-      (Pi.single j (Pi.single i a) : J → I → A) j' i'
-    by_cases hi : i' = i <;> by_cases hj : j' = j <;> simp [hi, hj]
 
 end Deck
 end OAI.NumberTheory.RankCircuits.Flow

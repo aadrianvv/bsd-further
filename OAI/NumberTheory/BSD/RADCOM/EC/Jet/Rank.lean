@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Division
 public import OAI.NumberTheory.BSD.RADCOM.EC.Unary.Sections
@@ -195,11 +196,6 @@ theorem jetSeqs_surjective (Q : ι → E.Proj F) (hQ : Injective Q)
 omit hinj in
 theorem jetSeq_injective (q : E.Proj F) {n : ℕ} (hd : d < n) : Injective (L.jetSeq q n) := by
   simpa using (h.jetSeq_ranks ((E.project F).symm q) n).inj hd
-
-omit hinj in
-theorem jetSeq_surjective (q : E.Proj F) {n : ℕ} (hd : (n : ℤ) < d) :
-    Surjective (L.jetSeq q n) := by
-  simpa using (h.jetSeq_ranks ((E.project F).symm q) n).surj hd
 
 omit hinj in
 theorem eq_zero_of_van {q : E.Proj F} {n : ℕ} (hd : d < n)

@@ -133,9 +133,6 @@ def pushL : HMat ι →L[ℝ] HMat κ where
 @[simp] theorem neg_push (A : HMat ι) :
     push (-A) M = -push A M := map_neg (pushL M) A
 
-@[simp] theorem sub_push (A B : HMat ι) :
-    push (A-B) M = push A M - push B M := map_sub (pushL M) A B
-
 @[simp] theorem smul_push (t : ℝ) (A : HMat ι) :
     push (t • A) M = t • push A M := map_smul (pushL M) t A
 
@@ -157,9 +154,6 @@ def selectL : HMat ι →L[ℝ] HMat κ := pushL (QMat.select f)
 
 @[simp] theorem add_select (A B : HMat ι) :
     select (A+B) f = select A f + select B f := map_add (selectL f) A B
-
-@[simp] theorem neg_select (A : HMat ι) :
-    select (-A) f = -select A f := map_neg (selectL f) A
 
 @[simp] theorem sub_select (A B : HMat ι) :
     select (A-B) f = select A f - select B f := map_sub (selectL f) A B
@@ -276,8 +270,6 @@ theorem tr_fintype [Fintype ι] (A : HMat ι) :
 
 @[simp] theorem tr_one [Finite ι] : (1 : HMat ι).tr = Nat.card ι := QMat.tr_one
 
-theorem norm_one [Finite ι] : ‖(1 : HMat ι)‖ = √(Nat.card ι) := QMat.norm_one
-
 @[simp] theorem diagonal_one [Finite ι] (i : ι) : (1 : HMat ι).diagonal i = 1 := by
   classical
   simp [diagonal, QMat.one_apply]
@@ -362,9 +354,6 @@ theorem inner_cov (A : HMat ι) (x : QCol ι) : ⟪A, x.cov⟫ = A.quad x := by
 
 @[simp] theorem norm_cov (x : QCol ι) : ‖x.cov‖ = ‖x‖ ^ 2 := by
   rw [← norm_mat, mat_cov, QMat.norm_col_mul_row, QMat.norm_adj, pow_two]
-
-@[simp] theorem norm_sq (x : QRow ι) : ‖x.sq‖ = ‖x‖ ^ 2 := by
-  rw [← QMat.cov_adj, norm_cov, QMat.norm_adj]
 
 theorem abs_quad_le (A : HMat ι) (x) :
     |A.quad x| ≤ ‖A‖ * ‖x‖ ^ 2 := by

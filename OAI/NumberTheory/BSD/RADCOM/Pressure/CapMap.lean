@@ -45,10 +45,6 @@ variable {W : Coh} {A B : W.C.Ob} {f : W.G.Arr} {x y z : W.G.Cut}
 section
 variable [W.Metric]
 
-lemma Bundle.usc_cap (hA : W.Bundle A) :
-    UpperSemicontinuous fun p : W.G.Cut × ℝ => W.cap A p.1 p.2 :=
-  hA.good.usc_cap
-
 lemma Bundle.tendsto_cap (hA : W.Bundle A) {ι : Type*} {l : Filter ι}
     {p : ι → W.G.Cut} {g : ι → ℝ} {t : ℝ}
     (tx : Tendsto p l (𝓝 x)) (le : ∀ᶠ i in l, x ≤ p i) (tt : Tendsto g l (𝓝 t)) :
@@ -82,12 +78,6 @@ lemma cap_le (x : W.G.Cut) (t : ℝ) :
   simpa [h.right.cap_bot] using h.cap_supermod x ⊥ t
 
 end Integral
-
-lemma Below.cap (h : W.Below A B) (x : W.G.Cut) (t : ℝ) :
-    W.cap A x t ≤ W.cap B x t := by
-  obtain ⟨_,hr,l,e⟩ := h.left.exists_cap x t
-  rw [← e]
-  exact (add_le_add (h.deg_le hr) le_rfl).trans ((h.reg_iff.mp hr).le_cap l t)
 
 end
 
@@ -153,12 +143,6 @@ lemma cap (x : W.G.Cut) (t : ℝ) :
 
 end CapMono
 
-lemma Bundle.cap_map {j : W.C.Arr} (hB : W.Bundle B)
-    (hj : j :ₒ A ⟶ B) (m : j.Mono) (sat : W.Saturated B j.im)
-    (x : W.G.Cut) (t : ℝ) :
-    W.cap B ((W.η.arr j).map x) t = W.cap A x t :=
-  (hB.capMono hj m sat).cap x t
-
 lemma restrict_le_full (W : Coh) (A : W.C.Ob) :
     (W.D A).restrict (· ≤ (W.η.ob A).full) = W.D A :=
   Deg.ext (fun _ => and_iff_left_of_imp (fun hx => (show W.Reg _ _ from hx).le))
@@ -180,12 +164,6 @@ lemma P (p : Pens ι W.G.Cut) (t : ℝ) :
 lemma cap_comap (y : W.G.Cut) (t : ℝ) :
     W.cap A (f.comap y) t = W.cap B y t := by
   rw [← h.cap,f.map_comap,h.iso.epi.im,h.on.tgt,inf_comm,cap_inf_full]
-
-lemma pinCost (hx : x ≤ (W.η.ob A).full) (t s : ℝ) :
-    (W.D B).pinCost (f.map x) t s = (W.D A).pinCost x t s := by
-  have l : x ≤ f.src.full := by rwa [h.on.src]
-  rw [Deg.pinCost, Deg.pinCost, h.iso.mono.len_map l, ← h.P (.single _ x)]
-  rfl
 
 end Isom
 end Coh

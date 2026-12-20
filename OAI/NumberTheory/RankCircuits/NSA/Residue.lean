@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Order.Field.Subfield
 public import OAI.NumberTheory.RankCircuits.NSA.Coefficient
@@ -126,8 +127,6 @@ def ofReal (G : Scale) (x : ℝ) : G.R := ⟨std x, G.std_mem x⟩
 @[simp] theorem res_zero : G.res 0 = 0 := res_val (0 : G.R)
 @[simp] theorem res_one : G.res 1 = 1 := res_val (1 : G.R)
 @[simp] theorem res_natCast (n : ℕ) : G.res n = n := res_val (n : G.R)
-@[simp] theorem res_intCast (n : ℤ) : G.res n = n := res_val (n : G.R)
-@[simp] theorem res_ratCast (n : ℚ) : G.res n = n := res_val (n : G.R)
 @[simp] theorem res_ofNat (n : ℕ) [n.AtLeastTwo] :
     G.res (ofNat(n)) = ofNat(n) := res_val (ofNat(n) : G.R)
 

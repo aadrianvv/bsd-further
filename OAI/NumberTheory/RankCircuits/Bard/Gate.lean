@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: Ukulele; sparse.
 
@@ -57,8 +58,6 @@ theorem Fired.stageRow [z.PitchEngine] (h : z.Fired p d Y) {r t} (u : d.Has r t)
   exact (z.paysRow g.ok u).stage (z.venue_gate_base g) w
 
 end
-
-theorem seed_rail : z.seed.box rail := z.box_seed.mono (by rtrop)
 
 variable {z}
 

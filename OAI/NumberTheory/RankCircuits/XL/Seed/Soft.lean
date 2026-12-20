@@ -30,9 +30,6 @@ namespace Soft
 lemma mono (h : Soft S r x) (le : r ≤ t) : Soft S t x :=
   fun _ p a ↦ (h p a).trans le
 
-lemma restrict {T} (h : Soft S r x) (sub : T ⊆ S) : Soft T r x :=
-  fun _ p ↦ h (sub p)
-
 lemma map (h : Soft S r x) (f : K →+* L) : Soft S r (f x) :=
   fun _ p a ↦ h p (a.comp f)
 

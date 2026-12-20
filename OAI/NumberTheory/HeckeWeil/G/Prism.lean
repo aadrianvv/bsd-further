@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Latitude
 public import OAI.NumberTheory.HeckeWeil.AR.Bnd
@@ -70,11 +71,6 @@ lemma range (h : Node φ r) {a b} {x : Bnd (W A)} (hx : InCap a b x) :
     φ A x ∈ Set.Icc (r * a) (r * b) := by
   rw [← h.anchor A, ← h.anchor A]
   exact ⟨h.mono A hx.1, h.mono A hx.2⟩
-
-lemma eq_zero (h : Node φ 0) : φ = 0 := by
-  ext A x
-  obtain ⟨_, _, hx⟩ := Region.capped_val.mp (Bnd.capped x)
-  simpa using h.range hx
 
 end Node
 

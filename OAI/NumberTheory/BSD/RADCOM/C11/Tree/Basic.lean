@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 public import Mathlib.Data.Multiset.Replicate
@@ -55,13 +56,6 @@ theorem two (h : Splits X Y Z) : GradesTo X ({Y} + {Z}) :=
 
 theorem add (h : GradesTo X t) (h' : GradesTo Y t') : GradesTo (X + Y) (t + t') :=
   .split (.trivial _ _) h h'
-
-theorem of_sum (t : Multiset S) : GradesTo t.sum t := by
-  induction t using Multiset.induction with
-  | empty => simpa only [Multiset.sum_zero] using (nil (S := S))
-  | cons X t ih =>
-    rw [Multiset.sum_cons, ← singleton_add]
-    exact (single X).add ih
 
 theorem nsmul (h : GradesTo X t) (m : ℕ) : GradesTo (m • X) (m • t) := by
   induction m with

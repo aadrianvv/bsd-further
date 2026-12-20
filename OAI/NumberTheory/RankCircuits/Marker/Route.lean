@@ -166,7 +166,4 @@ variable {E : Env}
 theorem binned_advance (x : Registry E) : Binned (advance x) := by
   standardize; exact Rack.binned_advance x
 
-theorem binned_one : Binned (1 : HPerm (Packet E)) := by
-  standardize; exact Rack.binned_one
-
 end OAI.NumberTheory.RankCircuits.Igneous

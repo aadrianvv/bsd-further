@@ -65,9 +65,6 @@ theorem isOpen_dom : IsOpen G.dom := by
 theorem continuous_noise : Continuous G.noise :=
   HMat.continuous_iff_apply.mpr G.noise_cont
 
-theorem continuous_cov : Continuous (fun p : HMat D × Ω => G.cov p.1 p.2) :=
-  (G.continuous_base.comp continuous_fst).add (G.continuous_noise.comp continuous_snd)
-
 theorem continuous_cov_right (Z : HMat D) : Continuous (G.cov Z) :=
   continuous_const.add G.continuous_noise
 
@@ -110,9 +107,6 @@ theorem shift_base (Z : HMat D) : (G.shift z hz).base Z = G.base (z • 1 + Z) :
 theorem shift_cov (Z : HMat D) : (G.shift z hz).cov Z = G.cov (z • 1 + Z) := by
   funext ω; rw [cov, cov, shift_base]; rfl
 
-theorem mem_shift_dom : Z ∈ (G.shift z hz).dom ↔ z • 1 + Z ∈ G.dom := by
-  unfold dom; simp only [Set.mem_ofPred, shift_base]; rfl
-
 variable {G} {H : Geo Ω a}
 
 /-- Shift endpoints of an extension of geometry. -/
@@ -142,9 +136,6 @@ theorem reprobe_base (Z : HMat D') : (G.reprobe L).base Z = G.base (Z.push L) :=
 
 theorem reprobe_cov (Z : HMat D') : (G.reprobe L).cov Z = G.cov (Z.push L) := by
   funext ω; rw [cov, cov, reprobe_base]; rfl
-
-theorem mem_reprobe_dom {Z : HMat D'} : Z ∈ (G.reprobe L).dom ↔ Z.push L ∈ G.dom := by
-  unfold dom; simp only [Set.mem_ofPred, reprobe_base]; rfl
 
 variable {G} {H : Geo Ω a}
 

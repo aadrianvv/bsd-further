@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Mail
@@ -26,9 +27,6 @@ variable {s t : Slot} (h : Wrap s t) (z : Archive)
 
 def tube : Arena.Tube (z.stageView s) (z.stageView t) :=
   (h.embeds z).tube (h.postage z).regular
-
-theorem tube_link (x) : (h.tube z).Link x (h.mail z x) :=
-  (h.embeds z).tube_link (h.postage z).regular x
 
 variable {A : z.main.mat} (p : z.main.price A ≺ₐ[gS.v] s.mu)
 include p

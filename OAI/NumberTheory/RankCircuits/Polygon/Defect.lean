@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Curvature
@@ -45,12 +46,5 @@ theorem against_edge (U V : V.Pt) :
   cash only [k, X.d_quad U Y V, X.d U - Y.d V]
 
 end
-
-/-- A sufficient criterion: continue through Y linearly, close to Z. -/
-theorem of_mid {X Y Z : V.Pt} (U : V.Pt) (hy : Y = X.seg U (1/2)) :
-    defect X Y Z ≤ (U.d Z)^2/4 := by
-  subst Y; unfold defect
-  rw [d_comm X (X.seg ..), d_seg_start _ _ (by cash) (by cash)]
-  cash [X.d_seg_sq U Z (t:=1/2) (by cash) (by cash)]
 
 end OAI.NumberTheory.RankCircuits.Polygon

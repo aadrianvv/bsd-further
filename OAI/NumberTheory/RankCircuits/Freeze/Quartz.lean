@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Erosion
@@ -24,8 +25,6 @@ def loss (rate : g.R) (u : Wave E) : Loss V :=
 theorem loss_apply {r : g.R} (hr : 0 ≤ r) (u : Wave E) (X) :
     R.loss r u X = r * R.splash X u := by
   rw [loss, Loss.smul_apply, max_eq_left hr, Loss.owe_apply, min_self, splash_eq]
-
-@[legal] theorem legal_loss : Legal R.loss := by unfold loss; legal
 
 theorem act_comm {u v} (hu : Buoy u) (hv : Buoy v) (X) :
     R.act u (R.act v X) = R.act v (R.act u X) := by

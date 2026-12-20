@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Residue
 
@@ -106,12 +107,6 @@ lemma cast_one : g.ofReal (1) = 1 :=
   EmbedStd.one (K:=g.R)
 lemma cast_ofNat (n : ℕ) [n.AtLeastTwo] : g.ofReal (ofNat(n)) = ofNat(n) :=
   EmbedStd.ofNat (K:=g.R) n
-lemma cast_natCast (n : ℕ) : g.ofReal (↑n) = ↑n :=
-  EmbedStd.natCast (K:=g.R) n
-lemma cast_intCast (n : ℤ) : g.ofReal (↑n) = ↑n :=
-  EmbedStd.intCast (K:=g.R) n
-lemma cast_ratCast (n : ℚ) : g.ofReal (↑n) = ↑n :=
-  EmbedStd.ratCast (K:=g.R) n
 lemma cast_neg (a : ℝ) : g.ofReal (-a) = -(g.ofReal a) :=
   EmbedStd.neg (K:=g.R) a
 lemma cast_inv (a : ℝ) : g.ofReal (a⁻¹) = (g.ofReal a)⁻¹ :=
@@ -128,13 +123,9 @@ lemma cast_div (a b : ℝ) : g.ofReal (a/b) = (g.ofReal a)/(g.ofReal b) :=
   EmbedStd.div (K:=g.R) a b
 lemma cast_pow (a : ℝ) (n : ℕ) : g.ofReal (a^n) = (g.ofReal a)^n :=
   EmbedStd.pow (K:=g.R) a n
-lemma cast_min (a b : ℝ) : g.ofReal (min a b) = min (g.ofReal a) (g.ofReal b) :=
-  EmbedStd.min (K:=g.R) a b
 lemma cast_max (a b : ℝ) : g.ofReal (max a b) = max (g.ofReal a) (g.ofReal b) :=
   EmbedStd.max (K:=g.R) a b
 
-lemma cast_mono : StrictMono g.ofReal := EmbedStd.mono (K:=g.R)
-lemma cast_inj (a b) : g.ofReal a = g.ofReal b ↔ a = b := EmbedStd.eq (K:=g.R) ..
 lemma cast_le (a b) : g.ofReal a ≤ g.ofReal b ↔ a ≤ b := EmbedStd.le (K:=g.R) ..
 lemma cast_lt (a b) : g.ofReal a < g.ofReal b ↔ a < b := EmbedStd.lt (K:=g.R) ..
 
@@ -222,12 +213,6 @@ lemma ofNat (n : ℕ) [n.AtLeastTwo] : HasSt (ofNat(n) : K) (ofNat(n)) := by
 lemma natCast (n : ℕ) : HasSt (↑n : K) (↑n) := by
   rw [HasSt, EmbedStd.natCast]
   trop
-lemma intCast (n : ℤ) : HasSt (↑n : K) (↑n) := by
-  rw [HasSt, EmbedStd.intCast]
-  trop
-lemma ratCast (n : ℚ) : HasSt (↑n : K) (↑n) := by
-  rw [HasSt, EmbedStd.ratCast]
-  trop
 lemma neg (h : HasSt x a) : HasSt (-x) (-a) := by
   rw [HasSt, EmbedStd.neg]
   trop
@@ -268,7 +253,5 @@ lemma div (h : HasSt x a) (k : HasSt y b) (hb : b ≠ 0) : HasSt (x/y) (a/b) := 
 lemma val {g : Scale} {z : g.R} : HasSt z.val a ↔ HasSt z a := Iff.rfl
 
 end HasSt
-
-theorem sts_val {g : Scale} (z : g.R) : sts z.val = sts z := rfl
 
 end OAI.NumberTheory.RankCircuits.NSA

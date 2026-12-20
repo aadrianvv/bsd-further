@@ -103,12 +103,6 @@ lemma reg_qmod (S : W.C.Cut) :
     W.Reg (v.qmod h A S) U ↔ W.Reg A U :=
   (v.below_qmod p a S).reg_iff.symm
 
-lemma qmod_bot : v.qmod h A ⊥ = A := by
-  simp [qmod, v.modif_bot p a]
-
-lemma qmod_full : v.qmod h A (v.red h A).full = v.shift h A := by
-  rw [qmod, modif_full v p a]
-
 lemma qmod_mul_full (b : W.Bundle B) (hS : S ≤ (v.red h A).full) :
     v.qmod h (A * B) (S * B.full) = v.qmod h A S * B := by
   rw [qmod, qmod, v.modif_mul_full p a b hS, shift_mul]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Catalytic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Map
@@ -12,13 +13,6 @@ open OAI.NumberTheory.HeckeWeil.AR Arr Link
 
 variable {C D : Sheet} [C.Length] [D.Length] (F : C.Map D)
     [F.PP] [F.LengthPreserving] [F.EssSurj]
-
-include F in
-theorem lift_small (h : ∃ X : D.Ob, 0 < X.rk ∧ X.rk < 1) :
-    ∃ X : C.Ob, 0 < X.rk ∧ X.rk < 1 := by
-  obtain ⟨X,h⟩ := h
-  obtain ⟨p, rfl⟩ := EssSurj.ess_surj (F := F) X
-  exact ⟨p.src, by rwa [← p.rk_tgt]⟩
 
 variable [C.Tensor] [D.Tensor] [F.Total] [F.Sym] [F.Full]
 

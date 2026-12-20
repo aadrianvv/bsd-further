@@ -46,22 +46,6 @@ theorem TangentSmall.mono (h : TangentSmall P s d D a c) {d' : ℝ}
     (add_le_add le_rfl (mul_le_mul_of_nonneg_left hd (s.scale_pos _).le))
     (h x (Cell.closed_mono le hx))
 
-theorem VerticalSmall.mono (h : VerticalSmall P d D a) {d' : ℝ}
-    (hd : d' ≤ d) (le : D' ≤ D) : VerticalSmall P d' D' a :=
-  fun x hx => lt_of_le_of_lt
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hd (Real.exp_pos _).le))
-    (h x (Cell.closed_mono le hx))
-
-theorem TangentSmall.vert (h : TangentSmall P .vert d D a c)
-    (ha : 0 < a) (hc : 0 < c) : VerticalSmall P d D a :=
-  fun x hx => lt_of_le_of_lt (h x hx)
-    (div_lt_div_of_pos_right (cap_lt_vert ha hc _) (by norm_num))
-
-theorem Paid.mono {y z : ℝ} (py : Paid P y z A) (h : P.Valid A.band)
-    (le : A' ≤ A) : Paid P y z A' :=
-  ⟨py.y_nonneg, py.z_nonneg, fun t ht =>
-    (py.le t (Band.cc_mono le.1 ht)).trans (h.anti (Band.cc_mono le.1 ht) le.2)⟩
-
 theorem Pack.mono {I J : Band} {s s' : Finset Λ} {y z : Λ → ℝ}
     (h : Pack I a c d s y z) (hJ : J ≤ I) (hs : s' ⊆ s) : Pack J a c d s' y z :=
   ⟨h.d_nonneg, h.d_le, fun g hg => h.y_nonneg g (hs hg), fun g hg => h.y_le g (hs hg),

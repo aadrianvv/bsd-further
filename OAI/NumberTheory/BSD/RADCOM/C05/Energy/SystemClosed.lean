@@ -105,19 +105,6 @@ lemma adm_testPD (hX : X.PD) : (d.test X).Adm x ↔ d.Adm x := by
 lemma adm_sidePD (f : ι → F L) (ha : a.1.PD) : (d.side f a).Adm x ↔ d.Adm x := by
   rw [adm_side, h.adm_testPD ha]
 
-lemma cadd_bound (hx : d.Adm x) (hy : d.Adm y) :
-    d.Adm (cadd x y) ∧ d.fd x + d.fd y ≤ d.fd (cadd x y) := by
-  have ha := (h.adm_testPD Form.pd_one).mp
-    ((h.testPD Form.pd_one).cadd_bound (hx.test _) (hy.test _)).1
-  refine ⟨ha, le_of_pd_tests fun X hX => ?_⟩
-  rw [map_add, ← hx.fd_test, ← hy.fd_test, ← ha.fd_test]
-  exact ((h.testPD hX).cadd_bound (hx.test _) (hy.test _)).2
-
-lemma measurableSet_adm [MeasurableSpace (F L)] [OpensMeasurableSpace (F L)] :
-    MeasurableSet {x | d.Adm x} := by
-  simp_rw [← h.adm_testPD Form.pd_one]
-  exact (h.testPD Form.pd_one).measurableSet_adm
-
 lemma stronglyMeasurable_fd [MeasurableSpace (F L)] [OpensMeasurableSpace (F L)]
     {J : Type*} [MeasurableSpace J] {g : J → F L}
     (hg : Measurable g) (ha : ∀ i, d.Adm (g i)) :

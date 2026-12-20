@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Chord
 
@@ -17,14 +18,6 @@ set_option synthInstance.maxSize 4096
 variable (E : EC.Env)
 
 @[internal] def singers : Packet E ⟶ᵢ Marks E := opack marks
-
-theorem singers_val (p : Packet E) : singers E p = marks p :=
-  opack_apply (by legal) p
-
-theorem singers_uniform : hUniform (singers E) := by
-  standardize; exact Uniform.fst
-
-theorem singers_note (j : Marker) : Leaf.coord (singers E) j = note E j := by standardize; rfl
 
 open HChannel
 
@@ -66,8 +59,6 @@ variable [Oven V]
   rw [show @intentKeys E = (fun F o => f F o) by funext; standardize; rfl]
   legal
 
-@[legal] theorem legal_aim : Legal c.aim := by unfold aim rise; legal
-
 /-- Refined radius. -/
 theorem rise_sized {k : Keys E} (w : Playable k) {g : Scale} (gains : g.Mod U)
     (h : ∀ j < 2^tickDepth, g.Mod (info (out (k j)))) :
@@ -78,11 +69,6 @@ theorem rise_sized {k : Keys E} (w : Playable k) {g : Scale} (gains : g.Mod U)
   rw [bake_const w.full] at e
   change (c.rise k).d c.center ≤ _ at e
   rtrop [d_nonneg (c.rise k) c.center,c.leaf_le (w.ok j hj),h j hj]
-
-theorem aim_mod {F} (b : Briefly F) :
-    (QS 600).Mod ((c.aim F).d c.center).val := by
-  apply c.rise_sized (playable_intent E b) (by trop)
-  intro _ _; rw [intentKeys_one,intent_out]; exact info_marks_mod E
 
 @[legal] theorem legal_bow : Legal (@bow E) := by
   let f : (Packet E ⟶ᵢ Tone E) ⟶ᵢ ℕˢ ⟶ᵢ fixed ℝ ⟶ᵢ Keys E :=

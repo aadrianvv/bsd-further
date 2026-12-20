@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Live
 
@@ -48,10 +49,3 @@ theorem exists_ready : ∃ f, M.Ready o f := ⟨_,M.ready_sample o B.ok_bot⟩
 
 theorem silent_sample (hg : B.Ok g) : M.Silent o (plug (sample g) ▷ g) :=
   ⟨_,M.valid_seed o hg,.of_le (M.valid_seed o hg).ok (by rw [Board.jobs_only,seed_job])⟩
-
-theorem sample_iff (hg : B.Ok g) (hh : B.Ok h) :
-    M.Silent o (plug (sample g) ▷ h) ↔ M.Knows o g h := by
-  refine ⟨fun p => ⟨hg,hh,?_⟩,fun p => (M.silent_sample o hg).trans (p.inPlug _)⟩
-  have e := (p.knows (M.valid_seed o hg) ((h.onPlug _).mono (seed g).socket_in)).approx
-  rw [Board.jobs_only,seed_job,← Op.load_sup,M.inPlug (hg.sup hh),M.inPlug hg] at e
-  exact e

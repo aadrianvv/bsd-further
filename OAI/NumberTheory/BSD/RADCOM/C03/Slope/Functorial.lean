@@ -24,8 +24,6 @@ theorem reg_lo (t) : W.Reg A (W.lo A t) := h.good.lo_reg t
 
 theorem hi_le_full (t) : W.hi A t ≤ (W.η.ob A).full := (h.reg_hi t).le
 
-theorem lo_le_full (t) : W.lo A t ≤ (W.η.ob A).full := (h.reg_lo t).le
-
 theorem slope_Ici (t) : (W.slope A).μ.real (Set.Ici t) = len (W.hi A t) := h.fullOn.Ici t
 
 theorem lower_iff_hi : (W.slope A).Lower t ↔ W.hi A t = (W.η.ob A).full :=
@@ -71,9 +69,6 @@ theorem lo_le_comap (t) : W.lo A t ≤ f.comap (W.lo B t) :=
   (i.left.good.lo_le
     (i.opt (i.left.good.lo_opt t) (i.right.good.lo_opt t)).1).trans inf_le_right
 
-theorem map_lo (t) : f.map (W.lo A t) ≤ W.lo B t :=
-  Arr.map_le_iff_inf_le_comap.mpr (inf_le_left.trans (i.lo_le_comap t))
-
 theorem tailLE (m : f.Mono) : (W.slope A).TailLE (W.slope B) := by
   intro t
   rw [i.left.slope_Ici, i.right.slope_Ici, ← m.len_map]
@@ -93,30 +88,11 @@ theorem lower (e : f.Epi) (h : (W.slope A).Lower t) : (W.slope B).Lower t := by
   rw [h, Arr.map_full i.on.src, e.im, i.on.tgt] at k
   exact le_antisymm (i.right.hi_le_full t) k
 
-theorem zero (ha : (W.slope A).Lower t) (hb : (W.slope B).Upper s) (lt : s < t) :
-    f = (W.η.ob A).zero (W.η.ob B) := by
-  have k := (i.map_hi t).trans (i.right.good.lo_hi lt)
-  change f.map (W.hi A t) ≤ W.lo B s at k
-  rw [i.left.lower_iff_hi.mp ha, i.right.upper_iff_lo.mp hb, Arr.map_full i.on.src] at k
-  exact (Arr.eq_zero_iff_im i.on).mpr (le_bot_iff.mp k)
-
 end Integral
-
-variable (W) in
-theorem bundle_arr_zero (h : W.Bundle A) (k : W.Bundle B)
-    (ha : (W.slope A).Lower t) (hb : (W.slope B).Upper s) (lt : s < t)
-    {f} (hf : f :ₒ A ⟶ B) : f = A.zero B := by
-  apply k.ext hf (by wt)
-  rw [W.η.arr_zeroT]
-  exact (W.integral_eta h k hf).zero ha hb lt
 
 theorem Below.hi (h : W.Below A B) (t) : W.hi A t ≤ W.hi B t := by
   have p := h.map_hi t
   rwa [Ob.map_id, inf_eq_left.mpr (h.left.hi_le_full t)] at p
-
-theorem Below.lo (h : W.Below A B) (t) : W.lo A t ≤ W.lo B t := by
-  have p := h.map_lo t
-  rwa [Ob.map_id, inf_eq_left.mpr (h.left.lo_le_full t)] at p
 
 theorem Below.tailLE (h : W.Below A B) : (W.slope A).TailLE (W.slope B) :=
   h.toIntegral.tailLE (by wt)
@@ -159,10 +135,6 @@ variable (W)
 theorem hi_plus (ha : W.Bundle A) (hb : W.Bundle B) (t) :
     W.hi (A ⊞ B) t = (W.η.ob A).box (W.η.ob B) (W.hi A t) (W.hi B t) :=
   plus_cut (fun A => W.hi A t) (fun h => h.hi_le_full t) (fun i => i.map_hi t) ha hb
-
-theorem lo_plus (ha : W.Bundle A) (hb : W.Bundle B) (t) :
-    W.lo (A ⊞ B) t = (W.η.ob A).box (W.η.ob B) (W.lo A t) (W.lo B t) :=
-  plus_cut (fun A => W.lo A t) (fun h => h.lo_le_full t) (fun i => i.map_lo t) ha hb
 
 theorem slope_plus (ha : W.Bundle A) (hb : W.Bundle B) :
     W.slope (A ⊞ B) = W.slope A + W.slope B := by

@@ -133,8 +133,6 @@ def mast : Dial z.Spect X := ⟨fun k => K.wind T (uniform (T.flag k)), by legal
 def yaw : Dial z.Spect X := ⟨fun k => K.wind T (T.pivot k), by legal⟩
 
 @[legal] theorem legal_gun : Legal (@gun z T) := by unfold gun; legal
-@[legal] theorem legal_mast : Legal (@mast z T) := by unfold mast; legal
-@[legal] theorem legal_yaw : Legal (@yaw z T) := by unfold yaw; legal
 
 variable {m : ℕˢ} (x : HP z.Spect (HFin m))
 
@@ -142,7 +140,6 @@ abbrev roll (k : Steps z) := K.helm.move (K.gun T) x k
 abbrev swing (w) := K.helm.glide (K.gun T) x w
 
 @[legal] theorem legal_roll : Legal (@roll z T) := by unfold roll; legal
-@[legal] theorem legal_swing : Legal (@swing z T) := by unfold swing; legal
 
 lemma trio : Trio K.helm (K.gun T) (K.mast T) (K.yaw T) :=
   (K.rigged T).trio T _ _ _ (fun _=>rfl) (fun _=>rfl) (fun _=>rfl)

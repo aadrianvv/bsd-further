@@ -77,9 +77,6 @@ def hiCut (hp : z.Pairing s t p k) (l : z.Live H) (a : t ≤ H) :
 
 @[legal] theorem legal_hiCut : Legal (@hiCut z) := by unfold hiCut; legal
 
-theorem hiCut_eq (hp : z.Pairing s t p k) (l : z.Live H) (a : t ≤ H) (U) :
-    z.hiCut hp l a U = (z.hiOn s t H p).image (z.paint H p .canon U) := rfl
-
 /-- Single hit of a pool, high. -/
 def poolHighCut (hp : p ∈ z.hits L H) :
     CutMap (z.X H) (z.lensObj .lo L H p) :=

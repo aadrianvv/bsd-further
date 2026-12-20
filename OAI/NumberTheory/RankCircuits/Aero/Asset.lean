@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Bose.Device
@@ -260,8 +261,5 @@ lemma coin_move {x y : Asset P A} (c : ℝ) :
     simpa [add_assoc, ← map_add] using add_le_add_left h (coin (-c))
   intro h
   simpa [add_assoc, ← map_add] using add_le_add_left h (coin c)
-
-lemma coin_cancel {x y : Asset P A} (c : ℝ) :
-    x + coin c ≤ y + coin c ↔ x ≤ y := by rw [coin_move]; simp [add_assoc, ← map_add]
 
 end OAI.NumberTheory.RankCircuits.Aero

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Padded
 import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Basic
@@ -27,12 +28,6 @@ theorem d (h : Y.Agree pool D Y') (hs : ↑s ⊆ pool) (ha : (D s).Valid A)
     {p : Wall ℤ} (hp : (D s).Step p) :
     Y.d s p A = Y'.d s p A :=
   (h.wall hs).d ha hp
-
-theorem refl (Y : TensorWalls C) (pool D) : Y.Agree pool D Y :=
-  ⟨fun _ => .refl .., fun _ _ _ _ _ => rfl⟩
-
-theorem symm (h : Y.Agree pool D Y') : Y'.Agree pool D Y :=
-  ⟨fun hs => (h.wall hs).symm, fun hs ht st ha hb => (h.mul hs ht st ha hb).symm⟩
 
 theorem trans (h : Y.Agree pool D Y') (g : Y'.Agree pool D Y'') : Y.Agree pool D Y'' :=
   ⟨fun hs => (h.wall hs).trans (g.wall hs),
@@ -84,10 +79,6 @@ theorem Laws.agree_right (h : W.Laws pool D E P Y)
 theorem CoverLaws.agree_right (h : W.CoverLaws pool D E P Y)
     (g : Y.Agree pool E Y') : W.CoverLaws pool D E P Y' :=
   ⟨h.toLaws.agree_right g, h.cover, h.markCover⟩
-
-theorem LexLaws.agree_right (h : W.LexLaws pool D E P Y)
-    (g : Y.Agree pool E Y') : W.LexLaws pool D E P Y' :=
-  ⟨h.toLaws.agree_right g, h.lex, h.markLex⟩
 
 theorem IsExtension.agree_right [C.Length] {z p} (h : W.IsExtension z p Y)
     (g : Y.Agree p WallDom.rat Y') : W.IsExtension z p Y' :=

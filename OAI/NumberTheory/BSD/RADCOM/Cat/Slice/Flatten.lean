@@ -44,11 +44,6 @@ theorem lo_le : s.lo ≤ u.lo := h.lo.symm ▸ s.lo_le_pull _
 
 theorem hi_le : u.hi ≤ s.hi := h.hi.symm ▸ s.pull_le_hi _
 
-theorem same (h' : Flatten s t u') : Same u u' := by
-  refine ⟨h.tot,h'.tot,h.host.trans h'.host.symm,h.obj.trans h'.obj.symm,?_⟩
-  funext x z
-  exact propext ((h.rel _ _).trans (h'.rel _ _).symm)
-
 theorem over (h' : Flatten s' t' u') (l : Over s s' f g) (r : Over t t' g k) :
     Over u u' f k := by
   refine h.tot.over h'.tot (by rw [h.host,h'.host]; exact l.arr)
@@ -58,10 +53,6 @@ theorem over (h' : Flatten s' t' u') (l : Over s s' f g) (r : Over t t' g k) :
   rintro ⟨y, h₁, h₂⟩
   exact ⟨g y, l.rel h₁, r.rel h₂⟩
 
-theorem replace (l : Same s s') (r : Same t t') (tot : Same u u') : Flatten s' t' u' := by
-  exact ⟨l.tgt, r.tgt, tot.tgt, tot.host.symm.trans (h.host.trans l.host),
-    l.obj.symm.trans (h.mid.trans r.host), tot.obj.symm.trans (h.obj.trans r.obj),
-    fun x z => by rw [← tot.rel, h.rel, l.rel, r.rel]⟩
 end Flatten
 
 /-- The one-way inclusion of the relation of u in the composite s;t. -/
@@ -158,11 +149,6 @@ theorem Valid.flatten [C.Reg] (hs : s.Valid) (ht : t.Valid) (mid : s.obj = t.hos
   have hu : u.Valid := ⟨ii,r.obj,Ob.mono_incl _ _,epi⟩
   exact ⟨u, (SubFlat.of_witness hu l r).flat hi.ge⟩
 
-theorem Over.thenDo [C.Reg] (l : Over s s' f g) (r : Over t t' g k) :
-    Over (s.thenDo t) (s'.thenDo t') f k :=
-  (l.src.flatten r.src (l.obj.src.symm.trans r.arr.src)).over
-    (l.tgt.flatten r.tgt (l.obj.tgt.symm.trans r.arr.tgt)) l r
-
 theorem Valid.whole_flatten (h : s.Valid) : Flatten s.host.whole s s := by
   refine ⟨Ob.valid_whole _, h, h, rfl,rfl,rfl, fun x z => ?_⟩
   simp only [Ob.rel_whole_iff]
@@ -172,24 +158,6 @@ theorem Valid.flatten_whole (h : s.Valid) : Flatten s s.obj.whole s := by
   refine ⟨h, Ob.valid_whole _, h, rfl,rfl,rfl, fun x z => ?_⟩
   simp only [Ob.rel_whole_iff]
   exact ⟨fun r => ⟨z, r, rfl, h.obj_mem r⟩, by rintro ⟨_,r,rfl,_⟩; exact r⟩
-
-theorem Flatten.assoc (l : Flatten s t s') (r : Flatten t u t') :
-    Flatten s' u v ↔ Flatten s t' v := by
-  constructor
-  · intro h
-    refine ⟨l.fst,r.tot,h.tot,h.host.trans l.host,l.mid.trans r.host.symm,
-      h.obj.trans r.obj.symm, fun _ _ => ?_⟩
-    simp only [h.rel,l.rel,r.rel]
-    constructor
-    · rintro ⟨z,⟨y,a,b⟩,c⟩; exact ⟨y,a,z,b,c⟩
-    · rintro ⟨y,a,z,b,c⟩; exact ⟨z,⟨y,a,b⟩,c⟩
-  · intro h
-    refine ⟨l.tot,r.snd,h.tot,h.host.trans l.host.symm,l.obj.trans r.mid,
-      h.obj.trans r.obj, fun _ _ => ?_⟩
-    simp only [h.rel,l.rel,r.rel]
-    constructor
-    · rintro ⟨y,a,z,b,c⟩; exact ⟨z,⟨y,a,b⟩,c⟩
-    · rintro ⟨z,⟨y,a,b⟩,c⟩; exact ⟨y,a,z,b,c⟩
 
 /-- A nested interval factors as two slices. -/
 theorem Valid.exists_flatten [C.Reg] (hs : s.Valid) (hu : u.Valid)

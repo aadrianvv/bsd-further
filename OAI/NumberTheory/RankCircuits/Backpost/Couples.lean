@@ -22,9 +22,6 @@ namespace Couples
 variable {t : Track V W} {i i' : V.Aut} {j j' : W.Aut} (h : t.Couples i j)
 include h
 
-theorem mul (k : t.Couples i' j') : t.Couples (i*i') (j*j') :=
-  fun _ _ _ => (h ..).trans (k ..)
-
 theorem symm : t.symm.Couples j i := fun _ _ _ => h _ _ _
 
 theorem inv : t.Couples i⁻¹ j⁻¹ := by

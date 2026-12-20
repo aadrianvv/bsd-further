@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Base
@@ -57,8 +58,6 @@ lemma right_le (h : x ∈ I) : I.right h ≤ I := ⟨h.1, le_rfl⟩
 def res (x : L) : L := I.fst ⊔ (x ⊓ I.snd)
 
 lemma res_mem (x : L) : I.res x ∈ I := ⟨le_sup_left, sup_le I.fst_le_snd inf_le_right⟩
-
-lemma res_eq (h : x ∈ I) : I.res x = x := by simp [res, h.1, h.2]
 
 lemma res_mono : Monotone I.res := fun _ _ h => sup_le_sup_left (inf_le_inf_right _ h) _
 

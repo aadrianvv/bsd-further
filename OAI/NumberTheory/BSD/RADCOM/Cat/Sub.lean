@@ -152,10 +152,6 @@ theorem exact_incl_proj (X : C.Ob) (U : C.Cut) : Exact (X.incl U) (X.proj U) :=
 theorem shortExact (X : C.Ob) (U : C.Cut) : ShortExact (X.incl U) (X.proj U) :=
   ⟨exact_incl_proj ..,mono_incl ..,epi_proj ..⟩
 
-@[simp] theorem proj_comp_incl (X : C.Ob) (U : C.Cut) :
-    X.proj U ⊚ X.incl U = (X.sub U).zero (X.quot U) :=
-  (X.exact_incl_proj U).comp
-
 @[simp] theorem src_cls (X : C.Ob) (U V : C.Cut) : (X.cls U V).src = X.sub V := src_proj ..
 @[simp] theorem tgt_cls (X : C.Ob) (U V : C.Cut) : (X.cls U V).tgt = X.cell U V := rfl
 @[simp] theorem epi_cls (X : C.Ob) (U V : C.Cut) : (X.cls U V).Epi := epi_proj ..

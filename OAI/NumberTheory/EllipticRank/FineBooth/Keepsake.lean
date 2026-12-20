@@ -30,10 +30,6 @@ def snapfilm (A : Type) [MetricSpace A] [SeparableSpace A] [Nonempty A] := (pick
 
 def keepsake (p : Hy A) := printout A (snapfilm A p)
 
-@[legal] theorem legal_keepsake : Legal (keepsake (A:=A)) := by
-  unfold keepsake
-  legal
-
 theorem keepsake_near {p : Hy A} {a} (h : Near p a) : Near (keepsake p) a := by
   rw [near_iff_hdist,much_iff_std]
   intro ε pos

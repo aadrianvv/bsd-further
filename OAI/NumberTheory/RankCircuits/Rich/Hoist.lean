@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic
 
@@ -73,11 +74,6 @@ macro "small_hoist " xs:ident+ " with " P:ident r:ident f:ident : tactic => do
      clear k))
 
 end
-
-example {I : Obj} (D : I → Obj) (x : ∀ i, D i) (h : Petit D) (hx : Petit x) :
-    Nonempty (∀ i, Subtype (· = x i)) := by
-  small_hoist D x with P r f
-  exact ⟨fun _ => ⟨_,rfl⟩⟩
 
 @[rich high] theorem Knotted.proofs {I : Obj} {p : I → Prop} (x : ∀ i, p i) :
     Knotted x := OnKernel.all fun _ _ => proof_irrel_heq ..

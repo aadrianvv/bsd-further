@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Pic
@@ -104,13 +105,6 @@ lemma finite (h : IsTwist L d) : Module.Finite KB L.sects :=
 lemma finrank_sects (h : IsTwist L d) (hd : 0 < d) :
     Module.finrank KB L.sects = d.toNat :=
   h.hasDiv.choose_spec.finrank_pos hd
-
-lemma subsingleton_neg (h : IsTwist L d) (hd : d < 0) :
-    Subsingleton L.sects :=
-  h.hasDiv.choose_spec.subsingleton_neg hd
-
-lemma unique (h : IsTwist L d) {e : ℤ} (g : IsTwist L e) : d = e :=
-  (Unary.unique h.hasDiv.choose_spec g.hasDiv.choose_spec).1
 
 lemma isUnit (h : IsTwist L 0) {s : M.Fn} (hs : s ∈ L.sects) (hne : s ≠ 0) :
     IsUnit s := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Responsive
@@ -58,19 +59,6 @@ theorem image (f : V.Aut) (m : ∀ k ∈ S, ∃ j ∈ S, ∀ Z, f⁻¹ (k Z) = j
     rw [f.inv_apply_apply] at t
     rw [← f.apply_inv_apply Y,e,e]
     exact h.rise t
-
-theorem onFits (x : X.Fits g)
-    (e : ∀ Y : V.Pt, Y.Fits g → M Y =ₐ[g.v] L Y) :
-    Responsive g S M X where
-  mod := by rtrop [h.mod,e X x]
-  slope := by
-    obtain ⟨b,m,u⟩ := x
-    obtain ⟨c,p,k,l⟩ := h.slope
-    refine ⟨_,p,k,fun Y => ?_⟩
-    have t := X.d_clip Y b
-    rw [u.clip] at t
-    xrtrop only [p,e X (u.fits m),M.clip Y b,l (Y.clip b),t,e _ (Y.fits_clip m)]
-  rise r := (e _ (r.fits x)).trans ((h.rise r).trans (e X x).symm)
 
 theorem add (k : Responsive g S M X) : Responsive g S (L + M) X where
   mod := by rw [add_apply]; rtrop [h.mod,k.mod]

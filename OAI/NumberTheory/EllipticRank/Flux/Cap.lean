@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Menu
 
@@ -67,5 +68,4 @@ variable {a : p.Seat} {U V : a.X.Sub}
 theorem lattice (h : a.Safe U) (k : a.Safe V) : a.Safe (U ⊓ V) ∧ a.Safe (U ⊔ V) := by
   xrtrop [score_security.supermod U V]
 
-theorem inf (h : a.Safe U) (k : a.Safe V) : a.Safe (U ⊓ V) := (h.lattice k).1
 theorem sup (h : a.Safe U) (k : a.Safe V) : a.Safe (U ⊔ V) := (h.lattice k).2

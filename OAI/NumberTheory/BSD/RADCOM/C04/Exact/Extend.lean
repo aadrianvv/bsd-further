@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.Generic
@@ -14,25 +15,6 @@ open Filter Sheet
 
 variable (W : Coh) [W.Here] {P : GoodSet} [W.RRegular P]
     {X Y : (W.R P).Ob}
-
-theorem extR {f g : (W.R P).Arr} {i : SlotV} (hi : 0 < i.scale)
-    (hf : f :ₒ X ⟶ Y) (hg : g :ₒ X ⟶ Y)
-    (eq : (W.vertex P i).arr f = (W.vertex P i).arr g) :
-    f = g := by
-  have := W.reflects_vertex P hi
-  exact ((W.vertex P i).arr_inj (hf.par hg) (by wt) (by wt)).mp eq
-
-theorem map_evalKer {f : (W.R P).Arr} (hf : f :ₒ X ⟶ Y) (B : Box) (w : ℝ) :
-    ((W.gv P (.tape w)).arr f).map ((W.rf X).evalKer B w) ≤ (W.rf Y).evalKer B w :=
-  ((W.rack P).isHom_raw_of_on hf).map_evalKer (W.isRF X).valid (W.isRF Y).valid B w
-
-theorem extendR {t : ℝ → W.C.Arr} (ht : (W.rf X).tape.IsHom (W.rf Y).tape t)
-    (ker : ∀ B, ∀ᶠ w in atTop,
-      (W.η.arr (t w)).map ((W.rf X).evalKer B w) ≤ (W.rf Y).evalKer B w) :
-    ∃ f, (f :ₒ X ⟶ Y) ∧ ∀ w, (W.vertex P (.tape w)).arr f = t w := by
-  obtain ⟨_,m,e⟩ := (W.isRF X).extend (W.isRF Y).toSharpRF ht ker
-  obtain ⟨f,hf,rfl⟩ := (W.rack P).exists_arr m
-  exact ⟨f,hf,e⟩
 
 theorem genericExtendR {m : SlotV → W.G.Arr}
     (h : (W.η.table (W.rf X)).IsHom (W.η.table (W.rf Y)) m)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Win.Milestones
 
@@ -143,9 +144,6 @@ lemma better : T.e.Better where
 lemma reg_graph (f : S.Hom A B) : T.Q.Reg (T.Q.graph f) := by
   rw [← T.e.graph]
   exact T.reg_cut (σ.input.reg_graph f)
-
-lemma reg_map (f : S.Hom A B) {x} (hx : T.Q.Reg x) : T.Q.Reg (T.Q.map f x) :=
-  T.Q.reg_map f (T.sym.split A B) (T.reg_graph f) hx
 
 lemma reg_comap (f : S.Hom A B) {y} (hy : T.Q.Reg y) : T.Q.Reg (T.Q.comap f y) :=
   T.Q.reg_comap f (T.sym.split A B) (T.reg_graph f) hy

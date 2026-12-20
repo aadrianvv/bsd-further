@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Trim
 public import OAI.NumberTheory.EllipticRank.Ambient.Souvenirs
@@ -59,8 +60,6 @@ lemma degree : hlog z.M.k.dg ≤ (notches:ℝˢ) * hlog 2 := by
 
 lemma depth_mod : (SlackS 630000000).Mod z.M.depth := by
   trop [z.M.toParams.depth_bound,z.log_volume,z.degree,hlog_two]
-
-lemma slot_bound : z.M.slotCap < z.M.bar := by trop
 
 lemma ports_mod : (EjS 14).Mod z.M.ports := by
   have b : z.M.bar = StageSize.R.v := z.size.bar

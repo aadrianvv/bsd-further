@@ -147,24 +147,6 @@ lemma iso_ep (g : G.Sound P) (he : F.supp = G.supp)
   h.ep_congr hν g he fun _ hw =>
     hν.iso_eq (hi.on hw) (hi.isIso hw) (h.all hw.1) (g.all hw.2)
 
-lemma ses_ep (g : G.Sound P) (k : H.Sound P)
-    (hs : F.supp = G.supp) (hs' : G.supp = H.supp)
-    {a b} (ha : F.Hom G a) (hb : G.Hom H b)
-    (he : ∀ u ∈ F.dom ∩ G.dom ∩ H.dom, ShortExact (a u) (b u)) :
-    G.ep ν = F.ep ν + H.ep ν := by
-  have hD : IsCone G.supp (F.dom ∩ G.dom ∩ H.dom) :=
-    .inter (.inter (hs ▸ h.cone) g.cone) (hs'.symm ▸ k.cone)
-  refine hD.ext (g.pins_ep hν)
-    (.add (hs ▸ h.pins_ep hν) (hs'.symm ▸ k.pins_ep hν)) ?_
-  rintro u ⟨⟨hf,hg⟩,hh⟩
-  rw [Poly.add_apply, h.ep_eq hν hf, g.ep_eq hν hg, k.ep_eq hν hh]
-  exact hν.add (ha.on ⟨hf,hg⟩) (hb.on ⟨hg,hh⟩)
-    (he u ⟨⟨hf,hg⟩,hh⟩) (h.all hf) (g.all hg) (k.all hh)
-
-lemma ep_const {r : ℝ} (hz : ∀ W ∈ F.dom, ν (F.obj W) = r) :
-    F.ep ν = algebraMap _ _ r :=
-  h.ep_eq_of hν ⟨fun _ => by simp⟩ (by simpa using hz)
-
 end Sound
 
 omit [T.Laws] [C.Linear KB]

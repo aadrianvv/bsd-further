@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Giant
@@ -90,8 +91,6 @@ theorem bad_mem (E : EC.Env) (p : HPrime) (hp : ★(p ∈ E.bad)) : p ∈ s.prim
     exact_mod_cast E.bad_le p hp
   rw [s.mem_primes]
   cases s; trop
-
-theorem main_n : main.n = pencilWidthN := rfl
 
 end Camp
 

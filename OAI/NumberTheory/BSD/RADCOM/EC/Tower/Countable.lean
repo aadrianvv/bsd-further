@@ -71,9 +71,6 @@ instance (K : C → S) [∀ i, Countable (K i)] (c : ι → C) (d : κ → C) :
     Countable {A : QMat ι κ // A.Graded K c d} :=
   countable_of_entries (fun i _ => K (c i)) (fun _ h => h.mem)
 
-lemma countable_allowed : {A : QMat ℕ ℕ | A.Allowed}.Countable :=
-  Set.countable_coe_iff.mp (inferInstanceAs (Countable {A // Allowed A}))
-
 end QMat
 
 namespace HMat

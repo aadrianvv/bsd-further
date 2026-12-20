@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Diagonal.Services
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Domain
@@ -59,15 +60,12 @@ theorem Pairable.chart {l r t : Finset ℕ} (h : Pairable l r)
 namespace Chart
 variable (g : Chart) {p : Finset ℕ} {i : ℕ} {A : HMat ℕ}
 
-theorem disjLR : Disjoint g.l g.r := g.disj.mono_right g.sub
-
 /-- Intermediate non-left axes. -/
 structure Scope (p : Finset ℕ) : Prop where
   lower : g.r ⊆ p
   upper : p ⊆ g.env
 
 theorem minScope : g.Scope g.r := ⟨Finset.Subset.refl _, g.sub⟩
-theorem maxScope : g.Scope g.env := ⟨g.sub, Finset.Subset.refl _⟩
 
 theorem Scope.disj {g} (h : Scope g p) : Disjoint g.l p := g.disj.mono_right h.upper
 

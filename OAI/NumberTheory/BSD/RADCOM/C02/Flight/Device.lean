@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Flight.Basic
@@ -24,18 +25,10 @@ variable {S A B C : Type} (D : Flight S A)
 abbrev device : Device S A :=
   ⟨D.X, D.loc, D.w, D.isScore, D.val⟩
 
-lemma device_map (f : A → B) : (D.map f).device = D.device.map f := rfl
-
-lemma device_join (E : Flight S B) (f : A → B → C) :
-    (D.join E f).device = D.device.join E.device f := rfl
-
 lemma device_prod [Mul A] (E : Flight S A) :
     (D.prod E).device = D.device.prod E.device := rfl
 
 lemma device_bonus (c : ℝ) : (D.bonus c).device = D.device.bonus c := rfl
-
-lemma device_atom {X : Type} [Finite X] (s : S) (w : X → ℝ) (f : X → A) :
-    (atom s w f).device = Device.atom s w f := rfl
 
 lemma device_pi [CommMonoid A] {I : Type} [Fintype I] (D : I → Flight S A) :
     (pi D).device = Device.pi (fun i => (D i).device) := rfl
@@ -84,8 +77,5 @@ def ofCountable (D : Device S A) [Countable D.X] (h : D.loc.supp.Finite) : Fligh
   inc _ := Subtype.val
   good k := ⟨((exists_exhaustion h).choose_spec.1 k).1.layout, rfl⟩
   exhaust x := ((exists_exhaustion h).choose_spec.2 x).mono fun _ h => ⟨⟨x,h⟩,rfl⟩
-
-lemma device_ofCountable (D : Device S A) [Countable D.X] (h : D.loc.supp.Finite) :
-    (ofCountable D h).device = D := rfl
 
 end OAI.NumberTheory.BSD.RADCOM.Flight

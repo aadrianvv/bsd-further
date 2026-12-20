@@ -36,9 +36,6 @@ theorem le_early : B ≤ B.early p d :=
   ⟨le_rfl, (le_add_of_nonneg_right (B.gap_nonneg ..)).trans
     (le_add_of_nonneg_right (B.gap_nonneg ..))⟩
 
-theorem le_mid : B.translate (logPrime p) ≤ B.mid p d :=
-  ⟨le_rfl, le_add_of_nonneg_right (B.gap_nonneg ..)⟩
-
 private theorem nu_mid : B.nuLo ≤ (B.mid p d).nuLo :=
   Real.exp_le_exp.mpr (le_add_of_nonneg_right (logPrime_pos p).le)
 

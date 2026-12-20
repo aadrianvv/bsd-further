@@ -192,27 +192,8 @@ theorem eq_of_mono (h : l.src = m.src) (i : l.Arr n f a) (j : m.Arr n f a)
   · exact (tgt_iso l).trans i.src.symm
   · exact (tgt_iso m).trans j.src.symm
 
-theorem Arr.cmp (i : l.Arr m f a) (j : n.Arr p f b) :
-    b ⊚ l.cmp n = m.cmp p ⊚ a := by
-  rw [← i.transport, ← j.transport, UPLink.cmp, UPLink.cmp,
-    Link.arr_cmp _ _ _ (i.up_on.src.symm.trans j.up_on.src),
-    Link.cmp_arr _ _ _ i.up_on.tgt]
-
 section
 open Sheet.Arr Ob
-
-theorem eq_of_epi (h : l.src = m.src) (i : n.Arr l f a) (j : n.Arr m f a)
-    (ea : a.Epi) : l = m := by
-  apply eq_of_cmp h
-  have t := i.tgt
-  refine ea.cancel (by wt) (by wt) ?_
-  have s := i.src
-  rwₒ [← i.cmp j, cmp_self, id_comp, comp_id]
-
-theorem Cut.cmp [F.PP] (i : l.Cut A u) (j : m.Cut A v)
-    (h : ∀ᶠ t in (U : Filter _), l.src t = m.src t) :
-    (l.cmp m).map u = v :=
-  ((arr_cmp h).map i).unique (j.congr (i.host.mono fun _ ht => by rw [Ob.map_id, inf_eq_left.mpr ht]))
 
 theorem cmp_iso (h : ∀ᶠ i in (U : Filter _), l.src i = m.src i) :
     l.cmp m ⊚ l.iso = m.iso := Link.cmp_iso _ _ (src_ae_iff.mp h)
@@ -377,9 +358,6 @@ theorem cmp (h : l.Same m) : l.cmp m = l.tgt.id := by
   rw [← h.toLink]
   exact Link.cmp_self _
 
-theorem ext (e : ∀ᶠ i in (U : Filter ι), l.src i = m.src i) (h : l.iso = m.iso) :
-    l.Same m := Link.ext (UP.ob_congr e) h
-
 theorem of_cmp (e : ∀ᶠ i in (U : Filter ι), l.src i = m.src i)
     (h : l.cmp m = l.tgt.id) : l.Same m :=
   Link.eq_of_cmp (UP.ob_congr e) h
@@ -401,16 +379,6 @@ theorem arr (h : l.Same m) (k : n.Same p) : l.arr n = m.arr p := by
   funext f
   rw [arr_def, arr_def, h.toLink, k.toLink]
 
-theorem plus (h : l.Same m) (k : n.Same p) : (l.plus n).Same (m.plus p) := by
-  unfold Same
-  rw [toLink_plus, toLink_plus, h.toLink, k.toLink]
-
-theorem cut [F.PP] (h : l.Same m) : l.cut = m.cut := by
-  funext A
-  unfold UPLink.cut
-  rw [h.toLink]
-  exact congrArg _ (UP.cut_congr (h.src.mono fun i ei => by rw [ei]))
-
 variable [∀ i, (C i).Tensor] [∀ i, (C i).Rectangle] [∀ i, (C i).ProductLength]
 variable [∀ i, (C i).Reg] [D.Tensor] [F.Sym]
 
@@ -426,12 +394,6 @@ theorem Arr.same (h : l.Arr n f a) (e : l.Same m) (d : n.Same p) :
     filter_upwards [h.host, e.src, d.src] with i hi ei di
     rwa [← ei, ← di]
   eq := by rw [← e.arr d]; exact h.eq
-
-theorem Cut.same [F.PP] (h : l.Cut A u) (e : l.Same m) : m.Cut A u where
-  host := by
-    filter_upwards [h.host, e.src] with i hi ei
-    rwa [← ei]
-  eq := by rw [← e.cut]; exact h.eq
 
 /-! ## Change source or target -/
 
@@ -476,12 +438,6 @@ theorem arr_post : l.Arr (l.post h j) (fun i => (l.src i).id) a := by
   rwa [l.cmp_post] at t
 
 end
-
-theorem Cut.post [F.PP] {y : D.Ob} (g : l.Cut A u)
-    (h : a :ₒ l.tgt ⟶ y) (j : a.Iso) :
-    (l.post h j).Cut A (a.map u) := by
-  have t := g.map_cmp (m := l.post h j) (.of_forall fun _ => rfl)
-  rwa [l.cmp_post] at t
 
 theorem Arr.post {y : D.Ob} (k : l.Arr m g b)
     (h : a :ₒ m.tgt ⟶ y) (j : a.Iso) :

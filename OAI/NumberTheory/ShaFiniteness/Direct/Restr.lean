@@ -42,25 +42,11 @@ lemma coe_cut_restr (a : L) (x : F L) (t : ℝ) : (cut (restr a x) t).val = a �
 lemma monotone_restr (a : L) : Monotone (restr a) :=
   (push_meetSub a).push_mono
 
-@[simp] lemma restr_zero (a : L) : restr a 0 = 0 :=
-  (push_meetSub a).push_zero
-
 @[simp] lemma restr_anchor (a : L) (t : ℝ) : restr a (anchor t) = anchor t :=
   (push_meetSub a).push_anchor t
-
-@[simp] lemma restr_shift (a : L) (x : F L) (t : ℝ) :
-    restr a (shift x t) = shift (restr a x) t :=
-  (push_meetSub a).push_shift x t
 
 @[simp] lemma restr_dil (a : L) (x : F L) (t : ℝ) :
     restr a (dil t x) = dil t (restr a x) :=
   (push_meetSub a).push_dil t x
-
-@[simp] lemma restr_clip (a : L) (x : F L) (s t : ℝ) :
-    restr a (clip x s t) = clip (restr a x) s t :=
-  (push_meetSub a).push_clip x s t
-
-lemma continuous_restr (a : L) : Continuous (restr a) :=
-  (push_meetSub a).continuous_push
 
 end OAI.NumberTheory.ShaFiniteness

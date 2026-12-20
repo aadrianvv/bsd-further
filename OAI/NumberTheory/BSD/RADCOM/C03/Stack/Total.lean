@@ -69,15 +69,6 @@ theorem eta_stack (h : W.Stable s a A) : h.stack.map W.η = s := by
   · exact funext h.eta_inc
   · exact funext h.eta_pr
 
-theorem lift_mat (h : W.Stable s a A) (k : W.Stable u c B)
-    {f : κ → ι → W.G.Arr} (hf : ∀ j i, W.Integral (a i) (c j) (f j i)) :
-    W.lift A B (s.mat u f) =
-      h.stack.mat k.stack (fun j i => W.lift (a i) (c j) (f j i)) := by
-  refine W.lift_eq h.bundle k.bundle (h.stack.mat_on ..) ?_
-  rw [W.η.arr_matT, h.eta_stack, k.eta_stack,
-    funext (fun j => funext (fun i => (hf j i).eta_lift))]
-  exact fun _ _ => W.lift_on ..
-
 end Stable
 
 /-! ## Saturation and rationality -/
@@ -147,9 +138,6 @@ theorem d_stack (r : W.C.Stack ι) :
 
 namespace Stable
 variable {W} {s : W.G.Stack ι} {a : ι → W.C.Ob}
-
-theorem r_eq (h : W.Stable s a A) : W.r A = ∑ i, W.r (a i) :=
-  W.r_stack h.stack
 
 theorem d_eq (h : W.Stable s a A) : W.d A = ∑ i, W.d (a i) :=
   W.d_stack h.stack

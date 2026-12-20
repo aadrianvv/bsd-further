@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Reading
@@ -18,10 +19,6 @@ theorem On.lenShare_full (p : P.On s.a s.b) (U : X.Sub) :
     P.lenShare s U = U.dim.val / s.mu := by
   rw [lenShare,← Scale.R.val_sub,p.lenUp_full]
 
-theorem On.hlShare_full (p : P.On s.a s.b) (U : X.Sub) :
-    P.hlShare s s U = (P.hl s U).val / s.nu := by
-  rw [hlShare,← Scale.R.val_sub,p.hlUp_full]
-
 /-- With radial stability on a hit, its ordinary-length share can be
 computed using the projection there. -/
 theorem Locked.lenShare (h : P.Locked g t U) (p : P.On s.a s.b)
@@ -37,16 +34,6 @@ theorem Locked.lenShare (h : P.Locked g t U) (p : P.On s.a s.b)
 namespace Sized
 variable {k : G.R}
 
-/-- For narrow slots, even without stability the horizontal share agrees
-with the ordinary-length share up to a small width error. -/
-theorem hl_length (p : P.Sized s k) (hs : s.Good g) (lt : g < G) (U : X.Sub) :
-    (P.hl s U).val - s.nu * (U.dim.val / s.mu) ≼ s.nu * s.ell := by
-  have r := Slot.RadSub.refl s
-  have w : s.Warm g G := ⟨hs.1,lt⟩
-  have t := p.tight (by trop) r (by trop) (by trop) (p.locked_full g U)
-  have e := t.compare (p.hl_bracket w le_rfl r U) (p.len_bracket s U g)
-  rwa [p.hlShare_full,p.lenShare_full,mul_div_cancel₀ _ s.nu_pos.ne',add_zero] at e
-
 theorem length_sized (p : P.Sized s k) (hs : s.Mod G) (U : X.Sub) : U.dim.val ≼ s.mu := by
   have u : U ≤ (P.slice s.a s.b).range := by
     rw [p.slice_all]; intro a x _
@@ -56,30 +43,4 @@ theorem length_sized (p : P.Sized s k) (hs : s.Mod G) (U : X.Sub) : U.dim.val �
 end Sized
 end RadialView
 
-namespace Station
-open Params Chassis Sheets Plates Trial Factory
-variable {z : Station} {g : Scale} {n : HitSide} {L H : Slot} {S : HFinset hPrimes}
-variable {κC : HX.Sig z.G} {C : HX z.G κC} {X : C.Obj} {P : RadialView X} {U : X.Sub} {f : HPrime → z.G.R}
-
-namespace LowRead
-variable [z.G.Light S] (a : z.LowRead g n L H S P U f)
-include a
-
-theorem total_length :
-    (Scale.sumOn S f).val - hitVolume L H * (U.dim.val / L.mu)
-    ≼ hitVolume L H * (L.ell + n.error L H) := by
-  obtain ⟨_,sz⟩ := a.sized
-  have e := sz.hl_length a.cross.goodSlots.1 (by trop) U
-  have h := a.total
-  trop +ring only [e,h, ((P.hl L U).val - L.nu * (U.dim.val / L.mu)) * H.mu]
-
-theorem total_length_narrow (hn : n = .lo) :
-    (Scale.sumOn S f).val - hitVolume L H * (U.dim.val / L.mu)
-    ≼ hitVolume L H * n.error L H := by
-  have : n.nar L H = L := by rw [hn]; rfl
-  have eq : (n.nar L H).ell = L.ell := by rw [this]
-  trop only [a.total_length,eq]
-
-end LowRead
-end Station
 end OAI.NumberTheory.RankCircuits.Square

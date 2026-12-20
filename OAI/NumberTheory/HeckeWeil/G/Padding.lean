@@ -20,10 +20,6 @@ lemma flow_left (B : F) (x : W A) : (left A B).flow x = x ⊗ᵍ 0 := by
 lemma flow_right (A : F) (y : W B) : (right A B).flow y = 0 ⊗ᵍ y := by
   exact W.act_swap y _
 
-lemma flow_iso (g : A ⟶ᵍ B) (x : W A) : (iso g).flow x = g ▷ᵍ x := by
-  change (F.unitor A ≫ᵍ g) ▷ᵍ (x ⊗ᵍ 0) = _
-  simp
-
 lemma flow_trans (p : Pad A B) (q : Pad B C) (x : W A) :
     (p.trans q).flow x = q.flow (p.flow x) := by
   unfold flow trans
@@ -62,8 +58,5 @@ lemma flow_sup (x y : W A) : p.flow (x ⊔ y) = p.flow x ⊔ p.flow y := by
 lemma mono : Monotone (p.flow (W := W)) := by
   intro x y h
   rw [← inf_eq_left, ← flow_inf, inf_eq_left.mpr h]
-
-lemma capped {x : W A} (hx : Capped x) : Capped (p.flow x) :=
-  (hx.gten capped_zero).gact _
 
 end OAI.NumberTheory.HeckeWeil.G.Dup.Pad

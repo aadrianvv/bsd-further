@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Extrema
@@ -8,21 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.NSA
 open Growth
 
 variable {g : Scale} {f : g.R → g.R}
-
-/-- An interval admits legal parametrization by hyperreals. -/
-theorem interval_legal {a b : g.R} (h : a ≤ b) :
-    ∃ p : ℝˢ → g.R, Legal p ∧ (∀ x, a ≤ p x ∧ p x ≤ b) ∧
-      ∀ y : g.R, a ≤ y → y ≤ b → p y.val = y := by
-  let r (x : ℝˢ) := max a.val (min x b.val)
-  have hm x : g.Mod (r x) := by rtrop +zetaDelta
-  refine ⟨(fun x => g.res (r x)), g.legal_res_of_mod (by legal) hm, ?_, ?_⟩
-  · intro x
-    rtrop +zetaDelta [hm x]
-  · intro y ya yb
-    have e : r y.val = y.val := by rtrop +zetaDelta
-    beta_reduce
-    rw [e, Scale.res_val]
-
 
 /-- A testable mesh, dense modulo all scales. -/
 abbrev MeshIndex := HFin horizonN

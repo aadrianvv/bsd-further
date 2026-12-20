@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.MeasureOps
@@ -156,10 +157,6 @@ theorem dim_total :
   cases n <;>
     simp only [pick_lo,pick_hi,lo_wide,hi_wide,L.nuOn_full,H.muOn_full] at e <;>
     exact e
-
-theorem dim_inside_bound {l r} (c : (n.wide L H).Cell l r) :
-    hsumOn (n.inside L H S l r) (n.dim L H) ≼ hitVolume L H := by
-  trop [st.dim_inside c,st.small]
 
 end Stencil
 

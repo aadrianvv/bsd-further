@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Horn
 public import OAI.NumberTheory.RankCircuits.Leaf.Descent
@@ -56,9 +57,6 @@ theorem lt : u.j < 2^u.k := by standardize; exact u.lt
 theorem proj {k j : ℕˢ} (a : k ≤ d) (b : j < 2^k) :
     (pack d k j).k = k ∧ (pack d k j).j = j := by
   standardize with a b; norm_num at b; simp [a,b]
-
-@[simp] theorem eta : pack d u.k u.j = u := by
-  standardize; simp [u.lt,u.le]
 
 theorem coords (h : u.k < d) :
     u.left.k = u.k+1 ∧ u.right.k = u.k+1 ∧

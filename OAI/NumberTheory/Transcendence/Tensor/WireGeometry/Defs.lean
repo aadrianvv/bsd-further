@@ -39,10 +39,6 @@ abbrev IsPseudo.space {d : Distance I} (h : IsPseudo d) : PseudoMetricSpace I wh
   dist_comm := h.comm
   dist_triangle := h.triangle
 
-theorem isPseudo_dist (I : Type) [PseudoMetricSpace I] : IsPseudo (dist : Distance I) :=
-  ⟨dist_self, dist_comm, dist_triangle⟩
-
-
 /-- A point a fraction of the way from a to b. -/
 def Between (d : Distance I) (a b z : I) (t : ℝ) : Prop :=
   d a z = t * d a b ∧ d z b = (1-t) * d a b

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.LocalNat
 public import OAI.NumberTheory.EllipticRank.Dense.Paddle
@@ -94,7 +95,6 @@ lemma desc (x) : Descends (z.V x) m.hub (Knobs.id _) :=
 
 /-- Inclusion of the section of width `x`. -/
 def enter (x) := (m.desc x).hom
-@[legal] lemma legal_enter : Legal m.enter := by unfold enter; legal
 @[simp] lemma raw_enter (a : (z.V x).El s) : (m.enter x a).raw = a.raw := by
   simp [enter]
 

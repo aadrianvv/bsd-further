@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Asset
 
@@ -35,9 +36,6 @@ lemma stamp_le {f : α → X} {g : α → Y} (h : ∀ a b, g a = g b → f a = f
 lemma stamp_congr {f : α → X} {g : α → Y} (h : ∀ a b, f a = f b ↔ g a = g b) :
     stamp S p s f = stamp S p s g :=
   pack_congr (.of_forall fun _ => Aero.stamp_congr _ h)
-
-lemma stamp_le_id (f : α → X) : stamp S p s f ≤ stamp S p s id :=
-  stamp_le _ _ _ (fun _ _ h => congrArg _ h)
 
 @[simp] lemma stamp_const (x : X) : stamp S p s (fun _ : α => x) = 0 := by
   rw [stamp, ← pack_zero]

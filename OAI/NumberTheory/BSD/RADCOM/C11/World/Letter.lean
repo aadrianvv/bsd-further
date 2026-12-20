@@ -25,11 +25,6 @@ variable {C : Sheet} {W X Y Z : C.Ob}
 
 namespace Sheet.Ob.Col
 
-theorem rebase_refl (A : X.Col) : A.rebase rfl = A := rfl
-
-theorem rebase_rebase (A : X.Col) (h : X = Y) (k : Y = Z) :
-    (A.rebase h).rebase k = A.rebase (h.trans k) := rfl
-
 theorem oneCol_rebase (h : X = Y) : X.oneCol.rebase h = Y.oneCol := by
   subst Y; rfl
 
@@ -49,11 +44,6 @@ namespace Chart
 section
 variable {V : Type*} (c : Chart X.columnShell V)
 
-theorem rebase_refl : c.rebase rfl = c := rfl
-
-theorem rebase_rebase (h : X = Y) (k : Y = Z) :
-    (c.rebase h).rebase k = c.rebase (h.trans k) := rfl
-
 theorem row_rebase (h : X = Y) :
     (c.rebase h).row = c.row := by subst Y; rfl
 
@@ -63,18 +53,6 @@ theorem row_unword [C.Tensor] (d : Chart (X.word Unit).columnShell V) :
 
 end
 
-theorem Same.rebase {V : Type*} {c d : Chart X.columnShell V}
-    (h : c.Same d) (e : X = Y) :
-    (c.rebase e).Same (d.rebase e) :=
-  fun _ => h _
-
-theorem restriction_rebase (c : Chart X.columnShell ℝ) (e : X = Y) :
-    (c.rebase e).Restriction c (Ob.Col.rebase e.symm) where
-  ok := Iff.rfl
-  eta _ := rfl
-  plus _ _ := rfl
-  D _ := rfl
-
 variable {c : Chart X.columnShell ℝ}
 
 theorem Law.rebase (h : c.Law) (e : X = Y) :
@@ -82,9 +60,6 @@ theorem Law.rebase (h : c.Law) (e : X = Y) :
 
 theorem Columns.rebase (h : c.Columns) (e : X = Y) :
     (c.rebase e).Columns := by subst Y; exact h
-
-theorem Closed.rebase [C.Length] (h : c.Closed) (e : X = Y) :
-    (c.rebase e).Closed := by subst Y; exact h
 
 theorem Scalars.rebase {K : Type*} [Field K] [C.Linear K] (h : c.Scalars K) (e : X = Y) :
     (c.rebase e).Scalars K := by subst Y; exact h
@@ -131,17 +106,9 @@ theorem wordPrepend_on (e : Unit ⊕ J ≃ I) :
     W.wordSplit e :ₒ W.word I ⟶ W * W.word J := by
   simpa only [word_unary] using W.wordSplit_on e
 
-theorem wordPair_on (e : Unit ⊕ Unit ≃ I) :
-    W.wordSplit e :ₒ W.word I ⟶ W * W := by
-  simpa only [word_unary] using W.wordSplit_on e
-
 def wordPrependBox (e : Unit ⊕ J ≃ I) :
     W.columnShell.Box (W.word J).columnShell (W.word I).columnShell :=
   columnBox (W.wordPrepend_on e) (W.wordSplit_iso e)
-
-def wordPairBox (e : Unit ⊕ Unit ≃ I) :
-    W.columnShell.Box W.columnShell (W.word I).columnShell :=
-  columnBox (W.wordPair_on e) (W.wordSplit_iso e)
 
 end Sheet.Ob
 
@@ -174,10 +141,6 @@ theorem Law.law_letter (h : w.Law) (u : U) : (w.letter u).Law :=
 
 theorem Law.columns_letter (h : w.Law) (u : U) : (w.letter u).Columns :=
   (h.columns _).rebase W.word_unary
-
-theorem Law.reg_letter (h : w.Law) (u v : U) (A : W.Col) (x) :
-    (w.letter u).Reg A x ↔ (w.letter v).Reg A x :=
-  h.reg (fun _ => u) (fun _ => v) A.asWord x
 
 theorem Spectator.zero_letter [Zero U] (h : w.Spectator) {A : W.Col} {x}
     (hx : (w.letter 0).Reg A x) :

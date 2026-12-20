@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -57,7 +58,6 @@ section
 @[legal] theorem legal_loss : Legal k.loss := by unfold loss; legal
 @[legal] theorem legal_debt : Legal k.debt := by unfold debt; legal
 @[legal] theorem legal_enter : Legal k.enter := by unfold enter; legal
-@[legal] theorem legal_enterY : Legal k.enterY := by unfold enterY; legal
 @[legal] theorem legal_loose : Legal k.loose := by unfold loose; legal
 
 end

@@ -73,15 +73,6 @@ theorem IsGrid.rat (g : W.IsGrid s rw m) : W.IsGrid s false m := by
   have h : s.dom false ≤ s.dom rw := ⟨s.wall_rat_le rw, id, id⟩
   exact ⟨g.toRegular.restrict h, g.cuts.restrict h, fun hf ha => g.rk hf (ha.ofRat rw)⟩
 
-theorem StableGrid.rat [C.Reg] (u : W.StableGrid s rw m U) :
-    W.StableGrid s false m U where
-  toStable := u.toStable.restrict ⟨s.wall_rat_le rw, id, id⟩
-  sub := u.sub.rat
-
-theorem IsAllGrid.rat (g : W.IsAllGrid s rw m) : W.IsAllGrid s false m := by
-  have h : s.all false ≤ s.all rw := ⟨s.wall_rat_le rw, id, id⟩
-  exact ⟨g.toRegular.restrict h, g.cuts.restrict h, fun hf ha => g.rk hf (ha.ofRat rw)⟩
-
 omit [C.Linear KB] in
 theorem Full.rat (h : W.Full s rw m F) : W.Full s false m F :=
   fun _ ha => h (ha.ofRat rw)
@@ -110,13 +101,6 @@ theorem IsGrid.mass_nonneg (g : W.IsGrid s rw m) : 0 ≤ m := by
 theorem IsGrid.mass_unique (g : W.IsGrid s rw m) (g' : W.IsGrid s rw n) : m = n := by
   obtain ⟨P, hp, hc⟩ := s.exists_point
   rw [← g.rk_std hp hc (s.valid_self rw), g'.rk_std hp hc (s.valid_self rw)]
-
-theorem StableGrid.mass_le [C.Reg] (u : W.StableGrid s rw n U) (g : W.IsGrid s rw m) :
-    n ≤ m := by
-  obtain ⟨P, hp, hc⟩ := s.exists_point
-  rw [← u.sub.rk_std hp hc (s.valid_self rw), ← g.rk_std hp hc (s.valid_self rw),
-    sub_X, Ob.rk_sub (u.le hp.node (s.valid_self rw))]
-  exact OAI.NumberTheory.HeckeWeil.AR.len_mono (u.le hp.node (s.valid_self rw))
 
 /-! ## Cutting costs -/
 

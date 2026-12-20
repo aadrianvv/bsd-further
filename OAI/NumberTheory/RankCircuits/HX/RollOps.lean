@@ -36,13 +36,7 @@ theorem roll_gc (X : C.Obj) (t : G.R) :
 theorem roll_mono (t : G.R) (h : U ≤ V) : U.roll t ≤ V.roll t :=
   (roll_gc X t).monotone_l h
 
-theorem back_mono (t : G.R) (h : U ≤ V) : U.back t ≤ V.back t :=
-  (roll_gc X t).monotone_u h
-
 variable (U V)
-
-@[simp] theorem roll_bot : (⊥ : X.Sub).roll t = ⊥ := (roll_gc X t).l_bot
-@[simp] theorem back_top : (⊤ : X.Sub).back t = ⊤ := (roll_gc X t).u_top
 
 theorem le_back (t : G.R) : U ≤ U.back t :=
   fun _ _ hx => mem_back.mpr (U.roll_mem t hx)
@@ -50,9 +44,6 @@ theorem roll_le_self (t : G.R) : U.roll t ≤ U := roll_le.mpr (U.le_back t)
 
 theorem roll_sup (t : G.R) : (U ⊔ V).roll t = U.roll t ⊔ V.roll t :=
   (roll_gc X t).l_sup
-theorem back_inf (t : G.R) : (U ⊓ V).back t = U.back t ⊓ V.back t :=
-  (roll_gc X t).u_inf
-
 
 theorem roll_inf_back (t : G.R) : (U ⊓ V.back t).roll t = U.roll t ⊓ V := by
   ext; simp [hx_mem]
@@ -85,9 +76,6 @@ theorem roll_anti (h : t ≤ u) : U.roll u ≤ U.roll t := by
   · rw [← add_sub_cancel t u, ← roll_roll _ ht (sub_nonneg.mpr h)]
     exact roll_le_self ..
 
-theorem back_mono_time (h : t ≤ u) : U.back t ≤ U.back u :=
-  roll_le.mp ((roll_anti _ h).trans (roll_le.mpr le_rfl))
-
 theorem leak_roll_le (t : G.R) : (U.roll t).leak (V.roll t) ≤ U.leak V := by
   rw [leak_roll]
   exact leak_anti_right _ (roll_le.mp le_rfl)
@@ -100,7 +88,6 @@ namespace Obj
 def rollKer (X : C.Obj) (t : G.R) : X.Sub := (⊥ : X.Sub).back t
 def rollIm (X : C.Obj) (t : G.R) : X.Sub := (⊤ : X.Sub).roll t
 
-@[legal] theorem legal_rollKer : Legal (@rollKer G kx C _) := by unfold rollKer; legal
 @[legal] theorem legal_rollIm : Legal (@rollIm G kx C _) := by unfold rollIm; legal
 
 @[simp] theorem mem_rollKer {x : X.El s} :
@@ -112,25 +99,17 @@ theorem roll_mem_rollIm (x : X.El s) (t : G.R) : x.roll t ∈ₕ X.rollIm t :=
 
 theorem rollIm_anti (X : C.Obj) (h : t ≤ u) : X.rollIm u ≤ X.rollIm t :=
   Sub.roll_anti _ h
-theorem rollKer_mono (X : C.Obj) (h : t ≤ u) : X.rollKer t ≤ X.rollKer u :=
-  Sub.back_mono_time _ h
-
 
 @[simp] theorem rollIm_zero : X.rollIm 0 = ⊤ := by simp [rollIm]
-@[simp] theorem rollKer_zero : X.rollKer 0 = ⊥ := by simp [rollKer]
 
 namespace Sub
 
 variable (U : X.Sub) (t : G.R)
 
 theorem roll_top : (⊤ : X.Sub).roll t = X.rollIm t := rfl
-theorem back_bot : (⊥ : X.Sub).back t = X.rollKer t := rfl
 
 theorem roll_le_rollIm : U.roll t ≤ X.rollIm t := roll_mono t le_top
-theorem rollKer_le_back : X.rollKer t ≤ U.back t := back_mono t bot_le
 
-theorem roll_back : (U.back t).roll t = X.rollIm t ⊓ U := by
-  simpa using! roll_inf_back ⊤ U t
 theorem back_roll : (U.roll t).back t = X.rollKer t ⊔ U := by
   simpa using! back_sup_roll ⊥ U t
 

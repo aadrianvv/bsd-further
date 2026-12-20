@@ -76,9 +76,6 @@ def Tone.Clear : Prop :=
 @[simp] theorem Weight.mass_append (l m) :
     w.mass (l ++ m) = w.mass l + w.mass m := by
   simp [Weight.mass]
-@[simp] theorem Weight.mass_replicate (n : ℕ) (i : Option α) :
-    w.mass (List.replicate n i) = n * w.weight i := by
-  simp [Weight.mass]
 theorem Weight.mass_perm {l m : Line α} (h : List.Perm l m) : w.mass l = w.mass m :=
   (h.map _).sum_eq
 
@@ -89,9 +86,6 @@ theorem Weight.mass_perm {l m : Line α} (h : List.Perm l m) : w.mass l = w.mass
 @[simp] theorem Tone.tail_append (l m) :
     t.tail (l ++ m) = t.tail l + t.tail m := by
   simp [Tone.tail]
-@[simp] theorem Tone.tail_replicate (n : ℕ) (i : Option α) :
-    t.tail (List.replicate n i) = n • t.paint i := by
-  simp [Tone.tail]
 theorem Tone.tail_perm {l m : Line α} (h : List.Perm l m) : t.tail l = t.tail m :=
   (h.map _).sum_eq
 
@@ -101,9 +95,6 @@ theorem Tone.tail_perm {l m : Line α} (h : List.Perm l m) : t.tail l = t.tail m
 @[simp] theorem stain_cons (i l) : stain p f (i :: l) = drop p f i * stain p f l := rfl
 @[simp] theorem stain_append (l m) :
     stain p f (l ++ m) = stain p f l * stain p f m := by
-  simp [stain]
-@[simp] theorem stain_replicate (n : ℕ) (i : Option α) :
-    stain p f (List.replicate n i) = drop p f i ^ n := by
   simp [stain]
 theorem stain_perm {l m : Line α} (h : List.Perm l m) : stain p f l = stain p f m :=
   (h.map _).prod_eq

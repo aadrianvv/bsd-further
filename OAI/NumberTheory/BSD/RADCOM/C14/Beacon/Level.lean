@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -134,21 +135,5 @@ lemma Thin.soft (h : Thin x s C) {D : ℝ} (hD : 0 < D) :
   refine (sub_le_sub (len_mono h₂) le_rfl).trans ?_
   rw [len_ind, len_ind]
   exact h _ (by positivity)
-
-lemma Thin.bound {y : X} (h : Thin x s C) {a r : ℝ} (ha : 0 ≤ a) (hr : 0 < r) :
-    len (cut y (s-a)) ≤ len (cut x s) + C*(a+r) + gap y x / r := by
-  have hi := integrable_gap_cut y x
-  have hb : gap (cut y (s-a)) (cut x (s-(a+r))) ≤ gap y x / r := by
-    rw [le_div_iff₀ hr, mul_comm]
-    have hab : s-(a+r) ≤ s-a := by linarith
-    have test := intervalIntegral.integral_mono_on hab intervalIntegrable_const hi.intervalIntegrable
-      (fun t ht => gap_mono (antitone_cut y ht.2) (antitone_cut x ht.1))
-    rw [intervalIntegral.integral_const, show s-a-(s-(a+r)) = r by ring, smul_eq_mul,
-      intervalIntegral.integral_of_le hab] at test
-    rw [← integral_gap_cut]
-    exact test.trans (setIntegral_le_integral hi (.of_forall fun _ => gap_nonneg ..))
-  rw [gap_eq_sup] at hb
-  refine (len_mono (le_sup_left (b := cut x (s-(a+r))))).trans ?_
-  linarith [h (a+r) (by positivity)]
 
 end OAI.NumberTheory.BSD.RADCOM.C14.Beacon.Level

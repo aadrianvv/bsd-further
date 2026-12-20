@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Group.AddChar
@@ -94,9 +95,6 @@ variable {B}
 lemma Perfect.swap (h : B.Perfect) (x y) : B x y = (B y x)⁻¹ :=
   B.swap_of_alternating h.self x y
 
-lemma Perfect.detect' (h : B.Perfect) (y) (hy : ∀ x, B x y = 1) : y = 0 :=
-  h.detect y fun x ↦ by rw [h.swap, hy, inv_one]
-
 variable (B) (ι : Type*) [Fintype ι]
 
 def pi : Bichar (ι → A) M where
@@ -151,9 +149,6 @@ lemma Perfect.orthogonal (h : C.Perfect) (x y) :
   simp [sub_eq_zero]
 
 end
-
-lemma congr_swap_of_alternating (ha : ∀ x, B x x = 1) (x y) : B y x * B x y = 1 := by
-  rw [B.swap_of_alternating ha y x, inv_mul_cancel₀ (B.ne_zero x y)]
 
 end Bichar
 

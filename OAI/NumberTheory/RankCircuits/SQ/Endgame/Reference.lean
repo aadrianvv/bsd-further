@@ -54,8 +54,6 @@ def objective (i) (F : t.Flag i) :=
   k.energy (t.s i) F + z.G.res t.lam * F.nd (t.x i) ^ 2 / 2 +
     z.G.res t.b * (t.ladder i).penalty F (t.y i)
 
-@[legal] theorem legal_objective (i) : Legal (t.objective i) := by unfold objective; legal
-
 def toll (i) (F : t.Flag i) := ((t.ladder i).penalty F (t.y i)).val
 
 theorem toll_pos (i F) : 0 ≤ t.toll i F := by

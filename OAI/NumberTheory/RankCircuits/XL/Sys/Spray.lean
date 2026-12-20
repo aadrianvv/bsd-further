@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Sys.Tide
@@ -49,9 +50,6 @@ lemma centered : Centered x ↔ ∀ z, Centered (x z) :=
   b.map (read z) (fun _ _ => rfl) _
 
 @[simp] lemma hec_apply (q : Primes) (x : Tide p M) (z) : Hec q x z = Hec q (x z) :=
-  act_batch _ _ _
-
-@[simp] lemma up_apply (q : Primes) (x : Tide p M) (z) : Up q x z = Up q (x z) :=
   act_batch _ _ _
 
 @[simp] lemma lower_apply (q : Primes) (n : ℕ) (x : Tide p M) (z) :

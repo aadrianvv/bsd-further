@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Integral
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
@@ -62,8 +63,6 @@ variable (x y : Ade K) (r : Row)
 
 @[simp] lemma natCast_apply (n : ℕ) : (n : Ade K) r = n := map_natCast (get r) n
 @[simp] lemma intCast_apply (n : ℤ) : (n : Ade K) r = n := map_intCast (get r) n
-@[simp] lemma ofNat_apply (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : Ade K) r = ofNat(n) :=
-  natCast_apply r n
 @[simp] lemma pow_apply (n : ℕ) : (x^n) r = (x r)^n := map_pow (get r) _ _
 
 @[fun_prop] lemma continuous_ap : Continuous (fun x : Ade K => x r) :=

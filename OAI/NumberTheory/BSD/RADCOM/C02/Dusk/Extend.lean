@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Simple
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Mist
@@ -26,13 +27,8 @@ variable [MeasurableSpace E] [FiniteDimensional ℝ E]
 def gap (h g : E → ℝ) := ∫ q, ((h q)⁺ - (g q)⁺)⁺ ∂Λ _
 def error (h g : E → ℝ) := ∫ q, |(h q)⁺ - (g q)⁺| ∂Λ _
 
-lemma gap_nonneg (h g : E → ℝ) : 0 ≤ gap h g :=
-  integral_nonneg fun _ => posPart_nonneg _
-
 lemma error_nonneg (h g : E → ℝ) : 0 ≤ error h g :=
   integral_nonneg fun _ => abs_nonneg _
-
-@[simp] lemma gap_self (h : E → ℝ) : gap h h = 0 := by simp [gap]
 
 @[simp] lemma error_self (h : E → ℝ) : error h h = 0 := by simp [error]
 
@@ -220,10 +216,6 @@ lemma digit_on (U : Set F.M) (a : Away U) (b : ℝ) :
     (digit_mono_gap F x f k i j (.of_forall fun _ =>
       (le_max_left ..).trans (le_posPart _)))
     (digit_mono_gap F x f k j i (.of_forall fun _ => le_rfl))
-
-
-theorem identify : IdentifyAPI where
-  eq F _ _ _ _ x f k _ a b := digit_on F x f k _ a b
 
 
 omit [CellAPI] in

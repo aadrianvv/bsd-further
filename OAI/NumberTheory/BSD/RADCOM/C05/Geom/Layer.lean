@@ -90,12 +90,6 @@ theorem pair_layerFlag_indic (x : F L) (u : Set.Icc a b) :
     exact (congrArg₂ (· - ·) (k (cut x t)) (k ⊤)).trans (sub_sub_sub_comm ..)
   · simpa only [sub_zero] using k (cut x t)
 
-theorem len_layerFlag (x : F L) :
-    len (layerFlag a b x) = pair x (indic b) - pair x (indic a) := by
-  calc
-    _ = pair (layerFlag a b x) (ind ⊤) := by rw [ind_top, pair_anchor, one_mul]
-    _ = _ := pair_layerFlag_indic a b x ⊤
-
 end
 
 section
@@ -118,29 +112,9 @@ theorem len_eq (x : RProd M) :
     len x = ∑ i, len (x i) := by
   simpa only [one_mul] using WProd.len_eq x
 
-theorem gap_eq (x y : RProd M) :
-    gap x y = ∑ i, gap (x i) (y i) := by
-  simpa only [one_mul] using WProd.gap_eq x y
-
 theorem dist_eq (x y : RProd M) :
     dist x y = ∑ i, dist (x i) (y i) := by
   simpa only [one_mul] using WProd.dist_eq x y
-
-theorem len_get (x : F (RProd M)) :
-    len x = ∑ i, len (WProd.get x i) := by
-  simpa only [one_mul] using WProd.len_get x
-
-theorem gap_get (x y : F (RProd M)) :
-    gap x y = ∑ i, gap (WProd.get x i) (WProd.get y i) := by
-  simpa only [one_mul] using WProd.gap_get x y
-
-theorem dist_sq_get (x y : F (RProd M)) :
-    dist x y ^ 2 = ∑ i, dist (WProd.get x i) (WProd.get y i) ^ 2 := by
-  simpa only [one_mul] using WProd.dist_sq_get x y
-
-theorem size_sq_get (x : F (RProd M)) :
-    size x ^ 2 = ∑ i, size (WProd.get x i) ^ 2 := by
-  simpa only [one_mul] using WProd.size_sq_get x
 
 theorem pair_get (x y : F (RProd M)) :
     pair x y = ∑ i, pair (WProd.get x i) (WProd.get y i) := by
@@ -230,11 +204,6 @@ theorem pair_get_gradeF_indic (x : F L) (i) (u : c.Layer i) :
       pair x (indic (u : L)) - pair x (indic (c.lo i)) := by
   rw [get_gradeF, pair_layerFlag_indic]
 
-theorem len_get_gradeF (x : F L) (i) :
-    len (WProd.get (c.gradeF x) i) =
-      pair x (indic (c.hi i)) - pair x (indic (c.lo i)) := by
-  rw [get_gradeF, len_layerFlag]
-
 namespace Refine
 
 variable {c} {d e : FChain L} (r : Refine c d)
@@ -245,8 +214,6 @@ def child (i) (u : c.Layer (r.parent i)) : d.Layer i :=
 
 theorem push_child (i) : Push 1 (r.child i) :=
   push_layerCut_restrict (r.lo_le i) (r.le_hi i)
-
-theorem sum_mass (j) : ∑ i with r.parent i = j, d.mass i = c.mass j := r.telesc j len
 
 theorem sum_len_tr (U : c.Gr) (j) :
     ∑ i with r.parent i = j, len (r.tr U i) = len (U j) := by

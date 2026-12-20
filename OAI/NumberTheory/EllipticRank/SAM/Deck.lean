@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Balance
 
@@ -41,9 +42,6 @@ theorem cap_cap (j₀ : J) (x : Deck n J) {t s : ℕˢ} (h : t ≤ s) :
 theorem get_cap (j₀ : J) (x : Deck n J) {t s : ℕˢ} (h : t < s) :
     get j₀ (cap j₀ x s) t = get j₀ x t := by
   standardize with h; split_ifs <;> simp_all
-
-theorem get_write_ne (j₀ : J) (x : Deck n J) {t s : ℕˢ} (h : t ≠ s) (j : J) :
-    get j₀ (write x s j) t = get j₀ x t := by standardize with h; split_ifs <;> simp_all
 
 theorem refresh [Testable (Deck n J)] [Testable J] [Nonempty J]
     (t : ℕˢ) (f : Deck n J → G.R) (lf : Legal f := by legal) :

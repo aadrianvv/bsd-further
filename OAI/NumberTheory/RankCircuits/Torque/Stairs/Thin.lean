@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Stairs.Tooth
@@ -26,10 +27,6 @@ lemma thin_le (r) : s.thin r ≤ s := by
   · rw [le_def, I_mk,t_mk,HB.subset]
     exact ⟨⟨le_rfl,le_rfl⟩, mul_le_of_le_one_left (by trop) (by trop)⟩
   · exact le_rfl
-
-@[simp] lemma thin_one : s.thin 1 = s := by
-  refine Slot.ext (thin_I ..) ?_
-  simp [thin]
 
 variable {r q : ℝˢ} (hr : StairFrac r)
 include hr

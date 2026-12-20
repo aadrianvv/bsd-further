@@ -45,7 +45,6 @@ lemma dist_origin (x : X) : dist x 0 = size x := rfl
 lemma dist_origin_left (x : X) : dist 0 x = size x := dist_comm ..
 
 lemma size_nonneg (x : X) : 0 ≤ size x := dist_nonneg
-lemma size_pos {x : X} : 0 < size x ↔ x ≠ 0 := dist_pos
 @[simp] lemma size_zero : size (0 : X) = 0 := dist_self _
 @[simp] lemma size_eq_zero {x : X} : size x = 0 ↔ x = 0 := dist_eq_zero
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -36,12 +37,6 @@ theorem ratio_le (hq : 0 < q) (r : Rung E) :
   split
   · exact le_octaveTotal _ hq.le ‹_›
   · simpa using octaveTotal_ge E hq.le 0
-
-theorem ratio_pos (E : Env) (q r) : 0 < (ratio E q r : ℝˢ) := by
-  unfold ratio
-  split
-  · trop
-  · simp
 
 /-- Amplitude fraction. -/
 @[internal, trop_unfold] def rho (E : Env) (q : ℝˢ) (r : Rung E) : ℝˢ :=

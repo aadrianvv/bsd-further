@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Lazy.Disk
 
@@ -106,8 +107,6 @@ structure Lazy (r : T) (t : g.R) : Prop where
   gate (a) : V.Seg t (X.x a) (V.mid (X.x (-r+a)) (X.x (r+a))) (Y.x a)
 
 def miss (r) := V.d (X.x 0) (X.hump r)
-
-@[cash_rule rhs] theorem miss_nn (r) : 0 ≤ X.miss r := V.nn ..
 
 theorem miss_sq (r) : X.miss r ^ 2 ≤ X.step r := by
   rw [step_loss]; exact V.loss_ge ..

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Maneuver
 
@@ -78,12 +79,6 @@ lemma Mesh.mul (h : Mesh r X Y) (k : Mesh r Z V) :
   rw [e, e]
   exact ((h _ _).mul (k _ _)).add ((h _ _).mul (k _ _))
 
-lemma Mesh.smul (h : Mesh r X Y) (k : NearSide r x y) :
-    Mesh r (x • X) (y • Y) := by
-  intro i j
-  rw [HMatrix.smul_apply, HMatrix.smul_apply]
-  exact k.mul (h ..)
-
 lemma Mesh.descend {s} (h : Mesh r X Y) (d : Mesh s Y Y)
     (h' : s ≼ₐ[r] 1) : Mesh s X Y := by
   intro i j
@@ -143,11 +138,6 @@ lemma wrap_comm (u v s t X) :
     wrap u v (wrap s t X) = wrap s t (wrap u v X) := by
   apply HMatrix.ext; intro i j
   simp only [wrap_apply]
-  ring
-
-lemma wrap_smul (u v X) (x : ℂˢ) : wrap u v (x • X) = x • wrap u v X := by
-  apply HMatrix.ext; intro i j
-  simp only [wrap_apply, HMatrix.smul_apply]
   ring
 
 lemma wrap_mul (h : ∀ i, v i ≠ 0) :

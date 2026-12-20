@@ -121,12 +121,6 @@ theorem sum_mass_prod (f : J → Fin 3 → ℝ) :
   · exact sum_congr rfl fun l _ => by rw [mass_fit, Record.l_fit, prod_mul_distrib]
   · intro r hr; simp [mass, hr]
 
-theorem Valid.mass_nonneg {t : Test C J} (ht : t.Valid) (π) (r) : 0 ≤ t.mass π r := by
-  unfold mass
-  split
-  · exact prod_nonneg fun _ _ => ht.weight_nonneg ..
-  · exact le_rfl
-
 variable [C.Rectangle] [C.ProductLength]
 
 theorem Valid.sum_mass {t : Test C J} (ht : t.Valid) (π) :

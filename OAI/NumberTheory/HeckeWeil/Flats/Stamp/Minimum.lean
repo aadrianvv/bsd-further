@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Stamp.Bundle
 
@@ -24,10 +25,6 @@ def Capped (p : Price ℚ M.S) : Prop :=
 def Cents (p : Price ℚ M.S) (y : ℝ) : Prop :=
   ∀ a, M.cost a = 0 → distOn p (M.edge a) ≤ y
 
-lemma quote (r : Request M.S D) (z) : Quote M r z ↔
-    0 ≤ z ∧ ∀ p y, 0 ≤ y → M.Capped p → M.Cents p y →
-      tariff p r.edge r.width ≤ z + r.mark * y := Iff.rfl
-
 /-- Minimum quote. -/
 def minimum (r : Request M.S D) : ℝ := sInf {z | Quote M r z}
 
@@ -41,9 +38,6 @@ def Limit (d : ℕ) : Prop :=
 variable {M} {d : ℕ}
 
 namespace Limit
-
-lemma cents (h : M.Limit d) {p} (hp : M.Capped p) :
-    M.Cents p d := fun _ _ => h p hp _ _
 
 lemma quote_bound (h : M.Limit d) (r : Request M.S D) :
     Quote M r (r.mass * (d : ℝ)) := by

@@ -61,12 +61,6 @@ class CodeFacts : Prop where
 namespace CodeFacts
 variable [CodeFacts]
 
-def evalTEquiv (L : Line M) : L.sects ≃ₗ[KB] code L :=
-  .ofBijective (evalTLin L) ⟨evalT_injective L, evalTLin_surjective L⟩
-
-def evalTsEquiv (L : Line (mp I)) : L.sects ≃ₗ[KB] codeP L :=
-  .ofBijective (evalTsLin L) ⟨evalTs_injective L, evalTsLin_surjective L⟩
-
 lemma sect_ext {L : Line M} {s t : M.Fn} (hs : s ∈ L.sects) (ht : t ∈ L.sects)
     (h : evalT s = evalT t) : s = t := by
   have e : (⟨s,hs⟩ : L.sects) = ⟨t,ht⟩ := evalT_injective L (Subtype.ext h)
@@ -124,9 +118,6 @@ lemma surf_detect {L : Line surf} {B} (h : IsMat L B)
 lemma code_neg {L : Line M} {d} (h : IsTwist L d) (hd : d < 0) :
     code L = ⊥ :=
   eq_bot_iff.mpr fun _ hu => code_detect h hu (S := ∅) (by simpa using hd) (by simp)
-
-lemma code_zero {u} (hu : u ∈ code 0) (x y : Γ) : u x = u y :=
-  congrFun (code_ext .zero hu (code_const (u y)) (S := {y}) (by simp) (by simp)) x
 
 lemma code_pencil {H L : Line M} {d} (h : IsTwist (L-H) d) (hd : 0 < d)
     {p q : M.Fn} (hp : p ∈ H.sects) (hq : q ∈ H.sects) (hpq : IsCoprime p q)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.MatrixZ
 public import OAI.NumberTheory.EllipticRank.HX.Scalar
@@ -47,9 +48,6 @@ def actZ (A : D.MatZ I J) : X.pow J ⟶ₕ X.pow I :=
   refine entry_ext fun i j => ?_
   rw [entry_actZ,entry_sub,entry_actZ,entry_actZ,←scalar_sub,MatZ.sub_entry]; rfl
 
-@[simp] theorem actZ_neg (A : D.MatZ I J) : actZ h X (-A) = -(actZ h X A) := by
-  rw [←zero_sub A,actZ_sub,actZ_zero,zero_sub]
-
 @[simp] theorem actZ_comp (A : D.MatZ I J) (B : D.MatZ J K) :
     actZ h X (A.comp B) = (actZ h X A).comp (actZ h X B) := by
   refine entry_ext fun i k => ?_
@@ -79,9 +77,6 @@ theorem actZ_natural {X Y : C.Obj} (f : X ⟶ₕ Y) (A : D.MatZ I J) :
   simpa [-eval_actZ_pick_comp] using congrArg (fun a : _ ⟶ₕ X => a x) e
 
 @[simp] theorem actZ_id : actZ h X (MatZ.id D I) = id _ := by ext; simp [MatZ.id]
-
-theorem eval_actZ [s.q.Small J] (A : D.MatZ I J) (x : (X.pow J).El s) (i : I) :
-    (actZ h X A x).eval i = ∑ₑ j, scalar X ((A i j).widen h) (x.eval j) := eval_matrix ..
 
 end Hom
 end OAI.NumberTheory.RankCircuits.HX

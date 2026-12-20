@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Velocity.Labels
@@ -48,9 +49,6 @@ lemma congr (e : ∀ {f}, PL f → M f = L f) : LL M where
 
 end LL
 
-lemma Plane.ll_tr (A : Plane P) : LL (fun f => tr (A.render f)) :=
-  ⟨A.tr_add,A.tr_scale⟩
-
 /-- A support functional. -/
 structure Tilt (b : P → ℝ) : Prop where
   zero : b 0 = 0
@@ -78,13 +76,6 @@ lemma even_bound (p : PL f) :
   rw [show (fun z => (1-1/2)*f z + 1/2*(-f z))=(fun _ => 0) by funext; ring,
     A.render_zero,h.zero] at k
   linear_combination 2*k
-
-lemma eq_linear {L : Label → ℝ} (lin : LL L) (bound : ∀ {f}, PL f → L f ≤ b (A.render f))
-    (p : PL f) : b (A.render f) = L f := by
-  refine le_antisymm ?_ (bound p)
-  have k := bound p.neg
-  rw [lin.neg p] at k
-  linear_combination k + h.even_bound A p
 
 lemma active_of_odd
     (odd : ∀ {f}, PL f → 0 ≤ b (A.render f) + b (A.render (fun z => -f z))) :

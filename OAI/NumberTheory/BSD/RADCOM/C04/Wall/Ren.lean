@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Defs
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Ren.Defs
@@ -32,11 +33,7 @@ variable (p q : Wall J) (f g : ℕ → ℕ)
 @[simp] theorem ren_ren : (p.ren f).ren g = p.ren (g ∘ f) :=
   Wall.ext (QMat.renR_renR ..) rfl rfl
 
-theorem ren_setT (t : ℝ) : (p.setT t).ren f = (p.ren f).setT t := rfl
 theorem ren_add : (p + q).ren f = p.ren f + q.ren f := rfl
-theorem ren_sub : (p - q).ren f = p.ren f - q.ren f := rfl
-theorem ren_smul {R : Type} [SMul R ℝ] (r : R) : (r • p).ren f = r • p.ren f := rfl
-
 variable {p q}
 
 theorem Same.ren (h : p.Same q) : (p.ren f).Same (q.ren f) :=
@@ -75,15 +72,6 @@ variable (f g : ℕ → ℕ) (p : Wall J) (A : HMat ℕ)
 @[simp] theorem preRen_im :
     (W.preRen f).im p A = W.im (p.ren f) (A.ren f) := by
   rw [im, im, preRen_into]
-
-@[simp] theorem preRen_id : W.preRen id = W := by
-  apply WallRep.ext <;> funext <;> simp
-
-@[simp] theorem preRen_preRen : (W.preRen f).preRen g = W.preRen (f ∘ g) := by
-  apply WallRep.ext <;> funext <;> simp
-
-theorem preRen_shift : (W.preRen f).shift A = (W.shift (A.ren f)).preRen f := by
-  apply WallRep.ext <;> funext <;> simp [shift]
 
 end WallRep
 

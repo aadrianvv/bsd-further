@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Regular
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Det
@@ -27,10 +28,6 @@ structure IsStd (s : Finset ℕ) (rw : Bool) (c : ℝ) : Prop where
 /-- Rational widths and thicknesses. -/
 abbrev IsRat (s : Finset ℕ) (c : ℝ) : Prop :=
   W.IsStd s false c
-
-/-- Real widths and thicknesses. -/
-abbrev IsReal (s : Finset ℕ) (c : ℝ) : Prop :=
-  W.IsStd s true c
 
 end Standard
 

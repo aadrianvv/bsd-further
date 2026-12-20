@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.TitsMetric
@@ -125,20 +126,5 @@ lemma Rayed.map₂ {f : X → Y → Z}
     (hx : Rayed x) (hy : Rayed y) :
     Rayed (fun t => f (x t) (y t)) :=
   (Heads.map₂ hf hx.heading hy.heading (hr _ _).heading).rayed
-
-lemma Rayed.map₂_affine {f : X → Y → Z}
-    (hf : ∀ x x' y y', dist (f x y) (f x' y') ≤ dist x x' + dist y y')
-    (hg : ∀ x x' y y' t, f (chord x x' t) (chord y y' t) = chord (f x y) (f x' y') t)
-    (hx : Rayed x) (hy : Rayed y) :
-    Rayed (fun t => f (x t) (y t)) := by
-  refine hx.map₂ hf (fun a b => ?_) hy
-  refine IsRay.rayed (isRay_of_radial fun t _ s hs hst => ?_)
-  rw [← hg, a.isRay.chord_fraction hs hst, b.isRay.chord_fraction hs hst]
-
-lemma Rayed.map {f : X → Y} (hx : Rayed x) (hf : Isometry f) :
-    Rayed (fun t => f (x t)) :=
-  map₂_affine (f := fun x _ => f x)
-    (fun _ _ _ _ => (hf.dist_eq ..).le.trans (le_add_of_nonneg_right dist_nonneg))
-    (fun x x' _ _ t => hf.map_chord x x' t) hx hx
 
 end OAI.NumberTheory.HeckeWeil.AR

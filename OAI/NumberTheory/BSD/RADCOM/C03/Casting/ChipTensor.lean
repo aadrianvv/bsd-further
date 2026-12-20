@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Mass
 public import OAI.NumberTheory.BSD.RADCOM.C02.Window.Cylinder
@@ -126,11 +127,6 @@ lemma pane_right (x : Chip S A ι) (h : Nonempty (ι × κ)) :
   Pane.ext (Row.cyl_val z (x.pane (h.map Prod.fst)) (tray _ (h.map Prod.snd))).symm
 
 variable [Polished S.X]
-
-lemma Part.right {e : ι → τ} {x : Chip S A ι} {y}
-    (p : Part e x y) (f : κ → υ) (hf : Function.Injective f) :
-    Part (Prod.map e f) (right z κ x) (right z υ y) :=
-  Tile.Part.tensor z p (Tile.part_zero _ hf)
 
 variable [Cell.ExactTheory]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Coordinates
@@ -35,8 +36,6 @@ lemma det_mem {s : Subring R} {x : GL2 R} (h : x ∈ integral s) : (det x : R) �
 @[simp] lemma upper_mem_integral {s : Subring R} {x : R} : upper x ∈ integral s ↔ x ∈ s := by
   simp [mem_integral, invdet]
 @[simp] lemma lower_mem_integral {s : Subring R} {x : R} : lower x ∈ integral s ↔ x ∈ s := by
-  simp [mem_integral, invdet]
-@[simp] lemma turn_mem_integral (s : Subring R) : turn ∈ integral s := by
   simp [mem_integral, invdet]
 
 lemma integral_box (s : Subring R) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Small
 
@@ -44,12 +45,6 @@ theorem internal_map₂ (f : α → β → γ) {x : I → Hy α} {y : I → Hy �
     IsInternal (fun i => assumeProof Γ P (p i) (e i) (x i)) := by
   rw [assumeProof_impl]
   exact internal_map (assertDyn P) he
-
-@[rich] theorem internal_readType (Γ : Type u) (F : Γ → Type v)
-    {e : I → Env Γ} (he : IsInternal e) :
-    IsInternal (fun i => readType Γ F (e i)) := by
-  rw [readType_impl]
-  exact internal_map (fun γ => Option.elim γ PEmpty F) he
 
 @[rich] theorem predicate_truth {x : I → Hy Prop} (hx : IsInternal x) :
     IsPredicate (fun i => Truth (x i)) := by

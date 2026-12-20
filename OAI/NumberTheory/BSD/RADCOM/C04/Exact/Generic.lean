@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Action.Measured
@@ -30,8 +31,5 @@ theorem reflects_vertex_one : (W.vertex P (.tape 1)).Reflects :=
   W.reflects_vertex P (by simp)
 
 -- Not instances: gv is an abbreviation with η.comp head.
-theorem lp_gv_one : (W.gv P (.tape 1)).LengthPreserving := by
-  apply Sheet.Map.Measured.lp
-  simpa using W.measured_gv P (.tape 1)
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

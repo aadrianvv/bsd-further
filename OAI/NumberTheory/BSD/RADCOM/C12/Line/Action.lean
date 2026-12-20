@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Bpf
@@ -88,12 +89,6 @@ def of (A : AG.Line X → W.C.Ob) (f : AG.Line X → AG.Line X → X.Fn → W.C.
     split
     · assumption
     · exact ⟨rfl,rfl⟩
-
-lemma of_map {A : AG.Line X → W.C.Ob} {f : AG.Line X → AG.Line X → X.Fn → W.C.Arr}
-    {L M s} (h : f L M s :ₒ A L ⟶ A M) : (of A f).map L M s = f L M s := by
-  unfold of
-  dsimp only
-  rw [ite_eq_left h]
 
 end LineAction
 end OAI.NumberTheory.BSD.RADCOM.Coh

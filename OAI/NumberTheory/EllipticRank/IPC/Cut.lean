@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Symmetry
@@ -79,7 +80,6 @@ lemma take_dis : Disjoint (C.keep T) C.take := Finset.sdiff_disjoint
 lemma roots : T.τ.roots ⊆ (C.post T).τ.roots := left_sub ..
 lemma post_roots : (C.post T).τ.roots = (C.foyer T).roots := rfl
 lemma extends_pre : T.τ.Extends (C.foyer T) := extends_left ..
-lemma extends_post : (C.foyer T).Extends (C.post T).τ := extends_step ..
 
 @[simp] lemma hold_stamp : (C.hold T).stamp 0 = C.hold T := by simp [hold]
 @[simp] lemma hold_dil (s) : (C.hold T).dil s = C.hold T := by simp [hold]

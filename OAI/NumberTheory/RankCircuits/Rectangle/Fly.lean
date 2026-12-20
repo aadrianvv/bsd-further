@@ -49,19 +49,9 @@ theorem fly_neg [FlightPage z] {A} (h : z.Flies s p m n A) :
     show -A+A=0 by standardize; simp, z.fly_zero hs hp hm hn]
 
 
-omit hn in
-theorem brY_one : z.brY s p m m 1 = Hom.id _ := by
-  rw [brY, atPrime_one]; exact z.fly_one hs hp hm
-
 theorem brY_mul (ho : z.Valid o) {A B} (h : z.FliesB s p n o A) (j : z.FliesB s p m n B) :
     z.brY s p m o (A*B) = (z.brY s p n o A).comp (z.brY s p m n B) := by
   rw [brY, atPrime_mul]; exact z.fly_mul hs hp hm hn ho h j
-
-theorem resY_brY {t A} (ht : t ≤ s) (h : z.FliesB s p m n A) :
-    (z.resY s t p n).comp (z.brY s p m n A) =
-      (z.brY t p m n A).comp (z.resY s t p m) :=
-  z.resY_fly hs ht hp hm hn h
-
 
 omit hn in
 theorem verY_one : z.verY s p m m 1 = Hom.id _ := by

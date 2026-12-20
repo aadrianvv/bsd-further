@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.QPrice.Defs
@@ -188,11 +189,6 @@ lemma val_delta_mul [DecidableEq X] (L : Layout S X) (x : X) (c : K) :
     rw [← P.val_const U]
     exact P.val_le_of_push (U.local_const L x) (by simp [eq_comm]))
     (by simpa using P.entry_le_val L (fun y => if y = x then c else 0) x)
-
-lemma val_delta [DecidableEq X] (L : Layout S X) (x : X) :
-    P.val L (fun y => if y = x then 1 else 0) = 0 := by
-  rw [P.val_delta_mul]
-  simp [scaleBot, logBot]
 
 end
 

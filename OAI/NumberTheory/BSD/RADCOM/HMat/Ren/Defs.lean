@@ -50,11 +50,6 @@ theorem On.ren_congr (h : A.On s) {f g : ι → κ} (hf : Set.EqOn f g s) :
     (A.ren f).ren g = A.ren (g ∘ f) :=
   ext (QMat.ren_ren _ f f g g)
 
-theorem ren_pull (A : HMat ι) (M : QMat ι κ) (f : κ → γ) :
-    (A.pull M).ren f = A.pull (M.renR f) := by
-  apply ext
-  rw [mat_ren, mat_pull, mat_pull, QMat.ren_mul, QMat.renL_mul, QMat.adj_renR]
-
 @[simp] theorem ren_add (A B : HMat ι) (f : ι → κ) :
     (A+B).ren f = A.ren f + B.ren f :=
   ext (QMat.ren_add ..)
@@ -86,11 +81,6 @@ def renLinear (f : ι → κ) : HMat ι →ₗ[ℝ] HMat κ where
 @[simp] theorem ren_rat_smul (q : ℚ) (A : HMat ι) (f : ι → κ) :
     (q • A).ren f = q • A.ren f :=
   map_rat_smul (renLinear f) q A
-
-@[simp] theorem ren_sum {α : Type*} (s : Finset α) (A : α → HMat ι)
-    (f : ι → κ) :
-    (∑ i ∈ s, A i).ren f = ∑ i ∈ s, (A i).ren f :=
-  map_sum (renLinear f) A s
 
 end HMat
 

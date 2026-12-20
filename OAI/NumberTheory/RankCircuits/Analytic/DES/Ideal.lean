@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.DES.Trace
@@ -87,12 +88,6 @@ lemma kernel_small (D ε : ℝ) (he : 0 < ε) :
     ((summable_sqrt K).hasSum.mul_right _) (toll_error K s hi (hR _ hj).1 r h)
 
 def exactBand (A : Band) (i : ℝ) := if i = 0 then A else refBand
-
-lemma Shelf.exactBand (s : Shelf D A) (i : ℝ) : Shelf D (exactBand A i) := by
-  unfold DES.exactBand
-  split
-  · exact s
-  · exact shelf_ref s.large
 
 def ping (A : Band) (i j : ℝ) :=
   kernel K (exactBand A i) (exactBand A j) i j

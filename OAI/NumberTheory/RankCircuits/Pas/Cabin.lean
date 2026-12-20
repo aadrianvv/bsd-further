@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Axis
 
@@ -34,21 +35,11 @@ namespace Air
 @[internal] def wing (a : Air S n T) (i : fixed (Fin 12)) {m : ℕˢ} (h : m ∣ n*n) : HP S (HFin m) :=
   hpSub (a.spare i) ★(Classical.choice (Port.exists_port (by simpa using h)))
 
-example (a : Air S n T) : HP S (HFin (n*n)) := a.spare 1
-
 variable (a : Air S n T) (i : fixed (Fin 12))
 
 lemma orth_mix_probe : hpOrth a.mix a.probe := by
   standardize
   exact (Port.fst_orth_snd.sub_right _).inside _
-
-lemma orth_mix_tank : hpOrth a.mix a.tank := by
-  standardize
-  exact (Port.fst_orth_snd.sub_right _).inside _
-
-lemma orth_probe_tank : hpOrth a.probe a.tank := by
-  standardize
-  exact ((Port.fst_orth_snd.sub_right _).inside _).inside _
 
 lemma orth_mix_spare : hpOrth a.mix (a.spare i) := by
   standardize

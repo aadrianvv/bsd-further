@@ -98,11 +98,6 @@ theorem CloseSites.empty : CloseSites u (fun _ => ∅) :=
   fun _ _ => .of_forall fun _ => .empty
 
 
-theorem CloseSites.union {s t : I → Sites} (hs : CloseSites u s) (ht : CloseSites u t) :
-    CloseSites u (fun i => s i ∪ t i) := by
-  intro δ hδ
-  filter_upwards [hs _ hδ, ht _ hδ] with i hi hi' using hi.union hi'
-
 variable {K : Type}
 section
 variable {A B : I → Type} {x : ∀ i, Gen K (A i)}
@@ -168,10 +163,6 @@ theorem concat {J : Type} [Finite J] {x : J → ∀ i, Gen K (A i)}
 theorem stack {P : OAI.NumberTheory.HeckeWeil.G.Slots} {x : P → ∀ i, Gen K (A i)} (hx : ∀ j, Near u (x j)) :
     Near u (fun i => stackGen P (fun j => x j i)) :=
   concat hx .empty
-
-theorem mix {P : OAI.NumberTheory.HeckeWeil.G.Slots} (g : P.GLQ)
-    {x : ∀ i, Gen K (P × A i)} (hx : Near u x) :
-    Near u (fun i => mixGen P g (x i)) := hx
 
 theorem centered (h : ∀ᶠ i in u, (x i).Centered) : Near u x :=
   .of_pouch ((pouch_lift h).mono fun _ hi => Gen.In.mono hi (Finset.empty_subset _))

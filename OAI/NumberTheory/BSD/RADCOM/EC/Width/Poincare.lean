@@ -178,11 +178,6 @@ theorem ready_theta_nsmul (n : ℕ) :
   rw [Line.ready_sub]
   simp [← Line.pull_comp, pic_theta_nsmul]
 
-theorem ready_theta_zsmul (n : ℤ) :
-    ((n ^ 2) • E.theta A - (E.theta A).pull (n • 𝟙 _)).Ready 0 := by
-  rw [Line.ready_sub]
-  simp [← Line.pull_comp, pic_theta_zsmul]
-
 end Curve
 
 namespace RootI

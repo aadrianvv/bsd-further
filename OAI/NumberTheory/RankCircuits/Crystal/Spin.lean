@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: pointed observation in Pod.
 public import OAI.NumberTheory.RankCircuits.Crystal.Wire
@@ -176,9 +177,6 @@ lemma spin_add : spin a (f+g) = spin a f * spin a g := by
 
 lemma spin_zero : spin a (0 : AddAut (Duo u)) = 1 :=
   mul_right_cancel (a := spin a (0 : AddAut (Duo u))) (by rw [← spin_add, add_zero, one_mul])
-
-lemma spin_neg : spin a (-f) = (spin a f)⁻¹ :=
-  (eq_inv_of_mul_eq_one_left (by rw [← spin_add, neg_add_cancel, spin_zero]))
 
 lemma spin_shift :
     spin a f * cellShift ρ = cellShift (twirl a f ρ) * spin a f := by

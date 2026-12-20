@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.SamplePlanes
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.EILimitDefs
@@ -93,8 +94,6 @@ def word (l : f.UPLink) (I : Type) [Fintype I] : f.UPLink :=
     (l.word I).tgt = l.tgt.word I := by
   unfold word Ob.word; rw [← Finset.ten_toList, ← Finset.ten_toList]
   induction (Finset.univ (α := I)).toList <;> simp [*]
-
-theorem word_unary (l : f.UPLink) : l.word Unit = l := Finset.ten_univ_unique _ ()
 
 end Sheet.Map.UPLink
 

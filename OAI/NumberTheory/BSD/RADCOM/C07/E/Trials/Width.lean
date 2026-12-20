@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Separator
@@ -135,8 +136,6 @@ lemma Good.exists_legal (h : c.Good) :
 
 end Cell
 
-lemma D_nonneg (e l x) : 0 ≤ D e l x := by unfold D; positivity
-lemma d_nonneg (e l x) : 0 ≤ d e l x := mul_nonneg (by positivity) (D_nonneg ..)
 lemma D_pos {e l x} (h : l * x.2 < e) : 0 < D e l x := by
   have := sub_pos.mpr h
   unfold D; positivity

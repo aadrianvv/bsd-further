@@ -77,9 +77,6 @@ namespace Outer
 
 variable (o : Outer F L)
 
-lemma tgt_realize (l) : (o.realize l).tgt = o.obj l := by
-  rw [← o.obj_link (o.nl_realize l), o.link_realize]
-
 lemma base_realize (l) : (o.realize l).base = l.tgt := by
   rw [← o.tgt_link, o.link_realize]
 
@@ -87,11 +84,6 @@ lemma graph_realize (l m : o.g.Link) {f} (hf : f :ₒ l.src ⟶ m.src) :
     (o.realize l).Graph (o.realize m) (l.arr m f) := by
   rw [o.graph_iff (o.nl_realize l) (o.nl_realize m), o.link_realize, o.link_realize]
   exact ⟨_,hf,rfl⟩
-
-lemma integral_obj (l m : o.g.Link) {f} (hf : f :ₒ l.src ⟶ m.src) :
-    D.Integral (o.obj l) (o.obj m) (l.arr m f) := by
-  rw [← o.tgt_realize, ← o.tgt_realize]
-  exact (o.graph_realize l m hf).integral
 
 end Outer
 end OAI.NumberTheory.BSD.RADCOM.Diag

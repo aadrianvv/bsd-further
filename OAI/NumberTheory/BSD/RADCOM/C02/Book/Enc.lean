@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Book.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Sub
@@ -26,10 +27,6 @@ lemma nonempty (h : Binary α) : Nonempty α := (Nat.card_pos_iff.mp h.card_pos)
 
 lemma equiv (h : Binary α) (e : α ≃ β) : Binary β :=
   h.imp fun _ hn => (Nat.card_congr e.symm).trans hn
-
-lemma unique (α : Type*) [Unique α] : Binary α := ⟨0, by simp⟩
-
-lemma bool : Binary Bool := ⟨1, by simp⟩
 
 lemma wire (n : ℕ) : Binary (Wire n) := ⟨n, Wire.card _⟩
 

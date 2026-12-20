@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.SetTheory.Cardinal.Finite
 
@@ -145,8 +146,6 @@ lemma sub_fiber (z : Port A C) :
     exact ⟨h, hz⟩
   · rintro ⟨h, k⟩; rw [k, h]
 
-lemma sub_assoc (z : Port A C) (w : Port C D) : (x.sub z).sub w = x.sub (z.sub w) := rfl
-
 variable {x y}
 
 lemma Free.sub {f : S → B} (hf : x.Free f) (z : Port A C) :
@@ -219,13 +218,6 @@ lemma coord_orth {ι : Type*} [DecidableEq ι] (T : ι → Type*) {i j : ι} (h 
   free := by simp [coord, Free, h.symm]
   other := by simp [coord, Free, h]
   put _ _ _ := Function.update_comm h ..
-
-lemma card_dvd (x : Port S A) : Nat.card A ∣ Nat.card S := by
-  cases isEmpty_or_nonempty S with
-  | inl h => rw [Nat.card_eq_zero.mpr (.inl h)]; exact dvd_zero _
-  | inr h =>
-    rw [Nat.card_congr (x.split (x.get (Classical.choice h))), Nat.card_prod]
-    exact dvd_mul_right ..
 
 lemma exists_port [Finite S] [Finite A] (h : Nat.card A ∣ Nat.card S) :
     Nonempty (Port S A) := by

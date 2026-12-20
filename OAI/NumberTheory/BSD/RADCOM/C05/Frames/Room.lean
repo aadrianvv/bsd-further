@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Defs
@@ -189,8 +190,6 @@ theorem lip_embed (R : Room) : LipschitzWith 1 R.embed :=
 
 @[fun_prop] theorem cont_proj (R : Room) : Continuous R.proj := R.lip_proj.continuous
 @[fun_prop] theorem cont_embed (R : Room) : Continuous R.embed := R.lip_embed.continuous
-@[fun_prop] theorem cont_norm (R : Room) : Continuous (fun x : R.F => ‖x‖) :=
-  continuous_id'.dist continuous_const
 
 @[fun_prop] theorem cont_dot (R : Room) :
     Continuous (fun x : R.F × R.F => x.1 ⬝ x.2) := by

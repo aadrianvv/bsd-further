@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.BLimit.Defs
@@ -49,9 +50,5 @@ theorem BPass.ex (p : BPass L F G G.dom b)
   exact { h.domain, p.act h.domain.toWidths h.toEvAct with
     lexAt hu hd st pen := ⟨(ex hu hd st pen).mono,(ex hu hd st pen).toExact⟩
     epi hu hd st pen := (ex hu hd st pen).epi }
-
-theorem BSource.ex (p : BSource L F D b)
-    (h : EvEx U F S D) : (blim L F S D b).Ex :=
-  BPass.ex (p.bPass S) h
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

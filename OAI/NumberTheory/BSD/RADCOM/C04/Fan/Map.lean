@@ -116,12 +116,6 @@ theorem map_stable (hu : FamStable lo hi C w F u) :
     FamStable lo' hi' C w F' (f u) :=
   ⟨hf.mem hu.mem,fun hi => (h.fan hi).map_stable hf (hp _ hi) (hu.stable hi)⟩
 
-theorem map_stable_iff (hinj : InjOn f (Icc lo hi)) (hu : u ∈ Icc lo hi) :
-    FamStable lo' hi' C w F' (f u) ↔ FamStable lo hi C w F u :=
-  ⟨fun hv => ⟨hu,fun hi =>
-    ((h.fan hi).map_stable_iff hf (hp _ hi) hinj hu).mp (hv.stable hi)⟩,
-    h.map_stable hf hp⟩
-
 theorem map_packetRect {S : Finset ι} (hu : u ∈ Icc lo hi) (hs : ↑S ⊆ C) (g d) :
     f (packetRect u F S g d) = packetRect (f u) F' S g d := by
   rw [packetRect, hf.fjoin hu (fun _ hi => (h.fan (hs hi)).mem ..)]
@@ -171,16 +165,6 @@ theorem fanStable_rescale_iff (hk : 0 < k) (ha : k * a' = a)
     fun h => ⟨h.mem,fun q => h.splits (fanPair_rescale hk ha hp q)⟩⟩
 
 variable {k w' : ι → ℝ} {F' : ι → Λ → ℝ → L}
-
-theorem IsFanFam.rescale (h : IsFanFam lo hi C w F)
-    (hk : ∀ i ∈ C, 0 < k i) (hw : ∀ i ∈ C, k i * w' i = w i)
-    (hp : ∀ i ∈ C, ∀ g t, F i g (k i * t) = F' i g t) :
-    IsFanFam lo hi C w' F' where
-  le := h.le
-  fan hi := (h.fan hi).rescale (hk _ hi) (hw _ hi) (hp _ hi)
-  stable hi hj hne g t := by
-    rw [← hp _ hj, fanStable_rescale_iff (hk _ hi) (hw _ hi) (hp _ hi)]
-    exact h.stable hi hj hne ..
 
 end Rescale
 end OAI.NumberTheory.BSD.RADCOM

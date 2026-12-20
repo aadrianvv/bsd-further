@@ -59,11 +59,6 @@ theorem locallyLipschitzOn_W (hp : p.Nonneg) :
     (Kit.locallyLipschitzOn_W hp)
     ((((QMat.mulL S.B).lipschitzWith.comp .prod_fst).prodMk .prod_snd).locallyLipschitz)
 
-theorem W_nonneg (h : Z ∈ S.dom) (x : QCol D) (hp : p.Nonneg) (t : ℝ) :
-    0 ≤ S.W Z x p t :=
-  Spread.le S.r_pos .zero (S.spread_W h x hp t) fun ω =>
-    Kit.W_nonneg (S.cov_legal h ω) (S.B * x) hp t
-
 theorem W_scale (h : Z ∈ S.dom) (x : QCol D) (hp : p.Nonneg) (t : ℝ)
     {c : ℝ} (hc : 0 < c) :
     S.W Z (c • x) (p.scale (c^2)) (c^2 * t) = c^2 * S.W Z x p t := by
@@ -121,32 +116,12 @@ section
 variable (h : Z ∈ S.dom) (x : QCol D)
 include h
 
-theorem le_W_top (hp : p.Nonneg) (t : ℝ) :
-    t * S.total - ∑ i, p.w i * (S.total - S.ρ Z (p.tgt i)) ≤ S.W Z x p t :=
-  Spread.le S.r_pos
-    ((S.spread_total.const_mul _).sub
-      (Spread.sum Finset.univ
-        (fun i _ => (S.spread_total.sub (S.spread_ρ h (p.tgt i))).const_mul (p.w i))))
-    (S.spread_W h _ hp _) fun ω =>
-      Kit.le_W_top (S.cov_legal h ω) _ hp t
-
 theorem F_def (U : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r) :
     S.F Z x U t r = t * S.ρ Z U - S.W Z x (.single (t+r) U) t :=
   Spread.congr S.r_pos (S.spread_F h _ _ ht hr)
     (((S.spread_ρ h _).const_mul _).sub
       (S.spread_W h _ (p := .single (t+r) U) (fun _ => add_nonneg ht hr) _))
     fun _ => rfl
-
-theorem F_le (U : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r) :
-    S.F Z x U t r ≤ t * S.ρ Z U :=
-  Spread.le S.r_pos (S.spread_F h _ _ ht hr) ((S.spread_ρ h _).const_mul _) fun ω =>
-    U.F_le (S.cov_legal h ω) _ ht hr
-
-theorem F_le' (U : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r) :
-    S.F Z x U t r ≤ r * (S.total - S.ρ Z U) :=
-  Spread.le S.r_pos (S.spread_F h _ _ ht hr)
-    ((S.spread_total.sub (S.spread_ρ h _)).const_mul _) fun ω =>
-      U.F_le' (S.cov_legal h ω) _ ht hr
 
 theorem F_submod (U V : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r) :
     S.F Z x (U ⊓ V) t r + S.F Z x (U ⊔ V) t r ≤ S.F Z x U t r + S.F Z x V t r :=
@@ -187,11 +162,6 @@ theorem F_bot (ht : 0 ≤ t) (hr : 0 ≤ r) :
     S.F Z x ⊥ t r = 0 :=
   Spread.congr S.r_pos (S.spread_F h _ _ ht hr) .zero fun ω =>
     Term.F_bot (S.cov_legal h ω) _ ht hr
-
-theorem F_top (ht : 0 ≤ t) (hr : 0 ≤ r) :
-    S.F Z x ⊤ t r = 0 :=
-  Spread.congr S.r_pos (S.spread_F h _ _ ht hr) .zero fun ω =>
-    Term.F_top (S.cov_legal h ω) _ ht hr
 
 theorem F_zero (U : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r) :
     S.F Z 0 U t r = 0 :=

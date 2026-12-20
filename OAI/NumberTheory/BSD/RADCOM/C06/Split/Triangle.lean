@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Wt
 public import OAI.NumberTheory.BSD.RADCOM.C06.Split.Defs
@@ -205,11 +206,6 @@ variable [Group G] {L : Label (X * Y).End G} {M : Label (Y * Z).End G}
   {N : Label (X * Z).End G}
   {L' : Label (X' * Y').End G} {M' : Label (Y' * Z').End G}
   {N' : Label (X' * Z').End G}
-
-theorem Triangle.of_same (h : Triangle L M N) (hx : X' = X) (hy : Y' = Y) (hz : Z' = Z)
-    (hl : L'.Same L) (hm : M'.Same M) (hn : N'.Same N) : Triangle L' M' N' := by
-  subst X' Y' Z'
-  rwa [hl.eq, hm.eq, hn.eq]
 
 theorem Triangle.isProd (h : Triangle L M N) :
     IsProd (L.tensorRight Z) ((M.tensorLeft X).rehost _) (N.insertFactor Y) := h

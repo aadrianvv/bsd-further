@@ -40,10 +40,4 @@ lemma map_powGlue (n m k : ℕ) (h : n + m = k) :
         powGlue (r A) n m k h ≫ᵍ r.powerZip A k :=
   (seq_eq_iff_inv ..).mp ((seq_eq_iff_inv ..).mp (powerZip_glue ..))
 
-lemma trans_powerZip (s : Recode G H) (n : ℕ) :
-    (r.trans s).powerZip A n = s.powerZip (r A) n ≫ᵍ s.map (r.powerZip A n) := by
-  induction n with
-  | zero => rfl
-  | succ _ ih => chase_gate [powerZip, ih, powReg, trans_obj, trans_zip]
-
 end OAI.NumberTheory.HeckeWeil.G.Recode

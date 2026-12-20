@@ -70,8 +70,6 @@ lemma read_map {a : Matrix p m X.Fn} (ha : a ∈ V.hom W) :
 
 lemma read_zero : read (0 : (complex V T).obj n) w x hx = 0 := rfl
 
-lemma read_neg : read (-d) w x hx = - read d w x hx := rfl
-
 end
 
 lemma ref_cl {g : κ → ι} (h : Refines S T g) (z : (complex V T).Z n) :
@@ -111,8 +109,6 @@ lemma ext (hx : Rep x d) (hy : Rep y e)
     (h : ∀ w, ∀ ⦃R⦄ (z : X R) hz, d w z hz = e w z hz) : x = y :=
   have he : d = e := by funext w R z hz; exact h w z hz
   hx.unique (he ▸ hy)
-
-lemma cl (z : (complex V T).Z n) : Rep (cl _ _ _ z) (read z.val) := ⟨z,rfl,rfl⟩
 
 lemma cSection (T : ι → X.Sub) (s : V.sects) :
     Rep (cSection V T s) (fun _ _ x _ => s.val.map (Fn.eval x)) :=
@@ -223,12 +219,6 @@ lemma base_pull (φ : A →+* B) (u : Y ⟶ X) (x : HC V T n) :
     cBase _ _ φ n (cPull V T u n x) = cPull _ _ (u.base φ) n (cBase V T φ n x) := by
   obtain ⟨_,hx⟩ := exists_rep x
   exact ((hx.pull u).base φ).unique ((hx.base φ).pull (u.base φ))
-
-lemma pull_map (u : Y ⟶ X) (x : HC V T n) :
-    cPull W T u n (cMap T ha n x) =
-      cMap _ (Bundle.comap_mem u ha) n (cPull V T u n x) := by
-  obtain ⟨_,hx⟩ := exists_rep x
-  exact ((hx.map ha).pull u).unique ((hx.pull u).map (Bundle.comap_mem u ha))
 
 lemma base_map (φ : A →+* B) (x : HC V T n) :
     cBase W T φ n (cMap T ha n x) =

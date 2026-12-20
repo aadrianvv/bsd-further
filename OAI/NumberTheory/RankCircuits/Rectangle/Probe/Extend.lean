@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Flat
 public import OAI.NumberTheory.RankCircuits.W.Tag
@@ -25,9 +26,6 @@ def extend (X : Plane P L) (A : Type*) [NormedCommRing A] [WBase A] [NormedAlgeb
   Submodule.span _ ((fun x => P.overMap A ∘ x) '' (X : Set (L → P.T)))
 
 variable {X Y : Plane P L} {x : L → P.T}
-
-lemma extend_mono (h : X ≤ Y) : extend X A ≤ extend Y A :=
-  Submodule.span_mono (Set.image_mono h)
 
 lemma extend_of (m : x ∈ X) : P.overMap A ∘ x ∈ extend X A :=
   Submodule.subset_span ⟨x,m,rfl⟩

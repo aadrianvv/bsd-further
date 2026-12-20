@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Trop.Steps
@@ -43,7 +44,6 @@ variable (x y : k.K)
 theorem subRow : (x-y) + y = x := sub_add_cancel _ _
 theorem negRow : -x + x = 0 := neg_add_cancel _
 theorem divRow : x * y⁻¹ = x/y := (div_eq_mul_inv _ _).symm
-theorem absRow : |x| = max x (-x) := rfl
 
 theorem powZero : x^(0:Nat) = 1 := pow_zero _
 theorem powOne : x^(1:Nat) = x := pow_one _

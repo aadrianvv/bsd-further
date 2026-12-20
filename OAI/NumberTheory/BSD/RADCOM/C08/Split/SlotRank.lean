@@ -99,14 +99,4 @@ theorem inj [C.Ranked] (hY : 0 < Y.rk) : Function.Injective s.op := by
   rwa [← dist_eq_zero, dist_op, mul_eq_zero, or_iff_left (div_pos hY (s.pos hY)).ne',
     dist_eq_zero] at e
 
-theorem cancel [C.Ranked] (hY : 0 < Y.rk) : Function.Injective (s.comp (X := Z)) := by
-  intro a b e
-  apply ext
-  · intro U _
-    apply (s.cut_inj hY (by wt) (by wt)).mp
-    rw [← comp_cut, e, comp_cut]
-  · intro f
-    have : a.op f = b.op f := by apply s.inj hY; rw [← comp_op, e, comp_op]
-    rw [this]
-
 end OAI.NumberTheory.BSD.RADCOM.Split.Slot

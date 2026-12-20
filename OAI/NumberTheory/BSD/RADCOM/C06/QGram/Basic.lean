@@ -114,8 +114,4 @@ lemma tendsto_gram {l : Filter ι} {f : ι → PSys} {w : ι → HMat ℕ} {W : 
   refine tendsto_const_nhds.smul (tendsto_finsetSum _ fun k _ => ?_)
   exact (h _ (fresh_edge ..) _).smul tendsto_const_nhds
 
-lemma continuous_gram (s P) : Continuous (gram s P) :=
-  continuous_iff_continuousAt.mpr fun _ => tendsto_gram (fun _ _ _ =>
-    Poly.continuous _ |>.continuousAt)
-
 end OAI.NumberTheory.BSD.RADCOM.Eul

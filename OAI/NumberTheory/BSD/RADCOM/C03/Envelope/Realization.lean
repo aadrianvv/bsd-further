@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.CohDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Envelope.Signature
@@ -65,12 +66,6 @@ variable {W : Coh} {S : Shell W.G} {c : Chart S ℝ}
 theorem d (a : S.Ok A) : W.d (r.send A) = c.d A := by
   rw [← W.deg_full, Chart.d, ← r.eta a]
   exact r.deg ((r.reg a).mp (r.bundle a).reg_full)
-
-theorem rank (a : S.Ok A) : W.r (r.send A) = (S.η A).rk := by
-  rw [Coh.r, r.eta a]
-
-theorem same (a : S.Ok A) : (W.D (r.send A)).Same (c.D A) :=
-  ⟨fun _ => r.reg a, fun h => r.deg ((r.reg a).mp h)⟩
 
 theorem metric (h : r.Onto) (cm : W.G.Complete) (hc : c.Closed) :
     W.Metric where
@@ -149,18 +144,6 @@ theorem isom_iff (a : S.Ok A) (b : S.Ok B) :
   refine ⟨fun h => ⟨(r.tight_iff a b).mpr ⟨h.toIntegral, ?_⟩, h.iso⟩, r.isom⟩
   rw [h.iso_lift.epi.im, W.tgt_lift]; exact W.saturated_full _
 
-theorem isom_eq (h : c.Isom A B (S.η A).id) :
-    r.send A = r.send B := by
-  have g := r.isom h
-  rw [← r.eta h.ok_src] at g
-  exact g.eq
-
-theorem eq_iff (a : S.Ok A) (b : S.Ok B) :
-    r.send A = r.send B ↔ c.Isom A B (S.η A).id := by
-  refine ⟨fun e => ?_, r.isom_eq⟩
-  rw [← r.isom_iff a b, ← e, ← r.eta a]
-  exact W.isom_id (r.bundle a)
-
 /-! ## Strict sub- and quotient identification -/
 
 theorem sub_of_tight (h : c.Tight B A ((S.η A).incl X)) (x : c.Reg A X) :
@@ -175,27 +158,7 @@ theorem sub_of_tight (h : c.Tight B A ((S.η A).incl X)) (x : c.Reg A X) :
     (fun n => (n g.left).elim)
   simpa only [W.src_lift, src_incl, Coh.pre] using congrArg Arr.src e
 
-theorem quot_of_tight (h : c.Tight A B ((S.η A).proj X)) (x : c.Reg A X) :
-    r.send B = W.post (r.send A) X := by
-  have u := (r.reg h.ok_src).mpr x
-  rw [← r.eta h.ok_src] at h
-  have g := r.integral h.toIntegral
-  have ep := r.epi_lift h (epi_proj ..)
-  have k := g.right.sat_ker (W.lift_on (r.send A) (r.send B) ((W.η.ob (r.send A)).proj X))
-  rw [g.eta_lift, ker_proj u.le] at k
-  have e := W.force_proj (W.lift_on ..) ep k.symm (by rw [u.eta_sat, g.eta_lift])
-    (fun n => (n g.right).elim)
-  simpa only [W.tgt_lift, tgt_proj, Coh.post] using congrArg Arr.tgt e
-
 variable {q : S.Shapes}
-
-theorem sub (hf : c.Full q) (x : c.Reg A X) :
-    r.send (q.sub A X) = W.pre (r.send A) X :=
-  r.sub_of_tight (hf.incl x) x
-
-theorem quot (hf : c.Full q) (x : c.Reg A X) :
-    r.send (q.quot A X) = W.post (r.send A) X :=
-  r.quot_of_tight (hf.proj x) x
 
 theorem move (hf : c.Full q) (a : S.Ok A) (s : f.src = S.η A) (i : f.Iso) :
     r.send (q.move A f) = W.transport (r.send A) f :=

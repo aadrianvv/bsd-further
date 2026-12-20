@@ -177,49 +177,12 @@ lemma len_part_of_mem (a : (W.place r).Local A) (h : ω.focus ∈ S)
     ω.len (W.part S A U) = ω.len U := by
   rw [← ω.len_part_add_compl S a u, ω.len_part_of_notMem a (S := Sᶜ) (by simpa), add_zero]
 
-open Classical in
-lemma len_part (S : Zone r) (a : (W.place r).Local A)
-    {U} (u : U ≤ A.full) :
-    ω.len (W.part S A U) = if ω.focus ∈ S then ω.len U else 0 := by
-  split
-  · exact ω.len_part_of_mem a ‹_› u
-  · exact ω.len_part_of_notMem a ‹_› _
-
 /-! ## Zone probabilities and integrals -/
 
 open MeasureTheory
 
 variable (W)
 
-lemma isClopen_focus (S : Zone r) :
-    IsClopen {ω : (W.place r).Ev | ω.focus ∈ S} := by
-  have o (T : Zone r) : IsOpen {ω : (W.place r).Ev | ω.focus ∈ T} := by
-    simp only [focus_mem]
-    exact isOpen_lt continuous_const ((W.place r).continuous_len _)
-  exact ⟨(isOpen_compl_iff.mp (o Sᶜ)), o S⟩
-
-lemma integral_focus (S : Zone r) (a : (W.place r).Local A)
-    {U} (u : U ≤ A.full) :
-    (∫ ω in {ω : (W.place r).Ev | ω.focus ∈ S}, ω.len U ∂(W.place r).law) =
-      W.charge (W.part S A U) := by
-  classical
-  rw [← integral_indicator (isClopen_focus W S).2.measurableSet]
-  simp only [Set.indicator, Set.mem_ofPred_eq]
-  simp only [← len_part _ S a u]
-  rw [(W.place r).integral_len a (by wt), W.place_weight, div_one]
-
 end Coh.Place.Ev
 
-namespace Coh.Map
-variable [EvalTheory] {W V : Coh} [W.Zonal] [V.Zonal] (F : W.Map V) [F.Zonal]
-
-lemma focus_eval (ω : (V.place r).Ev) :
-    (F.eval r ω).focus = ω.focus := by
-  apply AV.ext_zone
-  intro S
-  have a := ((W.place r).killed_tape zero_le_one).isLocal
-  rwₒ [Place.Ev.focus_mem, Place.Ev.focus_mem,
-    F.len_eval r ω a, F.c.cut_imT, F.project S a, (F.place r).tape]
-
-end Coh.Map
 end OAI.NumberTheory.BSD.RADCOM

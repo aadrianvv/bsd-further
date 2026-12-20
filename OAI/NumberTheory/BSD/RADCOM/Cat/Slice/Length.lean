@@ -106,12 +106,6 @@ theorem Over.tgt_sub_len (h : Over s t X.id g) :
   rw [h.tgt.rk_obj, ← gap_of_ge t.lo_le_hi,h.len_id]
   exact sub_le_iff_le_add.mpr (gap_triangle ..)
 
-theorem Valid.rk_sub (hs : s.Valid) (ht : t.Valid) :
-    s.obj.rk - t.obj.rk ≤ gap s.hi t.hi + gap t.lo s.lo := by
-  rw [hs.rk_obj,ht.rk_obj,sub_sub_sub_comm]
-  rw [sub_eq_add_neg,neg_sub]
-  exact add_le_add (sub_le_gap _ _) (sub_le_gap _ _)
-
 theorem Valid.dist_rk (hs : s.Valid) (ht : t.Valid) :
     dist s.obj.rk t.obj.rk ≤ dist s.hi t.hi + dist s.lo t.lo := by
   rw [hs.rk_obj,ht.rk_obj]

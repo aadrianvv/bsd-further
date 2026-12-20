@@ -105,29 +105,6 @@ theorem arr_vertex_star (i) (f : (W.R P).Arr) (g : (N₀).Arr) :
       (W.vertex P i).arr f * g.widen :=
   (W.point_vertex P i).arr f g
 
-theorem cut_vertex_star (i) (U : (W.R P).Cut) (V : (N₀).Cut) :
-    (W.vertex P i).cut (U ⋆[W.ract P] V) =
-      (W.vertex P i).cut U * V.widen :=
-  (W.point_vertex P i).cut U V
-
-theorem point_neutralV (w) : (W.ract P).Point (W.neutralV P w) (N₀).idMap where
-  arr f g := Arr.widen_injective (W.arr_vertex_star P (.tape w) f g)
-
-theorem ob_neutralV_star (w) (X : (W.R P).Ob) (Y : (N₀).Ob) :
-    (W.neutralV P w).ob (X ⋆[W.ract P] Y) =
-      (W.neutralV P w).ob X * Y :=
-  (W.point_neutralV P w).ob X Y
-
-theorem arr_neutralV_star (w) (f : (W.R P).Arr) (g : (N₀).Arr) :
-    (W.neutralV P w).arr (f ⋆[W.ract P] g) =
-      (W.neutralV P w).arr f * g :=
-  (W.point_neutralV P w).arr f g
-
-theorem cut_neutralV_star (w) (U : (W.R P).Cut) (V : (N₀).Cut) :
-    (W.neutralV P w).cut (U ⋆[W.ract P] V) =
-      (W.neutralV P w).cut U * V :=
-  (W.point_neutralV P w).cut U V
-
 theorem point_gv (i) :
     (W.ract P).Point (W.gv P i) (W.η.comp (W.C.narrowIncl W.Neutral)) where
   arr f g := by
@@ -143,10 +120,5 @@ theorem arr_gv_star (i) (f : (W.R P).Arr) (g : (N₀).Arr) :
     (W.gv P i).arr (f ⋆[W.ract P] g) =
       (W.gv P i).arr f * W.η.arr g.widen :=
   (W.point_gv P i).arr f g
-
-theorem cut_gv_star (i) (U : (W.R P).Cut) (V : (N₀).Cut) :
-    (W.gv P i).cut (U ⋆[W.ract P] V) =
-      (W.gv P i).cut U * W.η.cut V.widen :=
-  (W.point_gv P i).cut U V
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

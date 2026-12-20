@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Integral
 
@@ -15,33 +16,17 @@ theorem integral_fst (ha : W.Bundle A) (hb : W.Bundle B) :
     W.Integral (A ⊞ B) A ((W.η.ob A).fst (W.η.ob B)) :=
   W.integral (ha.plus hb) ha (by wt) (W.η.arr_fstT A B)
 
-theorem lift_fst (ha : W.Bundle A) (hb : W.Bundle B) :
-    W.lift (A ⊞ B) A ((W.η.ob A).fst (W.η.ob B)) = A.fst B :=
-  W.lift_eq (ha.plus hb) ha (by wt) (W.η.arr_fstT A B)
-
 theorem integral_snd (ha : W.Bundle A) (hb : W.Bundle B) :
     W.Integral (A ⊞ B) B ((W.η.ob A).snd (W.η.ob B)) :=
   W.integral (ha.plus hb) hb (by wt) (W.η.arr_sndT A B)
-
-theorem lift_snd (ha : W.Bundle A) (hb : W.Bundle B) :
-    W.lift (A ⊞ B) B ((W.η.ob A).snd (W.η.ob B)) = A.snd B :=
-  W.lift_eq (ha.plus hb) hb (by wt) (W.η.arr_sndT A B)
 
 theorem integral_inl (ha : W.Bundle A) (hb : W.Bundle B) :
     W.Integral A (A ⊞ B) ((W.η.ob A).inl (W.η.ob B)) :=
   W.integral ha (ha.plus hb) (by wt) (W.η.arr_inlT A B)
 
-theorem lift_inl (ha : W.Bundle A) (hb : W.Bundle B) :
-    W.lift A (A ⊞ B) ((W.η.ob A).inl (W.η.ob B)) = A.inl B :=
-  W.lift_eq ha (ha.plus hb) (by wt) (W.η.arr_inlT A B)
-
 theorem integral_inr (ha : W.Bundle A) (hb : W.Bundle B) :
     W.Integral B (A ⊞ B) ((W.η.ob A).inr (W.η.ob B)) :=
   W.integral hb (ha.plus hb) (by wt) (W.η.arr_inrT A B)
-
-theorem lift_inr (ha : W.Bundle A) (hb : W.Bundle B) :
-    W.lift B (A ⊞ B) ((W.η.ob A).inr (W.η.ob B)) = A.inr B :=
-  W.lift_eq hb (ha.plus hb) (by wt) (W.η.arr_inrT A B)
 
 variable {W}
 

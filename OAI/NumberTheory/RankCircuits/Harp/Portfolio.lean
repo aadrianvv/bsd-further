@@ -82,17 +82,6 @@ theorem sum [topS.Small A] {u : A → topS.R} {F : A → Tile → I → I → �
   simp only [f,mem_fullP,↓reduceIte]
   trop
 
-theorem sum_h {u : A → ℝˢ} {F : A → Tile → I → I → ℝˢ}
-    (h : ∀ k, r.Costs (u k) (F k)) (lu : Legal u := by legal) (lf : Legal F := by legal) :
-    r.Costs (hsum u) (fun b i j => hsum (fun k => F k b i j)) := by
-  have l := r.ready.scope.lt_top
-  have : topS.Small A := (inferInstance : g.Small A).mono l
-  have m k := (h k).mod.mono l
-  let f k := topS.res' (u k) (m k)
-  have e k : u k =ₐ[topS.v] f k := Scale.res_approx (m k)
-  refine (sum (u:=f) (fun k => (h k).atValue (by rtrop only [l,e k]))).atValue ?_
-  rtrop only [l,Scale.sum_approx (by legal) e]
-
 /-- A legal Gram certificate through g implies nonnegative energy. -/
 theorem nonneg_gram (h : r.Costs x F) (v : A → Tile → I → ℝˢ)
     (e : ∀ b i j, F b i j =ₐ[g.v] hsum (fun k => v k b i * v k b j))

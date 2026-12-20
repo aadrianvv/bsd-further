@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Dial
 
@@ -22,10 +23,6 @@ theorem Scoped.mul_int {z : Params} {u v} {M N}
     ext; simp [pushZ,Matrix.mul_apply]
   rw [e]
   exact a.mul b
-
-theorem Thin.mul {z : Params} {M N} (m : z.Thin M) (n : z.Thin N) :
-    z.Thin (M*N) := by
-  simpa only [Thin,zero_add] using Scoped.mul_int m n
 
 end Params
 

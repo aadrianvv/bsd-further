@@ -47,10 +47,6 @@ variable (F B : X.Flag)
 lemma over : (f.map F).over (f.map B) ≤ k * F.over B := by
   layer x; exact h.leak _ _
 
-lemma d₁ : (f.map F).d₁ (f.map B) ≤ k * F.d₁ B := by
-  rw [Flag.d₁,Flag.d₁,mul_add]
-  exact add_le_add (h.over ..) (h.over ..)
-
 lemma tr : (f.map F).tr = k * F.tr := by
   layer x
   rw [cut_map,←map_zero f,cut_map,h,h,mul_sub]
@@ -110,39 +106,16 @@ variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G 
 
 variable [W.Sound] (hp : p ∈ t.primes)
 
-lemma dye_homothetic : (a.dye hp).Homothetic (G.res t.bar) := a.dim_red hp
-
 include hp
 variable (F B : X.Flag)
 
-lemma d₁_dy :
-    (a.dy p F).d₁ (a.dy p B) ≤ G.res t.bar * F.d₁ B := by
-  rw [a.dy_eq hp,a.dy_eq hp]
-  exact (a.dye_homothetic hp).d₁ ..
-
-lemma tr_dy : (a.dy p F).tr = G.res t.bar * F.tr := by
-  rw [a.dy_eq hp]
-  exact (a.dye_homothetic hp).tr F
-
-lemma dy_shift (x m) : a.dy p (F.shift x m) = (a.dy p F).shift x m := by
-  rw [a.dy_eq hp,a.dy_eq hp,CutMap.map_shift]
-
 lemma dy_scale (x m) : a.dy p (F.scale x m) = (a.dy p F).scale x m := by
   rw [a.dy_eq hp,a.dy_eq hp,CutMap.map_scale]
-
-lemma dy_on {F : X.Flag} {s} (h : F.On s) :
-    (a.dy p F).On s := by rw [a.dy_eq hp]; exact h.map _
 
 omit hp
 
 variable {a b F}
 variable {f : X ⟶ₕ Y} {f' : X' p ⟶ₕ Y' p}
-
-lemma Spec.dy_leak (hf : a.Spec b p f f') (F : X.Flag) (Z : Y.Flag) :
-    (a.dy p F).leak f' (b.dy p Z) ≤ G.res t.bar * F.leak f Z := by
-  layer x
-  rw [cut_dy a hf.mem,cut_dy b hf.mem]
-  exact (Sub.leak_mono_left (hf.red_image _) _).trans (b.red_leak hf.mem ..)
 
 lemma Spec.dy_move {u : X ≃ₕ Y} {v : X' p ≃ₕ Y' p}
     (h : a.Spec b p u.hom v.hom) (F : X.Flag) :

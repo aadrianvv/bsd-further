@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Marker.Score
 
@@ -12,7 +13,6 @@ open NSA Growth
 
 @[internal] def variation (x : ScoreVec) : ℝˢ := ★(∑ i, |x i|)
 
-@[simp] theorem variation_zero : variation 0 = 0 := by standardize; simp
 @[simp] theorem variation_neg (x) : variation (-x) = variation x := by standardize; simp
 
 theorem variation_single (i z) : variation (hsingle i z) = |z| := by

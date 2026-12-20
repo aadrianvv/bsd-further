@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 import OAI.NumberTheory.RankCircuits.Rich.Tactic
@@ -55,8 +56,6 @@ variable (f : Ramp.Profile)
 
 /-- Profile displacement² for a twofold move. -/
 def roll (s : ℝˢ) := 2 * readout (f.sq s)
-
-@[legal] theorem legal_roll : Legal (roll f) := by unfold roll; legal
 
 theorem roll_neg (s) : roll f (-s) = roll f s := by simp [roll,f.even]
 

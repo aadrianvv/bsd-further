@@ -76,26 +76,6 @@ lemma refine_box {x : X} (hc : ∀ᶠ i in cofinite, IsOpen (C i)) {s : Set X} (
     · exact fun i hi => by simpa only [ite_eq_left hi] using (hy i).2
 
 
-lemma ext [T2Space X] {x y : X} (he : ∀ i, r i x = r i y) : x = y := by
-  refine tendsto_nhds_unique (tendsto_id (x:=𝓝 x)) (h.mpr ?_)
-  simp only [← he]
-  exact h.mp tendsto_id
-
-lemma compact_box [T2Space X]
-    (lift : ∀ a : ∀ i, Y i, (∀ᶠ i in cofinite, a i ∈ C i) → ∃ x, ∀ i, r i x = a i)
-    (s : ∀ i, Set (Y i)) (hs : ∀ i, IsCompact (s i)) (he : ∀ᶠ i in cofinite, s i ⊆ C i) :
-    IsCompact {x | ∀ i, r i x ∈ s i} := by
-  have hc (i) : CompactSpace (s i) := isCompact_iff_compactSpace.mp (hs i)
-  choose f hf using fun y : ∀ i, s i => lift (fun i => y i) (he.mono fun i hi => hi (y i).property)
-  have cf : Continuous f := continuous_iff_continuousAt.mpr fun y => h.mpr (by
-    simp only [hf]
-    exact ⟨fun i => (continuous_subtype_val.comp (continuous_apply i)).tendsto y,
-      (tendsto_snd.eventually he).mono fun yi hi => hi (yi.1 yi.2).property⟩)
-  convert! isCompact_range cf
-  ext x
-  exact ⟨fun hx => ⟨fun i => ⟨_,hx i⟩,h.ext (hf _)⟩, by
-    rintro ⟨y,rfl⟩ i; rw [hf]; exact (y i).property⟩
-
 end Rip
 end
 

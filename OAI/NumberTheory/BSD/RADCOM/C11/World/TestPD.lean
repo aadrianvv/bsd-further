@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.TestLaw
@@ -137,16 +138,6 @@ theorem tight_of_pd (hX : X.PD) (h : (c.test X).Tight A B f) (Y) :
     (c.test Y).Tight A B f :=
   ⟨hc.integral_of_pd hX h.toIntegral Y, by
     rw [deg_test, deg_test, d_test, ← map_add, hc.deg_ker_im_of_pd hX h]⟩
-
-theorem isom_of_pd (hX : X.PD) (h : (c.test X).Isom A B f) (Y) :
-    (c.test Y).Isom A B f :=
-  ⟨hc.tight_of_pd hX h.toTight Y, h.iso⟩
-
-theorem full_of_pd [C.Ab] {q} (hX : X.PD) (h : (c.test X).Full q) (Y) :
-    (c.test Y).Full q where
-  incl hx := hc.tight_of_pd hX (h.incl hx) Y
-  proj hx := hc.tight_of_pd hX (h.proj hx) Y
-  move a e hi := hc.isom_of_pd hX (h.move a e hi) Y
 
 end
 

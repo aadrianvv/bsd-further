@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.InternalLaw
 
@@ -12,10 +13,5 @@ lemma lit {J : Probe} {A : J → Obj.{u}} {x : ∀ i, A i}
     Plot x := by
   obtain ⟨t,h⟩ := h
   exact ⟨t,funext h⟩
-
-lemma litp {J : Probe} {x : J → Prop}
-    (h : ∃ t : IPred J, ∀ i, x i ↔ i ∈ t) :
-    Plot x :=
-  (plot_prop _).mpr h
 
 end OAI.NumberTheory.RankCircuits.NSA

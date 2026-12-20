@@ -188,22 +188,6 @@ theorem of_eligible (pnt : PNT.Effective) (small : n.error L H ≺ 1) :
       generalize n.eligible L H = A; standardize; simp
     trop
 
-theorem of_omit (pnt : PNT.Effective) (small : n.error L H ≺ 1)
-    (A : HFinset hPrimes)
-    (hA : (HFinset.card A : ℝˢ) ≼ hsqrt (hitRatio L H)) :
-    n.Stencil L H (n.eligible L H \ A) where
-  pnt := pnt
-  small := small
-  hit := fun _ h => mem_eligible.mp (HFinset.mem_sdiff.mp h).1
-  few := by
-    have : ((HFinset.card (n.eligible L H \ (n.eligible L H \ A))) : ℝˢ) ≤ HFinset.card A := by
-      generalize n.eligible L H = B
-      standardize; gcongr
-      intro p hp
-      simp only [Finset.mem_sdiff] at hp; tauto
-    trop
-
-
 variable (st : n.Stencil L H S)
 include st
 

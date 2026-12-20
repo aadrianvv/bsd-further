@@ -102,14 +102,4 @@ theorem embed_embed : Embed 1 hf.embed where
 
 end Chain
 
-@[expose] def cutIic (f : C.Fil γ) (U : Iic f.base.full) : Iic f.gr.full :=
-  ⟨f.cut U, f.cut_le _⟩
-
-theorem Chain.grade_cutIic [LinearOrder γ] [C.Length] [C.Complete] (hf : f.Chain) :
-    Grade 1 f.cutIic where
-  nonneg := zero_le_one
-  top := Subtype.ext hf.cut_full
-  mono _ _ h := f.cut_mono h
-  len_eq U := (hf.len_cut U.property).trans (one_mul _).symm
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Fil

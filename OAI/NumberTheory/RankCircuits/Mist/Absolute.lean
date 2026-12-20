@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Mist.Rules
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
@@ -25,7 +26,6 @@ namespace Abs
 @[mist_rule] lemma div : v (x/y) = v x / v y := map_div₀ _ _ _
 @[mist_rule] lemma inv : v x⁻¹ = (v x)⁻¹ := map_inv₀ _ _
 @[mist_rule] lemma pow (n : ℕ) : v (x^n) = v x ^ n := map_pow _ _ _
-@[mist_rule] lemma zpow (n : ℤ) : v (x^n) = v x ^ n := map_zpow₀ _ _ _
 
 end Abs
 

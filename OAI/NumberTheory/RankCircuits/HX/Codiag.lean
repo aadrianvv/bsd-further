@@ -65,26 +65,8 @@ namespace Pin
 
 variable [s.q.Small I] {x y : I → C.Pin s A}
 
-theorem sum_congr (h : ∀ i, x i = y i) : (∑ₚ i, x i) = ∑ₚ i, y i :=
-  congrArg sum (funext h)
-
 @[simp] theorem sum_zero : (∑ₚ _ : I, (0 : C.Pin s A)) = 0 := by
   simp (disch := licit) [sum]
-
-theorem sum_add (hx : Legal x := by legal) (hy : Legal y := by legal) :
-    (∑ₚ i, (x i + y i)) = (∑ₚ i, x i) + ∑ₚ i, y i := by
-  unfold sum
-  rw [← act_add]
-  exact congrArg _ (pi_ext (by simp (disch := licit)))
-
-theorem sum_neg (hx : Legal x := by legal) :
-    (∑ₚ i, -x i) = -(∑ₚ i, x i) := by
-  unfold sum; rw [← act_neg]
-  exact congrArg _ (pi_ext (by simp (disch := licit)))
-
-theorem sum_sub (hx : Legal x := by legal) (hy : Legal y := by legal) :
-    (∑ₚ i, (x i - y i)) = (∑ₚ i, x i) - ∑ₚ i, y i := by
-  simp (disch := licit) [sub_eq_add_neg,sum_add,sum_neg]
 
 end Pin
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Menu.Usher
@@ -21,7 +22,6 @@ abbrev Rod := z.L → 𝓞 z.K
 abbrev Letter := Usher.Letter z.K z.L z.Pad
 abbrev Lane := z.stage.D ⊕ z.stage.D
 
-abbrev Numeral := z.Rows → ℤ
 abbrev Line := z.Lane → ℤ
 
 /-- Input and output pad positions. -/

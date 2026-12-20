@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Defs
@@ -97,23 +98,12 @@ def Ev.len {v : W.Place} (ω : v.Ev) : W.C.LocLen := v.evalPack.L ω
 theorem continuous_len (U) : Continuous fun ω : v.Ev => ω.len U :=
   v.evalPack.cont U
 
-theorem continuous_len_obj (X : W.C.Ob) : Continuous fun ω : v.Ev => ω.len.obj X :=
-  v.continuous_len _
-
 theorem integral_len {X U} (hx : v.Local X) (hu : U ≤ X.full) :
     (∫ ω, ω.len U ∂v.law) = W.charge U / v.weight :=
   v.evalPack.average hx hu
 
-theorem integral_len_obj {X} (hx : v.Local X) :
-    (∫ ω, ω.len.obj X ∂v.law) = W.d X / v.weight :=
-  v.integral_len hx le_rfl
-
 namespace Ev
 variable {v} (ω : v.Ev)
-
-theorem ext_obj {ω₁ ω₂ : v.Ev}
-    (h : ∀ X, v.Local X → ω₁.len.obj X = ω₂.len.obj X) : ω₁ = ω₂ :=
-  v.evalPack.sep h
 
 @[simp] theorem local_full_iff {X : W.C.Ob} : ω.len.Local X.full ↔ v.Local X :=
   v.evalPack.local_full ω X
@@ -163,16 +153,10 @@ def eval : w.Ev → v.Ev := h.exists_eval.choose
 theorem continuous_eval : Continuous h.eval := h.exists_eval.choose_spec.1
 theorem measurable_eval : Measurable h.eval := h.continuous_eval.measurable
 theorem map_eval : w.law.map h.eval = v.law := h.exists_eval.choose_spec.2.1
-theorem eval_surjective : Function.Surjective h.eval := h.exists_eval.choose_spec.2.2.1
 
 theorem len_eval (ω : w.Ev) {X U} (hx : v.Local X) (hu : U ≤ X.full) :
     (h.eval ω).len U = ω.len (F.c.cut U) :=
   h.exists_eval.choose_spec.2.2.2 ω hx hu
-
-theorem len_eval_obj (ω : w.Ev) {X} (hx : v.Local X) :
-    (h.eval ω).len.obj X = ω.len.obj (F.c.ob X) := by
-  have hf : F.c.cut X.full = (F.c.ob X).full := Sheet.Map.PP.full X (Sheet.Map.Total.all X)
-  rw [LocLen.obj, h.len_eval ω hx le_rfl, hf, LocLen.obj]
 
 end Coh.Map.Places
 end OAI.NumberTheory.BSD.RADCOM

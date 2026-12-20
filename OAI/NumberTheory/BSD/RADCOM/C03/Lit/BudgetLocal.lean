@@ -120,33 +120,6 @@ lemma Pays.zero_of_neg (h : Pays a s) (neg : a.deg < 0) :
   rw [Bill.deg_smul, Bill.deg_add, mul_nonneg_iff_of_pos_left hd] at q
   linarith only [q,p,le]
 
-lemma Pays.sc_inv {x : ℕ → KB} (h : Pays a (scalar x)) (deg : a.deg ≤ 0) :
-    Pays (-a) (scalar x⁻¹) := by
-  apply pays_iff_raw.mpr
-  intro ε he
-  filter_upwards [pays_iff_raw.mp h ε he] with D h
-  obtain ⟨e,he0,p,k⟩ := h
-  simp only [mem_scalar, forall_eq, Pi.inv_apply] at k ⊢
-  by_cases hz : x D = 0
-  · exact ⟨e,he0,p,by simp [hz]⟩
-  refine ⟨_, sub_nonneg.mpr ((covers_iff hz).mp k), ?_, covers_principal.mono ?_⟩
-
-  · simpa using add_le_add (mul_nonpos_of_nonneg_of_nonpos (dsq_nonneg D) deg) p
-  · rw [Bill.principal_inv, smul_neg, sub_eq_add_neg, add_assoc (dsq D • a), neg_add_cancel_left]
-    simpa
-
-lemma Pays.inf (h : Pays a s) (k : Pays b s) : Pays (a ⊓ b) s := by
-  intro ε he
-  filter_upwards [h.pair k he] with D h
-  obtain ⟨e,he0,p,f,g⟩ := h
-  refine ⟨e,he0,p,fun x hx r v => ?_⟩
-  rw [Bill.smul_apply, Bill.add_apply, Bill.inf_apply]
-  rcases le_total (a v) (b v) with l|l
-  · rw [inf_eq_left.mpr l]
-    exact f x hx v
-  · rw [inf_eq_right.mpr l]
-    exact g x hx v
-
 lemma Paid.exists_over (h : Paid s) (g : Ground) :
     ∃ d : Bill, d.Over g ∧ 0 ≤ d ∧ Pays d s := by
   obtain ⟨a,h⟩ := h
@@ -159,9 +132,6 @@ lemma low_of_fixed (c : ℝ)
   intro ε he
   filter_upwards [h,(tendsto_dsq_mul he).eventually (eventually_ge_atTop c)] with D h le x hx
   exact (h x hx).trans (exp_le_exp.mpr (by rw [mul_add]; gcongr))
-
-lemma low_const (x : KB) : Low v 0 (fun _ => {x}) :=
-  low_of_fixed (Bill.principal x v) (by simpa using (covers_principal (x := x) v))
 
 lemma Low.same (h : Low v u s) (hs : Based g s) {w : Abs r} (eq : g.Same v w) :
     Low w u s := by

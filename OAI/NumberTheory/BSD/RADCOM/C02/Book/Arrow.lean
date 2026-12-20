@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Book.Enc
 import OAI.NumberTheory.BSD.RADCOM.C02.Book.Wire
@@ -151,10 +152,6 @@ lemma arrow_symm' (g : α ≃ β) : f.arrow e g.symm = (e.arrow f g).inv := by
   rwₒ [← Arr.id_comp (show _ = (e.arrow f g).src from b.tgt.trans a.src.symm),
     ← (e.arrow_iso' f g).inv_comp, Arr.comp_assoc, ← arrow_trans',
     Equiv.self_trans_symm, arrow_refl', Arr.comp_id]
-
-omit [BackAPI] in
-lemma label_prod (x : α) (y : β) :
-    (e.prod f).label (x,y) = Wire.zip rfl (e.label x, f.label y) := rfl
 
 omit [BackAPI] in
 lemma link_prod : (e.prod f).link = e.link * f.link := rfl

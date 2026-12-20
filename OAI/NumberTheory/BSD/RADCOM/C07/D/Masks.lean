@@ -61,10 +61,6 @@ theorem map_im_le (hm : MeasurableSet m) (hn : MeasurableSet n) :
     (f m).map (f n).im ≤ (f n).im := by
   rw [← im_comp, h.commute hm hn]; exact im_comp_le_im ..
 
-theorem map_ker_le (hm : MeasurableSet m) (hn : MeasurableSet n) :
-    (f m).map (f n).ker ≤ (f n).ker := by
-  rw [← h.im_compl hn]; exact h.map_im_le hm hn.compl
-
 theorem im_inter (hm : MeasurableSet m) (hn : MeasurableSet n) :
     (f (m ∩ n)).im = (f m).im ⊓ (f n).im := by
   rw [h.inter hm hn]
@@ -177,13 +173,6 @@ theorem len_ker_proj (hm : MeasurableSet m) :
   rw [mul_sub, ← hF.rk_slot B w, ← hF.len_proj B w hm, ← F.src_proj B w m,
     ← Arr.len_add_ker, add_sub_cancel_left]
 
-theorem len_sub_proj (hm : MeasurableSet m) (hn : MeasurableSet n) :
-    len (F.proj B w m - F.proj B w n) =
-      F.fam.ρ * F.intensity.m (B.profile.piece (m ∆ n)) :=
-  (congrArg len ((hF.masks B w).im_sub hm hn)).trans
-    (hF.len_proj B w (hm.symmDiff hn))
-
-
 theorem proj_strip :
     F.proj B w B.strip = (W.η.ob (F.fam.S B w)).id := by
   have hp : B.profile.piece B.strip = (B.profile : Profile G) := by
@@ -196,10 +185,6 @@ theorem proj_strip :
     rw [tgt_proj, hF.rk_slot, hF.len_proj B w B.measurableSet_strip, hp, Intensity.m_profile]
   apply (hep.cancel_iff (by wt) (by wt)).mp
   rwₒ [id_comp, ((hF.masks B w).proj B.measurableSet_strip).idem]
-
-theorem proj_strip_inter (hm : MeasurableSet m) :
-    F.proj B w (B.strip ∩ m) = F.proj B w m := by
-  rwₒ [hF.proj_inter B w B.measurableSet_strip hm, hF.proj_strip B w, id_comp]
 
 end Base
 end PhaseRF

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Push
@@ -69,13 +70,5 @@ theorem act_comp (i : g.Iso) (j : f.Iso) (h : f.tgt = g.src) (hx : x.host = f.sr
   apply NFlag.ext (by wt)
   intro t
   rwₒ [Iso.cut_act, Iso.cut_act, Iso.cut_act, map_comp]
-
-theorem Iso.act_inv_act (i : f.Iso) (hx : x.host = f.src) :
-    f.inv.act (f.act x) = x := by
-  rwₒ [← act_comp, i.inv_comp, act_id]
-
-theorem Iso.act_act_inv (i : f.Iso) (hx : x.host = f.tgt) :
-    f.act (f.inv.act x) = x := by
-  rwₒ [← act_comp, i.comp_inv, act_id]
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Arr

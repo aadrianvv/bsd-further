@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Grade.Square
 public import OAI.NumberTheory.EllipticRank.XTR.Grade.Pack
@@ -59,10 +60,6 @@ theorem dim : Scale.sum (fun i => (s.slice i).obj.dim) = V.dim := by
 
 theorem dim_down (A : V.Sub) : Scale.sum (fun i => ((s.slice i).down A).dim) = A.dim := by
   simp only [Sector.dim_down,s.sum_drop (fun T => (A ⊓ T).dim)]
-  simp
-
-theorem tr (X : V.Flag) : Scale.sum (fun i => ((s.slice i).see X).tr) = X.tr := by
-  simp only [Sector.tr_see,s.sum_drop X.moment]
   simp
 
 abbrev page : C.Obj := Πₕ i, (s.slice i).obj

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Shutter
@@ -18,8 +19,6 @@ abbrev crop (r : Aperture) (w h : ℝˢ) := {r with w,h}
 
 @[trop_unfold] def CanTrim (r : Aperture) (z : Station) (w h : ℝˢ) :=
   r.OK z ∧ 0 ≤ w ∧ w ≤ r.w ∧ 0 ≤ h ∧ h ≤ r.h
-
-@[legal] theorem legal_CanTrim : Legal (fun r => CanTrim r z) := by unfold CanTrim; legal
 
 theorem CanTrim.crop_ok (t : r.CanTrim z w h) : (r.crop w h).OK z := by
   unfold OK crop
@@ -56,8 +55,6 @@ def trim (r : Aperture) (z : Station) (w h : ℝˢ) :
     (r.panel z).epiDesc (((r.crop w h).panel z).comp (z.cut r.p r.w w)) (r.panel_surj z) t.descends
   else 0
 
-@[legal] theorem legal_trim : Legal (fun r => trim r z) := by unfold trim; legal
-
 theorem CanTrim.trim_panel (t : r.CanTrim z w h) :
     (r.trim z w h).comp (r.panel z) = ((r.crop w h).panel z).comp (z.cut r.p r.w w) := by
   rw [trim, dite_eq_left t]
@@ -67,16 +64,6 @@ theorem CanTrim.trim_surj (t : r.CanTrim z w h) : (r.trim z w h).Surjective := b
   apply epi_outer (f := r.panel z)
   rw [t.trim_panel]
   exact ((r.crop w h).panel_surj z).comp (cut_surj t.1.has t.width t.1.width (by trop))
-
-theorem CanTrim.trim_comp (t : r.CanTrim z w h) {w' h'}
-    (t' : (r.crop w h).CanTrim z w' h') :
-    ((r.crop w h).trim z w' h').comp (r.trim z w h) = r.trim z w' h' := by
-  have le : w' ≤ w := t'.2.2.1
-  have t0 : r.CanTrim z w' h' :=
-    ⟨t.1,t'.2.1,le.trans t.2.2.1,t'.2.2.2.1,t'.2.2.2.2.trans t.2.2.2.2⟩
-  apply cancel_epi (r.panel_surj z)
-  rw [t0.trim_panel, Hom.comp_assoc, t.trim_panel, ←Hom.comp_assoc, t'.trim_panel, Hom.comp_assoc,
-    ←z.cut_comp t.1.has t'.width t.width t.1.width (by trop) (by trop)]
 
 theorem CanTrim.trim_shutter (t : r.CanTrim z w h) (f : r.Fits z s) :
     (r.trim z w h).comp (r.shutter z s) = (r.crop w h).shutter z s := by

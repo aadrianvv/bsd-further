@@ -64,12 +64,6 @@ namespace HasBoundsOn
 variable [SupSet L] [InfSet L] (h : HasBoundsOn lo hi)
 include h
 
-theorem fanStable_sSup (hn : s.Nonempty) (hs : ∀ z ∈ s, FanStable lo hi a P z) :
-    FanStable lo hi a P (sSup s) :=
-  have hm : s ⊆ Icc lo hi := fun _ hx => (hs _ hx).mem
-  ⟨h.sSup_mem hn hm, fun hp =>
-    .of_lub hn (fun _ hx => (hs _ hx).splits hp) (h.lub hn hm)⟩
-
 variable [IsModularLattice L]
 
 theorem fanStable_sInf (hn : s.Nonempty) (hs : ∀ z ∈ s, FanStable lo hi a P z) :

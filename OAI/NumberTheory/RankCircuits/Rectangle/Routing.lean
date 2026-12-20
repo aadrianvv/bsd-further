@@ -67,10 +67,6 @@ theorem v_mono {x y} (hx : z.Width x) (hy : z.Width y) (h : x ≤ₐ[z.G.v] y) :
   rw [z.dim_V_mass hx,z.dim_V_mass hy]
   exact mul_le_mul_of_nonneg_left (by rtrop) z.unit_nonneg
 
-theorem v_eq {x y} (hx : z.Width x) (hy : z.Width y) (h : x =ₐ[z.G.v] y) :
-    z.v x = z.v y :=
-  le_antisymm (z.v_mono hx hy (by trop)) (z.v_mono hy hx (by trop))
-
 theorem vx_inc_inj {x y} (h : z.Pass x y 1) : (z.vx x y 1).Injective := by
   intro _ a b e
   induction a using Obj.El.ind; induction b using Obj.El.ind

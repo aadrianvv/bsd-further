@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lab.Bend
 
@@ -204,9 +205,6 @@ theorem Cal.bendZ (h : X.Whole p) (c : F.Cal X) : F.Cal (X.bend f) := by
 theorem Beam.bendZ (h : X.Whole p) (k : X'.Whole p) (b : F.Beam X X') :
     F.Beam (X.bend f) (X'.bend f.flip) := by
   obtain ⟨_,_,g,x,_,y⟩ := t.gentle h k; rw [x,y]; exact b.bend g
-
-theorem Span.bendZ (h : X.Whole p) (b : F.Span X) : F.Span (X.bend f) := by
-  obtain ⟨_,_,g,x,_,_⟩ := t.gentle h h; rw [x]; exact b.bend g
 
 end Bay
 end OAI.NumberTheory.RankCircuits.XTR.Lab

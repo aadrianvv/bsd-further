@@ -43,11 +43,6 @@ lemma between_epi (h : Set.Ico l' r' ⊆ Set.Ico l r) :
 lemma project_self : s.project v k 0 v.h = (s.full v k).id :=
   s.exit_self ..
 
-lemma project_comp (h : Set.Ico l r ⊆ Set.Ico 0 v.h)
-    (h' : Set.Ico l' r' ⊆ Set.Ico l r) :
-    s.between v k l r l' r' ⊚ s.project v k l r = s.project v k l' r' :=
-  s.between_comp v k h h'
-
 lemma project_epi (h : Set.Ico l r ⊆ Set.Ico 0 v.h) :
     (s.project v k l r).Epi :=
   s.between_epi v k h
@@ -83,9 +78,6 @@ lemma ancRetag_comp (t u v : I ↪ ℕ) :
   rwₒ [ten_comp_ten]
   exact Finset.ten_congr' (fun _ _ => s.retag_comp ..)
 
-lemma rk_anc (t : I ↪ ℕ) : (s.anc t).rk = 1 := by
-  simp [anc, s.rk_ten, s.rk_plug_anc]
-
 /-! ## Pin arrays -/
 
 section
@@ -96,21 +88,9 @@ lemma pinBetween_self (r : P.J → ℝ) :
   rw [pinBetween, pinWindows, id_ten]
   exact Finset.ten_congr' (fun _ _ => s.exit_self ..)
 
-lemma pinBetween_comp (hpos : ∀ j, 0 < r'' j) (h'' : r'' ≤ r') (h' : r' ≤ r) (h : r ≤ 1) :
-    s.pinBetween P c r' r'' ⊚ s.pinBetween P c r r' = s.pinBetween P c r r'' := by
-  unfold pinBetween
-  rwₒ [ten_comp_ten]
-  exact Finset.ten_congr' (fun j _ => s.exit_comp _
-    (.spr ((hpos j).trans_le (h'' j)) (h' j) (h j))
-    (.spr (hpos j) (h'' j) (h'.trans h j)))
-
 lemma pinProject_self :
     s.pinProject P c 1 = (s.plate P c).id :=
   s.pinBetween_self ..
-
-lemma pinProject_comp (hpos : ∀ j, 0 < r' j) (h' : r' ≤ r) (h : r ≤ 1) :
-    s.pinBetween P c r r' ⊚ s.pinProject P c r = s.pinProject P c r' :=
-  s.pinBetween_comp P c hpos h' h le_rfl
 
 variable (r r')
 
@@ -191,39 +171,9 @@ lemma trayWindowsRetag_self :
   rw [trayWindowsRetag, trayWindows, id_ten]
   exact Finset.ten_congr' (fun _ _ => s.retag_self ..)
 
-lemma trayWindowsRetag_comp (c) :
-    s.trayWindowsRetag (A.recolor c d) d' l r ⊚ s.trayWindowsRetag A d l r =
-      s.trayWindowsRetag A d' l r := by
-  unfold trayWindowsRetag
-  rw [ten_comp_ten]
-  · exact Finset.ten_congr' (fun _ _ => s.retag_comp ..)
-  intro i _
-  rw [src_retag, tgt_retag]
-  rfl
-
-lemma retag_trayBetween (c) :
-    s.trayWindowsRetag A d l' r' ⊚ s.trayBetween A l r l' r' =
-      s.trayBetween (A.recolor c d) l r l' r' ⊚ s.trayWindowsRetag A d l r := by
-  unfold trayWindowsRetag trayBetween between
-  rw [ten_comp_ten, ten_comp_ten]
-  · exact Finset.ten_congr' (fun _ _ => s.retag_exit ..)
-  · intro i _
-    rw [src_exit, tgt_retag]
-    rfl
-  · wt
-
 lemma trayRetag_self :
     s.trayRetag A A.ink = (s.tray A).id :=
   s.trayWindowsRetag_self A 0 (fun k => (A.ind k).h)
-
-lemma trayRetag_comp (c) :
-    s.trayRetag (A.recolor c d) d' ⊚ s.trayRetag A d = s.trayRetag A d' :=
-  s.trayWindowsRetag_comp A d d' 0 (fun k => (A.ind k).h) c
-
-lemma retag_trayProject (c) :
-    s.trayWindowsRetag A d l r ⊚ s.trayProject A l r =
-      s.trayProject (A.recolor c d) l r ⊚ s.trayRetag A d :=
-  s.retag_trayBetween A d 0 (fun k => (A.ind k).h) l r c
 
 lemma rk_trayWindows (hl : l ≤ r) (hb : ∀ k, r k-l k ≤ (A.ind k).b) :
     (s.trayWindows A l r).rk = ∏ k, (r k-l k) := by
@@ -244,25 +194,9 @@ variable (A : Atom I)
 lemma panelRetag_self : s.panelRetag A A.tint A.ink = (s.panel A).id := by
   rw [panelRetag, panel, s.plateRetag_self, s.trayRetag_self, id_mul]
 
-lemma panelRetag_comp (c d c' d') :
-    s.panelRetag (A.recolor c d) c' d' ⊚ s.panelRetag A c d = s.panelRetag A c' d' := by
-  unfold panelRetag
-  rw [← comp_mul_comp, s.trayRetag_comp]
-  · exact congrArg (· * _) (s.plateRetag_comp ..)
-  · rw [src_plateRetag, tgt_plateRetag]
-    rfl
-  · rw [src_trayRetag, tgt_trayRetag]
-    rfl
-
 lemma boardRetag_self (t) :
     s.boardRetag t t A A.tint A.ink = (s.board t A).id := by
   rw [boardRetag, board, s.ancRetag_self, s.panelRetag_self, id_mul]
-
-lemma boardRetag_comp (t t' t'' c d c' d') :
-    s.boardRetag t' t'' (A.recolor c d) c' d' ⊚ s.boardRetag t t' A c d =
-      s.boardRetag t t'' A c' d' := by
-  unfold boardRetag
-  rwₒ [← comp_mul_comp, s.ancRetag_comp, s.panelRetag_comp]
 
 end Kit
 end OAI.NumberTheory.BSD.RADCOM.C10

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.BundleDefs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
@@ -40,9 +41,5 @@ def spec (h : ℝ) (X : HMat ℕ → W.G.Cut) (u : HMat ℕ) : W.C.Cut :=
 
 /-- Window. -/
 def win (l r : ℝ) : Pen T W.C := (F.red v (r-l)).twist v r
-
-/-- Window specialization. -/
-def winSpec (l r : ℝ) (X : HMat ℕ → W.G.Cut) (u : HMat ℕ) : W.C.Cut :=
-  v.winSpec l r (F.obj u) (X u)
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

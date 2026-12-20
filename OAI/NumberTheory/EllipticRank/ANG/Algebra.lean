@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Path
@@ -75,8 +76,6 @@ namespace Colorful
 
 lemma start (h : Colorful x) : Typed (origin x) x :=
   Classical.epsilon_spec h
-
-lemma supp (h : Colorful x) : On Set.univ x := h.start.on_
 
 lemma map (h : Colorful x) (f : A → B) : Colorful (fun u => f (x u)) :=
   (h.start.map f).color

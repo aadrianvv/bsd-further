@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 /- Based on seed OAI.NumberTheory.RankCircuits.Rectangle.Rates, changed for OAI.NumberTheory.EllipticRank. -/
 module
@@ -77,12 +78,6 @@ theorem cost_bounds {m} (hm : z.Valid m) :
   refine (add_le_add (z.cost_sep_le hs hp) le_rfl).trans ?_
   rw [ ← Scale.res_add (by trop) (by trop)]
   exact le_of_eq (congrArg z.G.res (by ring))
-
-theorem mod_cost {m} (hm : z.Valid m) : z.d.Mod (z.cost s p m).val := by
-  obtain ⟨l,u⟩ := z.cost_bounds hs hp hm
-  rtrop
-
-
 
 end Factory
 end OAI.NumberTheory.RankCircuits.Square

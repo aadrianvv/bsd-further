@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Pages
 
@@ -44,9 +45,6 @@ def onDouble {plain} (z : Plates plain) (p : HPrime) {x} (U : (z.V x).Sub) :
 def onMiddle {plain} (z : Plates plain) (p : HPrime) {x} (U : (z.V x).Sub) :
     (z.Vy x p).Sub := (z.slice x p).image
       ((z.film x p).inc.preimage (z.onDouble p U))
-
-@[legal] theorem legal_onMiddle {plain} (z : Plates plain) :
-    Legal (@onMiddle plain z) := by unfold onMiddle onDouble; legal
 
 end Plates
 

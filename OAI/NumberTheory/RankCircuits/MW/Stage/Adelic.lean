@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Stage.Ship
@@ -34,7 +35,6 @@ theorem sv_mul {a b} (pa : S.Lite a) (pb : S.Lite b) :
   unfold sv
   rw [z.scalar_mul,z.ver_mul S.live pa.cheap pb.cheap]
 
-theorem sv_zero : S.sv 0 = 0 := by rw [sv,z.scalar_zero,z.ver_zero S.live]
 theorem sv_one : S.sv 1 = Hom.id _ := by rw [sv,z.scalar_one,z.ver_one S.live]
 
 open scoped Classical in

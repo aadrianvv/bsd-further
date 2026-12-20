@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Purse
 public import Mathlib.Order.Filter.Basic
@@ -138,12 +139,6 @@ instance : AddCommMonoid (Fog l A) where
 instance : IsOrderedAddMonoid (Fog l A) where
   add_le_add_left _ _ h _ :=
     of_add_mono (by simpa using h) le_rfl
-
-def embed (l : Filter ι) : (∀ i, A i) →+ Fog l A where
-  toFun := of l
-  map_zero' := rfl
-  map_add' := of_add l
-
 
 lemma of_sum (l : Filter ι) {J : Type*} (s : Finset J) (f : J → ∀ i, A i) :
     of l (fun i => ∑ j ∈ s, f j i) = ∑ j ∈ s, of l (f j) := by

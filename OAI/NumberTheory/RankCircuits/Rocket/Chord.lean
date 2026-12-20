@@ -28,11 +28,6 @@ lemma moreau (g : z.Relays L M) {x : z.Z.Pt} (p : x.Fits gS) :
   simpa [Loss.optimum,Loss.prox_diag,← Loss.envelope_eq]
     using g.optimum .unary (fun _ => x) (fun _ => p)
 
-lemma add (g : z.Relays L M) (f : z.Relays K N) :
-    z.Relays (L + K) (M + N) :=
-  ⟨fun p => Tracks.plus z.forward.le (g.value p) (f.value p),
-   fun y => add_le_add (g.project y) (f.project y)⟩
-
 lemma smul (g : z.Relays L M) {c : topS.R} {d : gS.R} (t : Tracks c d) :
     z.Relays (c • L) (d • M) where
   value p := Tracks.prod z.forward.le (by rtrop [z.forward.le]) (g.value p)

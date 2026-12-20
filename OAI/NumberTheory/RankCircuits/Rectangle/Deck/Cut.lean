@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.Sign
@@ -25,8 +26,6 @@ lemma rim_anti {j k} (l : j ≤ k) : z.rim (p := p) k ≤ z.rim j :=
   z.raise_mono (z.wall_anti l le_rfl)
 lemma tailstock_rim (j) : z.tailstock (p := p) ≤ z.rim j :=
   z.raise_mono le_sup_right
-lemma rim_stock (j) : z.rim (p := p) j ≤ z.stock :=
-  z.raise_mono (z.wall_earth ..)
 
 end Boat
 

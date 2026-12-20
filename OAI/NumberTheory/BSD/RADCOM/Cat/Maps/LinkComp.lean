@@ -65,10 +65,6 @@ theorem comp_cut [F.PP] [G.PP] (U : C.Cut) :
     ← G.cut_map]
   rfl
 
-theorem comp_cmp (h' : l'.tgt = m'.src) (s : l.src = l'.src) :
-    (m.comp l).cmp (m'.comp l') = m.arr m' (l.cmp l') := by
-  rwₒ [← arr_id_cmp _ _ (src_comp h).symm, comp_arr, arr_id_cmp]
-
 end
 
 theorem comp_zero : (0 : G.Link).comp (0 : F.Link) = 0 :=
@@ -171,14 +167,8 @@ theorem arr (p' : l'.Seq m' n') (t : f :ₒ l.src ⟶ l'.src) :
     n.arr n' f = m.arr m' (l.arr l' f) := by
   rw [← p.comp, ← p'.comp, comp_arr p.mid p'.mid t]
 
-theorem cmp (p' : l'.Seq m' n') (s : l.src = l'.src) :
-    n.cmp n' = m.arr m' (l.cmp l') := by
-  rw [← p.comp, ← p'.comp, comp_cmp p.mid p'.mid s]
-
 theorem cut [F.PP] [G.PP] (U : C.Cut) :
     n.cut U = m.cut (l.cut U) := by rw [← p.comp, comp_cut p.mid]
-
-theorem uniq (p' : l.Seq m n') : n = n' := p.comp.symm.trans p'.comp
 
 theorem uniq_right (p' : l.Seq m' n) : m = m' := by
   apply ext (p.mid.symm.trans p'.mid)
@@ -191,21 +181,7 @@ theorem plus (p' : l'.Seq m' n') : (l ⊞ l').Seq (m ⊞ m') (n ⊞ n') := by
   refine ⟨by rw [tgt_plus, src_plus, p.mid, p'.mid], ?_⟩
   rw [comp_plus p.mid p'.mid, p.comp, p'.comp]
 
-theorem sub [F.PP] [G.PP] [C.Reg] [D.Reg] [E.Reg]
-    (d : (G.comp F).Dom (l.src.sub U)) :
-    (l.sub U).Seq (m.sub (l.cut U)) (n.sub U) :=
-  ⟨mid_sub p.mid d, by rw [← comp_sub p.mid d, p.comp]⟩
-
-theorem quot [F.PP] [G.PP] [C.Coker] [D.Coker] [E.Coker]
-    (d : (G.comp F).Dom (l.src.quot U)) :
-    (l.quot U).Seq (m.quot (l.cut U)) (n.quot U) :=
-  ⟨mid_quot p.mid d, by rw [← comp_quot p.mid d, p.comp]⟩
-
 variable [C.Tensor] [D.Tensor] [E.Tensor]
-
-theorem tag [C.Tag] [D.Tag] [E.Tag] (r : ℝ) :
-    (l.tag r).Seq (m.tag r) (n.tag r) :=
-  ⟨by rw [tgt_tag, src_tag, p.mid], by rw [comp_tag p.mid, p.comp]⟩
 
 theorem mul [F.Sym] [G.Sym] (p' : l'.Seq m' n') :
     (l * l').Seq (m * m') (n * n') :=
@@ -236,14 +212,6 @@ theorem seq_factor (h : n.src = l.src) : l.Seq (n.factor l) n := by
   apply seq_of _ h
   · rwₒ [factor, iso_linkOf, comp_assoc, Iso.inv_comp, comp_id]
   · rwₒ [factor, src_linkOf]
-
-@[wt] theorem src_factor (h : n.src = l.src) : (n.factor l).src = l.tgt :=
-  (seq_factor h).mid.symm
-@[wt] theorem tgt_factor (h : n.src = l.src) : (n.factor l).tgt = n.tgt :=
-  (seq_factor h).tgt.symm
-
-theorem Seq.factor (p : l.Seq m n) : n.factor l = m :=
-  (seq_factor p.src).uniq_right p
 
 end Link
 

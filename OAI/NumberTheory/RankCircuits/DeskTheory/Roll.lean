@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Shot
@@ -332,14 +333,6 @@ lemma Scaled.fees (h : Scaled x y r) (T : Config S K α) (f : Fees K) :
 lemma Stock.scale (hx : x.Stock) (hT : T.Good) (hr : 0 ≤ r) :
     x.price .cold (scale r T) = r * x.price .cold T :=
   (hx.hom.scaled hr).cold hr hx.roll hx.roll hT
-
-lemma Stock.expansion (hx : x.Stock) (v : Flavor K)
-    {r t : ℝ} (hr : 0 ≤ r) (ht : r ≤ t) (hT : T.Good) :
-    x.price v (Config.scale t T) ≤
-      x.price v (Config.scale r T) + (t-r) * x.price .cold T := by
-  have hh := sub_nonneg.mpr ht
-  simpa only [add_sub_cancel, hx.scale hT hh]
-    using hx.price_push v (hT.scale hr) (hT.scale hh) (Push.along T hr hh)
 
 end Reel
 

@@ -142,14 +142,6 @@ end Specializes
 
 omit [W.Strict]
 
-@[simp, wt] theorem src_winShadow (v : W.Place) (l u A B f) :
-    (v.winShadow l u A B f).src = v.win l u A := by
-  unfold winShadow win; wt
-
-@[simp, wt] theorem tgt_winShadow (v : W.Place) (l u A B f) :
-    (v.winShadow l u A B f).tgt = v.win l u B := by
-  unfold winShadow win; wt
-
 end Place
 
 variable {ι : Sort*} {W : Coh} {vs : ι → W.Place}
@@ -207,13 +199,6 @@ theorem inv (s : W.SpecIso vs A B f) (e : ∀ i, (vs i).Extended) :
   exact fun i _ p => ⟨_, (s.specializes i p).inv (e i) s.iso (s.shadow_iso i p),
     (s.shadow_iso i p).inv⟩
 
-theorem plus (s : W.SpecIso vs A B f) (t : W.SpecIso vs C D g)
-    (e : ∀ i, (vs i).Extended) :
-    W.SpecIso vs (A ⊞ C) (B ⊞ D) (f ⊞ g) := by
-  apply of_specializes (by wt) (by wt) (by wt) (s.iso.plus t.iso)
-  exact fun i _ p => ⟨_, (s.specializes i p).plus (t.specializes i p) (e i),
-    (s.shadow_iso i p).plus (t.shadow_iso i p)⟩
-
 theorem mul (s : W.SpecIso vs A B f) (t : W.SpecIso vs C D g)
     (e : ∀ i, (vs i).Extended) :
     W.SpecIso vs (A * C) (B * D) (f * g) := by
@@ -226,12 +211,6 @@ theorem spec_map (s : W.SpecIso vs A B f) (i : ι) (e : (vs i).Extended)
     (vs i).spec h B (f.map X) =
       ((vs i).shadow h A B f).map ((vs i).spec h A X) :=
   (s.specializes i p).spec_map_of_mono e (s.shadow_iso i p).mono hx
-
-theorem spec_comap (s : W.SpecIso vs A B f) (i : ι) (e : (vs i).Extended)
-    {h} (p : 0 ≤ h) {Y : W.G.Cut} (hy : Y ≤ (W.η.ob B).full) :
-    (vs i).spec h A (f.comap Y) =
-      ((vs i).shadow h A B f).comap ((vs i).spec h B Y) :=
-  (s.specializes i p).spec_comap_of_epi e (s.shadow_iso i p).epi hy
 
 theorem shadow_comp (t : W.SpecIso vs B C g) (s : W.SpecIso vs A B f)
     (i : ι) (e : (vs i).Extended) {h} (p : 0 ≤ h) :
@@ -260,14 +239,5 @@ theorem Place.Specializes.push {f'} (s : v.Specializes h A B f f')
     wt
   · rw [← F.c.ob_plusT, ← F.g.cut_graphT, ← F.c.cut_graphT,
       ← m.spec s.nonneg (m.left.dom_graph s.left s.right s.on).toHost, s.graph]
-
-theorem SpecIso.push (s : W.SpecIso vs A B f)
-    {ws : ι → V.Place} (m : ∀ i, F.SpecPlaces (vs i) (ws i)) :
-    V.SpecIso ws (F.c.ob A) (F.c.ob B) (F.g.arr f) := by
-  apply of_specializes (F.bundle s.left) (F.bundle s.right) _ (F.g.iso_arrT s.iso)
-  · exact fun i _ p => ⟨_, (s.specializes i p).push (m i),
-      F.c.iso_arrT (s.shadow_iso i p)⟩
-  · rw [F.eta_ob, F.eta_ob]
-    wt
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

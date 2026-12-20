@@ -139,13 +139,6 @@ lemma comp {κ : Type*} {g : κ → ι} {m : Filter κ}
     (h : W.Cheap A l x) (hg : Tendsto g m l) :
     W.Cheap A m (fun i => x (g i)) := h.tendsto.comp hg
 
-lemma of_dist (h : W.Cheap A l x) (a : W.Neutral A)
-    (hd : Tendsto (fun i => dist (x i) (y i)) l (𝓝 0)) :
-    W.Cheap A l y := by
-  refine squeeze_zero (fun _ => a.chargeDist_nonneg _)
-    (fun i => a.chargeDist_triangle (y i) (x i)) ?_
-  simpa only [dist_comm (y _) (x _), zero_add] using hd.add h.tendsto
-
 lemma approx [W.Metric] (h : W.Cheap A l x) (a : W.Neutral A) :
     ∃ y : ι → W.G.Cut, (∀ i, W.Reg A (y i)) ∧
       Tendsto (fun i => dist (x i) (y i)) l (𝓝 0) ∧

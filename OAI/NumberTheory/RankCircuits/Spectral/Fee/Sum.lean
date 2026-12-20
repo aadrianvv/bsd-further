@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -48,11 +49,6 @@ lemma rsum_apply {f : I → Loss V} (h : Legal f) (X : V.Pt) :
   · intro K u x hx
     simp only [congrFun e]
     rich
-
-lemma rsum_zero : rsum (fun _ : I => (0 : Loss V)) = 0 := by
-  ext
-  rw [rsum_apply (by legal),zero_apply]
-  focus_sum; exact fun _ => rfl
 
 lemma rsum_add {f g : I → Loss V} (hf : Legal f) (hg : Legal g) :
     rsum (fun i => f i + g i) = rsum f + rsum g := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Map
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Products
@@ -151,8 +152,6 @@ lemma toH0_bijective : Bijective L.toH0 :=
 def equivH0 : L.sects ≃ₗ[A] L.H 0 :=
   LinearEquiv.ofBijective _ L.toH0_bijective
 
-lemma equivH0_apply (s : L.sects) : L.equivH0 s = L.toH0 s := rfl
-
 lemma Hpull_toH0 [Y.Admissible] (u : Y ⟶ X) (s : L.sects) :
     L.Hpull u 0 (L.toH0 s) = (L.pull u).toH0 (L.Γpull u s) :=
   L.bundle.Hpull_toH0 u (L.sectsEquiv s)
@@ -161,27 +160,10 @@ lemma Hbase_toH0 (φ : A →+* B) (s : L.sects) :
     L.Hbase φ 0 (L.toH0 s) = (L.base φ).toH0 (L.Γbase φ s) :=
   L.bundle.Hbase_toH0 φ (L.sectsEquiv s)
 
-lemma isBC_Hbase_zero_iff (φ : A →+* B) :
-    IsBC (L.Hbase φ 0) ↔ IsBC (L.Γbase φ) := by
-  refine ⟨fun h => h.square L.equivH0.symm.toLinearMap (L.base φ).equivH0.symm.toLinearMap
-      ?_ L.equivH0.symm.bijective (L.base φ).equivH0.symm.bijective,
-    fun h => h.square L.toH0 (L.base φ).toH0 (fun s => (L.Hbase_toH0 φ s).symm)
-      L.toH0_bijective (L.base φ).toH0_bijective⟩
-  intro x; obtain ⟨s,rfl⟩ := L.equivH0.surjective x
-  simp only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
-  rw [equivH0_apply,Hbase_toH0,← equivH0_apply,LinearEquiv.symm_apply_apply]
-
 variable {L}
 
 lemma GoodBaseChange.finite_sects (h : L.GoodBaseChange) : Module.Finite A L.sects :=
   (Module.Finite.equiv_iff L.equivH0).mpr (h.finite _)
-
-lemma GoodBaseChange.projective_sects (h : L.GoodBaseChange) : Module.Projective A L.sects :=
-  have := h.projective 0
-  Module.Projective.of_equiv L.equivH0.symm
-
-lemma GoodBaseChange.bc_sects (h : L.GoodBaseChange) (φ : A →+* B) : IsBC (L.Γbase φ) :=
-  (L.isBC_Hbase_zero_iff φ).mp (h.bc φ _)
 
 end Line
 end OAI.NumberTheory.BSD.RADCOM.AG

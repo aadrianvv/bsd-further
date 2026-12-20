@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.HMat
@@ -24,22 +25,11 @@ theorem mono (hg : C.Good g)
     (h : ∀ᶠ i in (l : Filter ℕ), ∀ a, |f i a| ≤ g i a) : C.Good f :=
   C.good_mono hg (h.mono fun _ h a ↦ (h a).trans (le_abs_self _))
 
-theorem congr (hf : C.Good f)
-    (h : ∀ᶠ i in (l : Filter ℕ), ∀ a, f i a = g i a) : C.Good g :=
-  C.good_mono hf (h.mono fun _ h a ↦ by rw [h a])
-
 theorem add (hf : C.Good f) (hg : C.Good g) :
     C.Good (fun i a ↦ f i a + g i a) := C.good_add hf hg
 
 protected theorem abs (hf : C.Good f) : C.Good (fun i a ↦ |f i a|) :=
   C.good_mono hf (Eventually.of_forall fun _ _ ↦ by simp)
-
-theorem neg (hf : C.Good f) : C.Good (fun i a ↦ -f i a) :=
-  C.good_mono hf (Eventually.of_forall fun _ _ ↦ by simp)
-
-theorem sub (hf : C.Good f) (hg : C.Good g) :
-    C.Good (fun i a ↦ f i a - g i a) := by
-  simpa only [sub_eq_add_neg] using hf.add hg.neg
 
 theorem sum {ι : Type*} (s : Finset ι) {F : ι → View D}
     (h : ∀ j ∈ s, C.Good (F j)) : C.Good (fun i a ↦ ∑ j ∈ s, F j i a) := by
@@ -64,12 +54,6 @@ theorem tends (hf : C.Good f) (x) :
 theorem eq (hf : C.Good f) (x) {r : ℝ}
     (h : Tendsto (fun k ↦ f (C.index k) (C.draw k)) (C.u x) (𝓝 r)) :
     C.lim f x = r := tendsto_nhds_unique (hf.tends x) h
-
-theorem lim_le (hf : C.Good f) (hg : C.Good g)
-    (h : ∀ᶠ i in (l : Filter ℕ), ∀ a, f i a ≤ g i a) (x) :
-    C.lim f x ≤ C.lim g x :=
-  le_of_tendsto_of_tendsto
-    (hf.tends x) (hg.tends x) (((C.index_tendsto x).eventually h).mono fun _ hk ↦ hk _)
 
 theorem measurable (hf : C.Good f) : Measurable (C.lim f) := C.measurable hf
 
@@ -97,11 +81,6 @@ theorem good_comp (hg : Lift C g g') {f : HMat ℕ → ℝ} (hf : Pleasant f) :
   obtain ⟨B,j,_,h⟩ := hf.growth
   exact ((hg.good j).const_mul B).mono (Eventually.of_forall fun i a ↦ by
     simpa using h (g i a))
-
-theorem lim_comp (hg : Lift C g g') {f : HMat ℕ → ℝ} (hf : Pleasant f)
-    (hc : Continuous f) (x) :
-    C.lim (fun i a ↦ f (g i a)) x = f (g' x) :=
-  (hg.good_comp hf).eq x ((hc.tendsto _).comp (hg.tendsto x))
 
 theorem tends_avg (hg : Lift C g g') {f : HMat ℕ → ℝ} (hf : Pleasant f)
     (hc : Continuous f) :

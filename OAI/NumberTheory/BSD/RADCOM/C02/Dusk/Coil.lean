@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.W.Depth
 
@@ -134,13 +135,6 @@ lemma Prec.prev (hx : Prec p L (k+1) c x) : Prec p L k c x := by
   induction k generalizing c x with
   | zero => trivial
   | succ k ih => exact ⟨hx.1,ih hx.2⟩
-
-lemma Prec.mono (h : ∀ a b x, a ≤ b → L b x → L a x)
-    (hx : Prec p L k c x) {d} (hd : d ≤ c) : Prec p L k d x := by
-  induction k generalizing c d x with
-  | zero => trivial
-  | succ k ih => exact ⟨h _ _ _ hd hx.1,ih hx.2 (mul_le_mul_of_nonneg_left hd (by positivity))⟩
-
 
 variable (p) in
 lemma Layers.prec (h : Layers L) (k : ℕ) : Layers (Prec p L k) := by

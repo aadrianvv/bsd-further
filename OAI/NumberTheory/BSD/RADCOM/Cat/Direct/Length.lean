@@ -109,12 +109,6 @@ lemma _root_.Finset.SupIndep.gap_sup (h : s.SupIndep U)
   unfold gap
   rw [h.sup_inf_sup ha hb, (h.mono ha).len_sup, hab.len_sup, Finset.sum_sub_distrib]
 
-lemma _root_.Finset.SupIndep.d1_sup (h : s.SupIndep U)
-    (ha : ∀ i ∈ s, A i ≤ U i) (hb : ∀ i ∈ s, B i ≤ U i) :
-    d1 (s.sup A) (s.sup B) = ∑ i ∈ s, d1 (A i) (B i) := by
-  unfold d1
-  rw [h.gap_sup ha hb, h.gap_sup hb ha, Finset.sum_add_distrib]
-
 lemma _root_.Finset.len_sup_le (s : Finset ι) (U : ι → C.Cut) :
     len (s.sup U) ≤ ∑ i ∈ s, len (U i) :=
   Finset.len_sup_le_of_bot (Length.charge C).zero s U
@@ -138,11 +132,6 @@ lemma gap_sup (h : Direct X U)
     (ha : ∀ i, A i ≤ U i) (hb : ∀ i, B i ≤ U i) :
     gap (univ.sup A) (univ.sup B) = ∑ i, gap (A i) (B i) :=
   h.indep.gap_sup (fun i _ => ha i) (fun i _ => hb i)
-
-lemma d1_sup (h : Direct X U)
-    (ha : ∀ i, A i ≤ U i) (hb : ∀ i, B i ≤ U i) :
-    d1 (univ.sup A) (univ.sup B) = ∑ i, d1 (A i) (B i) :=
-  h.indep.d1_sup (fun i _ => ha i) (fun i _ => hb i)
 
 variable [C.Ranked]
 

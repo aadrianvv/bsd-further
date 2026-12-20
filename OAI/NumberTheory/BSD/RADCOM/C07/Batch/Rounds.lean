@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Engine
 
@@ -136,9 +137,6 @@ theorem Active.subset (h : Active L D ready) {D'} (hs : D' ⊆ D) (hn : D'.Nonem
 
 theorem Active.one (h : Active L D ready) {t} (ht : t ∈ D) : Active L {t} ready :=
   h.subset (Finset.singleton_subset_iff.mpr ht) (Finset.singleton_nonempty _)
-
-theorem Active.game (h : Active L D ready) {t} (ht : t ∈ D) : L.Game ready t :=
-  ⟨h.ready, h.plays.each ht⟩
 
 theorem active_one {t} (ht : L.Game ready t) : Active L {t} ready :=
   ⟨ht.ready, .singleton ht.eye, Finset.singleton_nonempty _⟩

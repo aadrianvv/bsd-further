@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Cast
@@ -23,9 +24,6 @@ variable {α β : Type}
 /-- Signal rate inside a station. -/
 def value (E : Env) (x : Station E.C α) (g : α → β) :=
   x.reel.H g * (E.D / E.Z)
-
-lemma value_nn (E : Env) (x : Station E.C α) (g : α → β) : 0 ≤ E.value x g :=
-  mul_nonneg (x.ready.roll.H_nonneg _) (div_nonneg E.D_pos.le E.Z_pos.le)
 
 attribute [local instance] Kit.flow_laws
 
@@ -63,31 +61,6 @@ variable {τ : E.Trace} {X : Exact E.Ω}
 
 lemma Coin.value_le (h : τ.Coin X f x) (g : α → β) :
     E.value x g ≤ τ.H X (g ∘ f) := h.H_le g
-
-lemma Coin.post (h : τ.Coin X f x) (ry : y.Ready) (s : x.reel.Scripted y g)
-    (ht : ry.ht ≤ x.ready.ht)
-    (low : τ.H X (g ∘ f) ≤ E.rate ry.box) :
-    τ.Coin X (g ∘ f) ry.box := by
-  have b (T : Exact β) : E.tariff y T ≤ τ.p (X.stamp 0 + T.pull (g ∘ f)) := by
-    rw [← Test.pull_pull]
-    apply le_trans _ (h.bound (T.pull g))
-
-    rw [tariff,tariff,Test.pull_dil,manifest_pull]
-    exact div_le_div_of_nonneg_right (scripted_price ry s (good_manifest _ _ _)) E.Z_pos.le
-  refine ⟨h.frame,h.live.map _,le_antisymm ?_ low,b,?_,?_⟩
-  · change y.H id * _ ≤ _
-    rw [← tariff_tap ry.toStock]
-    exact b (.exact 1 id)
-  · intro z r l T
-    have p := h.joint z r l (T.pull (Prod.map g id))
-    rw [Test.pull_pull] at p
-    refine le_trans ?_ p
-    rw [tariff,tariff,Test.pull_dil,manifest_pull]
-    exact div_le_div_of_nonneg_right
-      (s.cold x.ready.toStock ry.toStock (Kit.rig_ready z).toStock
-        (good_manifest _ _ _)) E.Z_pos.le
-  · exact fun S => le_trans (add_le_add
-      (div_le_div_of_nonneg_right ht E.Z_pos.le) le_rfl) (h.height S)
 
 end Trace
 end Env

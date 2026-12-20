@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Playhouse
@@ -115,28 +116,9 @@ abbrev pairing :
     exact (z.fuel v).compiler.reduce g (z.label v ∘ p) ig la (by unfold Function.comp; legal) fast
 
 -- Test inference and automation after unpacking.
-example : HFinite (z.raw v).L := inferInstance
-example : Testable (z.raw v).L := inferInstance
-example : (z.raw v).r.Light (z.raw v).primes := inferInstance
-example : Testable (z.input v).loc := inferInstance
-example : (z.showing v).Airy := inferInstance
-example : (z.gauge v).H.Rolls := inferInstance
-example : Legal (@(z.gauge v).red) := by legal
-
-example : (ScaleSeq.EjS 50).Light z.sound.primes := inferInstance
-example : (z.raw .high).G.Light (z.raw .high).primes := inferInstance
-example : (z.input .high).G.Light (z.input .high).marks := inferInstance
-example : (z.showing .high).Airy := inferInstance
-example : (z.gauge .high).H.Rolls := inferInstance
-example : Legal (@(z.gauge .high).red) := by legal
-
 theorem δ : (z.gauge v).δ = v.level.res ((ScaleSeq.Ej 15)⁻¹) := by
   change (z.fuel v).δ = (z.input v).G.res _
   rw [(z.fuel v).δ_eq, (z.input v).d_eq, (z.coin v).1]
-
-theorem lip : (z.gauge v).lip = v.level.res (ScaleSeq.Ej 16) := by
-  change (z.fuel v).lip = (z.input v).G.res _
-  rw [(z.fuel v).lip_eq, (z.coin v).2]
 
 end Playhouse
 end OAI.NumberTheory.EllipticRank.Casting

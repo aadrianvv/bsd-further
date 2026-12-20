@@ -44,9 +44,6 @@ theorem Has.exists_extend {A : Type*} [Nonempty A] {s : S}
 section Monoid
 variable [CommMonoid K] {T U : X → K}
 
-theorem Pure.congr (h : V.Pure T) (e : ∀ x, T x = U x) : V.Pure U :=
-  funext e ▸ h
-
 theorem pure_const (V : View S X) (c : K) : V.Pure (fun _ => c) :=
   ⟨∅, c, fun _ _ => 1, fun _ => has_const .., by simp⟩
 
@@ -84,11 +81,6 @@ theorem pure_prod {I : Type*} {s : Finset I} {T : I → X → K}
     simp only [Finset.prod_insert his]
     exact (h i (by simp)).mul (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
-theorem Pure.pow (h : V.Pure T) (n : ℕ) : V.Pure (fun x => T x ^ n) := by
-  induction n with
-  | zero => simpa using V.pure_const (1 : K)
-  | succ n ih => simpa only [pow_succ] using ih.mul h
-
 theorem Pure.mono (h : V.Pure T) {V' : View S X} (he : V ≤ V') : V'.Pure T := by
   obtain ⟨s, c, f, hf, e⟩ := h
   exact ⟨s, c, f, fun i => (hf i).mono he, e⟩
@@ -119,12 +111,6 @@ theorem Pure.tmul (h : V.Pure T) {U : Y → K} (k : W.Pure U) :
     (V.prod W).Pure (tmul T U) :=
   ((h.comap Prod.fst).mono le_sup_left).mul ((k.comap Prod.snd).mono le_sup_right)
 
-theorem Pure.hom {K' : Type} [CommMonoid K'] {F : Type*} [FunLike F K K'] [MonoidHomClass F K K']
-    (h : V.Pure T) (f : F) : V.Pure (fun x => f (T x)) := by
-  obtain ⟨s, c, g, hg, e⟩ := h
-  exact ⟨s, f c, fun i x => f (g i x), fun i => (hg i).comp f,
-    fun x => by simp only [e, map_mul, _root_.map_prod]⟩
-
 end Monoid
 
 /-- Equality between quantities computable locally in each component. -/
@@ -153,7 +139,3 @@ theorem pure_eq [CommMonoidWithZero K] [DecidableEq Y] (hs : W.Separates)
     simp only [one_mul, Finset.prod_boole, he]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.View
-
-namespace OAI.NumberTheory.Transcendence.Tensor.Layout
-
-end OAI.NumberTheory.Transcendence.Tensor.Layout

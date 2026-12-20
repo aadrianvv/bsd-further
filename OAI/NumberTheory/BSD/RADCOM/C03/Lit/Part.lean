@@ -65,13 +65,6 @@ lemma part_sup (A : W.C.Ob) (U V) :
     W.part S A (U ⊔ V) = W.part S A U ⊔ W.part S A V :=
   map_sup ..
 
-lemma part_finset_sup {ι : Type*} (A : W.C.Ob) (s : Finset ι) (U : ι → W.C.Cut) :
-    W.part S A (s.sup U) = s.sup (fun i => W.part S A (U i)) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert _ _ _ ih => simp [W.part_sup, ih]
-
 lemma inf_part (a : (W.place r).Local A) (U V) :
     U ⊓ W.part S A V = W.part S A (U ⊓ V) := by
   simp only [W.part_eq_inf S a, inf_assoc]
@@ -83,12 +76,6 @@ lemma part_inf_left (a : (W.place r).Local A) (U V) :
 lemma part_eq_self (a : (W.place r).Local A) :
     W.part S A U = U ↔ U ≤ (W.project S A).im := by
   rw [W.part_eq_inf S a, inf_eq_left]
-
-lemma part_eq_bot (a : (W.place r).Local A) (u : U ≤ A.full) :
-    W.part S A U = ⊥ ↔ U ≤ (W.project Sᶜ A).im := by
-  unfold part
-  rw [← W.ker_project S a]
-  constructor <;> intro <;> chase
 
 lemma part_le_iff (a : (W.place r).Local A) :
     W.part S A U ≤ V ↔ W.part S A U ≤ W.part S A V := by
@@ -168,28 +155,10 @@ lemma part_map (a : (W.place r).Local A) (b : (W.place r).Local B)
   unfold part
   rw [← map_comp, W.project_natural S a b hf, map_comp]
 
-lemma part_comap (a : (W.place r).Local A) (b : (W.place r).Local B)
-    (hf : f :ₒ A ⟶ B) (V) :
-    W.part S A (f.comap V) = f.comap (W.part S B V) ⊓ (W.project S A).im := by
-  rw [W.part_eq_inf S a, W.part_eq_inf S b]
-  chase [W.project_natural S a b hf]
-
-lemma comap_part (a : (W.place r).Local A) (b : (W.place r).Local B)
-    (hf : f :ₒ A ⟶ B) (V) :
-    f.comap (W.part S B V) = W.part S A (f.comap V) ⊔ f.ker := by
-  have := W.part_le S b V
-  unfold part at *
-  chase [W.project_natural S a b hf, W.project_idem b S]
-
 lemma project_plus (a : (W.place r).Local A) (b : (W.place r).Local B) :
     W.project S (A ⊞ B) = W.project S A ⊞ W.project S B := by
   chase [W.project_natural S (a.plus b) a (show A.fst B :ₒ _ ⟶ _ from by wt),
          W.project_natural S (a.plus b) b (show A.snd B :ₒ _ ⟶ _ from by wt)]
-
-lemma part_box (a : (W.place r).Local A) (b : (W.place r).Local B) (U V) :
-    W.part S (A ⊞ B) (A.box B U V) = A.box B (W.part S A U) (W.part S B V) := by
-  unfold part
-  rw [W.project_plus S a b, (W.project_on ..).map_plus_box (W.project_on ..)]
 
 lemma part_mul_left (a : (W.place r).Local A) (u : U ≤ A.full) (v : V ≤ B.full) :
     W.part S (A * B) (U * V) = W.part S A U * V := by
@@ -206,27 +175,7 @@ lemma project_mul_project (a : (W.place r).Local A) (b : (W.place r).Local B) :
   rwₒ [W.project_inf (a.mul_right B), W.project_left S a, W.project_right T b,
        ← comp_mul_comp, comp_id, id_comp]
 
-lemma part_mul_part (a : (W.place r).Local A) (b : (W.place r).Local B)
-    (u : U ≤ A.full) (v : V ≤ B.full) :
-    W.part S A U * W.part T B V = W.part (S ⊓ T) (A * B) (U * V) := by
-  unfold part
-  rwₒ [← W.project_mul_project S T a b, map_mul_cut]
-
 /-! ## Two more sector lemmas -/
-
-lemma part_glue_sector {F : NF} (a : (W.place r).Local A)
-    (U : Sector F r → W.C.Cut) (s : Sector F r) :
-    W.part s.zone A (Finset.univ.sup (fun t => W.part t.zone A (U t))) =
-    W.part s.zone A (U s) := by
-  rw [W.part_finset_sup]
-  apply le_antisymm
-  · refine Finset.sup_le fun t _ => ?_
-    by_cases h : s = t
-    · rw [h, W.part_idem _ a]
-    rw [W.part_part _ _ a, (AV.zone_disjoint h).eq_bot, W.part_zone_bot a]
-    exact bot_le
-  · nth_rw 1 [← W.part_idem s.zone a]
-    exact Finset.le_sup (f := fun t : Sector F r => W.part s.zone A (W.part t.zone A (U t))) (Finset.mem_univ s)
 
 lemma arr_ext_sector {g : W.C.Arr} (F : NF) (a : (W.place r).Local A)
     (hf : f :ₒ A ⟶ B) (hg : g :ₒ A ⟶ B)

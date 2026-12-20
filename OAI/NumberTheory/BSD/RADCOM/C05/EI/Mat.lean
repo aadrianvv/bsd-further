@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.SymMat
@@ -192,9 +193,6 @@ theorem dot_xy (A : Form v) (i : B) (x y : v i → ℝ) :
 
 theorem sq_dot (i : B) (x : v i → ℝ) (A : Form v) :
     (sq v i x).dot A = A.ev i x x := xy_dot _ _ _ _
-
-theorem dot_sq (A : Form v) (i : B) (x : v i → ℝ) :
-    A.dot (sq v i x) = A.ev i x x := dot_xy _ _ _ _
 
 theorem sq_nonneg (i : B) (x : v i → ℝ) : 0 ≤ sq v i x := by
   rw [sq_eq, nonneg_iff]

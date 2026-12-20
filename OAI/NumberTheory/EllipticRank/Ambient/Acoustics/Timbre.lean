@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Acoustics.Tape
@@ -24,9 +25,6 @@ def play (A : z.Col) : z.Chord r →+ z.Chord r where
   toFun x v := act A (x v)
   map_zero' := funext fun _ => map_zero _
   map_add' _ _ := funext fun _ => map_add _ _ _
-
-theorem play_zero (x : z.Chord r) : z.play 0 x = 0 :=
-  funext fun _ => funext fun _ => Matrix.zero_mulVec _
 
 theorem play_one [DecidableEq z.L] (x : z.Chord r) : z.play 1 x = x :=
   funext fun _ => funext fun _ => Matrix.one_mulVec _

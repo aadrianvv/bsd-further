@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -76,13 +77,6 @@ instance : Add (HMeasure I) := ⟨fun μ ν => ★(μ+ν)⟩
 @[simp] theorem mass_scale (a : ℝˢ) (μ : HMeasure I) :
     mass (scale a μ) = max a 0 * mass μ := by standardize; rfl
 
-theorem mass_sum [Testable J] [HFinite J] {μ : J → HMeasure I} (h : Legal μ) :
-    mass (sum μ) = hsum (fun j => mass (μ j)) := by
-  obtain ⟨u,rfl⟩ := h.internal; standardize; rfl
-
-theorem zero_eval (f : I → ℝˢ) : heval 0 f = 0 := by
-  unfold heval; generalize opackOn _ f = g; standardize; rfl
-
 @[simp] theorem supp_zero : supp (0 : HMeasure I) = ∅ := by
   standardize
   ext
@@ -146,29 +140,6 @@ instance (a : ℝˢ) (μ : HMeasure I) [SlimSupport μ] : SlimSupport (scale a �
     standardize with e
     exact_mod_cast Finset.card_le_card e
   trop only [this,(slim_iff μ).mp inferInstance]
-
-theorem slim_sum [Testable J] [HFinite J] {μ : J → HMeasure I} [∀ j, SlimSupport (μ j)]
-    (h : Legal μ) : SlimSupport (sum μ) := by
-  obtain ⟨u,rfl⟩ := h.internal
-  let B := opack (fun j => SupportObj (u j))
-  have eB : ∀ j, ieval B j = SupportObj (u j) := by unfold B; standardize; exact fun _ => rfl
-  have : ∀ j, Testable (ieval B j) := fun j => by rw [eB]; exact SlimSupport.test
-  have b := testable_card (ISigma B)
-  have e : ∀ i ∈ supp (sum u), ∃ j, i ∈ supp (u j) :=
-    fun i => (supp_sum (μ:=u) (by legal)).mp
-  have x : (HFinset.card (supp (sum u)) : ℝˢ) ≤ hcard (ISigma B) := by
-    unfold B
-    standardize with e
-    -- compare by injection
-    apply Nat.cast_le.mpr
-    have size (s : Finset I) : s.card = Nat.card s := by simp
-    rw [size]
-    choose f hf using e
-    apply Nat.card_le_card_of_injective
-      (fun i => ⟨f i.val i.property,i.val,hf i.val i.property⟩)
-    exact fun _ _ p => Subtype.ext (congrArg (fun v => v.2.val) p)
-  rw [slim_iff]
-  trop only [x,b]
 
 end HMeasure
 

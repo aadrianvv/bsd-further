@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Frame.KernelRank
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Projector
@@ -353,10 +354,6 @@ lemma Ent.im (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω) : G.Lifts Ω
   obtain ⟨_,ha,rfl⟩ := h
   exact (ha.im hf hg).lifts
 
-lemma Ent.ker (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω) : F.Lifts Ω f.ker := by
-  obtain ⟨_,ha,rfl⟩ := h
-  exact (ha.ker hf hg).lifts
-
 lemma Ent.r_le_quot (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω)
     (he : f.Epi) (hx : F.Flat Ω X) (hker : X 0 ≤ f.ker) (hu : Good Ω u) :
     G.r u ≤ (F.quot X).r u := by
@@ -365,12 +362,6 @@ lemma Ent.r_le_quot (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω)
     ← (ha.on hu).src, ← (ha.on hu).tgt,
     ← (a u).len_add_ker, ← Arr.len_im, (ha.epi hf hg he hu).im]
   exact add_le_add le_rfl (len_mono (hx.le_at (ha.ker hf hg) hf hu hker))
-
-lemma Ent.r_le (h : F.Ent Ω G f) (hf : F.Ready Ω) (hg : G.Ready Ω)
-    (hm : f.Mono) (hu : Good Ω u) : F.r u ≤ G.r u := by
-  obtain ⟨a,ha,rfl⟩ := h
-  rw [Frame.r, Frame.r, ← (ha.on hu).src, ← (ha.on hu).tgt]
-  exact (ha.mono_at hf hg hm hu).rk_le
 
 lemma Ent.into {H : Frame T C} {i : C.Arr}
     (h : F.Ent Ω G f) (hi : H.Ent Ω G i)

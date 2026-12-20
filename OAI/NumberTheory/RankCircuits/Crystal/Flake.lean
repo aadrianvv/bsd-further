@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Drizzle
 public import OAI.NumberTheory.RankCircuits.Freeze.Seam
@@ -24,14 +25,6 @@ open EC Freeze.Keys
       J.bow x.2 (j • J.drift i.frob (pr w)))))
 
 variable (i : Iris E) (h c : ℕˢ) (w : Hy Z) (m j : ℤˢ)
-
-lemma cross_facet (a b) : facet i h c w 1 j (ipair a b) =
-    (★[J := job E, d := bud i](crossRatio J h c i.frob d j w a b) : (field E).K) := by
-  standardize; simp [crossRatio,mul_assoc]
-
-lemma slope_facet (a b) : facet i h c w 0 1 (ipair a b) =
-    (★[J := job E, d := bud i](slopeRatio J h c i.frob d w b) : (field E).K) := by
-  standardize; simp [slopeRatio]
 
 omit i h c w m j in
 private lemma twist [PlaceAPI] {J : Job E} (r : Rain J)

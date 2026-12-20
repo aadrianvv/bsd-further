@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -41,9 +42,6 @@ lemma eye_sup (h : R ⊆[s] U) (k : S ⊆[s] V) : R ⊔ S ⊆[s] U ⊔ V :=
 lemma ee_inf (h : R ≡[s] U) (k : S ≡[s] V) : R ⊓ S ≡[s] U ⊓ V :=
   ⟨eye_inf h.1 k.1,eye_inf h.2 k.2⟩
 
-lemma ee_sup (h : R ≡[s] U) (k : S ≡[s] V) : R ⊔ S ≡[s] U ⊔ V :=
-  ⟨eye_sup h.1 k.1,eye_sup h.2 k.2⟩
-
 namespace Board
 variable (P : Board G)
 
@@ -82,8 +80,6 @@ variable {g : Scale} {A B K : X.Flag}
 lemma trans (h : Match g A B) (k : Match g B K) : Match g A K :=
   fun t => (h t).trans (k t)
 
-lemma push (h : Match g A B) {u : X ⟶ₕ Y} (e : u.Surjective) :
-    Match g (e.push A) (e.push B) := fun t => ee_image u (h t)
 end Match
 
 lemma Board.near (P : Board G) (s : P.Sized X) {A B : X.Flag}

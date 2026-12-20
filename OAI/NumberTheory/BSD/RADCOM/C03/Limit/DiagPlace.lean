@@ -34,19 +34,6 @@ theorem IsB.red (m : D.IsB a A) (p : L.Lines v w) (r : ∀ᶠ i in U, (F i).Plac
       simp only [Lines.p_red, mi, ri.reduce]
     · rw [Lines.q_red, m.tgt, (D.places p r).reduce]
 
-theorem IsB.win (m : D.IsB a A) (p : L.Lines v w) (r : ∀ᶠ i in U, (F i).Places z (v i))
-    {l u : ℝ} (e : l ≤ u) : D.IsT (p.win e a) (z.win l u A) where
-  tor := z.tor_win e A
-  src := by
-    filter_upwards [m.src,r] with i mi ri
-    simp only [Lines.src_win, mi, ri.win]
-  tgt := by rw [Lines.tgt_win, m.tgt, (D.places p r).win]
-  pres := by
-    refine ⟨_,_,z.winProj_on l u A, m.shift p r u, ?_, ?_⟩
-    · filter_upwards [m.src,r] with i mi ri
-      simp only [Lines.p_win, mi, ri.winProj]
-    · rw [Lines.q_win, m.tgt, (D.places p r).winProj]
-
 variable (D)
 
 theorem isT_red (p : L.Lines v w) (r : ∀ᶠ i in U, (F i).Places z (v i))
@@ -69,10 +56,6 @@ end Diag
 namespace Const
 variable {L : Ultra U (fun _ => Z) V} [L.BundleLaws] [L.FractionLaws]
     (D : L.Const) {A : Z.C.Ob}
-
-omit [L.FractionLaws] in
-theorem const_places (p : L.Lines (fun _ => z) w) : D.Places z w :=
-  D.places p (.of_forall fun _ => Coh.Map.places_id z)
 
 theorem const_isT_red (p : L.Lines (fun _ => z) w)
     {h : ℝ} (hh : 0 ≤ h) (ha : Z.Bundle A) :

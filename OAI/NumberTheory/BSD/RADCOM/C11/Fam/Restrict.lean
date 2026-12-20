@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Robust
 import OAI.NumberTheory.BSD.RADCOM.Cat.Factor
@@ -95,31 +96,6 @@ theorem exists_right (b : A →ₐ[k] W.End) (o : f :ₒ W ⟶ V) (m : f.Epi)
   }, o, ht⟩
 
 variable {a a' : A →ₐ[k] W.End} {b b' : A →ₐ[k] V.End}
-
-theorem rel (h : Intertwines a b f) (x) : Rel f (a x) (b x) := h.comm x
-
-theorem mono (h : Intertwines a b f) (i : Intertwines a' b f) (m : f.Mono) :
-    a = a' :=
-  AlgHom.ext fun x => (h.rel x).mono (i.rel x) h.on m
-
-theorem epi (h : Intertwines a b f) (i : Intertwines a b' f) (e : f.Epi) :
-    b = b' :=
-  AlgHom.ext fun x => (h.rel x).epi (i.rel x) h.on e
-
-theorem im (h : Intertwines a b f) (x) : (b x).arr.map f.im ≤ f.im := by
-  rw [← im_comp, ← h.comm]
-  exact im_comp_le_im ..
-
-theorem ker (h : Intertwines a b f) (x) : (a x).arr.map f.ker ≤ f.ker := by
-  have l : f.ker ≤ (a x).arr.src.full := by rw [(a x).on.src, ← h.on.src]; exact ker_le_full f
-  rw [map_le_iff_le_comap l, ← ker_comp (by simp [h.on.src]), h.comm]
-  exact ker_le_ker_comp ..
-
-theorem comp {Z : C.Ob} {c : A →ₐ[k] Z.End} {g : C.Arr}
-    (h : Intertwines b c g) (i : Intertwines a b f) :
-    Intertwines a c (g ⊚ f) where
-  on := h.on.comp i.on
-  comm x := by rw [comp_assoc, i.comm, ← comp_assoc, h.comm, comp_assoc]
 
 theorem stable_map {U : C.Cut} (h : Intertwines a b f)
     (s : ∀ x, (a x).arr.map U ≤ U) (x) :

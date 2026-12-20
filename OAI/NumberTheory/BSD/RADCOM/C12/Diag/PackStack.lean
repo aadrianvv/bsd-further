@@ -74,12 +74,6 @@ theorem sigma {κ : I → Type} [∀ i, Finite (κ i)]
   inc x := (h.inc _).comp ((k x.1).inc x.2)
   pr x := ((k x.1).pr x.2).comp (h.pr _)
 
-theorem prod {t : I → D.G.Stack J} {q : I → J → Pack F L}
-    {e : ∀ i, s.part i = (t i).total}
-    (h : Stable s p P) (k : ∀ i, Stable (t i) (q i) (p i)) :
-    Stable (s.prod t e) (fun x => q x.1 x.2) P :=
-  (h.sigma (e := e) k).reindex (Equiv.sigmaEquivProd _ _).symm
-
 theorem tensor (h : Stable s p P) (k : Stable t q Q) :
     Stable (s.tensor t) (fun x => p x.1 * q x.2) (P * Q) where
   total := (base_mul ..).trans (congrArg₂ _ h.total k.total)
@@ -137,31 +131,6 @@ theorem repart (h : Stable s p P) {q : I → Pack F L} {Y : I → D.G.Ob} {f : I
   part i := (k i).on.src.symm.trans (he i).src
   inc i := (h.inc i).comp (k i).graph
   pr i := (k i).inv.graph.comp (h.pr i)
-
-theorem mat (h : Stable s p P) (k : Stable t q Q) {f : J → I → D.G.Arr}
-    (hf : ∀ j i, (p i).Graph (q j) (f j i)) :
-    P.Graph Q (s.mat t f) := by
-  unfold Stack.mat
-  simp only [← h.total, ← k.part]
-  exact k.lift fun j => h.desc (hf j)
-
-theorem isom_diag {t : D.G.Stack I} {q : I → Pack F L}
-    (h : Stable s p P) (k : Stable t q Q) {f : I → D.G.Arr}
-    (hf : ∀ i, (p i).Isom (q i) (f i)) :
-    P.Isom Q (s.diag t f) := by
-  have hon i : f i :ₒ s.part i ⟶ t.part i := by
-    rw [← h.part, ← k.part]
-    exact (hf i).on
-  refine ⟨Tight.of_split_mono (h.diag k fun i => (hf i).graph)
-    (k.diag h fun i => (hf i).inv.graph) ?_, s.iso_diag t hon fun i => (hf i).iso⟩
-  have e i : (f i).inv ⊚ f i = (s.part i).id := by rw [(hf i).iso.inv_comp, (hon i).src]
-  rw [Stack.diag_comp_diag _ _ _ hon, funext e, Stack.diag_id, h.total]
-
-theorem compare {t : D.G.Stack I} (h : Stable s p P) (k : Stable t p Q) :
-    P.Isom Q (s.compare t) := by
-  refine h.isom_diag k fun i => ?_
-  rw [← h.part]
-  exact .id _
 
 end Stable
 

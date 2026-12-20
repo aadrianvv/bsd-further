@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Restrict
@@ -64,10 +65,6 @@ lemma dominated_of_bound [IsFiniteMeasure μ]
   exact ⟨_,integrable_const C,Eventually.of_forall (fun y x hx => hC x hx y)⟩
 
 variable [OpensMeasurableSpace Y]
-
-lemma Dominated.integrable (h : Dominated μ F) (x : X) : Integrable (F x) μ := by
-  obtain ⟨b,i,e⟩ := h.dom {x} isCompact_singleton
-  exact i.mono' (fiber_cont h.cont x).aestronglyMeasurable (e.mono (fun _ he => he x rfl))
 
 variable [SecondCountableTopology Y]
 

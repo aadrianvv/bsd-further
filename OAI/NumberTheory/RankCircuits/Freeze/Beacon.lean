@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -58,16 +59,6 @@ structure Beacon (T : Torch z) (Y : Dome z.E → (wharf z s).Pt) : Prop where
   paid (hs : z.main.Live s) : ∀ ⦃p : Dome z.E⦄, NS p →
     ∀ r, r ∣ masterN z.E → T.heat r ≼ 1 →
       (T.reef hs).Paid (Y p) r (Camp.main.G.res (chill + (20 * p.swap.charge) * T.heat r))
-
-theorem Beacon.single {T : Torch z} {Y : Dome z.E → (wharf z s).Pt}
-    (h : Beacon T Y) (i : Dot z.E) {t} (ht : Blue t) :
-    HCalibrated Y (std (Pi.single i 1))
-      (T.tide s (test T.c (spike (std i)) t)) := by
-  have k := h.calibrated (Pi.single i 1) (by simp) ht
-  have e : (fun j => (((Pi.single i 1 : Dot z.E → ℤ) j):ℝ)) = Pi.single i 1 := by
-    funext j
-    by_cases hj : j = i <;> simp [hj]
-  rwa [e,idir_spike] at k
 
 omit [PlaceAPI] in
 theorem charge_rate {E} {p : Dome E} (hp : NS p) : p.charge ≼ 1 ∧ 1 ≼ p.charge := by

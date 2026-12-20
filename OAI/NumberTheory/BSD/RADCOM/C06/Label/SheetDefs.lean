@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.ArrMetric
@@ -115,9 +116,6 @@ instance : Trans (Same (X := X) (Y := Y) (α := α)) (Same (Y := Z)) Same := ⟨
 lemma eq {M : Label X.End α} (h : L.Same M) : L = M := ext_proj' h.proj_eq
 
 lemma of_eq {M : Label X.End α} (h : L = M) : L.Same M := h ▸ refl _
-
-@[simp] lemma iff_eq {M : Label X.End α} : L.Same M ↔ L = M :=
-  ⟨eq, of_eq⟩
 
 lemma mk' (h : ∀ s, MeasurableSet s → L.proj s = M.proj s) : L.Same M := by
   have : X = Y := by simpa using congrArg Arr.src (h _ .univ)

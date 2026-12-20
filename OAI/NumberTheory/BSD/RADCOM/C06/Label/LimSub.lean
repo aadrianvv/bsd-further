@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.LimTensor
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkSub
@@ -111,16 +112,6 @@ theorem sub [∀ i, (C i).Reg] [D.Reg]
   filter_upwards [hs, h.src] with i hi he
   rw [he]
   exact hi.incl
-
-theorem quot [∀ i, (C i).Coker] [D.Coker]
-    (h : l.Lim L M) (hc : l.Cut u v) (hs : ∀ᶠ i in U, (L i).Stable (u i)) :
-    (l.quot u).Lim (fun i => (L i).quot (u i)) (M.quot v) := by
-  obtain rfl := h.tgt
-  obtain rfl := hc.eq
-  apply h.of_epi (Arr.proj l u) _ (h.stable hc hs).proj (Ob.epi_proj ..)
-  filter_upwards [hs, h.src] with i hi he
-  rw [he]
-  exact hi.proj
 
 end Lim
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

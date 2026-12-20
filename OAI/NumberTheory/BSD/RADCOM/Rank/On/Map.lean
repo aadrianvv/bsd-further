@@ -47,10 +47,6 @@ theorem dual :
     fun hx hy => h.sup (dual_mem_Icc hx) (dual_mem_Icc hy),
     fun hx hy => h.inf (dual_mem_Icc hx) (dual_mem_Icc hy)⟩
 
-theorem interval (hx : a ≤ x) (hy : y ≤ b) : LatMapOn x y (f x) (f y) f :=
-  have hs := Icc_subset_Icc hx hy
-  ⟨rfl,rfl,fun hx hy => h.inf (hs hx) (hs hy), fun hx hy => h.sup (hs hx) (hs hy)⟩
-
 theorem fmeet {s : Finset ι} {p : ι → α} (hx : x ∈ Icc a b) (hp : ∀ i ∈ s, p i ∈ Icc a b) :
     f (fmeet x s p) = fmeet (f x) s (fun i => f (p i)) :=
   map_fmeet_of_mem f (fun _ _ => h.inf) (fun _ _ => inf_mem_Icc) hx hp
@@ -64,14 +60,6 @@ theorem le_iff (hinj : InjOn f (Icc a b)) (hx : x ∈ Icc a b) (hy : y ∈ Icc a
   ⟨fun hxy => inf_eq_left.mp
     (hinj (inf_mem_Icc hx hy) hx ((h.inf hx hy).trans (inf_eq_left.mpr hxy))),
     h.mono hx hy⟩
-
-theorem pull (hs : IsValOn c d s) (hab : a ≤ b) : IsValOn a b (s ∘ f) where
-  le := hab
-  mono _ hx _ hy hxy := hs.mono (h.mem hx) (h.mem hy) (h.mono hx hy hxy)
-  val hx hy := by
-    simp only [Function.comp_apply]
-    rw [h.inf hx hy, h.sup hx hy]
-    exact hs.val (h.mem hx) (h.mem hy)
 
 end LatMapOn
 
@@ -101,11 +89,6 @@ theorem sub (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
   rw [← sub_sub_sub_cancel_right _ _ (s c), h.scale hx, h.scale hy, ← mul_sub,
     sub_sub_sub_cancel_right]
 
-theorem interval (hx : a ≤ x) (hy : y ≤ b) :
-    ScaleOn x y r (f x) (f y) s f k :=
-  ⟨h.toLatMapOn.interval hx hy, h.nonneg, fun hz =>
-    h.sub (Icc_subset_Icc hx hy hz) ⟨hx,hz.1.trans (hz.2.trans hy)⟩⟩
-
 theorem dual :
     ScaleOn (toDual b) (toDual a) (fun x => -r (ofDual x))
       (toDual d) (toDual c) (fun y => -s (ofDual y))
@@ -116,11 +99,6 @@ theorem dual :
     rw [neg_sub_neg, neg_sub_neg, ← h.hi]
     have hx' : ofDual x ∈ Icc a b := dual_mem_Icc hx
     exact h.sub (right_mem_Icc.mpr (hx'.1.trans hx'.2)) hx'
-
-theorem gap (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
-    rankGap s (f x) (f y) = k * rankGap r x y := by
-  rw [rankGap, ← h.inf hx hy]
-  exact h.sub hx (inf_mem_Icc hx hy)
 
 theorem dist (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
     rankDist s (f x) (f y) = k * rankDist r x y := by

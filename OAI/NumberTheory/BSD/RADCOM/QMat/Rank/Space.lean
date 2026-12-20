@@ -81,10 +81,6 @@ theorem RowLE.mul_eq_zero (h : A.RowLE B) {X : QMat κ δ} (he : B * X = 0) :
   obtain ⟨Z, rfl⟩ := h
   rw [mul_assoc, he, mul_zero]
 
-theorem RowLE.cols (h : A.RowLE B) {s} (hb : B.Cols s) : A.Cols s := by
-  obtain ⟨Z, rfl⟩ := h
-  exact hb.mul _
-
 @[simp] theorem rowLE_diagId {s} : A.RowLE (diagId s) ↔ A.Cols s := by
   rw [rowLE_iff_mul_rowProj, rowProj_diagId, mul_diagId_eq_self]
 
@@ -173,10 +169,6 @@ theorem ColLE.trans (h : A.ColLE B) (h' : B.ColLE C) : A.ColLE C := by
 theorem ColLE.mul_right (h : A.ColLE B) (X : QMat ι δ) : (A * X).ColLE B :=
   (mul_colLE A X).trans h
 
-theorem ColLE.mul_left (h : A.ColLE B) (X : QMat δ κ) : (X * A).ColLE (X * B) := by
-  obtain ⟨Y, rfl⟩ := h
-  exact ⟨Y, by rw [← mul_assoc]⟩
-
 theorem ColLE.adj (h : A.ColLE B) : A.adj.RowLE B.adj := by
   obtain ⟨X, rfl⟩ := h
   exact ⟨X.adj, by rw [adj_mul]⟩
@@ -187,25 +179,11 @@ theorem ColLE.add (h : A.ColLE B) (h' : A'.ColLE B) : (A + A').ColLE B := by
 theorem ColLE.sub (h : A.ColLE B) (h' : A'.ColLE B) : (A - A').ColLE B := by
   rw [colLE_iff_colProj_mul, mul_sub, h.colProj_mul, h'.colProj_mul]
 
-theorem ColLE.neg (h : A.ColLE B) : (-A).ColLE B := by
-  rw [colLE_iff_colProj_mul, mul_neg, h.colProj_mul]
-
-theorem ColLE.smul (h : A.ColLE B) (x : ℝ) : (x • A).ColLE B := by
-  rw [colLE_iff_colProj_mul, mul_smul, h.colProj_mul]
-
 @[simp] theorem zero_colLE (B : QMat κ η) : (0 : QMat κ ι).ColLE B := by
   rw [colLE_iff_colProj_mul, mul_zero]
 
-@[simp] theorem colLE_zero : A.ColLE (0 : QMat κ η) ↔ A = 0 := by
-  rw [colLE_iff_colProj_mul, colProj_zero, zero_mul, eq_comm]
-
 @[simp] theorem colLE_one [Finite κ] (A : QMat κ ι) : A.ColLE (1 : QMat κ κ) := by
   rw [colLE_iff_colProj_mul, colProj_one, one_mul]
-
-theorem ColLE.mul_eq (h : A.ColLE B) {X Y : QMat δ κ} (he : X * B = Y * B) :
-    X * A = Y * A := by
-  obtain ⟨Z, rfl⟩ := h
-  rw [← mul_assoc, ← mul_assoc, he]
 
 theorem ColLE.mul_eq_zero (h : A.ColLE B) {X : QMat δ κ} (he : X * B = 0) :
     X * A = 0 := by
@@ -277,9 +255,6 @@ variable {A : QMat ι κ} {B : QMat η κ}
 @[simp] theorem colLE_adj_adj : A.adj.ColLE B.adj ↔ A.RowLE B :=
   ⟨fun h => by simpa only [adj_adj] using h.adj, RowLE.adj⟩
 
-@[simp] theorem rowSpace_rowProj (A : QMat ι κ) : A.rowProj.rowSpace = A.rowSpace := by
-  rw [rowSpace_eq_iff_proj, rowProj_rowProj]
-
 theorem rowSpace_pinv (A : QMat ι κ) : A.pinv.rowSpace = A.adj.rowSpace := by
   rw [rowSpace_eq_iff_proj, rowProj_pinv, rowProj_adj]
 
@@ -291,14 +266,8 @@ theorem rowSpace_pinv (A : QMat ι κ) : A.pinv.rowSpace = A.adj.rowSpace := by
   rw [← rowSpace_zero (ι := ι), rowSpace_eq_iff]
   simp
 
-@[simp] theorem rowProj_eq_zero : A.rowProj = 0 ↔ A = 0 := by
-  rw [← rowSpace_eq_bot, rowSpace_rowProj, rowSpace_eq_bot]
-
 theorem IsFullCol.rowSpace_eq_top (h : A.IsFullCol) : A.rowSpace = ⊤ :=
   top_unique fun _ _ => rowLE_iff_mem.mp (h.rowLE _)
-
-@[simp] theorem rowSpace_one [Finite κ] : (1 : QMat κ κ).rowSpace = ⊤ :=
-  isFullCol_one.rowSpace_eq_top
 
 theorem RowLE.isFullCol (h : A.RowLE B) (hA : A.IsFullCol) : B.IsFullCol :=
   fun _ hx => hA _ (h.mul_eq_zero hx)
@@ -308,17 +277,6 @@ theorem RowLE.isFullCol (h : A.RowLE B) (hA : A.IsFullCol) : B.IsFullCol :=
   refine ext_row fun i => ?_
   have hi : (unitRow i).RowLE A := by rw [rowLE_iff_mem, h]; exact trivial
   rw [hi.mul_eq_zero hx, mul_zero]
-
-theorem rowSpace_mul (A : QMat ι κ) (X : QMat κ δ) :
-    (A * X).rowSpace = A.rowSpace.map X.rowMap := by
-  ext v
-  rw [mem_rowSpace, Submodule.mem_map]
-  constructor
-  · rintro ⟨x, rfl⟩
-    exact ⟨x * A, mem_rowSpace.mpr ⟨_, rfl⟩, by rw [rowMap_apply, mul_assoc]⟩
-  · rintro ⟨w, hw, rfl⟩
-    obtain ⟨x, rfl⟩ := mem_rowSpace.mp hw
-    exact ⟨x, by rw [rowMap_apply, mul_assoc]⟩
 
 theorem rowSpace_add_le (A B : QMat ι κ) :
     (A + B).rowSpace ≤ A.rowSpace ⊔ B.rowSpace := by
@@ -338,54 +296,17 @@ theorem rowSpace_add_le (A B : QMat ι κ) :
 @[simp] theorem rowLE_gram : A.RowLE (B.adj * B) ↔ A.RowLE B := by
   rw [rowLE_iff_space_le, rowSpace_gram, ← rowLE_iff_space_le]
 
-theorem rowSpace_mul_of_isFullCol {X : QMat δ ι} (h : X.IsFullCol) (A : QMat ι κ) :
-    (X * A).rowSpace = A.rowSpace := by
-  rw [rowSpace_mul, h.rowSpace_eq_top, Submodule.map_top]
-  rfl
-
-@[simp] theorem cols_rowProj {s} : A.rowProj.Cols s ↔ A.Cols s := by
-  rw [← rowLE_diagId, rowProj_rowLE, rowLE_diagId]
-
-@[simp] theorem rows_rowProj {s} : A.rowProj.Rows s ↔ A.Cols s := by
-  rw [← cols_adj, adj_rowProj, cols_rowProj]
-
-@[simp] theorem on_rowProj {s} : A.rowProj.On s ↔ A.Cols s := by simp [On]
-
-@[simp] theorem cols_pinv {s} : A.pinv.Cols s ↔ A.Rows s := by
-  rw [← rowLE_diagId, rowLE_iff_space_le, rowSpace_pinv,
-    ← rowLE_iff_space_le, rowLE_diagId, cols_adj]
-
 end
 
 section
 
 variable {A : QMat κ ι} {B : QMat κ η}
 
-@[simp] theorem rowLE_adj_adj : A.adj.RowLE B.adj ↔ A.ColLE B :=
-  ⟨fun h => by simpa only [adj_adj] using h.adj, ColLE.adj⟩
-
-@[simp] theorem colSpace_colProj (A : QMat κ ι) : A.colProj.colSpace = A.colSpace := by
-  rw [colSpace_eq_iff_proj, colProj_colProj]
-
 theorem colSpace_pinv (A : QMat κ ι) : A.pinv.colSpace = A.adj.colSpace := by
   rw [colSpace_eq_iff_proj, colProj_pinv, colProj_adj]
 
-@[simp] theorem colSpace_zero : (0 : QMat κ ι).colSpace = ⊥ := by
-  ext
-  rw [← colLE_iff_mem, colLE_zero, Submodule.mem_bot]
-
-@[simp] theorem colSpace_eq_bot : A.colSpace = ⊥ ↔ A = 0 := by
-  rw [← colSpace_zero (ι := ι), colSpace_eq_iff]
-  simp
-
-@[simp] theorem colProj_eq_zero : A.colProj = 0 ↔ A = 0 := by
-  rw [← colSpace_eq_bot, colSpace_colProj, colSpace_eq_bot]
-
 theorem IsFullRow.colSpace_eq_top (h : A.IsFullRow) : A.colSpace = ⊤ :=
   top_unique fun _ _ => colLE_iff_mem.mp (h.colLE _)
-
-@[simp] theorem colSpace_one [Finite κ] : (1 : QMat κ κ).colSpace = ⊤ :=
-  isFullRow_one.colSpace_eq_top
 
 theorem ColLE.isFullRow (h : A.ColLE B) (hA : A.IsFullRow) : B.IsFullRow :=
   fun _ hx => hA _ (h.mul_eq_zero hx)
@@ -396,17 +317,6 @@ theorem ColLE.isFullRow (h : A.ColLE B) (hA : A.IsFullRow) : B.IsFullRow :=
   have hi : (unitCol i).ColLE A := by rw [colLE_iff_mem, h]; exact trivial
   rw [hi.mul_eq_zero hx, zero_mul]
 
-theorem colSpace_mul (X : QMat δ κ) (A : QMat κ ι) :
-    (X * A).colSpace = A.colSpace.map X.colMap := by
-  ext v
-  rw [mem_colSpace, Submodule.mem_map]
-  constructor
-  · rintro ⟨x, rfl⟩
-    exact ⟨A * x, mem_colSpace.mpr ⟨_, rfl⟩, by rw [colMap_apply, ← mul_assoc]⟩
-  · rintro ⟨w, hw, rfl⟩
-    obtain ⟨x, rfl⟩ := mem_colSpace.mp hw
-    exact ⟨x, by rw [colMap_apply, ← mul_assoc]⟩
-
 @[simp] theorem colProj_gram (A : QMat κ ι) : (A * A.adj).colProj = A.colProj := by
   rw [colProj_eq_iff]
   refine ⟨mul_colLE .., A.pinv.adj, ?_⟩
@@ -415,37 +325,12 @@ theorem colSpace_mul (X : QMat δ κ) (A : QMat κ ι) :
 @[simp] theorem colSpace_gram (A : QMat κ ι) : (A * A.adj).colSpace = A.colSpace :=
   colSpace_eq_iff_proj.mpr (colProj_gram A)
 
-@[simp] theorem colLE_gram : A.ColLE (B * B.adj) ↔ A.ColLE B := by
-  rw [colLE_iff_space_le, colSpace_gram, ← colLE_iff_space_le]
-
-theorem colSpace_mul_of_isFullRow {X : QMat ι δ} (h : X.IsFullRow) (A : QMat κ ι) :
-    (A * X).colSpace = A.colSpace := by
-  rw [colSpace_mul, h.colSpace_eq_top, Submodule.map_top]
-  rfl
-
-@[simp] theorem rows_colProj {s} : A.colProj.Rows s ↔ A.Rows s := by
-  rw [← colLE_diagId, colProj_colLE, colLE_diagId]
-
-@[simp] theorem cols_colProj {s} : A.colProj.Cols s ↔ A.Rows s := by
-  rw [← rows_adj, adj_colProj, rows_colProj]
-
-@[simp] theorem on_colProj {s} : A.colProj.On s ↔ A.Rows s := by simp [On]
-
-@[simp] theorem rows_pinv {s} : A.pinv.Rows s ↔ A.Cols s := by
-  rw [← colLE_diagId, colLE_iff_space_le, colSpace_pinv,
-    ← colLE_iff_space_le, colLE_diagId, rows_adj]
-
 end
 
 
 section
 
 variable {A : QMat ι κ}
-
-@[simp] theorem on_pinv {X : QMat ι ι} {s} : X.pinv.On s ↔ X.On s := by simp [On, and_comm]
-
-@[simp] theorem pinv_eq_zero : A.pinv = 0 ↔ A = 0 := by
-  exact ⟨fun h => by rw [← pinv_pinv A, h, pinv_zero], fun h => by rw [h, pinv_zero]⟩
 
 theorem Rows.rowSpace_pick {s} (h : A.Rows s) : (pick s * A).rowSpace = A.rowSpace := by
   rw [rowSpace_eq_iff]
@@ -478,32 +363,13 @@ instance (A : QMat ι κ) : FiniteDimensional ℝ A.colSpace := by
   exact ⟨by rw [h, mul_smul, colProj_mul], by rw [h', mul_smul, rowProj_mul_pinv],
     by rw [h, adj_colProj], by rw [h', adj_rowProj]⟩
 
-@[simp] theorem pinv_neg (A : QMat ι κ) : (-A).pinv = -A.pinv := by
-  rw [← neg_one_smul ℝ A, pinv_smul, inv_neg_one, neg_one_smul]
-
 theorem rowProj_smul {x : ℝ} (hx : x ≠ 0) (A : QMat ι κ) :
     (x • A).rowProj = A.rowProj := by
   rw [rowProj, pinv_smul, smul_mul, mul_smul, inv_smul_smul₀ hx]; rfl
 
-theorem colProj_smul {x : ℝ} (hx : x ≠ 0) (A : QMat ι κ) :
-    (x • A).colProj = A.colProj := by
-  rw [colProj, pinv_smul, smul_mul, mul_smul, smul_inv_smul₀ hx]; rfl
-
 theorem rowSpace_smul {x : ℝ} (hx : x ≠ 0) (A : QMat ι κ) :
     (x • A).rowSpace = A.rowSpace :=
   rowSpace_eq_iff_proj.mpr (rowProj_smul hx _)
-
-@[simp] theorem rowProj_neg (A : QMat ι κ) : (-A).rowProj = A.rowProj := by
-  rw [← neg_one_smul ℝ, rowProj_smul (neg_ne_zero.mpr one_ne_zero)]
-
-@[simp] theorem rowSpace_neg (A : QMat ι κ) : (-A).rowSpace = A.rowSpace :=
-  rowSpace_eq_iff_proj.mpr (rowProj_neg _)
-
-@[simp] theorem colProj_neg (A : QMat ι κ) : (-A).colProj = A.colProj := by
-  rw [← neg_one_smul ℝ, colProj_smul (neg_ne_zero.mpr one_ne_zero)]
-
-@[simp] theorem colSpace_neg (A : QMat ι κ) : (-A).colSpace = A.colSpace :=
-  colSpace_eq_iff_proj.mpr (colProj_neg _)
 
 end
 

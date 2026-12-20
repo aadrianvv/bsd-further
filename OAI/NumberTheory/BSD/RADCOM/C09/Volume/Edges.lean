@@ -131,9 +131,6 @@ def submatrix (E : Edges ι M) (f : κ → ι) : Edges κ M where
 
 @[simp] lemma submatrix_id (E : Edges ι M) : E.submatrix id = E := rfl
 
-lemma submatrix_submatrix (E : Edges ι M) (f : κ → ι) (g : α → κ) :
-    (E.submatrix f).submatrix g = E.submatrix (f ∘ g) := rfl
-
 /-- Delete one vertex. -/
 def erase (E : Edges ι M) (i : ι) : Edges {j // j ≠ i} M := E.submatrix Subtype.val
 
@@ -247,14 +244,6 @@ lemma single_apply (i j : ι) (x : M) (a b : ι) :
 lemma single_star (i j : ι) (x : M) : single i j (star x) = single j i x := by
   ext
   grind [single_apply, star_star]
-
-@[simp] lemma single_zero (i j : ι) : single i j (0 : M) = 0 := by
-  ext; simp [single_apply]
-
-lemma single_add (i j : ι) (x y : M) :
-    single i j (x + y) = single i j x + single i j y := by
-  ext
-  grind [single_apply, add_apply]
 
 @[simp] lemma erase_single_left (i j : ι) (x : M) : (single i j x).erase i = 0 := by
   ext a b; simp [single_apply, a.2, b.2]

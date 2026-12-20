@@ -32,10 +32,6 @@ lemma hom_smul_comp (a : K) (g : Y.Hom Z) (f : X.Hom Y) :
     (a • g) ⊚ₜ f = a • (g ⊚ₜ f) :=
   Hom.ext (Arr.smul_comp ..)
 
-lemma hom_comp_smul (g : Y.Hom Z) (a : K) (f : X.Hom Y) :
-    g ⊚ₜ (a • f) = a • (g ⊚ₜ f) :=
-  Hom.ext (Arr.comp_smul ..)
-
 lemma smul_arr_map_le (a : K) (f : X.Hom Y) (U) :
     (a • f).arr.map U ≤ f.arr.map U := by
   rw [arr_smul, ← Arr.sca_comp a f.on.tgt, Arr.map_comp]
@@ -89,13 +85,6 @@ lemma Boost.le (h : s.Boost s' D f) (X) (t) : s'.valAt (f.arr.map X) t ≤ s.val
   · exact (h.off X ht).le
 
 variable [C.Length] [C.Complete]
-
-lemma Boost.map_le_via (h : s.Boost s' D f) (X) :
-    f.arr.map X ≤ s'.via D ⊥ :=
-  (via_iff (by wt)).mpr fun _ ht ↦ (h.on X ht).le
-
-lemma Boost.image (h : s.Boost s' D f) : f.arr.im = s'.via D ⊥ :=
-  le_antisymm (h.map_le_via _) h.via_le
 
 end SectCode
 

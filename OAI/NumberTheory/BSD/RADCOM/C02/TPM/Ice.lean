@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Geometry
@@ -43,8 +44,6 @@ lemma ofPrice_width {W : Finset S → ℝ} (q : Price W (trivAV K)) {s : Finset 
 
 lemma price_val (L : Layout S X) (T) : p.price.val L T = p.val L T := rfl
 
-lemma price_real (L : Layout S X) (T) : p.price.real L T = p.real L T := rfl
-
 lemma nonneg (L : Layout S X) (T) : 0 ≤ p.real L T := p.price.real_nonneg ..
 
 lemma atom (a : S) (T : X → K) : p.real (Layout.atom a X) T = 0 := by
@@ -56,10 +55,6 @@ lemma atom (a : S) (T : X → K) : p.real (Layout.atom a X) T = 0 := by
   rw [← WithBot.coe_eq_coe, ← p.val_eq_real _ h, ← price_val, p.price.val_atom a T x hm, hv,
     logBot_one, WithBot.coe_zero]
 
-lemma real_smul (L : Layout S X) (T) {c : K} (hc : c ≠ 0) :
-    p.real L (c • T) = p.real L T := by
-  simp [QPrice.real, p.val_smul, trivAV_eq_one hc]
-
 lemma dist_self (a : S) : p.dist a a = 0 := by
   simp [QPrice.dist_eq, p.width_singleton_na]
 
@@ -67,11 +62,6 @@ lemma radius (L : Layout I X) (T) (f : I → S) (z : S) :
     p.real (L.map f) T ≤ ∑ i ∈ L.finite_supp.toFinset,
       p.dist (f i) z * Real.log (Nat.card (L.Leg i)) := by
   simpa [Layout.map_const, atom] using (abs_le.mp (p.move L T f (fun _ => z))).2
-
-lemma radius_le (L : Layout I X) (T) (f : I → S) (z : S) {d : ℝ}
-    (h : ∀ i ∈ L.supp, p.dist (f i) z ≤ d) :
-    p.real (L.map f) T ≤ d * Real.log (Nat.card X) := by
-  simpa [Layout.map_const, atom] using (abs_le.mp (p.move_le L T f (fun _ => z) h)).2
 
 def Between (t : ℝ) (x y z : S) : Prop :=
   p.dist x z = t * p.dist x y ∧ p.dist z y = (1-t) * p.dist x y

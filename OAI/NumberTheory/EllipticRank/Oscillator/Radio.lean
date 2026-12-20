@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Packet
 
@@ -89,10 +90,6 @@ variable {E}
 
 @[internal] def duo (d : Dirt) (ω : Reel E) : Pod E := ★((d, ω))
 @[internal] def peel (b : Pod E) : Dirt ×ᵢ Reel E := ★(b)
-
-theorem hearPod_duo (p : HPerm (Packet E)) (d : Dirt) (ω : Reel E) :
-    hearPod p (duo d ω) = duo d (hear p ω) := by
-  standardize; rfl
 
 end Radio
 

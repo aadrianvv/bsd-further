@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.GroupCols
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.ColumnMaps
@@ -45,45 +46,6 @@ namespace Sheet
 
 variable {ι : Type*} [Finite ι]
 variable (J : ι → Type*) [∀ i, Finite (J i)]
-
-theorem Fil.Valid.bundle_groupCols {C : Sheet} {γ : Type} [Finite γ]
-    {f : C.Fil γ} (h : f.Valid) :
-    Bundle (fun i => f.cols (J i)) (f.cols (Sigma J))
-      (f.base.groupCols J) (f.gr.groupCols J) where
-  valid _ := (h.cols_spec _).total
-  total := (h.cols_spec _).total
-  base := rfl
-  gr := rfl
-  base_part _ := rfl
-  gr_part _ := rfl
-  inc i := by
-    rw [Ob.groupCols_inc, Ob.groupCols_inc]
-    exact (h.cols_spec (J i)).over_desc (h.cols_spec _).total
-      (fun j => (h.cols_spec (Sigma J)).inc ⟨i,j⟩)
-  pr i := by
-    rw [Ob.groupCols_pr, Ob.groupCols_pr]
-    exact (h.cols_spec (J i)).over_lift (h.cols_spec _).total
-      (fun j => (h.cols_spec (Sigma J)).pr ⟨i,j⟩)
-
-namespace Map.UPLink
-
-open Filter
-
-variable {Ω : Type*} {U : Ultrafilter Ω} [Small.{1} Ω] [UPTheory]
-variable {C : Ω → Sheet} [∀ n, (C n).Length] {D : Sheet} {F : (UP U C).Map D}
-
-theorem stacked_groupCols (l : F.UPLink) :
-    Stacked (fun i => l.cols (J i)) (fun n => (l.src n).groupCols J)
-      (l.tgt.groupCols J) (l.cols (Sigma J)) where
-  part_src _ := Eventually.of_forall (fun _ => rfl)
-  src := Eventually.of_forall (fun _ => rfl)
-  part_tgt _ := rfl
-  tgt := rfl
-  inc i := by
-    simp only [Ob.groupCols_inc]
-    exact (l.stacked_cols (J i)).desc (fun j => (l.stacked_cols (Sigma J)).inc ⟨i,j⟩)
-
-end Map.UPLink
 
 namespace Ob.Hom
 

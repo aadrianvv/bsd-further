@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Diag
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Sat.Defs
@@ -29,9 +30,5 @@ class ReturnTheory : Prop where
 lemma Monster.torComplete [ReturnTheory.{0}]
     (W : Coh) [W.Core] [W.Monster] : W.TorComplete :=
   (ReturnTheory.complete.{0} W).2
-
-lemma Monster.formComplete [ReturnTheory.{0}]
-    (W : Coh) [W.Core] [W.Monster] : W.FormComplete :=
-  (ReturnTheory.complete.{0} W).1
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

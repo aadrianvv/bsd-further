@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -35,9 +36,6 @@ theorem read_bot (hs : z.Live s) : k.read s ⊥ = ⊥ := by
 
 theorem paid_bot (s) : k.Paid s ⊥ := by rw [Paid,Bundle.d_bot]; rtrop
 
-theorem depict_bot (hs : z.Live s) : k.Depicts s ⊥ ⊥ :=
-  ⟨ScalarStableFor.bot,k.paid_bot s,by rw [scan_bot, read_bot _ hs]; simp; rtrop⟩
-
 theorem Depicts.gap_len {k : Setup z} {Z} (h : k.Depicts s Z U) :
     k.f.Tiny (((k.scan s Z).delta (k.read s U)).val / k.len) :=
   h.gap
@@ -59,9 +57,6 @@ theorem paid_top : k.Paid s ⊤ := by
 theorem scan_top : k.scan s ⊤ = ⊤ := (k.car hs).scan_top
 
 theorem read_top : k.read s ⊤ = ⊤ := (k.car hs).read_top
-
-theorem depict_top : k.Depicts s ⊤ ⊤ :=
-  ⟨ScalarStableFor.top,k.paid_top hs,by rw [scan_top _ hs, read_top _ hs]; simp; rtrop⟩
 
 theorem scan_dim (hx : k.Fixed X) :
     (k.scan s X).dim.val =ₐ[k.T.v] X.dim.val * s.nu :=

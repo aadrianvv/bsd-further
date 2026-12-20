@@ -111,15 +111,6 @@ lemma mem_dual {d : Matrix m n X.Fn} :
   refine ⟨fun h => ?_, fun h => dual_mem h⟩
   simpa only [dual_dual] using dual_mem h
 
-def dualEquiv (V : Bundle X m) (W : Bundle X n) :
-    V.hom W ≃ₗ[X.Reg] W.dual.hom V.dual where
-  toFun d := ⟨d.valᵀ, dual_mem d.property⟩
-  invFun d := ⟨d.valᵀ, mem_dual.mp d.property⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 lemma Frame.dual {e : Matrix m m X.Fn} (h : V.Frame e) : V.dual.Frame e⁻¹ᵀ where
   mem := by simpa only [dual_free] using dual_mem h.inv_mem
   unit := Mat.unit_transpose (Mat.unit_inv h.unit)
@@ -133,22 +124,10 @@ lemma mem_of_mono (hg : g ∈ W.hom P) (i : Mat.SplitMono g)
   rw [← Matrix.mul_assoc, ← Matrix.map_mul, h t, Matrix.map_mul, ← Matrix.mul_assoc,
     ← hg t, Matrix.mul_assoc]
 
-lemma mem_of_epi (hf : f ∈ V.hom W) (e : Mat.SplitEpi f)
-    (h : g*f ∈ V.hom P) : g ∈ W.hom P := by
-  intro S t
-  apply (e.map t.src).cancel
-  rw [Matrix.mul_assoc, ← hf t, ← Matrix.mul_assoc, ← Matrix.map_mul, h t, Matrix.map_mul,
-    ← Matrix.mul_assoc]
-
 lemma lift (hf : f ∈ V.hom W) (h : Mat.Split f g) {a : Matrix n q X.Fn}
     (ha : a ∈ Q.hom W) (z : g*a=0) : ∃ b ∈ Q.hom V, f*b=a := by
   obtain ⟨b,rfl⟩ := h.lift z
   exact ⟨_, mem_of_mono hf h.mono ha, rfl⟩
-
-lemma desc (hg : g ∈ W.hom P) (h : Mat.Split f g) {a : Matrix q n X.Fn}
-    (ha : a ∈ W.hom Q) (z : a*f=0) : ∃ b ∈ P.hom Q, b*g=a := by
-  obtain ⟨b,rfl⟩ := h.desc z
-  exact ⟨_, mem_of_epi hg h.epi ha, rfl⟩
 
 lemma Γmap_injective (hf : f ∈ V.hom W) (h : Mat.SplitMono f) :
     Function.Injective (Γmap hf) :=

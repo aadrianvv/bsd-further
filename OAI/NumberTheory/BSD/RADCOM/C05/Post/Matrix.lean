@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.Action
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Arrows
@@ -34,19 +35,6 @@ theorem comm_d (hf : Mat W s c d f) {p : Wall ℤ}
     f t F (A + p.wt) ⊚ (c.grid W t).d F p A =
     (d.grid W t).d F p A ⊚ f t F A :=
   hf.comm (h.wall hp)
-
-theorem comm_mark (hf : Mat W s c d f) (h : W.Test s t F A)
-    (hb : W.k.Allows t B) {z} (hz : z ∈ T.H B) :
-    f t F (A + B) ⊚ (c.grid W t).mark F B A z =
-    (d.grid W t).mark F B A z ⊚ f t F A :=
-  hf.comm (h.mark hb hz)
-
-
-theorem comm_res (hf : Mat W s c d f) (h : W.Test s t F A)
-    (hg : W.IsFace (t \ s) G) (hr : G.Refines F) :
-    f t G A ⊚ (c.grid W t).res F G A =
-    (d.grid W t).res F G A ⊚ f t F A :=
-  hf.comm (h.res hg hr)
 
 theorem gridHom (hf : Mat W s c d f) (ht : W.Above s t) :
     (c.grid W t).Hom (W.fresh s t) (d.grid W t) (f t) :=
@@ -129,10 +117,6 @@ theorem add (hf : Mat W s c d f) (hg : Mat W s c d g) :
   intro _ _ _ _ _ _ h k hd
   have test := h.split k hd
   rwₒ [add_comp, hf.comm_mul h k hd, hg.comm_mul h k hd, add_mul_arr, comp_add]
-
-theorem sub (hf : Mat W s c d f) (hg : Mat W s c d g) :
-    Mat W s c d (fun t F A => f t F A - g t F A) :=
-  hf.add hg.neg
 
 
 variable [C.Linear KB] [C.Length] [hW : W.Good]
@@ -274,12 +258,6 @@ theorem desc {v : c.idx → Ev C.Arr} (hc : c.Valid W s) (hd : d.Valid W s)
     (hv : ∀ i, Mat W s (c.lane i).single d (v i)) :
     Mat W s c d (fun t F A => (c.stack W t F A).desc (d.X W t F A) (v · t F A)) :=
   sumAll hc hd (fun i => (hv i).comp (pr hc i))
-
-theorem mat {v : d.idx → c.idx → Ev C.Arr} (hc : c.Valid W s) (hd : d.Valid W s)
-    (hv : ∀ j i, Mat W s (c.lane i).single (d.lane j).single (v j i)) :
-    Mat W s c d (fun t F A => (c.stack W t F A).mat (d.stack W t F A)
-      (fun j i => v j i t F A)) :=
-  lift hd hc (fun j => desc hc (hd.lane j).single (hv j))
 
 theorem diag {ι : Type} [Fintype ι] {l l' : ι → Lane C} {v : ι → Ev C.Arr}
     (hs : W.Has s) (hv : ∀ i, Mat W s (l i).single (l' i).single (v i)) :

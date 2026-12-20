@@ -67,15 +67,4 @@ def splitZone (d : Disjoint s t) : b.zone (s ∪ t) ≃ₜ* (b.zone s × b.zone 
     (b.zone_mono Set.subset_union_left) (b.zone_mono Set.subset_union_right)
     (fun _ _ => b.clip_mem _ _) (fun _ _ => b.clip_mem _ _)
 
-def splitWindow (s) : b.window s ≃ₜ* (b.zone s × b.tail s) :=
-  b.splitWithin disjoint_compl_right (by simp) le_rfl (b.patch_le_zone sᶜ)
-    (b.zone_le_window _) (b.patch_le_window _ _)
-    (fun _ _ => b.clip_mem _ _) (fun _ => b.clip_tail)
-
-def splitPatch (d : Disjoint s t) : b.patch (s ∪ t) ≃ₜ* (b.patch s × b.patch t) :=
-  b.splitWithin d (b.patch_le_zone _) (b.patch_le_zone _) (b.patch_le_zone _)
-    (b.patch_mono Set.subset_union_left) (b.patch_mono Set.subset_union_right)
-    (fun _ h => b.patch_mono Set.inter_subset_left (b.clip_patch _ h))
-    (fun _ h => b.patch_mono Set.inter_subset_left (b.clip_patch _ h))
-
 end OAI.NumberTheory.RankCircuits.LT.Bank

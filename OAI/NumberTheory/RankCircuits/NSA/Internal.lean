@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.SetTheory.Cardinal.Finite
 public import OAI.NumberTheory.RankCircuits.NSA.Transfer
@@ -61,12 +62,6 @@ variable {A : Obj.{u}} {B : Obj.{v}}
 @[simp] theorem isnd_ipair (x : A) (y : B) : isnd (ipair x y) = y := by standardize; rfl
 
 @[simp] theorem ipair_eta (z : A ×ᵢ B) : ipair (ifst z) (isnd z) = z := by standardize; rfl
-
-def prodEquiv : (A × B) ≃ (A ×ᵢ B) where
-  toFun z := ipair z.1 z.2
-  invFun z := (ifst z,isnd z)
-  left_inv _ := by simp
-  right_inv _ := by simp
 
 end
 
@@ -141,12 +136,6 @@ theorem ival_inj {x y : ISub p} : ival x = ival y → x = y := by
   standardize
   rfl
 
-def subEquiv (p : IPred A) : {x : A // x ∈ p} ≃ (ISub p) where
-  toFun x := isub _ x.2
-  invFun y := ⟨_, ival_mem y⟩
-  left_inv _ := Subtype.ext (ival_isub ..)
-  right_inv _ := ival_inj (ival_isub ..)
-
 end
 
 
@@ -169,10 +158,6 @@ variable {B : A ⟶ᵢ fixed (Type v)}
 @[internal] def deval (f : DArr B) (x : A) : B x := ★(f x)
 
 instance : CoeFun (DArr B) (fun _ => ∀ x, B x) := ⟨deval⟩
-
-theorem darr_ext {f g : DArr B} : (∀ x, f x = g x) → f=g := by
-  standardize
-  exact fun h => funext h
 
 end
 

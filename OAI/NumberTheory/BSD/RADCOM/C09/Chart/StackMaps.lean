@@ -94,16 +94,6 @@ theorem rational_desc (hB : S.Ok B) {f : ι → C.Arr}
   rw [Stack.desc, hs.total]
   exact hd.rational_sumAll hs.ok hB fun i => (hf i).comp hd (hs.pr i).toRational
 
-theorem rational_iff_pr (hB : S.Ok B) {f : C.Arr} (hf : f :ₒ S.η B ⟶ S.η A) :
-    d.Rational B A f ↔ ∀ i, d.Rational B (a i) (s.pr i ⊚ f) :=
-  ⟨fun h i => (hs.pr i).toRational.comp hd h, fun h =>
-    s.lift_pr_comp (hs.total ▸ hf) ▸ hs.rational_lift hd hB h⟩
-
-theorem rational_iff_inc (hB : S.Ok B) {f : C.Arr} (hf : f :ₒ S.η A ⟶ S.η B) :
-    d.Rational A B f ↔ ∀ i, d.Rational (a i) B (f ⊚ s.inc i) :=
-  ⟨fun h i => h.comp hd (hs.inc i).toRational, fun h =>
-    s.desc_comp_inc (hs.total ▸ hf) ▸ hs.rational_desc hd hB h⟩
-
 theorem integral_lift (hB : S.Ok B) {f : ι → C.Arr}
     (hf : ∀ i, d.Integral B (a i) (f i)) : d.Integral B A (s.lift (S.η B) f) := by
   rw [Stack.lift, hs.total]
@@ -135,11 +125,6 @@ theorem rational_mat {f : κ → ι → C.Arr}
   rw [ht.part]
   exact hs.rational_desc hd (ht.ok_part j) (hf j)
 
-theorem rational_iff_entries {f : C.Arr} (hf : f :ₒ S.η A ⟶ S.η B) :
-    d.Rational A B f ↔ ∀ j i, d.Rational (a i) (b j) (t.pr j ⊚ f ⊚ s.inc i) := by
-  rw [hs.rational_iff_inc hd ht.ok hf, forall_comm (α := κ)]
-  exact forall_congr' fun i => ht.rational_iff_pr hd (hs.ok_part i) (hf.comp (hs.inc i).on)
-
 theorem integral_mat {f : κ → ι → C.Arr}
     (hf : ∀ j i, d.Integral (a i) (b j) (f j i)) : d.Integral A B (s.mat t f) := by
   rw [Stack.mat_eq_lift, hs.total]
@@ -157,11 +142,6 @@ end
 
 section
 variable {t : C.Stack ι} {b : ι → S.F}
-
-theorem rational_diag (ht' : d.Stable t b B) {f : ι → C.Arr}
-    (hf : ∀ i, d.Rational (a i) (b i) (f i)) : d.Rational A B (s.diag t f) := by
-  rw [Stack.diag_eq_lift, hs.total]
-  exact ht'.rational_lift hd hs.ok fun i => (hf i).comp hd (hs.pr i).toRational
 
 theorem integral_diag (ht' : d.Stable t b B) {f : ι → C.Arr}
     (hf : ∀ i, d.Integral (a i) (b i) (f i)) : d.Integral A B (s.diag t f) := by

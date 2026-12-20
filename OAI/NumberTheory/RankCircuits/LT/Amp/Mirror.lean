@@ -36,12 +36,6 @@ lemma mirror_apply (A : Amp X) (hf : Continuous f) :
     A.mirror f = star (A (fun x => star (f x))) := by
   rw [mirror,build_apply _ hf]
 
-lemma Bound.mirror (h : A.Bound C s) : A.mirror.Bound C s := by
-  refine ⟨h.nonneg,?_⟩
-  intro f hf r hr b
-  rw [mirror_apply _ hf]
-  exact (mirrorAux h).le hf hr b
-
 lemma Within.mirror (h : A.Within s) : A.mirror.Within s := by
   intro f g hf hg e
   rw [mirror_apply _ hf,mirror_apply _ hg]

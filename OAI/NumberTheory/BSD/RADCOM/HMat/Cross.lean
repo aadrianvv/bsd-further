@@ -38,10 +38,6 @@ theorem cross_comm : X.cross Y = Y.cross X := by
 
 @[simp] theorem cross_zero : X.cross 0 = 0 := by simp [cross]
 
-theorem cross_self : X.cross X = (2 : ℝ) • X.sq := by
-  apply HMat.ext
-  simp [two_smul]
-
 theorem add_cross : (X + Y).cross Z = X.cross Z + Y.cross Z := by
   apply HMat.ext
   simp only [HMat.mat_cross, HMat.mat_add, adj_add, add_mul, mul_add]
@@ -89,10 +85,6 @@ def crossLinear : QMat ι κ →ₗ[ℝ] QMat ι κ →ₗ[ℝ] HMat κ where
 theorem cross_sum {α : Type*} (s : Finset α) (f : α → QMat ι κ) :
     X.cross (∑ i ∈ s, f i) = ∑ i ∈ s, X.cross (f i) :=
   map_sum (crossLinear X) _ _
-
-theorem sum_cross {α : Type*} (s : Finset α) (f : α → QMat ι κ) :
-    (∑ i ∈ s, f i).cross X = ∑ i ∈ s, (f i).cross X :=
-  map_sum (crossLinear.flip X) _ _
 
 theorem cross_le : X.cross Y ≤ X.sq + Y.sq := by
   rw [← sub_nonneg, ← sq_sub]

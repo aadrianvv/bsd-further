@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Sec.Grid
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Sub
@@ -69,16 +70,6 @@ theorem symm (p : g.Reindex h e b f) :
     apply p.iso.mono.cancel (by wt) (by wt)
     rwₒ [← comp_assoc, p.B', comp_assoc, p.iso.comp_inv, comp_id,
          ← comp_assoc, p.iso.comp_inv, id_comp]
-
-theorem eq_of_id {g' : Grid X I Λ} (p : g.Reindex g' (.refl _) (.refl _) X.id) :
-    g = g' := by
-  refine Grid.ext (fun u => Ob.Hom.ext ?_) (fun a => Ob.Hom.ext ?_)
-  · have h := p.B u
-    rwₒ [comp_id,id_comp] at h
-    exact h
-  · have h := p.σ a
-    rwₒ [comp_id,id_comp] at h
-    exact h
 
 end Reindex
 

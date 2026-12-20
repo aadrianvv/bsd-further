@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Tune
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Clip
@@ -97,12 +98,6 @@ lemma tune (fit : M.Fits h) (x : C.Ω → ι → ℤ) (hx : M.floor ι ≤ X) (h
   rw [← (M.pane i).len_dual (hx i) (hy i)]
   exact ((M.ray i).tune (fit i) x ((M.pane i).floor_dual _) ((M.pane i).dual_anti (hy i))).enlarge
     (Test.le_total (fun j => (M.ray j).radio h x ((M.pane j).dual (Y j))) i)
-
-lemma price (fit : M.Fits h) (x : C.Ω → ι → ℤ) (hx : M.floor ι ≤ X) :
-    Pays C v 0 (M.scan h x X) (∑ i, (g.cell i).mu * P.len (X i) ⊤) := by
-  obtain ⟨w,att⟩ := attest C v 0
-  exact ((M.checks fit x ⊤).free att (M.reads_top fit w x)).after_free
-    (M.tune fit x hx le_top)
 
 end Scanner
 end OAI.NumberTheory.RankCircuits.WPrism

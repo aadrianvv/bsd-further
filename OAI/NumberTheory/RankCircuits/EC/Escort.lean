@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.EC.Read
 
@@ -95,14 +96,5 @@ theorem escort' (z) (hz : pr z ∈ E.level (16*J.d^3)) :
   rw [← J.world_v, ← J.world_v, map_mul J.incl,map_mul J.incl]
   mist +canonProp only [lt,ls,J.lamp_lower hu x w, J.postage_coin (-(h+h)) v,
     J.rho_grid w (grid_mono J.main_dvd pm) pn]
-
-theorem escort (z) (hz : pr z ∈ E.level (16*J.d^3)) :
-    ∃ a b : Grid J.d → J.K,
-      J.Ratio 2 z a ∧ J.Ratio 2 z b ∧
-      ∀ x, J.Stamp (E.height (pr z)/2) (a x) ∧ J.Stamp (E.height (pr z)/2) (b x) ∧
-        ∀ v : Place J.K, exp (-(J.postage (-(E.height (pr z)/2))) v) ≤
-          max (v.abs (a x)) (v.abs (b x)) := by
-  obtain ⟨a,b,ra,rb,_,h⟩ := J.escort' z hz
-  exact ⟨a,b,ra,rb,h⟩
 
 end OAI.NumberTheory.RankCircuits.EC.Job

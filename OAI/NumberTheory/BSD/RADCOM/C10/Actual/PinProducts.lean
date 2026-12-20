@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Actual.Apart
@@ -135,52 +136,10 @@ lemma pinBetween_empty : s.pinBetween P c r r' = 1 := by
   rw [pinBetween, Finset.univ_eq_empty, Finset.ten_empty]
 
 omit [s.PlugLaw] in
-lemma pinWindowsRetag_empty : s.pinWindowsRetag P c c' r = 1 := by
-  rw [pinWindowsRetag, Finset.univ_eq_empty, Finset.ten_empty]
-
-omit [s.PlugLaw] in
 lemma plate_empty : s.plate P c = 1 := s.pinWindows_empty P c 1
 
 omit [s.PlugLaw] in
 lemma pinProject_empty : s.pinProject P c r = 1 := s.pinBetween_empty P c 1 r
-
-omit [s.PlugLaw] in
-lemma plateRetag_empty : s.plateRetag P c c' = 1 := s.pinWindowsRetag_empty P c c' 1
-
-end
-
-section
-variable (P) (c c' : P.J ↪ Shade) (r r' : P.J → ℝ) [Subsingleton P.J]
-
-omit [s.PlugLaw] in
-lemma pinWindows_subsingleton (j : P.J) :
-    s.pinWindows P c r = s.plug (.spr (c j)) (s.sprPlug P j (r j)) :=
-  Finset.ten_univ_unique _ _
-
-omit [s.PlugLaw] in
-lemma pinBetween_subsingleton (j : P.J) :
-    s.pinBetween P c r r' = s.exit (.spr (c j)) (s.sprPlug P j (r j)) (s.sprPlug P j (r' j)) :=
-  Finset.ten_univ_unique _ _
-
-omit [s.PlugLaw] in
-lemma pinWindowsRetag_subsingleton (j : P.J) :
-    s.pinWindowsRetag P c c' r = s.retag (.spr (c j)) (.spr (c' j)) (s.sprPlug P j (r j)) :=
-  Finset.ten_univ_unique _ _
-
-omit [s.PlugLaw] in
-lemma plate_subsingleton (j : P.J) :
-    s.plate P c = s.plug (.spr (c j)) (s.sprPlug P j 1) :=
-  s.pinWindows_subsingleton P c 1 j
-
-omit [s.PlugLaw] in
-lemma pinProject_subsingleton (j : P.J) :
-    s.pinProject P c r = s.exit (.spr (c j)) (s.sprPlug P j 1) (s.sprPlug P j (r j)) :=
-  s.pinBetween_subsingleton P c 1 r j
-
-omit [s.PlugLaw] in
-lemma plateRetag_subsingleton (j : P.J) :
-    s.plateRetag P c c' = s.retag (.spr (c j)) (.spr (c' j)) (s.sprPlug P j 1) :=
-  s.pinWindowsRetag_subsingleton P c c' 1 j
 
 end
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station refactoring. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Tariff
@@ -14,7 +15,6 @@ open Classical
 variable (z : Params)
 
 @[simp] theorem scalar_one : z.scalar 1 = 1 := by standardize; rw [one_smul]
-@[simp] theorem scalar_zero : z.scalar 0 = 0 := by standardize; rw [zero_smul]
 theorem scalar_add (x y) : z.scalar (x+y) = z.scalar x + z.scalar y := by standardize; rw [add_smul]
 theorem scalar_neg (x) : z.scalar (-x) = -(z.scalar x) := by standardize; rw [neg_smul]
 

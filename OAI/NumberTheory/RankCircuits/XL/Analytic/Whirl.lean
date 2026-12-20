@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Chime
@@ -31,10 +32,6 @@ namespace Flicker
 
 lemma loop (h : Flicker w f k x F) : Loop w f :=
   loop_iff.mpr ⟨_,_,_,h⟩
-
-lemma nonzero (h : Flicker w f k x F) : F ≠ 0 := by
-  rintro rfl
-  exact h.light.face_ne h.rep.ne (by rw [← h.root,zero_pow (pp_nz p k)])
 
 lemma raise (h : Flicker w f k x F) (m : ℕ) : Flicker w f (k+m) (x^(p.val^m)) F where
   rep := by rw [pow_add]; exact h.rep.raise _

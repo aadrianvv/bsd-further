@@ -59,9 +59,6 @@ lemma add (ha : F.Hom Ω G a) (hb : F.Hom Ω G b) : F.Hom Ω G (fun u => a u + b
     rw [comp_add _ (ha.par hb hu), add_comp (ha.par hb (hu.swap s)),
       ha.comm s hu, hb.comm s hu]
 
-lemma sub (ha : F.Hom Ω G a) (hb : F.Hom Ω G b) : F.Hom Ω G (fun u => a u - b u) :=
-  ha.add hb.neg
-
 lemma tensor [C.Tensor] (ha : F.Hom Ω G a) {X Y : C.Ob} (hf : f :ₒ X ⟶ Y) :
     (F.tensor X).Hom Ω (G.tensor Y) (fun u => a u * f) where
   on hu := (ha.on hu).mul hf
@@ -125,11 +122,6 @@ lemma Valid.pd [C.Linear KB] (h : F.Valid Ω) (hp : (↑p : Set Pos) ⊆ Ω) :
   toLinear := by rw [pd_eq_shift]; exact (h.linear hp).shift _
   supp := rfl
   dom := rfl
-
-lemma Hom.pd (ha : F.Hom Ω G a) (hp : (↑p : Set Pos) ⊆ Ω) :
-    (F.pd p).Hom (G.pd p) (fun u => a (u - base p)) := by
-  rw [pd_eq_shift, pd_eq_shift]
-  simpa only [sub_eq_add_neg] using (ha.pen hp).shift (-base p)
 
 end Frame
 
@@ -245,19 +237,6 @@ variable [C.Linear KB] [C.Length]
 lemma Ready.recopy (h : F.Ready Ω') (hm : Set.MapsTo (Pos.recopy σ) Ω Ω') :
     (F.recopy σ).Ready Ω :=
   ⟨h.valid.recopy hm, h.tame.recopy hm⟩
-
-lemma Pure.recopy (h : F.Pure Ω') (hm : Set.MapsTo (Pos.recopy σ) Ω Ω') :
-    (F.recopy σ).Pure Ω := by
-  refine ⟨h.ready.recopy hm, ?_, ?_⟩
-  · simpa [Frame.r] using h.one
-  intro p q hp hq d u v hu hv
-  rw [v_sample _ ((hu.add hv d).good (union_sub hp hq)),
-      v_sample _ (hu.good hp), v_sample _ (hv.good hq)]
-  have hi := Pos.recopy_injective σ.injective
-  change F.r ((u+v).ren (recopyAxes σ)) = _
-  rw [HMat.ren_add]
-  exact h.r_add (recopy_image_sub hm hp) (recopy_image_sub hm hq)
-    ((Finset.disjoint_image hi).mpr d) (hu.recopy σ) (hv.recopy σ)
 
 end Frame
 end OAI.NumberTheory.BSD.RADCOM.SF

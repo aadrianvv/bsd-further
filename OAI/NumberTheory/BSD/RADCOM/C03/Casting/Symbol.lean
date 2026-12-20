@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Casting.Shape
 
@@ -172,9 +173,6 @@ instance : Monoid (Symbol c) where
 
 lemma blank_mul (X Y : Shape c) : blank X * blank Y = blank (X * Y) :=
   congrArg _ Palette.tensor_zero
-
-lemma pal_mul (x y : Symbol c) :
-    (x * y).pal = Palette.tensor x.pal y.pal := rfl
 
 end Symbol
 end OAI.NumberTheory.BSD.RADCOM.C03.Casting

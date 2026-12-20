@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Algebra
 
@@ -94,9 +95,6 @@ theorem IsFullCol.adj (h : A.IsFullCol) : A.adj.IsFullRow := by
   have ha := congrArg QMat.adj hx
   rw [adj_mul, adj_adj, adj_zero] at ha
   exact adj_eq_iff.mp ((h _ ha).trans adj_zero.symm)
-
-@[simp] theorem isFullRow_adj : A.adj.IsFullRow ↔ A.IsFullCol :=
-  ⟨fun h => adj_adj A ▸ h.adj, IsFullCol.adj⟩
 
 @[simp] theorem isFullCol_adj : A.adj.IsFullCol ↔ A.IsFullRow :=
   ⟨fun h => adj_adj A ▸ h.adj, IsFullRow.adj⟩

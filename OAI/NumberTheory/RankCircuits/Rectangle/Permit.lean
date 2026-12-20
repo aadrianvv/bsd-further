@@ -52,12 +52,10 @@ theorem vertical_one (p) : z.vertical p 1 = 1 := by standardize; rfl
 theorem vertical_zero (p) : z.vertical p 0 = 0 := by standardize; rfl
 theorem vertical_add (p A B) :
     z.vertical p (A+B) = z.vertical p A + z.vertical p B := by standardize; rfl
-theorem vertical_neg (p A) : z.vertical p (-A) = -z.vertical p A := by standardize; rfl
 theorem vertical_mul (p A B) :
     z.vertical p (A*B) = z.vertical p A * z.vertical p B := by standardize; rfl
 
 theorem atPrime_one (p) : z.atPrime p 1 = 1 := by standardize; rfl
-theorem atPrime_zero (p) : z.atPrime p 0 = 0 := by standardize; rfl
 theorem atPrime_add (p A B) :
     z.atPrime p (A+B) = z.atPrime p A + z.atPrime p B := by standardize; rfl
 theorem atPrime_neg (p A) : z.atPrime p (-A) = -z.atPrime p A := by standardize; rfl

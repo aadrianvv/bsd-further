@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Wire.Basic
@@ -157,9 +158,6 @@ instance [Finite (Pin α)] : Finite (Pin {a // p a}) :=
 
 @[wire_rule] lemma Gates.val : Gates (@Subtype.val _ p) 0 :=
   Cost.own {a // p a}
-
-@[wire_rule] lemma Cost.subtype {x : σ → α} (hp : ∀ s, p (x s)) (h : Cost D x k) :
-    Cost D (fun s => (⟨x s, hp s⟩ : {a // p a})) k := h
 
 end Subtype
 

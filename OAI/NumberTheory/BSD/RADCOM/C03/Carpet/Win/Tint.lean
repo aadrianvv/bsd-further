@@ -128,10 +128,6 @@ lemma row_assoc (x : Q.Cut (A * B * C)) :
       (Q.row (Q.row s B) C).val x :=
   Q.tint_iso _ _ (S.transport_iso _) _ rfl (Q.right_mul ..) (Q.right_mul ..)
 
-lemma row_braid (x : Q.Cut (B * A)) :
-    (Q.row s B).val (Q.map (S.braid B A) x) = (Q.col B s).val x :=
-  Q.tint_iso _ _ (S.braid_iso ..) _ rfl (Q.braid_left ..) (Q.braid_left ..)
-
 lemma col_braid (x : Q.Cut (B * A)) :
     (Q.col A t).val (Q.map (S.braid B A) x) = (Q.row t A).val x :=
   Q.tint_iso _ _ (S.braid_iso ..) _ rfl (Q.braid_right ..) (Q.braid_right ..)

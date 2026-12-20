@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Press.Fare
 public import OAI.NumberTheory.EllipticRank.FQ.Qualified
@@ -97,11 +98,6 @@ theorem same (h : Record ω x a) (k : Record ω y b) (s : ★(x.block.Same y.blo
     a = b := by
   refine h.reads.eq k.reads on_true ?_
   fqstd with s; exact fun w _ => s.cost (F.reader.blanket w).toInvariant
-
-theorem cmp (h : Record ω x a) (k : Record ω y b)
-    (s : ∀ w, x.reader w ≤ y.reader w) :
-    a ≤ b :=
-  h.reads.le k.reads on_true fun w _ => s w
 
 theorem same_read (h : Record ω x a) (k : Record ω y b)
     (s : ∀ w, x.reader w = y.reader w) :

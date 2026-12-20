@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.IndexLaw
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Motor
@@ -69,9 +70,6 @@ theorem rep (U : L.model.Zone a) : ∃ E, U = L.zone E :=
 
 variable (E : Plan a)
 
-theorem length_eq :
-    (L.zone E).dim = L.cost (E.full (seeAll a)) - L.cost E.g := rfl
-
 @[simp] theorem zone_map (f : z.sig.Arr a b) :
     L.zone (E.map f) = (L.zone E).image f :=
   (L.motor.image_zone E f).symm
@@ -130,16 +128,9 @@ def planPi (E : ∀ i, Plan (w i)) (hw : Legal w) (he : Legal E) : Plan (pi w) :
 
 end
 
-@[legal] theorem legal_planPi : Legal (@planPi z) := (Lab.cold z).motor.legal_stack
-
 namespace Plan
 
-@[legal] theorem legal_nil : Legal (@nil z) := by unfold nil; legal
 @[legal] theorem legal_map : Legal (@map z) := by unfold map; legal
 @[legal] theorem legal_ker : Legal (@ker z) := by unfold ker; legal
 @[legal] theorem legal_pair : Legal (@pair z) := by unfold pair; legal
-@[legal] theorem legal_either : Legal (@either z) := by unfold either; legal
 @[legal] theorem legal_both : Legal (@both z) := by unfold both; legal
-@[legal] theorem legal_run : Legal (@run z) := by unfold run; legal
-@[legal] theorem legal_lost : Legal (@lost z) := by unfold lost; legal
-@[legal] theorem legal_pre : Legal (@pre z) := by unfold pre; legal

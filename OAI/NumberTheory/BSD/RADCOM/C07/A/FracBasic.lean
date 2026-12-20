@@ -176,11 +176,6 @@ theorem share_eq (hh : ∀ u : ℕ → ℝ, (∀ i, u i ∈ Ioc (0 : ℝ) 1) →
     e.share h x = f.share k x :=
   (share_le fun u hu => (hh u hu).mp).antisymm (share_le fun u hu => (hh u hu).mpr)
 
-theorem frac_le (hh : ∀ u : ℕ → ℝ, (∀ i, u i ∈ Ioc (0 : ℝ) 1) →
-    e.Holds x (fun i => u i * H i x.1) → f.Holds x (fun i => u i * K i x.1)) :
-    e.frac H x ≤ f.frac K x :=
-  share_le hh
-
 theorem frac_eq (hh : ∀ u : ℕ → ℝ, (∀ i, u i ∈ Ioc (0 : ℝ) 1) →
     (e.Holds x (fun i => u i * H i x.1) ↔ f.Holds x (fun i => u i * K i x.1))) :
     e.frac H x = f.frac K x :=
@@ -198,8 +193,6 @@ theorem Valid.frac_congr (he : e.Valid B s) (hh : ∀ i ∈ s, H i x.1 = K i x.1
   change noise.real univ = _
   simp
 @[simp] theorem share_bot : share .bot h x = 0 := measureReal_empty
-@[simp] theorem frac_top : frac .top H x = 1 := share_top
-@[simp] theorem frac_bot : frac .bot H x = 0 := share_bot
 
 theorem share_zero
     (hh : ∀ u : ℕ → ℝ, (∀ i, u i ∈ Ioc (0 : ℝ) 1) → ¬ e.Holds x (fun i => u i * h i)) :
@@ -212,13 +205,6 @@ theorem share_one
     e.share h x = 1 := by
   rw [← share_top (h := h) (x := x)]
   exact share_eq fun u hu => iff_true_intro (hh u hu)
-
-theorem share_val :
-    share (.sup e f) h x + share (.inf e f) h x = e.share h x + f.share h x :=
-  measureReal_union_add_inter meas_region
-theorem frac_val :
-    frac (.sup e f) H x + frac (.inf e f) H x = e.frac H x + f.frac H x :=
-  share_val
 
 theorem frac_inf_box : frac (.inf e (box B)) H x = B.cell.half.indicator (e.frac H) x := by
   by_cases hx : x ∈ B.cell.half

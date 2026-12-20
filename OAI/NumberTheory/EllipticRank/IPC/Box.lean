@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Stage
@@ -140,8 +141,6 @@ lemma sdiff (g : Supply r b) (h : a ⊆ b) : Disjoint (sites a) (sites (b \ a)) 
   obtain ⟨y,n,e⟩ := Finset.mem_image.mp hz'
   obtain ⟨iy,ny⟩ := Finset.mem_sdiff.mp n
   exact ny ((g.inj iy (h m) e).symm ▸ m)
-
-lemma card (g : Supply r a) : (sites a).card = a.card := Finset.card_image_iff.mpr g.inj
 
 end Supply
 end Expedition

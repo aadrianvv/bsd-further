@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Standard
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Width
@@ -56,9 +57,6 @@ theorem step_q : (WallDom.rat e.z).Step e.q :=
 
 theorem step_r : (WallDom.rat e.z).Step e.r :=
   ⟨WallDom.ray_unitRow_add _ e.left e.right, RatReal.one, zero_le_one⟩
-
-theorem pd : e.A.PosDefOn e.z :=
-  (HMat.posDefOn_diagId _).smul (by norm_num)
 
 theorem nonneg_p : 0 ≤ e.p.wt :=
   smul_nonneg e.pos.le (QMat.sq_nonneg _)

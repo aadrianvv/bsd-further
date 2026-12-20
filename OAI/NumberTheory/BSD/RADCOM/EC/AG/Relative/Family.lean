@@ -59,10 +59,6 @@ attribute [instance] add module
 variable (M N P : LinFam Y)
 variable {q : FiberPt Y R} {p : FiberPt Y S} {r : FiberPt Y U}
 
-/-- Transport into a preferred target. -/
-def mapTo (f : R →+* S) (h : q.map f = p) : M q →ₛₗ[f] M p :=
-  h ▸ M.map q f
-
 /-- Reindex. -/
 def pull (a : X ⟶ Y) : LinFam X where
   obj q := M (q.post a)
@@ -101,11 +97,6 @@ lemma Hom.ext (u v : Hom M N)
   congr
   funext
   exact LinearMap.ext (h _)
-
-lemma Hom.naturalTo (u : Hom M N) (f : R →+* S) (e : q.map f = p) (x : M q) :
-    N.mapTo f e (u.app q x) = u.app p (M.mapTo f e x) := by
-  subst p
-  exact u.natural q f x
 
 def Hom.comp (v : Hom N P) (u : Hom M N) : Hom M P where
   app q := v.app q ∘ₗ u.app q
@@ -188,9 +179,6 @@ def sectionFam (L : Line (T.prod Y)) : LinFam Y where
   map q f := L.sectionMap q f
   map_id _ _ := rfl
   map_comp _ _ _ _ := rfl
-
-lemma pull_sectionFam (L : Line (T.prod Y)) (a : X ⟶ Y) :
-    (L.pull (Hom.prod (𝟙 T) a)).sectionFam = L.sectionFam.pull a := rfl
 
 /-- Natural map induced by a row. -/
 def rowHom (he : e ∈ (V.pull (snd T Y)).hom L.bundle) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Hat.Balance
 public import OAI.NumberTheory.BSD.RADCOM.Pressure.TensorTask
@@ -16,11 +17,6 @@ variable {W : Coh} {A B : W.C.Ob} {V a b Y : W.G.Cut}
 
 local notation "G" => W.η.ob
 local notation "D" => W.D
-
-public theorem at_reg [W.Strict] (bv : W.Reg (A * B) V) (bb : W.Bundle B)
-    (ra : W.Reg A a) :
-    W.Reg (A * B) (atCut (G B) V a) :=
-  bv.inf (ra.mul bb.reg_full)
 
 variable [W.Metric]
 

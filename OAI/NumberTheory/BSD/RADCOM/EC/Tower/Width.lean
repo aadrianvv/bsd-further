@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Color
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Defs
@@ -76,28 +77,17 @@ lemma mono {S' : Type} [SetLike S' ℍ] {K' : C → S'}
     (h : A.Graded K c) (hle : ∀ i, (K i : Set ℍ) ⊆ K' i) :
     A.Graded K' c := h.mat.mono hle
 
-lemma colored (h : A.Graded K c) : A.Colored c := h.mat.colored
-
 lemma coeff {c : ι → Color} {g : Prop} (h : A.Integral g c) :
     A.Graded Color.coeff c := h.mat.coeff
 
 lemma tint {c : ι → Color} (h : A.Graded Color.coeff c) :
     A.Graded Color.tintCoeff c := h.mat.tint
 
-lemma entriesIn {S' : Type} [SetLike S' ℍ] {F : S'}
-    (h : A.Graded K c) (hle : ∀ i, (K i : Set ℍ) ⊆ F) : A.EntriesIn F :=
-  h.mat.entriesIn hle
-
 lemma rat_smul {F : C → QField} (h : A.Graded F c) (r : ℚ) :
     (r • A).Graded F c := h.mat.rat_smul r
 
 lemma smul {c : ι → Color} (h : A.Graded Color.tintCoeff c) (r : ℝ) :
     (r • A).Graded Color.tintCoeff c := h.mat.smul r
-
-lemma scalar {x : ℝ} {a : C} (hx : (x:ℍ) ∈ K a) :
-    (scalar x).Graded K (fun _ => a) := QMat.Graded.scalar hx
-
-lemma width {A : HMat ℕ} {s} (h : A.Allowed) (hs : A.On s) : A.Width s := ⟨h,hs⟩
 
 variable [SubringClass S ℍ]
 
@@ -108,11 +98,6 @@ lemma add (ha : A.Graded K c) (hb : B.Graded K c) : (A+B).Graded K c := ha.mat.a
 lemma neg (h : A.Graded K c) : (-A).Graded K c := h.mat.neg
 
 lemma sub (ha : A.Graded K c) (hb : B.Graded K c) : (A-B).Graded K c := ha.mat.sub hb.mat
-
-lemma sum {α : Type*} {s : Finset α} {f : α → HMat ι}
-    (h : ∀ i ∈ s, (f i).Graded K c) : (∑ i ∈ s, f i).Graded K c := by
-  rw [Graded, mat_sum]
-  exact QMat.Graded.sum fun i hi => (h i hi).mat
 
 lemma nsmul (h : A.Graded K c) (n : ℕ) : (n • A).Graded K c := h.mat.nsmul n
 
@@ -165,8 +150,6 @@ lemma HMat.Graded.diag [Finite ι] {x : ι → ℝ} (hx : ∀ i, (x i : ℍ) ∈
 variable [StarMemClass S ℍ] {M : QMat ι κ}
 
 lemma QMat.Graded.sq (h : M.Graded K c d) : M.sq.Graded K d := h.adj.mul h
-
-lemma QMat.Graded.cov (h : M.Graded K c d) : M.cov.Graded K c := h.mul h.adj
 
 lemma QMat.Graded.herm {F : C → QField} {M : QMat ι ι} (h : M.Graded F c c) :
     M.herm.Graded F c := by

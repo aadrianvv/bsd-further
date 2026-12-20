@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Lanes
@@ -27,9 +28,6 @@ variable {a b : Block} {x y z : Celluloid p}
 
 /-- Change this block to target's code. -/
 def mix (a : Block) (x z : Celluloid p) := a.put (a.read z) x
-
-@[simp] theorem read_mix (a : Block) (x z : Celluloid p) :
-    a.read (a.mix x z) = a.read z := a.read_put (a.bound z) x
 
 @[simp] theorem wipe_mix (a : Block) (x z : Celluloid p) :
     a.wipe (a.mix x z) = a.wipe x := a.wipe_put ..

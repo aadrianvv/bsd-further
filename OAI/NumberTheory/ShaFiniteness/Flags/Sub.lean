@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Rank
@@ -159,9 +160,5 @@ instance : RankLat S where
   dist_eq_d1 x y := dist_eq_d1 (x : L) y
   strict := ⟨fun _ _ h => strictMono_len (L := L) h⟩
   complete := S.isClosed.completeSpace_coe
-
-lemma len_eq (x : S) : len x = len (x : L) := rfl
-lemma gap_eq (x y : S) : gap x y = gap (x : L) y := rfl
-lemma total_eq : total S = total L := rfl
 
 end CompleteSublattice

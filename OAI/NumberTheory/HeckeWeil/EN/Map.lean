@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Lattice
 
@@ -51,10 +52,6 @@ variable (f : Mor G H)
 @[simp] lemma anchor (t) : f (AR.anchor t : G A) = AR.anchor t := by
   simp [AR.anchor]
 
-lemma disp (x : G A) (g : Value A B) (y : G B) :
-    Ent.disp (f x) g (f y) ≤ Ent.disp x g y := by
-  simpa [Ent.disp, Gate.disp] using f.dist_le (x ⊗ₑ y) ((Gate.shear g).act (x ⊗ₑ y))
-
 @[simp] lemma len (x : G A) : AR.len (f x) = AR.len x := by
   have e := f.size (AR.shift x 1)
   rw [shift] at e
@@ -106,8 +103,6 @@ variable [EmAPI] [ProjLaw G] [ProjLaw H]
   rw [← Em.size_val, val_em, size, Em.size_val]
 
 @[simp] lemma em_zero : f.em (0 : Em G A) = 0 := Em.ext (by simp)
-
-@[simp] lemma em_anchor (t : ℝ) : f.em (AR.anchor t : Em G A) = AR.anchor t := Em.ext (by simp)
 
 @[simp] lemma em_shift (x : Em G A) (t : ℝ) : f.em (AR.shift x t) = AR.shift (f.em x) t :=
   Em.ext (by simp)

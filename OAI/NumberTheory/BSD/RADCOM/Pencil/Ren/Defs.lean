@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Defs
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.RenDefs
@@ -24,9 +25,6 @@ def ren : Pen T C where
 
 @[simp] lemma ren_supp : (F.ren S f).supp = S := rfl
 
-lemma ren_dom :
-    (F.ren S f).dom = {u | u.Width S ∧ u.ren f ∈ F.dom} := rfl
-
 @[simp] lemma mem_ren_dom (u) :
     u ∈ (F.ren S f).dom ↔ u.Width S ∧ u.ren f ∈ F.dom := Iff.rfl
 
@@ -45,9 +43,6 @@ def renAdd : Pen T C where
   map_on _ _ _ := F.map_on ..
 
 @[simp] lemma renAdd_supp : (F.renAdd S f b).supp = S := rfl
-
-lemma renAdd_dom :
-    (F.renAdd S f b).dom = {u | u.Width S ∧ u.ren f + b ∈ F.dom} := rfl
 
 @[simp] lemma mem_renAdd_dom (u) :
     u ∈ (F.renAdd S f b).dom ↔ u.Width S ∧ u.ren f + b ∈ F.dom := Iff.rfl

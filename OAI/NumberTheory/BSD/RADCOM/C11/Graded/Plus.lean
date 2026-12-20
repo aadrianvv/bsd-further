@@ -134,14 +134,6 @@ theorem plus (h : f.Over g x y) (h' : f'.Over g' x' y') :
   · rintro (_|_); exact h.gr; exact h'.gr
   · rintro (_|_); exact h.arr; exact h'.arr
 
-theorem im_le_cut (h : f.Over g x y) : y.im ≤ g.cut x.im := by
-  rw [← Arr.map_full h.gr.src, ← h.src.cut_full]
-  exact h.map_cut_le (Arr.map_full h.arr.src).le
-
-theorem cut_le_ker (h : f.Over g x y) : f.cut x.ker ≤ y.ker := by
-  apply (Arr.map_eq_bot_iff (h.gr.src ▸ f.cut_le _)).mp
-  exact bot_unique ((h.map_cut_le x.map_ker.le).trans h.tgt.cut_bot.le)
-
 end Over
 
 variable {ι κ : Type*} [Finite ι] [Finite κ] {a b : C.Stack ι}
@@ -176,25 +168,5 @@ theorem Amp.plus {a' b' : C.Stack κ} (h : Amp f g a b) (h' : Amp f g' a' b') :
     Amp f (g ⊞ g') (a.plus a') (b.plus b') := by
   refine ⟨?_, h.src⟩
   simpa using h.toBundle.plus h'.toBundle
-
-theorem Bundle.pointPlus {a' b' : C.Stack ι}
-    {m n : ι → C.Fil γ} (h : Bundle m f a b) (h' : Bundle n g a' b') :
-    Bundle (fun i => m i ⊞ n i) (f ⊞ g) (a.pointPlus a') (b.pointPlus b') where
-  total := h.total.plus h'.total
-  valid i := (h.valid i).plus (h'.valid i)
-  base := by simp [h.base, h'.base]
-  gr := by simp [h.gr, h'.gr]
-  base_part i := by simp [h.base_part, h'.base_part]
-  gr_part i := by simp [h.gr_part, h'.gr_part]
-  inc i := by
-    rw [Stack.pointPlus_inc, Stack.pointPlus_inc]
-    exact (h.inc i).plus (h'.inc i)
-  pr i := by
-    rw [Stack.pointPlus_pr, Stack.pointPlus_pr]
-    exact (h.pr i).plus (h'.pr i)
-
-theorem Amp.pointPlus {a' b' : C.Stack ι} (h : Amp f g a b) (h' : Amp f' g' a' b') :
-    Amp (f ⊞ f') (g ⊞ g') (a.pointPlus a') (b.pointPlus b') :=
-  ⟨h.toBundle.pointPlus h'.toBundle, h.src.plus h'.src⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Fil

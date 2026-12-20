@@ -58,19 +58,11 @@ theorem Charged.output (h : D.Charged p S d w X Y) : D.Trail p S Y := by
   · exact hb.mono (by trop)
   · exact hc.mono (by trop)
 
-theorem Trail.prox (w : Weights) (ha : p.Allows d) (h : ∀ i, D.Trail p S (X i)) :
-    D.Trail p S ((D.cost d).prox w X) :=
-  Charged.output ⟨ha,h,rfl⟩
-
 theorem Charged.ok (h : D.Charged p S d w X Y) : d.OK := h.allows.ok
 
 theorem Charged.gap (h : D.Charged p S d w X Y) (Z) :
     D.cost d Y + fid w X Y + Y.d Z ^ 2/2 ≤ D.cost d Z + fid w X Z := by
   rw [h.eq]; exact Loss.gap ..
-
-theorem Charged.mono (h : D.Charged p S d w X Y) (e : p ≤ q) :
-    D.Charged q S d w X Y :=
-  ⟨h.allows.mono e,fun i => (h.input i).mono e,h.eq⟩
 
 theorem Charged.fired (h : D.Charged p S d w X Y) : D.Fired p S d Y :=
   ⟨w,X,h⟩
@@ -82,9 +74,6 @@ theorem Fired.allows (h : D.Fired p S d Y) : p.Allows d := by
   obtain ⟨_,_,h⟩ := h; exact h.allows
 
 theorem Fired.ok (h : D.Fired p S d Y) : d.OK := h.allows.ok
-
-theorem Fired.mono (h : D.Fired p S d Y) (e : p ≤ q) : D.Fired q S d Y := by
-  obtain ⟨_,_,h⟩ := h; exact (h.mono e).fired
 
 namespace Trail
 
@@ -164,20 +153,6 @@ theorem pair (h : D.Trail p S Y)
   have b := pow_le_pow_left₀ (Pt.d_nonneg ..) (h.d_to (fun d a => zero d a t)) 2
   simp only [Pt.d_sq,Pt.pair_smul,max_eq_left ht] at b
   cash
-
-theorem seg_res (h : D.Trail p S Y) (h' : D.Trail p S Z)
-    {a} (ha : 0 ≤ a ∧ a ≤ 1) : D.Trail p S (Y.seg Z (topS.res a)) := by
-  have t := Trail.prox (Weights.two a ha) p.allows_idle (X := triple Y Z Y)
-    (fun i => by cases i; exact h; exact h'; exact h)
-  rw [D.cost_idle,Loss.zero_two] at t
-  exact t
-
-theorem seg (h : D.Trail p S Y) (h' : D.Trail p S Z)
-    {a} (ha : 0 ≤ a ∧ a ≤ 1) : D.Trail p S (Y.seg Z a) := by
-  have e : topS.res (min (max a.val 0) 1) = a := by
-    rw [Scale.res_min (by rtrop) (by rtrop), Scale.res_max (by rtrop) (by rtrop)]
-    simp [max_eq_left ha.1,min_eq_left ha.2]
-  rw [← e]; exact h.seg_res h' (by constructor <;> trop)
 
 end Trail
 end OAI.NumberTheory.RankCircuits.Harp.Instrument

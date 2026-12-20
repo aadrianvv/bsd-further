@@ -136,10 +136,6 @@ lemma P_change (hp : p.Nonneg) (hw : p.w = q.w) (t : ℝ) :
     D.P q t - D.P p t ≤ ∑ i, p.w i * gap (q.tgt i) (p.tgt i) :=
   h.sub_P_le_of_loss (fun _ _ ↦ hp.loss_change hw _) t
 
-lemma P_mono (hp : p.Nonneg) (hw : p.w = q.w) (ht : p.tgt ≤ q.tgt) (t : ℝ) :
-    D.P p t ≤ D.P q t :=
-  h.P_le_of_loss (fun _ _ ↦ hp.loss_ge hw ht _) t
-
 lemma P_append_le (p : Pens ι L) (hq : q'.Nonneg) (t : ℝ) :
     D.P (p.append q') t ≤ D.P p t :=
   h.P_le_of_loss (fun x _ ↦ by simp [hq.loss_nonneg]) t
@@ -233,9 +229,6 @@ lemma pObj_le_P (p : Pens ι L) (t : ℝ) (hx : D.Reg x) :
 lemma P_le_iff : D.P p t ≤ c ↔ ∀ x, D.Reg x → D.pObj p t x ≤ c :=
   h.feasible.P_le_iff
 
-lemma lt_P_iff : c < D.P p t ↔ ∃ x, D.Reg x ∧ c < D.pObj p t x :=
-  h.feasible.lt_P_iff
-
 lemma popt_iff : D.POpt p t x ↔ D.Reg x ∧ ∀ y, D.Reg y → D.pObj p t y ≤ D.pObj p t x :=
   h.feasible.popt_iff
 
@@ -243,46 +236,12 @@ lemma P_nonneg (p : Pens ι L) (t : ℝ) : 0 ≤ D.P p t := h.feasible.P_nonneg 
 
 lemma monotone_P (p : Pens ι L) : Monotone (D.P p) := h.feasible.monotone_P p
 
-lemma convexOn_P (p : Pens ι L) : ConvexOn ℝ univ (D.P p) := h.feasible.convexOn_P p
-
-lemma continuous_P (p : Pens ι L) : Continuous (D.P p) := h.feasible.continuous_P p
-
 variable [ContinuousInf L] [ContinuousLen L] {α : Type*}
-
-lemma tendsto_P {l : Filter α} {f : α → Pens ι L} {g : α → ℝ}
-    (hf : Tendsto f l (𝓝 p)) (hg : Tendsto g l (𝓝 t)) :
-    Tendsto (fun i ↦ D.P (f i) (g i)) l (𝓝 (D.P p t)) := h.feasible.tendsto_P hf hg
-
-lemma continuous_P' [TopologicalSpace α] {f : α → Pens ι L} {g : α → ℝ}
-    (hf : Continuous f) (hg : Continuous g) :
-    Continuous (fun i ↦ D.P (f i) (g i)) := h.feasible.continuous_P' hf hg
-
-omit [LenZero L] in
-lemma closed_pObj :
-    IsClosed {z : Pens ι L × ℝ × L × ℝ |
-      D.Reg z.2.2.1 ∧ z.2.2.2 ≤ D.pObj z.1 z.2.1 z.2.2.1} := by
-  have c : Continuous (fun z : Pens ι L × ℝ × L × ℝ ↦
-      (z.2.2.1, z.2.2.2 + z.1.loss z.2.2.1 - z.2.1 * len z.2.2.1)) := by fun_prop
-  simp only [pObj, le_sub_iff_add_le, ← sub_le_iff_le_add]
-  exact h.closed.preimage c
-
-omit [LenZero L] in
-lemma usc_pObj {l : Filter α} [l.NeBot] {f : α → Pens ι L} {g : α → ℝ}
-    {z : α → L} {v : α → ℝ}
-    (tf : Tendsto f l (𝓝 p)) (tg : Tendsto g l (𝓝 t)) (tz : Tendsto z l (𝓝 x))
-    (tv : Tendsto v l (𝓝 c))
-    (hz : ∀ᶠ i in l, D.Reg (z i) ∧ v i ≤ D.pObj (f i) (g i) (z i)) :
-    D.Reg x ∧ c ≤ D.pObj p t x :=
-  h.closed_pObj.mem_of_tendsto
-    (tf.prodMk_nhds (tg.prodMk_nhds (tz.prodMk_nhds tv))) hz
 
 end Good
 
 lemma FullOn.lipschitz_P (h : D.FullOn u) (p : Pens ι L) :
     LipschitzWith (len u).toNNReal (D.P p) :=
   h.feasible.lipschitz_P p fun _ ↦ h.le
-
-lemma Weak.P_nonneg (h : D.Weak) (p : Pens ι L) (t : ℝ) : 0 ≤ D.P p t :=
-  h.feasible.P_nonneg h.toLaw p t
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

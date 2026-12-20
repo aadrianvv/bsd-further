@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Tunnel.Rails
@@ -62,20 +63,9 @@ lemma pair : Tracks (x.pair y) ((z.onto l x).pair (z.onto l y)) := by
   rw [← p.link.pair q.link]
   exact z.forward.pair p.fits q.fits
 
-lemma d₁ : Tracks (x.d₁ y) ((z.onto l x).d₁ (z.onto l y)) := by
-  rw [← p.link.d₁ q.link]
-  exact z.forward.d₁ p.fits q.fits
-
-lemma owe (t : Tracks a b) : Tracks (x.owe y a) ((z.onto l x).owe (z.onto l y) b) := by
-  rw [← p.link.owe q.link]
-  exact z.forward.owe p.fits q.fits t
-
 lemma tail (t : Tracks a b) : Tracks (x.tail y a) ((z.onto l x).tail (z.onto l y) b) := by
   rw [← p.link.tail q.link]
   exact z.forward.tail p.fits q.fits t
-
-lemma owe_zero : Tracks (x.owe y 0) ((z.onto l x).owe (z.onto l y) 0) :=
-  p.owe q (by rtrop)
 
 lemma eq_iff : z.onto l x = z.onto l y ↔ gS.Tiny (x.d y).val := by
   rw [← p.link.eq_iff q.link,z.forward.eq_iff p.fits q.fits]

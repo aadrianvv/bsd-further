@@ -63,8 +63,6 @@ lemma shine : Shine q f := by
   refine le_antisymm ?_ ((h.param.crisp s).lower c)
   mist only [h.param.one s,b,s.const c]
 
-lemma ne : f ≠ 0 := h.shine.ne
-
 lemma quiet : Quiet (deck (plinth q)) f := by
   obtain ⟨c,_,_,e⟩ := h.form
   rw [e]

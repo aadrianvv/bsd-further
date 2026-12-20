@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Pair
 public import OAI.NumberTheory.RankCircuits.Flags.ShowPair
@@ -14,10 +15,6 @@ variable {H G : Scale} {I : Obj} {f : I → H.R} {g : I → G.R}
 theorem Penalty.coarsen (hf : Penalty f) (le : G ≤ H)
     (h : ∀ i, (f i).val =ₐ[G.v] (g i).val) : Penalty g :=
   Reward.coarsen hf le (fun i => by rtrop only [le,h i])
-
-theorem TwoWay.coarsen (hf : TwoWay f) (le : G ≤ H)
-    (h : ∀ i, (f i).val =ₐ[G.v] (g i).val) : TwoWay g :=
-  ⟨hf.1.coarsen le h,hf.2.coarsen le h⟩
 
 theorem Petit.represent (hg : Petit g) :
     ∃ x : I → ℝˢ, Petit x ∧ (∀ i, G.Mod (x i)) ∧ ∀ i, G.res (x i) = g i := by
@@ -153,10 +150,6 @@ variable {I : NSA.Obj} {v : I → C.Chart g} {x : I → G.R}
     Penalty (fun i => (v i).rel (x i)) := by
   simpa only [Penalty,rel,neg_div] using reward_rel hv hx.reward_neg
 
-@[rich] theorem twoway_rel (hv : Petit v) (hx : TwoWay x) :
-    TwoWay (fun i => (v i).rel (x i)) :=
-  ⟨reward_rel hv hx.1,penalty_rel hv hx.2⟩
-
 @[rich] theorem reward_read (hv : Petit v) (hx : Reward x)
     (m : ∀ i, (v i).Small (x i)) :
     Reward (fun i => (v i).read (x i)) := by
@@ -177,21 +170,6 @@ variable {I : NSA.Obj} {v : I → C.Chart g} {x : I → G.R}
     (m : ∀ i, (v i).Small (x i)) :
     TwoWay (fun i => (v i).read (x i)) :=
   ⟨reward_read hv hx.1 m,penalty_read hv hx.2 m⟩
-
-@[rich] theorem reward_read' (hv : Petit v) (hx : Reward x)
-    (m : ∀ i, (v i).Small (x i)) :
-    Reward (fun i => (v i).read' _ (m i)) :=
-  reward_read hv hx m
-
-@[rich] theorem penalty_read' (hv : Petit v) (hx : Penalty x)
-    (m : ∀ i, (v i).Small (x i)) :
-    Penalty (fun i => (v i).read' _ (m i)) :=
-  penalty_read hv hx m
-
-@[rich] theorem twoway_read' (hv : Petit v) (hx : TwoWay x)
-    (m : ∀ i, (v i).Small (x i)) :
-    TwoWay (fun i => (v i).read' _ (m i)) :=
-  twoway_read hv hx m
 
 end
 

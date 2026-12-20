@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Anchors
 public import OAI.NumberTheory.HeckeWeil.EN.Parallel
@@ -173,13 +174,5 @@ lemma val_decode {x : W' (r' A)} (hx : D'.Fits x) :
     p.val ((p.decode j inside).get x) = j.i x := p.val_get (inside hx)
 
 end Pith
-
-/-- Identity inclusion on anchored centers. -/
-abbrev identity (D : Anchors W r 1) : AnchorInc D D where
-  i x := x
-  line _ _ := rfl
-  dist _ _ := rfl
-  act _ _ _ := rfl
-  ten _ _ := rfl
 
 end OAI.NumberTheory.HeckeWeil.Ent.Extract

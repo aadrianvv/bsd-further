@@ -49,21 +49,6 @@ lemma ballU_compact : IsCompact (ballU K r : Set (B K r)ˣ) := by
 lemma ballU_open : IsOpen (ballU K (some p) : Set (B K (some p))ˣ) := by
   rw [ballU_some]; exact intU_open
 
-abbrev spotU (K : Type) [Field K] [NumberField K] (r : Row) :
-    Bank (B K r)ˣ (fun v : Spot K r => v.Fˣ) where
-  get v := v.readU
-  send v := v.postU
-  std v := v.ballU
-  compact_std := Spot.ballU_compact
-  open_std := by simp
-  get_send v x := Units.ext (v.read_post x.val)
-  get_send_of_ne h x := Units.ext (Spot.read_post_of_ne h x.val)
-  ext h := Units.ext (ext_spot fun v => congrArg Units.val (h v))
-  fill x _ := mkU x
-  tendsto' := by
-    intro α l f g
-    rw [tendstoU]; simp
-
 lemma ballU_late : ∀ᶠ r in cofinite, ballU K r = intU K r :=
   cofinite_row.mpr (Eventually.of_forall fun _ => ballU_some)
 

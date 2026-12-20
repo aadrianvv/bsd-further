@@ -22,9 +22,6 @@ def late : Filter (Z G) := comap t atTop
 lemma tendsto_t_early : Tendsto (t : Z G → _) early atBot :=
   tendsto_comap
 
-lemma tendsto_t_late : Tendsto (t : Z G → _) late atTop :=
-  tendsto_comap
-
 lemma tendsto_R_early : Tendsto (R : Z G → _) early (𝓝 0) :=
   Real.tendsto_exp_atBot.comp tendsto_t_early
 
@@ -61,9 +58,6 @@ instance : (late : Filter (Z G)).NeBot := tendsto_tau_late.neBot
 instance : (late : Filter (Z G)).IsCountablyGenerated := by
   unfold late
   infer_instance
-
-lemma tendsto_inv_late : Tendsto (fun z : Z G => z⁻¹) late early :=
-  tendsto_early_iff.mpr (tendsto_neg_atTop_atBot.comp tendsto_t_late)
 
 end Z
 

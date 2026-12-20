@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Rack
 
@@ -102,7 +103,6 @@ theorem light_pair (a) :
 
 abbrev cast (r : Reads) := z.bounce (z.X r)
 
-@[legal] theorem legal_cast : Legal z.cast := by unfold cast; legal
 @[simp] theorem cast_empty : z.cast ∅ = 0 := by simp [cast]
 
 /-- Preserve distances through ruby between arbitrary vertices,

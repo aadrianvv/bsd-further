@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -39,9 +40,6 @@ lemma cash_move {x y : A} (c : ℝ) : x + cash c ≤ y ↔ x ≤ y + cash (-c) :
   · intro h
     simpa only [add_assoc, ← map_add, neg_add_cancel, map_zero, add_zero]
       using add_le_add_left h (cash c)
-
-@[simp] lemma cash_cancel {x y : A} (c : ℝ) : x + cash c ≤ y + cash c ↔ x ≤ y := by
-  rw [cash_move, add_assoc, ← map_add, add_neg_cancel, map_zero, add_zero]
 
 omit [IsOrderedAddMonoid A] in
 lemma cash_close {x y : A} {c : ℝ} (h : ∀ b : ℝ, c < b → x ≤ y + cash b) :

@@ -115,9 +115,6 @@ lemma lift_zero (P : Obj E A L) : lift P 0 = P := ext (Form.lift_zero _)
 lemma lift_lift (P : Obj E A L) (s t) : lift (lift P s) t = lift P (s+t) :=
   ext (Form.lift_lift ..)
 
-lemma lift_sup (P Q : Obj E A L) (t) : lift (P ⊔ Q) t = lift P t ⊔ lift Q t := rfl
-lemma lift_inf (P Q : Obj E A L) (t) : lift (P ⊓ Q) t = lift P t ⊓ lift Q t := rfl
-
 lemma mono_lift (t) {P Q : Obj E A L} (h : P ≤ Q) : lift P t ≤ lift Q t :=
   Form.mono_lift t h
 

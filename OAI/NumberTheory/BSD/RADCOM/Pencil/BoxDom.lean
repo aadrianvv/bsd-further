@@ -161,15 +161,6 @@ theorem onSet_of_mem_hull_boxDom (hw : w ∈ hull (S ∪ U) (boxDom D E)) :
   exact ⟨hd.upper hu (onSet_width ww.allowed S) (onSet_mono _ le),
     he.upper hv (onSet_width ww.allowed U) (onSet_mono _ le)⟩
 
-theorem add_mem_hull_boxDom (hu : u.On S) (hv : v.On U) :
-    u+v ∈ hull (S ∪ U) (boxDom D E) ↔ u ∈ D ∧ v ∈ E := by
-  constructor
-  · intro h
-    have := onSet_of_mem_hull_boxDom hd he hs h
-    rwa [onSet_add_left hu hv hs, onSet_add_right hu hv hs] at this
-  · rintro ⟨hu',hv'⟩
-    exact (hd.toWidths.boxDom he.toWidths).subset_hull (mem_boxDom hu' hv')
-
 end
 
 /-- No width entry crosses the indicated set of marks. -/
@@ -179,10 +170,6 @@ def SplitAt (S : Finset ℕ) (w : HMat ℕ) : Prop :=
 theorem SplitAt.inter (h : SplitAt S w) (h' : SplitAt U w) : SplitAt (S ∩ U) w := by
   intro i j ne
   rw [Finset.mem_inter, Finset.mem_inter, h ne, h' ne]
-
-theorem SplitAt.union (h : SplitAt S w) (h' : SplitAt U w) : SplitAt (S ∪ U) w := by
-  intro i j ne
-  rw [Finset.mem_union, Finset.mem_union, h ne, h' ne]
 
 theorem SplitAt.of_on (h : w.On S) : SplitAt S w :=
   fun _ _ ne => iff_of_true (h.1 ne) (h.2 ne)

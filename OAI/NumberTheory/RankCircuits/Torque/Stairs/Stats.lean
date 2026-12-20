@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -45,53 +46,10 @@ lemma Follows.pair (h : Follows tail P) (X : V.Flag) :
   rw [Flag.pair,h.lift _ (by simp)]
   simp only [Flag.moment_top]; rfl
 
-lemma Follows.probe {κD : HX.Sig G} {D : HX G κD} {W : D.Obj} {side : ℝˢ → W.Sub} {R : W.Flag}
-    (h : Follows tail P) (k : Follows side R)
-    (X : V.Flag) (Y : W.Flag) {d : G.R}
-    (e : ∀ r, StairFrac r →
-      |X.moment (tail r) - Y.moment (side r) - (1-G.res r) * (X.tr - Y.tr)| ≤ d) :
-    |P.pair X - R.pair Y| ≤ d := by
-  have lx : Legal (profile tail X) := h.profile_legal X
-  have ly : Legal (profile side Y) := k.profile_legal Y
-  rw [h.pair,k.pair,←avg_sub ..]
-  refine avg_abs ?_
-  intro i
-  unfold profile
-  rw [wish_eq]
-  convert e _ (part i) using 2
-  ring
-
-lemma Follows.neutral (h : Follows tail P) (X Y : V.Flag)
-    (e : ∀ r, StairFrac r →
-      X.moment (tail r) - Y.moment (tail r) = (1-G.res r) * (X.tr - Y.tr)) :
-    P.pair X = P.pair Y := by
-  apply sub_eq_zero.mp
-  apply abs_nonpos_iff.mp
-  apply h.probe h
-  intro r hr; rw [e r hr,sub_self,abs_zero]
-
 lemma Follows.moment (h : Follows tail P) (u : V.Sub) :
     P.moment u = avg (fun i => (u ⊓ tail (frac i)).dim - wish i * u.dim) := by
   rw [Flag.moment,h.lift _ (by simp)]
   simp only [inf_top_eq]
-
-lemma Follows.neutral_moment (h : Follows tail P) (u : V.Sub)
-    (e : ∀ r, StairFrac r → (u ⊓ tail r).dim = (1-G.res r) * u.dim) :
-    P.moment u = 0 := by
-  rw [h.moment]
-  simp only [fun i => e _ (part i),wish_eq,sub_self,avg_const]
-
-lemma Fair.orth {side : ℝˢ → V.Sub} {R : V.Flag}
-    (h : Fair tail P) (k : Follows side R)
-    (e : ∀ r t, StairFrac r → StairFrac t →
-      (side t ⊓ tail r).dim = (1-G.res r) * (side t).dim) :
-    P.pair R = 0 := by
-  rw [Flag.pair_comm,k.pair]
-  have : profile side P = fun _ => 0 := by
-    funext i
-    rw [profile,h.tr,mul_zero,sub_zero]
-    exact h.toFollows.neutral_moment _ (fun r hr => e r _ hr (part i))
-  rw [this,avg_const]
 
 def kernel (i j : (grid G).cell) :=
   if (grid G).right j ≤ (grid G).right i then wish i else wish j

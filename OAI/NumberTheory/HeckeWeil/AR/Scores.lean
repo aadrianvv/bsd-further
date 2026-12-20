@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Flat
@@ -127,13 +128,6 @@ variable [ScoreTheory X] {S : Set X}
 
 lemma MaxFlat.scores (h : MaxFlat S) : ∃ μ, ScoreLaw S μ :=
   scores_scale h zero_le_one
-
-lemma MaxFlat.scores_prob (h : MaxFlat S) (hp : 0 < rate X) :
-    ∃ μ, ScoreLaw S μ (rate X)⁻¹ ∧ IsProbabilityMeasure μ := by
-  obtain ⟨μ, k⟩ := scores_scale h (inv_nonneg.mpr hp.le)
-  have := k.finite
-  have u : μ.real univ = 1 := k.mass.trans (inv_mul_cancel₀ hp.ne')
-  exact ⟨μ, k, ⟨by simpa using congrArg ENNReal.ofReal u⟩⟩
 
 lemma MaxFlat.of_cuts [CutTheory X] (h : MaxFlat S) {x : X}
     (hx : ∀ t, ind (cut x t) ∈ S) : x ∈ S := by

@@ -84,9 +84,6 @@ namespace Chart
 lemma emb_at (m : p ∈ c) (x) : p.sym (c.emb x) = x ⟨p,m⟩ :=
   dite_eq_left m
 
-@[simp] lemma read_emb (c : E.Chart) (x) : c.read (c.emb x) = x :=
-  funext fun p => emb_at p.2 _
-
 lemma sound_empty : Sound (∅ : E.Chart) := by simp [Sound]
 lemma within_empty : Within ∅ s := by simp [Within]
 
@@ -101,9 +98,6 @@ lemma Within.union (h : c.Within s) (j : d.Within s) : Within (c ∪ d) s :=
 
 lemma Within.mono (h : c.Within s) (l : s ⊆ t) : c.Within t :=
   fun _ m => l (h _ m)
-
-lemma Within.down (h : d.Within s) (l : c ⊆ d) : c.Within s :=
-  fun _ m => h _ (l m)
 
 lemma Sound.inter (h : c.Sound) (j : d.Sound) : Sound (c ∩ d) := by
   intro a m
@@ -131,11 +125,6 @@ lemma Sound.disjoint (h : c.Sound) (j : d.Sound)
   obtain ⟨r,mr⟩ := (h.inter j).root_of_nonempty ⟨p, Finset.mem_inter.mpr ⟨m,n⟩⟩
   exact Set.disjoint_left.mp disj (hc _ (Finset.mem_inter.mp mr).1)
     (hd _ (Finset.mem_inter.mp mr).2)
-
-lemma Sound.sub (h : d.Sound) (sub : c ⊆ d)
-    (close : ∀ a, Spot.key a ∈ c → ∀ p ∈ d, p.level ≤ a.n → p ∈ c) :
-    c.Sound :=
-  fun _ m => ⟨(h _ (sub m)).1, (h _ (sub m)).2.level (close _ m)⟩
 
 lemma Sound.insert_key (h : c.Sound) (leg : a.Legal) (u : Uses c a.arg) :
     Sound (insert (.key a) c) := by
@@ -172,10 +161,6 @@ end Chart
 
 lemma Uses.emb (h : Uses c f) (x) : f (c.emb (c.read x)) = f x :=
   h fun _ m => c.emb_at m _
-
-lemma Uses.range_emb (h : Uses c f) : Set.range (f ∘ c.emb) = Set.range f :=
-  Set.Subset.antisymm (Set.range_comp_subset_range ..)
-    (by rintro _ ⟨x,rfl⟩; exact ⟨_,h.emb x⟩)
 
 /-- Sound charts on `s`. -/
 def canvas (s : Set E.Root) : Filter E.Chart :=
@@ -253,11 +238,6 @@ lemma map₂ (h : On s f) (j : On s g) (k : A → B → C) :
 lemma pi {I : Type} [Finite I] {A : I → Type} {f : (i : I) → E.Ω → A i}
     (h : ∀ i, On s (f i)) : On s (fun ω i => f i ω) :=
   iff_canvas.mpr ((eventually_all.mpr fun i => (h i).canvas).mono fun _ => Uses.pi)
-
-lemma finite_range (h : On s f) : (Set.range f).Finite := by
-  obtain ⟨c,_,_,h⟩ := h
-  rw [← h.range_emb]
-  exact Set.finite_range _
 
 end On
 

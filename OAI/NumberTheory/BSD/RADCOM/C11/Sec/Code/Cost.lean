@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Sec.Code.Tests
@@ -50,13 +51,6 @@ theorem tests_gap_le (W : ι → C.Cut) :
     gap (s.tests e U) (s.tests e W) ≤ ∑ i, gap (U i) (W i) :=
   (s.cost_le _ _ (s.tests_le_full ..)).trans
     (Finset.sum_le_sum fun i _ ↦ gap_mono (s.map_tests _ _ i) le_rfl)
-
-theorem cost_full (he : (s.evs e).Epi) :
-    gap s.obj.full (s.tests e U) = ∑ i, gap V.full (U i) := by
-  rw [tests_eq, ← Arr.gap_map _ (by wt), Arr.map_full (s.src_evs e), he, tgt_evs]
-  change gap (V.colsStack ι).total.full _ = _
-  rw [← (V.colsStack ι).box_full]
-  exact (V.colsStack ι).gap_box (fun _ ↦ le_rfl) U
 
 theorem cost_ge (hy : Y ≤ s.obj.full)
     (X : ι → C.Cut) (hX : ∀ i, X i ≤ Y)
@@ -122,11 +116,6 @@ theorem via_cost_bot_le (hy : Y ≤ s.obj.full) :
 
 end via
 
-theorem Detects.len_le {s : SectCode V T} {S : Finset T} (hd : s.Detects S)
-    (hy : Y ≤ s.obj.full) :
-    len Y ≤ ∑ t ∈ S, len (s.valAt Y t) := by
-  simpa [gap, hd.via_bot] using s.via_cost_bot_le S hy
-
 open Filter Topology
 
 theorem tendsto_via (Y) :
@@ -173,9 +162,6 @@ theorem le_pass_iff :
 
 @[simp] theorem pass_full : s.pass S A V.full = s.via S A := by
   rw [pass, through_full, inf_eq_right.mpr (s.via_le_full ..)]
-
-omit [C.Complete] in
-theorem loss_nonneg : 0 ≤ s.loss S A B := gap_nonneg ..
 
 variable {A B}
 theorem through_le_pass (h : A ≤ B) : s.through A ≤ s.pass S A B :=

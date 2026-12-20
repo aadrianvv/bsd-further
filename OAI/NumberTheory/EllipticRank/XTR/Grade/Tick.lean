@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Grade.Bins
 
@@ -16,9 +17,6 @@ namespace Bins
 variable (g : Bins G)
 
 /- Geometry of cells. -/
-
-@[legal]
-theorem legal_line2 : Legal (fun (p : g.Shift) (i : g.Row) => g.line p (hval i)) := by legal
 
 def mark (p j : ℕˢ) : ℝˢ :=
   if j < g.n then g.a + j*g.h + p*g.error else g.b

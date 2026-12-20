@@ -39,9 +39,6 @@ theorem refl (X : C.Ob) : SES X X 0 :=
 
 variable [C.Ab]
 
-theorem sub_quot (X : C.Ob) (U : C.Cut) : SES (X.sub U) X (X.quot U) :=
-  ⟨_,_,incl_on ..,proj_on ..,X.shortExact U⟩
-
 private theorem half_diamond (hi : i :ₒ A ⟶ X) (hp : p :ₒ X ⟶ B)
     (mi : i.Mono) (ep : p.Epi) :
     ∃ S, SES (X.sub (i.im ⊓ p.ker)) A S ∧ SES S B (X.quot (i.im ⊔ p.ker)) := by

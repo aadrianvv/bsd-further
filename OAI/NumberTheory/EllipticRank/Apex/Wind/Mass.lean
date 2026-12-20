@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Tilt
 public import Mathlib.Analysis.Convex.Measure
@@ -60,27 +61,5 @@ theorem Sector.mass_le (K : Sector ι) : K.mass ≤ 1 := measureReal_le_one
 theorem angular_frontier {s : Set (Slope ι)} (hs : Convex ℝ s) :
     angular ι (frontier s) = 0 :=
   angular_ac (hs.addHaar_frontier _)
-
-theorem normalizer_upper (ι : Type) [Fintype ι] :
-    normalizer (dim ι) ≤ (dim ι : ℝ) ^ (dim ι + 1) := by
-  have hd : (1:ℝ) ≤ dim ι := by simp [dim]
-  have h := angular_lower (s := Icc (0 : Slope ι) 1) measurableSet_Icc (dim ι)
-    (zero_lt_one.trans_le hd) (by
-      intro x hx
-      refine le_of_sq_le_sq ?_ (zero_le_one.trans hd)
-      rw [radius_sq]
-      calc
-        _ ≤ ∑ _ : Option ι, (1 : ℝ)^2 := by
-          refine Finset.sum_le_sum ?_
-          rintro (_|i) _
-          · exact le_rfl
-          · exact pow_le_pow_left₀ (hx.1 i) (hx.2 i) _
-        _ = dim ι := by simp [dim]
-        _ ≤ _ := by nlinarith)
-  have h' := h.trans measureReal_le_one
-  rw [Measure.real, Real.volume_Icc_pi] at h'
-  simp only [Pi.one_apply, Pi.zero_apply, sub_zero, ENNReal.ofReal_one, Finset.prod_const_one,
-    ENNReal.toReal_one, mul_one, dens] at h'
-  exact (div_le_one (pow_pos (zero_lt_one.trans_le hd) _)).mp h'
 
 end OAI.NumberTheory.EllipticRank.Wind

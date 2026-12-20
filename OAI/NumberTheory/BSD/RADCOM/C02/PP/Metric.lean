@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.Completion
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.Defect
@@ -240,10 +241,6 @@ lemma d_move (e : Iso A B) (r : L.Hom M) (P Q : Obj E A L) :
 lemma d_gate (g : A.Gate B) (r : L.Hom M) (P Q : Obj E A L) :
     h.d (Obj.gate g r P) (Obj.gate g r Q) = h.d P Q :=
   h.d_move ..
-
-lemma d_iso (e : Iso A B) (P Q : Obj E A L) :
-    h.d (iso e P) (iso e Q) = h.d P Q := by
-  rw [← move_refl_right, ← move_refl_right, h.d_move]
 
 lemma d_tail (P Q : Obj E A L) {y : X B M} (hy : E.Gen y) :
     h.d (ten P (atom hy)) (ten Q (atom hy)) = h.d P Q :=

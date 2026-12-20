@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Box
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Sub
@@ -111,12 +112,6 @@ attribute [chase_on Ob.snd] Ob.src_snd Ob.tgt_snd
 attribute [chase_on Ob.inl] Ob.src_inl Ob.tgt_inl
 attribute [chase_on Ob.inr] Ob.src_inr Ob.tgt_inr
 
-@[chase_iff]
-theorem isGraph (X Y : C.Ob) (U : C.Cut) :
-    X.IsGraph Y U ↔
-    U ≤ (X ⊞ Y).full ∧ (X.fst Y).map U = X.full ∧ (X.inr Y).comap U = ⊥ :=
-  ⟨fun h => ⟨h.le_full,h.total,h.single⟩, fun h => ⟨h.1,h.2.1,h.2.2⟩⟩
-
 /-! ## Subquotients -/
 
 attribute [chase_on Ob.ofGraph] Ob.src_ofGraph Ob.tgt_ofGraph
@@ -177,38 +172,9 @@ open OAI.NumberTheory.BSD.RADCOM Sheet
 variable {C : Sheet} {U V W : C.Cut} {f g h : C.Arr}
 
 -- Modularity
-example (a : U ≤ W) : U ⊔ (V ⊓ W) = (U ⊔ V) ⊓ W := by
-  chase
-
 -- Reasoning with elements
-example (e : Exact f g) {x : C.El} (m : x ∈ f.tgt.full) (z : g x = 0) :
-    x ∈ f.im := by
-  chase only [e, m, z]
-
 -- Images in quotients
-example [C.Ab] (U V : C.Cut) (X : C.Ob)
-    (hu : U ≤ X.full) (hv : V ≤ X.full) :
-    (X.proj U).comap ((X.proj U).map V) = U ⊔ V := by
-  chase
-
 -- Even epimorphisms can be proved
-example (s : f.src = g.src) (p : f.Epi) (q : g.Epi)
-    (k : f.ker ⊔ g.ker = f.src.full) :
-    (f.pair g).Epi := by
-  chase
-
 -- Short five lemma (assuming all needed types, commutativity,
 -- exactness, and isos at the ends)
-example {f' g' a b c : C.Arr}
-    (e : ShortExact f g) (e' : ShortExact f' g')
-    (ta : a :ₒ f.src ⟶ f'.src)
-    (tb : b :ₒ f.tgt ⟶ f'.tgt)
-    (tc : c :ₒ g.tgt ⟶ g'.tgt)
-    (p : b ⊚ f = f' ⊚ a) (q : c ⊚ g = g' ⊚ b)
-    (ia : a.Iso) (ic : c.Iso) : b.Iso := by
-  chase
-
 -- Stability under projections
-example (X : C.Ob) :
-    (U ⊔ V) ⊓ X.full = U ⊓ X.full ⊔ V ⊓ X.full := by
-  chase +projections

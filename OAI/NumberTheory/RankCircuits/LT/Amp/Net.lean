@@ -45,12 +45,6 @@ lemma Converges.congr {v : α → Amp X} (h : Converges l u A) (e : u =ᶠ[l] v)
     Converges l v A :=
   fun f hf => (h f hf).congr' (e.mono fun _ eq => by rw [eq])
 
-lemma Converges.push {p : X → Y} (h : Converges l u A) (c : Continuous p) :
-    Converges l (fun a => (u a).push p) (A.push p) := by
-  intro f hf
-  simp only [push_apply _ c hf]
-  exact h _ (hf.comp c)
-
 lemma converges_push (A : Amp X) {p : α → X → Y} {q : X → Y}
     (hp : ∀ a, Continuous (p a)) (hq : Continuous q)
     (t : ∀ x, Tendsto (fun z => p z.1 z.2) (l ×ˢ 𝓝 x) (𝓝 (q x))) :
@@ -59,11 +53,6 @@ lemma converges_push (A : Amp X) {p : α → X → Y} {q : X → Y}
   simp only [push_apply _ (hp _) hf, push_apply _ hq hf]
   exact A.tendsto_eval (fun a => hf.comp (hp a)) (hf.comp hq)
     (fun x => (hf.tendsto _).comp (t x))
-
-lemma Converges.within [l.NeBot] {s : Set X} (h : Converges l u A)
-    (e : ∀ᶠ a in l, (u a).Within s) : A.Within s :=
-  fun _ _ hf hg eq => tendsto_nhds_unique_of_eventuallyEq (h _ hf) (h _ hg)
-    (e.mono fun _ ha => ha hf hg eq)
 
 variable [Group X] [IsTopologicalGroup X]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.TrayPage
@@ -24,13 +25,6 @@ variable (z : Plates plain)
 def MM (s : Slot) (x y : ℝˢ) (A : z.branch) : z.C.Zone (Knobs.prod z.w z.w) :=
   (((z.ev s x).prod (z.ev s y)).preimage (z.br s A).graph).zone
 
-/-- Lens-free mask leakage: the branch escape from canonical into separated. -/
-def escape (s : Slot) (p : HPrime) (q : ℕˢ) (A : z.branch) :=
-  let c := z.unwind p q .canon
-  let m := z.unwind p q .sep
-  let U := (z.changeY s p c m).range
-  ((z.brY s p m m A).image U).leak U
-
 /-- Operation on a cold two-wire zone. Double-bar reduce → section context
   (both components) → double slot → tray restriction and pour. -/
 def emit (s : Slot) (p : HPrime) (q : ℕˢ) (x y : ℝˢ) (m n : Mode)
@@ -41,8 +35,6 @@ def emit (s : Slot) (p : HPrime) (q : ℕˢ) (x y : ℝˢ) (m n : Mode)
   (z.V₂ x p ×ₕ z.V₂ y p).hull (z.red₂ p U)
 
 @[legal] theorem legal_MM : Legal z.MM := by unfold MM; legal
-@[legal] theorem legal_escape : Legal z.escape := by unfold escape; legal
-@[legal] theorem legal_emit : Legal z.emit := by unfold emit; legal
 
 end Plates
 

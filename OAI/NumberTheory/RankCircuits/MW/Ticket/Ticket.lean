@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Ticket.Book
@@ -72,8 +73,6 @@ def m : G.R := (P ⊔ Q).H - Q.H
 @[legal] theorem legal_m : Legal (@m G _ C B) := by unfold m; legal
 
 theorem k_le : P.K ≤ P.U := inf_le_left
-theorem nonneg : 0 ≤ P.H := sub_nonneg.mpr (P.a.mono P.k_le)
-
 
 @[simp] theorem mem_K {o : Obs G} {x : P.X.El o} : x ∈ₕ P.K ↔ x ∈ₕ P.U ∧ P.f x = 0 := by simp [K]
 
@@ -224,10 +223,6 @@ theorem lub (p : P ≤ R) (q : Q ≤ S) : P ⊔ Q ≤ R ⊔ S :=
 
 theorem diff (h : Q ≤ P) : P.m Q =ₐ[B.r] P.H - Q.H := by
   trop [entropy (supLE le_rfl h), entropy (sub₁ (P := P) (Q := Q))]
-
-theorem reverse (h : P ≤ Q) (k : Q.H ≤ₐ[B.r] P.H) : Q ≤ P := by
-  rw [le_iff]
-  trop [diff h]
 
 theorem charge (p : P ≤ R ⊔ Q) (s : S ≤ Q) : P.m Q ≤ₐ[B.r] R.m S := by
   trop [entropy (supLE p sub₂), diminish R s]

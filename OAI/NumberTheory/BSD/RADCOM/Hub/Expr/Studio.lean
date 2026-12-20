@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Expr.Defs
@@ -185,11 +186,6 @@ instance : AddCommGroup (Hom x y) where
     eval a ((pad I).transport h) = (x.eval a).id := by
   cases h
   exact eval_id ..
-
-@[simp] lemma eval_pad_comp (a : I → C.Ob) (g : Hom y z) (f : Hom x y) :
-    eval a ((pad I).comp g f) = eval a g ⊚ eval a f := eval_comp ..
-@[simp] lemma eval_pad_id (a : I → C.Ob) (x : Expr I) :
-    eval a ((pad I).id x) = (x.eval a).id := eval_id ..
 
 end Hom
 

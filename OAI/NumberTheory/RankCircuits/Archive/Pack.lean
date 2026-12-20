@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Archive.Field
@@ -122,8 +123,6 @@ instance : Testable Scratch := fin_test (by trop)
 instance : Testable (Extra E) := fin_test (by trop)
 
 set_option synthInstance.maxSize 4096 in
-example : Testable (Active E ×ᵢ Pack E) := inferInstance
-
 theorem pack_card :
     0 < (hcard (Pack E) : ℝˢ) ∧ (hcard (Pack E) : ℝˢ) ≤ Cloud 649999988 := by
   rw [Pack,card_prod,card_prod,card_prod,hcard_hFin,hcard_hFin,hcard_hFin]

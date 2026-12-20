@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Packet
 public import OAI.NumberTheory.BSD.RADCOM.C03.SpecArrow.Defs
@@ -53,10 +54,6 @@ variable [BackAPI]
 
 @[simp] lemma tgt_redShort : (M.redShort v h b Q d m).tgt = v.bred h (M.obj b (Q-d)) := by
   rw [redShort, Arr.tgt_back, src_redMult]; rfl
-
-lemma redShort_on :
-    M.redShort v h b Q d m :ₒ v.bred h (M.obj b Q) ⟶ v.bred h (M.obj b (Q-d)) :=
-  ⟨M.src_redShort .., M.tgt_redShort ..⟩
 
 end
 

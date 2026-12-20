@@ -88,9 +88,6 @@ theorem bound (x : Celluloid p) : a.read x < a.rank p := (medium p).bound ..
 @[simp] theorem read_put {k} (h : k < a.rank p) (x : Celluloid p) : a.read (a.put k x) = k :=
   (medium p).recover h x
 
-@[simp] theorem read_wipe (x : Celluloid p) : a.read (a.wipe x) = 0 :=
-  a.read_put (p.width_pos _) _
-
 @[simp] theorem put_wipe (k) (x : Celluloid p) : a.put k (a.wipe x) = a.put k x := a.put_put ..
 
 @[simp] theorem wipe_put (k) (x : Celluloid p) : a.wipe (a.put k x) = a.wipe x := a.put_put ..

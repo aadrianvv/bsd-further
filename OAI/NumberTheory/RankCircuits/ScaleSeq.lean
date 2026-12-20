@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality; replay performance. -/
 module
 import all OAI.NumberTheory.RankCircuits.NSA.RootCount
@@ -174,11 +175,6 @@ theorem QN_pos (i : ℕ) : 0 < QN i := by
 
 theorem Q_strictMono : StrictMono Q := by intro _ _ h; trop [Q_gap h]
 
-theorem QN_strictMono : StrictMono QN := by
-  intro i j h
-  exact_mod_cast (show (QN i : ℝˢ) < QN j from Q_strictMono h)
-
-
 /-- log of the (real, pre-rounding) horizon. -/
 @[expose] def logHorizonCore : ℝˢ :=
   hexp ((57/100000) * hlog (Q 510000000))
@@ -242,9 +238,6 @@ theorem QS_strictMono : StrictMono QS := by
   trop [Q_gap h]
 
 -- examples
-example : (0 : ℝˢ) < QN 12 := by trop
-example : (0 : ℝˢ) < Qbits 12 := by trop
-
 theorem QN_pow_two (i : ℕ) : QN i = 2 ^ Qbits i := rfl
 theorem Q_pow_two (i : ℕ) : Q i = 2 ^ Qbits i := by
   unfold Q QN
@@ -258,13 +251,6 @@ theorem Qbits_strictMono : StrictMono Qbits := by
   intro i j h
   exact_mod_cast (show (Qbits i : ℝˢ) < Qbits j by trop [bits_gap h])
 
-theorem QN_dvd {i j : ℕ} (h : i ≤ j) : QN i ∣ QN j := by
-  have hh := Qbits_strictMono.monotone h
-  unfold QN
-  standardize with hh
-  exact pow_dvd_pow _ hh
-
-
 -- Compare Q and log Q at closed numeric indices in trop.
 @[expose] def chainLog (i : ℕ) := hlog (Q i)
 @[trop_trigger NSA.hlog]
@@ -274,8 +260,5 @@ attribute [trop_nat_chain Q] Q_gap
 @[trop_nat_chain chainLog]
 theorem chainLog_gap {i j : ℕ} (h : i < j) :
     1 ≺ₐ[chainLog i] chainLog j := logQ_gap h
-
-example : (QS 1).Tiny (Q (10^8))⁻¹ ∧ 1 ≺ₐ[hlog (Q 3)] (Qbits (1+3) : ℝˢ) := by trop
-example : Q (2+2) = Q 4 := by trop
 
 end OAI.NumberTheory.RankCircuits.ScaleSeq

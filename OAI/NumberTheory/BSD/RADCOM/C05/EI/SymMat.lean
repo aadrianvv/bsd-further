@@ -239,15 +239,5 @@ theorem dot_pull (B : SymMat ι') (P : Matrix ι ι' ℝ) (A : SymMat ι) :
 theorem pull_mono (P : Matrix ι ι' ℝ) : Monotone (pull P) :=
   fun _ _ h => le_iff.mpr fun x => by simpa only [ev_pull] using le_iff.mp h _
 
-theorem pull_nonneg (P : Matrix ι ι' ℝ) {A : SymMat ι} (h : 0 ≤ A) :
-    0 ≤ pull P A := (map_zero (pull P)) ▸ pull_mono P h
-
-omit [Fintype ι'] in
-theorem pull_xy (P : Matrix ι ι' ℝ) (x y : ι → ℝ) :
-    pull P (xy x y) = xy (Pᵀ *ᵥ x) (Pᵀ *ᵥ y) := by
-  apply mat_injective
-  simp only [mat_pull, mat_xy, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add,
-    Matrix.add_mul, mul_vecMulVec, vecMulVec_mul, mulVec_transpose]
-
 end SymMat
 end OAI.NumberTheory.BSD.RADCOM.Energy

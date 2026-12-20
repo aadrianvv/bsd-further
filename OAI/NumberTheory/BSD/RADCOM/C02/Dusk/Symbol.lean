@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Place
 public import OAI.NumberTheory.RankCircuits.WAction
@@ -66,15 +67,8 @@ structure Reads (x : s.R) (a : (s.model q).A) : Prop where
   eval : s.Eval r x
   eq : s.dense q (s.den r x) = a
 
-lemma reads_zero : s.Reads q 0 0 :=
-  ⟨s.eval_zero r, by rw [den_zero,map_zero]⟩
-
 lemma reads_one : s.Reads q 1 1 :=
   ⟨s.eval_one r, by rw [den_one,map_one]⟩
-
-lemma reads_scalar (c : Cp p) :
-    s.Reads q (algebraMap (Cp p) _ c) (algebraMap (Cp p) _ c) :=
-  ⟨s.eval_scalar r c, by rw [den_scalar,AlgHom.commutes]⟩
 
 namespace Reads
 variable {s q} {x y : s.R} {a b : (s.model q).A}
@@ -105,9 +99,6 @@ lemma mul (h : s.Reads q x a) (g : s.Reads q y b) :
 
 lemma smul (h : s.Reads q x a) (c : Cp p) : s.Reads q (c • x) (c • a) :=
   ⟨h.eval.smul _, by rw [h.eval.den_smul, map_smul, h.eq]⟩
-
-lemma neg (h : s.Reads q x a) : s.Reads q (-x) (-a) :=
-  ⟨h.eval.neg, by rw [h.eval.den_neg, map_neg, h.eq]⟩
 
 lemma pow (h : s.Reads q x a) (n : ℕ) : s.Reads q (x^n) (a^n) := by
   induction n with

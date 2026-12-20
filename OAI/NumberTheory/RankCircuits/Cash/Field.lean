@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash.Frontend
@@ -42,20 +43,6 @@ theorem inv_rule (x : K) :
   refine ⟨le_or_gt _ _, le_or_gt _ _, lt_or_ge _ _, lt_or_ge _ _, ?_⟩
   exact or_iff_not_imp_left.mpr fun hx => mul_inv_cancel₀ hx
 
-@[cash_rule atField]
-theorem zpowOfNat (x : K) (n : Nat) :
-    x ^ (OfNat.ofNat n : ℤ) = x ^ n :=
-  zpow_natCast _ _
-
-@[cash_rule atField] theorem zpowCast (x : K) (n : Nat) :
-    x ^ (n : ℤ) = x ^ n := zpow_natCast _ _
-
-@[cash_rule atField] theorem zpowNeg (x : K) (n : ℤ) :
-    x ^ (-n) = (x ^ n)⁻¹ := zpow_neg _ _
-
-@[cash_rule atField] theorem smulN (n : Nat) (x : K) :
-    n • x = n*x := nsmul_eq_mul _ _
-
 @[cash_rule atField] theorem castNatAdd (x y : Nat) :
     (↑(x+y) : K) = (x : K) + y := Nat.cast_add _ _
 
@@ -65,14 +52,8 @@ theorem zpowOfNat (x : K) (n : Nat) :
 @[cash_rule atField] theorem castNatPow (x : Nat) (n : Nat) :
     (↑(x^n) : K) = (x : K) ^ n := Nat.cast_pow _ _
 
-@[cash_rule atField] theorem castNatMax (x y : Nat) :
-    (↑(max x y) : K) = max (x : K) y := Nat.cast_max _ _
-
 @[cash_rule atField] theorem castNatMin (x y : Nat) :
     (↑(min x y) : K) = min (x : K) y := Nat.cast_min _ _
-
-@[cash_rule atField] theorem castNatSucc (x : Nat) :
-    (↑(x.succ) : K) = (x : K) + 1 := Nat.cast_succ _
 
 @[cash_rule atField] theorem castNatSub (x y : Nat) :
     (↑(x-y) : K) = max ((x : K) - y) 0 := by
@@ -83,17 +64,8 @@ theorem zpowOfNat (x : K) (n : Nat) :
 @[cash_rule atField] theorem castIntAdd (x y : Int) :
     (↑(x+y) : K) = (x : K) + y := Int.cast_add _ _
 
-@[cash_rule atField] theorem castIntMul (x y : Int) :
-    (↑(x*y) : K) = (x : K) * y := Int.cast_mul _ _
-
-@[cash_rule atField] theorem castIntPow (x : Int) (n : Nat) :
-    (↑(x^n) : K) = (x : K) ^ n := Int.cast_pow _ _
-
 @[cash_rule atField] theorem castIntMax (x y : Int) :
     (↑(max x y) : K) = max (x : K) y := Int.cast_max
-
-@[cash_rule atField] theorem castIntMin (x y : Int) :
-    (↑(min x y) : K) = min (x : K) y := Int.cast_min
 
 @[cash_rule atField] theorem castIntNeg (x : Int) :
     (↑(-x) : K) = -(x : K) := Int.cast_neg _
@@ -106,9 +78,6 @@ theorem zpowOfNat (x : K) (n : Nat) :
 
 @[cash_rule atField] theorem castIntNum (n : Nat) :
     ((OfNat.ofNat n : Int) : K) = n := Int.cast_natCast n
-
-@[cash_rule atField] theorem castIntOfNat (n : Nat) :
-    ((Int.ofNat n : Int) : K) = n := Int.cast_natCast n
 
 @[cash_rule atField] theorem castIntNat (n : Nat) :
     ((n : Int) : K) = n := Int.cast_natCast n
@@ -125,10 +94,6 @@ theorem natCastAlt (x : Nat) : NatCast.natCast x = (x : K) := rfl
 
 @[cash_rule atField]
 theorem intCastAlt (x : Int) : IntCast.intCast x = (x : K) := rfl
-
-@[cash_rule atField] theorem castIntNatAbs (x : Int) :
-    (x.natAbs : K) = |(x : K)| := by
-  rw [← castIntNat, Int.natCast_natAbs, castIntAbs]
 
 @[cash_rule atField] theorem castNatPred (x : Nat) :
     (x.pred : K) = ↑(x - 1) := rfl
@@ -150,9 +115,6 @@ theorem intCastAlt (x : Int) : IntCast.intCast x = (x : K) := rfl
 @[cash_rule atField] theorem powAdd (x : K) (m n : Nat) :
     x ^ (m+n) = x^m * x^n := pow_add _ _ _
 
-@[cash_rule atField] theorem powSucc (x : K) (n : Nat) :
-    x ^ n.succ = x^n * x := pow_succ _ _
-
 @[cash_rule rhs atField] theorem powFacts (x : K) (n : Nat) :
     (0 ≤ x^n ∨ x < 0) ∧
     (0 < x^n ∨ x ≤ 0) ∧
@@ -163,9 +125,6 @@ theorem intCastAlt (x : Int) : IntCast.intCast x = (x : K) := rfl
 
 @[cash_rule atField] theorem smulK (x y : K) :
     x • y = x * y := rfl
-
-@[cash_rule atField] theorem smulZ (n : Int) (x : K) :
-    n • x = n*x := by simp
 
 -- Fin expressions; just treating the value and adding the upper bound.
 --
@@ -184,8 +143,4 @@ instance {n : Nat} (K : Type u) [Field K] [LinearOrder K] [IsStrictOrderedRing K
 
 @[cash_rule atField] theorem decimalNeg (m d : Nat) :
     (OfScientific.ofScientific m true d : K) = m / 10^d :=
-  Lean.Grind.LawfulOfScientific.ofScientific_def
-
-@[cash_rule atField] theorem decimalPos (m d : Nat) :
-    (OfScientific.ofScientific m false d : K) = m * 10^d :=
   Lean.Grind.LawfulOfScientific.ofScientific_def

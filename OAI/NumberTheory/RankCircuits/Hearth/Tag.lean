@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Hearth.Fuel
 
@@ -102,8 +103,6 @@ theorem cases {motive : Tag → Prop} (d : Tag)
 @[simp] theorem rename_idle (g) : idle.rename g = idle := by standardize; rfl
 @[simp] theorem rename_burn (g) : (burn f c).rename g = burn (f.rename g) c := by standardize; rfl
 @[simp] theorem rename_pulse (g) : (pulse r t j).rename g = pulse (g r) t j := by standardize; rfl
-
-theorem Has.uses {d r t} (h : Has d r t) : d.Uses r := ⟨_,h⟩
 
 theorem OK.cap {d r t} (h : OK d) (m : d.Has r t) : |t| ≤ clockCap := by
   cases d using Tag.cases

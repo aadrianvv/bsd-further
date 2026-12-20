@@ -102,13 +102,6 @@ lemma cardPoly_nat (j i : Fin m) : cardPoly j i = if i = j then 1 else 0 := by
 lemma pasM_mul_diffM (m : ℕ) : pasM m * diffM m = 1 := by
   ext i j; exact cardPoly_nat j i
 
-lemma diffM_mul_pasM (m : ℕ) : diffM m * pasM m = 1 :=
-  _root_.mul_eq_one_comm.mp (pasM_mul_diffM m)
-
-lemma interpM_mul_pasM (z : ι → ℤ) :
-    interpM m z * pasM m = binM m z := by
-  rw [interpM, Matrix.mul_assoc, diffM_mul_pasM, Matrix.mul_one]
-
 section
 variable {R : Type*} [Ring R] {f : ℤ → R}
 

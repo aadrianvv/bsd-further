@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Proof.Reach
 
@@ -47,7 +48,6 @@ theorem Cone.mono (h : Cone F D X u x) (hE : E ⊆ D) : Cone F E X u x where
 theorem EqCone.mono (h : EqCone D u x y) (hE : E ⊆ D) :
     EqCone E u x y := ⟨fun hv => h.eq (hE hv)⟩
 
-theorem EqCone.refl : EqCone D u x x := ⟨fun _ _ => rfl⟩
 theorem EqCone.symm (h : EqCone D u x y) : EqCone D u y x :=
   ⟨fun hv hf => (h.eq hv hf).symm⟩
 theorem EqCone.trans (h : EqCone D u x y) (i : EqCone D u y z) : EqCone D u x z :=

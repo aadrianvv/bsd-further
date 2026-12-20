@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Stock
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Panel
@@ -78,9 +79,6 @@ theorem good_panel (hx : x.Ready) {g} (hg : (stock z).Ok g) :
 
 @[internal] def Agree (s : HFinset (keys (abc z))) (p q : Firing x) :=
   ★(∀ j ∈ s, p j = q j)
-
-theorem agree_iff (s) (q : Firing x) :
-    Agree s p q ↔ ∀ j ∈ s, p.send v j = q.send v j := by standardize; rfl
 
 theorem panel_agree {s} {p q : Firing x} (h : Agree s p q) {g}
     (l : root g ≤ s) : p.panel v g = q.panel v g := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pool.Volume
@@ -52,13 +53,6 @@ theorem high_leak (hp : p ∈ z.hits L H) (U T) :
   rw [← mul_assoc]
   exact a
 
-theorem lowCut_dilation (hp : p ∈ z.hits L H) :
-    (z.poolLowCut hp).Dilation (z.depthRatio L H) where
-  nonneg := c.depthRatio_pos.le
-  leak U T := by
-    rw [div_le_iff₀' (volumeUnit_pos _),c.lens_unit hp]
-    exact c.low_leak hp U T
-
 theorem low_dilation :
     (z.poolLow L H).Dilation (z.depthRatio L H) where
   nonneg := c.depthRatio_pos.le
@@ -70,13 +64,6 @@ theorem low_dilation :
     focus_sum
     intro i
     exact c.low_leak (z.mem_hits_ival i) U T
-
-theorem highCut_dilation (hp : p ∈ z.hits L H) :
-    (z.poolHighCut hp).Dilation (z.highRatio L H) where
-  nonneg := c.highRatio_pos.le
-  leak U T := by
-    rw [div_le_iff₀' (volumeUnit_pos _),c.lens_unit hp]
-    exact c.high_leak hp U T
 
 theorem high_dilation :
     (z.poolHigh L H).Dilation (z.highRatio L H) where

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Meter.Telescope
@@ -99,13 +100,6 @@ theorem slot_area (f : s.grid.cell → G.R) (l : Legal f := by legal) :
     s.area (fun x => f (s.slot x)) = G.res ε * Scale.sum f := by
   rw [s.cells _ f (fun _ _ h => by rw [s.slot_eq h])]
   focus_sum; exact fun _ => rfl
-
-theorem area_le (w : ℝˢ → G.R) (b : G.R)
-    (h : ∀ x, In A x → w x ≤ b) (l : Legal w := by legal) :
-    s.area w ≤ (2*G.res A) * b := by
-  rw [← s.area_const]
-  focus_sum +ae
-  exact fun x m => h x (s.in_supp m)
 
 /-- If area bounded above and deficits bounded per cell,
 then each cell cost is moderate at scale g, provided cell widths are

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C03.Strong.Defs
@@ -63,9 +64,6 @@ end Coh.Map
 
 namespace Rotation
 variable (R : Rotation (W.evalBase P) G) (f : W.Strong V) [f.Here]
-
-lemma push_α (i) : (R.push f).α i = R.α (f.site i) := rfl
-lemma push_θ (n i) : (R.push f).θ n i = R.θ n (f.site i) := rfl
 
 lemma push_window : (R.push f).window = R.window := by
   funext n

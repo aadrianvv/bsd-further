@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Guest.Console
 
@@ -46,9 +47,6 @@ theorem note_same {X : Read E B} {Y : Read E C} (e : hSame X Y) :
   apply Gourd.pos_same
   standardize with e
   exact ⟨fun _ _ h => e.1 h,fun _ _ h => e.2 h⟩
-
-@[simp] theorem note_lens (X : Read E B) : q.note (lens X) = q.note X :=
-  q.note_same (lens_same X)
 
 @[simp] theorem note_nil : q.note (nilRead (Feed E)) = 0 := by
   rw [note, show primary (nilRead (Feed E)) = nilRead (Source E) by standardize; rfl]

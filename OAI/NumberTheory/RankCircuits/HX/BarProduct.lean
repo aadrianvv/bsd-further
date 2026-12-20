@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Bar
@@ -32,10 +33,6 @@ theorem Free.prod (u : U.Free B m) {V : Y.Sub} (v : V.Free B n) :
     rw [roll_prod,dim_prod,u.dim_roll,v.dim_roll,mul_add]
 
 end Sub
-
-theorem rollIm_prod (X Y : C.Obj) (t : G.R) :
-    (X ×ₕ Y).rollIm t = (X.rollIm t).prod (Y.rollIm t) :=
-  Sub.roll_prod ⊤ ⊤ t
 
 theorem Free.prod (x : X.Free B m) (y : Y.Free B n) :
     (X ×ₕ Y).Free B (m+n) := Sub.Free.prod x y

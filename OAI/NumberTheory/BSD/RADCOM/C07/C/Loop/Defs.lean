@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Loop.Box
 public import OAI.NumberTheory.BSD.RADCOM.C07.D.Phase
@@ -38,10 +39,6 @@ theorem bridge_on (n) :
 @[simp] theorem src_bridge (n) :
     (F.bridge p d B w n).src = (W.place p).red d (F.fam.S (B.early p d) w) :=
   (F.bridge_on ..).1
-
-@[simp] theorem tgt_bridge (n) :
-    (F.bridge p d B w n).tgt = (W.place p).red d (F.fam.S B w) :=
-  (F.bridge_on ..).2
 
 theorem loop_on (m n) :
     F.loop p d B w m n :ₒ

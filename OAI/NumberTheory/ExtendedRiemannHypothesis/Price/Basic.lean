@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
@@ -161,12 +162,6 @@ lemma entry_le_val (L : Layout S X) (T : X → K) (x : X) :
   have : Nonempty X := ⟨x⟩
   rw [← P.val_const L]
   exact P.val_pull_le T (L.local_const L x)
-
-lemma val_pure_le_zero {L : Layout S X} {T : X → K}
-    (hT : L.Pure T) (hi : ∀ x, v (T x) ≤ 1) :
-    P.val L T ≤ 0 := by
-  rw [← P.val_one (.subsingle S Unit)]
-  exact P.val_le_of_pull_mul (L.local_const _ ()) hT hi (by simp)
 
 /-- Equality in the entry bound for simple tensors, at any maximizing entry. -/
 lemma val_pure {L : Layout S X} {T : X → K} (hT : L.Pure T)

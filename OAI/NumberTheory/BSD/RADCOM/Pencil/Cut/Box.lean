@@ -55,12 +55,6 @@ lemma le_of_split' (hx : H.FlatCut X) (hy : H.Stable Y)
   obtain ⟨_,hu,_,hv,hle⟩ := p.exists_split_le hw
   exact hx.le_up hy (p.domain df dg) (p.mem hu hv) hw hle (h hu hv)
 
-lemma cut_eq_of_split (hx : H.LexCut X) (hy : H.LexCut Y)
-    (h : ∀ ⦃u v⦄, u ∈ F.dom → v ∈ G.dom → X (u+v) = Y (u+v)) :
-    Set.EqOn X Y H.dom :=
-  fun _ hw => (p.le_of_split df dg hx.toStable hy (fun _ _ hu hv => (h hu hv).le) _ hw).antisymm
-    (p.le_of_split df dg hy.toStable hx (fun _ _ hu hv => (h hu hv).ge) _ hw)
-
 /-- A stable cut agreeing with a flat cut on split widths agrees everywhere. -/
 lemma cut_eq_of_split' (hx : H.Stable X) (hy : H.FlatCut Y)
     (h : ∀ ⦃u v⦄, u ∈ F.dom → v ∈ G.dom → X (u+v) = Y (u+v)) :

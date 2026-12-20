@@ -61,11 +61,6 @@ def energy (U : (z.X s).Flag) := -(k.body s 0).dg U / z.G.res s.mu
 /-- Slot energy in horizontal units. -/
 def hEnergy (U : (z.X s).Flag) := -(k.body s 0).dg U / z.G.res s.nu
 
-@[legal] theorem legal_height : Legal k.height := by unfold height; legal
-@[legal] theorem legal_deficit : Legal k.deficit := by unfold deficit; legal
-@[legal] theorem legal_energy : Legal (k.energy s) := by unfold energy; legal
-@[legal] theorem legal_hEnergy : Legal (k.hEnergy s) := by unfold hEnergy; legal
-
 /-- Bounded global flag with fixed cuts. -/
 structure FixedFlag (X : k.space.Flag) : Prop where
   fits : X.Fits k.f
@@ -108,13 +103,6 @@ theorem Portrait.shift (h : k.Portrait s X U) (m : k.f.Mod r) :
 
 variable (k)
 
-theorem portrait_zero [Soundness] (hs : s.Good k.f) : k.Portrait s 0 0 := by
-  refine ⟨Flag.fits_zero, Flag.fits_zero, fun t => ?_⟩
-  simp only [Flag.cut_zero]
-  split
-  · exact k.depict_top hs
-  · exact k.depict_bot (by trop only [hs])
-
 theorem height_shift (X) (m : z.G.Mod r) : k.height (X.shift r m) = k.height X := by
   unfold height
   rw [k.globalSec.dg_shift X r m, k.globalSec_vol, mul_zero, add_zero]
@@ -144,12 +132,5 @@ theorem FixedFlag.deficit_nonneg [Tight] (h : k.FixedFlag X) :
     rtrop only [debt_nonneg (h.cut t), m]
   · rw [h.fits.far m, sub_self]
     left; exact le_rfl
-
-theorem CleanFlag.mod_height (h : k.CleanFlag C X) : k.f.Mod (k.height X).val := by
-  have b := h.fits.mod_lift (fun W => k.globalSec.d W / z.G.res k.len)
-    (fun t => by xrtrop only [(h.cut t).mod_height])
-  rw [X.lift_div (fun W => k.globalSec.d W) (z.G.res k.len)] at b
-  unfold height Bundle.dg; rw [neg_div]
-  rtrop only [b]
 
 end OAI.NumberTheory.RankCircuits.SQ.Setup

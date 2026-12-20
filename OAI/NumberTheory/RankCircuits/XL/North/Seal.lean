@@ -204,7 +204,6 @@ lemma small_int (x : ℤ_[p]) :
 @[simp] lemma small_zero : small p 0 = 0 := by simpa using small_int p 0
 @[simp] lemma small_one : small p 1 = 1 := by simpa using small_int p 1
 @[simp] lemma small_natCast (n : ℕ) : small p n = n := by simpa using small_int p n
-@[simp] lemma small_intCast (n : ℤ) : small p n = n := by simpa using small_int p n
 
 lemma small_add {x y : QL p} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     small p (x+y) = small p x + small p y := by

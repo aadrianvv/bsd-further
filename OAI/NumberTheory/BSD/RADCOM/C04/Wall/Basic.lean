@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Domain
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Typed
@@ -161,9 +162,6 @@ theorem Iso.congr (h : W.Iso D W' f) (dc : D.Closed)
 end Hom
 
 namespace Agree
-
-theorem refl (W : WallRep C J) (D : WallDom) : W.Agree D W :=
-  ⟨fun _ => rfl, fun _ _ => rfl⟩
 
 theorem symm (h : W.Agree D W') : W'.Agree D W :=
   ⟨fun hA => (h.X hA).symm, fun hA hp => (h.d hA hp).symm⟩

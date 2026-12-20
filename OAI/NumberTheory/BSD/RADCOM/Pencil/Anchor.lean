@@ -282,19 +282,4 @@ theorem EqOn.extend (he : F.EqOn G D)
     F.Iso G (F.extend G F.id D) ∧ Set.EqOn (F.extend G F.id D) F.id D :=
   he.isoOn.extend hf hg hd hc
 
-theorem Lex.ex_of_grid [C.Reg] (hf : F.Lex)
-    (he : (F.over D).RawEx) (hd : hull F.supp D = F.dom) : F.Ex := by
-  let G := (F.over D).up
-  have hg : G.Ex := he.up_ex
-  have ed : G.dom = F.dom := hd
-  have hs : D ⊆ G.dom := he.subset_up
-  by_cases hn : D.Nonempty
-  · have h : F.EqOn G D :=
-      (F.eqOn_over D).symm.trans he.rawLex.up_eqOn.symm
-    obtain ⟨hi, _⟩ := h.extend hf hg.toLex (Set.subset_inter (ed ▸ hs) hs)
-      (he.cofinal hn)
-    exact (hi.left ed.symm.subset).ex_congr hg rfl ed.symm
-  · have h : F.dom = ∅ := by rw [← hd, Set.not_nonempty_iff_eq_empty.mp hn, hull_empty]
-    exact { hf with epi := fun hu => by rw [h] at hu; exact hu.elim }
-
 end OAI.NumberTheory.BSD.RADCOM.Pen

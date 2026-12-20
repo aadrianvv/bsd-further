@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Matrix.MatrixLaw
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Calib
@@ -28,9 +29,6 @@ class OfSky (s : Kit) : Prop where
 namespace Stamp
 
 variable {s : Kit} {G : QGroup} {S : Sky G s.a} [S.MatrixLaw]
-
-theorem ofSky (h : s.Stamp S) : s.OfSky :=
-  ⟨_, _, inferInstance, h⟩
 
 theorem indVol_eq (h : s.Stamp S) {K : Type} [Fintype K]
     (B : Edges K Packet) (D : HMat K) :

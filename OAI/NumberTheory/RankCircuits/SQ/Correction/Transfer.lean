@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -115,11 +116,6 @@ theorem degree {U : X.Sub} (h : t.r.Mod (a.raw.d U)) :
 theorem volume :
     a.out.vol =ₐ[t.r.v] a.raw.vol - a.cost ⊤ :=
   a.degree a.raw.mod_vol
-
-theorem pole_affordable (f : X ⟶ₕ Y) :
-    t.r.Mod (a.out.pole b.out f) ↔ t.r.Mod (a.raw.pole b.raw f) :=
-  (a.out.pole_affordable b.out f).trans
-    (((a.prod b).affordable f.graph).trans (a.raw.pole_affordable b.raw f).symm)
 
 theorem pole_change {f : X ⟶ₕ Y} (hp : t.r.Mod (a.raw.pole b.raw f)) :
     a.out.pole b.out f =ₐ[t.r.v]

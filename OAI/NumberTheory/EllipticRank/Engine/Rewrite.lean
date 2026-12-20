@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Regions
 
@@ -71,9 +72,6 @@ namespace WireMap
 variable (w : WireMap a b) {k : Tag s} (x y : Expr a) (i j : Coef k a)
 
 @[simp] theorem mapCoef_zero : w.mapCoef (0 : Coef k a) = 0 := by standardize; simp
-@[simp] theorem mapCoef_add : w.mapCoef (i + j) = w.mapCoef i + w.mapCoef j := by standardize; simp
-@[simp] theorem mapCoef_neg : w.mapCoef (-i) = -(w.mapCoef i) := by standardize; simp
-@[simp] theorem mapCoef_sub : w.mapCoef (i - j) = w.mapCoef i - w.mapCoef j := by standardize; simp
 
 @[simp] theorem map_zero : w.map (0 : Expr a) = 0 := by standardize; simp
 @[simp] theorem map_add : w.map (x + y) = w.map x + w.map y := by standardize; simp
@@ -87,7 +85,6 @@ variable (u v : Op s) (x y : Expr a)
 
 @[simp] theorem act_zero : u ⋆ₑ (0 : Expr a) = 0 := by standardize; simp
 @[simp] theorem act_add : u ⋆ₑ (x + y) = u ⋆ₑ x + u ⋆ₑ y := by standardize; simp
-@[simp] theorem act_neg : u ⋆ₑ (-x) = -(u ⋆ₑ x) := by standardize; simp
 @[simp] theorem act_sub : u ⋆ₑ (x - y) = u ⋆ₑ x - u ⋆ₑ y := by standardize; simp
 
 @[simp] theorem zero_act : (0 : Op s) ⋆ₑ x = 0 := by standardize; rfl

@@ -161,9 +161,6 @@ lemma deriv_X (h : x ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] x) x := by
 lemma expand_X (L : PeriodPair) (z : ℂ) : ℘[L] z = L.weierstrassPExcept 0 z + 1 / z^2 := by
   simpa using (L.weierstrassPExcept_add 0 z).symm
 
-lemma expand_Y (L : PeriodPair) (z : ℂ) : ℘'[L] z = L.derivWeierstrassPExcept 0 z - 2 / z^3 := by
-  simpa using (L.derivWeierstrassPExcept_sub 0 z).symm
-
 lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
   L.periodic_weierstrassP ⟨_, h⟩
 
@@ -437,14 +434,6 @@ lemma invariant_scale {t : K} (ht : t ≠ 0) :
 
 variable [CharZero K]
 
-lemma nonsingular (h : disc p q ≠ 0) {u : K} (hu : 4*u^3 - p*u - q = 0) :
-    6*u^2 - p / 2 ≠ 0 := by
-  intro e
-  have hp : p = 12*u^2 := by linear_combination -2*e
-  rw [hp] at h hu
-  have hq : q = -8*u^3 := by linear_combination -hu
-  exact h (by rw [hq, disc]; ring)
-
 lemma singular (h : disc p q = 0) :
     ∃ u : K, 4*u^3 - p*u - q = 0 ∧ 6*u^2 - p / 2 = 0 := by
   unfold disc at h
@@ -480,10 +469,6 @@ lemma disc_ne (L : PeriodPair) : disc L.g₂ L.g₃ ≠ 0 := by
 lemma invariant_zero (h : disc p q ≠ 0) : invariant p q = 0 ↔ p = 0 := by
   simp [invariant, h]
 
-lemma invariant_special (h : disc p q ≠ 0) : invariant p q = 1728 ↔ q = 0 := by
-  rw [invariant, div_eq_iff h, mul_right_inj' (by norm_num : (1728:K) ≠ 0)]
-  simp [disc, sub_eq_add_neg]
-
 lemma inv_inj_right (hp : p ≠ 0) (h : invariant p q = invariant p s) : q^2 = s^2 := by
   have hd : disc p q = disc p s := by
     rw [invariant, invariant, div_eq_mul_inv, div_eq_mul_inv] at h
@@ -492,12 +477,6 @@ lemma inv_inj_right (hp : p ≠ 0) (h : invariant p q = invariant p s) : q^2 = s
   linear_combination -hd/27
 
 variable [IsAlgClosed K]
-
-lemma invariant_surj (c : K) : ∃ p q, disc p q ≠ 0 ∧ invariant p q = c := by
-  obtain ⟨p,hp⟩ := IsAlgClosed.exists_pow_nat_eq (c / 1728) (by decide : 0 < 3)
-  obtain ⟨q,hq⟩ := IsAlgClosed.exists_pow_nat_eq ((p^3-1) / 27) (by decide : 0 < 2)
-  have h : disc p q = 1 := by rw [disc,hq]; ring
-  exact ⟨p,q,by rw [h]; simp,by rw [invariant,h,hp]; ring⟩
 
 lemma scale_of_invariant (hpq : disc p q ≠ 0) (hrs : disc r s ≠ 0)
     (h : invariant p q = invariant r s) :

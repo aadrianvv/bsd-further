@@ -60,26 +60,6 @@ theorem star_eq_comp' (f : R.Arr) (g : N.Arr) :
     f ⋆[a] g = f.tgt.id ⋆[a] g ⊚ f ⋆[a] g.src.id := by
   rwₒ [← comp_star_comp, comp_id, id_comp]
 
-@[simp] theorem zero_star (X X' : R.Ob) (g : N.Arr) :
-    X.zero X' ⋆[a] g = (X ⋆[a] g.src).zero (X' ⋆[a] g.tgt) := by
-  refine a.ext_arr (by wt) ?_
-  rwₒ [arr_star, Map.arr_zero, Map.arr_zero, zero_mul_arr, ob_star, ob_star]
-
-@[simp] theorem star_zero (f : R.Arr) (Y Y' : N.Ob) :
-    f ⋆[a] Y.zero Y' = (f.src ⋆[a] Y).zero (f.tgt ⋆[a] Y') := by
-  refine a.ext_arr (by wt) ?_
-  rwₒ [arr_star, Map.arr_zero, mul_zero_arr, Map.src_arr, Map.tgt_arr, ob_star, ob_star]
-
-@[simp] theorem neg_star (f : R.Arr) (g : N.Arr) :
-    -f ⋆[a] g = -(f ⋆[a] g) := by
-  refine a.ext_arr (by wt) ?_
-  rwₒ [Map.arr_neg, arr_star, arr_star, Map.arr_neg, neg_mul_arr]
-
-@[simp] theorem star_neg (f : R.Arr) (g : N.Arr) :
-    f ⋆[a] -g = -(f ⋆[a] g) := by
-  refine a.ext_arr (by wt) ?_
-  rwₒ [Map.arr_neg, arr_star, arr_star, mul_neg_arr]
-
 theorem add_star (p : f.Par f') (g : N.Arr) :
     (f + f') ⋆[a] g = f ⋆[a] g + f' ⋆[a] g := by
   refine a.ext_arr (by wt) ?_
@@ -89,11 +69,6 @@ theorem star_add (f : R.Arr) (p : g.Par g') :
     f ⋆[a] (g + g') = f ⋆[a] g + f ⋆[a] g' := by
   refine a.ext_arr (by wt) ?_
   rwₒ [Map.arr_add, arr_star, arr_star, arr_star, mul_add_arr]
-
-theorem star_sub (f : R.Arr) (p : g.Par g') :
-    f ⋆[a] (g - g') = f ⋆[a] g - f ⋆[a] g' := by
-  refine a.ext_arr (by wt) ?_
-  rwₒ [Map.arr_sub, arr_star, arr_star, arr_star, mul_sub_arr]
 
 theorem comp_star_id (m : f.tgt = f'.src) (Y : N.Ob) :
     (f' ⊚ f) ⋆[a] Y.id = f' ⋆[a] Y.id ⊚ f ⋆[a] Y.id := by

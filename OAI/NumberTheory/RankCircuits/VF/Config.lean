@@ -39,13 +39,6 @@ theorem dial_mesh : dial.HasMesh (-amplitude) amplitude dawnStep dawnStep := by
   nth_rw 2 [e]
   exact Grain.line_mesh (by trop)
 
-theorem dial_zero : 0 ∈ dial := by
-  rw [dial,Grain.line_mem]
-  refine ⟨QN 3500,by standardize; omega, ?_⟩
-  rw [QN_cast]
-  unfold dawnStep
-  rw [mul_div_cancel₀ _ (Q_pos 3500).ne', neg_add_cancel]
-
 theorem dial_card : (dial.card : ℝˢ) ≤ Q 3500 + Q 3500 + 1 := by
   unfold dial
   apply Grain.line_card.trans

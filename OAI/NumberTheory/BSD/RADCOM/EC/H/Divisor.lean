@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Boundary
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Chart
@@ -125,9 +126,6 @@ lemma chartAffine (h : DivisorFamily s u) (hs : s ∈ L.sects) (i) :
 
 end DivisorFamily
 
-lemma Divisor.zero {f : Y ⟶ X} (h : Divisor s f) {R} (y : Y R) : s (f y) = 0 :=
-  (h.image _).mpr ⟨y,rfl⟩
-
 lemma Divisor.chartAffine {f : Y ⟶ X} (h : Divisor s f) (hs : s ∈ L.sects) :
     ChartAffine' f :=
   h.family.chartAffine hs ()
@@ -148,14 +146,6 @@ lemma eq_zero_of_cartier {V : Bundle X m} {v : Matrix m Unit X.Fn}
   have k := mapOne_hom hv φ y
   rw [free_act,Matrix.mul_one,z,Mat.map_zero,Matrix.mul_zero] at k
   exact k
-
-lemma Γmap_injective_of_cartier {V P : Bundle X m}
-    (hs : X.Cartier s) (ha : s • 1 ∈ V.hom P) : Injective (Γmap ha) :=
-  (injective_iff_map_eq_zero _).mpr fun v hv =>
-    Subtype.ext (eq_zero_of_cartier hs v.property (by
-      have := congrArg Subtype.val hv
-      rw [Γmap_val,Matrix.smul_mul,Matrix.one_mul] at this
-      exact this))
 
 private lemma lift_sect (P : Bundle X m) (h : DivisorFamily s u) (hs : s ∈ L.sects)
     (hX : X.IsAffine) (z : ∀ i, (P.pull (u i)).sects) :

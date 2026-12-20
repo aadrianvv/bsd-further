@@ -34,9 +34,6 @@ def actHom (A B) : Hom A B →+ (m.El A →+ m.El B) :=
 theorem act_neg (f : Hom A B) : m.act (-f) = -m.act f :=
   (m.actHom A B).map_neg f
 
-theorem act_sub (f g : Hom A B) : m.act (f - g) = m.act f - m.act g :=
-  (m.actHom A B).map_sub f g
-
 theorem act_act (f : Hom B C) (g : Hom A B) (x) :
     m.act f (m.act g x) = m.act (P.comp f g) x := by rw [act_comp]; rfl
 
@@ -75,9 +72,6 @@ theorem pair_apply (A B z) :
 theorem sub_mono : Monotone (m.sub (A := A)) :=
   fun _ _ e => (m.sub_le ..).mpr e
 
-@[simp] theorem sub_inj (u v : Cut A) : m.sub u = m.sub v ↔ u = v := by
-  simp [le_antisymm_iff]
-
 theorem subsingleton_el (h : (⊤ : Cut A) = ⊥) : Subsingleton (m.El A) := by
   have e (x : m.El A) : x = 0 := by
     have e : x ∈ m.sub ⊤ := by rw [sub_top]; trivial
@@ -99,21 +93,6 @@ theorem sub_sup (u v : Cut A) : m.sub (u ⊔ v) = m.sub u ⊔ m.sub v := by
 
 theorem act_mem_map (f : Hom A B) {u} {x} (hx : x ∈ m.sub u) :
     m.act f x ∈ m.sub (s.map f u) := by rw [sub_map]; exact ⟨x,hx,rfl⟩
-
-theorem map_le (f : Hom A B) (u v) :
-    s.map f u ≤ v ↔ ∀ x ∈ m.sub u, m.act f x ∈ m.sub v := by
-  rw [s.gc, ← m.sub_le, m.sub_comap]
-  exact ⟨fun h _ e => h e, fun h _ e => h _ e⟩
-
-theorem act_eq_zero (f : Hom A B) :
-    m.act f = 0 ↔ s.map f ⊤ = ⊥ := by
-  rw [← le_bot_iff, m.map_le, sub_top, sub_bot]
-  exact ⟨fun h _ _ => by rw [h]; rfl,
-    fun h => AddMonoidHom.ext fun x => h x trivial⟩
-
-theorem act_eq (f g : Hom A B) :
-    m.act f = m.act g ↔ s.map (f - g) ⊤ = ⊥ := by
-  rw [← m.act_eq_zero, act_sub, sub_eq_zero]
 
 end Seed.Model
 

@@ -39,15 +39,6 @@ lemma slide (J : Span F) (h : L ≤ M + N) (hL : L ≤ J) (hM : M ≤ J) :
     L ≤ M + (N ⊓ J) := by
   silk [modular hM N]
 
-lemma sum_le {ι : Type*} {A : ι → Span F} {s : Finset ι} :
-    ∑ i ∈ s, A i ≤ M ↔ ∀ i ∈ s, A i ≤ M := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.forall_mem_insert, ← ih]
-    silk
-
 lemma mem_iSup (i : ι) (h : x ∈ A i) : x ∈ ⨆ i, A i := le_iSup A i h
 
 lemma directed_mem_iSup [Nonempty ι] (h : Directed (· ≤ ·) A) :
@@ -77,28 +68,6 @@ end Span
 lemma Over.iSup (h : ∀ i, Over R (A i)) : Over R (⨆ i, A i) := by
   rw [Over, Span.mul_iSup]
   exact iSup_mono h
-
-lemma Over.iInf (h : ∀ i, Over R (A i)) : Over R (⨅ i, A i) := by
-  refine le_iInf fun i => ?_
-  silk [iInf_le A i, h i]
-
-lemma Box.iInf (h : ∀ i, Box (A i)) : Box (⨅ i, A i) :=
-  ⟨le_iInf fun i => (h i).one, Over.iInf fun i => by silk [iInf_le A i, h i]⟩
-
-lemma Box.iSup [Nonempty ι] (d : Directed (· ≤ ·) A) (h : ∀ i, Box (A i)) :
-    Box (⨆ i, A i) := by
-  obtain ⟨i⟩ := ‹Nonempty ι›
-  refine ⟨(h i).one.trans (le_iSup _ _), ?_⟩
-  simp only [Over, Span.iSup_mul, Span.mul_iSup, iSup_le_iff]
-  intro j k
-  obtain ⟨l, _, _⟩ := d j k
-  silk [h l, le_iSup A l]
-
-lemma Over.sum {ι : Type*} {A : ι → Span F} {s : Finset ι}
-    (h : ∀ i ∈ s, Over R (A i)) : Over R (∑ i ∈ s, A i) := by
-  rw [Over, Finset.mul_sum, Span.sum_le]
-  intro i hi
-  exact le_trans (h i hi) (Span.sum_le.mp le_rfl i hi)
 
 end Lattice
 
@@ -169,31 +138,6 @@ end Hull
 section Sum
 variable {ι : Type*} {A : ι → Span F} {f : ι → F} {s : Finset ι}
 
-lemma Span.sum_mem_sum (h : ∀ i ∈ s, f i ∈ A i) :
-    ∑ i ∈ s, f i ∈ ∑ i ∈ s, A i :=
-  sum_mem fun i hi => Span.sum_le.mp le_rfl i hi (h i hi)
-
-lemma Span.mem_sum : x ∈ ∑ i ∈ s, A i ↔
-    ∃ g : ι → F, (∀ i ∈ s, g i ∈ A i) ∧ ∑ i ∈ s, g i = x := by
-  classical
-  refine ⟨?_, fun ⟨g,h,e⟩ => e ▸ sum_mem_sum h⟩
-  induction s using Finset.induction_on generalizing x with
-  | empty =>
-    intro h
-    exact ⟨fun _ => 0, by simp, by simpa [eq_comm] using h⟩
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi, Span.mem_add]
-    rintro ⟨a, ha, b, hb, rfl⟩
-    obtain ⟨g, hg, rfl⟩ := ih hb
-    let g' := Function.update g i a
-    have e j (hj : j ∈ s) : g' j = g j :=
-      Function.update_of_ne (by rintro rfl; exact hi hj) _ _
-    have ei : g' i = a := Function.update_self ..
-    refine ⟨g', ?_, ?_⟩
-    · rw [Finset.forall_mem_insert, ei]
-      exact ⟨ha, fun j hj => (e j hj).symm ▸ hg j hj⟩
-    · rw [Finset.sum_insert hi, ei, Finset.sum_congr rfl e]
-
 lemma Box.prod_mem (r : Box R) (h : ∀ i ∈ s, f i ∈ R) : ∏ i ∈ s, f i ∈ R := by
   classical
   induction s using Finset.induction_on with
@@ -206,11 +150,6 @@ lemma Box.prod_mem (r : Box R) (h : ∀ i ∈ s, f i ∈ R) : ∏ i ∈ s, f i �
 end Sum
 
 section Pocket
-
-lemma Pocket.pow_le_pow (p : Pocket R I) {n m : ℕ} (hn : 0 < n) (h : n ≤ m) :
-    I ^ m ≤ I ^ n := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
-  silk
 
 lemma UnitAt.inv (u : UnitAt R x) : UnitAt R x⁻¹ := by
   silk [inv_inv x]

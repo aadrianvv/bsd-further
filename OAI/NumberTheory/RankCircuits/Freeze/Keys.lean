@@ -67,22 +67,12 @@ theorem chip_ne (q p : Board J) : chip J q p ≠ 0 := (tone J).nz p q
 def mark (c : ℕ) (y : Fin E.r → Z) (p : Board J) : J.K :=
   ∏ i, J.gate c (y i) (pad J p i)
 
-theorem mark_ne (c : ℕ) {y : Fin E.r → Z} (h : ∀ i, pr (y i) ∈ J.main)
-    (p : Board J) : mark J c y p ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr (fun i _ => J.gate_ne _ (h i) _)
-
 @[simp] theorem mark_zero (c : ℕ) : mark J c 0 = 1 := by
   funext; simp [mark]
 
 /-- Angle gate on each σ-branch. -/
 def tilt (c : ℕ) (y : Fin E.r → Z) (σ : J.Gal) (j : ℤ) : Board J → J.K :=
   chip J (j • gauge J y σ) * mark J c (j • y)
-
-theorem tilt_ne (c : ℕ) {y : Fin E.r → Z} (h : ∀ i, pr (y i) ∈ J.main)
-    (σ : J.Gal) (j : ℤ) (p : Board J) :
-    tilt J c y σ j p ≠ 0 :=
-  mul_ne_zero (chip_ne _ _ _) (mark_ne _ _ (by
-    intro i; rw [Pi.smul_apply,map_zsmul]; exact J.main.zsmul_mem (h i) _) _)
 
 @[simp] theorem chip_zero : chip J 0 = 1 := by funext; simp [chip]
 

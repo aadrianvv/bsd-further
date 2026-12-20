@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Numbers
 public import OAI.NumberTheory.EllipticRank.Scale
@@ -24,7 +25,5 @@ theorem spire_cloud (i : ℕ) :
   unfold expJ Cloud
   simp only [Nat.reduceAdd]
   apply expGap <;> trop
-
-example : topS.Tiny (1 / expJ 1000) := by trop
 
 end OAI.NumberTheory.RankCircuits.Igneous

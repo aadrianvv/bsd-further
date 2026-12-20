@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Igneous.Numbers
 
@@ -45,9 +46,6 @@ theorem drive_round :
     x - 1 ≤ (drive : ℝˢ) ∧ (drive : ℝˢ) ≤ x := hfloor_cmp _
 
 @[trop_trigger tick] theorem tick_def : tick = drive / shearBase := rfl
-
-lemma drive_pos : 0 < drive := by
-  exact_mod_cast (show (0:ℝˢ) < drive by trop)
 
 lemma tick_pos : 0 < tick := by trop
 
@@ -119,10 +117,5 @@ lemma volLong_dvd : volLong ∣ pencilWidthN * pencilWidthN :=
 
 lemma volExtra_dvd : volExtra ∣ pencilWidthN * pencilWidthN :=
   twoSize_volExtra.dvd_cabin vol_volExtra
-
-example : (volLong : ℝˢ) ≺ₐ[Q 1000000] volExtra := by trop
-
-example (z : ℝˢ) (hz : z ≼ₐ[pasFuel] 1) :
-    |ticks z * tick - z| ≺ₐ[Q 10000000] 1 ∧ (ticks z : ℝˢ) ≼ₐ[pasFuel] pencilWidth := by trop
 
 end OAI.NumberTheory.RankCircuits.Pas

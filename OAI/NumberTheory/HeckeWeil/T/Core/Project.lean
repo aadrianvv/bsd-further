@@ -65,15 +65,6 @@ lemma box_singleton (hv : V.Separates) (x : X) : Box V {x} := by
   obtain ⟨z, hz, hyz⟩ := hy a
   rwa [← Set.mem_singleton_iff.mp hz]
 
-lemma box_at (a : S) (h : ∀ x y, V.rel a x y → y ∈ A → x ∈ A) : Box V A := by
-  intro x hx
-  obtain ⟨y, hy, e⟩ := hx a
-  exact h _ _ e hy
-
-lemma box_has {Z : Type*} {a : S} {f : X → Z} (h : V.Has a f) (b : Set Z) :
-    Box V (f ⁻¹' b) :=
-  box_at a fun _ _ e => by simp [h e]
-
 end Box
 
 variable {E K X Y : Type} [NormedAddCommGroup E] [Field K]
@@ -158,9 +149,6 @@ lemma atom [C.Full] (a : E) (T : X → K) : p.val (Layout.atom a X) T = C.mass T
   rw [he, add_comm]
   exact (h.entry (Layout.atom a Unit) (mv A T) ()).trans
     ((h.val_mv (.atom ..) T).trans (add_le_add le_rfl hf))
-
-lemma vatom [C.Full] (a : E) (T : X → K) : p.vval (View.atom a X) T = C.mass T := by
-  rw [← Layout.view_atom, h.vval_view, h.atom]
 
 end Rules
 

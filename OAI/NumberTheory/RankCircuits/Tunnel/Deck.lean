@@ -19,9 +19,6 @@ variable (z : Archive)
 instance : Fact (topS < Camp.main.G) := ⟨by trop⟩
 instance : Fact (gS < Camp.main.G) := ⟨by trop⟩
 
-example : Arena.BoxCompact (z.main.C.views topS) := inferInstance
-example : Arena.BoxCompact (z.main.C.views gS) := inferInstance
-
 /-! ## Sharp -/
 
 abbrev Z : z.main.C.View topS :=

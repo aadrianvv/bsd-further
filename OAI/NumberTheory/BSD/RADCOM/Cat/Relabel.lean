@@ -138,9 +138,6 @@ def lab (X : r.sheet.Ob) : O := X
 
 @[simp] theorem obj_lab (X : r.sheet.Ob) : r.obj (r.lab X) = X := rfl
 @[simp] theorem lab_obj (X : O) : r.lab (r.obj X) = X := rfl
-theorem obj_zero : r.obj r.zero = 0 := rfl
-theorem obj_plus (X Y) : r.obj (r.plus X Y) = r.obj X ⊞ r.obj Y := rfl
-
 def el (X : O) : r.sheet.El →+ C.El :=
   (r.ob X).full.sg.subtype.comp (r.raw.eval X)
 

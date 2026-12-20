@@ -45,19 +45,6 @@ variable [BackAPI]
 
 /-! ### Typing and group laws for moves -/
 
-@[simp, wt] theorem src_slide (r : G) : (S.slide r).src = S.sep.back := by
-  unfold slide
-  wt
-
-@[simp, wt] theorem tgt_slide (r : G) : (S.slide r).tgt = S.sep.back := by
-  unfold slide
-  wt
-
-omit [BackAPI] in
-@[simp, wt] theorem iso_slide (r : G) : (S.slide r).Iso := by
-  unfold slide
-  wt
-
 @[simp, wt] theorem src_move (f) : (S.move b f).src = (b.box * S.sep).back := by
   unfold move
   wt
@@ -75,13 +62,6 @@ omit [BackAPI] in
   rw [slide, show Equiv.addRight (0 : G) = Equiv.refl G by ext; simp,
     S.u.arrow_refl, sep, Ob.back_mul, Ob.id_mul]
 
-omit [BackAPI] in
-theorem slide_add (r s : G) : S.slide (r+s) = S.slide r ⊚ S.slide s := by
-  have h : Equiv.addRight (r+s) = (Equiv.addRight r).trans (Equiv.addRight s) := by
-    ext; simp [add_assoc]
-  unfold slide
-  rwₒ [h, S.u.arrow_trans S.u S.u, comp_mul_id]
-
 @[simp] theorem move_zero : S.move b (fun _ => 0) = (b.box * S.sep).back.id := by
   have h : shear (fun _ : α => (0 : G)) = Equiv.refl _ := by ext <;> simp
   rw [move, h, (b.prod S.u).arrow_refl, sep, ← mul_assoc, Ob.back_mul (_ * _), Ob.id_mul]
@@ -92,19 +72,6 @@ theorem move_add (f g) : S.move b (fun a => f a + g a) = S.move b f ⊚ S.move b
     ext <;> simp [add_assoc]
   unfold move
   rwₒ [h, (b.prod S.u).arrow_trans (b.prod S.u), comp_mul_id]
-
-theorem slide_neg (r : G) : S.slide (-r) = (S.slide r).inv :=
-  ((S.iso_slide r).inv_eq_of_left (by wt)
-    (by rw [← slide_add, neg_add_cancel, slide_zero, src_slide])).symm
-
-theorem move_neg (f) : S.move b (fun a => -f a) = (S.move b f).inv :=
-  ((S.iso_move b f).inv_eq_of_left (by wt)
-    (by rw [← move_add]; simp)).symm
-
-omit [BackAPI] in
-theorem move_const (r : G) : S.move b (fun _ => r) = b.box.back.id * S.slide r := by
-  have h : shear (fun _ : α => r) = (Equiv.refl α).prodCongr (Equiv.addRight r) := by ext <;> rfl
-  rw [move, slide, h, b.arrow_prod, b.arrow_refl, mul_assoc]
 
 /-- Pull a control back along a permutation. -/
 theorem pull_move (e : α ≃ β) (f : β → G) :
@@ -147,10 +114,6 @@ theorem move_snd (f : β → G) :
 
 theorem shift_add (f g) : S.shift b (fun a => f a + g a) = S.shift b f ⊚ S.shift b g := by
   rwₒ [shift, shift, shift, move_add, W.Harr_comp]
-
-theorem shift_neg (f) : S.shift b (fun a => -f a) = (S.shift b f).inv :=
-  ((S.iso_shift b f).inv_eq_of_left (by wt)
-    (by rw [← shift_add]; simp)).symm
 
 variable [W.Strict]
 

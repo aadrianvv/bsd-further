@@ -34,10 +34,6 @@ theorem PosDef.pull (h : A.PosDef) (hm : M.IsFullCol) : (A.pull M).PosDef := by
   rw [pull_quad]
   exact h (mt (hm x) hx)
 
-theorem PosDef.pull_iff (h : A.PosDef) :
-    (A.pull M).PosDef ↔ M.IsFullCol :=
-  ⟨isFullCol_of_posDef_pull, h.pull⟩
-
 theorem PosDef.push (h : A.PosDef) {N : QMat κ ι} (hn : N.IsFullRow) :
     (A.push N).PosDef := by
   rw [← pull_adj]; exact h.pull hn.adj
@@ -68,18 +64,6 @@ theorem posDef_iff_nonneg_and_isFullCol :
   · rintro ⟨ha, hc⟩ x hx
     exact (quad_nonneg ha x).lt_of_ne fun e =>
       hx (hc x ((quad_eq_zero ha).mp e.symm))
-
-theorem PosDef.convex_combo (ha : A.PosDef) (hb : B.PosDef)
-    {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : 0 < s+t) :
-    (s • A + t • B).PosDef := by
-  rcases hs.eq_or_lt with h | h
-  · subst s
-    rw [zero_smul, zero_add]
-    exact hb.smul (by simpa using hst)
-  exact (ha.smul h).of_le (le_add_of_nonneg_right (smul_nonneg ht hb.nonneg))
-
-theorem convex_posDef : Convex ℝ {A : HMat ι | A.PosDef} :=
-  fun _ ha _ hb _ _ hs ht h => PosDef.convex_combo ha hb hs ht (h.symm ▸ zero_lt_one)
 
 section Finite
 
@@ -153,14 +137,6 @@ theorem PosDef.inv_norm_lower (h : A.PosDef) :
 theorem PosDef.exists_pos_lower (h : A.PosDef) :
     ∃ ε : ℝ, 0 < ε ∧ ε • (1 : HMat ι) ≤ A :=
   ⟨_, inv_pos.mpr (by positivity), h.inv_norm_lower⟩
-
-theorem PosDef.exists_rat_pos_lower (h : A.PosDef) :
-    ∃ ε : ℚ, 0 < ε ∧ ε • (1 : HMat ι) ≤ A := by
-  obtain ⟨r, hr, hle⟩ := h.exists_pos_lower
-  obtain ⟨q, hq, hqr⟩ := exists_rat_btwn hr
-  refine ⟨q, by exact_mod_cast hq, le_trans ?_ hle⟩
-  rw [← Rat.cast_smul_eq_qsmul ℝ]
-  exact smul_le_smul_of_nonneg_right hqr.le zero_le_one
 
 theorem isOpen_posDef : IsOpen {A : HMat ι | A.PosDef} := by
   apply Metric.isOpen_iff.mpr

@@ -27,8 +27,6 @@ lemma Row.ray (hv : b.Row v) : v.Ray .E := hv.integral.coeff
 
 lemma Row.width (hv : b.Row v) : v.sq.Width b.mark := hv.ray.width hv.cols
 
-lemma Row.step (hv : b.Row v) : v.sq.Step := .sq hv.ray
-
 lemma Fits.wall_mono (hf : b.Fits Q (s • v.sq)) (hv : b.Row v) (hle : r ≤ s) :
     b.Fits Q (r • v.sq) :=
   hf.mono (hv.width.rat_smul _) (smul_le_smul_of_nonneg_right hle v.sq_nonneg)
@@ -108,35 +106,9 @@ lemma dualPacket_rat (hv : b.Row v) (hr : 0 ≤ r)
   rw [dualPacket, M.packet_rat P hv hr hf]
   exact (M.mult_on ..).perp_im
 
-lemma wallShort_add (hv : b.Row v) (hr : 0 ≤ r) (hs : 0 ≤ s)
-    (hf : b.Fits Q ((r+s) • v.sq)) :
-    M.wallShort b Q v P (r+s) =
-      M.wallShort b (Q - r • v.sq) v P s ⊚ M.wallShort b Q v P r :=
-  (congrArg Arr.back (M.wallMult_add P hv hr hs hf)).trans (Arr.back_comp ..)
-
-lemma dualPacket_add_rat (hv : b.Row v) (hr : 0 ≤ r) (hs : 0 ≤ s)
-    (hf : b.Fits Q ((r+s) • v.sq)) :
-    M.dualPacket b Q v P (r+s : ℚ) =
-      (M.wallShort b Q v P r).comap (M.dualPacket b (Q - r • v.sq) v P s) := by
-  rw [M.dualPacket_rat P hv (add_nonneg hr hs) hf, M.wallShort_add P hv hr hs hf]
-  have h := hf.wall_mono hv (le_add_of_nonneg_right hs)
-  rw [add_smul] at hf
-  rw [M.dualPacket_rat P hv hs (hf.rest h), Arr.ker_comp]
-  simp [wallShort]
-
 end
 
 variable [W.Zonal] [M.Action] [M.Transfer] (P : T.E.dyadic)
 variable {p : Nat.Primes} {h : ℝ}
-
-lemma spec_packet_rat (hp : T.E.Good p) (hh : 0 ≤ h)
-    (hv : b.Row v) (hr : 0 ≤ r) (hf : b.Fits Q (r • v.sq)) :
-    (W.place p).spec h (M.obj b Q) (M.packet b Q v P r) =
-      (M.redMult (W.place p) h b Q (r • v.sq) (wall T.E .E v P.val r)).im := by
-  have t := M.spec_mult p hh hf (hv.adm P hr)
-  have j := t.spec_map_of_mono (W.extended p) (M.wall_red_mono P hp hh hv hr hf) le_rfl
-  rwₒ [Arr.map_full, (W.place p).spec_full hh t.left, Arr.map_full] at j
-  rw [M.packet_rat P hv hr hf]
-  exact j
 
 end OAI.NumberTheory.BSD.RADCOM.Mix

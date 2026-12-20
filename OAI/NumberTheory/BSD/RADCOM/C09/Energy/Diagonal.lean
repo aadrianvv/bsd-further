@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Model
@@ -237,16 +238,6 @@ variable {m : Model B G} {I : Band}
 theorem add {P Q : Profile G} {a b : ℝ} (hP : m.Can I P a) (hQ : m.Can I Q b) :
     m.Can I (P+Q) (a+b) :=
   ⟨hP.toLocal.add hQ.toLocal, Diagonal.bound_add hP hQ⟩
-
-lemma sum {ι : Type*} {s : Finset ι} {P : ι → Profile G} {c : ι → ℝ}
-    (h : ∀ i ∈ s, m.Can I (P i) (c i)) :
-    m.Can I (∑ i ∈ s, P i) (∑ i ∈ s, c i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using zero (m := m) (I := I)
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).add (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
 
 end Model.Can
 end OAI.NumberTheory.BSD.RADCOM.C09.Energy

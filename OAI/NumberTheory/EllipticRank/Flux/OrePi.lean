@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.IndexLaw
 public import OAI.NumberTheory.EllipticRank.Flux.Pool
@@ -46,13 +47,6 @@ theorem box_wt (x : ∀ i, z.Ore (W i)) (hw : Legal W) (hx : Legal x) :
     z.Ore (z.many W) :=
   ★[F := z.f, w := z.skeleton W, x := box x, B := (z.many W).val,
     ht := box_wt x hw hx, e := z.packs W hw](packer F I w x B ht e)
-
-@[legal] theorem legal_orePi :
-    Legal (fun (W : I → z.Reg) (x : ∀ i, z.Ore (W i)) (hw : Legal W) (hx : Legal x) =>
-      orePi x hw hx) := by
-  legal_intro P W hW x hx hw h hw' hx'
-  have hI := (plot_internal (A := fixed (Type 0)) (fun _ : P => I)).mpr (isInternal_const P I)
-  legal
 
 variable (x : ∀ i, z.Ore (W i))
 

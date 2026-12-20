@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Web
 public import OAI.NumberTheory.HeckeWeil.AR.Polar
@@ -125,12 +126,5 @@ lemma Center.act {x : W A} (hx : Center x) (g : A ⟶ᵍ B) :
   unfold Center
   rw [← W.size_act (F.shuffle ..), Web.act_shuffle, Web.ten_zero]
   simp
-
-lemma center_ten_comm (x : W A) (y : W B) :
-    Center (x ⊗ᵍ y) ↔ Center (y ⊗ᵍ x) := by
-  rw [← center_act (F.swap A B), Web.act_swap]
-
-@[simp] lemma center_zero_ten (A : F) (x : W B) :
-    Center ((0 : W A) ⊗ᵍ x) ↔ Center x := by rw [center_ten_comm, center_ten_zero]
 
 end OAI.NumberTheory.HeckeWeil.G

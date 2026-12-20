@@ -131,17 +131,11 @@ def Rayed (x : ℝ → X) : Prop := ∃ a : Tits X, Heads x a
 
 lemma Tits.heads (a : Tits X) : Heads a a := by simp [Heads]
 
-lemma heads_const (x : X) : Heads (fun _ => x) 0 :=
-  (tendsto_const_nhds (x := dist x 0)).div_atTop tendsto_id
-
 namespace Heads
 
 variable {x y : ℝ → X} {a b : Tits X}
 
 lemma rayed (hx : Heads x a) : Rayed x := ⟨_, hx⟩
-
-lemma congr' (hx : Heads x a) (h : x =ᶠ[atTop] y) : Heads y a :=
-  Tendsto.congr' (h.mono (fun t ht => congrArg (fun p => dist p (a t) / t) ht)) hx
 
 lemma of_near (hx : Heads x a) (h : Tendsto (fun t => dist (y t) (x t) / t) atTop (𝓝 0)) :
     Heads y a := by
@@ -159,13 +153,6 @@ lemma of_bound {c : ℝ → ℝ} (hx : Heads x a) (hc : Tendsto c atTop (𝓝 0)
     Heads y a :=
   hx.of_near (squeeze_zero'
     ((eventually_ge_atTop (0 : ℝ)).mono fun _ ht => div_nonneg dist_nonneg ht) h hc)
-
-lemma of_bounded (hx : Heads x a) {C : ℝ}
-    (h : ∀ᶠ t in atTop, dist (y t) (x t) ≤ C) :
-    Heads y a := by
-  refine hx.of_bound ((tendsto_const_nhds (x := C)).div_atTop tendsto_id) ?_
-  filter_upwards [eventually_ge_atTop (0 : ℝ), h] with t ht h using
-    div_le_div_of_nonneg_right h ht
 
 lemma toward (hx : Heads x a) (s : ℝ) (p : X) :
     Tendsto (fun t => chord p (x t) (fraction s t)) atTop (𝓝 (flow a p s)) := by
@@ -209,10 +196,6 @@ lemma dist (hx : Heads x a) (hy : Heads y b) :
   rw [dist_comm (y t) (x t), dist_comm (b t) (x t)] at hj
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-lemma size (hx : Heads x a) :
-    Tendsto (fun t => size (x t) / t) atTop (𝓝 (size a)) :=
-  hx.dist (heads_const 0)
-
 end Heads
 
 /-- Asymptotic direction, for a `Rayed` path. -/
@@ -223,8 +206,5 @@ def heading (x : ℝ → X) : Tits X := by
 lemma Rayed.heading {x : ℝ → X} (hx : Rayed x) : Heads x (heading x) := by
   rw [AR.heading, dite_eq_left hx]
   exact hx.choose_spec
-
-lemma Heads.heading {x : ℝ → X} {a} (hx : Heads x a) : heading x = a :=
-  hx.rayed.heading.unique hx
 
 end OAI.NumberTheory.HeckeWeil.AR

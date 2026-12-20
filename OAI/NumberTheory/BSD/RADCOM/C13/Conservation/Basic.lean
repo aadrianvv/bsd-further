@@ -25,12 +25,6 @@ theorem diff_add (b x y : V) :
 theorem diff_neg (b x : V) :
     diff f b (-x) = -diff f (b + -x) x := by simp [diff]
 
-@[simp] theorem diff_zero (b : V) : diff f b 0 = 0 := by simp [diff]
-
-theorem add_diff (b x : V) :
-    diff (fun a => f a + g a) b x = diff f b x + diff g b x := by
-  exact add_sub_add_comm ..
-
 theorem sub_diff (b x : V) :
     diff (fun a => f a - g a) b x = diff f b x - diff g b x := by
   exact sub_sub_sub_comm ..
@@ -46,7 +40,6 @@ theorem sub_q (b x y : V) :
 
 
 @[simp] theorem q_zero_left (b x : V) : q f b 0 x = 0 := by simp [q]
-@[simp] theorem q_zero_right (b x : V) : q f b x 0 = 0 := by simp [q]
 
 theorem d2_eq_q (b x y : V) : d2 f b x y = -2 * q f b x y := by rw [q]; ring
 
@@ -334,13 +327,6 @@ theorem smul (hb : b ∈ D) (hx : x.Width u) (r : ℚ) :
     diff f b (r • x) = r * diff f b x :=
   rat_of_add (L := HMat.Width.submodule u) (fun _ _ => h.add hb) hx r
 
-theorem neg (hb : b ∈ D) (hx : x.Width u) : diff f b (-x) = -diff f b x := by
-  simpa using h.smul hb hx (-1)
-
-
-theorem subtract (hb : b ∈ D) (hx : x.Width u) (hy : y.Width u) :
-    diff f b (x-y) = diff f b x - diff f b y := by
-  rw [sub_eq_add_neg, h.add hb hx hy.neg, h.neg hb hy, ← sub_eq_add_neg]
 
 theorem zero_d2 (hb : b ∈ D) (hx : x ∈ shifts m u) (hy : y.Width u) :
     d2 f b x y = 0 := sub_eq_zero.mpr (h.inc hb hx hy)

@@ -60,11 +60,6 @@ section
 variable (p : Nat.Primes) {h : ℝ}
 local notation "v" => W.place p
 
-lemma redMult_add (hh : 0 ≤ h) (hf : b.Fits Q d) (hm : Adm d m) (hn : Adm d n) :
-    M.redMult v h b Q d (m+n) = M.redMult v h b Q d m + M.redMult v h b Q d n := by
-  rw [redMult, M.mult_add hf hm hn]
-  exact ((M.spec_mult p hh hf hm).add (M.spec_mult p hh hf hn) (W.extended p)).shadow
-
 lemma redMult_mul (hh : 0 ≤ h) (hd : b.Fits Q d) (he : b.Fits (Q-d) e)
     (hm : Adm d m) (hn : Adm e n) :
     M.redMult v h b Q (d+e) (m*n) =
@@ -130,11 +125,6 @@ local notation "v" => W.place p
 
 variable [BackAPI] (hh : 0 ≤ h)
 include hh
-
-lemma redShort_add (hf : b.Fits Q d) (hm : Adm d m) (hn : Adm d n) :
-    M.redShort v h b Q d (m+n) = M.redShort v h b Q d m + M.redShort v h b Q d n := by
-  rw [redShort, M.redMult_add p hh hf hm hn, Arr.back_add]
-  rfl
 
 lemma redShort_mul (hd : b.Fits Q d) (he : b.Fits (Q-d) e)
     (hm : Adm d m) (hn : Adm e n) :

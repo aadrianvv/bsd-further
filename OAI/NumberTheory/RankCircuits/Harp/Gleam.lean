@@ -42,16 +42,6 @@ theorem Gleams.inv (h : Gleams p u) : Gleams p u⁻¹ := by
   standardize with h
   intro σ x; rw [Pi.inv_apply,map_inv₀,norm_inv,h.2,inv_one]
 
-theorem Gleams.mul (h : Gleams p u) {v : Line E} (g : Gleams p v) : Gleams p (u*v) := by
-  refine ⟨h.ringing.mul g.ringing,?_⟩
-  standardize with h g
-  intro σ x; rw [Pi.mul_apply,map_mul,norm_mul,h.2,g.2,mul_one]
-
-theorem Gleams.div (h : Gleams p u) {v : Line E} (g : Gleams p v) : Gleams p (u/v) := by
-  refine ⟨h.ringing.div g.ringing,?_⟩
-  standardize with h g
-  intro σ x; rw [Pi.div_apply,map_div₀,norm_div,h.2,g.2,div_one]
-
 theorem Shielded.gleams {n t} (h : Shielded n t u) (hp : TestPrime E p) : Gleams p u := by
   refine ⟨h.ringing,?_⟩
   standardize with h hp; intro σ x; exact (h x).unit hp σ

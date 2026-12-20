@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalTensor
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Sym
@@ -70,12 +71,6 @@ lemma _root_.OAI.NumberTheory.BSD.RADCOM.Pen.Presents.of_eqOn {F F' Q Q' : Pen T
   ⟨(h.toHomOn.mono hd).of_eqOn hf hq, fun hu => h.epi (hd hu), fun hu => h.ker (hd hu)⟩
 
 variable [G.Tensor] {c : Coupon T G} {F Q : Pen T G}
-
-lemma pair_supp : (c.pair F).supp = c.Z.supp ∪ F.supp := rfl
-lemma pair_dom : (c.pair F).dom = c.D := rfl
-
-lemma image_supp [G.Ab] : (c.image F).supp = c.Z.supp ∪ F.supp := rfl
-lemma image_dom [G.Ab] : (c.image F).dom = hull (c.Z.supp ∪ F.supp) c.D := rfl
 
 lemma Flat.flatCut (h : c.Flat F) : (c.pair F).FlatCut c.cut := h
 

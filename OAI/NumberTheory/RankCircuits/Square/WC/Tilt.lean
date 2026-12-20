@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Clip
@@ -76,10 +77,6 @@ theorem degree (u : t.r.Mod (a.d U)) :
   rw [mark_bot,mark_bot] at z
   unfold d
   rtrop -triggers only [h.clip_gap u,z]
-
-theorem volume :
-    b.vol - a.vol =ₐ[t.r.v] b.mark ⊤ - a.mark ⊤ :=
-  h.degree (a.mod_vol)
 
 end Tilt
 

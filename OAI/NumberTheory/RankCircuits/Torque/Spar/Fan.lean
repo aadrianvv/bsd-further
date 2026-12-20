@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Torque.Spar.Splice
@@ -97,7 +98,6 @@ lemma rotor_page : f.rotor.page = f.y := by
   unfold rotor span; standardize
   apply Port.pair_sub_snd; assumption
 
-lemma rotor_strip : f.rotor.strip = f.span := by unfold rotor; standardize; rfl
 lemma rotor_k : f.rotor.k = f.line := by unfold rotor; standardize; rfl
 lemma rotor_a : f.rotor.a = f.θ := by unfold rotor; standardize; rfl
 lemma rotor_θ : f.rotor.θ = f.θ := by unfold rotor; standardize; rfl

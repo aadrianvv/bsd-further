@@ -47,9 +47,6 @@ def Neighbor (t u : Fin d → ℚ) (i : Fin d) : Prop :=
 lemma Neighbor.symm (h : Neighbor t u i) : Neighbor u t i :=
   fun j hj => (h j hj).symm
 
-lemma Neighbor.refl (t : Fin d → ℚ) (i) : Neighbor t t i :=
-  fun _ _ => rfl
-
 /-- Change centers one coordinate at a time. -/
 lemma along {P : (Fin d → ℚ) → Prop} (t : Fin d → ℚ) (base : P t)
     (step : ∀ s u i, Neighbor s u i → s i = t i → P s → P u)
@@ -67,9 +64,6 @@ lemma along {P : (Fin d → ℚ) → Prop} (t : Fin d → ℚ) (base : P t)
 def sqd (a t u : Fin d → ℚ) : ℚ := ∑ i, a i * (u i - t i)^2
 
 @[simp] lemma sqd_self (a t : Fin d → ℚ) : sqd a t t = 0 := by simp [sqd]
-
-lemma sqd_comm (a t u : Fin d → ℚ) : sqd a t u = sqd a u t :=
-  sum_congr rfl (fun i _ => by ring)
 
 lemma sqd_next (a : Fin d → ℚ) {s : Fin d → ℚ} (h : Neighbor s u i) (he : s i = t i) :
     sqd a t u = sqd a t s + a i * (u i - s i)^2 := by
