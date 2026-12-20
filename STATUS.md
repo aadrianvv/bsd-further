@@ -178,11 +178,42 @@ lake env lean -DautoImplicit=false checks/Identities.lean
 lake env tools/check_join.sh "$UPSTREAM_LEAN" --wiring
 ```
 
-The full replay requires the complete graph. The comparator also needs the upstream comparator tools installed.
+The full **local** replay requires the complete graph. This is not an independent comparison
+against the separate challenge.
 
 ```sh
 lake build OAI.NumberTheory.BSD.WeakBSD
 lake env lean checks/Proof.lean
 lake env tools/check_join.sh "$UPSTREAM_LEAN"
-lake env comparator ComparatorChallenges/BSD.json
 ```
+
+### Independent Comparator
+
+Use a **separate, fresh checkout** at the commit being checked, under an unprivileged
+user. Do not first build the solution or run the local replay in that checkout.
+Review and trust the challenge files, their imports, Lake configuration and this
+runner before use. If you trust the official Mathlib cache, you can obtain it with
+`lake exe cache get Mathlib` in the fresh checkout; do not copy this project's
+compiled artifacts from the local replay.
+
+Put the real binaries for the pinned Lean and Lake, the standalone
+[Comparator](https://github.com/leanprover/comparator), and compatible
+`lean4export` and `landrun` on `PATH`. Lean 4.35's built-in `lake comparator`
+is not the command for this Lean 4.34.1 project. BSD.json disables the optional
+Nanoda kernel. The runner also needs Python 3 for the guard self-test.
+
+```sh
+# Bash. Keep the log outside the checkout.
+set -o pipefail
+scripts/check-comparator.sh 2>&1 | tee /path/to/bsd-comparator.log
+```
+
+The runner uses the protection recommended upstream
+(`systemd-run --user` with `RestrictAddressFamilies=~AF_UNIX`, in addition to
+Comparator's Landrun sandbox), checks that the guard actually denies AF_UNIX
+socket creation, and records the commit, toolchain and hashes before
+running Comparator. If the protected user unit or guard fails, that is an
+environment blocker, not evidence for or against the theorem. Do not replace
+Landrun with a stub or retry without the protection. Report the first failing
+command and log; report a Comparator pass only if the protected run itself
+completed successfully.
