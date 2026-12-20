@@ -1,8 +1,11 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Upper
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
-import OAI.NumberTheory.Transcendence.Geo.Analytic.Montel
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 
@@ -71,35 +74,167 @@ def P (q a : ℂ) : ℂ := ∏' n : ℕ, (1 - a * q^n)
 
 variable {q a : ℂ}
 
+lemma P_prod (hq : ‖q‖ < 1) (a) : HasProd (fun n : ℕ => 1 - a*q^n) (P q a) :=
+  (multipliable_one_add_of_summable
+    (((summable_geometric_of_norm_lt_one hq).mul_left a).neg.norm)).hasProd
+
+/-! Cauchy reconstruction from a fixed circle: linear in the boundary values,
+and analytic in the interior coordinate. -/
+section Boundary
+
+open Set Metric
+
+variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
+
+private abbrev Bdy (r : ℝ) := ↥(sphere (0 : ℂ) r)
+variable {r : ℝ}
+
+open Classical in
+private def extBdy (g : C(Bdy r, ℂ)) (z : ℂ) : ℂ :=
+  if h : z ∈ sphere 0 r then g ⟨z, h⟩ else 0
+
+private lemma extBdy_eq (g : C(Bdy r, ℂ)) {z : ℂ} (hz : z ∈ sphere 0 r) :
+    extBdy g z = g ⟨z, hz⟩ := dite_eq_left hz
+
+private lemma circleInt_extBdy (hr : 0 ≤ r) (g : C(Bdy r, ℂ)) :
+    CircleIntegrable (extBdy g) 0 r := by
+  apply ContinuousOn.circleIntegrable hr
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact g.continuous.congr fun z ↦ (extBdy_eq g z.property).symm
+
+open circleIntegral in
+private def bdyCLM (hr : 0 ≤ r) : C(Bdy r, ℂ) →L[ℂ] ℂ :=
+  LinearMap.mkContinuous
+    { toFun := fun g ↦ circleIntegral (extBdy g) 0 r
+      map_add' := by
+        intro g h
+        rw [← integral_add (circleInt_extBdy hr g) (circleInt_extBdy hr h)]
+        exact integral_congr hr fun z hz ↦ by simp only [extBdy_eq _ hz]; rfl
+      map_smul' := by
+        intro c g
+        rw [RingHom.id_apply, ← integral_smul]
+        exact integral_congr hr fun z hz ↦ by simp only [extBdy_eq _ hz]; rfl }
+    (2 * Real.pi * r)
+    (fun g ↦ norm_integral_le_of_norm_le_const hr (fun z hz ↦ by
+      rw [extBdy_eq _ hz]
+      apply g.norm_coe_le_norm))
+
+private def denom (r : ℝ) (w : ℂ) : C(Bdy r, ℂ) :=
+  (⟨Subtype.val, continuous_subtype_val⟩ : C(Bdy r, ℂ)) - w • 1
+
+private lemma denom_apply (w : ℂ) (z : Bdy r) : denom r w z = z.val - w := by
+  change z.val - w * 1 = z.val - w
+  rw [mul_one]
+
+private lemma denom_isUnit {w : ℂ} (hw : w ∈ ball 0 r) : IsUnit (denom r w) := by
+  have h (z : Bdy r) : denom r w z ≠ 0 := by
+    rw [denom_apply, sub_ne_zero]
+    rintro rfl
+    exact (mem_ball.1 hw).ne z.property
+  refine IsUnit.of_mul_eq_one ⟨_, (denom r w).continuous.inv₀ h⟩ ?_
+  exact ContinuousMap.ext fun z ↦ mul_inv_cancel₀ (h z)
+
+private lemma inverse_denom_apply {w : ℂ} (hw : w ∈ ball 0 r) (z : Bdy r) :
+    Ring.inverse (denom r w) z = (z.val - w)⁻¹ := by
+  rw [← denom_apply]
+  symm
+  apply inv_eq_of_mul_eq_one_right
+  exact DFunLike.congr_fun (Ring.mul_inverse_cancel _ (denom_isUnit hw)) z
+
+private def reconstruct (hr : 0 ≤ r) (w : ℂ) (g : C(Bdy r, ℂ)) : ℂ :=
+  (2 * Real.pi * Complex.I)⁻¹ • bdyCLM hr (Ring.inverse (denom r w) * g)
+
+private lemma analytic_reconstruct (hr : 0 ≤ r) {y : Y}
+    {w : Y → ℂ} {g : Y → C(Bdy r, ℂ)}
+    (hw : w y ∈ ball 0 r) (hwa : AnalyticAt ℂ w y) (hg : AnalyticAt ℂ g y) :
+    AnalyticAt ℂ (fun t ↦ reconstruct hr (w t) (g t)) y := by
+  have hd : AnalyticAt ℂ (fun t ↦ denom r (w t)) y :=
+    analyticAt_const.sub (hwa.smul analyticAt_const)
+  have hi : AnalyticAt ℂ Ring.inverse (denom r (w y)) :=
+    analyticAt_inverse (denom_isUnit hw).unit
+  unfold reconstruct
+  exact (analyticAt_const (v := ((2 : ℂ) * Real.pi * Complex.I)⁻¹)).smul <|
+    ((bdyCLM hr).analyticAt _).comp ((hi.comp_of_eq hd rfl).mul hg)
+
+private lemma reconstruct_eq (hr : 0 ≤ r) {w : ℂ} (hw : w ∈ ball 0 r)
+    {g : C(Bdy r, ℂ)} {f : ℂ → ℂ}
+    (he : ∀ z : Bdy r, g z = f z.val) (hd : DifferentiableOn ℂ f (closedBall 0 r)) :
+    reconstruct hr w g = f w := by
+  have h : bdyCLM hr (Ring.inverse (denom r w) * g) =
+      circleIntegral (fun z ↦ (z - w)⁻¹ • f z) 0 r := by
+    refine circleIntegral.integral_congr hr fun z hz ↦ ?_
+    rw [extBdy_eq _ hz]
+    change Ring.inverse (denom r w) ⟨z, hz⟩ * g ⟨z, hz⟩ = _
+    rw [inverse_denom_apply hw, he]
+    rfl
+  rw [reconstruct, h, hd.circleIntegral_sub_inv_smul hw,
+    inv_smul_smul₀ Complex.two_pi_I_ne_zero]
+
+end Boundary
+
+open Set Metric in
 lemma P_joint (hq : ‖q‖ < 1) (a) : Joint P q a := by
-  obtain ⟨r,hr,hr'⟩ := exists_between hq
-  obtain ⟨C,hC⟩ := exists_gt ‖a‖
-  let K := {p : ℂ × ℂ | ‖p.1‖ < r} ∩ {p | ‖p.2‖ < C}
-  have ho : IsOpen K :=
-    (isOpen_lt continuous_fst.norm continuous_const).inter
-      (isOpen_lt continuous_snd.norm continuous_const)
-  have h : HasProdLocallyUniformlyOn (fun n : ℕ => fun p : ℂ × ℂ => 1 + -(p.2 * p.1^n))
-      (fun p => P p.1 p.2) K := by
-    refine ((summable_geometric_of_lt_one ((norm_nonneg q).trans hr.le)
-      hr').mul_left C).hasProdLocallyUniformlyOn_nat_one_add ho
-        (.of_forall fun n p hp => ?_) (by fun_prop)
-    rcases hp with ⟨hp,hp'⟩
-    change ‖p.1‖ < r at hp
-    change ‖p.2‖ < C at hp'
-    rw [norm_neg, norm_mul, norm_pow]
-    have := (norm_nonneg a).trans hC.le
-    gcongr
-  exact Analytic.analyticOnNhd_of_limit h (.of_forall (fun s => by
+  obtain ⟨r, hr, hr'⟩ := exists_between hq
+  have hr₀ : 0 < r := (norm_nonneg q).trans_lt hr
+  let : Nonempty (Bdy r) := ⟨⟨(r : ℂ), by simp [abs_of_nonneg hr₀.le]⟩⟩
+  obtain ⟨A, hA⟩ := exists_gt ‖a‖
+  let c : C(Bdy r, ℂ) := ⟨Subtype.val, continuous_subtype_val⟩
+  -- Regard the finite products as polynomials in b with values in continuous
+  -- functions on the q-circle. The same geometric majorant is uniform there.
+  let F (n : ℕ) (b : ℂ) : C(Bdy r, ℂ) := -(b • c^n)
+  let G (b : ℂ) : C(Bdy r, ℂ) := ∏' n, (1 + F n b)
+  let U := {b : ℂ | ‖b‖ < A}
+  have ho : IsOpen U := isOpen_lt continuous_norm continuous_const
+  have hF (n : ℕ) : Differentiable ℂ (F n) := by
+    unfold F
+    fun_prop
+  have hlim : HasProdLocallyUniformlyOn (fun n b => 1 + F n b) G U := by
+    apply ((summable_geometric_of_lt_one hr₀.le hr').mul_left A).hasProdLocallyUniformlyOn_nat_one_add ho
+      (.of_forall fun n b hb => ?_) (fun n => (hF n).continuous.continuousOn)
+    have hA₀ : 0 ≤ A := (norm_nonneg a).trans hA.le
+    apply (ContinuousMap.norm_le _ (mul_nonneg hA₀ (pow_nonneg hr₀.le n))).2
+    intro z
+    have hz : ‖(z : ℂ)‖ = r := by simpa only [Metric.mem_sphere, dist_zero_right] using z.property
+    change ‖-(b • c^n) z‖ ≤ _
+    simp only [ContinuousMap.smul_apply, ContinuousMap.pow_apply,
+      norm_neg, norm_smul, norm_pow]
+    change ‖b‖ * ‖(z : ℂ)‖ ^ n ≤ _
+    rw [hz]
+    exact mul_le_mul_of_nonneg_right hb.le (pow_nonneg hr₀.le n)
+  have hg (b : ℂ) (hb : b ∈ U) : AnalyticAt ℂ G b := by
+    refine (TendstoLocallyUniformlyOn.differentiableOn hlim (.of_forall fun s => ?_) ho).analyticAt
+      (ho.mem_nhds hb)
     dsimp
     induction s using Finset.induction_on with
     | empty => simp
     | @insert i s hi ih =>
       simp_rw [Finset.prod_insert hi]
-      exact DifferentiableOn.mul (by fun_prop) ih)) ho _ ⟨hr,hC⟩
-
-lemma P_prod (hq : ‖q‖ < 1) (a) : HasProd (fun n : ℕ => 1 - a*q^n) (P q a) :=
-  (multipliable_one_add_of_summable
-    (((summable_geometric_of_norm_lt_one hq).mul_left a).neg.norm)).hasProd
+      have hiF : Differentiable ℂ (fun b => 1 + F i b) := by fun_prop
+      exact hiF.differentiableOn.mul ih
+  -- Each finite product is recovered by the Cauchy formula. Pass to the
+  -- limit using continuity of reconstruction in the boundary function.
+  have hrec (w : ℂ) (hw : w ∈ ball 0 r) (b : ℂ) (hb : b ∈ U) :
+      reconstruct hr₀.le w (G b) = P w b := by
+    have hpb := hlim.hasProd hb
+    let L (g : C(Bdy r, ℂ)) := reconstruct hr₀.le w g
+    have hL : Continuous L := by
+      unfold L reconstruct
+      fun_prop
+    apply tendsto_nhds_unique ((hL.continuousAt (x := G b)).tendsto.comp hpb)
+    have hw' : ‖w‖ < 1 := (by simpa [Metric.mem_ball, dist_zero_right] using hw : ‖w‖ < r).trans hr'
+    refine (P_prod hw' b).congr ?_
+    intro s
+    apply (reconstruct_eq hr₀.le hw (f := fun z => ∏ n ∈ s, (1 - b*z^n)) ?_ ?_).symm
+    · intro z
+      simp [F, c, sub_eq_add_neg, ContinuousMap.prod_apply]
+    · apply Differentiable.differentiableOn
+      fun_prop
+  have hq' : q ∈ ball 0 r := by simpa [Metric.mem_ball, dist_zero_right] using hr
+  unfold Joint
+  refine (analytic_reconstruct hr₀.le hq' analyticAt_fst ((hg a hA).comp analyticAt_snd)).congr ?_
+  filter_upwards [continuousAt_fst (p := (q,a)) (isOpen_ball.mem_nhds hq'),
+    continuousAt_snd (p := (q,a)) (ho.mem_nhds hA)] with p hp hp'
+  exact hrec p.1 hp p.2 hp'
 
 lemma P_rec (hq : ‖q‖ < 1) (a) : P q a = (1-a) * P q (a*q) := by
   have tail : HasProd (fun n : ℕ => 1 - a*q^(n+1)) (P q (a*q)) := by
