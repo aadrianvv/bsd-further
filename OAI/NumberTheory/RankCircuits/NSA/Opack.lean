@@ -70,6 +70,16 @@ theorem opackOn_spec {A : Obj} {B : Obj} {p : IPred A} {f : A → B}
   · exact ipack_apply_of_internal ‹_› i
   exact h.choose_spec i hi
 
+-- Referenced by quoted name in Shadow.parseData.
+theorem opackOn_rep (A : Obj.{u}) (B : Obj.{v}) (f : A → B)
+    (a : Sample → Type u) (b : Sample → Type v) (g : ∀ i, a i → b i)
+    (ha : Rep j A a) (hb : Rep j B b)
+    (hf : ∀ (x : A) (r : Reidx j) (y : ∀ i, a (r i)), Rep r.stage x y →
+      Rep r.stage (f x) (fun i => g (r i) (y i)))
+    (p : IPred A) : Rep j (opackOn p f) g := by
+  obtain ⟨h,r⟩ := opack_impl A B f a b g ha hb hf
+  rwa [opackOn,ite_eq_left h]
+
 theorem opack_arr {A : Obj} {B : Obj} (f : A ⟶ᵢ B) :
     opack (fun i => f i) = f := by standardize; rfl
 
