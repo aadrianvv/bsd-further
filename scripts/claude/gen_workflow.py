@@ -33,20 +33,30 @@ PLAN_STEPS = '''      - uses: %(checkout)s
         with:
           pattern: man-*
           path: ${{ runner.temp }}/man/zz-this-run
-      - id: plan
+%(snapshot_download)s      - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -c 'import numpy' 2>/dev/null || python3 -m pip install --quiet --user numpy
           bases="$(grep -E '^[0-9]+$' scripts/claude/base-run 2>/dev/null | paste -sd' ' || true)"
           echo "bases=$bases" >> "$GITHUB_OUTPUT"
-          i=0
-          for r in $bases; do
-            i=$((i+1))
-            gh run download "$r" --repo "$GITHUB_REPOSITORY" --pattern 'man-*' --dir "$RUNNER_TEMP/man/$(printf 'b%%03d' "$i")" || echo "no manifests in run $r"
-          done
-          mkdir -p "$RUNNER_TEMP/man"
+          # Preserve the order in base-run and the bNNN/zz-this-run precedence.
+          read -r -a base_ids <<< "$bases"
+          bash scripts/claude/base-manifests.sh %(snapshot_mode)s "$RUNNER_TEMP/base-manifests" "$RUNNER_TEMP/man" "${base_ids[@]}"
           python3 scripts/claude/plan.py . --manifests "$RUNNER_TEMP/man" --out "$RUNNER_TEMP/plan" --roots-file scripts/claude/roots --minutes 8%(extra)s'''
+SNAPSHOT_DOWNLOAD = f'''      - uses: {DOWN}
+        with:
+          name: base-manifest-snapshot
+          path: ${{{{ runner.temp }}}}/base-manifests
+'''
+SNAPSHOT_UPLOAD = f'''      - uses: {UP}
+        with:
+          name: base-manifest-snapshot
+          path: ${{{{ runner.temp }}}}/base-manifests
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+'''
 for k in range(1, W + 1):
     cond = '' if k == 1 else f"\n    if: ${{{{ !cancelled() && needs.plan{k-1}.result == 'success' && needs.plan{k-1}.outputs.finished != 'true' }}}}"
     needs = '' if k == 1 else f'\n    needs: [plan{k-1}, build{k-1}]'
@@ -60,7 +70,10 @@ for k in range(1, W + 1):
       finished: ${{{{ steps.plan.outputs.finished }}}}
       bases: ${{{{ steps.plan.outputs.bases }}}}
     steps:
-''' + PLAN_STEPS % dict(checkout=CHECKOUT, down=DOWN, extra='') + f'''
+''' + PLAN_STEPS % dict(checkout=CHECKOUT, down=DOWN, extra='',
+                       snapshot_download='' if k == 1 else SNAPSHOT_DOWNLOAD,
+                       snapshot_mode='fetch' if k == 1 else 'restore') + '\n' +
+       (SNAPSHOT_UPLOAD if k == 1 else '') + f'''
       - uses: {UP}
         with:
           name: plan-{k:02d}
@@ -102,7 +115,8 @@ out.append(f'''
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
-''' + PLAN_STEPS % dict(checkout=CHECKOUT, down=DOWN, extra='''
+''' + PLAN_STEPS % dict(checkout=CHECKOUT, down=DOWN,
+                       snapshot_download=SNAPSHOT_DOWNLOAD, snapshot_mode='restore', extra='''
           full=false
           if [ ! -s scripts/claude/roots ] && grep -q '^complete=true' "$GITHUB_OUTPUT"; then full=true; fi
           echo "full=$full" >> "$GITHUB_OUTPUT"''') + f'''
